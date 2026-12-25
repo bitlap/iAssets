@@ -1,0 +1,6 @@
+• Włącz i wyłącz dywidendy. Porównaj ostatni punkt każdego zakresu miesięcznego i całej historii z wynikiem u góry.
+• Sprawdź, czy dzisiejszy wynik się nie zmienia, a stare wartości pozostają po synchronizacji i przywróceniu kopii.
+
+Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
+
+https://github.com/bitlap/iAssets/issues

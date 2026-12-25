@@ -24,6 +24,38 @@ void main() {
   });
   tearDown(() => root.delete(recursive: true));
 
+  test('次日首次刷新前可从本机和同步副本还原末点，刷新后只追加新交易日', () async {
+    one.cloudDirectory = two.cloudDirectory = cloud.path;
+    final prior = DateTime.now().toUtc().subtract(const Duration(days: 2));
+    final end = DateTime.utc(prior.year, prior.month, prior.day, 19);
+    await one.saveHistory('intraday', [
+      ProfitSnapshot(
+        time: end.subtract(const Duration(hours: 1)),
+        totalProfit: 2,
+        holdingProfit: 7,
+        holdingDividends: 1,
+      ),
+      ProfitSnapshot(
+        time: end,
+        totalProfit: 4,
+        holdingProfit: 9,
+        holdingDividends: 3,
+      ),
+    ]);
+    for (final store in [ReliableProfitStore(a.path), two]) {
+      final rows = await store.readHistory('daily', includePending: true);
+      expect(rows.single.time, end);
+      expect(rows.single.holdingAmount(false), 9);
+      expect(rows.single.holdingAmount(true), 12);
+      expect((await store.today()).points, isEmpty);
+      expect(await store.readHistory('intraday'), hasLength(2));
+    }
+    await one.record(6, holdingProfit: 11, holdingDividends: 3);
+    final after = await two.readHistory('daily', includePending: true);
+    expect(after.map((s) => s.holdingAmount(true)), [12, 14]);
+    expect(after.map((s) => s.holdingAmount(false)), [9, 11]);
+  });
+
   test('跨交易日归档保留多年前的每日盈亏，设备同步和备份恢复不截断', () async {
     final now = DateTime.now();
     ProfitSnapshot old(int days, double amount) => ProfitSnapshot(
@@ -32,7 +64,15 @@ void main() {
     );
     one.cloudDirectory = two.cloudDirectory = cloud.path;
     await one.saveHistory('daily', [old(980, 7), old(366, 12)]);
-    await one.saveHistory('intraday', [old(2, 28)]);
+    await one.saveHistory('intraday', [
+      ProfitSnapshot(
+        time: old(2, 28).time,
+        totalProfit: 28,
+        holdingProfit: 36,
+        holdingDividends: 4,
+      ),
+    ]);
+
     await one.record(30);
     for (final store in [one, two]) {
       expect((await store.readHistory('daily')).map((s) => s.totalProfit), [
@@ -41,8 +81,12 @@ void main() {
         28,
       ]);
     }
+    final synced = await two.readHistory('daily');
+    expect(synced.map((p) => p.holdingAmount(true)), [7, 12, 40]);
+    expect(synced.map((p) => p.holdingAmount(false)), [7, 12, 36]);
     final restored = ReliableProfitStore('${root.path}/restored');
     await restored.importData(await two.exportData());
+    expect((await restored.readHistory('daily')).last.holdingAmount(true), 40);
     expect((await restored.readHistory('daily')).map((s) => s.totalProfit), [
       7,
       12,
@@ -179,6 +223,18 @@ void main() {
       one.saveHistory('daily', [point(0, 10), point(0, 20)]),
       throwsFormatException,
     );
+    for (final key in ['holdingProfit', 'holdingDividends']) {
+      await expectLater(
+        one.importData({
+          'daily': [
+            {...point(0, 10).toJson(), key: 'bad'},
+          ],
+          'intraday': [],
+          'baselines': [],
+        }),
+        throwsFormatException,
+      );
+    }
     await expectLater(one.saveBaseline('2026-02-31', 3), throwsFormatException);
     await expectLater(
       one.importData({

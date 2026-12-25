@@ -1,0 +1,6 @@
+• Slå udbytte til og fra. Sammenlign sidste punkt for hvert månedsinterval og hele perioden med resultatet øverst.
+• Tjek, at dagens værdi er uændret, og at gamle værdier bevares efter synkronisering og gendannelse.
+
+Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
+
+https://github.com/bitlap/iAssets/issues

@@ -310,7 +310,7 @@ const Map<String, String> stringsPtPt = {
   "assetTotalCost": "Valor de mercado",
   "profitWithDividends": "Com dividendos",
   "profitWithoutDividends": "Sem dividendos",
-  "holdingProfitScope": "Só contam os dividendos líquidos recebidos no período de detenção atual. Apenas o resultado e a percentagem no topo são alterados.",
+  "holdingProfitScope": "Só contam os dividendos líquidos recebidos no período de detenção atual. A seleção aplica-se a todos os períodos do gráfico, exceto hoje.",
   "assetTotalProfit": "Ganhos/perdas das posições",
   "assetTotalDividends": "Dividendos",
   "assetExchangeRate": "Taxa de câmbio",
@@ -979,7 +979,7 @@ const Map<String, String> stringsPtPt = {
       "A quantidade deve ser superior a 0 e o custo deve ser um número válido.",
   "positionAdjustmentStale": "A posição foi alterada. Reabra o formulário.",
   "positionAdjustmentDeleteConfirm": "Eliminar esta correção recalcula a posição com os restantes registos. Eliminar?",
-  "positionPerformanceHint": "O resultado da posição usa o custo corrigido. Os gráficos de rendibilidade e o resultado de hoje excluem diferenças contabilísticas das correções de posição.",
+  "positionPerformanceHint": "O resultado da posição usa o custo corrigido.",
 
   // 收入日历与股票分析。
   "dashboardHeat": "Mapa de posições",

@@ -310,7 +310,7 @@ const Map<String, String> stringsBn = {
   "assetTotalCost": "বাজার মূল্য",
   "profitWithDividends": "লভ্যাংশসহ",
   "profitWithoutDividends": "লভ্যাংশ ছাড়া",
-  "holdingProfitScope": "শুধু বর্তমান ধারণকালে প্রাপ্ত কর-পরবর্তী লভ্যাংশ গণনা করা হয়। এই বিকল্প শুধু উপরের লাভ-ক্ষতি ও তার শতাংশ বদলায়।",
+  "holdingProfitScope": "শুধু বর্তমান ধারণকালে প্রাপ্ত কর-পরবর্তী লভ্যাংশ গণনা করা হয়। আজ ছাড়া সব সময়ের চার্টে এই পছন্দ প্রযোজ্য।",
   "assetTotalProfit": "হোল্ডিংয়ের লাভ ও ক্ষতি",
   "assetTotalDividends": "লভ্যাংশ",
   "assetExchangeRate": "বিনিময় হার",
@@ -969,7 +969,8 @@ const Map<String, String> stringsBn = {
   "positionAdjustmentStale": "পজিশন বদলেছে। ফর্মটি আবার খুলুন।",
   "positionAdjustmentDeleteConfirm":
       "এই সংশোধন মুছলে বাকি রেকর্ড থেকে পজিশন আবার গণনা হবে। মুছবেন?",
-  "positionPerformanceHint": "পজিশনের লাভ-ক্ষতি সংশোধিত খরচ দিয়ে হিসাব করা হয়। রিটার্ন চার্ট ও আজকের লাভ-ক্ষতিতে পজিশন সংশোধনের হিসাবগত পরিবর্তন ধরা হয় না।",
+  "positionPerformanceHint":
+      "পজিশনের লাভ-ক্ষতি সংশোধিত খরচ দিয়ে হিসাব করা হয়।",
 
   // 收入日历与股票分析。
   "dashboardHeat": "হোল্ডিংয়ের হিটম্যাপ",

@@ -309,7 +309,7 @@ const Map<String, String> stringsId = {
   "assetTotalCost": "Nilai Pasar",
   "profitWithDividends": "Dengan dividen",
   "profitWithoutDividends": "Tanpa dividen",
-  "holdingProfitScope": "Hanya dividen bersih yang diterima selama periode kepemilikan saat ini yang dihitung. Hanya laba rugi dan persentase di bagian atas yang berubah.",
+  "holdingProfitScope": "Hanya dividen bersih yang diterima selama periode kepemilikan saat ini yang dihitung. Pilihan ini berlaku untuk semua periode grafik kecuali hari ini.",
   "assetTotalProfit": "Laba/Rugi Kepemilikan",
   "assetTotalDividends": "Dividen",
   "assetExchangeRate": "Kurs",
@@ -977,7 +977,7 @@ const Map<String, String> stringsId = {
       "Jumlah saham harus lebih dari 0 dan biaya harus berupa angka valid.",
   "positionAdjustmentStale": "Posisi telah berubah. Buka kembali formulir.",
   "positionAdjustmentDeleteConfirm": "Menghapus koreksi ini menghitung ulang posisi dari catatan yang tersisa. Hapus?",
-  "positionPerformanceHint": "Laba/rugi posisi memakai biaya yang dikoreksi. Grafik imbal hasil dan laba/rugi hari ini tidak mencakup perubahan pembukuan dari koreksi posisi.",
+  "positionPerformanceHint": "Laba/rugi posisi memakai biaya yang dikoreksi.",
 
   // 收入日历与股票分析。
   "dashboardHeat": "Peta panas kepemilikan",

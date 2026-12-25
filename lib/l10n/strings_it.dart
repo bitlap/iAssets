@@ -310,7 +310,7 @@ const Map<String, String> stringsIt = {
   "assetTotalCost": "Valore di mercato",
   "profitWithDividends": "Con dividendi",
   "profitWithoutDividends": "Senza dividendi",
-  "holdingProfitScope": "Contano solo i dividendi netti ricevuti nel periodo di possesso attuale. Cambiano solo il risultato e la percentuale in alto.",
+  "holdingProfitScope": "Contano solo i dividendi netti ricevuti nel periodo di possesso attuale. La scelta si applica a tutti i periodi del grafico tranne oggi.",
   "assetTotalProfit": "Profitti/perdite delle posizioni",
   "assetTotalDividends": "Dividendi",
   "assetExchangeRate": "Tasso di cambio",
@@ -971,7 +971,8 @@ const Map<String, String> stringsIt = {
       "Le azioni devono superare 0 e il costo deve essere un numero valido.",
   "positionAdjustmentStale": "La posizione è cambiata. Riapri il modulo.",
   "positionAdjustmentDeleteConfirm": "Eliminando questa correzione la posizione viene ricalcolata dai record rimanenti. Eliminare?",
-  "positionPerformanceHint": "Il risultato della posizione usa il costo corretto. I grafici di rendimento e il risultato odierno escludono le variazioni contabili dovute alle correzioni di posizione.",
+  "positionPerformanceHint":
+      "Il risultato della posizione usa il costo corretto.",
 
   // 收入日历与股票分析。
   "dashboardHeat": "Mappa delle posizioni",

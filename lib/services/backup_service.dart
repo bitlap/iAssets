@@ -109,7 +109,9 @@ class BackupService {
           );
     final settings = await SettingsService.getAll();
     final assets = await IcloudStorage.loadAssets();
-    final profits = await IcloudStorage.exportProfitHistory();
+    final profits = await IcloudStorage.exportProfitHistory(
+      portable: !rollback,
+    );
     final recovery = await IcloudStorage.exportRecoveryArchive();
     if (!rollback) {
       _dailyOnly(recovery);
@@ -133,7 +135,7 @@ class BackupService {
       'portfolioHistory': [
         for (final day in await IcloudStorage.portfolioDays()) day.toJson(),
       ],
-      'profitHistory': rollback ? profits : _portableHistory(profits),
+      'profitHistory': profits,
       'syncRecovery': recovery,
       'assets': assetsToJson(assets),
       'assetActivity': (await IcloudStorage.loadAssetActivity())

@@ -310,7 +310,7 @@ const Map<String, String> stringsTh = {
   "assetTotalCost": "มูลค่าตลาด",
   "profitWithDividends": "รวมเงินปันผล",
   "profitWithoutDividends": "ไม่รวมเงินปันผล",
-  "holdingProfitScope": "นับเฉพาะเงินปันผลหลังหักภาษีที่ได้รับในช่วงถือครองปัจจุบัน เปลี่ยนเฉพาะกำไรขาดทุนและเปอร์เซ็นต์ด้านบน",
+  "holdingProfitScope": "นับเฉพาะเงินปันผลหลังหักภาษีที่ได้รับในช่วงถือครองปัจจุบัน ตัวเลือกนี้มีผลกับกราฟทุกช่วงเวลายกเว้นวันนี้",
   "assetTotalProfit": "กำไร/ขาดทุนจากการถือครอง",
   "assetTotalDividends": "เงินปันผล",
   "assetExchangeRate": "อัตราแลกเปลี่ยน",
@@ -971,7 +971,7 @@ const Map<String, String> stringsTh = {
   "positionAdjustmentStale": "สถานะเปลี่ยนแปลงแล้ว กรุณาเปิดแบบฟอร์มใหม่",
   "positionAdjustmentDeleteConfirm":
       "การลบการปรับแก้นี้จะคำนวณสถานะใหม่จากรายการที่เหลือ ต้องการลบหรือไม่?",
-  "positionPerformanceHint": "กำไรขาดทุนของสถานะคำนวณจากต้นทุนที่ปรับแก้แล้ว กราฟผลตอบแทนและกำไรขาดทุนวันนี้ไม่รวมผลต่างทางบัญชีจากการปรับแก้สถานะ",
+  "positionPerformanceHint": "กำไรขาดทุนของสถานะคำนวณจากต้นทุนที่ปรับแก้แล้ว",
 
   // 收入日历与股票分析。
   "dashboardHeat": "แผนที่ความร้อนของหุ้นที่ถือ",

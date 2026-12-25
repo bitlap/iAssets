@@ -308,7 +308,7 @@ const Map<String, String> stringsPtBr = {
   "assetTotalCost": "Valor de mercado",
   "profitWithDividends": "Com dividendos",
   "profitWithoutDividends": "Sem dividendos",
-  "holdingProfitScope": "Só contam os dividendos líquidos recebidos no período atual de posse. Só mudam o resultado e o percentual no topo.",
+  "holdingProfitScope": "Só contam os dividendos líquidos recebidos no período atual de posse. A escolha vale para todos os períodos do gráfico, exceto hoje.",
   "assetTotalProfit": "Lucro/prejuízo das posições",
   "assetTotalDividends": "Dividendos",
   "assetExchangeRate": "Taxa de câmbio",
@@ -973,7 +973,7 @@ const Map<String, String> stringsPtBr = {
       "A quantidade deve ser maior que 0 e o custo deve ser um número válido.",
   "positionAdjustmentStale": "A posição mudou. Reabra o formulário.",
   "positionAdjustmentDeleteConfirm": "Excluir este ajuste recalcula a posição com os registros restantes. Excluir?",
-  "positionPerformanceHint": "O resultado da posição usa o custo ajustado. Os gráficos de retorno e o resultado de hoje excluem diferenças contábeis dos ajustes de posição.",
+  "positionPerformanceHint": "O resultado da posição usa o custo ajustado.",
 
   // 收入日历与股票分析。
   "dashboardHeat": "Mapa de posições",

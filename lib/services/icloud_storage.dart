@@ -352,8 +352,9 @@ class IcloudStorage {
     }
   }
 
-  static Future<Map<String, dynamic>> exportProfitHistory() async =>
-      (await _profits()).exportData();
+  static Future<Map<String, dynamic>> exportProfitHistory({
+    bool portable = false,
+  }) async => (await _profits()).exportData(portable: portable);
   static Future<void> importProfitHistory(Map<String, dynamic> data) async =>
       (await _profits()).importData(data);
 
@@ -714,10 +715,14 @@ class IcloudStorage {
 
   static Future<List<ProfitSnapshot>> _displayHistory(
     String kind,
-    String currency,
-  ) async {
+    String currency, {
+    bool includePending = false,
+  }) async {
     final store = await _profits();
-    final snapshots = await store.readHistory(kind);
+    final snapshots = await store.readHistory(
+      kind,
+      includePending: includePending,
+    );
     final converted = await convertProfitHistory(
       snapshots,
       currency,
@@ -732,9 +737,14 @@ class IcloudStorage {
 
   // 收益快照 - 天粒度（历史）
   static Future<List<ProfitSnapshot>> loadDailyProfitHistory({
+    bool includePending = false,
     String targetCurrency = AppConfig.defaultCurrency,
   }) async {
-    return _displayHistory('daily', targetCurrency);
+    return _displayHistory(
+      'daily',
+      targetCurrency,
+      includePending: includePending,
+    );
   }
 
   static Future<void> saveDailyProfitHistory(
@@ -1110,15 +1120,23 @@ class IcloudStorage {
     String sourceCurrency, {
     bool Function()? isCurrent,
     StockSnapshot? backgroundSource,
+    double? holdingProfit,
+    double? holdingDividends,
     DateTime? startedAt,
   }) async {
     if (!totalProfit.isFinite) return;
-    final amount = CurrencyUtil.convertCurrency(
-      totalProfit,
-      sourceCurrency,
-      AppConfig.defaultCurrency,
-    );
-    if (!amount.isFinite) return;
+    double? inUsd(double? value) {
+      if (value == null || !value.isFinite) return null;
+      final converted = CurrencyUtil.convertCurrency(
+        value,
+        sourceCurrency,
+        AppConfig.defaultCurrency,
+      );
+      return converted.isFinite ? converted : null;
+    }
+
+    final amount = inUsd(totalProfit);
+    if (amount == null) return;
     await ensureInit();
     await StorageTransaction.guard(_localPath!, () async {
       if (isCurrent?.call() == false) return;
@@ -1130,7 +1148,12 @@ class IcloudStorage {
           return;
         }
       }
-      await (await _profits()).record(amount, startedAt: startedAt);
+      await (await _profits()).record(
+        amount,
+        startedAt: startedAt,
+        holdingProfit: inUsd(holdingProfit),
+        holdingDividends: inUsd(holdingDividends),
+      );
     });
   }
 }

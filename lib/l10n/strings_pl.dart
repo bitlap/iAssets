@@ -307,7 +307,7 @@ const Map<String, String> stringsPl = {
   "assetTotalCost": "Wartość rynkowa",
   "profitWithDividends": "Z dywidendami",
   "profitWithoutDividends": "Bez dywidend",
-  "holdingProfitScope": "Liczą się tylko dywidendy netto otrzymane w bieżącym okresie posiadania. Zmienia się tylko wynik i jego procent u góry.",
+  "holdingProfitScope": "Liczą się tylko dywidendy netto otrzymane w bieżącym okresie posiadania. Wybór dotyczy wszystkich okresów wykresu z wyjątkiem dzisiejszego dnia.",
   "assetTotalProfit": "Zysk/strata posiadanych pozycji",
   "assetTotalDividends": "Dywidendy",
   "assetExchangeRate": "Kurs wymiany",
@@ -974,7 +974,8 @@ const Map<String, String> stringsPl = {
   "positionAdjustmentStale": "Pozycja się zmieniła. Otwórz formularz ponownie.",
   "positionAdjustmentDeleteConfirm":
       "Usunięcie korekty przeliczy pozycję z pozostałych zapisów. Usunąć?",
-  "positionPerformanceHint": "Wynik pozycji jest obliczany według skorygowanego kosztu. Wykresy zwrotu i dzisiejszy wynik nie obejmują zmian księgowych wynikających z korekt pozycji.",
+  "positionPerformanceHint":
+      "Wynik pozycji jest obliczany według skorygowanego kosztu.",
 
   // 收入日历与股票分析。
   "dashboardHeat": "Mapa pozycji",

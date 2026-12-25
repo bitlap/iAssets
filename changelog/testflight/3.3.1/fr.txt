@@ -1,0 +1,6 @@
+• Incluez puis excluez les dividendes. Pour chaque période mensuelle et la période complète, comparez le dernier point au résultat affiché en haut.
+• Vérifiez que le résultat du jour ne change pas et que les anciennes valeurs sont conservées après synchronisation et restauration.
+
+Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
+
+https://github.com/bitlap/iAssets/issues

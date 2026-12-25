@@ -310,7 +310,7 @@ const Map<String, String> stringsCs = {
   "assetTotalCost": "Tržní hodnota",
   "profitWithDividends": "S dividendami",
   "profitWithoutDividends": "Bez dividend",
-  "holdingProfitScope": "Počítají se jen čisté dividendy přijaté během aktuálního držení. Volba mění pouze zisk či ztrátu a procento nahoře.",
+  "holdingProfitScope": "Počítají se jen čisté dividendy přijaté během aktuálního držení. Volba platí pro všechna období grafu kromě dneška.",
   "assetTotalProfit": "Zisk a ztráta držených pozic",
   "assetTotalDividends": "Dividendy",
   "assetExchangeRate": "Směnný kurz",
@@ -980,7 +980,7 @@ const Map<String, String> stringsCs = {
   "positionAdjustmentStale": "Pozice se změnila. Otevřete formulář znovu.",
   "positionAdjustmentDeleteConfirm":
       "Smazání opravy přepočítá pozici ze zbývajících záznamů. Smazat?",
-  "positionPerformanceHint": "Výsledek pozice používá opravené náklady. Grafy výnosů a dnešní výsledek nezahrnují účetní změny způsobené opravami pozice.",
+  "positionPerformanceHint": "Výsledek pozice používá opravené náklady.",
 
   // 收入日历与股票分析。
   "dashboardHeat": "Mapa pozic",

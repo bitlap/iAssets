@@ -141,6 +141,10 @@ void main() {
           ),
         ),
       );
+      ProfitChartWidget chart() =>
+          tester.widget<ProfitChartWidget>(find.byType(ProfitChartWidget));
+      expect(chart().includeDividends, isTrue);
+      expect(chart().currentHoldingProfit, 14);
       expect(find.text('+14.00'), findsOneWidget);
       expect(find.text('+3.50%'), findsOneWidget);
       await tester.tap(find.text('+14.00'));
@@ -223,12 +227,9 @@ void main() {
       expect(find.text('-4.00'), findsOneWidget);
       expect(find.text('-1.00%'), findsNWidgets(2));
       expect(find.text('+3.00'), findsOneWidget);
-      expect(
-        tester
-            .widget<ProfitChartWidget>(find.byType(ProfitChartWidget))
-            .totalProfit,
-        -4,
-      );
+      expect(chart().totalProfit, -4);
+      expect(chart().includeDividends, isFalse);
+      expect(chart().currentHoldingProfit, -4);
       await tester.fling(pages, Offset(-width * .7, 0), 1500);
       await tester.pumpAndSettle();
       expect(rootPages.page, 1);
@@ -240,6 +241,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(r'+$8.50'), findsOneWidget);
       expect(order(), withDividends);
+      expect(chart().currentHoldingProfit, 14);
       await tester.drag(
         find.text(L10n.t('profitWithDividends')),
         Offset(width * .72, 0),

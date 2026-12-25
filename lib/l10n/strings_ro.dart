@@ -306,7 +306,7 @@ const Map<String, String> stringsRo = {
   "assetTotalCost": "Valoarea de piata",
   "profitWithDividends": "Cu dividende",
   "profitWithoutDividends": "Fără dividende",
-  "holdingProfitScope": "Se includ doar dividendele nete încasate în perioada actuală de deținere. Se modifică doar rezultatul și procentul din partea de sus.",
+  "holdingProfitScope": "Se includ doar dividendele nete încasate în perioada actuală de deținere. Selecția se aplică tuturor perioadelor graficului, cu excepția zilei de azi.",
   "assetTotalProfit": "Profit/pierdere din dețineri",
   "assetTotalDividends": "Dividende",
   "assetExchangeRate": "Curs valutar",
@@ -969,7 +969,7 @@ const Map<String, String> stringsRo = {
       "Numărul trebuie să depășească 0, iar costul să fie un număr valid.",
   "positionAdjustmentStale": "Poziția s-a schimbat. Redeschide formularul.",
   "positionAdjustmentDeleteConfirm": "Ștergerea corecției recalculează poziția din înregistrările rămase. Ștergi?",
-  "positionPerformanceHint": "Rezultatul poziției folosește costul corectat. Graficele de randament și rezultatul de azi exclud modificările contabile din corecțiile de poziție.",
+  "positionPerformanceHint": "Rezultatul poziției folosește costul corectat.",
 
   // 收入日历与股票分析。
   "dashboardHeat": "Harta pozițiilor",

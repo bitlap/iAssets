@@ -1,0 +1,6 @@
+• Sertakan dan kecualikan dividen. Bandingkan titik akhir setiap julat bulanan dan seluruh tempoh dengan hasil di atas.
+• Pastikan nilai hari ini tidak berubah dan nilai lama kekal selepas penyegerakan dan pemulihan.
+
+Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
+
+https://github.com/bitlap/iAssets/issues

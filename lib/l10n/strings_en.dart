@@ -315,7 +315,7 @@ const Map<String, String> stringsEn = {
   'assetTotalCost': 'Market Value',
   "profitWithDividends": "With dividends",
   "profitWithoutDividends": "Without dividends",
-  "holdingProfitScope": "Only net dividends received during the current holding period count. This changes only the holding P&L and percentage at the top.",
+  "holdingProfitScope": "Only net dividends received during the current holding period count. This also applies to all chart ranges except Today. Older points without dividend data retain their recorded values.",
   'assetTotalProfit': 'Holding P&L',
   'assetTotalDividends': "Dividends",
   'assetExchangeRate': 'Exchange rate',
@@ -1012,7 +1012,7 @@ const Map<String, String> stringsEn = {
   "positionAdjustmentStale":
       "The position has changed. Reopen the form to adjust it.",
   "positionAdjustmentDeleteConfirm": "Deleting this adjustment recalculates the position from the remaining records. Delete it?",
-  "positionPerformanceHint": "Position P&L uses the corrected cost. Return charts and today’s P&L exclude accounting changes from position adjustments.",
+  "positionPerformanceHint": "Position P&L uses the corrected cost. Today’s P&L excludes accounting changes from position adjustments.",
 
   // 收入日历与股票分析。
   "dashboardHeat": "Holdings heatmap",

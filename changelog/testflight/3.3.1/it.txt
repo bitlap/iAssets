@@ -1,0 +1,6 @@
+• Includi ed escludi i dividendi. Confronta l’ultimo punto di ogni intervallo mensile e dell’intero periodo con il risultato in alto.
+• Verifica che il dato di oggi non cambi e che i valori precedenti restino dopo la sincronizzazione e il ripristino.
+
+Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
+
+https://github.com/bitlap/iAssets/issues

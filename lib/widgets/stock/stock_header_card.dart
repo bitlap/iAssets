@@ -117,6 +117,8 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
                   onResetToday: widget.onResetToday,
                   onRemovePoint: widget.onRemovePoint,
                   totalProfit: widget.totalProfit,
+                  includeDividends: _includeDividends,
+                  currentHoldingProfit: _profit.amount(_includeDividends),
                   targetCurrency: widget.selectedCurrency,
                 ),
         ),

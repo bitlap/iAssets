@@ -1,0 +1,6 @@
+• Toggle dividends in Holding P&L. Check that every monthly range and All end at the amount shown above.
+• Check that Today stays unchanged and older values survive sync and backup restoration.
+
+Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
+
+https://github.com/bitlap/iAssets/issues

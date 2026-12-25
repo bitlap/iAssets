@@ -60,6 +60,10 @@ void main() {
       expect(curve.first.totalProfit, closeTo(demo.todayBaseline * 7, .001));
       final daily = await demo.loadDailyProfitHistory();
       expect(daily, hasLength(360));
+      expect(
+        daily.any((p) => p.holdingAmount(true) > p.holdingAmount(false)),
+        isTrue,
+      );
       final cny = await demo.loadDailyProfitHistory(targetCurrency: 'CNY');
       final days = await demo.portfolioDays();
       for (final index in [0, 180, 359]) {

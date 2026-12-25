@@ -1,0 +1,6 @@
+• Zapněte a vypněte dividendy. Porovnejte poslední bod měsíčních období i celé historie s výsledkem nahoře.
+• Ověřte, že dnešní hodnota zůstane stejná a starší hodnoty se po synchronizaci a obnovení zachovají.
+
+Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
+
+https://github.com/bitlap/iAssets/issues

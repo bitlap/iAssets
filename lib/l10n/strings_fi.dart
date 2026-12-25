@@ -307,7 +307,7 @@ const Map<String, String> stringsFi = {
   "assetTotalCost": "Markkina-arvo",
   "profitWithDividends": "Osingot mukana",
   "profitWithoutDividends": "Ilman osinkoja",
-  "holdingProfitScope": "Vain nykyisellä omistusjaksolla saadut netto-osingot lasketaan. Valinta muuttaa vain yläosan voittoa tai tappiota ja sen prosenttia.",
+  "holdingProfitScope": "Vain nykyisellä omistusjaksolla saadut netto-osingot lasketaan. Valinta koskee kaavion kaikkia muita ajanjaksoja paitsi tätä päivää.",
   "assetTotalProfit": "Omistusten voitto/tappio",
   "assetTotalDividends": "Osingot",
   "assetExchangeRate": "Valuuttakurssi",
@@ -970,7 +970,7 @@ const Map<String, String> stringsFi = {
       "Määrän on oltava yli 0 ja kustannuksen kelvollinen luku.",
   "positionAdjustmentStale": "Positio on muuttunut. Avaa lomake uudelleen.",
   "positionAdjustmentDeleteConfirm": "Korjauksen poistaminen laskee position uudelleen muista tiedoista. Poistetaanko?",
-  "positionPerformanceHint": "Position tulos käyttää korjattua kustannusta. Tuottokaaviot ja päivän tulos eivät sisällä positiokorjausten kirjanpidollisia muutoksia.",
+  "positionPerformanceHint": "Position tulos käyttää korjattua kustannusta.",
 
   // 收入日历与股票分析。
   "dashboardHeat": "Omistusten lämpökartta",
