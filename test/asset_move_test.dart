@@ -177,6 +177,8 @@ void main() {
         final cash = find.byKey(const ValueKey('asset_plain-cash'));
         expect(cash.hitTestable(), findsOneWidget);
         expect(find.byType(AppFormSheet), findsNothing);
+        await settleStorage(tester);
+        await tester.pumpWidget(const SizedBox.shrink());
       },
     );
   }
