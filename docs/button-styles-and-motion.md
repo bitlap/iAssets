@@ -34,7 +34,19 @@
 
 保存按钮为原文案和处理中状态同时预留空间，隐藏层不参与点击和无障碍朗读；状态切换不使按钮跳动。新的 `btnSaving`、`btnProcessing` 覆盖全部 31 种 App 语言，母语者人工审校仍待验证。
 
-手机沿用全宽底部弹窗。iPad 和 Android 平板的表单、操作菜单及弹出详情居中显示，最大宽度 560 点，左右各留至少 16 点。弹窗四角圆润，隐藏拖动柄，保留关闭入口和键盘避让。横竖屏和分屏随可用空间收窄，原有右侧分栏不变。原生截图位于本地忽略目录 `output/button-ui-review/`，未嵌入文档或纳入 Git；按下诊断帧中的触点十字来自自动化工具，应用本身不显示。
+## 平板弹窗
+
+手机沿用全宽底部弹窗。iPad 和 Android 平板的表单、操作菜单及弹出详情居中显示，最大宽度 560 点，左右各留至少 16 点。弹窗四角圆润，隐藏拖动柄，保留关闭入口和键盘避让。横竖屏和分屏随可用空间收窄，原有右侧分栏不变。
+
+| 场景 | iPad 竖屏 | Android 平板横屏 |
+| --- | --- | --- |
+| 资产分布 | [查看](images/ipad-air-13/zh-light-currency.webp) | [查看](images/android-beta/tablet/zh-light-currency.png) |
+| 添加定期存款 | [查看](screenshots/tablet/ipad-deposit.png) | [查看](screenshots/tablet/android-deposit.png) |
+| 今日涨跌 | [查看](screenshots/overview/pad-changes.png) | [查看](screenshots/tablet/android-changes.png) |
+
+## 早期控件验证
+
+早期按压诊断截图保存在本地忽略目录 `output/button-ui-review/`，触点十字来自自动化工具，应用内不显示。
 
 验证入口：`test/button_interactions_test.dart`、`test/confirmation_dialog_test.dart`、`test/ui_consistency_test.dart`、`test/profit_chart_test.dart` 及交易、分类、数字币和 Pro 回归。按钮交互首次发布见 [构建 36 记录](release-checks/2.3.0-36-testflight.md)，菜单及数字币标题修正见 [构建 37 记录](release-checks/2.3.0-37-testflight.md)。
 
