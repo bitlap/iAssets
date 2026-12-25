@@ -133,6 +133,54 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  for (final width in [390.0, 1024.0]) {
+    testWidgets(
+      'locates offscreen assets and opens only supported details $width',
+      (tester) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = Size(width, 700);
+        addTearDown(tester.view.reset);
+        final assets = [
+          CashAccount(id: 'plain-cash', name: 'Cash', balance: 10),
+          for (var i = 0; i < 24; i++)
+            TimeDeposit(
+              id: 'deposit-$i',
+              name: 'Deposit $i',
+              principal: 100,
+              durationMonths: 12,
+              annualRate: 2,
+              startDate: DateTime.now(),
+            ),
+        ];
+        await tester.runAsync(() => IcloudStorage.saveAssets(assets));
+        final key = GlobalKey<AssetsPageState>();
+        await tester.pumpWidget(
+          host(AssetsPage(key: key, stockTotalValue: 0, currency: 'USD')),
+        );
+        await settleStorage(tester);
+        final deposit = find.byKey(const ValueKey('asset_deposit-23'));
+        expect(deposit, findsNothing);
+        final first = key.currentState!.revealAsset('deposit-23');
+        await tester.pumpAndSettle();
+        await first;
+        final detail = tester.widget<AssetDetails>(find.byType(AssetDetails));
+        expect(detail.asset.id, 'deposit-23');
+        expect(detail.embedded, width >= 840);
+        expect(deposit, findsOneWidget);
+        detail.onClose();
+        await tester.pumpAndSettle();
+
+        final second = key.currentState!.revealAsset('plain-cash');
+        await tester.pumpAndSettle();
+        await second;
+        expect(find.byType(AssetDetails), findsNothing);
+        final cash = find.byKey(const ValueKey('asset_plain-cash'));
+        expect(cash.hitTestable(), findsOneWidget);
+        expect(find.byType(AppFormSheet), findsNothing);
+      },
+    );
+  }
+
   testWidgets('drag changes persisted type and target category style', (
     tester,
   ) async {

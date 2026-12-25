@@ -24,6 +24,7 @@ import '../../models/asset_movement.dart';
 
 import 'dart:async';
 
+import 'package:flutter/rendering.dart' show RenderSliverMultiBoxAdaptor;
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
@@ -124,6 +125,8 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       .map((type) => type.name)
       .toList();
   List<AssetFlatItem> _flatItems = [];
+  final _assetListKey = GlobalKey();
+  int _assetRevealRequest = 0;
 
   bool get _usesExchangeRates =>
       widget.stockUsesExchangeRates ||
@@ -783,17 +786,65 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
     ),
   );
 
-  Future<void> openDeposit(String id) async {
-    await _load(preserveExpansion: true);
-    if (!mounted) return;
-    final d = _assets
-        .whereType<TimeDeposit>()
-        .where((a) => a.id == id)
-        .firstOrNull;
-    if (d != null) {
-      _onEditTD(d);
-    } else {
+  Future<void> revealAsset(String id) async {
+    final request = ++_assetRevealRequest;
+    if (!_hasLoaded) await _load(preserveExpansion: true);
+    if (!mounted || request != _assetRevealRequest) return;
+    final asset = _assets.where((item) => item.id == id).firstOrNull;
+    if (asset == null) {
       CenterToast.error(context, L10n.t('analysisUnavailable'));
+      return;
+    }
+    setState(() {
+      _expandedCategories.add(asset.categoryKey);
+      _rebuildFlatItems();
+    });
+
+    // 懒加载列表只为可见内容构建卡片。先滚到目标附近，再精确对齐。
+    while (mounted && request == _assetRevealRequest) {
+      await WidgetsBinding.instance.endOfFrame;
+      if (!mounted || request != _assetRevealRequest) return;
+      final index = _flatItems.indexWhere(
+        (item) => item is AssetCardItem && item.asset.id == id,
+      );
+      final anchor = _assetListKey.currentContext;
+      if (index < 0 || anchor == null || !anchor.mounted) return;
+      final sliver = anchor.findRenderObject();
+      if (sliver is! RenderSliverMultiBoxAdaptor) return;
+      final scrollable = Scrollable.of(anchor, axis: Axis.vertical);
+      final position = scrollable.position;
+      final first = sliver.firstChild;
+      for (var child = first; child != null; child = sliver.childAfter(child)) {
+        if (sliver.indexOf(child) == index) {
+          await position.ensureVisible(child, alignment: .25);
+          await WidgetsBinding.instance.endOfFrame;
+          if (!mounted || !anchor.mounted || request != _assetRevealRequest) {
+            return;
+          }
+          final current = _assets.where((item) => item.id == id).firstOrNull;
+          if (current != null && AssetDetails.supports(current)) {
+            final wide =
+                anchor
+                    .findAncestorWidgetOfExactType<PortfolioPanes>()
+                    ?.history !=
+                null;
+            _openAssetDetails(current, wide);
+          }
+          return;
+        }
+      }
+      final offset = first == null
+          ? sliver.constraints.precedingScrollExtent
+          : position.pixels +
+                (index < sliver.indexOf(first) ? -1 : 1) *
+                    position.viewportDimension *
+                    .8;
+      final target = offset.clamp(
+        position.minScrollExtent,
+        position.maxScrollExtent,
+      );
+      if ((position.pixels - target).abs() < .5) return;
+      position.jumpTo(target);
     }
   }
 
@@ -1069,9 +1120,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                     assets: _assets,
                     stocks: widget.stocks,
                     onViewTab: widget.onViewTab,
-                    onViewAsset: (a) {
-                      if (mounted && _assets.contains(a)) _assetInfo(a).$3();
-                    },
+                    onViewAsset: (asset) => revealAsset(asset.id),
                     deposits: _assets.whereType<TimeDeposit>().toList(),
                     totalAssets: _totalAssets,
                     stockTotalValue: widget.stockTotalValue,
@@ -1136,6 +1185,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                   )
                 else
                   SliverReorderableList(
+                    key: _assetListKey,
                     itemCount: _flatItems.length,
                     onReorderItem: _onFlatReorder,
                     itemBuilder: (context, index) {

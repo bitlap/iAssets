@@ -825,8 +825,8 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                               onDeposit: (id) async {
                                 await _onTabChanged(3);
                                 await WidgetsBinding.instance.endOfFrame;
-                                if (mounted) {
-                                  await _assetKey.currentState?.openDeposit(id);
+                                if (mounted && _currentIndex == 3) {
+                                  await _assetKey.currentState?.revealAsset(id);
                                 }
                               },
                               service: _dividendService,
