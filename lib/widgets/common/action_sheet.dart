@@ -7,19 +7,42 @@ import 'app_colors.dart';
 import 'app_ui.dart';
 import 'form_sheet.dart';
 
-/// 统一底部入口，保留完整宽度，并给长文案和键盘留出空间。
+/// 手机保留底部手势。平板分屏时仍按所在显示器选择居中弹窗，
+/// 实际宽高受当前窗口约束，旋转和键盘弹出不会重建表单路由。
 Future<T?> showAppBottomSheet<T>({
   required BuildContext context,
   required WidgetBuilder builder,
-}) => showModalBottomSheet<T>(
-  context: context,
-  useRootNavigator: DemoScope.read(context) == null,
-  sheetAnimationStyle: appSheetAnimationStyle(context),
-  isScrollControlled: true,
-  useSafeArea: true,
-  backgroundColor: Colors.transparent,
-  builder: builder,
-);
+  bool? useRootNavigator,
+}) {
+  final root = useRootNavigator ?? DemoScope.read(context) == null;
+  final display = View.of(context).display;
+  if (MediaQuery.sizeOf(context).shortestSide >= 600 ||
+      display.size.shortestSide / display.devicePixelRatio >= 600) {
+    return showDialog<T>(
+      context: context,
+      useRootNavigator: root,
+      animationStyle: appSheetAnimationStyle(context),
+      builder: (context) => Center(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          child: SizedBox(
+            width: 560,
+            child: AppSheetDialog(child: Builder(builder: builder)),
+          ),
+        ),
+      ),
+    );
+  }
+  return showModalBottomSheet<T>(
+    context: context,
+    useRootNavigator: root,
+    sheetAnimationStyle: appSheetAnimationStyle(context),
+    isScrollControlled: true,
+    useSafeArea: true,
+    backgroundColor: Colors.transparent,
+    builder: builder,
+  );
+}
 
 AnimationStyle appSheetAnimationStyle(BuildContext context) =>
     MediaQuery.disableAnimationsOf(context)

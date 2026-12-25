@@ -1,3 +1,4 @@
+import 'package:assets/widgets/common/form_sheet.dart';
 import 'package:assets/widgets/stock/trade_entry_sheet.dart';
 import 'package:assets/widgets/stock/search_stock_dialog.dart';
 import 'package:assets/widgets/records/records_dialog.dart';
@@ -28,10 +29,11 @@ void main() {
   tearDown(() => L10n.applyLanguage(L10n.langZh));
 
   for (final brightness in Brightness.values) {
-    testWidgets('bottom sheets fill the window and resize in $brightness', (
+    testWidgets('tablet dialogs center and resize in $brightness', (
       tester,
     ) async {
       tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.display.resetSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetViewInsets);
@@ -120,6 +122,7 @@ void main() {
         'exchange': (context) => showAddExchangeSheet(context, store),
       };
       for (final entry in sheets.entries) {
+        tester.view.display.size = const Size(768, 1024);
         tester.view.physicalSize = const Size(768, 1024);
         await tester.pumpWidget(
           MaterialApp(
@@ -155,20 +158,19 @@ void main() {
         ]) {
           tester.view.physicalSize = size;
           await tester.pumpAndSettle();
-          final sheet = find
-              .descendant(
-                of: find.byType(BottomSheet),
-                matching: find.byType(Material),
-              )
-              .first;
-          final rect = tester.getRect(sheet);
-          expect(rect.left, closeTo(0, .01), reason: '${entry.key}: $size');
+          expect(find.byType(BottomSheet), findsNothing);
+          final rect = tester.getRect(find.byType(AppSheetDialog));
+          expect(
+            (rect.center - size.center(Offset.zero)).distance,
+            lessThan(.01),
+            reason: entry.key,
+          );
           expect(
             rect.width,
-            closeTo(size.width, .01),
-            reason: '${entry.key}: $size',
+            (size.width - 32).clamp(0, 560),
+            reason: entry.key,
           );
-          expect(rect.bottom, closeTo(size.height, .01));
+          expect(rect.height, lessThan(size.height), reason: entry.key);
           expect(tester.takeException(), isNull, reason: entry.key);
         }
         if (entry.key == 'cash form' ||
@@ -177,12 +179,12 @@ void main() {
           tester.view.physicalSize = const Size(390, 1100);
           await tester.pumpAndSettle();
           final originalHeight = tester
-              .getSize(find.byType(BottomSheet))
+              .getSize(find.byType(AppSheetDialog))
               .height;
           tester.view.physicalSize = const Size(390, 1500);
           await tester.pumpAndSettle();
           expect(
-            tester.getSize(find.byType(BottomSheet)).height,
+            tester.getSize(find.byType(AppSheetDialog)).height,
             closeTo(originalHeight, .01),
             reason: entry.key,
           );

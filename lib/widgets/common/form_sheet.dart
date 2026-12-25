@@ -317,7 +317,16 @@ BoxConstraints appSheetConstraints(BuildContext context) {
   );
 }
 
-/// 股票与账户表单共用的底部弹窗，处理键盘、安全区域与固定标题。
+/// Only sheets presented by the tablet dialog route use four rounded corners.
+class AppSheetDialog extends InheritedWidget {
+  const AppSheetDialog({super.key, required super.child});
+  static bool of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<AppSheetDialog>() != null;
+  @override
+  bool updateShouldNotify(AppSheetDialog oldWidget) => false;
+}
+
+/// 手机底部表单和平板居中弹窗共用固定标题、键盘避让和滚动区域。
 class AppFormSheet extends StatelessWidget {
   static const heightFactor = .9;
 
@@ -351,7 +360,9 @@ class AppFormSheet extends StatelessWidget {
       child: AppGlass(
         panel: true,
         tint: backgroundColor,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+        borderRadius: AppSheetDialog.of(context)
+            ? BorderRadius.circular(28)
+            : const BorderRadius.vertical(top: Radius.circular(28)),
         child: Material(
           type: MaterialType.transparency,
           child: SafeArea(
@@ -380,7 +391,7 @@ class AppFormSheet extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (!compact) ...[
+          if (!compact && !AppSheetDialog.of(context)) ...[
             Container(
               width: 36,
               height: 4,

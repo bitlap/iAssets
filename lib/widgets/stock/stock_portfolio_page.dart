@@ -1589,12 +1589,9 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       return;
     }
     final records = _operationRecords[stock.positionKey] ?? [];
-    showModalBottomSheet(
+    showAppBottomSheet(
       context: context,
-      sheetAnimationStyle: appSheetAnimationStyle(context),
-      isScrollControlled: true,
-      useSafeArea: true,
-      backgroundColor: Colors.transparent,
+      useRootNavigator: false,
       builder: (_) => EditStockDialog(
         stock: stock,
         onSave: _onEditStock,
@@ -1722,12 +1719,9 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     if (!_canAddStock()) return;
     collapseExpandedStock();
 
-    showModalBottomSheet(
+    showAppBottomSheet(
       context: context,
-      sheetAnimationStyle: appSheetAnimationStyle(context),
-      isScrollControlled: true,
-      useSafeArea: true,
-      backgroundColor: Colors.transparent,
+      useRootNavigator: false,
       builder: (_) => SearchStockDialog(
         holdings: stocks,
         canAddStock: _canAddStock,

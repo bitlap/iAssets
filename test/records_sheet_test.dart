@@ -142,6 +142,8 @@ void main() {
   for (final brightness in Brightness.values) {
     testWidgets('独立记录列表在全部语言、小屏大字体下等高且可滚动：$brightness', (tester) async {
       tester.view.physicalSize = const Size(320, 568);
+      tester.view.display.size = tester.view.physicalSize;
+      addTearDown(tester.view.display.resetSize);
       tester.view.devicePixelRatio = 1;
       tester.platformDispatcher.textScaleFactorTestValue = 1.5;
       final previous = AppColors.isDark ? Brightness.dark : Brightness.light;
@@ -231,6 +233,8 @@ void main() {
       AppColors.applyBrightness(brightness);
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = const Size(520, 840);
+      tester.view.display.size = tester.view.physicalSize;
+      addTearDown(tester.view.display.resetSize);
       addTearDown(tester.view.reset);
       final tradeRow = trade(fee: 1.23);
       final payout = dividend();
@@ -316,6 +320,8 @@ void main() {
 
     testWidgets('记录卡片可见间距为4点，操作与股息等高：$brightness', (tester) async {
       tester.view.physicalSize = const Size(390, 1600);
+      tester.view.display.size = tester.view.physicalSize;
+      addTearDown(tester.view.display.resetSize);
       tester.view.devicePixelRatio = 1;
       AppColors.applyBrightness(brightness);
       L10n.applyLanguage('zh');
@@ -382,6 +388,8 @@ void main() {
 
     testWidgets('独立空记录按内容展开，全部语言无多余空白：$brightness', (tester) async {
       tester.view.physicalSize = const Size(390, 844);
+      tester.view.display.size = tester.view.physicalSize;
+      addTearDown(tester.view.display.resetSize);
       tester.view.devicePixelRatio = 1;
       final previous = AppColors.isDark ? Brightness.dark : Brightness.light;
       AppColors.applyBrightness(brightness);
@@ -426,6 +434,8 @@ void main() {
         await tester.pumpAndSettle();
       }
       tester.view.physicalSize = const Size(320, 568);
+      tester.view.display.size = tester.view.physicalSize;
+      addTearDown(tester.view.display.resetSize);
       tester.platformDispatcher.textScaleFactorTestValue = 1.5;
       for (final language in L10n.languages.keys) {
         L10n.applyLanguage(language);
@@ -462,6 +472,8 @@ void main() {
 
     testWidgets('记录菜单与操作共用选项，选择后关闭菜单并进入独立列表：$brightness', (tester) async {
       tester.view.physicalSize = const Size(320, 700);
+      tester.view.display.size = tester.view.physicalSize;
+      addTearDown(tester.view.display.resetSize);
       tester.view.devicePixelRatio = 1;
       tester.platformDispatcher.textScaleFactorTestValue = 2;
       AppColors.applyBrightness(brightness);
@@ -538,6 +550,8 @@ void main() {
     testWidgets('${action.name} 交易卡片不打开弹窗或左滑删除，手续费随金额隐藏', (tester) async {
       L10n.applyLanguage('zh');
       tester.view.physicalSize = const Size(390, 1100);
+      tester.view.display.size = tester.view.physicalSize;
+      addTearDown(tester.view.display.resetSize);
       tester.view.devicePixelRatio = 1;
       addTearDown(() {
         tester.view.resetPhysicalSize();

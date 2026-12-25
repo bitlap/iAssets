@@ -177,7 +177,7 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
       ),
-      // 底部弹窗使用当前窗口的可用宽度，包括 iPad 横屏和分屏。
+      // 手机底部弹窗铺满可用宽度，平板走居中弹窗路由。
       bottomSheetTheme: const BottomSheetThemeData(
         constraints: BoxConstraints(maxWidth: double.infinity),
       ),

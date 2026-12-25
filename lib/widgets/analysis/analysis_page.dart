@@ -2486,10 +2486,9 @@ class AnalysisPageState extends State<AnalysisPage>
     AnnualIncome stats,
     String? through,
     bool error,
-  ) => showModalBottomSheet<void>(
+  ) => showAppBottomSheet<void>(
     context: context,
-    isScrollControlled: true,
-    backgroundColor: Colors.transparent,
+    useRootNavigator: false,
     builder: (context) => AppFormSheet(
       title: L10n.t('incomeHistory'),
       subtitle: through,

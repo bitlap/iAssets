@@ -25,6 +25,8 @@ void main() {
   Future<void> open(WidgetTester tester, WidgetBuilder builder) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(390, 1400);
+    tester.view.display.size = tester.view.physicalSize;
+    addTearDown(tester.view.display.resetSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetViewInsets);
@@ -70,6 +72,8 @@ void main() {
         closeTo(AppFormSpacing.bodyBottom + AppFormSpacing.action + 1, .01),
       );
       tester.view.physicalSize = const Size(390, 1800);
+      tester.view.display.size = tester.view.physicalSize;
+      addTearDown(tester.view.display.resetSize);
       await tester.pumpAndSettle();
       expect(
         tester.getSize(find.byType(BottomSheet)).height,

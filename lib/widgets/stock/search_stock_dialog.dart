@@ -263,12 +263,9 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
 
     // 弹出输入价格和股数的弹窗
     if (!mounted) return;
-    await showModalBottomSheet<void>(
+    await showAppBottomSheet<void>(
       context: context,
-      sheetAnimationStyle: appSheetAnimationStyle(context),
-      isScrollControlled: true,
-      useSafeArea: true,
-      backgroundColor: Colors.transparent,
+      useRootNavigator: false,
       builder: (sheetContext) => _AddStockConfirmDialog(
         holdings: widget.holdings,
         onOpen: (price, shares, fee, currency, account, executedAt) async {
