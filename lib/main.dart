@@ -255,6 +255,19 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   int _widgetSnapshotGeneration = 0;
   bool _foreground = true;
   final PageController _pageController = PageController(initialPage: 1);
+  double _previousPage = 1;
+
+  // 从股票拖回分析时，在分析首帧露出前定位总览。
+  void _prepareAnalysisOnSwipe() {
+    final page = _pageController.page;
+    if (page == null) return;
+    final fromStocks = _previousPage >= 1 && page < 1;
+    _previousPage = page;
+    if (fromStocks && !_isTabAnimating && _currentIndex == 1) {
+      _analysisKey.currentState?.showOverview();
+    }
+  }
+
   String _selectedCurrency = AppConfig.defaultCurrency;
   double _stockTotalValue = 0;
   DateTime? _analysisUpdatedAt;
@@ -262,6 +275,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
+    _pageController.addListener(_prepareAnalysisOnSwipe);
     _crypto.addListener(_refreshHeader);
     ExchangeRateService().addListener(_refreshHeader);
     unawaited(
@@ -767,6 +781,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                       children: [
                         PageView(
                           key: const ValueKey('app-pages'),
+                          reverse: true,
                           controller: _pageController,
                           onPageChanged: (i) {
                             _syncStockTotalValue();
@@ -938,7 +953,11 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       StockConfig.tabAsset,
       AppConfig.btnAdd,
     ],
-    onSelected: _onTabChanged,
+    onSelected: (index) {
+      // 仅重置底部导航入口，提醒和操作引导仍能直达收入日历。
+      if (index == 0) _analysisKey.currentState?.showOverview();
+      unawaited(_onTabChanged(index));
+    },
     onAdd: _onAddTap,
   );
 }

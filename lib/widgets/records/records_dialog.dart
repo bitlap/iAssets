@@ -22,7 +22,7 @@ enum StockRecordKind {
       this == operations ? StockConfig.recordsOpTab : L10n.t('dividendRecords');
 }
 
-/// 和「操作」共用选项样式，先关闭选择菜单，再进入独立记录列表。
+/// 和「更多」共用选项样式，先关闭选择菜单，再进入独立记录列表。
 class StockRecordsMenu extends StatelessWidget {
   final bool anchored;
   final StockModel stock;
@@ -43,6 +43,7 @@ class StockRecordsMenu extends StatelessWidget {
       children: [
         for (final kind in StockRecordKind.values)
           AppSheetAction(
+            compact: anchored,
             icon: kind == StockRecordKind.operations
                 ? Icons.list_alt
                 : Icons.monetization_on_outlined,

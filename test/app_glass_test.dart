@@ -77,34 +77,76 @@ void main() {
     expect(find.text("23.45"), findsOneWidget);
   });
 
-  testWidgets('滚动过渡仅在被裁切的边缘显示，减少透明度时关闭滤镜', (tester) async {
+  testWidgets('裁切处只渐隐正文，不给浮窗空白区域叠加阴影', (tester) async {
     final controller = ScrollController();
+    final key = GlobalKey();
     addTearDown(controller.dispose);
     addTearDown(() => AppGlass.reduceTransparency.value = false);
     await tester.pumpWidget(
       MaterialApp(
         home: Center(
-          child: SizedBox(
-            height: 120,
-            child: ScrollEdges(
-              footer: true,
-              child: SingleChildScrollView(
-                controller: controller,
-                child: const SizedBox(height: 500, width: 200),
+          child: RepaintBoundary(
+            key: key,
+            child: ColoredBox(
+              color: const Color(0xFF303040),
+              child: SizedBox(
+                width: 200,
+                height: 120,
+                child: ScrollEdges(
+                  footer: true,
+                  child: SingleChildScrollView(
+                    controller: controller,
+                    child: const Padding(
+                      padding: EdgeInsets.only(left: 80),
+                      child: ColoredBox(
+                        color: Colors.white,
+                        child: SizedBox(height: 500, width: 120),
+                      ),
+                    ),
+                  ),
+                ),
               ),
             ),
           ),
         ),
       ),
     );
-    await tester.pumpAndSettle();
-    expect(find.byType(BackdropFilter), findsOneWidget);
+    Future<void> checkEdges({required bool top, required bool bottom}) async {
+      await tester.pumpAndSettle();
+      final values = await tester.runAsync(() async {
+        final boundary =
+            key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+        final image = await boundary.toImage();
+        final bytes = (await image.toByteData(
+          format: ui.ImageByteFormat.rawRgba,
+        ))!;
+        int red(int x, int y) => bytes.getUint8((y * image.width + x) * 4);
+        final result = [
+          red(20, 2),
+          red(20, 117),
+          red(120, 2),
+          red(120, 117),
+          red(120, 60),
+        ];
+        image.dispose();
+        return result;
+      });
+      expect(values, [
+        48,
+        48,
+        top ? inExclusiveRange(48, 255) : 255,
+        bottom ? inExclusiveRange(48, 255) : 255,
+        255,
+      ]);
+    }
+
+    await checkEdges(top: false, bottom: true);
+    controller.jumpTo(380);
+    await checkEdges(top: true, bottom: false);
     controller.jumpTo(100);
-    await tester.pumpAndSettle();
-    expect(find.byType(BackdropFilter), findsNWidgets(2));
+    await checkEdges(top: true, bottom: true);
     AppGlass.reduceTransparency.value = true;
-    await tester.pump();
-    expect(find.byType(BackdropFilter), findsNothing);
+    await checkEdges(top: false, bottom: false);
     expect(controller.position.maxScrollExtent, 380);
     expect(controller.offset, 100);
   });

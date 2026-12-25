@@ -1395,7 +1395,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     showAnchoredPanel<void>(
       context: anchor,
       withinPane: true,
-      constraints: const BoxConstraints.tightFor(width: 280),
+      constraints: const BoxConstraints(maxWidth: 280),
       child: StockRecordsMenu(
         anchored: true,
         stock: stock,
@@ -1460,7 +1460,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     showAnchoredPanel<void>(
       context: anchor,
       withinPane: true,
-      constraints: const BoxConstraints.tightFor(width: 280),
+      constraints: const BoxConstraints(maxWidth: 280),
       child: MoreOptionsDialog(
         anchored: true,
         stock: stock,

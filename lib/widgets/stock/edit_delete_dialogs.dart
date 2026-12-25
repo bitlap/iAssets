@@ -135,7 +135,7 @@ Future<bool> confirmStockDeletion(
   );
 }
 
-/// 股票操作菜单，与记录菜单共用底部弹窗及选项组件。
+/// 股票操作菜单，与记录菜单共用浮窗及选项组件。
 class MoreOptionsDialog extends StatelessWidget {
   final bool anchored;
   final StockModel stock;
@@ -166,17 +166,20 @@ class MoreOptionsDialog extends StatelessWidget {
       child: AppOptionList(
         children: [
           AppSheetAction(
+            compact: anchored,
             icon: Icons.account_balance_outlined,
             title: L10n.t('opChangeAssignedAccount'),
             onTap: () => select(onChangeAccount),
           ),
           if (onAdjust != null)
             AppSheetAction(
+              compact: anchored,
               icon: Icons.tune,
               title: L10n.t('opAdjustPosition'),
               onTap: () => select(onAdjust!),
             ),
           AppSheetAction(
+            compact: anchored,
             icon: Icons.delete_outline,
             title: StockConfig.opDeleteStock,
             destructive: true,

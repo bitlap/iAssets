@@ -41,7 +41,6 @@ class _AnalysisPagerState extends State<AnalysisPager> {
   final _strip = ScrollController(keepScrollOffset: false);
   (double, double, double)? _lastReveal;
   Drag? _drag;
-  bool _mirrorDrag = false;
   DragStartDetails? _start;
   PageController get _pages => widget.controller;
 
@@ -60,35 +59,14 @@ class _AnalysisPagerState extends State<AnalysisPager> {
       final outer = Scrollable.maybeOf(context, axis: Axis.horizontal);
       final canLeave = forward && inner.extentAfter == 0 && outer != null;
       final target = canLeave ? outer.position : inner;
-      // 分析页跟随选中块方向，末页交给主导航时转换到外层滚动轴。
-      _mirrorDrag = target.axisDirection != inner.axisDirection;
       _drag = target.drag(start, () => _drag = null);
     }
-    _drag?.update(
-      _mirrorDrag
-          ? DragUpdateDetails(
-              sourceTimeStamp: details.sourceTimeStamp,
-              delta: -details.delta,
-              primaryDelta: -details.delta.dx,
-              globalPosition: details.globalPosition,
-              localPosition: details.localPosition,
-            )
-          : details,
-    );
+    _drag?.update(details);
   }
 
   void _end(DragEndDetails details) {
     _start = null;
-    _drag?.end(
-      _mirrorDrag
-          ? DragEndDetails(
-              velocity: -details.velocity,
-              primaryVelocity: -details.velocity.pixelsPerSecond.dx,
-              globalPosition: details.globalPosition,
-              localPosition: details.localPosition,
-            )
-          : details,
-    );
+    _drag?.end(details);
     _drag = null;
   }
 

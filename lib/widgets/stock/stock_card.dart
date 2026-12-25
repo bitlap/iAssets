@@ -50,10 +50,24 @@ class StockCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final actions = companyActions.isNotEmpty
+        ? companyActions
+        : [
+            if (corporateAction != null && onCorporateActionTap != null)
+              CompanyActionItem.forSplit(
+                corporateAction!,
+                onCorporateActionTap!,
+              ),
+          ];
+    final actionBottomGap = actions.length > 1
+        ? CompanyActionCarousel.dotOuterGap
+        : AppLayout.listItemGap;
     return AnimatedContainer(
       duration: AppButtonStyle.duration(context, 200),
       margin: const EdgeInsets.symmetric(horizontal: 16),
-      padding: AppLayout.listCardPadding,
+      padding: actions.isNotEmpty && !isExpanded
+          ? AppLayout.listCardPadding.copyWith(bottom: actionBottomGap)
+          : AppLayout.listCardPadding,
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
@@ -136,22 +150,11 @@ class StockCard extends StatelessWidget {
             key: ValueKey(
               'company-actions/${stock.marketType}/${stock.positionKey}/${stock.secid}',
             ),
-            items: companyActions.isNotEmpty
-                ? companyActions
-                : [
-                    if (corporateAction != null && onCorporateActionTap != null)
-                      CompanyActionItem.forSplit(
-                        corporateAction!,
-                        onCorporateActionTap!,
-                      ),
-                  ],
+            items: actions,
           ),
           if (isExpanded) ...[
-            // 多条公告的分页圆点自带点击留白。
             SizedBox(
-              height: companyActions.length > 1
-                  ? AppLayout.listItemGap
-                  : AppLayout.sectionGap,
+              height: actions.isEmpty ? AppLayout.sectionGap : actionBottomGap,
             ),
             StockDetails(
               onAdd: onAdd,

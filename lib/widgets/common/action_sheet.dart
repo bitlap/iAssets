@@ -79,20 +79,15 @@ class AppActionSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => anchored
-      ? SingleChildScrollView(
-          primary: false,
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (subtitle != null)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(4, 8, 4, 4),
-                  child: Text(subtitle!, style: TextStyles.body13Grey),
-                ),
-              child,
-            ],
+      ? Semantics(
+          // 菜单由股票卡片直接展开，读屏仍能区分同一股票的不同账户。
+          label: subtitle,
+          child: IntrinsicWidth(
+            child: SingleChildScrollView(
+              primary: false,
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: child,
+            ),
           ),
         )
       : AppFormSheet(
@@ -136,6 +131,7 @@ class AppSheetAction extends StatelessWidget {
   final VoidCallback? onTap;
   final Color? iconColor;
   final bool destructive;
+  final bool compact;
   final Widget? accessory;
   const AppSheetAction({
     super.key,
@@ -145,6 +141,7 @@ class AppSheetAction extends StatelessWidget {
     this.onTap,
     this.iconColor,
     this.destructive = false,
+    this.compact = false,
     this.accessory,
   });
 
@@ -158,23 +155,45 @@ class AppSheetAction extends StatelessWidget {
       color: AppColors.textSecondary,
       size: 18,
     );
+    final leading = Container(
+      width: compact ? 32 : 38,
+      height: compact ? 32 : 38,
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: AppColors.isDark ? .16 : .08),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Icon(icon, color: color, size: 20),
+    );
+    final label = Text(
+      title,
+      style: TextStyles.bodyRegular.copyWith(
+        color: destructive ? AppColors.danger : AppColors.textPrimary,
+      ),
+    );
+    if (compact) {
+      return InkWell(
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            minHeight: kMinInteractiveDimension,
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            child: Row(
+              spacing: 8,
+              children: [
+                leading,
+                Expanded(child: label),
+                arrow,
+              ],
+            ),
+          ),
+        ),
+      );
+    }
     return appOptionTile(
-      contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-      leading: Container(
-        width: 38,
-        height: 38,
-        decoration: BoxDecoration(
-          color: color.withValues(alpha: AppColors.isDark ? .16 : .08),
-          borderRadius: BorderRadius.circular(10),
-        ),
-        child: Icon(icon, color: color, size: 20),
-      ),
-      title: Text(
-        title,
-        style: TextStyles.bodyRegular.copyWith(
-          color: destructive ? AppColors.danger : AppColors.textPrimary,
-        ),
-      ),
+      leading: leading,
+      title: label,
       subtitle: subtitle == null
           ? null
           : Text(subtitle!, style: TextStyles.body13Grey),

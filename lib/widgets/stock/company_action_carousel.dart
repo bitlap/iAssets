@@ -12,6 +12,10 @@ export 'company_action_notice.dart' show CompanyActionItem;
 
 /// One stable-height slot per stock. Only gestures change pages; never auto-plays.
 class CompanyActionCarousel extends StatefulWidget {
+  // 圆点触控区的上下内边距已占用部分视觉间距。
+  static const _dotPadding = 6.0;
+  static const dotOuterGap = AppLayout.sectionGap - _dotPadding;
+
   final List<CompanyActionItem> items;
   const CompanyActionCarousel({super.key, required this.items});
   @override
@@ -180,7 +184,9 @@ class _CompanyActionCarouselState extends State<CompanyActionCarousel> {
               ),
               if (widget.items.length > 1)
                 Padding(
-                  padding: const EdgeInsets.only(top: 4),
+                  padding: const EdgeInsets.only(
+                    top: CompanyActionCarousel.dotOuterGap,
+                  ),
                   child: Wrap(
                     alignment: WrapAlignment.center,
                     spacing: 2,
@@ -209,7 +215,9 @@ class _CompanyActionCarouselState extends State<CompanyActionCarousel> {
                             },
                             behavior: HitTestBehavior.opaque,
                             child: Padding(
-                              padding: const EdgeInsets.all(6),
+                              padding: const EdgeInsets.all(
+                                CompanyActionCarousel._dotPadding,
+                              ),
                               child: AnimatedContainer(
                                 duration: AppButtonStyle.duration(context),
                                 width: 6,

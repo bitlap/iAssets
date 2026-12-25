@@ -311,6 +311,12 @@ class AnalysisPageState extends State<AnalysisPage>
   );
   int _termGeneration = 0;
   IncomeSource _source = IncomeSource.all;
+  void showOverview() {
+    if (widget.dashboard != null && _pages.hasClients && _pages.page != 0) {
+      _pages.jumpToPage(0);
+    }
+  }
+
   void showCalendar() => setState(() {
     if (_pages.hasClients) _pages.jumpToPage(_offset);
     _source = IncomeSource.all;

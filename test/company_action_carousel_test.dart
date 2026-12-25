@@ -4,13 +4,17 @@ import 'package:assets/models/stock_model.dart';
 import 'package:assets/services/privacy_service.dart';
 import 'package:assets/widgets/dividend/dividend_amount_comparison.dart';
 import 'package:assets/utils/dividend_analysis.dart';
+import 'package:assets/widgets/common/app_borders.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/company_action_form.dart';
 import 'package:assets/widgets/dividend/dividend_announcement_sheet.dart';
 import 'package:assets/widgets/stock/company_action_carousel.dart';
+import 'package:assets/widgets/stock/company_action_notice.dart'
+    show CompanyActionNotice;
 import 'package:assets/widgets/stock/corporate_action_sheet.dart';
 import 'package:assets/widgets/stock/stock_card.dart';
+import 'package:assets/widgets/stock/stock_columns.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -601,21 +605,41 @@ void main() {
         MaterialApp(
           theme: AppTheme.data(Brightness.light),
           home: Scaffold(
-            body: StockCard(
-              stock: stock(),
-              isExpanded: expanded,
-              onExpandTap: () => expands++,
-              onRecordTap: (_) {},
-              onAdd: () {},
-              onReduce: () {},
-              onDividend: () {},
-              onMoreTap: (_) {},
-              companyActions: items,
+            body: SingleChildScrollView(
+              child: StockCard(
+                stock: stock(),
+                isExpanded: expanded,
+                onExpandTap: () => expands++,
+                onRecordTap: (_) {},
+                onAdd: () {},
+                onReduce: () {},
+                onDividend: () {},
+                onMoreTap: (_) {},
+                companyActions: items,
+              ),
             ),
           ),
         ),
       );
       await show([a, b]);
+      Rect firstDot() => tester.getRect(
+        find.descendant(
+          of: find.byWidgetPredicate(
+            (w) => w is Semantics && w.properties.value == '1/2',
+          ),
+          matching: find.byType(AnimatedContainer),
+        ),
+      );
+      expect(
+        firstDot().top - tester.getBottomLeft(find.byType(PageView)).dy,
+        8,
+      );
+      expect(
+        tester.getBottomLeft(find.byType(StockCard)).dy -
+            AppBorders.width -
+            firstDot().bottom,
+        8,
+      );
       final height = tester.getSize(find.byType(StockCard)).height;
       expect(find.byType(PageView), findsOneWidget);
       await tester.drag(find.byType(PageView), const Offset(-600, 0));
@@ -639,6 +663,17 @@ void main() {
       await show([b]);
       await tester.pumpAndSettle();
       expect(find.byType(AnimatedContainer), findsOneWidget);
+      final singleNotice = tester.getRect(find.byType(CompanyActionNotice));
+      expect(
+        singleNotice.top - tester.getBottomLeft(find.byType(StockColumns)).dy,
+        4,
+      );
+      expect(
+        tester.getBottomLeft(find.byType(StockCard)).dy -
+            AppBorders.width -
+            singleNotice.bottom,
+        4,
+      );
       await show([]);
       await tester.pumpAndSettle();
       expect(find.byType(PageView), findsNothing);
@@ -653,7 +688,10 @@ void main() {
             .getBottomLeft(find.byType(CompanyActionCarousel))
             .dy;
         final top = tester.getTopLeft(find.byType(StockDetails)).dy;
-        expect(top - bottom, items.length > 1 ? 4 : 8);
+        expect(
+          top - (items.length > 1 ? firstDot().bottom : bottom),
+          items.length == 1 ? 4 : 8,
+        );
       }
     },
   );

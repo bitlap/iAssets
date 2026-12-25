@@ -63,6 +63,7 @@ void main() {
                 width: 280,
                 child: PageView(
                   controller: outer,
+                  reverse: true,
                   children: [
                     AnalysisPager(
                       controller: inner,
@@ -138,6 +139,7 @@ void main() {
             child: Scaffold(
               body: PageView(
                 controller: outer,
+                reverse: true,
                 children: [
                   AnalysisPager(
                     controller: inner,
