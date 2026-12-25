@@ -32,6 +32,7 @@ import '../../services/app_review.dart';
 import '../common/sliver_empty_state.dart';
 import '../common/floating_bottom_bar.dart';
 import '../common/action_sheet.dart';
+import '../common/app_popup_menu.dart';
 
 import 'dart:async';
 
@@ -477,6 +478,8 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   int _manualRefreshes = 0;
   bool get _manualRefreshing => _manualRefreshes > 0;
   DateTime? _lastFullQuoteRequest;
+  bool _quoteTimedOut = false;
+  bool get quoteTimedOut => _quoteTimedOut;
   bool _usingEnglishNames = usesEnglishStockNames;
   bool _backfillAfterLoad = false;
 
@@ -507,6 +510,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   // 汇总采用现有行情中最早的请求时间，避免部分刷新掩盖旧行情。
   DateTime? get _lastRefreshTime {
     if (_demo != null) return _demo.now;
+    if (_quoteRefreshFailed) return null;
     final times =
         stocks
             .where((stock) => !stock.isCustom)
@@ -844,7 +848,10 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       if (complete) {
         CenterToast.success(context, L10n.t('operationCompleted'));
       } else {
-        CenterToast.warning(context, L10n.t('analysisUnavailable'));
+        CenterToast.warning(
+          context,
+          L10n.t(_quoteTimedOut ? 'operationTimeout' : 'analysisUnavailable'),
+        );
       }
     } catch (error) {
       if (mounted) CenterToast.failure(context, error);
@@ -923,11 +930,15 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     widget.onHeaderChanged?.call();
     if (ready && publishOverview) widget.onFreshValuation?.call();
     if (_scrollController.hasClients) {
-      _scrollController.animateTo(
-        0,
-        duration: const Duration(milliseconds: 200),
-        curve: Curves.easeOut,
-      );
+      if (MediaQuery.disableAnimationsOf(context)) {
+        _scrollController.jumpTo(0);
+      } else {
+        _scrollController.animateTo(
+          0,
+          duration: const Duration(milliseconds: 200),
+          curve: Curves.easeOut,
+        );
+      }
     }
     return ready;
   }
@@ -954,17 +965,30 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                 startedAt.difference(lastFullRequest) >=
                     const Duration(minutes: AppConfig.quoteCacheTTLMin)));
     if (fetchFullBatch && hasListedHoldings) _lastFullQuoteRequest = startedAt;
-    var ready = false;
+    var batch = QuoteBatch.incomplete;
+    var timedOut = false;
     final updated = await StockDataManager.fetchQuotesAndSave(
       _quoteService,
       original,
       _operationRecords,
       _dividendRecords,
       forceQuotes: fetchFullBatch,
-      onSampleReady: (value) => ready = value,
+      onTimeout: (secid) {
+        if (original.any(
+          (s) => s.shares > 0 && !s.isCustom && s.secid == secid,
+        )) {
+          timedOut = true;
+        }
+      },
+      onBatch: (value) => batch = value,
       isCurrent: () => isCurrent() && identical(stocks, original),
     );
     if (!isCurrent() || !identical(stocks, original)) return false;
+    var ready = batch == QuoteBatch.fresh;
+    _quoteRefreshFailed = batch == QuoteBatch.incomplete;
+    _quoteTimedOut = _quoteRefreshFailed && timedOut;
+    // 下轮重取整批，避免复用失败批次中个别成功的报价。
+    if (_quoteRefreshFailed) _lastFullQuoteRequest = null;
     setState(() => stocks = updated);
     // 公司行动查询与行情并行；查询完成后再采样，避免一直错过今日基线。
     await _corporateLoad;
@@ -1049,6 +1073,8 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         ExchangeRateService.requiresExchangeRate(s.currency, selectedCurrency),
   );
   double get totalAssets => _assetSummary.totalAssets;
+  bool _quoteRefreshFailed = false;
+  bool get quoteRefreshFailed => _quoteRefreshFailed;
   bool get isLoaded => _stocksLoaded;
   bool? get portfolioReady =>
       _stocksLoaded || _initialLoadFailed ? _stocksLoaded : null;
@@ -1361,14 +1387,17 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     }
   }
 
-  void _showRecordsDialog(StockModel stock) {
+  void _showRecordsDialog(StockModel stock, BuildContext anchor) {
     if (_demo == null && stock.isCustom && !ProService.instance.isPro) {
       unawaited(showProPage(context, reason: ProReason.customStock));
       return;
     }
-    showAppBottomSheet<void>(
-      context: context,
-      builder: (_) => StockRecordsMenu(
+    showAnchoredPanel<void>(
+      context: anchor,
+      withinPane: true,
+      constraints: const BoxConstraints(maxWidth: 280),
+      child: StockRecordsMenu(
+        anchored: true,
         stock: stock,
         onSelect: (kind) => _showRecordList(stock, kind),
       ),
@@ -1423,19 +1452,19 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     );
   }
 
-  void _showMoreOptions(StockModel stock) {
+  void _showMoreOptions(StockModel stock, BuildContext anchor) {
     if (_demo == null && stock.isCustom && !ProService.instance.isPro) {
       unawaited(showProPage(context, reason: ProReason.customStock));
       return;
     }
-    showAppBottomSheet<void>(
-      context: context,
-      builder: (_) => MoreOptionsDialog(
+    showAnchoredPanel<void>(
+      context: anchor,
+      withinPane: true,
+      constraints: const BoxConstraints(maxWidth: 280),
+      child: MoreOptionsDialog(
+        anchored: true,
         stock: stock,
-        onAdd: () => _showEditDialog(stock, isAdd: true),
-        onReduce: () => _showEditDialog(stock, isAdd: false),
         onDelete: () => _showDeleteDialog(stock),
-        onDividend: () => _showDividendDialog(stock),
         onChangeAccount: () => _changeSecuritiesAccount(stock),
         onAdjust: () => _showPositionAdjustment(stock),
       ),
@@ -1951,6 +1980,25 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                   holdingDividends: summary.holdingDividends,
                   totalSellAmount: summary.totalSellAmount,
                 ),
+                if (_quoteRefreshFailed && _refreshInFlight == null)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      16,
+                      AppLayout.sectionGap,
+                      16,
+                      0,
+                    ),
+                    child: Text(
+                      [
+                        if (_quoteTimedOut) L10n.t('operationTimeout'),
+                        L10n.t('analysisCached'),
+                      ].join(' · '),
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                  ),
                 if (_hint case final hint?)
                   Padding(
                     padding: const EdgeInsets.fromLTRB(
@@ -1982,7 +2030,6 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                   heldMarkets: _heldMarkets,
                   stockCount: sorted.length,
                 ),
-                const SizedBox(height: AppLayout.sectionGap),
               ],
             ),
           ),
@@ -2007,10 +2054,12 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                       stock: stock,
                       isExpanded: _expandedPositionKey == stock.positionKey,
                       onExpandTap: () => _onStockTap(stock),
-                      onRecordTap: () => _showRecordsDialog(stock),
-                      onMoreTap: () => _showMoreOptions(stock),
-                      operationRecords:
-                          _operationRecords[stock.positionKey] ?? [],
+                      onAdd: () => _showEditDialog(stock, isAdd: true),
+                      onReduce: () => _showEditDialog(stock, isAdd: false),
+                      onDividend: () => _showDividendDialog(stock),
+                      onRecordTap: (anchor) =>
+                          _showRecordsDialog(stock, anchor),
+                      onMoreTap: (anchor) => _showMoreOptions(stock, anchor),
                       companyActions: _companyActions(stock),
                       onCorporateActionTap: () {
                         final event = _pendingCorporate(stock);

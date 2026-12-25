@@ -103,6 +103,8 @@ class _AssetMovementSheetState extends State<AssetMovementSheet>
   @override
   bool get modeLocked => _saving;
   @override
+  bool get dragFollowsSelection => true;
+  @override
   String get modeKeyPrefix => 'movement';
   @override
   String modeLabel(AssetMovementKind mode) => assetMovementLabel(mode);
@@ -304,20 +306,24 @@ class _AssetMovementSheetState extends State<AssetMovementSheet>
                     ],
                   ),
           ),
-        AppNumberField(
-          key: const ValueKey('movement-amount'),
-          controller: _amount,
-          label: '${L10n.t('feeAmountLabel')} · ${_source.currency}',
-          hintText: '0.00',
+        swipeField(
+          AppNumberField(
+            key: const ValueKey('movement-amount'),
+            controller: _amount,
+            label: '${L10n.t('feeAmountLabel')} · ${_source.currency}',
+            hintText: '0.00',
+          ),
         ),
         AppFormFieldGroup(
           label: L10n.t('movementNote'),
-          child: TextField(
-            key: const ValueKey('movement-note'),
-            controller: _note,
-            maxLength: 500,
-            style: TextStyles.inputText,
-            decoration: appInputDecoration().copyWith(counterText: ''),
+          child: swipeField(
+            TextField(
+              key: const ValueKey('movement-note'),
+              controller: _note,
+              maxLength: 500,
+              style: TextStyles.inputText,
+              decoration: appInputDecoration().copyWith(counterText: ''),
+            ),
           ),
         ),
         if (preview != null) _preview(preview),

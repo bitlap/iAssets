@@ -87,12 +87,11 @@ class StockListHeader extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: AppLayout.sectionGap),
+          // 排序按钮的触摸范围已包含文字上下的间距。
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10.5),
             child: StockColumns(
               name: AppTapSurface(
-                minimumSize: const Size(44, 0),
                 onTap: () => onColumnTap('name'),
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
@@ -123,12 +122,11 @@ class StockListHeader extends StatelessWidget {
                   ),
                 ),
               ),
-              holdings: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerEnd,
-                child: AppTapSurface(
-                  minimumSize: const Size(44, 0),
-                  onTap: () => onColumnTap('holdings'),
+              holdings: AppTapSurface(
+                onTap: () => onColumnTap('holdings'),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerEnd,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     mainAxisSize: MainAxisSize.min,

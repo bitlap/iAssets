@@ -20,6 +20,7 @@ typedef AssetGroup = ({String kind, String? name});
 typedef DailyAssetChange = ({
   double total,
   double? percent,
+  double? exchangeRateChange,
   Map<AssetGroup, double> amounts,
 });
 typedef AssetBucket = ({
@@ -210,6 +211,7 @@ class PortfolioDay {
       return null;
     }
     final changes = <AssetGroup, double>{};
+    double? exchangeRateChange = 0;
     for (final frame in [prior, this]) {
       for (final key in frame.amounts.keys) {
         if (!includeCrypto && key.kind == 'crypto') continue;
@@ -217,12 +219,26 @@ class PortfolioDay {
         final value = frame.convert(key, currency)!;
         changes[group] =
             (changes[group] ?? 0) + (frame == prior ? -value : value);
+        if (frame == prior && exchangeRateChange != null) {
+          // 固定昨日的原币余额，只替换成今天的快照汇率。
+          final factor = ExchangeRateService.conversionRateFrom(
+            rates,
+            key.currency,
+            currency,
+          );
+          exchangeRateChange = factor == null
+              ? null
+              : exchangeRateChange + (frame.amounts[key]! * factor - value);
+        }
       }
     }
     if (changes.values.any((v) => !v.isFinite)) return null;
     return (
       total: after - before,
       percent: before > 0 ? (after - before) / before * 100 : null,
+      exchangeRateChange: exchangeRateChange?.isFinite == true
+          ? exchangeRateChange
+          : null,
       amounts: changes,
     );
   }

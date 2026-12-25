@@ -1,3 +1,5 @@
+import '../common/app_button_style.dart';
+import '../common/scroll_edges.dart';
 import '../pro/pro_page.dart';
 import '../common/app_action_button.dart';
 import '../common/app_tap_surface.dart';
@@ -61,6 +63,7 @@ import '../dividend/dividend_announcement_sheet.dart';
 import '../dividend/dividend_announcement_fields.dart';
 import '../dividend/dividend_record_sheet.dart';
 import '../dividend/global_dividend_page.dart';
+import '../stock/holding_summary_row.dart';
 import '../stock/stock_detail_row.dart';
 import '../stock/stock_entry_header.dart';
 import '../stock/stock_card_identity.dart';
@@ -81,12 +84,35 @@ part 'analysis_insights.dart';
 part 'overview.dart';
 part 'forecast.dart';
 
+enum ValuationStatus {
+  checkingAccess,
+  accessFailed,
+  cryptoTimeout,
+  cryptoIncomplete,
+  stockTimeout,
+  stockIncomplete,
+  unavailable,
+  ready;
+
+  String? get warning => switch (this) {
+    accessFailed => L10n.t('proVerificationError'),
+    cryptoTimeout =>
+      "${L10n.t('cryptoTitle')} · ${L10n.t('cryptoErrorTimeout')}",
+    cryptoIncomplete =>
+      "${L10n.t('cryptoTitle')} · ${L10n.t('cryptoIncomplete')}",
+    stockTimeout => "${L10n.t('homeTitle')} · ${L10n.t('operationTimeout')}",
+    stockIncomplete =>
+      "${L10n.t('homeTitle')} · ${L10n.t('analysisUnavailable')}",
+    _ => null,
+  };
+}
+
 typedef DashboardInput = ({
   Future<(List<AssetBase>, List<AssetCategory>, List<String>)> Function() load,
   double stockValue,
   double cryptoUsd,
   bool includeCrypto,
-  bool ready,
+  ValuationStatus status,
   bool loading,
   bool sampling,
   bool demo,
@@ -212,11 +238,15 @@ class AnalysisPageState extends State<AnalysisPage>
         // A narrow list may have recycled the chart; restore the year overview.
         // The wide overview stays in place while only the right pane resets.
         if (!wide && position != null && position.hasPixels) {
-          position.animateTo(
-            0,
-            duration: const Duration(milliseconds: 200),
-            curve: Curves.easeOut,
-          );
+          if (MediaQuery.disableAnimationsOf(context)) {
+            position.jumpTo(0);
+          } else {
+            position.animateTo(
+              0,
+              duration: const Duration(milliseconds: 200),
+              curve: Curves.easeOut,
+            );
+          }
         }
         return;
       }
@@ -282,6 +312,12 @@ class AnalysisPageState extends State<AnalysisPage>
   );
   int _termGeneration = 0;
   IncomeSource _source = IncomeSource.all;
+  void showOverview() {
+    if (widget.dashboard != null && _pages.hasClients && _pages.page != 0) {
+      _pages.jumpToPage(0);
+    }
+  }
+
   void showCalendar() => setState(() {
     if (_pages.hasClients) _pages.jumpToPage(_offset);
     _source = IncomeSource.all;
@@ -798,7 +834,10 @@ class AnalysisPageState extends State<AnalysisPage>
       if (results.every((complete) => complete)) {
         CenterToast.success(context, L10n.t('operationCompleted'));
       } else {
-        CenterToast.warning(context, L10n.t('analysisUnavailable'));
+        CenterToast.warning(
+          context,
+          widget.dashboard?.status.warning ?? L10n.t('analysisUnavailable'),
+        );
       }
     } catch (error) {
       if (mounted && widget.active) CenterToast.failure(context, error);

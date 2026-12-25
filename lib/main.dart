@@ -1,4 +1,5 @@
 import 'widgets/common/app_system_bars.dart';
+import 'widgets/common/app_glass.dart';
 
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
@@ -54,6 +55,7 @@ import 'task/profit_task.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  if (Platform.isIOS) await AppGlass.bindTransparency();
   final fresh = await FirstUse.claim();
   await LogoCacher.ensureInit();
   final info = await PackageInfo.fromPlatform();
@@ -216,6 +218,24 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   Future<bool>? _cryptoRefresh;
   int _automaticSamplesInFlight = 0;
 
+  ValuationStatus get _valuationStatus {
+    if (_demo == null) {
+      final pro = ProService.instance;
+      if (pro.loading) return ValuationStatus.checkingAccess;
+      if (!pro.isPro && pro.error != null) return ValuationStatus.accessFailed;
+    }
+    if (_showCrypto && (!_crypto.initialized || _crypto.incomplete)) {
+      return _crypto.errors.values.any((error) => error.code == 'timeout')
+          ? ValuationStatus.cryptoTimeout
+          : ValuationStatus.cryptoIncomplete;
+    }
+    final stock = _stockKey.currentState;
+    if (stock == null || !stock.isLoaded) return ValuationStatus.unavailable;
+    if (stock.quoteTimedOut) return ValuationStatus.stockTimeout;
+    if (stock.quoteRefreshFailed) return ValuationStatus.stockIncomplete;
+    return ValuationStatus.ready;
+  }
+
   bool get _dashboardLoading =>
       _startingRates ||
       _stockKey.currentState?.portfolioReady == null ||
@@ -235,6 +255,19 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   int _widgetSnapshotGeneration = 0;
   bool _foreground = true;
   final PageController _pageController = PageController(initialPage: 1);
+  double _previousPage = 1;
+
+  // 从股票拖回分析时，在分析首帧露出前定位总览。
+  void _prepareAnalysisOnSwipe() {
+    final page = _pageController.page;
+    if (page == null) return;
+    final fromStocks = _previousPage >= 1 && page < 1;
+    _previousPage = page;
+    if (fromStocks && !_isTabAnimating && _currentIndex == 1) {
+      _analysisKey.currentState?.showOverview();
+    }
+  }
+
   String _selectedCurrency = AppConfig.defaultCurrency;
   double _stockTotalValue = 0;
   DateTime? _analysisUpdatedAt;
@@ -242,6 +275,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
+    _pageController.addListener(_prepareAnalysisOnSwipe);
     _crypto.addListener(_refreshHeader);
     ExchangeRateService().addListener(_refreshHeader);
     unawaited(
@@ -467,6 +501,12 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   }
 
   Future<bool> _refreshOverview() async {
+    if (_valuationStatus == ValuationStatus.accessFailed) {
+      await ProService.instance.refresh();
+      if (!mounted || _valuationStatus == ValuationStatus.accessFailed) {
+        return false;
+      }
+    }
     final stock = _stockKey.currentState;
     if (stock == null || !await stock.refreshQuotes(publishOverview: false)) {
       return false;
@@ -479,10 +519,15 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     final stock = _stockKey.currentState;
     if (stock == null || !mounted || !_foreground) return false;
     final positions = stock.stocks;
-    final includeCrypto = _showCrypto;
     final startedAt = DateTime.now();
-    if (ProService.instance.loading) return false;
     final dataRevision = IcloudStorage.dataRevision.value;
+    final pro = ProService.instance;
+    // 复用启动中的权益查询，避免先按免费版采样，或错过本轮有效行情。
+    if (pro.loading) await pro.refresh();
+    if (!mounted || !_foreground || (!pro.isPro && pro.error != null)) {
+      return false;
+    }
+    final includeCrypto = _showCrypto;
     if (!await _refreshCrypto()) return false;
 
     final assetRevision = IcloudStorage.assetRevision.value;
@@ -505,6 +550,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         _foreground &&
         identical(stock.stocks, positions) &&
         _showCrypto == includeCrypto &&
+        _valuationStatus == ValuationStatus.ready &&
         (!includeCrypto ||
             (_crypto.initialized && !_crypto.syncing && !_crypto.incomplete)) &&
         (!needsRates || fx.canSample) &&
@@ -735,6 +781,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                       children: [
                         PageView(
                           key: const ValueKey('app-pages'),
+                          reverse: true,
                           controller: _pageController,
                           onPageChanged: (i) {
                             _syncStockTotalValue();
@@ -754,12 +801,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                                     ? _crypto.totalUsd.toDouble()
                                     : 0.0,
                                 includeCrypto: _showCrypto,
-                                ready:
-                                    (_stockKey.currentState?.isLoaded ??
-                                        false) &&
-                                    (!_showCrypto ||
-                                        (_crypto.initialized &&
-                                            !_crypto.incomplete)),
+                                status: _valuationStatus,
                                 loading: _dashboardLoading,
                                 sampling:
                                     _demo == null &&
@@ -783,8 +825,8 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                               onDeposit: (id) async {
                                 await _onTabChanged(3);
                                 await WidgetsBinding.instance.endOfFrame;
-                                if (mounted) {
-                                  await _assetKey.currentState?.openDeposit(id);
+                                if (mounted && _currentIndex == 3) {
+                                  await _assetKey.currentState?.revealAsset(id);
                                 }
                               },
                               service: _dividendService,
@@ -911,7 +953,11 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       StockConfig.tabAsset,
       AppConfig.btnAdd,
     ],
-    onSelected: _onTabChanged,
+    onSelected: (index) {
+      // 仅重置底部导航入口，提醒和操作引导仍能直达收入日历。
+      if (index == 0) _analysisKey.currentState?.showOverview();
+      unawaited(_onTabChanged(index));
+    },
     onAdd: _onAddTap,
   );
 }

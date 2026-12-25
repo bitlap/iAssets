@@ -104,8 +104,6 @@ void main() {
       await tester.tap(find.text(AppConfig.btnCancel));
       await tester.pumpAndSettle();
       expect(holdingDividends(), dividend().afterTaxAmount);
-      await tester.tap(find.byIcon(Icons.more_horiz));
-      await tester.pumpAndSettle();
       await tester.tap(find.text(StockConfig.opReducePosition));
       await tester.pumpAndSettle();
       final dialog = find.byType(EditStockDialog);
@@ -203,7 +201,9 @@ void main() {
       expect(holdingDividends(), 0);
       expect(key.currentState!.closedPositions.single.id, archived.id);
       // 上个周期的股息不能触发本次持仓的年度统计提示，也不能随本次删除。
-      tester.widget<StockCard>(find.byType(StockCard)).onMoreTap();
+      tester
+          .widget<StockCard>(find.byType(StockCard))
+          .onMoreTap(tester.element(find.byType(StockCard)));
       await tester.pumpAndSettle();
       await tester.tap(find.text(StockConfig.opDeleteStock));
       await tester.pumpAndSettle();

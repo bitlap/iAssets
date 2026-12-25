@@ -4,13 +4,17 @@ import 'package:assets/models/stock_model.dart';
 import 'package:assets/services/privacy_service.dart';
 import 'package:assets/widgets/dividend/dividend_amount_comparison.dart';
 import 'package:assets/utils/dividend_analysis.dart';
+import 'package:assets/widgets/common/app_borders.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/company_action_form.dart';
 import 'package:assets/widgets/dividend/dividend_announcement_sheet.dart';
 import 'package:assets/widgets/stock/company_action_carousel.dart';
+import 'package:assets/widgets/stock/company_action_notice.dart'
+    show CompanyActionNotice;
 import 'package:assets/widgets/stock/corporate_action_sheet.dart';
 import 'package:assets/widgets/stock/stock_card.dart';
+import 'package:assets/widgets/stock/stock_columns.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -551,6 +555,33 @@ void main() {
       [row],
     );
   });
+  testWidgets('开启减少动态效果后轻点分页圆点立即切换公司行动', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: MediaQuery(
+            data: const MediaQueryData(disableAnimations: true),
+            child: CompanyActionCarousel(
+              items: [
+                CompanyActionItem.forSplit(fixture.event(), () {}),
+                CompanyActionItem.forDividend(announcement(), () {}),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    final page = tester.widget<PageView>(find.byType(PageView)).controller!;
+    expect(page.page, 0);
+    final dot = find.byWidgetPredicate(
+      (w) => w is Semantics && w.properties.value == '2/2',
+    );
+    await tester.tap(dot);
+    await tester.pump();
+    expect(page.page, 1);
+    expect(page.position.isScrollingNotifier.value, isFalse);
+  });
+
   testWidgets(
     'single slot swipes without expanding stock; retains page and hides dots for one/zero events',
     (tester) async {
@@ -567,22 +598,48 @@ void main() {
         () => tapped = 'dividend',
       );
       expect(b.title, endsWith(r'$0.25'));
-      Future<void> show(List<CompanyActionItem> items) => tester.pumpWidget(
+      Future<void> show(
+        List<CompanyActionItem> items, {
+        bool expanded = false,
+      }) => tester.pumpWidget(
         MaterialApp(
           theme: AppTheme.data(Brightness.light),
           home: Scaffold(
-            body: StockCard(
-              stock: stock(),
-              isExpanded: false,
-              onExpandTap: () => expands++,
-              onRecordTap: () {},
-              onMoreTap: () {},
-              companyActions: items,
+            body: SingleChildScrollView(
+              child: StockCard(
+                stock: stock(),
+                isExpanded: expanded,
+                onExpandTap: () => expands++,
+                onRecordTap: (_) {},
+                onAdd: () {},
+                onReduce: () {},
+                onDividend: () {},
+                onMoreTap: (_) {},
+                companyActions: items,
+              ),
             ),
           ),
         ),
       );
       await show([a, b]);
+      Rect firstDot() => tester.getRect(
+        find.descendant(
+          of: find.byWidgetPredicate(
+            (w) => w is Semantics && w.properties.value == '1/2',
+          ),
+          matching: find.byType(AnimatedContainer),
+        ),
+      );
+      expect(
+        firstDot().top - tester.getBottomLeft(find.byType(PageView)).dy,
+        8,
+      );
+      expect(
+        tester.getBottomLeft(find.byType(StockCard)).dy -
+            AppBorders.width -
+            firstDot().bottom,
+        8,
+      );
       final height = tester.getSize(find.byType(StockCard)).height;
       expect(find.byType(PageView), findsOneWidget);
       await tester.drag(find.byType(PageView), const Offset(-600, 0));
@@ -606,9 +663,36 @@ void main() {
       await show([b]);
       await tester.pumpAndSettle();
       expect(find.byType(AnimatedContainer), findsOneWidget);
+      final singleNotice = tester.getRect(find.byType(CompanyActionNotice));
+      expect(
+        singleNotice.top - tester.getBottomLeft(find.byType(StockColumns)).dy,
+        4,
+      );
+      expect(
+        tester.getBottomLeft(find.byType(StockCard)).dy -
+            AppBorders.width -
+            singleNotice.bottom,
+        4,
+      );
       await show([]);
       await tester.pumpAndSettle();
       expect(find.byType(PageView), findsNothing);
+      for (final items in [
+        <CompanyActionItem>[],
+        [a],
+        [a, b],
+      ]) {
+        await show(items, expanded: true);
+        await tester.pumpAndSettle();
+        final bottom = tester
+            .getBottomLeft(find.byType(CompanyActionCarousel))
+            .dy;
+        final top = tester.getTopLeft(find.byType(StockDetails)).dy;
+        expect(
+          top - (items.length > 1 ? firstDot().bottom : bottom),
+          items.length == 1 ? 4 : 8,
+        );
+      }
     },
   );
   testWidgets('派息按可用宽度换行，单条和横滑都保留字号、日期与点击区域', (tester) async {

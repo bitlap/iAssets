@@ -104,7 +104,12 @@ void main() {
     expect(find.byType(BottomSheet), findsNothing);
     expect(find.byType(TextField), findsNothing);
     expect(find.text('12股'), findsOneWidget);
-    expect(find.text(r'$2,340.00'), findsOneWidget);
+    expect(
+      find.descendant(of: opCards.first, matching: find.text(r'$2,340.00')),
+      findsOneWidget,
+    );
+    // 校正的参考价不进入交易价区间。
+    expect(find.text(r'$10.00'), findsNWidgets(2));
     await tester.drag(opCards.first, const Offset(-600, 0));
     await tester.pumpAndSettle();
     // 左滑不会删除或切换到派息列表。

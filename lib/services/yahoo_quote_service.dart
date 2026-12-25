@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -44,7 +45,10 @@ class YahooQuoteService {
     }
   }
 
-  Future<StockQuote?> fetchQuote(StockSearchResult stock) async {
+  Future<StockQuote?> fetchQuote(
+    StockSearchResult stock, {
+    void Function()? onTimeout,
+  }) async {
     final symbols = _symbols(stock);
     if (symbols.isEmpty) return null;
     if (_breaker.isInCooldown) return null;
@@ -121,6 +125,7 @@ class YahooQuoteService {
         );
       }
     } catch (e) {
+      if (e is TimeoutException) onTimeout?.call();
       _breaker.onFailure();
       debugPrint('[Yahoo] ===> 获取失败 ${stock.code}: $e');
     } finally {

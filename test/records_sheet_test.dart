@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:assets/services/privacy_service.dart';
 import 'package:assets/utils/date_time_util.dart';
 import 'package:assets/widgets/stock/stock_logo.dart';
+import 'package:assets/widgets/stock/holding_summary_row.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/widgets/records/records_op_tab.dart';
 
@@ -55,6 +56,67 @@ void main() {
       expect(L10n.t('activityTitle'), activity);
     }
   });
+
+  for (final width in [390.0, 1024.0]) {
+    testWidgets('交易记录三列汇总含卖出成交价，净投入计入手续费，支持隐私模式 $width', (tester) async {
+      L10n.applyLanguage('zh');
+      tester.view.physicalSize = Size(width, 932);
+      tester.view.devicePixelRatio = 1;
+      final hidden = PrivacyService.instance.hideAmounts;
+      final previous = hidden.value;
+      addTearDown(() {
+        tester.view.reset();
+        hidden.value = previous;
+      });
+      hidden.value = false;
+      await tester.pumpWidget(
+        recordHost(
+          Brightness.light,
+          RecordsDialog(
+            stock: stock(shares: 8),
+            operationRecords: [
+              trade(price: 10, fee: 2),
+              trade(
+                type: StockConfig.opSellType,
+                price: 6.125,
+                shares: 1,
+                fee: 1,
+              ),
+              trade(type: StockConfig.opSellType, price: 15.875, shares: 1),
+            ],
+          ),
+        ),
+      );
+      await tester.tap(find.text('Open'));
+      await tester.pumpAndSettle();
+      final row = find.byType(HoldingSummaryRow);
+      Finder inRow(String text) =>
+          find.descendant(of: row, matching: find.text(text));
+      final labels = ['净投入', '最低交易价', '最高交易价'];
+      final amounts = [r'$81.00', r'$6.125', r'$15.875'];
+      for (var i = 0; i < 3; i++) {
+        expect(inRow(labels[i]), findsOneWidget);
+        expect(inRow(amounts[i]), findsOneWidget);
+        expect(
+          tester.getTopLeft(inRow(amounts[i])).dy,
+          closeTo(tester.getTopLeft(inRow(amounts.first)).dy, .01),
+        );
+        if (i > 0) {
+          expect(
+            tester.getCenter(inRow(labels[i])).dx,
+            greaterThan(tester.getCenter(inRow(labels[i - 1])).dx),
+          );
+        }
+      }
+      expect(find.text('每股净投入'), findsNothing);
+      hidden.value = true;
+      await tester.pumpAndSettle();
+      for (final value in amounts) {
+        expect(inRow(value), findsNothing);
+      }
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   late Directory storage;
   setUpAll(() async => storage = await initializeTestStorage());
@@ -363,7 +425,22 @@ void main() {
           final first = visibleCard(0);
           final second = visibleCard(1);
           final list = tester.getRect(find.byType(ListView));
-          expect(first.top - list.top, closeTo(8, .01));
+          if (kind == StockRecordKind.operations) {
+            final summary = tester.getRect(find.byType(HoldingSummaryRow));
+            expect(summary.top - list.top, closeTo(8, .01));
+            expect(first.top - summary.bottom, closeTo(0, .01));
+            final values = find.descendant(
+              of: find.byType(HoldingSummaryRow),
+              matching: find.text(r'$10.00'),
+            );
+            expect(
+              first.top - tester.getRect(values.first).bottom,
+              closeTo(8, .01),
+            );
+          } else {
+            expect(find.byType(HoldingSummaryRow), findsNothing);
+            expect(first.top - list.top, closeTo(8, .01));
+          }
           final note = find.text(
             kind == StockRecordKind.operations
                 ? StockConfig.recordsDeleteHint

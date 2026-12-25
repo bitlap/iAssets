@@ -1,5 +1,5 @@
-• Bandingkan lima model dan semak ralat berdasarkan baki terdahulu. Trend linear · Trend perlahan · Kembali ke median · Pertumbuhan kompaun · Pola tahunan
-• Pertumbuhan kompaun — Sekurang-kurangnya 12 titik dalam sekurang-kurangnya 365 hari, semuanya positif. Pola tahunan — Satu titik setiap bulan bagi 13 bulan penuh terakhir.
+• Muat semula ringkasan. Pastikan jumlah menunggu data aset dan amaran muncul jika harga tiada.
+• Leret tab dan kandungan dalam analisis dan perubahan aset. Semak jarak senarai dan bahagian atas tetingkap timbul.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

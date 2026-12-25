@@ -135,23 +135,19 @@ Future<bool> confirmStockDeletion(
   );
 }
 
-/// 股票操作菜单，与记录菜单共用底部弹窗及选项组件。
+/// 股票操作菜单，与记录菜单共用浮窗及选项组件。
 class MoreOptionsDialog extends StatelessWidget {
+  final bool anchored;
   final StockModel stock;
-  final VoidCallback onAdd;
-  final VoidCallback onReduce;
   final VoidCallback onDelete;
-  final VoidCallback onDividend;
   final VoidCallback? onAdjust;
   final VoidCallback onChangeAccount;
 
   const MoreOptionsDialog({
+    this.anchored = false,
     super.key,
     required this.stock,
-    required this.onAdd,
-    required this.onReduce,
     required this.onDelete,
-    required this.onDividend,
     this.onAdjust,
     required this.onChangeAccount,
   });
@@ -164,37 +160,26 @@ class MoreOptionsDialog extends StatelessWidget {
     }
 
     return AppActionSheet(
+      anchored: anchored,
       title: StockConfig.stockMore,
       subtitle: withAccount(stockIdentityTitle(stock), stock),
       child: AppOptionList(
         children: [
           AppSheetAction(
-            icon: Icons.add,
-            title: StockConfig.opAddPosition,
-            onTap: () => select(onAdd),
-          ),
-          AppSheetAction(
-            icon: Icons.remove,
-            title: StockConfig.opReducePosition,
-            onTap: () => select(onReduce),
-          ),
-          AppSheetAction(
-            icon: Icons.monetization_on_outlined,
-            title: StockConfig.opDividend,
-            onTap: () => select(onDividend),
-          ),
-          AppSheetAction(
+            compact: anchored,
             icon: Icons.account_balance_outlined,
             title: L10n.t('opChangeAssignedAccount'),
             onTap: () => select(onChangeAccount),
           ),
           if (onAdjust != null)
             AppSheetAction(
+              compact: anchored,
               icon: Icons.tune,
               title: L10n.t('opAdjustPosition'),
               onTap: () => select(onAdjust!),
             ),
           AppSheetAction(
+            compact: anchored,
             icon: Icons.delete_outline,
             title: StockConfig.opDeleteStock,
             destructive: true,

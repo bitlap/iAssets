@@ -1,3 +1,4 @@
+import '../common/scroll_edges.dart';
 import 'trade_execution_time_field.dart';
 import 'trading_account.dart';
 import '../common/demo_scope.dart';
@@ -695,7 +696,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                     ),
                   ],
                 ),
-              ),
+              ).withScrollEdges(footer: true),
             ),
             const AppDivider(height: 1),
             OperationFeedbackAnchor(

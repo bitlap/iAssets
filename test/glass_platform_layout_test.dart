@@ -97,56 +97,60 @@ const windows = [
 ];
 
 void main() {
-  testWidgets('Android 横屏键盘下完整显示金额输入行和保存按钮', (tester) async {
-    final amount = TextEditingController(text: '123.45');
-    addTearDown(amount.dispose);
-    tester.view.physicalSize = const Size(915, 412);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: AppTheme.data(Brightness.light),
-        home: MediaQuery(
-          data: const MediaQueryData(
-            size: Size(915, 412),
-            padding: EdgeInsets.only(top: 24),
-            viewInsets: EdgeInsets.only(bottom: 211),
-          ),
-          child: Scaffold(
-            resizeToAvoidBottomInset: false,
-            body: Align(
-              alignment: Alignment.bottomCenter,
-              child: AppSheetForm(
-                title: '添加现金',
-                confirmText: 'Save',
-                onConfirm: () {},
-                fields: [
-                  const SizedBox(height: 240),
-                  AppNumberField(controller: amount, hintText: '0.00'),
-                ],
+  for (final keyboard in [211.0, 270.0]) {
+    testWidgets('Android 横屏键盘 $keyboard 下完整显示金额输入行和保存按钮', (tester) async {
+      final amount = TextEditingController(text: '123.45');
+      addTearDown(amount.dispose);
+      tester.view.physicalSize = const Size(915, 412);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          home: MediaQuery(
+            data: MediaQueryData(
+              size: const Size(915, 412),
+              padding: const EdgeInsets.only(top: 24),
+              viewInsets: EdgeInsets.only(bottom: keyboard),
+            ),
+            child: Scaffold(
+              resizeToAvoidBottomInset: false,
+              body: Align(
+                alignment: Alignment.bottomCenter,
+                child: AppSheetForm(
+                  title: '添加现金',
+                  confirmText: 'Save',
+                  onConfirm: () {},
+                  fields: [
+                    const SizedBox(height: 240),
+                    AppNumberField(controller: amount, hintText: '0.00'),
+                  ],
+                ),
               ),
             ),
           ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
-    final field = find.byType(TextField);
-    await tester.ensureVisible(field);
-    await tester.pumpAndSettle();
-    final viewport = find
-        .ancestor(of: field, matching: find.byType(SingleChildScrollView))
-        .first;
-    final bounds = tester.getRect(field);
-    final visible = tester.getRect(viewport);
-    expect(bounds.top, greaterThanOrEqualTo(visible.top - .1));
-    expect(bounds.bottom, lessThanOrEqualTo(visible.bottom + .1));
-    expect(
-      tester.getRect(find.widgetWithText(FilledButton, 'Save')).bottom,
-      lessThanOrEqualTo(201),
-    );
-    expect(tester.takeException(), isNull);
-  });
+      );
+      await tester.pumpAndSettle();
+      final field = find.byType(TextField);
+      await tester.ensureVisible(field);
+      await tester.pumpAndSettle();
+      final viewport = find
+          .ancestor(of: field, matching: find.byType(SingleChildScrollView))
+          .first;
+      final bounds = tester.getRect(field);
+      final visible = tester.getRect(viewport);
+      expect(bounds.top, greaterThanOrEqualTo(visible.top - .1));
+      expect(bounds.bottom, lessThanOrEqualTo(visible.bottom + .1));
+      final save = find.widgetWithText(FilledButton, 'Save');
+      final button = tester.getRect(save);
+      expect(button.bottom, lessThanOrEqualTo(412 - keyboard));
+      expect(button.overlaps(bounds), isFalse);
+      expect(save.hitTestable(), findsOneWidget);
+      expect(field.hitTestable(), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
   for (final (name, platform, size, insets) in windows) {
     for (final brightness in Brightness.values) {
       for (final (language, scale, contrast, motion) in [

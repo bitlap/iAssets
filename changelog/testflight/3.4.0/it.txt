@@ -1,5 +1,5 @@
-• Confronta cinque modelli e verifica gli errori sui saldi passati. Trend lineare · Trend smorzato · Ritorno alla mediana · Crescita composta · Stagionalità annuale
-• Crescita composta — Minimo 12 punti in almeno 365 giorni, tutti positivi. Stagionalità annuale — Un punto al mese negli ultimi 13 mesi completi.
+• Aggiorna il riepilogo. Verifica che il totale attenda i dati e che le quotazioni mancanti siano segnalate.
+• Scorri le schede e il contenuto nell’analisi e nei movimenti delle attività. Controlla gli spazi negli elenchi e il bordo superiore dei menu.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

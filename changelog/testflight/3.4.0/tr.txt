@@ -1,5 +1,5 @@
-• Beş modeli karşılaştırın ve geçmiş bakiyelerle hataları ölçün. Doğrusal eğilim · Sönümlü eğilim · Medyana dönüş · Bileşik büyüme · Yıllık mevsimsellik
-• Bileşik büyüme — En az 365 güne yayılan en az 12 nokta, tümü pozitif. Yıllık mevsimsellik — Son 13 tam ayın her birinde bir nokta.
+• Özeti yenileyin. Toplamın verileri beklediğini ve fiyatlar eksikse uyarı çıktığını kontrol edin.
+• Analiz ve varlık değişikliklerinde sekmeleri ve içeriği kaydırın. Liste aralıklarını ve menülerin üst kenarını kontrol edin.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler hesap verilerini içeren biçim 4 yedeklerini içe aktaramaz. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

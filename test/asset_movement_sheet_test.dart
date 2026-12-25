@@ -137,6 +137,9 @@ void main() {
       await tester.pumpAndSettle();
       expect(haptics, ['HapticFeedbackType.selectionClick']);
       expect(destination, findsNothing);
+      await tester.tap(amount);
+      await tester.pumpAndSettle();
+      expect(tester.testTextInput.isVisible, isTrue);
       await tester.enterText(amount, '128.50');
       await tester.enterText(note, '月底调整');
       FocusManager.instance.primaryFocus?.unfocus();
@@ -165,8 +168,8 @@ void main() {
       final decreaseBody = find.byKey(const ValueKey('movement-page-decrease'));
       final start = tester.getCenter(transfer);
       final transferHeight = tester.getSize(pages).height;
-      final drag = await tester.startGesture(tester.getCenter(increase));
-      await drag.moveBy(Offset(width * .6, 0));
+      final drag = await tester.startGesture(tester.getCenter(transfer));
+      await drag.moveBy(Offset(-width * .6, 0));
       await tester.pump();
       expect(
         tester.getCenter(indicator).dx,
@@ -175,11 +178,11 @@ void main() {
       final left = tester.getTopLeft(pages).dx;
       expect(
         tester.getTopLeft(transferBody).dx,
-        closeTo(left + width * .6, .1),
+        closeTo(left - width * .6, .1),
       );
       expect(
         tester.getTopLeft(decreaseBody).dx,
-        closeTo(left - width * .4, .1),
+        closeTo(left + width * .4, .1),
       );
       final midwayHeight = tester.getSize(pages).height;
       expect(destination, findsOneWidget);
@@ -200,7 +203,7 @@ void main() {
       );
 
       final cancelled = await tester.startGesture(tester.getCenter(decrease));
-      await cancelled.moveBy(Offset(-width * .65, 0));
+      await cancelled.moveBy(Offset(width * .65, 0));
       await tester.pump();
       expect(
         tester.getCenter(indicator).dx,
@@ -223,16 +226,22 @@ void main() {
         expect(tester.widget<TextField>(note).controller!.text, '月底调整');
       }
 
-      await swipe(decrease, -.25, decrease);
-      await tester.fling(decrease, Offset(-width * .3, 0), 1400);
+      await swipe(decrease, .25, decrease);
+      await tester.fling(decrease, Offset(width * .3, 0), 1400);
       await tester.pumpAndSettle();
       expectIndicatorAt(transfer);
-      await swipe(transfer, -.8, transfer);
-      await swipe(find.byKey(const ValueKey('movement-preview')), .7, decrease);
-      await swipe(find.text(L10n.t('movementTitle')), .7, increase);
-      await swipe(increase, .8, increase);
-      await swipe(increase, -.7, decrease);
-      await swipe(decrease, -.7, transfer);
+      await swipe(transfer, .8, transfer);
+      await swipe(
+        find.byKey(const ValueKey('movement-preview')),
+        -.7,
+        decrease,
+      );
+      await swipe(find.text(L10n.t('movementTitle')), -.7, increase);
+      await swipe(increase, -.8, increase);
+      await swipe(increase, .7, decrease);
+      await swipe(amount, .7, transfer);
+      await swipe(note, -.7, decrease);
+      await swipe(decrease, .7, transfer);
       expect(destination, findsOneWidget);
       expect(haptics, isEmpty);
 

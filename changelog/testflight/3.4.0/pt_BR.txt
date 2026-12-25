@@ -1,5 +1,5 @@
-• Compare cinco modelos e verifique os erros com os saldos anteriores. Tendência linear · Tendência amortecida · Retorno à mediana · Crescimento composto · Sazonalidade anual
-• Crescimento composto — Ao menos 12 pontos em 365 dias ou mais, todos positivos. Sazonalidade anual — Um ponto por mês nos últimos 13 meses completos.
+• Atualize o resumo. Confira se o total aguarda os dados e se há um aviso quando faltam cotações.
+• Deslize nas abas e no conteúdo da análise e das alterações de ativos. Confira os espaços nas listas e a borda superior dos menus.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

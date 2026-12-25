@@ -173,6 +173,7 @@ class AppTheme {
         ),
       ),
       dialogTheme: DialogThemeData(
+        barrierColor: Colors.black.withValues(alpha: isDark ? .40 : .28),
         backgroundColor: isDark ? AppColors.darkPanel : surfaceElevated,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),

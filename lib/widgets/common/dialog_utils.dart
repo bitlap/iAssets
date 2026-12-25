@@ -1,3 +1,4 @@
+import 'scroll_edges.dart';
 import 'app_glass.dart';
 import 'app_borders.dart';
 import 'operation_feedback_anchor.dart';
@@ -76,7 +77,7 @@ Widget dialogFrame({
           padding: padding ?? const EdgeInsets.all(20),
           child: ConstrainedBox(
             constraints: BoxConstraints(maxHeight: maxContentHeight),
-            child: SingleChildScrollView(child: child),
+            child: SingleChildScrollView(child: child).withScrollEdges(),
           ),
         ),
       ),

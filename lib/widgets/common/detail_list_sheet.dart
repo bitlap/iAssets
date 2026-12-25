@@ -1,3 +1,5 @@
+import 'scroll_edges.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'app_borders.dart';
@@ -118,7 +120,7 @@ class DetailListSheet extends StatelessWidget {
                         ),
                       if (header != null && headerGap > 0)
                         SizedBox(height: headerGap),
-                      compact ? list : Flexible(child: list),
+                      compact ? list : Flexible(child: list.withScrollEdges()),
                       const SizedBox(height: AppLayout.sectionGap),
                       Padding(
                         padding: const EdgeInsets.symmetric(
@@ -128,7 +130,9 @@ class DetailListSheet extends StatelessWidget {
                       ),
                     ],
                   );
-                  return compact ? SingleChildScrollView(child: body) : body;
+                  return compact
+                      ? SingleChildScrollView(child: body).withScrollEdges()
+                      : body;
                 },
               ),
             ),

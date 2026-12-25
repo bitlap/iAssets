@@ -1,3 +1,4 @@
+import '../common/scroll_edges.dart';
 import '../common/app_popup_menu.dart';
 import '../common/app_borders.dart';
 import '../common/app_filter_dropdown.dart';
@@ -329,7 +330,7 @@ Future<AssetCategory?> _showTemplateDialog(
                 ),
               ],
             ),
-          ),
+          ).withScrollEdges(),
         );
       },
     );

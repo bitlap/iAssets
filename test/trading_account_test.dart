@@ -322,7 +322,14 @@ void main() {
       t
           .widgetList<StockCard>(find.byType(StockCard))
           .singleWhere((c) => c.stock.positionKey == legacy.positionKey)
-          .onMoreTap();
+          .onMoreTap(
+            t.element(
+              find.byWidgetPredicate(
+                (w) =>
+                    w is StockCard && w.stock.positionKey == legacy.positionKey,
+              ),
+            ),
+          );
       await t.pumpAndSettle();
       await t.tap(find.text('更换账户'));
       await t.pumpAndSettle();
@@ -588,9 +595,11 @@ void main() {
                     stock: s,
                     isExpanded: false,
                     onExpandTap: () {},
-                    onRecordTap: () {},
-                    onMoreTap: () {},
-                    operationRecords: [trade()],
+                    onRecordTap: (_) {},
+                    onAdd: () {},
+                    onReduce: () {},
+                    onDividend: () {},
+                    onMoreTap: (_) {},
                   ),
                 ],
               ),
@@ -610,9 +619,6 @@ void main() {
           home: Scaffold(
             body: MoreOptionsDialog(
               stock: s,
-              onAdd: () {},
-              onReduce: () {},
-              onDividend: () {},
               onAdjust: () {},
               onChangeAccount: () {},
               onDelete: () {},

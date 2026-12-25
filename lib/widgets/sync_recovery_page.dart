@@ -1,3 +1,4 @@
+import 'common/scroll_edges.dart';
 import 'common/data_load_status.dart';
 import '../services/serde/closed_position.dart';
 import '../utils/currency_util.dart';
@@ -1043,7 +1044,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
                     _conflictGroup(kind),
                   ],
               ],
-            ),
+            ).withScrollEdges(),
     );
   }
 }

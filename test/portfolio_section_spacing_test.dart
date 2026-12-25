@@ -7,6 +7,7 @@ import 'dart:io';
 import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/widgets/stock/stock_card.dart';
 import 'package:assets/widgets/stock/stock_header_card.dart';
+import 'package:assets/widgets/stock/stock_columns.dart';
 import 'package:assets/widgets/stock/stock_list_header.dart';
 import 'package:assets/widgets/stock/stock_portfolio_page.dart';
 import 'package:material_ui/material_ui.dart';
@@ -19,7 +20,7 @@ void main() {
   setUpAll(() async => storage = await initializeTestStorage());
   tearDownAll(() => storage.deleteSync(recursive: true));
 
-  testWidgets('实际股票页主要组件上下 8 点、卡片之间 4 点，随屏宽和字号保持一致', (tester) async {
+  testWidgets('股票排序触控区紧邻筛选与首卡、卡片之间 4 点，随屏宽和字号保持一致', (tester) async {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -85,17 +86,21 @@ void main() {
           ),
         );
         final columns = tester.getRect(
-          find.text(StockConfig.homeHoldingHeader),
+          find.descendant(
+            of: find.byType(StockListHeader),
+            matching: find.byType(StockColumns),
+          ),
         );
         // 大字号下记录入口可以换行，组间距从整行边缘量起。
         final heading = tester.getRect(find.byType(PortfolioSectionHeading));
         expect(heading.top - summary.bottom, closeTo(8, .01));
         expect(filters.top - heading.bottom, closeTo(8, .01));
         expect(title.center.dy, closeTo(heading.center.dy, .01));
-        expect(columns.top - filters.bottom, closeTo(8, .01));
-        expect(surface(0).top - columns.bottom, closeTo(8, .01));
+        expect(columns.height, greaterThanOrEqualTo(44));
+        expect(columns.top - filters.bottom, closeTo(0, .01));
+        expect(surface(0).top - columns.bottom, closeTo(0, .01));
         expect(tester.widget<StockCard>(cards.first).isExpanded, isFalse);
-        expect(surface(0).top - header.bottom, closeTo(8, .01));
+        expect(surface(0).top - header.bottom, closeTo(0, .01));
         expect(surface(1).top - surface(0).bottom, closeTo(4, .01));
         final details = find.byType(StockDetails);
         final history = find.byType(ClosedPositionsPage);

@@ -1,3 +1,5 @@
+import '../common/app_button_style.dart';
+
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
@@ -10,6 +12,10 @@ export 'company_action_notice.dart' show CompanyActionItem;
 
 /// One stable-height slot per stock. Only gestures change pages; never auto-plays.
 class CompanyActionCarousel extends StatefulWidget {
+  // 圆点触控区的上下内边距已占用部分视觉间距。
+  static const _dotPadding = 6.0;
+  static const dotOuterGap = AppLayout.sectionGap - _dotPadding;
+
   final List<CompanyActionItem> items;
   const CompanyActionCarousel({super.key, required this.items});
   @override
@@ -178,7 +184,9 @@ class _CompanyActionCarouselState extends State<CompanyActionCarousel> {
               ),
               if (widget.items.length > 1)
                 Padding(
-                  padding: const EdgeInsets.only(top: 4),
+                  padding: const EdgeInsets.only(
+                    top: CompanyActionCarousel.dotOuterGap,
+                  ),
                   child: Wrap(
                     alignment: WrapAlignment.center,
                     spacing: 2,
@@ -190,16 +198,28 @@ class _CompanyActionCarouselState extends State<CompanyActionCarousel> {
                           label: L10n.t('corporateActions'),
                           value: '${i + 1}/${widget.items.length}',
                           child: GestureDetector(
-                            onTap: () => _controller.animateToPage(
-                              i,
-                              duration: const Duration(milliseconds: 220),
-                              curve: Curves.easeOut,
-                            ),
+                            onTap: () {
+                              final duration = AppButtonStyle.duration(
+                                context,
+                                220,
+                              );
+                              if (duration == Duration.zero) {
+                                _controller.jumpToPage(i);
+                              } else {
+                                _controller.animateToPage(
+                                  i,
+                                  duration: duration,
+                                  curve: Curves.easeOut,
+                                );
+                              }
+                            },
                             behavior: HitTestBehavior.opaque,
                             child: Padding(
-                              padding: const EdgeInsets.all(6),
+                              padding: const EdgeInsets.all(
+                                CompanyActionCarousel._dotPadding,
+                              ),
                               child: AnimatedContainer(
-                                duration: const Duration(milliseconds: 160),
+                                duration: AppButtonStyle.duration(context),
                                 width: 6,
                                 height: 6,
                                 decoration: BoxDecoration(

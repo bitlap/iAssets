@@ -6,6 +6,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
+import 'scroll_edges.dart';
 import 'operation_feedback_anchor.dart';
 import 'app_borders.dart';
 import 'app_ui.dart';
@@ -126,37 +127,57 @@ class AppSheetBody extends StatelessWidget {
       final compact =
           appSheetConstraints(context).maxHeight <
           MediaQuery.textScalerOf(context).scale(240);
+      // 横屏键盘挤到不足两行时，将操作区放在右侧。保持同一棵
+      // Flex 子树，让输入框在键盘开合时保留焦点和选区。
+      final sideActions =
+          footerWidget != null &&
+          MediaQuery.viewInsetsOf(context).bottom > 0 &&
+          box.maxWidth >= 480 &&
+          box.maxHeight < MediaQuery.textScalerOf(context).scale(108);
       // 操作区按自然高度布局；极矮窗口或长错误文案时限制其高度，
       // 让正文和操作区分别滚动，保留可访问的输入与提交入口。
       final maxFooterHeight = box.maxHeight.isFinite
           ? box.maxHeight - (box.maxHeight * .35).clamp(0.0, 48.0)
           : double.infinity;
-      return Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      return Flex(
+        direction: sideActions ? Axis.horizontal : Axis.vertical,
+        mainAxisSize: sideActions ? MainAxisSize.max : MainAxisSize.min,
+        crossAxisAlignment: sideActions
+            ? CrossAxisAlignment.center
+            : CrossAxisAlignment.stretch,
         children: [
           Flexible(
-            child: SingleChildScrollView(
-              padding: footerWidget == null
-                  ? AppFormSpacing.bodyPadding
-                  : compact
-                  ? const EdgeInsets.symmetric(horizontal: 20)
-                  : AppFormSpacing.bodyWithFooterPadding,
-              child: child,
+            fit: sideActions ? FlexFit.tight : FlexFit.loose,
+            child: ScrollEdges(
+              footer: footerWidget != null,
+              child: SingleChildScrollView(
+                padding: footerWidget == null
+                    ? AppFormSpacing.bodyPadding
+                    : compact
+                    ? const EdgeInsets.symmetric(horizontal: 20)
+                    : AppFormSpacing.bodyWithFooterPadding,
+                child: child,
+              ),
             ),
           ),
           if (footerWidget != null)
             ConstrainedBox(
-              constraints: BoxConstraints(maxHeight: maxFooterHeight),
+              constraints: sideActions
+                  ? BoxConstraints.tightFor(
+                      width: (box.maxWidth * .28).clamp(144.0, 220.0),
+                    )
+                  : BoxConstraints(maxHeight: maxFooterHeight),
               child: SingleChildScrollView(
                 primary: false,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const AppDivider(height: 1),
+                    if (!sideActions) const AppDivider(height: 1),
                     Padding(
-                      padding: compact
+                      padding: sideActions
+                          ? const EdgeInsetsDirectional.only(end: 20)
+                          : compact
                           ? const EdgeInsets.symmetric(horizontal: 20)
                           : AppFormSpacing.footerPadding,
                       child: footerWidget,
@@ -446,14 +467,16 @@ class AppFormSheet extends StatelessWidget {
 
   Widget _closeButton(BuildContext context) => SizedBox(
     width: 48,
-    child: AppGlass(
-      shadow: false,
-      borderRadius: BorderRadius.circular(100),
-      child: IconButton(
-        onPressed: onClose,
-        tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-        icon: Icon(Icons.close, color: AppColors.textSecondary),
+    child: IconButton(
+      style: IconButton.styleFrom(
+        backgroundColor: AppColors.textPrimary.withValues(
+          alpha: AppColors.isDark ? .10 : .055,
+        ),
+        shape: const CircleBorder(),
       ),
+      onPressed: onClose,
+      tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+      icon: Icon(Icons.close, color: AppColors.headerAction),
     ),
   );
 }

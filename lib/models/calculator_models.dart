@@ -8,8 +8,8 @@ class RecordStats {
   final double totalSellAmount; // 累计卖出净额
   final int buyCount; // 买入次数
   final int sellCount; // 卖出次数
-  final double maxBuyPrice; // 最高买入价
-  final double minBuyPrice; // 最低买入价
+  final double? maxTradePrice; // 最高交易价
+  final double? minTradePrice; // 最低交易价
   final double avgBuyPrice; // 每股净投入，扣除累计卖出净额，不是买入成交均价
   final double netCost; // 校正后的净投入，独立累计以避免大额历史流水相减丢失精度
   final double profitAdjustment;
@@ -21,8 +21,8 @@ class RecordStats {
     this.totalSellAmount = 0,
     this.buyCount = 0,
     this.sellCount = 0,
-    this.maxBuyPrice = 0,
-    this.minBuyPrice = 0,
+    this.maxTradePrice,
+    this.minTradePrice,
     this.avgBuyPrice = 0,
     this.netCost = 0,
     this.profitAdjustment = 0,

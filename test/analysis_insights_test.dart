@@ -449,7 +449,7 @@ void main() {
     await adjust();
     await t.drag(
       find.byKey(const ValueKey('analysis-pages')),
-      const Offset(320, 0),
+      const Offset(-320, 0),
     );
     await t.pumpAndSettle();
     expect(find.byType(MonthlyAmountChart), findsNothing);

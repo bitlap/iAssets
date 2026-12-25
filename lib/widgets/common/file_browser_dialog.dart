@@ -1,3 +1,4 @@
+import 'scroll_edges.dart';
 import '../../utils/center_toast.dart';
 import 'empty_state_widget.dart';
 import 'app_option_tile.dart';
@@ -294,7 +295,7 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
                     separatorBuilder: (_, _) => const AppDivider(height: 1),
                   ),
                 ],
-              );
+              ).withScrollEdges();
             },
           ),
         ),

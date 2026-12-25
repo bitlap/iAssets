@@ -1,5 +1,5 @@
-• Vergleichen Sie fünf Modelle und prüfen Sie Prognosefehler anhand früherer Kontostände. Linearer Trend · Gedämpfter Trend · Rückkehr zum Median · Zinseswachstum · Jahresmuster
-• Zinseswachstum — Mindestens 12 positive Werte über mindestens 365 Tage. Alle Werte positiv. Jahresmuster — Je ein Wert in den letzten 13 vollen Monaten.
+• Aktualisiere die Übersicht. Prüfe, ob die Summe erst nach dem Laden der Daten erscheint und bei fehlenden Kursen ein Hinweis angezeigt wird.
+• Wische in der Analyse und bei Vermögensänderungen über Tabs und Inhalte. Prüfe die Listenabstände und den oberen Rand der Einblendungen.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

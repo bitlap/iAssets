@@ -271,23 +271,11 @@ class _UpdateTitleState extends State<_UpdateTitle> {
   }
 
   void _showUpdate(BuildContext context, String label) {
-    final box = context.findRenderObject()! as RenderBox;
-    final overlay =
-        Navigator.of(context).overlay!.context.findRenderObject()! as RenderBox;
-    final origin = box.localToGlobal(Offset.zero, ancestor: overlay);
-    showMenu<void>(
+    showAppMenu<void>(
       context: context,
-      position: RelativeRect.fromRect(
-        Rect.fromLTWH(
-          origin.dx,
-          origin.dy + box.size.height,
-          box.size.width,
-          0,
-        ),
-        Offset.zero & overlay.size,
+      constraints: BoxConstraints(
+        maxWidth: MediaQuery.sizeOf(context).width - 16,
       ),
-      color: AppColors.surfaceMenu,
-      surfaceTintColor: Colors.transparent,
       menuPadding: EdgeInsets.zero,
       items: [
         PopupMenuItem<void>(
@@ -428,7 +416,6 @@ class _HomeActionsMenu extends StatelessWidget {
       // 两侧各 12 点，图标 20 点，图文间隔 8 点；长文本仍受屏宽约束。
       final menuWidth = (textWidth.ceilToDouble() + 52).clamp(0.0, maxWidth);
       return AppGlass(
-        shadow: false,
         borderRadius: BorderRadius.circular(100),
         child: AppPopupMenuButton<_HomeAction>(
           key: const ValueKey('home-actions-menu'),
