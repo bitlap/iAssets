@@ -7,7 +7,7 @@
   <a href="https://apps.apple.com/us/app/iassets/id6790114856">App Store 下载</a> ·
   <a href="https://testflight.apple.com/join/ZwARcf86">iOS TestFlight 测试版</a> ·
   <a href="https://github.com/bitlap/iAssets/releases">Android 内测 APK</a> ·
-  <a href="changelog/3.3.1.md">3.3.1 测试版更新日志</a> ·
+  <a href="changelog/3.4.0.md">3.4.0 测试版更新日志</a> ·
   <a href="docs/README.md">使用与开发文档</a> ·
   <a href="#反馈与交流">反馈与交流</a>
 </p>

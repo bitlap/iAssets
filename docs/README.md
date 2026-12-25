@@ -4,6 +4,7 @@
 
 | 文档 | 内容 |
 | --- | --- |
+| [资产预测](forecast.md) | 五种模型、模拟区间、历史回测和最低记录要求。 |
 | [首次使用与演示组合](first-use.md) | 首笔持仓、派息登记、现金记录和示例数据的隔离与清除。 |
 | [Android 内测下载与安装](android-testing.md) | master CI 的 APK、免购买 Pro、独立包名、数据迁移、签名与升级。 |
 | [Android 平台与商店接入](android.md) | 手机／平板适配、平台依赖、Google Drive、购买验证与正式签名。 |

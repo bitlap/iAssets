@@ -182,8 +182,19 @@ class _ForecastState extends State<_ForecastPage> {
                         decoration: BoxDecoration(
                           borderRadius: AppSlidingTabTrack.selectionRadius,
                           color: i == mode
-                              ? AppColors.surfaceElevated
+                              ? (AppColors.isDark
+                                    ? AppColors.surfaceElevated
+                                    : Colors.white)
                               : Colors.transparent,
+                          boxShadow: i == mode
+                              ? const [
+                                  BoxShadow(
+                                    color: Color(0x20000000),
+                                    blurRadius: 4,
+                                    offset: Offset(0, 1),
+                                  ),
+                                ]
+                              : null,
                         ),
                         child: Text(
                           t(

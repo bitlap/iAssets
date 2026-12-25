@@ -12,7 +12,7 @@
 | iOS 原生判定 | `ios/RunnerTests/RunnerTests.swift` | 老用户严格分界、生产/沙盒与 Bundle ID、商品 ID/类型匹配、撤销/升级、订阅与宽限期截止时间、永久权益优先级 |
 | Xcode 本地 StoreKit | `ios/RunnerTests/ProStoreKitTests.swift`、`ios/RunnerTests/Pro.storekit` | 通过原生 `ProStore` 加载真实 StoreKit 测试商品，验证购买、恢复、重复购买、退款、续订、到期与 Ask to Buy |
 
-购买页自动布局检查覆盖全部 31 种语言、320×900 手机与 1024×1100 iPad、深浅主题及 1.0 / 1.5 倍字号，共 248 组组合，逐项检查购买方案、六张权益卡片、免费额度与隐私说明。此次检查修复了大字号品牌标识和长语言恢复按钮的横向溢出。74 项相关 Flutter 测试、全项目静态分析、格式及 2 项原生文案脚本测试通过；这不代表全部语言已完成母语审校或真机视觉验收。完整语言范围及待测项按 [多语言维护说明](localization.md) 和 [发布测试索引](release-testing.md) 核对。
+购买页自动布局检查覆盖全部 31 种语言、320×900 手机与 1024×1100 iPad、深浅主题及 1.0 / 1.5 倍字号，共 248 组组合，逐项检查购买方案、八张权益卡片、免费额度与隐私说明。此次检查修复了大字号品牌标识和长语言恢复按钮的横向溢出。74 项相关 Flutter 测试、全项目静态分析、格式及 2 项原生文案脚本测试通过；这不代表全部语言已完成母语审校或真机视觉验收。完整语言范围及待测项按 [多语言维护说明](localization.md) 和 [发布测试索引](release-testing.md) 核对。
 
 StoreKit 适配器先检查 `VerificationResult.verified`，再将事实交给 `ProEntitlementPolicy`。原生测试直接覆盖生产代码使用的判定规则，不构造或伪造 Apple 签名交易。Flutter 测试模拟平台通道，验证购买结果字符串本身不能解锁权益，必须在后续权益快照中确认。
 

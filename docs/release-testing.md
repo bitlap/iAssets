@@ -14,6 +14,8 @@ Android 内测需额外验证 `store` 包不能获得测试 Pro、`internal` 的
 
 ## 功能与测试入口
 
+[资产预测](forecast.md)使用 `test/asset_forecast_test.dart` 验证时间截断、异常值、零分母、模拟复现和月末边界。使用 `test/dashboard_test.dart` 核对手机、平板、隐藏金额及点按切换，购买入口另见 `test/pro_page_test.dart`。
+
 以下代码路径相对于仓库根目录。
 
 | 功能 | 检查场景 | 测试入口示例 |
