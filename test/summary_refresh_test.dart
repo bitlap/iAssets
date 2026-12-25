@@ -577,7 +577,9 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.display.resetSize);
     Future<void> open(Size size, int count, {double scale = 1}) async {
+      tester.view.display.size = size;
       tester.view.physicalSize = size;
       await tester.pumpWidget(
         MaterialApp(

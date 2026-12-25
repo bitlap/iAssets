@@ -332,6 +332,8 @@ void main() {
     addTearDown(() => L10n.deviceLocale = originalLocale);
     L10n.deviceLocale = const Locale('en', 'GB');
     tester.view.physicalSize = const Size(390, 800);
+    tester.view.display.size = tester.view.physicalSize;
+    addTearDown(tester.view.display.resetSize);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
