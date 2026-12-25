@@ -3,5 +3,6 @@
   "120": { "historical": true },
   "121": { "historical": true },
   "122": { "includeChangelog": false },
-  "123": { "includeChangelog": false }
+  "123": { "includeChangelog": false },
+  "124": { "includeChangelog": false }
 }

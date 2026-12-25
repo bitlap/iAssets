@@ -10,7 +10,6 @@ import '../../services/serde/reliable_asset_store.dart';
 import '../common/app_borders.dart';
 import '../common/portfolio_section_heading.dart';
 import '../common/app_tap_surface.dart';
-import '../common/app_menu_layout.dart';
 import '../common/sliver_empty_state.dart';
 import '../common/floating_bottom_bar.dart';
 import '../../services/settings_service.dart';
@@ -53,8 +52,6 @@ import '../common/sensitive_text.dart';
 import 'asset_category_sheet.dart';
 import '../../services/pro_service.dart';
 import '../pro/pro_page.dart';
-
-enum _AssetCardAction { edit, changeCategory, rollover, reminder }
 
 class AssetsPage extends StatefulWidget {
   final List<StockModel> stocks;
@@ -1431,20 +1428,33 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
         labelKey: asset.type.name,
       ),
     );
-    final menuTextStyle = DefaultTextStyle.of(context).style
-        .merge(TextStyles.bodyRegular);
-    final canChangeCategory = _moveDestinations(asset).isNotEmpty;
-    final canRemind = asset is TimeDeposit && _demo == null;
-    final canRollover =
-        asset is TimeDeposit &&
-        !DateUtils.dateOnly(asset.endDate)
-            .isAfter(DateUtils.dateOnly(DateTime.now()));
-    final actions = [
-      (_AssetCardAction.edit, L10n.t('assetEdit')),
-      if (canChangeCategory)
-        (_AssetCardAction.changeCategory, AssetConfig.categoryMove),
-      if (canRollover) (_AssetCardAction.rollover, AssetConfig.depositRollover),
-      if (canRemind) (_AssetCardAction.reminder, L10n.t('reminderTitle')),
+    final actions = <(IconData, String, VoidCallback)>[
+      (Icons.edit_outlined, L10n.t('assetEdit'), edit),
+      if (_moveDestinations(asset).isNotEmpty)
+        (
+          Icons.category_outlined,
+          AssetConfig.categoryMove,
+          () {
+            _onChangeCategory(asset);
+          },
+        ),
+      if (asset is TimeDeposit) ...[
+        if (!DateUtils.dateOnly(asset.endDate)
+            .isAfter(DateUtils.dateOnly(DateTime.now())))
+          (
+            Icons.autorenew,
+            AssetConfig.depositRollover,
+            () => _onRolloverTD(asset),
+          ),
+        if (_demo == null)
+          (
+            Icons.notifications_outlined,
+            L10n.t('reminderTitle'),
+            () {
+              showDepositReminder(context, asset);
+            },
+          ),
+      ],
     ];
     return AssetCardFrame(
       institution: Institution.find(asset.institutionId),
@@ -1499,45 +1509,45 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
             ),
           SizedBox(
             height: 44,
-            child: AppPopupMenuButton<Object>(
-              key: ValueKey('asset-actions-${asset.id}'),
-              tooltip: AssetConfig.assetActions,
-              icon: Icon(
-                Icons.more_horiz,
-                size: 18,
-                color: AppColors.textSecondary,
-              ),
-              menuPadding: const EdgeInsets.symmetric(vertical: 4),
-              constraints: appTextMenuConstraints(
-                context,
-                actions.map((entry) => entry.$2),
-                menuTextStyle,
-              ),
-              onSelected: (action) {
-                if (action == _AssetCardAction.edit) {
-                  edit();
-                } else if (action == _AssetCardAction.changeCategory) {
-                  _onChangeCategory(asset);
-                } else if (action == _AssetCardAction.rollover &&
-                    asset is TimeDeposit) {
-                  _onRolloverTD(asset);
-                } else if (action == _AssetCardAction.reminder &&
-                    asset is TimeDeposit) {
-                  showDepositReminder(context, asset);
-                }
-              },
-              itemBuilder: (_) => [
-                for (final (action, label) in actions)
-                  PopupMenuItem<Object>(
-                    value: action,
-                    height: 48,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 10,
+            child: Builder(
+              builder: (anchor) => IconButton(
+                key: ValueKey('asset-actions-${asset.id}'),
+                tooltip: AssetConfig.assetActions,
+                style: IconButton.styleFrom(
+                  minimumSize: const Size(48, 44),
+                  padding: EdgeInsets.zero,
+                  backgroundColor: Colors.transparent,
+                ),
+                icon: Icon(
+                  Icons.more_horiz,
+                  size: 18,
+                  color: AppColors.textSecondary,
+                ),
+                onPressed: () async {
+                  final selected = await showAnchoredPanel<VoidCallback>(
+                    context: anchor,
+                    withinPane: true,
+                    constraints: AppActionSheet.anchoredConstraints,
+                    child: AppActionSheet(
+                      anchored: true,
+                      title: AssetConfig.assetActions,
+                      subtitle: name,
+                      child: AppOptionList(
+                        children: [
+                          for (final (icon, label, action) in actions)
+                            AppSheetAction(
+                              compact: true,
+                              icon: icon,
+                              title: label,
+                              onTap: () => Navigator.of(anchor).pop(action),
+                            ),
+                        ],
+                      ),
                     ),
-                    child: Text(label, style: menuTextStyle),
-                  ),
-              ],
+                  );
+                  if (anchor.mounted) selected?.call();
+                },
+              ),
             ),
           ),
         ],

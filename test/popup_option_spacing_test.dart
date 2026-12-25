@@ -60,7 +60,7 @@ void main() {
                   builder: (context) => TextButton(
                     onPressed: () => showAnchoredPanel<void>(
                       context: context,
-                      constraints: const BoxConstraints.tightFor(width: 280),
+                      constraints: AppActionSheet.anchoredConstraints,
                       child: menu,
                     ),
                     child: const Text('Open'),
