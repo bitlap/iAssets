@@ -10,6 +10,7 @@ import 'package:assets/widgets/common/portfolio_panes.dart';
 
 import 'package:assets/services/asset_history.dart';
 import 'package:assets/services/privacy_service.dart';
+import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/detail_list_sheet.dart';
 import 'package:assets/widgets/analysis/analysis_page.dart';
 import 'package:assets/widgets/analysis/analysis_tabs.dart';
@@ -374,6 +375,29 @@ void main() {
       await tester.pumpAndSettle();
       expect(chart, findsNothing);
       expect(noTrend, findsOneWidget);
+
+      history = Completer<List<PortfolioDay>>();
+      await tester.pumpWidget(shell(loading: false, revision: 3));
+      history.complete([sample(1, 90), sample(0, 90.002)]);
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(inCard(metrics, L10n.t('dashboardDaily')));
+      await tester.tap(inCard(metrics, L10n.t('dashboardDaily')));
+      await tester.pumpAndSettle();
+      final sheet = find.byType(DetailListSheet);
+      final zeroAmounts = inCard(sheet, r'$0.00');
+      expect(zeroAmounts, findsNWidgets(4));
+      for (final value in tester.widgetList<Text>(zeroAmounts)) {
+        expect(value.style?.color, AppColors.textSecondary);
+      }
+      final zeroPercent = inCard(sheet, '0.00%');
+      expect(zeroPercent, findsOneWidget);
+      expect(
+        tester.widget<Text>(zeroPercent).style?.color,
+        AppColors.textSecondary,
+      );
+      expect(inCard(sheet, r'+$0.00'), findsNothing);
+      Navigator.pop(tester.element(sheet));
+      await tester.pumpAndSettle();
     });
   }
 

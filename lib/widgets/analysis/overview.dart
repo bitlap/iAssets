@@ -623,6 +623,21 @@ class _DashboardState extends State<_Dashboard>
       CurrencyUtil.formatMoney(value, widget.currency, showPositiveSign: true);
 
   void showDailyChange(DailyAssetChange? change) {
+    (String, Color) display(double? value, {bool percentage = false}) {
+      if (value == null || !value.isFinite) {
+        return ('—', AppColors.textSecondary);
+      }
+      final zero = CurrencyUtil.formatDecimal(value.abs()) == '0.00';
+      final visible = zero ? 0.0 : value;
+      return (
+        percentage ? percent(visible) : signedMoney(visible),
+        zero ? AppColors.textSecondary : sign(visible),
+      );
+    }
+
+    final total = display(change?.total);
+    final rate = display(change?.percent, percentage: true);
+    final fx = display(change?.exchangeRateChange);
     final rows = change?.amounts.entries.toList() ?? [];
     rows.sort((a, b) => b.value.abs().compareTo(a.value.abs()));
     showAppBottomSheet<void>(
@@ -634,17 +649,12 @@ class _DashboardState extends State<_Dashboard>
           header: hidden || change == null
               ? null
               : HoldingSummaryRow(
-                  first: (t('activityChange'), signedMoney(change.total)),
-                  middle: (
-                    t('dashboardDailyPercent'),
-                    change.percent == null ? '—' : percent(change.percent!),
-                  ),
-                  last: (
-                    t('dashboardDailyFx'),
-                    change.exchangeRateChange == null
-                        ? '—'
-                        : signedMoney(change.exchangeRateChange!),
-                  ),
+                  first: (t('activityChange'), total.$1),
+                  middle: (t('dashboardDailyPercent'), rate.$1),
+                  last: (t('dashboardDailyFx'), fx.$1),
+                  firstValueColor: total.$2,
+                  middleValueColor: rate.$2,
+                  lastValueColor: fx.$2,
                 ),
           note: t('dashboardDailyHelp'),
           empty: EmptyStateWidget(
@@ -654,6 +664,7 @@ class _DashboardState extends State<_Dashboard>
           itemCount: hidden ? 0 : rows.length,
           itemBuilder: (_, index) {
             final row = rows[index];
+            final (text, color) = display(row.value);
             return Row(
               key: ValueKey(('daily-change', row.key)),
               children: [
@@ -669,12 +680,7 @@ class _DashboardState extends State<_Dashboard>
                     alignment: AlignmentDirectional.centerEnd,
                     child: Directionality(
                       textDirection: TextDirection.ltr,
-                      child: amount(
-                        signedMoney(row.value),
-                        size: 16,
-                        end: true,
-                        color: sign(row.value),
-                      ),
+                      child: amount(text, size: 16, end: true, color: color),
                     ),
                   ),
                 ),

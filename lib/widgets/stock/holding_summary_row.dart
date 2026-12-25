@@ -12,10 +12,13 @@ class HoldingSummaryRow extends StatelessWidget {
     required this.middle,
     required this.last,
     this.highlight,
+    this.firstValueColor,
+    this.middleValueColor,
+    this.lastValueColor,
   });
 
   final (String, String) first, middle, last;
-  final Color? highlight;
+  final Color? highlight, firstValueColor, middleValueColor, lastValueColor;
 
   @override
   Widget build(BuildContext context) {
@@ -26,16 +29,22 @@ class HoldingSummaryRow extends StatelessWidget {
         first.$2,
         TextAlign.start,
         AlignmentDirectional.centerStart,
-        AppColors.textPrimary,
+        firstValueColor ?? AppColors.textPrimary,
       ),
       (
         middle.$1,
         middle.$2,
         TextAlign.center,
         AlignmentDirectional.center,
-        color,
+        middleValueColor ?? color,
       ),
-      (last.$1, last.$2, TextAlign.end, AlignmentDirectional.centerEnd, color),
+      (
+        last.$1,
+        last.$2,
+        TextAlign.end,
+        AlignmentDirectional.centerEnd,
+        lastValueColor ?? color,
+      ),
     ];
     Widget row({required bool numbers}) => Row(
       spacing: AppLayout.sectionGap,
