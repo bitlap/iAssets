@@ -1,0 +1,6 @@
+• Sertakan dan kecualikan dividen. Bandingkan titik terakhir tiap rentang bulanan dan seluruh riwayat dengan hasil di atas.
+• Pastikan nilai hari ini tidak berubah dan nilai lama tetap ada setelah sinkronisasi dan pemulihan.
+
+Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
+
+https://github.com/bitlap/iAssets/issues

@@ -343,15 +343,37 @@ class ProfitSnapshot {
   final DateTime time;
   final double totalProfit;
 
-  ProfitSnapshot({required this.time, required this.totalProfit});
+  // totalProfit remains the adjustment-neutral intraday series, including
+  // for older clients. Legacy samples have no holding breakdown.
+  final double? holdingProfit;
+  final double? holdingDividends;
+
+  ProfitSnapshot({
+    required this.time,
+    required this.totalProfit,
+    this.holdingProfit,
+    this.holdingDividends,
+  });
+
+  double holdingAmount(bool includeDividends) {
+    final amount = holdingProfit;
+    if (amount == null) return totalProfit;
+    return includeDividends
+        ? amount + (holdingDividends ?? double.nan)
+        : amount;
+  }
 
   Map<String, dynamic> toJson() => {
     'time': time.toIso8601String(),
     'totalProfit': totalProfit,
+    if (holdingProfit != null) 'holdingProfit': holdingProfit,
+    if (holdingDividends != null) 'holdingDividends': holdingDividends,
   };
 
   factory ProfitSnapshot.fromJson(Map<String, dynamic> json) => ProfitSnapshot(
     time: DateTime.parse(json['time'] as String),
     totalProfit: (json['totalProfit'] as num).toDouble(),
+    holdingProfit: (json['holdingProfit'] as num?)?.toDouble(),
+    holdingDividends: (json['holdingDividends'] as num?)?.toDouble(),
   );
 }

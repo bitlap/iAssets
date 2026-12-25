@@ -12,6 +12,7 @@ import '../../models/stock_model.dart';
 import '../asset_history.dart';
 import '../profit_history_fx.dart';
 import '../../utils/stock_calculator.dart';
+import '../../utils/currency_util.dart';
 import '../../utils/trading_day_util.dart';
 import '../serde/closed_position.dart';
 import '../serde/stock_snapshot.dart';
@@ -105,21 +106,43 @@ class DemoPortfolio {
     String targetCurrency = 'USD',
   }) async {
     final start = todayBaseline;
-    return convertProfitHistory(
-      [
-        for (var i = 360; i > 0; i--)
-          ProfitSnapshot(
-            time: DateTime(
-              now.year,
-              now.month,
-              now.day - i,
-              now.hour,
-              now.minute,
-              now.second,
+    final initial = market.snapshot;
+    final payments = [
+      for (final stock in initial.stocks)
+        if (stock.shares > 0)
+          ...initial.dividends[stock.positionKey] ?? const <DividendRecord>[],
+    ];
+    ProfitSnapshot sample(int i) {
+      final time = DateTime(
+        now.year,
+        now.month,
+        now.day - i,
+        now.hour,
+        now.minute,
+        now.second,
+      );
+      final amount = start * (1 - i / 365) + math.sin(i / 10) * 32;
+      return ProfitSnapshot(
+        time: time,
+        totalProfit: amount,
+        holdingProfit: amount,
+        holdingDividends: payments
+            .where((d) => !d.date.isAfter(time))
+            .fold<double>(
+              0,
+              (sum, d) =>
+                  sum +
+                  CurrencyUtil.convertCurrency(
+                    d.afterTaxAmount,
+                    d.currency,
+                    'USD',
+                  ),
             ),
-            totalProfit: start * (1 - i / 365) + math.sin(i / 10) * 32,
-          ),
-      ],
+      );
+    }
+
+    return convertProfitHistory(
+      [for (var i = 360; i > 0; i--) sample(i)],
       targetCurrency,
       now: now,
       readDays: portfolioDays,

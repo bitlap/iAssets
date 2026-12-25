@@ -31,10 +31,37 @@ void main() {
       }
     }
   });
+  test('股息变动不增加今日点，重复刷新去重，重置保留持仓口径', () async {
+    for (final dividend in [1.0, 2.0, 2.0]) {
+      await IcloudStorage.recordProfitIfNeeded(
+        15,
+        'USD',
+        holdingProfit: 20,
+        holdingDividends: dividend,
+      );
+    }
+    final series = await IcloudStorage.loadTodayProfit();
+    expect(series.baseline, 15);
+    expect(series.points.map((s) => s.totalProfit), [15]);
+    expect(series.points.map((s) => s.holdingAmount(true)), [22]);
+    final reset = await IcloudStorage.resetTodayProfit(
+      series.day,
+      15,
+      expectedBaseline: 15,
+    );
+    expect(reset.points.single.holdingAmount(true), 22);
+  });
   test('daily and intraday histories round trip and convert without rewriting source', () async {
     final time = DateTime(2020, 1, 2, 12).toUtc();
     await IcloudStorage.portfolioDays(fx(time.toLocal(), 6.5));
-    final snapshots = [ProfitSnapshot(time: time, totalProfit: -12.5)];
+    final snapshots = [
+      ProfitSnapshot(
+        time: time,
+        totalProfit: -12.5,
+        holdingProfit: -10,
+        holdingDividends: 3,
+      ),
+    ];
     await IcloudStorage.saveDailyProfitHistory(snapshots);
     await IcloudStorage.saveIntradayProfitHistory(snapshots);
     final daily = await IcloudStorage.loadDailyProfitHistory(
@@ -46,6 +73,8 @@ void main() {
     expect(daily.single.time, time);
     expect(daily.single.totalProfit, -97.5);
     expect(intraday.single.totalProfit, -81.25);
+    expect(intraday.single.holdingAmount(true), -45.5);
+    expect(intraday.single.holdingAmount(false), -65);
     expect(
       (await IcloudStorage.loadDailyProfitHistory()).single.totalProfit,
       -12.5,

@@ -310,7 +310,7 @@ const Map<String, String> stringsVi = {
   "assetTotalCost": "Giá trị thị trường",
   "profitWithDividends": "Có cổ tức",
   "profitWithoutDividends": "Không có cổ tức",
-  "holdingProfitScope": "Chỉ tính cổ tức sau thuế đã nhận trong kỳ nắm giữ hiện tại. Chỉ lãi lỗ và tỷ lệ ở trên cùng thay đổi.",
+  "holdingProfitScope": "Chỉ tính cổ tức sau thuế đã nhận trong kỳ nắm giữ hiện tại. Lựa chọn áp dụng cho mọi khoảng thời gian trên biểu đồ trừ hôm nay.",
   "assetTotalProfit": "Lãi/lỗ nắm giữ",
   "assetTotalDividends": "Cổ tức",
   "assetExchangeRate": "Tỷ giá",
@@ -974,7 +974,8 @@ const Map<String, String> stringsVi = {
   "positionAdjustmentStale": "Vị thế đã thay đổi. Hãy mở lại biểu mẫu.",
   "positionAdjustmentDeleteConfirm":
       "Xóa điều chỉnh này sẽ tính lại vị thế từ các bản ghi còn lại. Xóa?",
-  "positionPerformanceHint": "Lãi/lỗ vị thế được tính theo chi phí đã điều chỉnh. Biểu đồ lợi nhuận và lãi/lỗ hôm nay không tính chênh lệch kế toán do điều chỉnh vị thế.",
+  "positionPerformanceHint":
+      "Lãi/lỗ vị thế được tính theo chi phí đã điều chỉnh.",
 
   // 收入日历与股票分析。
   "dashboardHeat": "Bản đồ nhiệt danh mục",

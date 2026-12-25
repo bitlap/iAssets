@@ -310,7 +310,7 @@ const Map<String, String> stringsDa = {
   "assetTotalCost": "Markedsværdi",
   "profitWithDividends": "Med udbytte",
   "profitWithoutDividends": "Uden udbytte",
-  "holdingProfitScope": "Kun nettoudbytte modtaget i den aktuelle ejerperiode tæller med. Valget påvirker kun gevinst og tab samt procenten øverst.",
+  "holdingProfitScope": "Kun nettoudbytte modtaget i den aktuelle ejerperiode tæller med. Valget gælder alle grafperioder undtagen i dag.",
   "assetTotalProfit": "Afkast på beholdninger",
   "assetTotalDividends": "Udbytte",
   "assetExchangeRate": "Valutakurs",
@@ -977,7 +977,8 @@ const Map<String, String> stringsDa = {
       "Antallet skal være over 0, og omkostningen skal være et gyldigt tal.",
   "positionAdjustmentStale": "Positionen er ændret. Åbn formularen igen.",
   "positionAdjustmentDeleteConfirm": "Hvis rettelsen slettes, genberegnes positionen ud fra de øvrige poster. Slet?",
-  "positionPerformanceHint": "Positionens resultat bruger den korrigerede omkostning. Afkastgrafer og dagens resultat udelukker regnskabsændringer fra positionsrettelser.",
+  "positionPerformanceHint":
+      "Positionens resultat bruger den korrigerede omkostning.",
 
   // 收入日历与股票分析。
   "dashboardHeat": "Varmekort over beholdninger",

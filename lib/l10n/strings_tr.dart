@@ -310,7 +310,7 @@ const Map<String, String> stringsTr = {
   "assetTotalCost": "Piyasa Değeri",
   "profitWithDividends": "Temettü dahil",
   "profitWithoutDividends": "Temettü hariç",
-  "holdingProfitScope": "Yalnızca mevcut elde tutma süresinde alınan net temettüler sayılır. Sadece üstteki kâr zarar ve yüzdesi değişir.",
+  "holdingProfitScope": "Yalnızca mevcut elde tutma süresinde alınan net temettüler sayılır. Seçim, bugün hariç tüm grafik dönemlerine uygulanır.",
   "assetTotalProfit": "Pozisyon Kâr/Zararı",
   "assetTotalDividends": "Temettüler",
   "assetExchangeRate": "Döviz kuru",
@@ -974,7 +974,8 @@ const Map<String, String> stringsTr = {
       "Hisse adedi 0’dan büyük, maliyet geçerli bir sayı olmalıdır.",
   "positionAdjustmentStale": "Pozisyon değişti. Formu yeniden açın.",
   "positionAdjustmentDeleteConfirm": "Bu düzeltme silinince pozisyon kalan kayıtlardan yeniden hesaplanır. Silinsin mi?",
-  "positionPerformanceHint": "Pozisyon kâr/zararı düzeltilmiş maliyeti kullanır. Getiri grafikleri ve bugünkü kâr/zarar, pozisyon düzeltmelerinin muhasebe farklarını içermez.",
+  "positionPerformanceHint":
+      "Pozisyon kâr/zararı düzeltilmiş maliyeti kullanır.",
 
   // 收入日历与股票分析。
   "dashboardHeat": "Pozisyon ısı haritası",

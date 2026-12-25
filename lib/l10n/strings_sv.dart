@@ -309,7 +309,7 @@ const Map<String, String> stringsSv = {
   "assetTotalCost": "Marknadsvärde",
   "profitWithDividends": "Med utdelning",
   "profitWithoutDividends": "Utan utdelning",
-  "holdingProfitScope": "Endast nettoutdelning som tagits emot under den aktuella innehavsperioden räknas. Bara resultat och procent högst upp ändras.",
+  "holdingProfitScope": "Endast nettoutdelning som tagits emot under den aktuella innehavsperioden räknas. Valet gäller alla perioder i diagrammet utom i dag.",
   "assetTotalProfit": "Vinst/förlust på innehav",
   "assetTotalDividends": "Utdelningar",
   "assetExchangeRate": "Växelkurs",
@@ -977,7 +977,8 @@ const Map<String, String> stringsSv = {
       "Antalet måste överstiga 0 och kostnaden vara ett giltigt tal.",
   "positionAdjustmentStale": "Positionen har ändrats. Öppna formuläret igen.",
   "positionAdjustmentDeleteConfirm": "Om korrigeringen tas bort räknas positionen om från återstående poster. Ta bort?",
-  "positionPerformanceHint": "Positionens resultat använder den korrigerade kostnaden. Avkastningsgrafer och dagens resultat utesluter bokföringsändringar från positionskorrigeringar.",
+  "positionPerformanceHint":
+      "Positionens resultat använder den korrigerade kostnaden.",
 
   // 收入日历与股票分析。
   "dashboardHeat": "Värmekarta för innehav",

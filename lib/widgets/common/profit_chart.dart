@@ -34,6 +34,8 @@ class ProfitChartWidget extends StatefulWidget {
   final VoidCallback? onResetToday;
   final ValueChanged<ProfitSnapshot>? onRemovePoint;
   final double totalProfit;
+  final double? currentHoldingProfit;
+  final bool includeDividends;
   final String targetCurrency;
 
   const ProfitChartWidget({
@@ -43,6 +45,8 @@ class ProfitChartWidget extends StatefulWidget {
     this.onResetToday,
     this.onRemovePoint,
     required this.totalProfit,
+    this.currentHoldingProfit,
+    this.includeDividends = false,
     required this.targetCurrency,
   });
 
@@ -100,6 +104,12 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
   @override
   void didUpdateWidget(covariant ProfitChartWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (_selectedRange != ChartPeriod.today &&
+        (widget.includeDividends != oldWidget.includeDividends ||
+            widget.currentHoldingProfit != oldWidget.currentHoldingProfit)) {
+      _selectedIndex = null;
+      _applyRange();
+    }
     if (widget.todaySeries != oldWidget.todaySeries ||
         widget.totalProfit != oldWidget.totalProfit ||
         widget.targetCurrency != oldWidget.targetCurrency) {
@@ -186,10 +196,29 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
       // 今日快照按美东 9:00 日界过滤，与卡片使用相同基线。
       _snapshots = List.of(_intradaySnapshots);
     } else {
-      final since = _selectedRange.start(_demo?.now ?? DateTime.now());
+      final now = _demo?.now ?? DateTime.now();
+      final since = _selectedRange.start(now);
+      final current = widget.currentHoldingProfit;
+      // A cached header alone cannot open a new session. Keep yesterday's
+      // actual last sample until the first successful refresh after rollover.
+      final session = TradingDayUtil.tradingDayKey(now);
+      final sampledAt = _intradaySnapshots.lastOrNull?.time;
+      final live =
+          current != null &&
+          current.isFinite &&
+          sampledAt != null &&
+          TradingDayUtil.tradingDayKey(sampledAt) == session;
       _snapshots = [
         for (final point in _dailySnapshots)
-          if (since == null || !point.time.isBefore(since)) point,
+          if ((since == null || !point.time.isBefore(since)) &&
+              (!live ||
+                  (point.time.isBefore(now) &&
+                      TradingDayUtil.tradingDayKey(point.time) != session)))
+            ProfitSnapshot(
+              time: point.time,
+              totalProfit: point.holdingAmount(widget.includeDividends),
+            ),
+        if (live) ProfitSnapshot(time: sampledAt, totalProfit: current),
       ];
     }
     _snapshots.sort((a, b) => a.time.compareTo(b.time));

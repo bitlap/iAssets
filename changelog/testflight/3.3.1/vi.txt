@@ -1,0 +1,6 @@
+• Bật rồi tắt tính cổ tức. So sánh điểm cuối của các khoảng theo tháng và toàn bộ lịch sử với kết quả ở trên.
+• Kiểm tra giá trị hôm nay không đổi và các giá trị cũ vẫn còn sau khi đồng bộ và khôi phục.
+
+Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
+
+https://github.com/bitlap/iAssets/issues

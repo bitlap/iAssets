@@ -1,3 +1,5 @@
+import 'package:assets/services/demo/demo_portfolio.dart';
+import 'package:assets/widgets/common/demo_scope.dart';
 import 'package:assets/widgets/common/chart_period.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -12,6 +14,24 @@ import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/profit_chart.dart';
 
 import 'support/core_fixtures.dart' show waitForTestCondition;
+
+class _ChartDemo extends DemoPortfolio {
+  bool hasCurrentSample = true;
+  _ChartDemo() : super(DateTime(2026, 12, 22, 12), seed: 1);
+  @override
+  Future<List<ProfitSnapshot>> loadDailyProfitHistory({
+    String targetCurrency = 'USD',
+  }) async => [
+    ProfitSnapshot(time: now.subtract(const Duration(days: 3)), totalProfit: 8),
+    ProfitSnapshot(
+      time: now.subtract(const Duration(days: 2)),
+      totalProfit: 12,
+      holdingProfit: 18,
+      holdingDividends: 4,
+    ),
+    if (hasCurrentSample) ProfitSnapshot(time: now, totalProfit: 19),
+  ];
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -39,6 +59,82 @@ void main() {
   });
 
   for (final wide in [false, true]) {
+    testWidgets('含息切换更新所有日线和末点，保留旧点及今日基线 wide=$wide', (tester) async {
+      final demo = _ChartDemo();
+      final series = (
+        day: TradingDayUtil.tradingDayKey(demo.now),
+        baseline: 2.0,
+        points: [
+          ProfitSnapshot(
+            time: demo.now,
+            totalProfit: 5,
+            holdingProfit: 23,
+            holdingDividends: 6,
+          ),
+        ],
+      );
+      Future<void> render(bool include, {bool fresh = true}) async {
+        demo.hasCurrentSample = fresh;
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: DemoScope(
+                portfolio: demo,
+                child: ProfitChartWidget(
+                  wide: wide,
+                  totalProfit: 23,
+                  includeDividends: include,
+                  currentHoldingProfit: include ? 29 : 23,
+                  targetCurrency: 'USD',
+                  todaySeries: fresh
+                      ? series
+                      : (
+                          day: series.day,
+                          baseline: null,
+                          points: <ProfitSnapshot>[],
+                        ),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+      }
+
+      List<double> values() {
+        final dynamic painter = tester
+            .widget<CustomPaint>(find.byKey(const ValueKey('profit-plot')))
+            .painter;
+        return [
+          for (final point in painter.snapshots as List<ProfitSnapshot>)
+            point.totalProfit,
+        ];
+      }
+
+      await render(true);
+      await tester.tap(find.byIcon(Icons.expand_more));
+      await tester.pumpAndSettle();
+      expect(values(), [3]);
+      for (final range in ChartPeriod.values.skip(1)) {
+        await tester.tap(find.byKey(ValueKey('chart-period-${range.name}')));
+        await tester.pumpAndSettle();
+        expect(values(), [8, 22, 29]);
+        await render(false);
+        expect(values(), [8, 18, 23]);
+        await render(true);
+        expect(values(), [8, 22, 29]);
+      }
+      await render(true, fresh: false);
+      expect(values(), [8, 22]); // No new point from the cached header.
+      await render(false, fresh: false);
+      expect(values(), [8, 18]);
+      await render(true);
+      expect(values(), [8, 22, 29]);
+      await tester.tap(find.byKey(const ValueKey('chart-period-today')));
+      await tester.pumpAndSettle();
+      await render(false);
+      expect(values(), [3]);
+    });
     testWidgets('盈亏预览紧凑，空状态与总览共用提示布局 wide=$wide', (tester) async {
       L10n.applyLanguage('zh');
       tester.view.devicePixelRatio = 1;

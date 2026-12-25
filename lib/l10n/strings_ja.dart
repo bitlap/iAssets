@@ -303,7 +303,7 @@ const Map<String, String> stringsJa = {
   "assetTotalCost": "市場価値",
   "profitWithDividends": "配当込み",
   "profitWithoutDividends": "配当なし",
-  "holdingProfitScope": "現在の保有期間中に受け取った税引後配当のみが対象です。切り替えると上部の保有損益と損益率のみが変わります。",
+  "holdingProfitScope": "現在の保有期間中に受け取った税引後配当のみが対象です。「今日」以外のすべての期間のグラフにも反映されます。",
   "assetTotalProfit": "保有損益",
   "assetTotalDividends": "保有株の配当",
   "assetExchangeRate": "為替レート",
@@ -957,8 +957,7 @@ const Map<String, String> stringsJa = {
   "positionInvalidInput": "株数は0より大きく、コストは有効な数値で入力してください。",
   "positionAdjustmentStale": "保有情報が変わりました。フォームを開き直してください。",
   "positionAdjustmentDeleteConfirm": "この修正を削除すると、残りの記録から保有情報を再計算します。削除しますか？",
-  "positionPerformanceHint":
-      "保有損益は修正後のコストで計算します。収益グラフと当日損益には保有情報修正による帳簿上の差額を含めません。",
+  "positionPerformanceHint": "保有損益は修正後のコストで計算します。",
 
   // 收入日历与股票分析。
   "dashboardHeat": "保有銘柄ヒートマップ",

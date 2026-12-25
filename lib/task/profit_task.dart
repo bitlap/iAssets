@@ -68,6 +68,8 @@ Future<void> updateBackgroundProfit({
         StockCalculator.performanceAdjustment(stocks, records, currency),
     currency,
     backgroundSource: data,
+    holdingProfit: summary.totalProfit,
+    holdingDividends: summary.holdingDividends.total,
     startedAt: startedAt,
   );
   debugPrint(

@@ -305,7 +305,7 @@ const Map<String, String> stringsZh = {
   'assetTotalCost': '持仓市值',
   "profitWithDividends": "包含股息",
   "profitWithoutDividends": "不包含股息",
-  "holdingProfitScope": "仅计入本轮持仓已到账的税后股息。切换只影响顶部持仓盈亏和盈亏率。",
+  "holdingProfitScope": "仅计入本轮持仓已到账的税后股息。除「今天」外，盈亏曲线跟随切换。缺少股息明细的旧记录保留原值。",
   'assetTotalProfit': '持仓盈亏',
   'assetTotalDividends': "持仓股息",
   'assetExchangeRate': '汇率',
@@ -982,7 +982,7 @@ const Map<String, String> stringsZh = {
   "positionInvalidInput": "股数须大于 0，成本须为有效数字。",
   "positionAdjustmentStale": "持仓已变化，请重新打开后校正。",
   "positionAdjustmentDeleteConfirm": "删除校正记录后，将按其余记录重新计算持仓。确定删除？",
-  "positionPerformanceHint": "持仓盈亏按校正后的成本计算。收益曲线与今日盈亏不计入持仓校正产生的账面差额。",
+  "positionPerformanceHint": "持仓盈亏按校正后的成本计算。今日盈亏剔除校正产生的账面差额。",
 
   // 收入日历与股票分析。
   "dashboardHeat": "持仓热力图",

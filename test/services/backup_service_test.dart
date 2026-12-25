@@ -148,10 +148,48 @@ void main() {
     }
   });
 
+  test('跨日前导出，恢复保留当日最后一次持仓金额，日内基线重新建立', () async {
+    for (final amount in [10.0, 15.0]) {
+      await IcloudStorage.recordProfitIfNeeded(
+        amount,
+        'USD',
+        holdingProfit: amount + 5,
+        holdingDividends: 4,
+      );
+    }
+    final backup = await BackupService.exportAll();
+    final history = backup['profitHistory'] as Map;
+    expect(history['intraday'], isEmpty);
+    expect(history['baselines'], isEmpty);
+    expect((history['daily'] as List).single['holdingProfit'], 20);
+    expect(await BackupService.importAll(backup, throwOnError: true), isTrue);
+    expect((await IcloudStorage.loadTodayProfit()).baseline, isNull);
+    final restored = await StockDataManager.loadDailyProfitHistory();
+    expect(restored.single.holdingAmount(true), 24);
+    await IcloudStorage.recordProfitIfNeeded(
+      16,
+      'USD',
+      holdingProfit: 21,
+      holdingDividends: 4,
+    );
+    expect(
+      (await StockDataManager.loadDailyProfitHistory()).single.holdingAmount(
+        true,
+      ),
+      25,
+    );
+  });
+
   test('external backup restores daily history only, even for legacy intraday data', () async {
     final profit = {
       'daily': [
-        {'time': '2026-12-12T14:00:00.000Z', 'totalProfit': -10.0},
+        {'time': '2026-12-11T14:00:00.000Z', 'totalProfit': -12.0},
+        {
+          'time': '2026-12-12T14:00:00.000Z',
+          'totalProfit': -10.0,
+          'holdingProfit': -3.0,
+          'holdingDividends': 5.0,
+        },
       ],
       'intraday': [
         {'time': '2026-12-13T14:00:00.000Z', 'totalProfit': 20.0},

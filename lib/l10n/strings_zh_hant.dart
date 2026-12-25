@@ -305,7 +305,7 @@ const Map<String, String> stringsZhHant = {
   'assetTotalCost': '持倉市值',
   "profitWithDividends": "包含股息",
   "profitWithoutDividends": "不包含股息",
-  "holdingProfitScope": "僅計入本輪持倉已入帳的稅後股息。切換只影響頂部持倉損益和損益率。",
+  "holdingProfitScope": "僅計入本輪持倉已入帳的稅後股息。除「今天」外，損益曲線隨選項切換。缺少股息明細的舊紀錄保留原值。",
   'assetTotalProfit': '持倉損益',
   'assetTotalDividends': "持倉股息",
   'assetExchangeRate': '匯率',
@@ -983,7 +983,7 @@ const Map<String, String> stringsZhHant = {
   "positionInvalidInput": "股數須大於 0，成本須為有效數字。",
   "positionAdjustmentStale": "持倉已變更，請重新開啟後校正。",
   "positionAdjustmentDeleteConfirm": "刪除校正紀錄後，將依其餘紀錄重新計算持倉。確定刪除？",
-  "positionPerformanceHint": "持倉損益依校正後的成本計算。收益曲線與今日損益不計入持倉校正產生的帳面差額。",
+  "positionPerformanceHint": "持倉損益依校正後的成本計算。今日損益扣除校正產生的帳面差額。",
 
   // 收入日历与股票分析。
   "dashboardHeat": "持倉熱力圖",

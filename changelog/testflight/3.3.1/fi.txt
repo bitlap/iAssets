@@ -1,0 +1,6 @@
+• Ota osingot mukaan ja poista ne. Vertaa kuukausijaksojen ja koko historian viimeistä pistettä yläreunan tulokseen.
+• Tarkista, että tämän päivän arvo ei muutu ja vanhat arvot säilyvät synkronoinnin ja palautuksen jälkeen.
+
+Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
+
+https://github.com/bitlap/iAssets/issues

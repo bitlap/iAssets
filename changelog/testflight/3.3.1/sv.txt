@@ -1,0 +1,6 @@
+• Slå på och av utdelningar. Jämför sista punkten för varje månadsintervall och hela perioden med resultatet överst.
+• Kontrollera att dagens värde inte ändras och att gamla värden finns kvar efter synkning och återställning.
+
+Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
+
+https://github.com/bitlap/iAssets/issues

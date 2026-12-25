@@ -986,6 +986,8 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
               currency,
             ),
         currency,
+        holdingProfit: summary.totalProfit,
+        holdingDividends: summary.holdingDividends.total,
         startedAt: startedAt,
         isCurrent: () => isCurrent() && identical(stocks, updated),
       );

@@ -308,7 +308,7 @@ const Map<String, String> stringsMs = {
   "assetTotalCost": "Nilai Pasaran",
   "profitWithDividends": "Dengan dividen",
   "profitWithoutDividends": "Tanpa dividen",
-  "holdingProfitScope": "Hanya dividen bersih yang diterima dalam tempoh pegangan semasa dikira. Hanya untung rugi dan peratusan di bahagian atas berubah.",
+  "holdingProfitScope": "Hanya dividen bersih yang diterima dalam tempoh pegangan semasa dikira. Pilihan ini terpakai pada semua tempoh carta kecuali hari ini.",
   "assetTotalProfit": "Untung/Rugi Pegangan",
   "assetTotalDividends": "Dividen",
   "assetExchangeRate": "Kadar pertukaran",
@@ -974,7 +974,8 @@ const Map<String, String> stringsMs = {
       "Bilangan saham mesti melebihi 0 dan kos mestilah nombor yang sah.",
   "positionAdjustmentStale": "Posisi telah berubah. Buka semula borang.",
   "positionAdjustmentDeleteConfirm": "Memadam pembetulan ini mengira semula posisi daripada rekod selebihnya. Padam?",
-  "positionPerformanceHint": "Untung/rugi posisi menggunakan kos yang dibetulkan. Carta pulangan dan untung/rugi hari ini tidak termasuk perubahan perakaunan daripada pembetulan posisi.",
+  "positionPerformanceHint":
+      "Untung/rugi posisi menggunakan kos yang dibetulkan.",
 
   // 收入日历与股票分析。
   "dashboardHeat": "Peta haba pegangan",

@@ -311,7 +311,7 @@ const Map<String, String> stringsDe = {
   "assetTotalCost": "Marktwert",
   "profitWithDividends": "Mit Dividenden",
   "profitWithoutDividends": "Ohne Dividenden",
-  "holdingProfitScope": "Nur erhaltene Nettodividenden der aktuellen Haltedauer zählen. Die Auswahl ändert nur den Gewinn oder Verlust und den Prozentsatz oben.",
+  "holdingProfitScope": "Nur erhaltene Nettodividenden der aktuellen Haltedauer zählen. Die Auswahl gilt für alle Diagrammzeiträume außer „Heute“.",
   "assetTotalProfit": "Gewinn/Verlust der gehaltenen Positionen",
   "assetTotalDividends": "Dividenden",
   "assetExchangeRate": "Wechselkurs",
@@ -977,7 +977,8 @@ const Map<String, String> stringsDe = {
   "positionAdjustmentStale":
       "Die Position hat sich geändert. Öffnen Sie das Formular erneut.",
   "positionAdjustmentDeleteConfirm": "Diese Korrektur löschen und die Position aus den übrigen Einträgen neu berechnen?",
-  "positionPerformanceHint": "Der Positionsgewinn/-verlust verwendet die korrigierten Kosten. Renditekurven und der heutige Gewinn/Verlust schließen buchhalterische Änderungen durch Positionskorrekturen aus.",
+  "positionPerformanceHint":
+      "Der Positionsgewinn/-verlust verwendet die korrigierten Kosten.",
 
   // 收入日历与股票分析。
   "dashboardHeat": "Positions-Heatmap",

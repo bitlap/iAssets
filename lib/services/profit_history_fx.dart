@@ -41,12 +41,15 @@ Future<List<ProfitSnapshot>> convertProfitHistory(
     );
   }
   final fallback = currency == usd ? 1.0 : factors[today] ?? double.nan;
-  return [
-    for (final s in samples)
-      ProfitSnapshot(
-        time: s.time,
-        totalProfit:
-            (s.totalProfit - baseline) * (factors[date(s.time)] ?? fallback),
-      ),
-  ];
+  return samples.map((s) {
+    final factor = factors[date(s.time)] ?? fallback;
+    return ProfitSnapshot(
+      time: s.time,
+      totalProfit: (s.totalProfit - baseline) * factor,
+      holdingProfit: s.holdingProfit == null ? null : s.holdingProfit! * factor,
+      holdingDividends: s.holdingDividends == null
+          ? null
+          : s.holdingDividends! * factor,
+    );
+  }).toList();
 }

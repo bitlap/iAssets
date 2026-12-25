@@ -309,7 +309,7 @@ const Map<String, String> stringsHi = {
   "assetTotalCost": "बाज़ार मूल्य",
   "profitWithDividends": "लाभांश सहित",
   "profitWithoutDividends": "लाभांश के बिना",
-  "holdingProfitScope": "केवल मौजूदा होल्डिंग अवधि में मिले कर के बाद के लाभांश गिने जाते हैं। इससे सिर्फ़ ऊपर दिखने वाला लाभ-हानि और उसका प्रतिशत बदलता है।",
+  "holdingProfitScope": "केवल मौजूदा होल्डिंग अवधि में मिले कर के बाद के लाभांश गिने जाते हैं। यह विकल्प आज को छोड़कर चार्ट की सभी अवधियों पर लागू होता है।",
   "assetTotalProfit": "होल्डिंग लाभ/हानि",
   "assetTotalDividends": "लाभांश",
   "assetExchangeRate": "विनिमय दर",
@@ -974,7 +974,8 @@ const Map<String, String> stringsHi = {
   "positionAdjustmentStale": "पोज़िशन बदल गई है। फ़ॉर्म फिर से खोलें।",
   "positionAdjustmentDeleteConfirm":
       "यह सुधार हटाने पर शेष रिकॉर्ड से पोज़िशन की पुनर्गणना होगी। हटाएं?",
-  "positionPerformanceHint": "पोज़िशन का लाभ-हानि सुधारी गई लागत से गणना होता है। रिटर्न चार्ट और आज के लाभ-हानि में पोज़िशन सुधार के लेखांकन अंतर शामिल नहीं होते।",
+  "positionPerformanceHint":
+      "पोज़िशन का लाभ-हानि सुधारी गई लागत से गणना होता है।",
 
   // 收入日历与股票分析。
   "dashboardHeat": "होल्डिंग हीटमैप",

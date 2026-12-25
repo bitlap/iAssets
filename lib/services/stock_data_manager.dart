@@ -238,7 +238,10 @@ class StockDataManager {
   /// 加载天级收益快照历史
   static Future<List<ProfitSnapshot>> loadDailyProfitHistory({
     String targetCurrency = AppConfig.defaultCurrency,
-  }) => IcloudStorage.loadDailyProfitHistory(targetCurrency: targetCurrency);
+  }) => IcloudStorage.loadDailyProfitHistory(
+    targetCurrency: targetCurrency,
+    includePending: true,
+  );
 
   /// 加载日内收益快照历史
   static Future<List<ProfitSnapshot>> loadIntradayProfitHistory({

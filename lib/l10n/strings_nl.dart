@@ -305,7 +305,7 @@ const Map<String, String> stringsNl = {
   "assetTotalCost": "Marktwaarde",
   "profitWithDividends": "Met dividend",
   "profitWithoutDividends": "Zonder dividend",
-  "holdingProfitScope": "Alleen ontvangen nettodividend uit de huidige bezitsperiode telt mee. Alleen het resultaat en het percentage bovenaan veranderen.",
+  "holdingProfitScope": "Alleen ontvangen nettodividend uit de huidige bezitsperiode telt mee. De keuze geldt voor alle perioden van de grafiek behalve vandaag.",
   "assetTotalProfit": "Winst/verlies op posities",
   "assetTotalDividends": "Dividend",
   "assetExchangeRate": "Wisselkoers",
@@ -967,7 +967,8 @@ const Map<String, String> stringsNl = {
   "positionAdjustmentStale":
       "De positie is gewijzigd. Open het formulier opnieuw.",
   "positionAdjustmentDeleteConfirm": "Deze correctie verwijderen en de positie herberekenen uit de overige gegevens?",
-  "positionPerformanceHint": "Het positieresultaat gebruikt de gecorrigeerde kosten. Rendementsgrafieken en het resultaat van vandaag sluiten boekhoudkundige wijzigingen door positiecorrecties uit.",
+  "positionPerformanceHint":
+      "Het positieresultaat gebruikt de gecorrigeerde kosten.",
 
   // 收入日历与股票分析。
   "dashboardHeat": "Heatmap van posities",

@@ -307,7 +307,7 @@ const Map<String, String> stringsHe = {
   "assetTotalCost": "ערך שוק",
   "profitWithDividends": "כולל דיבידנדים",
   "profitWithoutDividends": "ללא דיבידנדים",
-  "holdingProfitScope": "רק דיבידנדים נטו שהתקבלו בתקופת ההחזקה הנוכחית נכללים. הבחירה משנה רק את הרווח או ההפסד ואת האחוז בראש המסך.",
+  "holdingProfitScope": "רק דיבידנדים נטו שהתקבלו בתקופת ההחזקה הנוכחית נכללים. הבחירה חלה על כל התקופות בגרף למעט היום.",
   "assetTotalProfit": "רווח והפסד מההחזקות",
   "assetTotalDividends": "דיבידנדים",
   "assetExchangeRate": "שער חליפין",
@@ -968,7 +968,8 @@ const Map<String, String> stringsHe = {
   "positionAdjustmentStale": "הפוזיציה השתנתה. יש לפתוח שוב את הטופס.",
   "positionAdjustmentDeleteConfirm":
       "מחיקת התיקון תחשב מחדש את הפוזיציה לפי יתר הרשומות. למחוק?",
-  "positionPerformanceHint": "הרווח וההפסד של הפוזיציה מחושבים לפי העלות המתוקנת. גרפי התשואה והרווח וההפסד היומי אינם כוללים שינויים חשבונאיים מתיקוני פוזיציה.",
+  "positionPerformanceHint":
+      "הרווח וההפסד של הפוזיציה מחושבים לפי העלות המתוקנת.",
 
   // 收入日历与股票分析。
   "dashboardHeat": "מפת חום של החזקות",

@@ -304,7 +304,8 @@ const Map<String, String> stringsKo = {
   "assetTotalCost": "시장 가치",
   "profitWithDividends": "배당금 포함",
   "profitWithoutDividends": "배당금 제외",
-  "holdingProfitScope": "현재 보유 기간에 받은 세후 배당금만 반영합니다. 상단의 보유 손익과 손익률만 변경됩니다.",
+  "holdingProfitScope":
+      "현재 보유 기간에 받은 세후 배당금만 반영합니다. 오늘을 제외한 모든 기간의 차트에도 적용됩니다.",
   "assetTotalProfit": "보유 손익",
   "assetTotalDividends": "보유 주식 배당금",
   "assetExchangeRate": "환율",
@@ -955,8 +956,7 @@ const Map<String, String> stringsKo = {
   "positionAdjustmentStale": "보유 내역이 변경되었습니다. 양식을 다시 열어 주세요.",
   "positionAdjustmentDeleteConfirm":
       "이 조정을 삭제하면 나머지 기록으로 보유 내역을 다시 계산합니다. 삭제할까요?",
-  "positionPerformanceHint":
-      "보유 손익은 조정된 비용으로 계산합니다. 수익 차트와 오늘 손익에는 보유 조정으로 인한 장부상 차액이 포함되지 않습니다.",
+  "positionPerformanceHint": "보유 손익은 조정된 비용으로 계산합니다.",
 
   // 收入日历与股票分析。
   "dashboardHeat": "보유 종목 히트맵",

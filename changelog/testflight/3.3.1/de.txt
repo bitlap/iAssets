@@ -1,0 +1,6 @@
+• Schalten Sie Dividenden ein und aus. Vergleichen Sie für alle Monatszeiträume und den Gesamtzeitraum den letzten Punkt mit dem Ergebnis oben.
+• Prüfen Sie, ob der heutige Wert gleich bleibt und alte Werte nach Synchronisierung und Wiederherstellung erhalten bleiben.
+
+Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
+
+https://github.com/bitlap/iAssets/issues
