@@ -182,7 +182,7 @@ class _ForecastState extends State<_ForecastPage> {
                         decoration: BoxDecoration(
                           borderRadius: AppSlidingTabTrack.selectionRadius,
                           color: i == mode
-                              ? AppColors.primaryButton
+                              ? AppColors.surfaceElevated
                               : Colors.transparent,
                         ),
                         child: Text(
@@ -196,10 +196,9 @@ class _ForecastState extends State<_ForecastPage> {
                           textAlign: TextAlign.center,
                           style: AppSlidingTabTrack.labelStyle(context)
                               .copyWith(
-                                color: AppSlidingTabTrack.labelColor(
-                                  mode.toDouble(),
-                                  i,
-                                ),
+                                color: i == mode
+                                    ? AppColors.textPrimary
+                                    : AppColors.textSecondary,
                               ),
                         ),
                       ),
@@ -265,6 +264,97 @@ class _ForecastState extends State<_ForecastPage> {
     return e == null ? '—' : '${(e * 100).toStringAsFixed(2)}%';
   }
 
+  String delta(double amount) => CurrencyUtil.formatMoney(
+    amount,
+    owner.widget.currency,
+    showPositiveSign: true,
+  );
+  String percent(double from, double to) {
+    if (from == 0) return '—';
+    final pct = (to - from) * 100 / from.abs();
+    return '${pct > 0 ? '+' : ''}${pct.toStringAsFixed(2)}%';
+  }
+
+  Color changeColor(double v) => v == 0
+      ? AppColors.textSecondary
+      : v > 0
+      ? AppColors.rise
+      : AppColors.fall;
+  Widget modelMenu() => AppPopupMenuButton<int>(
+    constraints: const BoxConstraints(minWidth: 125, maxWidth: 360),
+    itemBuilder: (_) => [
+      for (int i = 0; i < 5; i++)
+        PopupMenuItem(
+          value: i,
+          child: AppMenuSelection(
+            selected: model == i,
+            child: Text(name(i), style: TextStyles.body13),
+          ),
+        ),
+    ],
+    onSelected: (i) {
+      if (i != model) change(() => model = i);
+    },
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 32),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Flexible(
+            child: Text(
+              name(model),
+              style: TextStyles.body13Bold.copyWith(color: AppColors.accent),
+            ),
+          ),
+          Icon(Icons.arrow_drop_down, size: 18, color: AppColors.accent),
+        ],
+      ),
+    ),
+  );
+  Widget metrics(ForecastResult data, List<Trial> trials) {
+    final base = data.history.last.value;
+    final end = data.paths[model].last;
+    final sorted = selected.toList()
+      ..sort((a, b) => data.paths[a].last.compareTo(data.paths[b].last));
+    final pairs = test
+        ? [
+            (t('forecastActual'), money(trials.last.actual)),
+            (name(model), money(trials.last.predictions[model])),
+          ]
+        : compare
+        ? [
+            for (final i in [sorted.first, sorted.last])
+              (name(i), money(data.paths[i].last)),
+          ]
+        : [
+            (t('forecastActual'), money(base)),
+            (t('forecastMonthly'), delta((end - base) / months)),
+          ];
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 8,
+        children: [
+          for (final pair in pairs)
+            Expanded(
+              child: owner._panel(
+                column([
+                  Text(pair.$1, style: TextStyles.body13Grey),
+                  SensitiveText(
+                    pair.$2,
+                    fitWidth: true,
+                    style: TextStyles.valueMedium.copyWith(
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+                ]),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
   Widget models(ForecastResult data, List<Trial> trials) => owner._panel(
     column([
       owner._heading(
@@ -320,17 +410,48 @@ class _ForecastState extends State<_ForecastPage> {
                       ),
                       const SizedBox(width: 8),
                       Expanded(
-                        child: Text(name(i), style: TextStyles.body13Bold),
+                        flex: 3,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          spacing: 4,
+                          children: [
+                            Text(name(i), style: TextStyles.body13Bold),
+                            Text(
+                              t('${keys[i]}Hint'),
+                              style: TextStyles.caption,
+                            ),
+                          ],
+                        ),
                       ),
                       const SizedBox(width: 6),
-                      Flexible(
-                        child: SensitiveText(
-                          test ? error(trials, i) : money(data.paths[i].last),
-                          fitWidth: true,
-                          textAlign: TextAlign.end,
-                          style: TextStyles.bodyMedium.copyWith(
-                            color: active ? color(i) : AppColors.textPrimary,
-                          ),
+                      Expanded(
+                        flex: 2,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          spacing: 4,
+                          children: [
+                            SensitiveText(
+                              test
+                                  ? error(trials, i)
+                                  : money(data.paths[i].last),
+                              fitWidth: true,
+                              textAlign: TextAlign.end,
+                              style: TextStyles.bodyMedium.copyWith(
+                                color: active
+                                    ? color(i)
+                                    : AppColors.textPrimary,
+                              ),
+                            ),
+                            if (!test)
+                              Text(
+                                percent(
+                                  data.history.last.value,
+                                  data.paths[i].last,
+                                ),
+                                textAlign: TextAlign.end,
+                                style: TextStyles.caption,
+                              ),
+                          ],
                         ),
                       ),
                     ],
@@ -361,8 +482,13 @@ class _ForecastState extends State<_ForecastPage> {
         );
       }
       final end = forecastDate(data.dates.first);
+      final lastDay = DateTime.utc(end.year, end.month - back + 1, 0);
       final cutoff = forecastDay(
-        DateTime.utc(end.year, end.month - back, end.day),
+        DateTime.utc(
+          lastDay.year,
+          lastDay.month,
+          math.min(end.day, lastDay.day),
+        ),
       );
       final trials = data.trials.where((e) => e.day >= cutoff).toList();
       return LayoutBuilder(
@@ -380,7 +506,10 @@ class _ForecastState extends State<_ForecastPage> {
               if (test && trials.isEmpty)
                 Padding(
                   padding: const EdgeInsets.all(16),
-                  child: Text(t('profitNoData'), textAlign: TextAlign.center),
+                  child: Text(
+                    t('forecastTestMin'),
+                    textAlign: TextAlign.center,
+                  ),
                 )
               else
                 ...graph(data, trials),
@@ -390,17 +519,16 @@ class _ForecastState extends State<_ForecastPage> {
           final info = Text(t('forecastNote'), style: TextStyles.body13Grey);
           final basis = owner._panel(
             column([
-              owner._heading(
-                test ? t('forecastBacktest') : t('forecastActual'),
-                trailing: Flexible(
-                  child: Text(
-                    test
-                        ? 'n = ${trials.length}'
-                        : money(data.history.last.value),
-                    style: TextStyles.body13Bold,
+              if (test)
+                owner._heading(
+                  t('forecastBacktest'),
+                  trailing: Flexible(
+                    child: Text(
+                      'n = ${trials.length}',
+                      style: TextStyles.body13Bold,
+                    ),
                   ),
                 ),
-              ),
               Text(
                 '${date(data.history.first.day)} – ${date(data.history.last.day)} · ${data.history.length}',
                 style: TextStyles.body13Grey,
@@ -413,15 +541,19 @@ class _ForecastState extends State<_ForecastPage> {
               info,
             ]),
           );
+          final summary = column([
+            chart,
+            if (!test || trials.isNotEmpty) metrics(data, trials),
+          ]);
           return PortfolioPanes(
             onRefresh: owner._refreshDashboard,
             slivers: pane([
               controls(),
-              if (!wide) chart,
+              if (!wide) summary,
               models(data, trials),
               if (!wide) basis,
             ]),
-            details: wide ? pane([chart, basis]) : null,
+            details: wide ? pane([summary, basis]) : null,
           );
         },
       );
@@ -468,40 +600,65 @@ class _ForecastState extends State<_ForecastPage> {
     ];
     final index = focus ?? dates.length - 1;
     final value = lines.first[index];
-    final simulation = !test && ids.contains(4);
+    final simulation = !test && (compare ? ids.contains(4) : model != 3);
+    final base = data.history.last.value;
+    final diff = value - base;
+    List<double> band(List<double> values) => [
+      for (int i = 0; i < values.length; i++)
+        values[i] + (compare ? 0 : data.paths[model][i] - data.paths[4][i]),
+    ];
+    final low = simulation ? band(data.low) : null,
+        high = simulation ? band(data.high) : null;
     final now = history.length;
     final format = DateFormat('yy/MM/dd');
     return [
       Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Expanded(
+          Flexible(
             child: Text(
-              !test && index < now ? t('forecastActual') : name(ids.first),
+              focus != null
+                  ? date(dates[index])
+                  : test
+                  ? t('forecastBacktest')
+                  : compare
+                  ? t('forecastCompare')
+                  : '${period(months)} · ${t('assetTotalAssets')}',
               style: TextStyles.sectionTitle,
             ),
           ),
+          const SizedBox(width: 8),
           Flexible(
-            child: Text(date(dates[index]), style: TextStyles.body13Grey),
+            child: compare
+                ? Text(date(dates[index]), style: TextStyles.body13Grey)
+                : modelMenu(),
           ),
         ],
       ),
-      SensitiveText(
-        money(value),
-        style: TextStyles.valueLarge.copyWith(
-          color: colors.first,
-          fontSize: 28,
-        ),
-        fitWidth: true,
-      ),
-      if (!compare && !test)
-        Text(
-          CurrencyUtil.formatMoney(
-            value - data.history.last.value,
-            owner.widget.currency,
-            showPositiveSign: true,
+      if (!compare && !test) ...[
+        SensitiveText(
+          money(value),
+          style: TextStyles.valueLarge.copyWith(
+            color: AppColors.textPrimary,
+            fontSize: 28,
           ),
-          style: TextStyles.body13Bold.copyWith(color: AppColors.textSecondary),
+          fitWidth: true,
         ),
+        Wrap(
+          spacing: 10,
+          runSpacing: 4,
+          children: [
+            Text(
+              delta(diff),
+              style: TextStyles.body13Bold.copyWith(color: changeColor(diff)),
+            ),
+            Text(
+              percent(base, value),
+              style: TextStyles.body13.copyWith(color: changeColor(diff)),
+            ),
+          ],
+        ),
+      ],
       if (compare || test)
         Wrap(
           spacing: 12,
@@ -541,7 +698,7 @@ class _ForecastState extends State<_ForecastPage> {
             onHorizontalDragStart: (e) => pick(e.localPosition),
             onHorizontalDragUpdate: (e) => pick(e.localPosition),
             child: CustomPaint(
-              size: Size(width, width > 500 ? 205 : 152),
+              size: Size(width, width > 500 ? 188 : 132),
               painter: _ForecastPainter(
                 xs: [
                   for (int i = 0; i < dates.length; i++)
@@ -551,8 +708,8 @@ class _ForecastState extends State<_ForecastPage> {
                 colors: colors,
                 start: now,
                 selected: focus,
-                low: simulation ? data.low : null,
-                high: simulation ? data.high : null,
+                low: low,
+                high: high,
               ),
             ),
           );
@@ -563,7 +720,7 @@ class _ForecastState extends State<_ForecastPage> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            for (final d in [dates.first, dates.last])
+            for (final d in [dates.first, if (dates.length > 1) dates.last])
               Flexible(
                 child: Text(
                   format.format(forecastDate(d)),
@@ -573,9 +730,21 @@ class _ForecastState extends State<_ForecastPage> {
           ],
         ),
       ),
-      if (simulation && index >= now)
+      if (!test)
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 12,
+          runSpacing: 4,
+          children: [
+            label(t('forecastActual'), AppColors.textSecondary),
+            label(t('forecastMode'), colors.first),
+            if (simulation)
+              label('P10–P90', colors.last.withValues(alpha: .65)),
+          ],
+        ),
+      if (simulation && focus != null && index >= now)
         Text(
-          'P10 – P90   ${money(data.low[index - now])} – ${money(data.high[index - now])}',
+          '${money(low![index - now])} – ${money(high![index - now])}',
           style: TextStyles.body13Grey,
         ),
     ];
@@ -667,7 +836,7 @@ class _ForecastPainter extends CustomPainter {
             ..style = PaintingStyle.stroke
             ..strokeJoin = StrokeJoin.round
             ..strokeWidth = 1.8
-            ..color = colors[j],
+            ..color = AppColors.textSecondary,
         );
         canvas.drawLine(
           Offset(h.last.dx, 0),

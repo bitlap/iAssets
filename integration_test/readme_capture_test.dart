@@ -1,5 +1,7 @@
 import 'package:assets/widgets/analysis/analysis_tabs.dart';
 
+import 'package:flutter/services.dart' show PlatformException;
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -131,7 +133,22 @@ void main() {
               androidSurfaceReady = true;
               await tester.pumpAndSettle();
             }
-            await binding.takeScreenshot(name);
+            // Android PixelCopy can time out while the emulator is compositing.
+            // Retry only ERROR_TIMEOUT. Never accept a partial screenshot.
+            for (int attempt = 0; ; attempt++) {
+              try {
+                await binding.takeScreenshot(name);
+                break;
+              } on PlatformException catch (e) {
+                if (attempt >= 3 ||
+                    !e.code.contains('Could not copy the pixels') ||
+                    e.message != 'result was 2') {
+                  rethrow;
+                }
+                await Future<void>.delayed(Duration(seconds: attempt + 1));
+                await tester.pumpAndSettle();
+              }
+            }
             return;
           }
           final request = File('${directory.path}/ui-capture-request.json');
