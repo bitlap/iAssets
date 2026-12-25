@@ -1,5 +1,5 @@
-• Bandingkan lima model dan periksa galat dengan saldo terdahulu. Tren linear · Tren melambat · Kembali ke median · Pertumbuhan majemuk · Pola tahunan
-• Pertumbuhan majemuk — Minimal 12 titik selama minimal 365 hari, semuanya positif. Pola tahunan — Satu titik di setiap bulan selama 13 bulan penuh terakhir.
+• Segarkan ringkasan. Pastikan total menunggu data aset dan muncul peringatan jika harga tidak tersedia.
+• Geser tab dan konten pada analisis dan perubahan aset. Periksa jarak daftar dan tepi atas menu pop-up.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

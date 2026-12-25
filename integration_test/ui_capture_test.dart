@@ -33,6 +33,7 @@ import 'package:assets/services/settings_service.dart';
 import 'package:assets/services/deposit_reminders.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/stock/stock_portfolio_page.dart';
+import 'package:assets/widgets/stock/stock_card.dart';
 import 'package:assets/widgets/stock/edit_delete_dialogs.dart';
 import 'package:assets/widgets/stock/trade_entry_sheet.dart';
 import 'package:assets/widgets/asset/asset_activity_page.dart';
@@ -313,19 +314,22 @@ void main() {
       Navigator.of(tester.element(find.byType(RecordsDialog))).pop();
       await tester.pumpAndSettle();
       if (const bool.fromEnvironment('IASSETS_RECORDS_ONLY')) continue;
-      await sheet(
-        MoreOptionsDialog(
-          stock: stock,
-          onAdd: () {},
-          onReduce: () {},
-          onDividend: () {},
-          onAdjust: () {},
-          onChangeAccount: () {},
-          onDelete: () {},
-        ),
+      final firstCard = find.byType(StockCard).first;
+      final card = tester.widget<StockCard>(firstCard);
+      if (!card.isExpanded) card.onExpandTap();
+      await tester.pumpAndSettle();
+      final more = find.descendant(
+        of: firstCard,
+        matching: find.text(StockConfig.stockMore),
       );
+      await tester.ensureVisible(more);
+      await tester.pumpAndSettle();
+      await tester.tap(more);
+      await tester.pumpAndSettle();
       await capture('$theme-stock-more');
       Navigator.of(tester.element(find.byType(MoreOptionsDialog))).pop();
+      await tester.pumpAndSettle();
+      if (!card.isExpanded) card.onExpandTap();
       await tester.pumpAndSettle();
       showCustomStockSheet(
         context,

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -40,6 +41,28 @@ void main() {
         },
       ],
     },
+  });
+
+  test('仅在备用源未补齐时报告超时的证券', () async {
+    final a = stock('835991'), b = stock('835992');
+    final timeouts = <String>[];
+    await http.runWithClient(
+      () async {
+        final result = await StockQuoteService().getStockQuotesBatch(
+          [a, b],
+          force: true,
+          onTimeout: timeouts.add,
+        );
+        expect(result[a.secid]?.currentPrice, .86);
+        expect(timeouts, [b.secid]);
+      },
+      () => MockClient((request) async {
+        if (request.url.host == 'qt.gtimg.cn') {
+          throw TimeoutException('timeout');
+        }
+        return http.Response(em(a), 200);
+      }),
+    );
   });
 
   for (final (index, mode) in [

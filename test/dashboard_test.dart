@@ -63,7 +63,7 @@ void main() {
                   stockValue: 120,
                   cryptoUsd: 30,
                   includeCrypto: true,
-                  ready: true,
+                  status: ValuationStatus.ready,
                   loading: false,
                   sampling: false,
                   demo: true,
@@ -160,7 +160,7 @@ void main() {
                   stockValue: 120,
                   cryptoUsd: 30,
                   includeCrypto: true,
-                  ready: true,
+                  status: ValuationStatus.ready,
                   loading: false,
                   sampling: false,
                   demo: true,
@@ -201,7 +201,8 @@ void main() {
       var historyReads = 0;
       Widget shell({
         required bool loading,
-        bool? ready,
+        ValuationStatus status = ValuationStatus.ready,
+        double cryptoUsd = 30,
         int revision = 0,
         double stockValue = 120,
       }) => MaterialApp(
@@ -218,9 +219,9 @@ void main() {
             dashboard: (
               load: () => balances.future,
               stockValue: stockValue,
-              cryptoUsd: 30,
-              includeCrypto: true,
-              ready: ready ?? !loading,
+              cryptoUsd: cryptoUsd,
+              includeCrypto: status != ValuationStatus.checkingAccess,
+              status: status,
               loading: loading,
               sampling: loading,
               demo: false,
@@ -249,7 +250,13 @@ void main() {
         matching: find.byType(TrendEmpty),
       );
 
-      await tester.pumpWidget(shell(loading: true));
+      await tester.pumpWidget(
+        shell(
+          loading: true,
+          status: ValuationStatus.checkingAccess,
+          cryptoUsd: 0,
+        ),
+      );
       expect(
         find.byKey(const ValueKey('overview-total-loading')),
         findsOneWidget,
@@ -278,6 +285,17 @@ void main() {
       )!;
       history.complete([sample(1, 90), sample(0, 120)]);
       await tester.pumpAndSettle();
+      expect(inCard(trend, r'$120.00'), findsNothing);
+      expect(allocationLoading, findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('overview-daily-loading')),
+        findsOneWidget,
+      );
+
+      // 权益刚确认时，首个交易所返回的金额不是组合总额。
+      await tester.pumpWidget(shell(loading: true, cryptoUsd: 5));
+      await tester.pumpAndSettle();
+      expect(inCard(trend, r'$125.00'), findsNothing);
       expect(inCard(trend, r'$150.00'), findsOneWidget);
       expect(inCard(allocation, '80.00%'), findsWidgets);
       expect(inCard(trend, unavailable), findsNothing);
@@ -306,13 +324,50 @@ void main() {
       expect(allocationLoading, findsNothing);
       expect(inCard(allocation, unavailable), findsNothing);
 
-      await tester.pumpWidget(shell(loading: false, ready: false));
+      for (final issue in [
+        ValuationStatus.cryptoTimeout,
+        ValuationStatus.cryptoIncomplete,
+        ValuationStatus.stockIncomplete,
+      ]) {
+        await tester.pumpWidget(
+          shell(loading: false, status: issue, cryptoUsd: 0),
+        );
+        await tester.pumpAndSettle();
+        expect(inCard(trend, r'$150.00'), findsOneWidget);
+        expect(inCard(metrics, r'+$30.00'), findsOneWidget);
+        expect(inCard(allocation, '80.00%'), findsWidgets);
+        expect(find.textContaining(issue.warning!), findsOneWidget);
+      }
+      await tester.pumpWidget(shell(loading: false, cryptoUsd: 80));
+      await tester.pumpAndSettle();
+      expect(inCard(trend, r'$200.00'), findsOneWidget);
+      expect(find.textContaining(L10n.t('analysisCached')), findsNothing);
+      await tester.pumpWidget(shell(loading: false));
+      await tester.pumpWidget(
+        shell(loading: false, status: ValuationStatus.unavailable),
+      );
       expect(chart, findsOneWidget);
       expect(inCard(allocation, '80.00%'), findsWidgets);
       expect(inCard(trend, L10n.t('analysisCached')), findsOneWidget);
 
       history = Completer<List<PortfolioDay>>();
-      await tester.pumpWidget(shell(loading: false, revision: 1));
+      await tester.pumpWidget(
+        shell(loading: true, stockValue: 160, revision: 1),
+      );
+      expect(historyReads, 1);
+      await tester.pumpWidget(
+        shell(loading: false, stockValue: 160, revision: 1),
+      );
+      expect(historyReads, 2);
+      expect(inCard(trend, r'$150.00'), findsOneWidget);
+      expect(inCard(metrics, r'+$30.00'), findsOneWidget);
+      history.complete([sample(1, 90), sample(0, 160)]);
+      await tester.pumpAndSettle();
+      expect(inCard(trend, r'$190.00'), findsOneWidget);
+      expect(inCard(metrics, r'+$70.00'), findsOneWidget);
+
+      history = Completer<List<PortfolioDay>>();
+      await tester.pumpWidget(shell(loading: false, revision: 2));
       expect(chart, findsOneWidget);
       history.complete([]);
       await tester.pumpAndSettle();
@@ -375,7 +430,7 @@ void main() {
               stockValue: 120,
               cryptoUsd: 30,
               includeCrypto: true,
-              ready: true,
+              status: ValuationStatus.ready,
               loading: false,
               sampling: false,
               demo: true,

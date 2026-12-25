@@ -1,3 +1,4 @@
+import '../common/scroll_edges.dart';
 import 'trading_account.dart';
 import '../common/sensitive_text.dart';
 
@@ -224,7 +225,7 @@ class _PositionAdjustmentSheetState extends State<PositionAdjustmentSheet> {
                       ),
                     ],
                   ),
-                ),
+                ).withScrollEdges(footer: true),
               ),
             ),
             const AppDivider(height: 1),

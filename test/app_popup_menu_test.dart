@@ -1,3 +1,7 @@
+import 'package:assets/widgets/stock/edit_delete_dialogs.dart';
+
+import 'support/core_fixtures.dart';
+
 import 'package:assets/widgets/common/app_menu_layout.dart';
 import 'package:assets/widgets/common/app_popup_menu.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,6 +13,89 @@ void main() {
     (w) => w is Material && w.type == MaterialType.card,
   );
   final options = find.byType(PopupMenuItem<int>);
+
+  testWidgets('股票和普通操作菜单在平板左右布局下均不越过分栏', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(1024, 768);
+    addTearDown(tester.view.reset);
+    for (final direction in TextDirection.values) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Directionality(
+              textDirection: direction,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: ListView(
+                      children: [
+                        Align(
+                          alignment: AlignmentDirectional.centerEnd,
+                          child: AppPopupMenuButton<int>(
+                            constraints: const BoxConstraints.tightFor(
+                              width: 220,
+                            ),
+                            itemBuilder: (_) => [
+                              const PopupMenuItem(
+                                value: 1,
+                                child: Text('修改分类'),
+                              ),
+                            ],
+                            onSelected: (_) {},
+                            child: const Text('资产操作'),
+                          ),
+                        ),
+                        const SizedBox(height: 440),
+                        Align(
+                          alignment: AlignmentDirectional.centerEnd,
+                          child: Builder(
+                            builder: (anchor) => TextButton(
+                              onPressed: () => showAnchoredPanel<void>(
+                                context: anchor,
+                                withinPane: true,
+                                constraints: const BoxConstraints.tightFor(
+                                  width: 280,
+                                ),
+                                child: MoreOptionsDialog(
+                                  anchored: true,
+                                  stock: stock(),
+                                  onAdjust: () {},
+                                  onDelete: () {},
+                                  onChangeAccount: () {},
+                                ),
+                              ),
+                              child: const Text('更多'),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Expanded(child: SizedBox()),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('资产操作'));
+      await tester.pumpAndSettle();
+      final panel = tester.getRect(find.byType(ListView));
+      expect(tester.getRect(menu).left, greaterThanOrEqualTo(panel.left));
+      expect(tester.getRect(menu).right, lessThanOrEqualTo(panel.right));
+      await tester.tap(find.text('修改分类'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('更多'));
+      await tester.pumpAndSettle();
+      final rect = tester.getRect(menu);
+      final pane = tester.getRect(find.byType(ListView));
+      expect(rect.left, greaterThanOrEqualTo(pane.left));
+      expect(rect.right, lessThanOrEqualTo(pane.right));
+      expect(rect.width, 280);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+    }
+  });
 
   Future<void> open(
     WidgetTester tester, {

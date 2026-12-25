@@ -46,7 +46,7 @@ void main() {
   });
 
   for (final direction in TextDirection.values) {
-    testWidgets('蓝底白字，超宽标签栏可独立双向滑动且刷新不回跳 $direction', (tester) async {
+    testWidgets('蓝底白字，超宽标签栏与正文同步翻页且刷新不回跳 $direction', (tester) async {
       final rtl = direction == TextDirection.rtl;
       L10n.applyLanguage(rtl ? 'ar' : 'de');
       addTearDown(() => L10n.applyLanguage('zh'));
@@ -80,7 +80,7 @@ void main() {
       await tester.pumpAndSettle();
       final strip = find.byKey(const ValueKey('analysis-strip'));
       final scroll = tester.widget<SingleChildScrollView>(strip).controller!;
-      final forward = Offset(rtl ? 600 : -600, 0);
+      final forward = Offset(rtl ? -200 : 200, 0);
       final thumb = tester.widget<DecoratedBox>(
         find.byKey(const ValueKey('analysis-selection')),
       );
@@ -101,6 +101,7 @@ void main() {
       expect(scroll.position.maxScrollExtent, greaterThan(0));
       await tester.drag(strip, forward);
       await tester.pumpAndSettle();
+      expect(inner.page, 1);
       final moved = scroll.offset;
       expect(moved, greaterThan(0));
       await tester.pumpWidget(app());
@@ -111,10 +112,12 @@ void main() {
       expect(scroll.offset, 0);
       expect(inner.page, 0);
       expect(outer.page, 0);
-      await tester.drag(strip, forward * 2);
-      await tester.pumpAndSettle();
-      await tester.tap(find.byType(AnalysisTab).last);
-      await tester.pumpAndSettle();
+      for (var page = 1; page <= 3; page++) {
+        await tester.drag(strip, forward);
+        await tester.pumpAndSettle();
+        expect(inner.page, page);
+      }
+      expect(scroll.offset, scroll.position.maxScrollExtent);
       expect(inner.page, 3);
       expect(outer.page, 0);
     });
@@ -155,7 +158,7 @@ void main() {
       final body = find.byKey(const ValueKey('analysis-pages'));
       final thumb = find.byKey(const ValueKey('analysis-selection'));
       final width = tester.getSize(body).width;
-      final forward = Offset(rtl ? width : -width, 0);
+      final forward = Offset(rtl ? -width : width, 0);
       await tester.drag(body, const Offset(0, -180));
       await tester.pumpAndSettle();
       expect(list.offset, greaterThan(0));
@@ -174,6 +177,12 @@ void main() {
       await tester.pumpAndSettle();
       expect(inner.page, 0);
       await tester.tap(find.byKey(const ValueKey('analysisAnnual')));
+      await tester.pumpAndSettle();
+      expect(inner.page, 2);
+      await tester.drag(body, -forward * .72);
+      await tester.pumpAndSettle();
+      expect(inner.page, 1);
+      await tester.drag(body, forward * .72);
       await tester.pumpAndSettle();
       expect(inner.page, 2);
       await tester.fling(body, forward * 1.4, 2500);

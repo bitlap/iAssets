@@ -24,9 +24,11 @@ enum StockRecordKind {
 
 /// 和「操作」共用选项样式，先关闭选择菜单，再进入独立记录列表。
 class StockRecordsMenu extends StatelessWidget {
+  final bool anchored;
   final StockModel stock;
   final ValueChanged<StockRecordKind> onSelect;
   const StockRecordsMenu({
+    this.anchored = false,
     super.key,
     required this.stock,
     required this.onSelect,
@@ -34,6 +36,7 @@ class StockRecordsMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AppActionSheet(
+    anchored: anchored,
     title: StockConfig.stockRecord,
     subtitle: withAccount(stockIdentityTitle(stock), stock),
     child: AppOptionList(

@@ -19,7 +19,7 @@ import '../common/action_sheet.dart';
 import 'asset_activity_page.dart';
 import 'asset_movement_sheet.dart';
 import 'asset_details.dart';
-import '../common/app_glass.dart';
+
 import '../../models/asset_movement.dart';
 
 import 'dart:async';
@@ -1185,10 +1185,10 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       key: ValueKey('section_$categoryId'),
       index: index,
       child: Padding(
-        // 分类是主要组件，统一在前方留白；内部卡片自行留紧凑间距。
-        padding: const EdgeInsetsDirectional.fromSTEB(
+        // 首行已有完整触控高度，其余分类沿用列表项间距。
+        padding: EdgeInsetsDirectional.fromSTEB(
           16,
-          AppLayout.sectionGap,
+          index == 0 ? 0 : AppLayout.listItemGap,
           16,
           0,
         ),
@@ -1435,25 +1435,20 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
           if (AssetMovement.supports(asset))
             Tooltip(
               message: L10n.t('movementTitle'),
-              child: AppGlass(
-                shadow: false,
-                borderRadius: BorderRadius.circular(18),
-                child: AppTapSurface(
-                  key: ValueKey('asset-movement-${asset.id}'),
-                  minimumSize: const Size(34, 30),
-                  onTap: _isLoading || _inlineMovement != null
-                      ? null
-                      : () => _openMovement(asset, wide),
-                  child: Icon(
-                    Icons.swap_horiz,
-                    size: 19,
-                    color: AppColors.accent,
-                  ),
+              child: AppTapSurface(
+                key: ValueKey('asset-movement-${asset.id}'),
+                onTap: _isLoading || _inlineMovement != null
+                    ? null
+                    : () => _openMovement(asset, wide),
+                child: Icon(
+                  Icons.swap_horiz,
+                  size: 19,
+                  color: AppColors.accent,
                 ),
               ),
             ),
           SizedBox(
-            height: 20,
+            height: 44,
             child: AppPopupMenuButton<Object>(
               key: ValueKey('asset-actions-${asset.id}'),
               tooltip: AssetConfig.assetActions,

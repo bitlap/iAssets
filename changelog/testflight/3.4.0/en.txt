@@ -1,5 +1,5 @@
-• Pro forecasts add linear and damped trends, return to median, compound growth and annual seasonality. Compare 2 to 5 of the 10 models, then check backtest errors and sample counts.
-• Check the data requirements for compound growth and seasonality in Help. Verify that unavailable models are marked, selections survive refresh and the refresh button stays steady.
+• Refresh the overview. Check that totals wait for asset data and missing quotes trigger a warning.
+• In Analysis and asset changes, swipe on both the tabs and the content. Swipe left for the previous page and right for the next. Check list spacing and the top edges of pop-ups.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

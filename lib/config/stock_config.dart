@@ -55,14 +55,9 @@ class StockConfig {
   static String get stockTotalValue => L10n.t('stockTotalValue');
   static String get stockRecord => L10n.t('stockRecord');
   static String get stockMore => L10n.t('stockMore');
-  static String get stockDetailTradingActivity =>
-      L10n.t('stockDetailTradingActivity');
   static String get stockDetailTotalCost => L10n.t('stockDetailTotalCost');
-  static String get stockDetailAvgPrice => L10n.t('stockDetailAvgPrice');
   static String get stockDetailMaxPrice => L10n.t('stockDetailMaxPrice');
   static String get stockDetailMinPrice => L10n.t('stockDetailMinPrice');
-  static String get stockDetailBuyCount => L10n.t('stockDetailBuyCount');
-  static String get stockDetailSellCount => L10n.t('stockDetailSellCount');
 
   // 操作类型（内部稳定标识，用于持久化与逻辑判断，保持历史数据兼容）
   static const String opBuyType = '买入';
@@ -170,7 +165,7 @@ class StockConfig {
   static String get recordsEmptyOpHint => L10n.t('recordsEmptyOpHint');
   static String get recordsEmptyDiv => L10n.t('recordsEmptyDiv');
   static String get recordsEmptyDivHint =>
-      L10n.t('recordsEmptyDivHint').replaceAll('{action}', stockMore);
+      L10n.t('recordsEmptyDivHint').replaceAll('{action}', opDividend);
   static String get profitNoData => L10n.t('profitNoData');
   static String get stockMarketTitle => L10n.t('tradingAccount');
   static String get filterMarketTitle => L10n.t('filterMarketTitle');
@@ -227,7 +222,7 @@ class StockConfig {
   static String get dividendOverviewTitle => L10n.t('dividendOverviewTitle');
   static String get dividendOverviewEmpty => L10n.t('dividendOverviewEmpty');
   static String get dividendOverviewEmptyHint =>
-      L10n.t('dividendOverviewEmptyHint').replaceAll('{action}', stockMore);
+      L10n.t('dividendOverviewEmptyHint').replaceAll('{action}', opDividend);
   static String get dividendTabByStock => L10n.t('dividendTabByStock');
   static String get dividendTabByRecord => L10n.t('dividendTabByRecord');
   static String get dividendCostYield => L10n.t('dividendCostYield');

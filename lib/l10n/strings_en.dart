@@ -389,19 +389,15 @@ const Map<String, String> stringsEn = {
   // 股票卡片
   'stockTotalValue': 'Market Value',
   'stockRecord': 'Records',
-  'stockMore': 'Actions',
+  'stockMore': 'More',
   'stockShareCount': '{count} shares',
   'stockShareCountOne': '{count} share',
   'stockShareCountFew': '{count} shares',
   'stockShareCountMany': '{count} shares',
   'stockShareCountTwo': '{count} shares',
-  'stockDetailTradingActivity': 'Trading Activity',
   'stockDetailTotalCost': 'Net Invested',
-  'stockDetailAvgPrice': 'Net Cost/Share',
-  'stockDetailMaxPrice': 'Max Buy Price',
-  'stockDetailMinPrice': 'Min Buy Price',
-  'stockDetailBuyCount': 'Buys',
-  'stockDetailSellCount': 'Sells',
+  'stockDetailMaxPrice': 'Highest Trade Price',
+  'stockDetailMinPrice': 'Lowest Trade Price',
 
   // 交易操作
   'opBuy': 'Buy',

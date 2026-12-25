@@ -27,9 +27,13 @@ class _Quotes implements StockQuoteService {
   Future<Map<String, StockQuote?>> getStockQuotesBatch(
     List<StockSearchResult> stocks, {
     bool force = false,
+    void Function(String secid)? onTimeout,
   }) async {
     forced.add(force);
-    if (fails) return {};
+    if (fails) {
+      onTimeout?.call(stocks.first.secid);
+      return {};
+    }
     if (!returnsCached) time = DateTime.now();
     final result = {
       for (final s in stocks)
@@ -126,10 +130,13 @@ void main() {
     expect(key.currentState!.stocks.single.currentPrice, 16);
     expect(key.currentState!.todayProfit, 0);
 
+    expect(key.currentState!.quoteRefreshFailed, isFalse);
     quotes.fails = true;
     expect(await refresh(), isFalse);
     expect(key.currentState!.stocks.single.currentPrice, 16);
     expect(key.currentState!.todayProfit, 0);
+    expect(key.currentState!.quoteTimedOut, isTrue);
+    expect(find.textContaining(L10n.t('operationTimeout')), findsOneWidget);
     await tester.runAsync(() async {
       final series = await IcloudStorage.loadTodayProfit();
       expect(series.baseline, 30);
@@ -141,6 +148,7 @@ void main() {
     quotes.price = 14;
     expect(await refresh(), isTrue);
     expect(key.currentState!.todayProfit, 10);
+    expect(find.textContaining(L10n.t('operationTimeout')), findsNothing);
     await tester.runAsync(() async {
       final series = await IcloudStorage.loadTodayProfit();
       expect(series.points.map((point) => point.totalProfit), [30, 40]);

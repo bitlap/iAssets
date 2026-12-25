@@ -10,6 +10,12 @@ import workmanager_apple
 @main
 @objc class AppDelegate: FlutterAppDelegate {
   var flutterEngine: FlutterEngine!
+  private var materialChannel: FlutterMethodChannel?
+
+  @objc private func transparencyChanged() {
+    materialChannel?.invokeMethod("changed", arguments: UIAccessibility.isReduceTransparencyEnabled)
+  }
+
   private var widgetNavigationChannel: FlutterMethodChannel?
   private var pendingWidgetDestination: String?
 
@@ -80,6 +86,15 @@ import workmanager_apple
     flutterEngine = FlutterEngine(name: "assets engine")
     flutterEngine.run()
     GeneratedPluginRegistrant.register(with: flutterEngine)
+    materialChannel = FlutterMethodChannel(
+      name: "org.bitlap.assets/material", binaryMessenger: flutterEngine.binaryMessenger)
+    materialChannel?.setMethodCallHandler { call, result in
+      guard call.method == "read" else { return result(FlutterMethodNotImplemented) }
+      result(UIAccessibility.isReduceTransparencyEnabled)
+    }
+    NotificationCenter.default.addObserver(
+      self, selector: #selector(transparencyChanged),
+      name: UIAccessibility.reduceTransparencyStatusDidChangeNotification, object: nil)
 
     UNUserNotificationCenter.current().delegate = self
     let reviewChannel = FlutterMethodChannel(

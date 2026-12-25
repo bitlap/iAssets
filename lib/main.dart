@@ -1,4 +1,5 @@
 import 'widgets/common/app_system_bars.dart';
+import 'widgets/common/app_glass.dart';
 
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
@@ -54,6 +55,7 @@ import 'task/profit_task.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  if (Platform.isIOS) await AppGlass.bindTransparency();
   final fresh = await FirstUse.claim();
   await LogoCacher.ensureInit();
   final info = await PackageInfo.fromPlatform();
@@ -215,6 +217,24 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   bool _stockRefreshPending = true;
   Future<bool>? _cryptoRefresh;
   int _automaticSamplesInFlight = 0;
+
+  ValuationStatus get _valuationStatus {
+    if (_demo == null) {
+      final pro = ProService.instance;
+      if (pro.loading) return ValuationStatus.checkingAccess;
+      if (!pro.isPro && pro.error != null) return ValuationStatus.accessFailed;
+    }
+    if (_showCrypto && (!_crypto.initialized || _crypto.incomplete)) {
+      return _crypto.errors.values.any((error) => error.code == 'timeout')
+          ? ValuationStatus.cryptoTimeout
+          : ValuationStatus.cryptoIncomplete;
+    }
+    final stock = _stockKey.currentState;
+    if (stock == null || !stock.isLoaded) return ValuationStatus.unavailable;
+    if (stock.quoteTimedOut) return ValuationStatus.stockTimeout;
+    if (stock.quoteRefreshFailed) return ValuationStatus.stockIncomplete;
+    return ValuationStatus.ready;
+  }
 
   bool get _dashboardLoading =>
       _startingRates ||
@@ -467,6 +487,12 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   }
 
   Future<bool> _refreshOverview() async {
+    if (_valuationStatus == ValuationStatus.accessFailed) {
+      await ProService.instance.refresh();
+      if (!mounted || _valuationStatus == ValuationStatus.accessFailed) {
+        return false;
+      }
+    }
     final stock = _stockKey.currentState;
     if (stock == null || !await stock.refreshQuotes(publishOverview: false)) {
       return false;
@@ -479,10 +505,15 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     final stock = _stockKey.currentState;
     if (stock == null || !mounted || !_foreground) return false;
     final positions = stock.stocks;
-    final includeCrypto = _showCrypto;
     final startedAt = DateTime.now();
-    if (ProService.instance.loading) return false;
     final dataRevision = IcloudStorage.dataRevision.value;
+    final pro = ProService.instance;
+    // 复用启动中的权益查询，避免先按免费版采样，或错过本轮有效行情。
+    if (pro.loading) await pro.refresh();
+    if (!mounted || !_foreground || (!pro.isPro && pro.error != null)) {
+      return false;
+    }
+    final includeCrypto = _showCrypto;
     if (!await _refreshCrypto()) return false;
 
     final assetRevision = IcloudStorage.assetRevision.value;
@@ -505,6 +536,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         _foreground &&
         identical(stock.stocks, positions) &&
         _showCrypto == includeCrypto &&
+        _valuationStatus == ValuationStatus.ready &&
         (!includeCrypto ||
             (_crypto.initialized && !_crypto.syncing && !_crypto.incomplete)) &&
         (!needsRates || fx.canSample) &&
@@ -754,12 +786,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                                     ? _crypto.totalUsd.toDouble()
                                     : 0.0,
                                 includeCrypto: _showCrypto,
-                                ready:
-                                    (_stockKey.currentState?.isLoaded ??
-                                        false) &&
-                                    (!_showCrypto ||
-                                        (_crypto.initialized &&
-                                            !_crypto.incomplete)),
+                                status: _valuationStatus,
                                 loading: _dashboardLoading,
                                 sampling:
                                     _demo == null &&

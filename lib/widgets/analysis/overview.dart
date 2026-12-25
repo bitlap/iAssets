@@ -126,7 +126,13 @@ class _DashboardState extends State<_Dashboard>
   int dimension = 0, mode = 0;
   ChartPeriod period = ChartPeriod.month;
   String? selectedDay;
-  List<PortfolioDay> days = [];
+  List<PortfolioDay> _days = [];
+  // 权益确认前无法判断历史是否应计入数字币，不能先按免费版重算。
+  List<PortfolioDay> get days =>
+      widget.input.status == ValuationStatus.checkingAccess ||
+          widget.input.status == ValuationStatus.accessFailed
+      ? const []
+      : _days;
   PortfolioDay? live;
   PortfolioDay? get focusDay =>
       days.where((d) => d.day == selectedDay).firstOrNull;
@@ -135,6 +141,7 @@ class _DashboardState extends State<_Dashboard>
   String? selectedSlice;
 
   int generation = 0;
+  int? _requestedRevision;
   bool historyLoading = true;
   bool historyError = false;
   double? total;
@@ -188,16 +195,21 @@ class _DashboardState extends State<_Dashboard>
   @override
   void initState() {
     super.initState();
-    _updateValuation();
     if (widget.active && !widget.input.demo) _readHistory();
+    _updateValuation();
   }
 
   @override
   void didUpdateWidget(_Dashboard oldWidget) {
     super.didUpdateWidget(oldWidget);
     final sourceChanged = oldWidget.input.demo != widget.input.demo;
+    if (oldWidget.input.includeCrypto != widget.input.includeCrypto) {
+      live = null;
+      total = null;
+      selectedSlice = null;
+    }
     if (sourceChanged) {
-      days = [];
+      _days = [];
       live = null;
       total = null;
       generation++;
@@ -210,14 +222,16 @@ class _DashboardState extends State<_Dashboard>
       selectedDay = null;
       selectedSlice = null;
     }
-    _updateValuation();
+    // 启动时可先读完整缓存。后续采样等本轮刷新结束，再一起切换曲线和估值。
     if (widget.active &&
         !widget.input.demo &&
         (sourceChanged ||
             !oldWidget.active ||
-            oldWidget.input.historyRevision != widget.input.historyRevision)) {
+            (!sampling &&
+                _requestedRevision != widget.input.historyRevision))) {
       _readHistory();
     }
+    _updateValuation();
   }
 
   void _updateValuation() {
@@ -225,9 +239,10 @@ class _DashboardState extends State<_Dashboard>
     final input = widget.input;
     final b = widget.balances;
     if (b == null ||
-        !input.ready ||
+        input.status != ValuationStatus.ready ||
         widget.failed ||
-        (valuationLoading && live != null)) {
+        (!input.demo && historyLoading) ||
+        sampling) {
       total = live?.total(widget.currency, includeCrypto: input.includeCrypto);
       return;
     }
@@ -252,13 +267,14 @@ class _DashboardState extends State<_Dashboard>
         ? current
         : live?.total(widget.currency, includeCrypto: input.includeCrypto);
     if (input.demo) {
-      days = live?.demo() ?? [];
+      _days = live?.demo() ?? [];
       historyLoading = false;
       historyError = false;
     }
   }
 
   void _readHistory() {
+    _requestedRevision = widget.input.historyRevision;
     final token = ++generation;
     historyLoading = true;
     historyError = false;
@@ -268,9 +284,10 @@ class _DashboardState extends State<_Dashboard>
           setState(() {
             // Daily observations can overlap during an import. Keep one
             // point per local date, as in the forecast and storage layers.
-            days = {for (final row in result) row.day: row}.values.toList()
+            _days = {for (final row in result) row.day: row}.values.toList()
               ..sort((a, b) => a.day.compareTo(b.day));
             historyLoading = false;
+            _updateValuation();
           });
         }
       },
@@ -279,6 +296,7 @@ class _DashboardState extends State<_Dashboard>
           setState(() {
             historyLoading = false;
             historyError = true;
+            _updateValuation();
           });
         }
       },
@@ -441,14 +459,25 @@ class _DashboardState extends State<_Dashboard>
           empty('exchangeRateCannotValue'),
         if (widget.failed && !waiting)
           TextButton(onPressed: widget.refresh, child: Text(t('activityRetry')))
-        else if (!hide && !waiting && !widget.input.ready && live != null)
+        else if (!waiting && widget.input.status.warning != null)
+          Text(
+            [
+              widget.input.status.warning!,
+              if (!hide && (prior != null || live != null)) t('analysisCached'),
+            ].join(' · '),
+            style: small,
+          )
+        else if (!hide &&
+            !waiting &&
+            widget.input.status != ValuationStatus.ready &&
+            (live != null || prior != null))
           Text(t('analysisCached'), style: small)
         else if (!waiting &&
             focused == null &&
             display == null &&
             widget.balances != null)
           empty(
-            widget.input.ready
+            widget.input.status == ValuationStatus.ready
                 ? 'exchangeRateCannotValue'
                 : 'analysisUnavailable',
           ),

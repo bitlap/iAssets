@@ -1,3 +1,4 @@
+import 'scroll_edges.dart';
 import 'demo_scope.dart';
 import 'app_option_tile.dart';
 
@@ -15,12 +16,14 @@ Future<T?> showAppBottomSheet<T>({
   bool? useRootNavigator,
 }) {
   final root = useRootNavigator ?? DemoScope.read(context) == null;
+  final scrim = Theme.of(context).dialogTheme.barrierColor;
   final display = View.of(context).display;
   if (MediaQuery.sizeOf(context).shortestSide >= 600 ||
       display.size.shortestSide / display.devicePixelRatio >= 600) {
     return showDialog<T>(
       context: context,
       useRootNavigator: root,
+      barrierColor: scrim,
       animationStyle: appSheetAnimationStyle(context),
       builder: (context) => Center(
         child: Padding(
@@ -36,6 +39,7 @@ Future<T?> showAppBottomSheet<T>({
   return showModalBottomSheet<T>(
     context: context,
     useRootNavigator: root,
+    barrierColor: scrim,
     sheetAnimationStyle: appSheetAnimationStyle(context),
     isScrollControlled: true,
     useSafeArea: true,
@@ -60,6 +64,7 @@ class AppActionSheet extends StatelessWidget {
   final Widget? footer;
   final Widget? leading;
   final bool detail;
+  final bool anchored;
 
   const AppActionSheet({
     super.key,
@@ -69,40 +74,58 @@ class AppActionSheet extends StatelessWidget {
     this.footer,
     this.leading,
     this.detail = false,
+    this.anchored = false,
   });
 
   @override
-  Widget build(BuildContext context) => AppFormSheet(
-    title: title,
-    subtitle: subtitle,
-    action: leading,
-    showHeaderDivider: detail,
-    onClose: () => Navigator.pop(context),
-    child: detail
-        ? AppSheetBody(footer: footer, child: child)
-        : Column(
+  Widget build(BuildContext context) => anchored
+      ? SingleChildScrollView(
+          primary: false,
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+          child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Flexible(
-                child: SingleChildScrollView(
-                  padding: EdgeInsets.fromLTRB(
-                    20,
-                    0,
-                    20,
-                    footer == null ? 12 : AppFormSpacing.bodyBottom,
-                  ),
-                  child: child,
-                ),
-              ),
-              if (footer != null)
+              if (subtitle != null)
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-                  child: footer,
+                  padding: const EdgeInsets.fromLTRB(4, 8, 4, 4),
+                  child: Text(subtitle!, style: TextStyles.body13Grey),
                 ),
+              child,
             ],
           ),
-  );
+        )
+      : AppFormSheet(
+          title: title,
+          subtitle: subtitle,
+          action: leading,
+          showHeaderDivider: detail,
+          onClose: () => Navigator.pop(context),
+          child: detail
+              ? AppSheetBody(footer: footer, child: child)
+              : Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Flexible(
+                      child: SingleChildScrollView(
+                        padding: EdgeInsets.fromLTRB(
+                          20,
+                          0,
+                          20,
+                          footer == null ? 12 : AppFormSpacing.bodyBottom,
+                        ),
+                        child: child,
+                      ).withScrollEdges(footer: footer != null),
+                    ),
+                    if (footer != null)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+                        child: footer,
+                      ),
+                  ],
+                ),
+        );
 }
 
 /// 普通操作使用主题强调色，破坏性操作使用危险色，选项间距保持一致。

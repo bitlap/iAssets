@@ -14,7 +14,37 @@ Future<T?> showAppMenu<T>({
   bool preferAbove = false,
   EdgeInsetsGeometry menuPadding = const EdgeInsets.symmetric(vertical: 8),
 }) {
+  return showAnchoredPanel<T>(
+    context: context,
+    constraints: constraints,
+    preferAbove: preferAbove,
+    withinPane: true,
+    child: IntrinsicWidth(
+      child: SingleChildScrollView(
+        primary: false,
+        padding: menuPadding,
+        child: ListBody(children: items),
+      ),
+    ),
+  );
+}
+
+/// 菜单内容按触发控件定位，短列表和标准选项共用安全区与键盘避让。
+Future<T?> showAnchoredPanel<T>({
+  required BuildContext context,
+  required BoxConstraints constraints,
+  required Widget child,
+  bool withinPane = false,
+  bool preferAbove = false,
+}) {
   final button = context.findRenderObject()! as RenderBox;
+  final pane = withinPane
+      ? Scrollable.maybeOf(
+              context,
+              axis: Axis.vertical,
+            )?.context.findRenderObject()
+            as RenderBox?
+      : null;
   final navigator = Navigator.of(context);
   final overlay = navigator.overlay!.context.findRenderObject()! as RenderBox;
   final themes = InheritedTheme.capture(from: context, to: navigator.context);
@@ -44,19 +74,13 @@ Future<T?> showAppMenu<T>({
               type: MaterialType.card,
               color: Colors.transparent,
               elevation: 0,
-              child: IntrinsicWidth(
-                child: Semantics(
-                  role: SemanticsRole.menu,
-                  scopesRoute: true,
-                  namesRoute: true,
-                  explicitChildNodes: true,
-                  label: MaterialLocalizations.of(context).popupMenuLabel,
-                  child: SingleChildScrollView(
-                    primary: false,
-                    padding: menuPadding,
-                    child: ListBody(children: items),
-                  ),
-                ),
+              child: Semantics(
+                role: SemanticsRole.menu,
+                scopesRoute: true,
+                namesRoute: true,
+                explicitChildNodes: true,
+                label: MaterialLocalizations.of(context).popupMenuLabel,
+                child: child,
               ),
             ),
           ),
@@ -66,17 +90,44 @@ Future<T?> showAppMenu<T>({
         builder: (context, bounds) {
           // 旋转或键盘收起时重新取位置。列表刷新移除按钮后仍能安全关闭菜单。
           if (button.attached && overlay.attached) lastAnchor = anchor();
-          final safe =
+          var safe =
               (media.padding + media.viewInsets + const EdgeInsets.all(8))
                   .deflateRect(Offset.zero & bounds.biggest);
-          return CustomSingleChildLayout(
-            delegate: _MenuLayout(
-              lastAnchor,
-              safe,
-              Directionality.of(context),
-              preferAbove,
+          // 平板左右栏独立滚动，菜单只借用所在栏的横向范围。
+          if (pane != null &&
+              pane.attached &&
+              pane.hasSize &&
+              overlay.attached) {
+            final left = pane.localToGlobal(Offset.zero, ancestor: overlay).dx;
+            final bounds = Rect.fromLTWH(
+              left + 8,
+              safe.top,
+              pane.size.width - 16,
+              safe.height,
+            );
+            if (bounds.overlaps(safe) && bounds.contains(lastAnchor.center)) {
+              safe = safe.intersect(bounds);
+            }
+          }
+          // 从按钮中心展开。菜单的实际高度由布局决定，不用屏幕中线猜方向。
+          final center = lastAnchor.center;
+          return ScaleTransition(
+            scale: animation
+                .drive(CurveTween(curve: Curves.easeOutCubic))
+                .drive(Tween(begin: .94, end: 1.0)),
+            alignment: Alignment(
+              2 * center.dx / math.max(1, bounds.maxWidth) - 1,
+              2 * center.dy / math.max(1, bounds.maxHeight) - 1,
             ),
-            child: menu,
+            child: CustomSingleChildLayout(
+              delegate: _MenuLayout(
+                lastAnchor,
+                safe,
+                Directionality.of(context),
+                preferAbove,
+              ),
+              child: menu,
+            ),
           );
         },
       );

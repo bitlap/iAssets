@@ -11,7 +11,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import '../l10n/l10n.dart';
-import '../widgets/common/app_borders.dart';
+import '../widgets/common/app_glass.dart';
 import '../widgets/common/operation_feedback_anchor.dart';
 
 /// 全 App 共用的底部操作结果提示；保留旧名称以兼容现有调用。
@@ -226,43 +226,44 @@ class _OperationToastState extends State<_OperationToast>
                   ),
               child: Semantics(
                 liveRegion: true,
-                child: Material(
-                  key: const ValueKey('operation-feedback'),
-                  color: dark
-                      ? const Color(0xFF25262B)
-                      : const Color(0xFFF8FAFC),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    side: BorderSide(
-                      color: dark
-                          ? const Color(0xFF34353B)
-                          : const Color(0xFFE3E6EB),
-                      width: AppBorders.width,
-                    ),
-                  ),
-                  elevation: 1,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 14,
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(icon, color: color, size: 22),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Text(
-                            widget.message,
-                            style: TextStyle(
-                              fontSize: 14,
-                              height: 1.35,
-                              color: dark
-                                  ? const Color(0xFFF5F5F7)
-                                  : const Color(0xFF181B20),
-                            ),
+                child: Center(
+                  heightFactor: 1,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 560),
+                    child: AppGlass(
+                      key: const ValueKey('operation-feedback'),
+                      panel: true,
+                      tint: dark
+                          ? const Color(0xFF25262B)
+                          : const Color(0xFFF8FAFC),
+                      borderRadius: BorderRadius.circular(20),
+                      child: Material(
+                        type: MaterialType.transparency,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 14,
+                          ),
+                          child: Row(
+                            children: [
+                              Icon(icon, color: color, size: 22),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Text(
+                                  widget.message,
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    height: 1.35,
+                                    color: dark
+                                        ? const Color(0xFFF5F5F7)
+                                        : const Color(0xFF181B20),
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                      ],
+                      ),
                     ),
                   ),
                 ),

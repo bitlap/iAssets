@@ -26,6 +26,7 @@ class StockQuoteService {
   Future<Map<String, StockQuote?>> getStockQuotesBatch(
     List<StockSearchResult> stocks, {
     bool force = false,
+    void Function(String secid)? onTimeout,
   }) async {
     final result = <String, StockQuote?>{};
     final needFetch = <StockSearchResult>[];
@@ -54,10 +55,14 @@ class StockQuoteService {
 
     if (needFetch.isEmpty) return result;
     // 腾讯逐个查
+    final timedOut = <String>{};
     final tencentFailed = <StockSearchResult>[];
     for (final stock in needFetch) {
       final requestedAt = DateTime.now();
-      final quote = await _tencent.fetchQuote(stock);
+      final quote = await _tencent.fetchQuote(
+        stock,
+        onTimeout: () => timedOut.add(stock.secid),
+      );
       if (quote != null) {
         _setCache(stock.secid, quote, requestedAt);
         result[stock.secid] = quote;
@@ -77,7 +82,7 @@ class StockQuoteService {
       await _eastMoney.fetchBatch(eastMoneyStocks, (secid, quote) {
         _setCache(secid, quote, requestedAt);
         result[secid] = quote;
-      });
+      }, onTimeout: () => timedOut.addAll(eastMoneyStocks.map((s) => s.secid)));
     }
 
     // 各数据源自行判断冷却，不阻断其他来源的回退。
@@ -90,7 +95,10 @@ class StockQuoteService {
           )
           .map((stock) async {
             final requestedAt = DateTime.now();
-            final quote = await _yahoo.fetchQuote(stock);
+            final quote = await _yahoo.fetchQuote(
+              stock,
+              onTimeout: () => timedOut.add(stock.secid),
+            );
             if (quote != null) {
               _setCache(stock.secid, quote, requestedAt);
               result[stock.secid] = quote;
@@ -98,6 +106,10 @@ class StockQuoteService {
           }),
     );
 
+    // 备用源补齐的报价无需提示最初的超时。
+    for (final secid in timedOut) {
+      if (result[secid] == null) onTimeout?.call(secid);
+    }
     // 只缓存有效报价；无行情、请求失败或处于冷却期，下次刷新仍可重试。
     return result;
   }

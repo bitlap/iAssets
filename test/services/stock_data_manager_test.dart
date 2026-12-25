@@ -20,18 +20,20 @@ import '../support/core_fixtures.dart';
 class StubQuoteService implements StockQuoteService {
   final Map<String, StockQuote?> quotes;
   List<StockSearchResult> requested = [];
-  StubQuoteService(this.quotes);
+  StubQuoteService(this.quotes, {this.fresh = false});
+  final bool fresh;
   @override
   Future<Map<String, StockQuote?>> getStockQuotesBatch(
     List<StockSearchResult> stocks, {
     bool force = false,
+    void Function(String secid)? onTimeout,
   }) async {
     requested = stocks;
     return quotes;
   }
 
   @override
-  DateTime? requestedAt(String secid) => null;
+  DateTime? requestedAt(String secid) => fresh ? DateTime.now() : null;
 
   @override
   StockQuote? getCachedQuote(String secid) => quotes[secid];
@@ -84,6 +86,34 @@ void main() {
     );
     expect(StockDataManager.canSample([a, stock(shares: 0)], quotes), isTrue);
     expect(StockDataManager.canSample([], {}), isFalse);
+  });
+
+  test('组合缺一只行情时保留整批旧价，不保存部分更新', () async {
+    final a = stock(symbol: 'A'), b = stock(symbol: 'B');
+    await IcloudStorage.saveStocks([a, b], {}, {});
+    QuoteBatch? batch;
+    final result = await StockDataManager.fetchQuotesAndSave(
+      StubQuoteService({
+        a.secid: StockQuote(
+          code: 'A',
+          name: 'A',
+          market: a.marketType,
+          currentPrice: 42,
+          changePercent: 1,
+          currency: 'USD',
+        ),
+      }, fresh: true),
+      [a, b],
+      {},
+      {},
+      onBatch: (value) => batch = value,
+    );
+    expect(batch, QuoteBatch.incomplete);
+    expect(result.map((s) => s.currentPrice), [12, 12]);
+    expect((await IcloudStorage.loadStocks()).$1.map((s) => s.currentPrice), [
+      12,
+      12,
+    ]);
   });
 
   test('简体中文刷新行情不补名，保留已有英文名', () async {

@@ -150,18 +150,28 @@ class _HoldingProfitSheetState extends State<_HoldingProfitSheet>
         if (index == 0) {
           final amount = widget.total.amount(included);
           return HoldingSummaryRow(
-            marketValue: widget.marketValue,
-            currency: widget.currency,
-            amountLabel: StockConfig.homeProfitHeader,
-            amount: CurrencyUtil.formatMoney(
-              amount,
-              widget.currency,
-              compact: true,
-              showPositiveSign: true,
+            first: (
+              StockConfig.stockTotalValue,
+              CurrencyUtil.formatMoney(
+                widget.marketValue,
+                widget.currency,
+                compact: true,
+              ),
             ),
-            rateLabel: L10n.t('holdingProfitRate'),
-            rate: ProfitUtil.percent(widget.total.percent(included)),
-            color: ProfitUtil.colorOf(amount),
+            middle: (
+              StockConfig.homeProfitHeader,
+              CurrencyUtil.formatMoney(
+                amount,
+                widget.currency,
+                compact: true,
+                showPositiveSign: true,
+              ),
+            ),
+            last: (
+              L10n.t('holdingProfitRate'),
+              ProfitUtil.percent(widget.total.percent(included)),
+            ),
+            highlight: ProfitUtil.colorOf(amount),
           );
         }
         if (positions.isEmpty) {

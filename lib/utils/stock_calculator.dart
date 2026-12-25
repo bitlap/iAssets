@@ -13,8 +13,7 @@ class StockCalculator {
     double currentShares = 0;
     double totalBuyAmount = 0.0;
     double totalSellAmount = 0.0;
-    double maxBuyPrice = 0.0;
-    double minBuyPrice = double.infinity;
+    double? maxTradePrice, minTradePrice;
     int buyCount = 0;
     int sellCount = 0;
 
@@ -60,20 +59,23 @@ class StockCalculator {
         totalBuyAmount += record.amount * record.shares + record.fee;
         netCost += record.amount * record.shares + record.fee;
         buyCount++;
-        if (record.amount > maxBuyPrice) maxBuyPrice = record.amount;
-        if (record.amount < minBuyPrice) minBuyPrice = record.amount;
       } else if (record.type == StockConfig.opSellType) {
         currentShares -= record.shares;
         totalSellAmount += record.amount * record.shares - record.fee;
         netCost -= record.amount * record.shares - record.fee;
         sellCount++;
+      } else {
+        continue;
       }
+      // 只取实际买卖时的每股成交价，不分摊手续费，也不按后续拆合股复权。
+      final price = record.amount;
+      if (maxTradePrice == null || price > maxTradePrice) maxTradePrice = price;
+      if (minTradePrice == null || price < minTradePrice) minTradePrice = price;
     }
 
     final hasShareDeficit = currentShares < -1e-8;
     // 展示兼容浮点误差；持久化和合并必须检查 hasShareDeficit。
     if (currentShares < 0) currentShares = 0;
-    if (minBuyPrice == double.infinity) minBuyPrice = 0.0;
 
     // 每股净投入 = 有效净投入 ÷ 当前持股数；校正替换净投入，之后继续累计真实买卖。
     final avgBuyPrice = currentShares > 0 ? netCost / currentShares : 0.0;
@@ -87,8 +89,8 @@ class StockCalculator {
       totalSellAmount: totalSellAmount,
       buyCount: buyCount,
       sellCount: sellCount,
-      maxBuyPrice: maxBuyPrice,
-      minBuyPrice: minBuyPrice,
+      maxTradePrice: maxTradePrice,
+      minTradePrice: minTradePrice,
       avgBuyPrice: avgBuyPrice,
     );
   }

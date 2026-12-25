@@ -1,5 +1,5 @@
-• Jämför fem modeller och kontrollera felen mot tidigare saldon. Linjär trend · Dämpad trend · Tillbaka till medianen · Sammansatt tillväxt · Årsmönster
-• Sammansatt tillväxt — Minst 12 punkter över minst 365 dagar, alla positiva. Årsmönster — En punkt per månad under de senaste 13 hela månaderna.
+• Uppdatera översikten. Kontrollera att summan inväntar data och att en varning visas när kurser saknas.
+• Svep på flikar och innehåll i analys och tillgångsändringar. Kontrollera avstånd i listor och överkanten på popupmenyer.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

@@ -1,5 +1,5 @@
-• Vertaa viittä mallia ja tarkista virheet aiemmista saldoista. Lineaarinen trendi · Vaimeneva trendi · Paluu mediaaniin · Korkoa korolle · Vuotuinen kausi
-• Korkoa korolle — Vähintään 12 pistettä ja 365 päivää, kaikki arvot positiivisia. Vuotuinen kausi — Yksi piste jokaiselta edeltävältä 13 täydeltä kuukaudelta.
+• Päivitä yleiskatsaus. Tarkista, että summa odottaa tietoja ja että puuttuvista kursseista varoitetaan.
+• Pyyhkäise välilehtiä ja sisältöä analyysissä ja varojen muutoksissa. Tarkista luetteloiden välit ja ponnahdusikkunoiden yläreunat.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

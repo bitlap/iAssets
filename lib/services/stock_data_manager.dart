@@ -8,6 +8,8 @@ import '../../services/exchange_rate_service.dart';
 import '../../services/icloud_storage.dart';
 import '../../utils/stock_calculator.dart';
 
+enum QuoteBatch { fresh, cached, incomplete }
+
 class StockDataManager {
   /// 根据操作记录重算单只股票的股数、总金额、盈亏
   static StockModel recalculateStock(
@@ -86,12 +88,17 @@ class StockDataManager {
     StockQuoteService quoteService,
     List<StockModel> stocks, {
     bool force = false,
+    void Function(String secid)? onTimeout,
   }) async {
     final searchResults = buildSearchResults(stocks);
-    return await quoteService.getStockQuotesBatch(searchResults, force: force);
+    return await quoteService.getStockQuotesBatch(
+      searchResults,
+      force: force,
+      onTimeout: onTimeout,
+    );
   }
 
-  // Keep partial quotes for the list, but never mix them into a new chart point.
+  // 只有全部持仓均可估值时才允许采样。
   static bool canSample(
     List<StockModel> stocks,
     Map<String, StockQuote?> quotes, {
@@ -139,11 +146,12 @@ class StockDataManager {
     Map<String, List<DividendRecord>> dividendRecords, {
     StockNameService? nameService,
     bool forceQuotes = false,
-    void Function(bool)? onSampleReady,
+    void Function(String secid)? onTimeout,
+    void Function(QuoteBatch)? onBatch,
     bool Function()? isCurrent,
   }) async {
     if (stocks.isEmpty) {
-      onSampleReady?.call(true);
+      onBatch?.call(QuoteBatch.fresh);
       return stocks;
     }
     // 名称与行情并行查询；英文名不作为行情更新时间，也不改写成本或记录。
@@ -152,8 +160,13 @@ class StockDataManager {
         .fillMissing(stocks)
         .catchError((Object _, StackTrace _) => stocks);
     final requestedAfter = DateTime.now();
-    final quotes = await fetchQuotes(quoteService, stocks, force: forceQuotes);
-    final fresh = onSampleReady == null
+    var quotes = await fetchQuotes(
+      quoteService,
+      stocks,
+      force: forceQuotes,
+      onTimeout: onTimeout,
+    );
+    final fresh = onBatch == null
         ? null
         : {
             for (final entry in quotes.entries)
@@ -179,7 +192,19 @@ class StockDataManager {
     }
     if (isCurrent?.call() == false) return stocks;
     if (fresh != null) {
-      onSampleReady!(canSample(stocks, fresh, allowEmpty: true));
+      final ready = canSample(stocks, fresh, allowEmpty: true);
+      // 组合刷新允许展示整批缓存，但不把缺价或新旧混合的持仓写到本地和 iCloud。
+      if (ready) {
+        onBatch!(QuoteBatch.fresh);
+      } else if (!stocks.any(
+            (s) => !s.isCustom && s.shares > 0 && fresh.containsKey(s.secid),
+          ) &&
+          canSample(stocks, quotes, allowEmpty: true)) {
+        onBatch!(QuoteBatch.cached);
+      } else {
+        onBatch!(QuoteBatch.incomplete);
+        quotes = {};
+      }
     }
     if (quotes.isEmpty && identical(named, stocks)) return stocks;
     final updated = quotes.isEmpty

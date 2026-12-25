@@ -1,5 +1,5 @@
-• Comparez cinq modèles et mesurez leurs erreurs sur vos soldes passés. Tendance linéaire · Tendance amortie · Retour à la médiane · Croissance composée · Saisonnalité annuelle
-• Croissance composée — 12 points minimum sur au moins 365 jours, tous positifs. Saisonnalité annuelle — Un point par mois sur les 13 derniers mois complets.
+• Actualisez la vue d’ensemble. Vérifiez que le total attend les données et qu’un avertissement signale les cours manquants.
+• Balayez les onglets et le contenu dans l’analyse et les mouvements d’actifs. Vérifiez l’espacement des listes et le haut des fenêtres.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

@@ -1,3 +1,5 @@
+import '../common/app_button_style.dart';
+
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
@@ -190,16 +192,26 @@ class _CompanyActionCarouselState extends State<CompanyActionCarousel> {
                           label: L10n.t('corporateActions'),
                           value: '${i + 1}/${widget.items.length}',
                           child: GestureDetector(
-                            onTap: () => _controller.animateToPage(
-                              i,
-                              duration: const Duration(milliseconds: 220),
-                              curve: Curves.easeOut,
-                            ),
+                            onTap: () {
+                              final duration = AppButtonStyle.duration(
+                                context,
+                                220,
+                              );
+                              if (duration == Duration.zero) {
+                                _controller.jumpToPage(i);
+                              } else {
+                                _controller.animateToPage(
+                                  i,
+                                  duration: duration,
+                                  curve: Curves.easeOut,
+                                );
+                              }
+                            },
                             behavior: HitTestBehavior.opaque,
                             child: Padding(
                               padding: const EdgeInsets.all(6),
                               child: AnimatedContainer(
-                                duration: const Duration(milliseconds: 160),
+                                duration: AppButtonStyle.duration(context),
                                 width: 6,
                                 height: 6,
                                 decoration: BoxDecoration(

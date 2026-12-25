@@ -47,15 +47,12 @@ void main() {
             ),
           ),
           'stock actions': (
-            6,
+            3,
             (context) => showAppBottomSheet<void>(
               context: context,
               builder: (_) => MoreOptionsDialog(
                 stock: stock(),
-                onAdd: () {},
-                onReduce: () {},
                 onDelete: () {},
-                onDividend: () {},
                 onAdjust: () {},
                 onChangeAccount: () {},
               ),

@@ -158,8 +158,11 @@ void main() {
                         stock: item,
                         isExpanded: false,
                         onExpandTap: () {},
-                        onRecordTap: () {},
-                        onMoreTap: () {},
+                        onRecordTap: (_) {},
+                        onAdd: () {},
+                        onReduce: () {},
+                        onDividend: () {},
+                        onMoreTap: (_) {},
                       ),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 12),

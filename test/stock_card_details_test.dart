@@ -7,6 +7,7 @@ import 'package:assets/services/privacy_service.dart';
 import 'package:assets/utils/currency_util.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
+import 'package:assets/widgets/common/app_tap_surface.dart';
 import 'package:assets/widgets/stock/stock_card.dart';
 
 void main() {
@@ -23,178 +24,113 @@ void main() {
   );
   String marketValue() =>
       CurrencyUtil.formatMoney(stock.totalValue, stock.currency, compact: true);
-  final records = [
-    for (final price in [348.0, 355.0, 342.0])
-      OperationRecord(
-        date: DateTime(2026, 10, 1),
-        type: StockConfig.opBuyType,
-        description: '',
-        amount: price,
-        shares: 1,
-      ),
-    OperationRecord(
-      date: DateTime(2026, 10, 2),
-      type: StockConfig.opSellType,
-      description: '',
-      amount: 348.01,
-      shares: 1,
-    ),
-  ];
+  for (final width in [390.0, 500.0]) {
+    testWidgets('展开持仓后五项等宽，独立响应点击，宽度 $width', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = Size(width, 850);
+      addTearDown(tester.view.reset);
+      L10n.applyLanguage('zh');
+      final tapped = <String>[];
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: StockCard(
+              stock: stock,
+              isExpanded: true,
+              onExpandTap: () => tapped.add('折叠'),
+              onAdd: () => tapped.add('加仓'),
+              onReduce: () => tapped.add('减仓'),
+              onDividend: () => tapped.add('派息'),
+              onRecordTap: (_) => tapped.add('记录'),
+              onMoreTap: (_) => tapped.add('更多'),
+            ),
+          ),
+        ),
+      );
+      final buttons = find.descendant(
+        of: find.byType(StockDetails),
+        matching: find.byType(AppTapSurface),
+      );
+      const labels = ['加仓', '减仓', '派息', '记录', '更多'];
+      expect(buttons, findsNWidgets(labels.length));
+      final first = tester.getRect(buttons.first);
+      expect(first.height, greaterThanOrEqualTo(44));
+      for (final (i, label) in labels.indexed) {
+        final rect = tester.getRect(buttons.at(i));
+        expect(rect.width, closeTo(first.width, .01));
+        expect(rect.top, first.top);
+        expect(rect.bottom, first.bottom);
+        expect(
+          find.descendant(of: buttons.at(i), matching: find.text(label)),
+          findsOneWidget,
+        );
+        await tester.tapAt(rect.center);
+        await tester.pumpAndSettle();
+      }
+      expect(tapped, labels);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   for (final brightness in Brightness.values) {
     for (final language in [L10n.langZh, L10n.langEn, L10n.langZhHant]) {
-      testWidgets(
-        'grouped stock details fit a narrow $language / $brightness card',
-        (tester) async {
-          tester.view.physicalSize = const Size(320, 900);
-          tester.view.devicePixelRatio = 1;
-          addTearDown(tester.view.resetPhysicalSize);
-          addTearDown(tester.view.resetDevicePixelRatio);
-          L10n.applyLanguage(language);
-          AppColors.applyBrightness(brightness);
-          var expanded = true;
-          var recordsTapped = false;
-          var moreTapped = false;
-          await tester.pumpWidget(
-            MaterialApp(
-              theme: AppTheme.data(brightness),
-              home: Scaffold(
-                body: MediaQuery(
-                  data: const MediaQueryData(
-                    textScaler: TextScaler.linear(1.3),
-                  ),
-                  child: StatefulBuilder(
-                    builder: (context, setState) => SingleChildScrollView(
-                      child: StockCard(
-                        stock: stock,
-                        isExpanded: expanded,
-                        operationRecords: records,
-                        onExpandTap: () => setState(() => expanded = !expanded),
-                        onRecordTap: () => recordsTapped = true,
-                        onMoreTap: () => moreTapped = true,
-                      ),
+      testWidgets('stock actions fit a narrow $language / $brightness card', (
+        tester,
+      ) async {
+        tester.view.physicalSize = const Size(320, 900);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        L10n.applyLanguage(language);
+        AppColors.applyBrightness(brightness);
+        var expanded = true;
+        var recordsTapped = false;
+        var moreTapped = false;
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.data(brightness),
+            home: Scaffold(
+              body: MediaQuery(
+                data: const MediaQueryData(textScaler: TextScaler.linear(1.3)),
+                child: StatefulBuilder(
+                  builder: (context, setState) => SingleChildScrollView(
+                    child: StockCard(
+                      stock: stock,
+                      isExpanded: expanded,
+                      onExpandTap: () => setState(() => expanded = !expanded),
+                      onRecordTap: (_) => recordsTapped = true,
+                      onAdd: () {},
+                      onReduce: () {},
+                      onDividend: () {},
+                      onMoreTap: (_) => moreTapped = true,
                     ),
                   ),
                 ),
               ),
             ),
-          );
-          expect(find.text(StockConfig.stockTotalValue), findsNothing);
-          expect(find.text(marketValue()), findsOneWidget);
-          expect(find.text('696.99'), findsOneWidget);
-          expect(find.text(StockConfig.stockDetailTotalCost), findsOneWidget);
-          expect(tester.widget<Text>(find.text('696.99')).style!.fontSize, 16);
-          expect(tester.widget<Text>(find.text('348.495')).style!.fontSize, 16);
-
-          expect(find.text('348.495'), findsOneWidget);
-          expect(find.text('342.00'), findsOneWidget);
-          expect(find.text('355.00'), findsOneWidget);
-          expect(
-            find.text('${StockConfig.opBuy} 3 ${AppConfig.suffixCount}'),
-            findsOneWidget,
-          );
-          expect(
-            find.text('${StockConfig.opSell} 1 ${AppConfig.suffixCount}'),
-            findsOneWidget,
-          );
-          final cost = tester.getRect(find.text('696.99'));
-          final average = tester.getRect(find.text('348.495'));
-          final low = tester.getRect(find.text('342.00'));
-          final high = tester.getRect(find.text('355.00'));
-          expect(cost.top, closeTo(average.top, 6));
-          expect(low.top, closeTo(high.top, .01));
-          expect(low.top, greaterThan(cost.bottom));
-          expect(cost.left, closeTo(low.left, .01));
-          expect(average.left, closeTo(high.left, .01));
-          expect(
-            tester.getRect(find.text(StockConfig.stockDetailTotalCost)).left,
-            closeTo(
-              tester.getRect(find.text(StockConfig.stockDetailMinPrice)).left,
-              .01,
-            ),
-          );
-          expect(
-            tester.getRect(find.text(StockConfig.stockDetailAvgPrice)).left,
-            closeTo(
-              tester.getRect(find.text(StockConfig.stockDetailMaxPrice)).left,
-              .01,
-            ),
-          );
-          expect(
-            tester
-                .getRect(find.text(StockConfig.stockDetailTradingActivity))
-                .top,
-            greaterThan(low.bottom),
-          );
-          expect(
-            tester.widget<Text>(find.text('696.99')).style!.color,
-            AppColors.textPrimary,
-          );
-          final background = find
-              .ancestor(
-                of: find.text('342.00'),
-                matching: find.byType(Container),
-              )
-              .first;
-          expect(
-            (tester.widget<Container>(background).decoration as BoxDecoration)
-                .color,
-            AppColors.surfaceMuted,
-          );
-          final costPanel = find
-              .ancestor(
-                of: find.text('696.99'),
-                matching: find.byType(Container),
-              )
-              .first;
-          expect(
-            (tester.widget<Container>(costPanel).decoration as BoxDecoration)
-                .color,
-            AppColors.surfaceMuted,
-          );
-          expect(
-            tester.getRect(costPanel).left,
-            closeTo(tester.getRect(background).left, .01),
-          );
-          expect(
-            tester.getRect(costPanel).right,
-            closeTo(tester.getRect(background).right, .01),
-          );
-          expect(
-            tester
-                .getRect(
-                  find.text('${StockConfig.opSell} 1 ${AppConfig.suffixCount}'),
-                )
-                .right,
-            closeTo(tester.getRect(background).right, .01),
-          );
-          expect(
-            tester
-                .getRect(find.text(StockConfig.stockDetailTradingActivity))
-                .left,
-            closeTo(tester.getRect(background).left, .01),
-          );
-          final labelLuminance = AppColors.textSecondary.computeLuminance();
-          final backgroundLuminance = AppColors.surfaceMuted.computeLuminance();
-          final contrast = labelLuminance > backgroundLuminance
-              ? (labelLuminance + .05) / (backgroundLuminance + .05)
-              : (backgroundLuminance + .05) / (labelLuminance + .05);
-          expect(contrast, greaterThanOrEqualTo(4.5));
-          await tester.tap(find.text(StockConfig.stockRecord));
-          await tester.tap(find.text(StockConfig.stockMore));
-          expect(recordsTapped, isTrue);
-          expect(moreTapped, isTrue);
-          await tester.tap(find.text('GOOG'));
-          await tester.pumpAndSettle();
-          expect(
-            find.text(StockConfig.stockDetailTradingActivity),
-            findsNothing,
-          );
-          await tester.tap(find.text('GOOG'));
-          await tester.pumpAndSettle();
-          expect(find.text('696.99'), findsOneWidget);
-          expect(tester.takeException(), isNull);
-        },
-      );
+          ),
+        );
+        expect(find.text(StockConfig.stockTotalValue), findsNothing);
+        expect(find.text(marketValue()), findsOneWidget);
+        expect(find.text(StockConfig.stockDetailTotalCost), findsNothing);
+        expect(find.text(StockConfig.stockDetailMinPrice), findsNothing);
+        expect(find.text(StockConfig.stockDetailMaxPrice), findsNothing);
+        expect(find.byType(StockDetails), findsOneWidget);
+        expect(find.text('交易统计'), findsNothing);
+        expect(find.text('买入 3 笔'), findsNothing);
+        expect(find.text('卖出 1 笔'), findsNothing);
+        await tester.tap(find.text(StockConfig.stockRecord));
+        await tester.tap(find.text(StockConfig.stockMore));
+        expect(recordsTapped, isTrue);
+        expect(moreTapped, isTrue);
+        await tester.tap(find.text('GOOG'));
+        await tester.pumpAndSettle();
+        expect(find.byType(StockDetails), findsNothing);
+        await tester.tap(find.text('GOOG'));
+        await tester.pumpAndSettle();
+        expect(find.byType(StockDetails), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
     }
   }
 
@@ -218,8 +154,11 @@ void main() {
               stock: stock,
               isExpanded: false,
               onExpandTap: () {},
-              onRecordTap: () {},
-              onMoreTap: () {},
+              onRecordTap: (_) {},
+              onAdd: () {},
+              onReduce: () {},
+              onDividend: () {},
+              onMoreTap: (_) {},
             ),
           ),
         ),
@@ -259,8 +198,11 @@ void main() {
                 stock: stock,
                 isExpanded: expanded,
                 onExpandTap: () => setState(() => expanded = !expanded),
-                onRecordTap: () => recordsTapped = true,
-                onMoreTap: () {},
+                onRecordTap: (_) => recordsTapped = true,
+                onAdd: () {},
+                onReduce: () {},
+                onDividend: () {},
+                onMoreTap: (_) {},
               ),
             ),
           ),

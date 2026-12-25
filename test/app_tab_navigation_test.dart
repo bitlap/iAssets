@@ -173,13 +173,13 @@ void main() {
             : tester.getCenter(inner);
         await tester.dragFrom(
           start,
-          Offset(width * (index > tabIndex() ? -.78 : .78), 0),
+          Offset(width * (index > tabIndex() ? .78 : -.78), 0),
         );
         await staysSelected(0);
         await tester.pump(const Duration(seconds: 1));
         expect(tabIndex(), closeTo(index, .001));
       }
-      await tester.drag(inner, Offset(-width * .78, 0));
+      await tester.drag(inner, Offset(width * .78, 0));
       await tester.pump(const Duration(seconds: 1));
       expect(bar().selectedIndex, 1);
       await select(0);
