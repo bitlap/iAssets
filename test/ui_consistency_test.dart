@@ -1,3 +1,5 @@
+import 'package:assets/widgets/common/form_sheet.dart';
+
 import 'dart:async';
 import 'dart:io';
 
@@ -31,6 +33,11 @@ void main() {
   tearDown(() => L10n.applyLanguage(L10n.langZh));
 
   testWidgets('资产保存等待持久化，失败保留输入且不重复提交', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.display.size = tester.view.physicalSize;
+    addTearDown(tester.view.display.resetSize);
+    addTearDown(tester.view.reset);
     var calls = 0;
     String? draftId;
     var pending = Completer<bool>();
@@ -337,6 +344,8 @@ void main() {
         Size(1366, 768),
       ]) {
         tester.view.physicalSize = size;
+        tester.view.display.size = tester.view.physicalSize;
+        addTearDown(tester.view.display.resetSize);
         await tester.pumpWidget(
           MaterialApp(
             theme: AppTheme.data(brightness),
@@ -383,7 +392,7 @@ void main() {
       }
     });
 
-    testWidgets('大字体底部表单适应大小屏、横屏和平板全宽：$brightness', (tester) async {
+    testWidgets('大字体底部表单适应大小屏、横屏和平板居中：$brightness', (tester) async {
       tester.view.devicePixelRatio = 1;
       tester.platformDispatcher.textScaleFactorTestValue = 2;
       addTearDown(tester.view.resetDevicePixelRatio);
@@ -402,6 +411,8 @@ void main() {
         Size(600, 900),
       ]) {
         tester.view.physicalSize = size;
+        tester.view.display.size = tester.view.physicalSize;
+        addTearDown(tester.view.display.resetSize);
         for (final open in <void Function(BuildContext)>[
           (context) => showCashAssetDialog(
             context,
@@ -431,8 +442,19 @@ void main() {
           );
           await tester.tap(find.text('打开'));
           await tester.pumpAndSettle();
-          final rect = tester.getRect(find.byType(BottomSheet));
-          expect(rect.width, closeTo(size.width, .01));
+          final tablet = size.shortestSide >= 600;
+          final rect = tester.getRect(
+            tablet ? find.byType(AppSheetDialog) : find.byType(BottomSheet),
+          );
+          expect(rect.width, closeTo(tablet ? 560 : size.width, .01));
+          if (tablet) {
+            expect(
+              (rect.center - size.center(Offset.zero)).distance,
+              lessThan(.01),
+            );
+          } else {
+            expect(rect.bottom, size.height);
+          }
           expect(rect.height, lessThanOrEqualTo(size.height));
           expect(tester.takeException(), isNull, reason: '$size');
           await tester.pumpWidget(const SizedBox.shrink());

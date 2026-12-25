@@ -1,0 +1,6 @@
+• Porównaj pięć modeli i sprawdź błędy na wcześniejszych saldach. Trend liniowy · Trend tłumiony · Powrót do mediany · Wzrost składany · Sezonowość roczna
+• Wzrost składany — Minimum 12 punktów przez co najmniej 365 dni, wszystkie dodatnie. Sezonowość roczna — Punkt w każdym z 13 ostatnich pełnych miesięcy.
+
+Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
+
+https://github.com/bitlap/iAssets/issues

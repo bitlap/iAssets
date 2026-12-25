@@ -17,12 +17,9 @@ import 'crypto_style.dart';
 import '../../utils/center_toast.dart';
 
 Future<void> showAddExchangeSheet(BuildContext context, CryptoStore store) =>
-    showModalBottomSheet<void>(
+    showAppBottomSheet<void>(
       context: context,
-      sheetAnimationStyle: appSheetAnimationStyle(context),
-      isScrollControlled: true,
-      useSafeArea: true,
-      backgroundColor: Colors.transparent,
+      useRootNavigator: false,
       builder: (_) => AddExchangeSheet(store: store),
     );
 

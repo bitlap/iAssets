@@ -1,0 +1,263 @@
+import 'dart:async';
+
+import 'package:assets/services/asset_history.dart';
+import 'package:assets/l10n/l10n.dart';
+import 'package:assets/widgets/analysis/analysis_page.dart';
+import 'package:assets/widgets/pro/pro_page.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'support/core_fixtures.dart';
+import 'support/pro_fixtures.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  for (final width in [390.0, 1024.0]) {
+    testWidgets(
+      'Overview points and compare survive a pending refresh at $width',
+      (tester) async {
+        final dir = (await tester.runAsync(initializeTestStorage))!;
+        addTearDown(() => dir.deleteSync(recursive: true));
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = Size(width, 870);
+        addTearDown(tester.view.reset);
+        await setTestPro();
+        addTearDown(() => setTestPro(enabled: false));
+        L10n.applyLanguage('zh');
+        final today = DateTime.now();
+        PortfolioDay sample(int offset, [String currency = 'USD']) =>
+            PortfolioDay.fromJson({
+              'day': DateTime(
+                today.year,
+                today.month,
+                today.day - offset,
+              ).toIso8601String().substring(0, 10),
+              'totals': {currency: 1000 - offset},
+            });
+        final sixMonths = [for (int i = 0; i <= 180; i++) sample(i)];
+        final pending = Completer<List<PortfolioDay>>();
+        Future<List<PortfolioDay>> Function() load = () async => [
+          sample(0),
+          sample(0),
+          sample(180),
+          sample(2, 'CNY'),
+        ];
+        final manual = Completer<bool>();
+        var refreshes = 0;
+        Widget host(int revision, {bool sampling = false}) => MaterialApp(
+          home: Scaffold(
+            body: AnalysisPage(
+              active: true,
+              currency: 'USD',
+              currencyInHeader: true,
+              onCurrencyChanged: (_) {},
+              onRegister: (_, _) {},
+              stocks: const [],
+              operations: const {},
+              dividends: const {},
+              stockRecordsReady: true,
+              dashboard: (
+                load: () async => const (<Never>[], <Never>[], <Never>[]),
+                stockValue: 0,
+                cryptoUsd: 0,
+                includeCrypto: false,
+                ready: true,
+                loading: false,
+                sampling: sampling,
+                demo: false,
+                historyRevision: revision,
+                loadHistory: load,
+                refresh: () {
+                  refreshes++;
+                  return manual.future;
+                },
+              ),
+            ),
+          ),
+        );
+        await tester.pumpWidget(host(0));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('assetForecast')));
+        await tester.pumpAndSettle();
+        expect(find.textContaining('2 个点，首尾相隔 180 天'), findsOneWidget);
+        expect(find.textContaining('另有 1 天'), findsOneWidget);
+        // Background sampling and local recomputation must not animate the
+        // refresh button or start a second network refresh.
+        final button = find.byKey(const ValueKey('forecastRefresh'));
+        final icon = find.descendant(
+          of: button,
+          matching: find.byIcon(Icons.refresh),
+        );
+        final previous = load;
+        final background = Completer<List<PortfolioDay>>();
+        load = () => background.future;
+        await tester.pumpWidget(host(0, sampling: true));
+        expect(icon, findsOneWidget);
+        await tester.pumpWidget(host(0));
+        await tester.pump(const Duration(milliseconds: 200));
+        expect(icon, findsOneWidget);
+        expect(refreshes, 0);
+        background.complete(await previous());
+        load = previous;
+        await tester.pumpAndSettle();
+        await tester.tap(button);
+        await tester.pump();
+        expect(
+          find.descendant(
+            of: button,
+            matching: find.byType(CircularProgressIndicator),
+          ),
+          findsOneWidget,
+        );
+        await tester.tap(button);
+        expect(refreshes, 1);
+        manual.complete(true);
+        await tester.pumpAndSettle();
+        expect(icon, findsOneWidget);
+        expect(refreshes, 1);
+        load = () async => sixMonths;
+        await tester.pumpWidget(host(1));
+        final compare = find.text(L10n.t('forecastCompare'));
+        await drainTestStorage(tester, waitForSpinner: true);
+        await tester.pumpAndSettle();
+        expect(find.text(L10n.t('forecastUnavailable')), findsNothing);
+        expect(find.text(L10n.t('forecastCashMissing')), findsOneWidget);
+        await tester.tap(compare);
+        await tester.pumpAndSettle();
+        expect(find.text('3 / 5'), findsOneWidget);
+        for (final model in [
+          'Smart',
+          'Stable',
+          'Recent',
+          'Cash',
+          'Simulation',
+          'Linear',
+          'Damped',
+          'Reversion',
+          'Compound',
+          'Seasonal',
+        ]) {
+          expect(find.text(L10n.t('forecast${model}Use')), findsOneWidget);
+        }
+        final help = find.byKey(const ValueKey('forecastModelHelp'));
+        await tester.ensureVisible(help);
+        await tester.pumpAndSettle();
+        await tester.tap(help);
+        await tester.pumpAndSettle();
+        expect(find.text(L10n.t('forecastUnmet')), findsNWidgets(5));
+        expect(find.text(L10n.t('forecastMet')), findsNWidgets(9));
+        expect(find.text(L10n.t('forecastCashMin')), findsOneWidget);
+        await tester.tap(find.byIcon(Icons.close));
+        await tester.pumpAndSettle();
+        Future<void> choose(String key) async {
+          final row = find.text(L10n.t('forecast${key}Use'));
+          await Scrollable.ensureVisible(tester.element(row), alignment: .5);
+          await tester.pumpAndSettle();
+          await tester.tap(row);
+          await tester.pumpAndSettle();
+        }
+
+        await choose('Compound');
+        expect(find.text('3 / 5'), findsOneWidget);
+        await choose('Linear');
+        await choose('Damped');
+        expect(find.text('5 / 5'), findsOneWidget);
+        await choose('Reversion');
+        expect(find.text('5 / 5'), findsOneWidget);
+        await choose('Damped');
+        await choose('Linear');
+        load = () => pending.future;
+        await tester.pumpWidget(host(2, sampling: true));
+        expect(find.text('3 / 5'), findsOneWidget);
+        await tester.pumpWidget(host(2));
+        await tester.pump(const Duration(milliseconds: 250));
+        expect(find.text('3 / 5'), findsOneWidget);
+        pending.completeError(Exception('read failed'));
+        await tester.pumpAndSettle();
+        expect(find.text('3 / 5'), findsOneWidget);
+        expect(find.text(L10n.t('analysisUnavailable')), findsOneWidget);
+        final stale = Completer<List<PortfolioDay>>();
+        load = () => stale.future;
+        await tester.pumpWidget(host(3));
+        load = () async => sixMonths;
+        await tester.pumpWidget(host(4));
+        await drainTestStorage(tester, waitForSpinner: true);
+        stale.complete([]);
+        await tester.pumpAndSettle();
+        expect(find.text(L10n.t('analysisUnavailable')), findsNothing);
+        expect(find.text('3 / 5'), findsOneWidget);
+        expect(find.text(L10n.t('forecastUnavailable')), findsNothing);
+        await tester.pumpWidget(const SizedBox());
+      },
+    );
+    testWidgets('Forecast access reacts to purchase and expiry at $width', (
+      tester,
+    ) async {
+      final dir = (await tester.runAsync(initializeTestStorage))!;
+      addTearDown(() => dir.deleteSync(recursive: true));
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = Size(width, 870);
+      addTearDown(tester.view.reset);
+      await setTestPro(enabled: false);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: AnalysisPage(
+              active: true,
+              currency: 'USD',
+              currencyInHeader: true,
+              onCurrencyChanged: (_) {},
+              onRegister: (_, _) {},
+              stocks: const [],
+              operations: const {},
+              dividends: const {},
+              loadTerms: () async => [],
+              stockRecordsReady: true,
+              dashboard: (
+                load: () async => const (<Never>[], <Never>[], <Never>[]),
+                stockValue: 0,
+                cryptoUsd: 0,
+                includeCrypto: false,
+                ready: true,
+                loading: false,
+                sampling: false,
+                demo: false,
+                historyRevision: 0,
+                loadHistory: () async => [],
+                refresh: () async => true,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('assetForecast')));
+      await tester.pumpAndSettle();
+      expect(find.text(L10n.t('forecastMin')), findsNothing);
+      final gate = find.text(L10n.t('proView'));
+      expect(gate, findsOneWidget);
+      await tester.tap(gate);
+      await tester.pumpAndSettle();
+      expect(find.byType(ProPage), findsOneWidget);
+      expect(find.byType(Dialog), findsNothing);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(gate, findsOneWidget);
+      await setTestPro();
+      await tester.pumpAndSettle();
+      expect(gate, findsNothing);
+      for (final key in [
+        'forecastUnavailable',
+        'forecastMin',
+        'forecastCashMin',
+        'forecastTestMin',
+      ]) {
+        expect(find.text(L10n.t(key)), findsOneWidget);
+      }
+      await setTestPro(enabled: false);
+      await tester.pumpAndSettle();
+      expect(gate, findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
+}

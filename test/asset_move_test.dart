@@ -1,3 +1,4 @@
+import 'package:assets/widgets/common/form_sheet.dart';
 import 'package:assets/widgets/common/app_popup_menu.dart';
 
 import 'dart:convert';
@@ -166,6 +167,8 @@ void main() {
       tester,
     ) async {
       tester.view.physicalSize = Size(width, 900);
+      tester.view.display.size = tester.view.physicalSize;
+      addTearDown(tester.view.display.resetSize);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
@@ -256,6 +259,8 @@ void main() {
       'change category filters templates, cancels safely and saves at width $width',
       (tester) async {
         tester.view.physicalSize = Size(width, 900);
+        tester.view.display.size = tester.view.physicalSize;
+        addTearDown(tester.view.display.resetSize);
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.resetPhysicalSize);
         addTearDown(tester.view.resetDevicePixelRatio);
@@ -300,7 +305,16 @@ void main() {
           find.byKey(const ValueKey('move_category_wealthProduct')),
           findsNothing,
         );
-        expect(tester.getSize(find.byType(BottomSheet)).width, width);
+        expect(
+          tester
+              .getSize(
+                width >= 600
+                    ? find.byType(AppSheetDialog)
+                    : find.byType(BottomSheet),
+              )
+              .width,
+          width >= 600 ? 560 : width,
+        );
         await tester.tap(find.byIcon(Icons.close));
         await tester.pumpAndSettle();
         expect(file.readAsStringSync(), original);

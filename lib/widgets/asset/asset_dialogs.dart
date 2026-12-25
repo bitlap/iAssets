@@ -522,10 +522,15 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
               if (painter.width > textWidth) textWidth = painter.width;
               painter.dispose();
             }
-            final auxiliaryWidth = (textWidth.ceilToDouble() + 48).clamp(
-              0.0,
-              constraints.maxWidth * .45,
-            );
+            // 两侧内边距、箭头、间隙、边框与像素取整余量。
+            final auxiliaryWidth =
+                (textWidth.ceilToDouble() +
+                        24 +
+                        20 +
+                        4 +
+                        2 * AppBorders.width +
+                        2)
+                    .clamp(0.0, constraints.maxWidth * .45);
             Widget label(String value) => TableCell(
               verticalAlignment: TableCellVerticalAlignment.bottom,
               child: Padding(

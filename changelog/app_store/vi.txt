@@ -1,5 +1,8 @@
 iAssets: Theo dõi tài sản
 
+Dự báo tài sản · Pro
+Ước tính tài sản từ 3 tháng đến 5 năm dựa trên lịch sử mà không cần nhập thêm. So sánh năm mô hình và kiểm tra sai số với số dư trước đây. Chỉ là ước tính. Kết quả quá khứ không đảm bảo kết quả tương lai.
+
 Tháng này bạn dự kiến nhận bao nhiêu cổ tức và tiền lãi? Xem cổ phiếu, chứng chỉ quỹ, tiền mặt và tiền gửi theo đồng tiền bạn chọn.
 
 Chạm hoặc kéo trên biểu đồ tổng quan để xem tổng giá trị tài sản theo ngày. Khi đổi tiền tệ, ứng dụng dùng tỷ giá đã lưu của từng ngày.

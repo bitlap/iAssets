@@ -1,5 +1,8 @@
 iAssets: Seu patrimônio
 
+Projeção patrimonial · Pro
+Estime seu patrimônio de 3 meses a 5 anos com o histórico, sem inserir mais dados. Compare cinco modelos e verifique os erros com os saldos anteriores. Apenas estimativas. Resultados passados não garantem resultados futuros.
+
 Quanto você espera receber em dividendos e juros este mês? Veja ações, fundos, dinheiro e depósitos na moeda que preferir.
 
 Toque ou deslize o dedo no gráfico da visão geral para ver o valor total dos ativos por data. Ao trocar a moeda, são usadas as taxas de câmbio salvas em cada dia.

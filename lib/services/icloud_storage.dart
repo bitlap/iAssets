@@ -961,6 +961,10 @@ class IcloudStorage {
         await _refreshAssetCategoryActivity();
       });
 
+  /// Forecasting must never create category change records.
+  static Future<List<AssetActivity>> forecastActivity() =>
+      _withAssetLock(_readActivity);
+
   static Future<List<AssetActivity>> loadAssetActivity() =>
       _withAssetLock(() async {
         await _refreshAssetCategoryActivity();

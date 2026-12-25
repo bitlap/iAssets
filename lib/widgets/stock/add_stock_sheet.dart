@@ -79,12 +79,9 @@ Future<CustomStockDraft?> showCustomStockSheet(
   Set<String> existingSymbols = const {},
   List<StockModel> holdings = const [],
 }) {
-  return showModalBottomSheet<CustomStockDraft>(
+  return showAppBottomSheet<CustomStockDraft>(
     context: context,
-    sheetAnimationStyle: appSheetAnimationStyle(context),
-    isScrollControlled: true,
-    useSafeArea: true,
-    backgroundColor: Colors.transparent,
+    useRootNavigator: false,
     builder: (_) => _CustomStockSheet(
       initialCurrency: initialCurrency,
       onSave: onSave,

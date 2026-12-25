@@ -139,7 +139,9 @@ void main() {
       expect(bounds.left, closeTo(fieldBounds.left, 1));
       expect(bounds.left, greaterThanOrEqualTo(0));
       expect(bounds.right, lessThanOrEqualTo(scenario.$2));
-      await tester.tap(option);
+      await tester.ensureVisible(option);
+      await tester.pumpAndSettle();
+      await tester.tap(option.hitTestable());
       await tester.pumpAndSettle();
       await tester.ensureVisible(find.text(L10n.t('btnSave')));
       await tester.pump();

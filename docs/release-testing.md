@@ -14,6 +14,8 @@ Android 内测需额外验证 `store` 包不能获得测试 Pro、`internal` 的
 
 ## 功能与测试入口
 
+[资产预测](forecast.md)使用 `test/asset_forecast_test.dart` 验证时间截断、异常值、零分母、模拟复现和月末边界。使用 `test/dashboard_test.dart` 核对手机、平板、隐藏金额及点按切换，购买入口另见 `test/pro_page_test.dart`。
+
 以下代码路径相对于仓库根目录。
 
 | 功能 | 检查场景 | 测试入口示例 |
@@ -83,7 +85,7 @@ Android 内测需额外验证 `store` 包不能获得测试 Pro、`internal` 的
 
 TestFlight 构建 39 的表单保存状态及股票记录权限，检查入口与边界见[表单保存与记录权限](form-save-and-record-permissions.md)。普通交易和校正无编辑删除入口，只有派息可编辑删除；已有测试中的历史交易编辑预期已替换为只读与防删除检查。
 
-底部弹窗间距回归见 `test/sheet_content_spacing_test.dart`：短表单随内容收缩，隐藏变更预览不占位，修改再还原后恢复原高度；长内容、键盘和深浅主题由 `test/bottom_sheet_layout_test.dart` 覆盖。
+手机底部弹窗与平板居中弹窗的布局回归见 `test/bottom_sheet_layout_test.dart`，覆盖横竖屏、分屏与键盘避让。弹窗间距回归见 `test/sheet_content_spacing_test.dart`：短表单随内容收缩，隐藏变更预览不占位，修改再还原后恢复原高度；长内容、键盘和深浅主题由 `test/bottom_sheet_layout_test.dart` 覆盖。
 
 股票分组卡片回归见 `test/dividend_receipt_card_test.dart`：多账户只显示一张卡片，笔数及实际税后到账合计正确，零值保留，展开/折叠与隐私隐藏正常，逐笔只显示摘要，点击打开原账户记录详情，返回保留展开状态；`test/dividend_copy_layout_test.dart` 覆盖 31 种语言的小屏大字、年份筛选及持仓跳转。
 

@@ -1,6 +1,8 @@
 # App Store 优化维护
 
-产品页聚焦股票与基金、收入日历和多币种资产。关键词和描述按平台支持的语言分别维护。
+产品页聚焦资产预测、股票与基金、收入日历和多币种资产。关键词和描述按平台支持的语言分别维护。
+
+3.4.0 测试版的第 7 张展示图使用资产预测。三语说明与推广文本突出五模型对比和历史回测，使用演示组合。正式送审前另行同步商店。
 
 ## 版本与状态
 
@@ -38,7 +40,7 @@
 | 日本語 | iAssets - 資産管理と投資記録 | 株式・投資信託・配当金・定期預金の満期通知 |
 | 한국어 | iAssets - 자산 관리 | 주식, 펀드, 배당금과 예금 만기 알림 |
 
-31 种语言的描述与推广文本从基金持仓、每月股息和定期利息切入。四项主要功能分别介绍股票和基金、收入日历、数字币只读查询及多币种管理。四项隐私与体验说明涵盖本地保存、iCloud、小组件和 Pro 权益。简繁中文名称已包含基金，关键词改用 ETF。商店副标题中的「股息日历」对应 App 内的「收入日历」。
+3.4.0 的 31 种语言描述、关键词与 32 个地区推广文本优先介绍预测。模型对比与回测沿用应用术语，各语言关键词按 100 字节限制取舍。四项主要功能分别介绍股票和基金、收入日历、数字币只读查询及多币种管理。四项隐私与体验说明涵盖本地保存、iCloud、小组件和 Pro 权益。简繁中文名称已包含基金，关键词改用 ETF。商店副标题中的「股息日历」对应 App 内的「收入日历」。
 
 - [搜索样本](../test/fixtures/stock_search_global.json)和[市场映射](../lib/utils/market_util.dart)区分基金、ETF 和股票。只描述可搜索、记录的品种，不承诺覆盖所有基金或自动更新全部净值。
 - 收入日历、月均收入和定期利息对照各语言的 `analysisCalendar`、`incomeMonthlyAverage`、`incomeTermInterest` 与[收入说明](dividend-analysis.md)。持仓盈亏与税后股息分开显示。证券与币安术语沿用[金融术语依据](localization.md#金融术语依据)及原有只读查询文案。
@@ -58,7 +60,7 @@
 | 4 | analysis-annual | 年度收入，看清每股贡献 | 年度收入，看清每股貢獻 | Understand your income |
 | 5 | currency | 汇率变化，影响多少 | 匯率變化，影響多少 | See your currency mix |
 | 6 | reminders | 定期存款，到期前提醒 | 定期存款，到期前提醒 | Get a reminder before maturity |
-| 7 | analysis-holdings | 持仓集中度，一目了然 | 持倉集中度，一目瞭然 | See your largest holdings |
+| 7 | analysis-forecast | 用已有记录，预测资产变化 | 用既有紀錄，預測資產變化 | Forecast your assets · Pro |
 | 8 | crypto | 数字币资产，只读查看 | 數字幣資產，唯讀查看 | Check crypto balances |
 
 第 2 张提醒手动登记实收，第 8 张标注只读权限和 Pro 要求。README 精选第 1 至 4 张和第 7、8 张。
@@ -84,7 +86,7 @@ iPad 状态栏的日期跟随模拟器系统语言，应用内日期跟随 App �
 ## 自然流量与原生评分
 
 - [官网](https://bitlap.org/iAssets/)提供英文、简体中文和繁体中文单页，展示产品功能与 App Store 下载入口。[部署与验证](../site/README.md)由 GitHub Actions 在 `master` 的官网内容变更时自动执行。GitHub 仓库主页已指向官网。需要区分推广来源时，使用 [App Store Connect 生成的活动链接](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links/)。
-- 如需[自定产品页](https://developer.apple.com/app-store/custom-product-pages/)，股息主题优先展示收入日历、年度统计、股票，组合主题优先展示股票、持仓分布、资产，资产主题优先展示资产、币种分布、到期提醒。应单独渲染顺序编号并核对对应语言。这里没有创建或发布自定产品页。
+- 如需[自定产品页](https://developer.apple.com/app-store/custom-product-pages/)，股息主题优先展示收入日历、年度统计、股票，组合主题优先展示股票、资产预测、资产，资产主题优先展示资产、币种分布、到期提醒。应单独渲染顺序编号并核对对应语言。这里没有创建或发布自定产品页。
 - [系统评分](https://developer.apple.com/app-store/ratings-and-reviews/)按设备从首次进入已解锁界面开始计时，至少满 5 天且启动 6 次。股票交易、派息或手动资产表单保存成功后，股票页至少有 3 只持仓，资产页按手动资产和持仓合计至少 3 项。等待 3 秒后检查页面、键盘和同步冲突。新操作、切换标签、切到后台会取消。演示组合不参与。
 - 同一版本最多请求一次，跨版本至少相隔 120 天。只在应用支持目录保存启动次数、首次时间、请求版本与时间。系统决定是否展示，无法据此推断评分或满意度。测试时区分资格判断、StoreKit 调用和真实展示。
 - 设置 → 其他 →「给我们评分」通过 [App Store 评价链接](https://apps.apple.com/app/id6790114856?action=write-review)打开写评价页。手动入口不要求使用天数、启动次数、资产数量或 Pro 资格，也不计入自动请求次数。链接打不开时显示本地化错误提示。参考 [Apple 的评分入口说明](https://developer.apple.com/documentation/storekit/appstore/requestreview%28in%3A%29-1q8qs)。

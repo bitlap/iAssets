@@ -156,12 +156,9 @@ class _DividendRecordsTabState extends State<DividendRecordsTab> {
     int index,
     DividendRecord record,
   ) {
-    showModalBottomSheet(
+    showAppBottomSheet(
       context: context,
-      sheetAnimationStyle: appSheetAnimationStyle(context),
-      isScrollControlled: true,
-      useSafeArea: true,
-      backgroundColor: Colors.transparent,
+      useRootNavigator: false,
       builder: (ctx) => TradeEntrySheet(
         stock: widget.stock,
         mode: TradeEntryMode.dividend,

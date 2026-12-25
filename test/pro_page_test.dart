@@ -57,6 +57,8 @@ void main() {
           'proBenefitCrypto',
           'proBenefitBackup',
           'proBenefitCustom',
+          'assetForecast',
+          'forecastReview',
         ]) {
           expect(find.text(L10n.t(key)), findsOneWidget);
         }

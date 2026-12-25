@@ -1,3 +1,5 @@
+import 'package:assets/widgets/common/form_sheet.dart';
+
 import 'dart:io';
 
 import 'package:assets/l10n/l10n.dart';
@@ -30,6 +32,8 @@ void main() {
       });
       for (final size in [const Size(320, 568), const Size(1024, 768)]) {
         tester.view.physicalSize = size;
+        tester.view.display.size = tester.view.physicalSize;
+        addTearDown(tester.view.display.resetSize);
         tester.platformDispatcher.textScaleFactorTestValue = 2;
         for (final language in ['zh', 'en', 'de', 'ar']) {
           L10n.applyLanguage(language);
@@ -65,8 +69,12 @@ void main() {
             final card = find.byType(OperationRecordCard);
             await tester.tap(card);
             await tester.pumpAndSettle();
-            expect(find.byType(BottomSheet), findsOneWidget);
-            expect(tester.getSize(find.byType(BottomSheet)).width, size.width);
+
+            final tablet = size.shortestSide >= 600;
+            final modal = tablet
+                ? find.byType(AppSheetDialog)
+                : find.byType(BottomSheet);
+            expect(tester.getSize(modal).width, tablet ? 560 : size.width);
             expect(
               find.text(AppDateTime.timestamp(record.operationTime)),
               findsOneWidget,

@@ -263,12 +263,9 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
 
     // 弹出输入价格和股数的弹窗
     if (!mounted) return;
-    await showModalBottomSheet<void>(
+    await showAppBottomSheet<void>(
       context: context,
-      sheetAnimationStyle: appSheetAnimationStyle(context),
-      isScrollControlled: true,
-      useSafeArea: true,
-      backgroundColor: Colors.transparent,
+      useRootNavigator: false,
       builder: (sheetContext) => _AddStockConfirmDialog(
         holdings: widget.holdings,
         onOpen: (price, shares, fee, currency, account, executedAt) async {
@@ -547,20 +544,28 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
       );
     }
 
-    return ListView.builder(
-      shrinkWrap: true,
-      primary: false,
-      physics: const NeverScrollableScrollPhysics(),
-      itemCount: _results.length,
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      itemBuilder: (context, index) {
-        final stock = _results[index];
-        final quote = _quoteCache[stock.secid];
-        final isLoadingQuote = _loadingQuotes.contains(stock.secid);
-        final isFailedQuote = _failedQuotes.contains(stock.secid);
+    return LayoutBuilder(
+      builder: (context, constraints) => ListView.builder(
+        shrinkWrap: true,
+        primary: false,
+        physics: const NeverScrollableScrollPhysics(),
+        itemCount: _results.length,
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        itemBuilder: (context, index) {
+          final stock = _results[index];
+          final quote = _quoteCache[stock.secid];
+          final isLoadingQuote = _loadingQuotes.contains(stock.secid);
+          final isFailedQuote = _failedQuotes.contains(stock.secid);
 
-        return _buildStockItem(stock, quote, isLoadingQuote, isFailedQuote);
-      },
+          return _buildStockItem(
+            stock,
+            quote,
+            isLoadingQuote,
+            isFailedQuote,
+            constraints.maxWidth,
+          );
+        },
+      ),
     );
   }
 
@@ -570,6 +575,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
     StockQuote? quote,
     bool isLoadingQuote,
     bool isFailedQuote,
+    double listWidth,
   ) {
     final changePercent = quote?.changePercent ?? 0.0;
     final isPositive = changePercent >= 0;
@@ -677,7 +683,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
             ),
             // 翻译文案较长时，仍保证报价及操作入口可读。
             SizedBox(
-              width: MediaQuery.of(context).size.width * 0.35,
+              width: listWidth * 0.35,
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.end,

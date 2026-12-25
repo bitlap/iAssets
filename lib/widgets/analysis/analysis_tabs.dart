@@ -32,7 +32,7 @@ class AnalysisPager extends StatefulWidget {
 
 class _AnalysisPagerState extends State<AnalysisPager> {
   List<String> get _keys => [
-    if (widget.overview) 'cryptoOverview',
+    if (widget.overview) ...['cryptoOverview', 'assetForecast'],
     'analysisCalendar',
     'analysisHoldings',
     'analysisAnnual',

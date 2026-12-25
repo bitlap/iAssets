@@ -1,0 +1,6 @@
+• So sánh năm mô hình và kiểm tra sai số với số dư trước đây. Xu hướng tuyến tính · Xu hướng giảm tốc · Về trung vị · Tăng trưởng kép · Mùa vụ hằng năm
+• Tăng trưởng kép — Ít nhất 12 điểm trong ít nhất 365 ngày, tất cả đều dương. Mùa vụ hằng năm — Một điểm mỗi tháng trong 13 tháng trọn vẹn vừa qua.
+
+Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
+
+https://github.com/bitlap/iAssets/issues

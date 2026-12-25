@@ -1,3 +1,10 @@
+import '../pro/pro_page.dart';
+import '../common/app_action_button.dart';
+import '../common/app_tap_surface.dart';
+import '../common/app_sliding_tab_track.dart';
+import '../../services/pro_service.dart';
+import '../../services/icloud_storage.dart';
+import '../../utils/asset_forecast.dart';
 import '../common/data_load_status.dart';
 import '../asset/asset_style.dart';
 import '../../utils/dividend_groups.dart';
@@ -72,6 +79,7 @@ import '../../utils/asset_calculator.dart';
 
 part 'analysis_insights.dart';
 part 'overview.dart';
+part 'forecast.dart';
 
 typedef DashboardInput = ({
   Future<(List<AssetBase>, List<AssetCategory>, List<String>)> Function() load,
@@ -142,7 +150,7 @@ class AnalysisPageState extends State<AnalysisPage>
       DemoScope.read(context)?.dividendEstimatesRevision ??
       SettingsService.dividendEstimatesRevision;
   final _pages = PageController(keepPage: false);
-  int get _offset => widget.dashboard == null ? 0 : 1;
+  int get _offset => widget.dashboard == null ? 0 : 2;
   late int _visibleTab = -_offset;
   (List<AssetBase>, List<AssetCategory>, List<String>)? _balances;
   int _balanceRequest = 0;
@@ -621,7 +629,60 @@ class AnalysisPageState extends State<AnalysisPage>
             ),
       itemBuilder: (context, page) {
         final index = page - _offset;
-        if (index < 0) return _overview();
+        if (index == -2) return _overview();
+        if (index == -1) {
+          return ListenableBuilder(
+            listenable: ProService.instance,
+            builder: (context, _) {
+              final demo = widget.dashboard!.demo;
+              if (!demo && !ProService.instance.isPro) return _forecastGate();
+              return ValueListenableBuilder(
+                valueListenable: PrivacyService.instance.hideAmounts,
+                builder: (context, hidden, _) {
+                  if (hidden) {
+                    return Center(
+                      child: Text(
+                        L10n.t('widgetHidden'),
+                        style: TextStyles.body13Grey,
+                      ),
+                    );
+                  }
+                  final input = widget.dashboard!;
+                  // Only a change of valuation scope invalidates the visible
+                  // result. Refresh phases must not replace the route's state.
+                  return _ForecastPage(
+                    key: ValueKey((demo, widget.currency, input.includeCrypto)),
+                    waiting:
+                        _termsLoading ||
+                        _stockRecordsLoading ||
+                        demo && _balances == null ||
+                        _dashboardRefreshing ||
+                        input.sampling,
+                    failed:
+                        _termError ||
+                        _stockRecordsFailed ||
+                        demo && _balanceError,
+                    revision: (
+                      input.historyRevision,
+                      // The stock page returns a new read-only map on every
+                      // build. Compare the underlying records, not its identity.
+                      Object.hashAll(_records),
+                      Object.hashAll(
+                        widget.stocks.map((s) => (s.positionKey, s.shares)),
+                      ),
+                      _request,
+                      _loading,
+                      _overrides,
+                      _terms,
+                      _balances,
+                    ),
+                    owner: this,
+                  );
+                },
+              );
+            },
+          );
+        }
         final stockOnly = index == 1 || index == 3;
         final hasStockData = index == 1
             ? widget.stocks.any((stock) => stock.shares > 0)
@@ -2428,10 +2489,9 @@ class AnalysisPageState extends State<AnalysisPage>
     AnnualIncome stats,
     String? through,
     bool error,
-  ) => showModalBottomSheet<void>(
+  ) => showAppBottomSheet<void>(
     context: context,
-    isScrollControlled: true,
-    backgroundColor: Colors.transparent,
+    useRootNavigator: false,
     builder: (context) => AppFormSheet(
       title: L10n.t('incomeHistory'),
       subtitle: through,

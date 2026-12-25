@@ -8,193 +8,193 @@
       "app_language": "zh",
       "name": "iAssets - 股票基金与多币种资产管理",
       "subtitle": "股息日历、投资组合与存款提醒",
-      "promotional_text": "这个月能收到多少股息和利息？用收入日历追踪被动收入，把股票、基金、现金和存款换算成同一种货币，随时掌握资产变化。Pro 还可只读查看币安资产。"
+      "promotional_text": "资产预测 · Pro — 根据已有资产变化估算未来 3 个月至 5 年的总资产，无需额外填写。 十种模型可选，最多同时对比五种，用实际资产记录检验预测误差。"
     },
     "zh-Hant": {
       "app_language": "zh_Hant",
       "name": "iAssets - 股票基金與多幣別資產管理",
       "subtitle": "股息日曆、投資組合與定存提醒",
-      "promotional_text": "這個月能收到多少股息和利息？用收入日曆追蹤被動收入，把股票、基金、現金和存款換算成同一種貨幣，隨時掌握資產變化。Pro 還可唯讀查看幣安資產。"
+      "promotional_text": "資產預測 · Pro — 根據已有資產變化估算未來 3 個月至 5 年的總資產，無需額外填寫。 十種模型可選，最多同時比較五種，以實際資產紀錄檢驗預測誤差。"
     },
     "en-US": {
       "app_language": "en",
       "name": "iAssets: Stocks & Funds",
       "subtitle": "Dividend Calendar & Deposits",
-      "promotional_text": "How much is due this month? See dividends and interest in one calendar. Track stocks, funds and deposits in one currency. Read-only crypto tracking requires Pro."
+      "promotional_text": "Asset forecast · Pro — Choose from ten models, compare up to five and backtest against actual balances."
     },
     "en-GB": {
       "app_language": "en",
       "name": "iAssets: Stocks & Funds",
       "subtitle": "Dividend Calendar & Deposits",
-      "promotional_text": "How much is due this month? See dividends and interest in one calendar. Track stocks, funds and deposits in one currency. Read-only crypto tracking requires Pro."
+      "promotional_text": "Asset forecast · Pro — Choose from ten models, compare up to five and backtest against actual balances."
     },
     "ja": {
       "app_language": "ja",
       "name": "iAssets - 資産管理と投資記録",
       "subtitle": "株式・投資信託・配当金・定期預金の満期通知",
-      "promotional_text": "今月の配当と利息はいくら？株式、投資信託、現金、預金を好きな通貨でまとめて確認。 暗号資産の閲覧にはProが必要です。"
+      "promotional_text": "資産予測 · Pro — 追加入力なしで資産履歴から3か月～5年後の総資産を推定します。 5つのモデルを比較し、過去の資産額で予測誤差を検証します。"
     },
     "ko": {
       "app_language": "ko",
       "name": "iAssets - 자산 관리",
       "subtitle": "주식, 펀드, 배당금과 예금 만기 알림",
-      "promotional_text": "이번 달에 받을 배당금과 이자는 얼마일까요? 주식, 펀드, 현금과 예금을 원하는 통화로 한눈에 확인하세요. 암호화폐 조회에는 Pro가 필요합니다."
+      "promotional_text": "자산 예측 · Pro — 추가 입력 없이 기존 기록으로 3개월에서 5년 후의 총자산을 추정합니다. 모델 5개를 비교하고 과거 자산으로 예측 오차를 확인합니다."
     },
     "fr-FR": {
       "app_language": "fr",
       "name": "iAssets : Portefeuille",
       "subtitle": "Actions, dividendes et crypto",
-      "promotional_text": "Quels dividendes et intérêts attendez-vous ce mois-ci ? Retrouvez actions, fonds, liquidités et dépôts dans la devise de votre choix. Suivi crypto avec Pro."
+      "promotional_text": "Prévision du patrimoine · Pro — Comparez cinq modèles et mesurez leurs erreurs sur vos soldes passés."
     },
     "de-DE": {
       "app_language": "de",
       "name": "iAssets: Vermögen & Dividenden",
       "subtitle": "Aktien, Dividenden & Krypto",
-      "promotional_text": "Welche Dividenden und Zinsen stehen diesen Monat an? Sehen Sie Aktien, Fonds, Bargeld und Einlagen in Ihrer Währung. Krypto-Übersicht mit Pro."
+      "promotional_text": "Vermögensprognose · Pro — Vergleichen Sie fünf Modelle und prüfen Sie Prognosefehler anhand früherer Kontostände."
     },
     "es-ES": {
       "app_language": "es",
       "name": "iAssets: Tu cartera",
       "subtitle": "Acciones, dividendos y cripto",
-      "promotional_text": "¿Cuánto esperas cobrar este mes en dividendos e intereses? Consulta acciones, fondos, efectivo y depósitos en tu moneda. Consulta de criptoactivos con Pro."
+      "promotional_text": "Proyección patrimonial · Pro — Compara cinco modelos y comprueba sus errores con saldos anteriores."
     },
     "pt-BR": {
       "app_language": "pt_BR",
       "name": "iAssets: Seu patrimônio",
       "subtitle": "Ações, dividendos e cripto",
-      "promotional_text": "Quanto você espera receber em dividendos e juros este mês? Veja ações, fundos, dinheiro e depósitos na moeda que preferir. Consulta de criptoativos com Pro."
+      "promotional_text": "Projeção patrimonial · Pro — Compare cinco modelos e verifique os erros com os saldos anteriores."
     },
     "it": {
       "app_language": "it",
       "name": "iAssets: Il tuo portafoglio",
       "subtitle": "Azioni, dividendi e cripto",
-      "promotional_text": "Quanti dividendi e interessi ti aspetti questo mese? Consulta azioni, fondi, liquidità e depositi nella valuta che preferisci. Criptovalute in sola lettura con Pro."
+      "promotional_text": "Previsione patrimoniale · Pro — Confronta cinque modelli e verifica gli errori sui saldi passati."
     },
     "ru": {
       "app_language": "ru",
       "name": "iAssets: Активы и дивиденды",
       "subtitle": "Акции, дивиденды и крипто",
-      "promotional_text": "Сколько дивидендов и процентов вы ждёте в этом месяце? Узнайте стоимость акций, фондов, наличных и вкладов в одной валюте. Для просмотра криптоактивов нужен Pro."
+      "promotional_text": "Прогноз активов · Pro — Оцените активы на срок от 3 месяцев до 5 лет по истории без дополнительного ввода. Сравните пять моделей и проверьте ошибки на прошлых балансах."
     },
     "ar-SA": {
       "app_language": "ar",
       "name": "iAssets: متابعة الأصول",
       "subtitle": "الأسهم وتوزيعات الأرباح",
-      "promotional_text": "كم تتوقع أن تحصل عليه من توزيعات الأرباح والفوائد هذا الشهر؟ اعرض الأسهم والصناديق والنقد والودائع بعملتك المفضلة. يتطلب عرض العملات المشفرة اشتراكًا أو شراء Pro."
+      "promotional_text": "توقع الأصول · Pro — قدّر إجمالي أصولك لفترة من 3 أشهر إلى 5 سنوات من سجلك دون إدخال إضافي. قارن خمسة نماذج وتحقق من أخطاء التوقع باستخدام الأرصدة السابقة."
     },
     "hi": {
       "app_language": "hi",
       "name": "iAssets: संपत्ति और लाभांश",
       "subtitle": "शेयर, लाभांश और क्रिप्टो",
-      "promotional_text": "इस महीने कितने लाभांश और ब्याज की उम्मीद है? शेयर, फ़ंड, नकदी और जमा की कुल कीमत अपनी पसंद की मुद्रा में देखें। क्रिप्टो देखने के लिए Pro ज़रूरी है।"
+      "promotional_text": "संपत्ति अनुमान · Pro — बिना नई जानकारी भरे पुराने रिकॉर्ड से 3 महीने से 5 साल तक की संपत्ति का अनुमान लगाएँ। पाँच मॉडल की तुलना करें और पिछले शेष से त्रुटियाँ जाँचें।"
     },
     "id": {
       "app_language": "id",
       "name": "iAssets: Aset dan dividen",
       "subtitle": "Saham, dividen & kripto",
-      "promotional_text": "Berapa dividen dan bunga yang Anda nantikan bulan ini? Lihat saham, reksa dana, kas, dan deposito dalam mata uang pilihan Anda. Pelacakan kripto memerlukan Pro."
+      "promotional_text": "Proyeksi aset · Pro — Perkirakan aset untuk 3 bulan hingga 5 tahun dari riwayat tanpa input tambahan. Bandingkan lima model dan periksa galat dengan saldo terdahulu."
     },
     "vi": {
       "app_language": "vi",
       "name": "iAssets: Theo dõi tài sản",
       "subtitle": "Cổ phiếu, cổ tức, tiền mã hóa",
-      "promotional_text": "Tháng này bạn dự kiến nhận bao nhiêu cổ tức và tiền lãi? Xem cổ phiếu, chứng chỉ quỹ, tiền mặt và tiền gửi theo đồng tiền bạn chọn. Xem tiền mã hóa cần Pro."
+      "promotional_text": "Dự báo tài sản · Pro — Ước tính tài sản từ 3 tháng đến 5 năm dựa trên lịch sử mà không cần nhập thêm. So sánh năm mô hình và kiểm tra sai số với số dư trước đây."
     },
     "th": {
       "app_language": "th",
       "name": "iAssets: ติดตามสินทรัพย์",
       "subtitle": "หุ้น เงินปันผล และคริปโต",
-      "promotional_text": "เดือนนี้คาดว่าจะได้รับเงินปันผลและดอกเบี้ยเท่าไร ดูมูลค่าหุ้น กองทุน เงินสด และเงินฝากในสกุลเงินที่คุณเลือก การดูสินทรัพย์คริปโตต้องใช้ Pro"
+      "promotional_text": "คาดการณ์สินทรัพย์ · Pro — ประมาณสินทรัพย์ล่วงหน้า 3 เดือนถึง 5 ปีจากประวัติโดยไม่ต้องกรอกเพิ่ม เปรียบเทียบ 5 โมเดลและตรวจสอบความคลาดเคลื่อนจากยอดในอดีต"
     },
     "tr": {
       "app_language": "tr",
       "name": "iAssets: Varlık ve temettü",
       "subtitle": "Hisse, temettü ve kripto",
-      "promotional_text": "Bu ay ne kadar temettü ve faiz bekliyorsunuz? Hisseleri, fonları, nakdi ve mevduatı seçtiğiniz para biriminde görün. Kripto takibi için Pro gerekir."
+      "promotional_text": "Varlık tahmini · Pro — Beş modeli karşılaştırın ve geçmiş bakiyelerle hataları ölçün."
     },
     "nl-NL": {
       "app_language": "nl",
       "name": "iAssets: Vermogen & dividend",
       "subtitle": "Aandelen, dividend en crypto",
-      "promotional_text": "Hoeveel dividend en rente verwacht je deze maand? Bekijk aandelen, fondsen, contant geld en deposito’s in je eigen valuta. Crypto bekijken kan met Pro."
+      "promotional_text": "Vermogensprognose · Pro — Vergelijk vijf modellen en toets fouten aan eerdere saldi."
     },
     "pl": {
       "app_language": "pl",
       "name": "iAssets: Twój portfel",
       "subtitle": "Akcje, dywidendy i krypto",
-      "promotional_text": "Ile dywidend i odsetek spodziewasz się w tym miesiącu? Sprawdź wartość akcji, funduszy, gotówki i lokat w wybranej walucie. Kryptowaluty wymagają Pro."
+      "promotional_text": "Prognoza aktywów · Pro — Porównaj pięć modeli i sprawdź błędy na wcześniejszych saldach."
     },
     "pt-PT": {
       "app_language": "pt_PT",
       "name": "iAssets: O seu património",
       "subtitle": "Ações, dividendos e cripto",
-      "promotional_text": "Quanto espera receber em dividendos e juros este mês? Consulte ações, fundos, dinheiro e depósitos na moeda que preferir. Consulta de criptoativos com Pro."
+      "promotional_text": "Projeção patrimonial · Pro — Compare cinco modelos e verifique os erros com os saldos anteriores."
     },
     "uk": {
       "app_language": "uk",
       "name": "iAssets: Активи та дивіденди",
       "subtitle": "Акції, дивіденди та крипто",
-      "promotional_text": "Скільки дивідендів і відсотків ви очікуєте цього місяця? Переглядайте вартість акцій, фондів, готівки й вкладів в одній валюті. Для перегляду криптоактивів потрібен Pro."
+      "promotional_text": "Прогноз активів · Pro — Порівняйте п’ять моделей і перевірте похибки за минулими балансами."
     },
     "ms": {
       "app_language": "ms",
       "name": "iAssets: Jejak aset",
       "subtitle": "Saham, dividen & kripto",
-      "promotional_text": "Berapakah dividen dan faedah yang anda jangka bulan ini? Semak saham, dana, tunai dan deposit dalam mata wang pilihan anda. Paparan kripto memerlukan Pro."
+      "promotional_text": "Unjuran aset · Pro — Anggar aset bagi 3 bulan hingga 5 tahun berdasarkan sejarah tanpa input tambahan. Bandingkan lima model dan semak ralat berdasarkan baki terdahulu."
     },
     "bn-BD": {
       "app_language": "bn",
       "name": "iAssets: সম্পদ ব্যবস্থাপনা",
       "subtitle": "শেয়ার, লভ্যাংশ ও ক্রিপ্টো",
-      "promotional_text": "এ মাসে কত লভ্যাংশ ও সুদ পাওয়ার আশা করছেন? শেয়ার, ফান্ড, নগদ ও আমানতের মূল্য পছন্দের মুদ্রায় দেখুন। ক্রিপ্টো দেখতে Pro প্রয়োজন।"
+      "promotional_text": "সম্পদের পূর্বাভাস · Pro — নতুন তথ্য না দিয়ে ইতিহাস থেকে ৩ মাস থেকে ৫ বছরের সম্পদ অনুমান করুন। পাঁচটি মডেল তুলনা করুন এবং পুরোনো ব্যালেন্স দিয়ে ত্রুটি যাচাই করুন।"
     },
     "he": {
       "app_language": "he",
       "name": "iAssets: מעקב נכסים",
       "subtitle": "מניות, דיבידנדים וקריפטו",
-      "promotional_text": "כמה דיבידנדים וריבית צפויים החודש? בדקו את שווי המניות, הקרנות, המזומן והפיקדונות במטבע המועדף עליכם. לצפייה בנכסי קריפטו נדרשת גרסת Pro."
+      "promotional_text": "תחזית נכסים · Pro — הערכת שווי הנכסים לעוד 3 חודשים עד 5 שנים לפי ההיסטוריה ללא הזנה נוספת. השוואת חמישה מודלים ובדיקת שגיאות מול יתרות קודמות."
     },
     "sv": {
       "app_language": "sv",
       "name": "iAssets: Dina tillgångar",
       "subtitle": "Aktier, utdelning och krypto",
-      "promotional_text": "Hur mycket väntar du dig i utdelning och ränta den här månaden? Se aktier, fonder, kontanter och sparande i valfri valuta. För krypto krävs Pro."
+      "promotional_text": "Tillgångsprognos · Pro — Jämför fem modeller och kontrollera felen mot tidigare saldon."
     },
     "da": {
       "app_language": "da",
       "name": "iAssets: Dine aktiver",
       "subtitle": "Aktier, udbytte og krypto",
-      "promotional_text": "Hvor meget forventer du i udbytte og renter denne måned? Se aktier, fonde, kontanter og indskud i din foretrukne valuta. Krypto kræver Pro."
+      "promotional_text": "Formueprognose · Pro — Sammenlign fem modeller og kontrollér fejl i forhold til tidligere saldi."
     },
     "no": {
       "app_language": "nb",
       "name": "iAssets: Dine eiendeler",
       "subtitle": "Aksjer, utbytte og krypto",
-      "promotional_text": "Hvor mye venter du i utbytte og renter denne måneden? Se aksjer, fond, kontanter og innskudd i ønsket valuta. Krypto krever Pro."
+      "promotional_text": "Formuesprognose · Pro — Anslå formuen 3 måneder til 5 år frem med historikken uten ekstra inntasting. Sammenlign fem modeller og sjekk feil mot tidligere saldoer."
     },
     "fi": {
       "app_language": "fi",
       "name": "iAssets: Varojen seuranta",
       "subtitle": "Osakkeet, osingot ja krypto",
-      "promotional_text": "Paljonko osinkoja ja korkoja on odotettavissa tässä kuussa? Näet osakkeet, rahastot, käteisen ja talletukset valitsemassasi valuutassa. Krypto vaatii Pro-version."
+      "promotional_text": "Varallisuusennuste · Pro — Arvioi varallisuutesi 3 kuukaudesta 5 vuoteen historian avulla ilman lisätietoja. Vertaa viittä mallia ja tarkista virheet aiemmista saldoista."
     },
     "cs": {
       "app_language": "cs",
       "name": "iAssets: Majetek a dividendy",
       "subtitle": "Akcie, dividendy a krypto",
-      "promotional_text": "Kolik tento měsíc očekáváte na dividendách a úrocích? Zjistěte hodnotu akcií, fondů, hotovosti a vkladů ve zvolené měně. Kryptoměny vyžadují Pro."
+      "promotional_text": "Prognóza majetku · Pro — Odhadněte majetek na 3 měsíce až 5 let podle historie bez dalších vstupů. Porovnejte pět modelů a ověřte chyby vůči minulým zůstatkům."
     },
     "ro": {
       "app_language": "ro",
       "name": "iAssets: Evidența activelor",
       "subtitle": "Acțiuni, dividende și cripto",
-      "promotional_text": "Ce dividende și dobânzi aștepți luna aceasta? Vezi valoarea acțiunilor, fondurilor, numerarului și depozitelor în moneda preferată. Pentru cripto ai nevoie de Pro."
+      "promotional_text": "Prognoza activelor · Pro — Compară cinci modele și verifică erorile față de soldurile trecute."
     },
     "el": {
       "app_language": "el",
       "name": "iAssets: Χαρτοφυλάκιο",
       "subtitle": "Μετοχές, μερίσματα και κρύπτο",
-      "promotional_text": "Πόσα μερίσματα και πόσους τόκους περιμένετε αυτόν τον μήνα; Δείτε μετοχές, αμοιβαία κεφάλαια, μετρητά και καταθέσεις σε ένα νόμισμα. Τα κρυπτονομίσματα απαιτούν Pro."
+      "promotional_text": "Πρόβλεψη περιουσίας · Pro — Συγκρίνετε πέντε μοντέλα και ελέγξτε τα σφάλματα με παλαιότερα υπόλοιπα."
     }
   }
 }

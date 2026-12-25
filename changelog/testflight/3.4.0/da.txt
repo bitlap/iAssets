@@ -1,0 +1,6 @@
+• Sammenlign fem modeller og kontrollér fejl i forhold til tidligere saldi. Lineær tendens · Dæmpet tendens · Tilbage til medianen · Sammensat vækst · Årsmønster
+• Sammensat vækst — Mindst 12 punkter over mindst 365 dage, alle positive. Årsmønster — Et punkt pr. måned i de seneste 13 hele måneder.
+
+Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
+
+https://github.com/bitlap/iAssets/issues

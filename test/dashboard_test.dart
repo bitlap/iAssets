@@ -29,6 +29,104 @@ void main() {
   tearDownAll(() async {
     await dir.delete(recursive: true);
   });
+  testWidgets('forecast supports tap-only modes, privacy and tablet panes', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    addTearDown(() => L10n.applyLanguage('zh'));
+    for (final (width, lang) in [
+      (402, 'zh'),
+      (1194, 'en'),
+      (320, 'de'),
+      (340, 'ar'),
+    ]) {
+      tester.view.physicalSize = Size(width.toDouble(), 874);
+      L10n.applyLanguage(lang);
+      await tester.pumpWidget(
+        MaterialApp(
+          key: ValueKey(lang),
+          home: Scaffold(
+            body: Directionality(
+              textDirection: L10n.isRtl ? TextDirection.rtl : TextDirection.ltr,
+              child: AnalysisPage(
+                active: true,
+                currency: 'USD',
+                currencyInHeader: true,
+                onCurrencyChanged: (_) {},
+                onRegister: (_, _) {},
+                stocks: [stock(symbol: 'ABC', custom: true, value: 15)],
+                operations: const {},
+                dividends: const {},
+                dashboard: (
+                  load: () async => const (<Never>[], <Never>[], <Never>[]),
+                  stockValue: 120,
+                  cryptoUsd: 30,
+                  includeCrypto: true,
+                  ready: true,
+                  loading: false,
+                  sampling: false,
+                  demo: true,
+                  historyRevision: 0,
+                  loadHistory: () async => [],
+                  refresh: () async => true,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final button = find.byKey(const ValueKey('assetForecast'));
+      await tester.ensureVisible(button);
+      await tester.pumpAndSettle();
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      for (
+        int i = 0;
+        i < 40 && find.text(L10n.t('forecastCompare')).evaluate().isEmpty;
+        i++
+      ) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)),
+        );
+        await tester.pump();
+      }
+      await tester.pumpAndSettle();
+      final compare = find.text(L10n.t('forecastCompare'));
+      expect(compare, findsOneWidget);
+      await tester.drag(compare, const Offset(-200, 0));
+      await tester.pumpAndSettle();
+      expect(find.text('3 / 5'), findsNothing);
+      final limits = find.byKey(const ValueKey('forecastRequirements'));
+      revealVertically(tester.element(limits), alignment: .5);
+      await tester.pumpAndSettle();
+      await tester.tap(limits);
+      await tester.pumpAndSettle();
+      expect(find.text(L10n.t('forecastMin')), findsOneWidget);
+      expect(find.text(L10n.t('forecastSmartHint')), findsOneWidget);
+      expect(find.text(L10n.t('forecastMet')), findsWidgets);
+      await tester.tap(find.byIcon(Icons.close));
+      await tester.pumpAndSettle();
+      final cash = find.text(L10n.t('forecastCash'));
+      revealVertically(tester.element(cash), alignment: .5);
+      await tester.pumpAndSettle();
+      await tester.tap(cash);
+      await tester.pumpAndSettle();
+      revealVertically(tester.element(compare), alignment: .5);
+      await tester.pumpAndSettle();
+      await tester.tap(compare);
+      await tester.pumpAndSettle();
+      expect(find.text('3 / 5'), findsOneWidget);
+      await tester.tap(find.text(L10n.t('forecastBacktest')));
+      await tester.pumpAndSettle();
+      expect(find.text('MAPE'), findsOneWidget);
+      PrivacyService.instance.hideAmounts.value = true;
+      await tester.pump();
+      expect(find.text('MAPE'), findsNothing);
+      PrivacyService.instance.hideAmounts.value = false;
+    }
+  });
   testWidgets('窄屏大字与长译文，深色总览仍可滚动查看热力图', (tester) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(320, 720);
@@ -290,7 +388,7 @@ void main() {
       );
       await tester.pumpWidget(shell('USD'));
       await tester.pumpAndSettle();
-      expect(find.byType(AnalysisTab), findsNWidgets(5));
+      expect(find.byType(AnalysisTab), findsNWidgets(6));
       expect(
         find.byKey(const ValueKey('portfolio-split')),
         width > 840 ? findsOneWidget : findsNothing,
@@ -491,6 +589,8 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('analysisAnnual')));
       await tester.pumpAndSettle();
       expect(chart, findsNothing);
+      await tester.ensureVisible(find.byKey(const ValueKey('cryptoOverview')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('cryptoOverview')));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 140));
@@ -600,6 +700,8 @@ void main() {
         0,
       );
       expect(tester.takeException(), isNull);
+      await tester.ensureVisible(find.byKey(const ValueKey('cryptoOverview')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('cryptoOverview')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('analysisCalendar')));

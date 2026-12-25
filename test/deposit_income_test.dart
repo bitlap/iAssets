@@ -302,6 +302,8 @@ void main() {
 
   testWidgets('所有语言小屏大字和 iPad 横屏不溢出', (tester) async {
     tester.view.devicePixelRatio = 1;
+    tester.view.display.size = const Size(320, 568);
+    addTearDown(tester.view.display.resetSize);
     tester.platformDispatcher.textScaleFactorTestValue = 1.8;
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
@@ -324,9 +326,10 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     }
     tester.view.physicalSize = const Size(1180, 820);
+    tester.view.display.size = tester.view.physicalSize;
     await tester.pumpWidget(host(header([d])));
     await tester.tap(find.byType(DepositIncomeRow));
     await tester.pumpAndSettle();
-    expect(tester.getSize(find.byType(DepositIncomeSheet)).width, 1180);
+    expect(tester.getSize(find.byType(DepositIncomeSheet)).width, 560);
   });
 }

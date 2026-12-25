@@ -1,3 +1,5 @@
+import 'package:assets/widgets/common/form_sheet.dart';
+
 import 'support/material_finders.dart';
 
 import 'package:assets/config/stock_config.dart';
@@ -133,6 +135,8 @@ void main() {
   ) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(320, 568);
+    tester.view.display.size = tester.view.physicalSize;
+    addTearDown(tester.view.display.resetSize);
     tester.platformDispatcher.textScaleFactorTestValue = 1.8;
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
@@ -186,10 +190,12 @@ void main() {
   });
   for (final size in [const Size(320, 568), const Size(1180, 820)]) {
     testWidgets(
-      'Guide supports large text, skip and full sheet width at $size',
+      'Guide supports large text, skip and adaptive sheet width at $size',
       (tester) async {
         tester.view.devicePixelRatio = 1;
         tester.view.physicalSize = size;
+        tester.view.display.size = tester.view.physicalSize;
+        addTearDown(tester.view.display.resetSize);
         tester.platformDispatcher.textScaleFactorTestValue = 1.8;
         addTearDown(tester.view.reset);
         addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
@@ -211,7 +217,11 @@ void main() {
         );
         await tester.tap(find.text('open'));
         await tester.pumpAndSettle();
-        expect(tester.getSize(find.byType(BottomSheet)).width, size.width);
+        final tablet = size.shortestSide >= 600;
+        final modal = tablet
+            ? find.byType(AppSheetDialog)
+            : find.byType(BottomSheet);
+        expect(tester.getSize(modal).width, tablet ? 560 : size.width);
         expect(find.byType(CurrencySelectorButton), findsOneWidget);
         await tester.tap(find.text('跳过'));
         await tester.pumpAndSettle();

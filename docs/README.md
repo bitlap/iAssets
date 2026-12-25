@@ -4,6 +4,7 @@
 
 | 文档 | 内容 |
 | --- | --- |
+| [资产预测](forecast.md) | 十种模型、模拟区间、历史回测和最低记录要求。 |
 | [首次使用与演示组合](first-use.md) | 首笔持仓、派息登记、现金记录和示例数据的隔离与清除。 |
 | [Android 内测下载与安装](android-testing.md) | master CI 的 APK、免购买 Pro、独立包名、数据迁移、签名与升级。 |
 | [Android 平台与商店接入](android.md) | 手机／平板适配、平台依赖、Google Drive、购买验证与正式签名。 |
@@ -25,6 +26,7 @@
 | [股票财务口径](financial-terms.md) | 金额、盈亏与股息指标的统一定义。 |
 | [收入日历与分析](dividend-analysis.md) | 股息与定期利息、实际到账登记、公开公告来源及统计口径。 |
 | [交易表单与资产变更记录](trade-forms-asset-activity.md) | 开仓、加减仓、派息股数、资产变更快照及深浅主题。 |
+| [平板弹窗](button-styles-and-motion.md#平板弹窗) | iPad 和 Android 平板的资产分布、定期表单和今日涨跌截图。 |
 | [底部弹窗验证记录](implementation-checks/bottom-action-sheets.md) | 自适应高度、仅变化项对照、统一按钮及多语言主题验证。 |
 | [iOS 组件](widgets.md) | 尺寸、语言、数据更新、隐私与 App Groups。 |
 | [构建53后仓库复查](implementation-checks/repository-audit-build53.md) | 文档、注释、33语言、间距、36张展示图及商店文案核对。 |
@@ -37,7 +39,7 @@
 
 `docs/release-checks/` 保存带时间、源码 SHA 和实际结果的历史记录，不随新语言或新流程出现而追溯标为通过。[早期文档审查](release-checks/documentation-review.md) 和 [后续文档审查](release-checks/documentation-review-build27.md) 分别记录当时的修正及验证范围。
 
-[默认英文首页](../README.md)和[简体中文首页](../README.zh-CN.md)分别展示对应语言的六张 iPhone、六张 Android 手机图片。Android 独立标注「内测版／Beta」，README 中 iPad 和 Android 平板只提供截图链接。官网三语页面先切换 iOS／Android，再选择 iPhone／iPad 或 Android 手机／平板，直接展示对应设备的截图，截图语言随页面切换。
+[默认英文首页](../README.md)和[简体中文首页](../README.zh-CN.md)分别展示对应语言的六张 iPhone、六张 Android 手机图片。其中资产预测替代原持仓分析预览。Android 独立标注「内测版／Beta」，README 中 iPad 和 Android 平板只提供截图链接。官网三语页面先切换 iOS／Android，再选择 iPhone／iPad 或 Android 手机／平板，直接展示对应设备的截图，截图语言随页面切换。
 
 商店送审图比 README 多展示币种分布与到期提醒。[产品官网](https://bitlap.org/iAssets/zh-hans/)使用真实手机与 iPad 界面展示功能和下载入口，构建与部署见[网站维护说明](../site/README.md)。
 

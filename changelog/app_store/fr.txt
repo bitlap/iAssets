@@ -1,5 +1,8 @@
 iAssets : Portefeuille
 
+Prévision du patrimoine · Pro
+Estimez votre patrimoine à 3 mois ou jusqu’à 5 ans à partir de votre historique, sans saisie supplémentaire. Comparez cinq modèles et mesurez leurs erreurs sur vos soldes passés. Estimations indicatives. Les résultats passés ne garantissent pas les résultats futurs.
+
 Quels dividendes et intérêts attendez-vous ce mois-ci ? Retrouvez actions, fonds, liquidités et dépôts dans la devise de votre choix.
 
 Touchez la courbe de synthèse ou faites glisser le doigt pour voir la valeur totale des actifs par date. Le changement de devise utilise les taux enregistrés ce jour-là.

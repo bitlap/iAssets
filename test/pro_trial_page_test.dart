@@ -254,6 +254,8 @@ void main() {
               'proBenefitCrypto',
               'proBenefitBackup',
               'proBenefitCustom',
+              'assetForecast',
+              'forecastReview',
               'proFreeLimits',
               'proDataStorage',
             ]) {
