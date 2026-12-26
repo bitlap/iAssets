@@ -1,5 +1,5 @@
-• Kontroller daglig gevinst og tap for handler før og etter stengetid på hver børs. Sjekk helligdager, handelsstans og tidlig stenging.
-• Fyll ut ett år med gevinst og tap uten å fjerne gamle dagsdata. Sjekk datoer og symboler uten sluttkurs og sluttdatoen i årsoversikten.
+• Endre beregningsperioden og se hvorfor dager ble hoppet over.
+• Utvid en aksje i årsoversikten. Kontroller resultat og antall handler per konto og sammenlign med i fjor.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

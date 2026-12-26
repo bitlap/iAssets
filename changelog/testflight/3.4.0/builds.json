@@ -9,5 +9,6 @@
   "126": { "historical": true },
   "127": { "historical": true },
   "128": { "historical": true },
-  "129": { "includeChangelog": false }
+  "129": { "historical": true },
+  "130": { "includeChangelog": false }
 }

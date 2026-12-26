@@ -1,5 +1,5 @@
-• Semak untung rugi harian bagi urus niaga sebelum dan selepas setiap pasaran ditutup. Semak juga cuti, penggantungan dagangan dan penutupan awal.
-• Lengkapkan untung rugi setahun sambil mengekalkan rekod harian lama. Semak tarikh dan simbol tanpa harga penutup serta tarikh akhir statistik tahunan.
+• Tukar tempoh pengiraan dan semak sebab hari dilangkau.
+• Dalam ringkasan tahunan, kembangkan butiran saham dan semak untung rugi serta bilangan urus niaga setiap akaun dan perbandingan dengan tahun lalu.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

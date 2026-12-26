@@ -1,5 +1,5 @@
-• Tarkista päivän voitto tai tappio ennen ja jälkeen kunkin pörssin sulkemisen tehdyistä kaupoista. Tarkista myös pyhäpäivät, kaupankäyntikatkot ja aikaistetut sulkemiset.
-• Täydennä vuoden voitot ja tappiot säilyttäen vanhat päivätiedot. Tarkista puuttuvien päätöskurssien päivät, tunnukset ja vuositilaston päättymispäivä.
+• Vaihda laskentajaksoa ja tarkista, miksi päiviä ohitettiin.
+• Avaa osakkeen tiedot vuosiyhteenvedossa. Tarkista tilikohtainen tulos ja kauppojen määrä ja vertaa viime vuoteen.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

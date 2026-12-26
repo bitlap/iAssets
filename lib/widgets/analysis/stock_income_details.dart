@@ -1,18 +1,15 @@
 import 'analysis_amount.dart';
 
-import 'package:intl/intl.dart' show DateFormat;
+import 'package:intl/intl.dart' show DateFormat, NumberFormat;
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/l10n.dart';
 import '../../utils/currency_util.dart';
 import '../../utils/monthly_stock_income.dart';
 import '../../utils/profit_util.dart';
-import '../common/app_borders.dart';
-import '../common/app_colors.dart';
+import 'annual_contribution_card.dart';
 import '../common/app_ui.dart';
 import '../common/sensitive_text.dart';
-import '../stock/stock_card_identity.dart';
-import '../stock/trading_account.dart';
 
 class StockIncomeDetails extends StatelessWidget {
   const StockIncomeDetails({
@@ -36,6 +33,12 @@ class StockIncomeDetails extends StatelessWidget {
   Widget build(BuildContext context) {
     final missing = months.where((m) => m.accounts == null);
     final groups = stockIncomeGroups(months);
+    // Offsetting gains and losses can make several shares exceed 100%.
+    var scale = 1.0;
+    for (final group in groups) {
+      final magnitude = group.share?.abs() ?? 0;
+      if (magnitude > scale) scale = magnitude;
+    }
     final date = DateFormat.yMMMd(L10n.intlLocale);
     return Column(
       key: const ValueKey('annual-stock-months'),
@@ -59,6 +62,7 @@ class StockIncomeDetails extends StatelessWidget {
           _SecurityResult(
             key: ValueKey(group.stock.securityKey),
             group: group,
+            scale: scale,
             currency: currency,
           ),
         if (missing.isNotEmpty) ...[
@@ -99,122 +103,47 @@ Widget _amount(double value, String currency) => SensitiveText(
   ),
 );
 
-class _SecurityResult extends StatefulWidget {
+class _SecurityResult extends StatelessWidget {
   const _SecurityResult({
     super.key,
     required this.group,
+    required this.scale,
     required this.currency,
   });
   final StockIncomeGroup group;
+  final double scale;
   final String currency;
-  @override
-  State<_SecurityResult> createState() => _SecurityResultState();
-}
-
-class _SecurityResultState extends State<_SecurityResult> {
-  bool expanded = false;
 
   @override
   Widget build(BuildContext context) {
-    final group = widget.group;
-    final radius = BorderRadius.circular(AppLayout.cardRadius);
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: radius,
-        border: Border.fromBorderSide(AppBorders.side()),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Semantics(
-            button: true,
-            expanded: expanded,
-            child: InkWell(
-              key: ValueKey('stock-income-toggle-${group.stock.securityKey}'),
-              borderRadius: radius,
-              onTap: () => setState(() => expanded = !expanded),
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Row(
-                  spacing: 8,
-                  children: [
-                    Expanded(
-                      child: LayoutBuilder(
-                        builder: (context, box) {
-                          final identity = StockCardIdentity(
-                            stock: group.stock,
-                            subtitle: StockCardIdentity.symbolAndMarket(
-                              group.stock,
-                            ),
-                          );
-                          final amount = _amount(group.total, widget.currency);
-                          return box.maxWidth <
-                                  MediaQuery.textScalerOf(context).scale(240)
-                              ? Column(
-                                  spacing: 4,
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: [identity, amount],
-                                )
-                              : Row(
-                                  spacing: 8,
-                                  children: [
-                                    Expanded(flex: 5, child: identity),
-                                    Flexible(
-                                      flex: 4,
-                                      child: Align(
-                                        alignment:
-                                            AlignmentDirectional.centerEnd,
-                                        child: amount,
-                                      ),
-                                    ),
-                                  ],
-                                );
-                        },
-                      ),
-                    ),
-                    Icon(
-                      expanded ? Icons.expand_less : Icons.expand_more,
-                      color: AppColors.textSecondary,
-                      size: 20,
-                    ),
-                  ],
-                ),
-              ),
-            ),
+    final format = NumberFormat('0', L10n.intlLocale);
+    String count(int n) =>
+        L10n.t('stockTradeCount').replaceAll('{n}', format.format(n));
+    String money(double value) => CurrencyUtil.formatMoney(
+      visibleAmount(value),
+      currency,
+      showPositiveSign: true,
+    );
+    return AnnualContributionCard(
+      stock: group.stock,
+      toggleKey: ValueKey('stock-income-toggle-${group.stock.securityKey}'),
+      amount: money(group.total),
+      color: ProfitUtil.colorOf(visibleAmount(group.total)),
+      change: group.changePercent,
+      share: group.share,
+      shareScale: scale,
+      shareLabel: L10n.t('stockProfitShare'),
+      count: count(group.tradeCount),
+      previous: group.previous == null ? '—' : money(group.previous!),
+      accounts: [
+        for (final entry in group.accounts.entries)
+          (
+            id: entry.key,
+            amount: money(entry.value),
+            count: count(group.trades[entry.key] ?? 0),
           ),
-          if (expanded)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-              child: Column(
-                spacing: AppLayout.sectionGap,
-                children: [
-                  const AppDivider(height: 1),
-                  for (final entry in group.accounts.entries)
-                    Row(
-                      spacing: 8,
-                      children: [
-                        Expanded(
-                          child: TradingAccountLabel(
-                            entry.key,
-                            size: 17,
-                            style: TextStyles.body13Bold,
-                          ),
-                        ),
-                        Flexible(
-                          child: Align(
-                            alignment: AlignmentDirectional.centerEnd,
-                            child: _amount(entry.value, widget.currency),
-                          ),
-                        ),
-                      ],
-                    ),
-                ],
-              ),
-            ),
-        ],
-      ),
+      ],
+      months: group.months.toList()..sort(),
     );
   }
 }

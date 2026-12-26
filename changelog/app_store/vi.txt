@@ -1,23 +1,19 @@
 iAssets: Theo dõi tài sản
 
-Dự báo tài sản · Pro
-Ước tính tài sản từ 3 tháng đến 5 năm dựa trên lịch sử mà không cần nhập thêm. Chọn từ mười mô hình, so sánh tối đa năm mô hình cùng lúc và kiểm tra sai số với số dư trước đây. Chỉ là ước tính. Kết quả quá khứ không đảm bảo kết quả tương lai.
-
-Tháng này bạn dự kiến nhận bao nhiêu cổ tức và tiền lãi? Xem cổ phiếu, chứng chỉ quỹ, tiền mặt và tiền gửi theo đồng tiền bạn chọn.
-
-Chạm hoặc kéo trên biểu đồ tổng quan để xem tổng giá trị tài sản theo ngày. Khi đổi tiền tệ, ứng dụng dùng tỷ giá đã lưu của từng ngày.
+Cổ phiếu, chứng chỉ quỹ, tiền mã hóa và tiền gửi trong một loại tiền tệ. So sánh tài khoản, theo dõi cổ tức và lãi. Tiền mã hóa chỉ để xem với Pro.
 
 Cổ phiếu, chứng chỉ quỹ và ETF
 • Tìm cổ phiếu, chứng chỉ quỹ và ETF trên nhiều thị trường. Ghi lại giao dịch mua bán, xem lãi lỗ riêng với cổ tức sau thuế và theo dõi thông báo chia tách, gộp cổ phiếu. Bạn vẫn có thể xem giao dịch và cổ tức sau khi đóng vị thế. Ghi nhận cùng một cổ phiếu ở nhiều tài khoản và so sánh chi phí, cổ tức theo tài khoản.
 
-Lịch thu nhập
-• Đối chiếu cổ tức và lãi tiền gửi có kỳ hạn dự kiến với số tiền thực nhận do bạn tự nhập. Xem thu nhập bình quân tháng và so sánh cùng kỳ qua các năm. Thống kê năm hiển thị tỷ trọng thu nhập của từng cổ phiếu, thay đổi so với cùng kỳ và tổng theo tài khoản; lịch sử cổ tức hiển thị từng khoản nhận. Xem lại thu nhập hằng tháng và so sánh với tháng trước và cùng kỳ năm trước.
+Tài sản theo loại tiền
+• Phân loại tiền mặt, tiền gửi và các khoản đầu tư theo ý bạn. Đặt lời nhắc đáo hạn và ước tính tác động của biến động tỷ giá lên tổng tài sản. Ghi lại các khoản tăng, giảm số dư và chuyển giữa các tài khoản tài sản cùng loại tiền. Xem lại trong lịch sử thay đổi.
+Chạm hoặc kéo trên biểu đồ tổng quan để xem tổng giá trị tài sản theo ngày. Khi đổi tiền tệ, ứng dụng dùng tỷ giá đã lưu của từng ngày.
 
 Tiền mã hóa · Pro
 • Xem tài sản giao ngay, hợp đồng tương lai và nhà giao dịch dẫn dắt trên Binance qua API chỉ đọc.
 
-Tài sản theo loại tiền
-• Phân loại tiền mặt, tiền gửi và các khoản đầu tư theo ý bạn. Đặt lời nhắc đáo hạn và ước tính tác động của biến động tỷ giá lên tổng tài sản. Ghi lại các khoản tăng, giảm số dư và chuyển giữa các tài khoản tài sản cùng loại tiền. Xem lại trong lịch sử thay đổi.
+Lịch thu nhập
+• Đối chiếu cổ tức và lãi tiền gửi có kỳ hạn dự kiến với số tiền thực nhận do bạn tự nhập. Xem thu nhập bình quân tháng và so sánh cùng kỳ qua các năm. Thống kê năm hiển thị tỷ trọng thu nhập của từng cổ phiếu, thay đổi so với cùng kỳ và tổng theo tài khoản; lịch sử cổ tức hiển thị từng khoản nhận. Xem lại thu nhập hằng tháng và so sánh với tháng trước và cùng kỳ năm trước.
 
 Quyền riêng tư và bảo mật
 • Không cần đăng ký. Khi bật Chuỗi khóa iCloud của hệ thống, thông tin xác thực có thể đồng bộ giữa các thiết bị dùng cùng Tài khoản Apple. Thông tin này không được gửi đến máy chủ nhà phát triển hoặc đưa vào tệp JSON xuất ra. Khóa ứng dụng bằng Face ID / Touch ID và ẩn số tiền bằng một lần chạm.
@@ -25,6 +21,11 @@ Quyền riêng tư và bảo mật
 
 Trên iPhone và iPad
 • Xem nhanh tổng quan tài sản bằng tiện ích trên Màn hình chính và Màn hình khóa. Ứng dụng cũng hỗ trợ chế độ tối.
+
+Dự báo tài sản · Pro
+Ước tính tài sản từ 3 tháng đến 5 năm dựa trên lịch sử mà không cần nhập thêm. Chọn từ mười mô hình, so sánh tối đa năm mô hình cùng lúc và kiểm tra sai số với số dư trước đây. Chỉ là ước tính. Kết quả quá khứ không đảm bảo kết quả tương lai.
+
+iAssets Pro
 • Dùng miễn phí các tính năng cơ bản hoặc mở khóa Pro bằng gói đăng ký hay mua trọn đời. Với Pro, bạn có thể ghi lại cổ phiếu và tài sản không giới hạn số lượng, thêm cổ phiếu tùy chỉnh, nhập và xuất dữ liệu. Tài khoản đủ điều kiện có thể dùng thử gói tháng miễn phí trong 1 tháng, sau đó tự động gia hạn theo giá tháng tại địa phương. Apple xác định điều kiện dùng thử.
 
 Ứng dụng không thực hiện giao dịch hay tư vấn đầu tư. Giá, tỷ giá và thông báo của doanh nghiệp có thể chậm hoặc không đầy đủ.

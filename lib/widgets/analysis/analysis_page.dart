@@ -2170,7 +2170,9 @@ class AnalysisPageState extends State<AnalysisPage>
             onTap: () => setState(
               () => _annualFiltersExpanded = !_annualFiltersExpanded,
             ),
-            child: Padding(
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 44),
+              alignment: AlignmentDirectional.centerStart,
               padding: const EdgeInsets.symmetric(
                 vertical: AppLayout.listItemGap,
               ),
