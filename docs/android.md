@@ -12,7 +12,7 @@
 | 应用锁 | LocalAuthentication | local_auth_android + FlutterFragmentActivity | 前后台锁定状态与解锁界面 |
 | 到期提醒 | UserNotifications | 通知权限、非精确 AlarmManager、开机及时间变化重排 | 日期规则、账户覆盖、最多 60 组 |
 | 小组件 | WidgetKit | AppWidgetProvider / RemoteViews | 只传汇总、隐藏金额、导航 |
-| 后台收益 | workmanager_apple | workmanager_android，最短 15 分钟 | 同一计算口径，不保证准点 |
+| 后台收益和总览 | workmanager_apple | workmanager_android，最短 15 分钟 | 按设备本地日期保存完整估值；股票收盘日线以每小时为目标检查缺口，实际执行时机由系统决定 |
 | 评分 | StoreKit | Play In-App Review | 频次与空闲时机 |
 
 [`PlatformServices`](../lib/services/platform/platform_services.dart) 提供商店及条款链接。Android 特定文案在 [`android_strings.dart`](../lib/l10n/android_strings.dart)，简中、繁中、英文提供专用文案，其他语言的相关新增段落回退英文，其他原有文案沿用语言注册表。Android 不声称凭证可通过钥匙串同步。Cupertino UI 是跨平台 Flutter 界面库，不是 iOS 原生依赖。

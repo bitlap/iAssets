@@ -306,7 +306,8 @@ const Map<String, String> stringsPtPt = {
   "dataSourceAuthorTencent": "Tencent",
   "assetTotalAssets": "Ativos totais",
   "assetTodayProfit": "Lucro/prejuízo de hoje",
-  "assetTodayProfitHelp": "O resultado de hoje é o resultado das posições detidas, excluindo diferenças contabilísticas acumuladas dos ajustes, menos a referência do dia de negociação às 9h na hora de Leste dos EUA. A referência usa o mesmo cálculo e segue a hora de verão dos EUA.",
+  "assetTodayProfitHelp":
+      "Exclui diferenças contabilísticas acumuladas de ajustes de posição.",
   "assetTotalCost": "Valor de mercado",
   "profitWithDividends": "Com dividendos",
   "profitWithoutDividends": "Sem dividendos",
@@ -452,7 +453,7 @@ const Map<String, String> stringsPtPt = {
   "recordsEmptyDivHint":
       "Abra um cartão de ação e escolha {action} para adicionar um dividendo",
   "profitResetToday": "Repor o gráfico de hoje",
-  "profitResetTodayHint": "Apaga os pontos de hoje e reinicia o resultado do dia a zero a partir do valor atual. Os dias anteriores e as operações são mantidos. A alteração será sincronizada.",
+  "profitResetTodayHint": "Limpar os pontos de hoje e manter as avaliações completas para a comparação de amanhã. A alteração é sincronizada.",
   "profitSelectPointHint":
       "Toque ou arraste no gráfico para selecionar um ponto a eliminar",
   "profitRemovePoint": "Eliminar ponto selecionado",
@@ -490,6 +491,7 @@ const Map<String, String> stringsPtPt = {
   "resultAddStockSuccess": "Adicionado",
   "profitExpand": "Expandir",
   "profitCollapse": "Recolher",
+  "profitCloseBackfilled": "Recalculado no fecho",
   "profitChartTitle": "Gráfico de lucro de investimento",
   "profitRangeToday": "Hoje",
   "profitRange7d": "7D",
@@ -703,7 +705,7 @@ const Map<String, String> stringsPtPt = {
   "cryptoNoTime": "Ainda não sincronizado",
   "cryptoUpdated": "{time} atualizado",
   "cryptoIncomplete": "Avaliação incompleta",
-  "cryptoRefreshHint": "Atualiza a cada 5 minutos enquanto a aplicação está em primeiro plano. Puxe para baixo para atualizar imediatamente. Os dados dos ativos são guardados apenas para a sessão atual e não são guardados neste dispositivo.",
+  "cryptoRefreshHint": "Atualiza a cada {minutes} minutos enquanto a aplicação está em primeiro plano. Puxe para baixo para atualizar imediatamente. Os dados dos ativos são guardados apenas para a sessão atual e não são guardados neste dispositivo.",
   "cryptoUnknown": "Não valorizado",
   "cryptoAvailable": "Saldo disponível",
   "cryptoFrozen": "Saldo bloqueado",
@@ -979,10 +981,12 @@ const Map<String, String> stringsPtPt = {
 
   // 收入日历与股票分析。
   "dashboardHeat": "Mapa de posições",
-  "dashboardDailyHelp": "O dia começa à meia-noite no fuso horário do dispositivo. Variação desde a última avaliação completa de ontem. Inclui entradas e saídas de fundos e variações cambiais. Para os ganhos e perdas em ações, o dia começa às 9h, hora da costa leste dos EUA.",
+  "dailyComparisonTimeHelp": "Usa a data local do dispositivo, que muda à meia-noite. A referência é a última amostra completa de ontem. A variação aparece quando existe uma amostra completa de ontem.",
+  "dashboardDailyHelp": "Inclui entradas e saídas de fundos e variações cambiais. O gráfico dos ativos totais guarda a última avaliação completa de cada dia.",
   "dashboardDaily": "Variação diária",
   "dashboardDailyPercent": "Variação %",
   "dashboardDailyFx": "Efeito cambial",
+  "profitChartSourceHelp": "Os novos pontos diários são calculados separadamente com os preços de fecho de cada mercado. O histórico é mantido.",
   "profitChartRateHelp": "O gráfico de ganhos e perdas usa a taxa de câmbio registada em cada dia. Para hoje ou quando falta a taxa histórica, usa a última disponível.",
   "profitTrendHint": "A tendência aparece após dois registos",
   "dashboardHistory": "A tendência surge após dois dias de dados",

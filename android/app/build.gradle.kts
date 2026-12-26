@@ -30,6 +30,7 @@ android {
 
     defaultConfig {
         applicationId = "org.bitlap.assets"
+        manifestPlaceholders["iassetsInternalPro"] = "false"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -70,6 +71,7 @@ android {
         create("internal") {
             dimension = "distribution"
             applicationIdSuffix = ".internal"
+            manifestPlaceholders["iassetsInternalPro"] = "true"
             versionNameSuffix = "-internal"
             resValue("string", "app_name", "iAssets Test Pro")
             signingConfig = signingConfigs.getByName("debug")
@@ -86,7 +88,6 @@ gradle.taskGraph.whenReady {
 dependencies {
     implementation("androidx.appcompat:appcompat:1.7.1")
     implementation("com.google.android.play:review:2.0.2")
-    implementation("com.google.android.play:integrity:1.7.0")
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
 }
 

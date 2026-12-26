@@ -30,7 +30,7 @@ void main() {
           body: AssetsPage(
             stockTotalValue: 0,
             currency: 'USD',
-            onRefreshCrypto: () => gate.future,
+            onRefreshValuation: () => gate.future,
           ),
         ),
       ),

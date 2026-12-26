@@ -63,6 +63,8 @@ void main() {
               closeTo((nativePrices[i] / previous[i] - 1) * 100, 1e-9),
             );
             expect(quote.currency, ['JPY', 'KRW', 'GBP', 'USD'][i]);
+            expect(quote.marketTime, isNotNull);
+            expect(quote.marketTime!.isUtc, isTrue);
             expect(quote.code, stocks[i].code);
             expect(quote.market, stocks[i].market);
             expect(quote.name, stocks[i].name);

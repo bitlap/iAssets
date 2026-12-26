@@ -29,18 +29,61 @@ void main() {
     market: market,
     secid: '$id.$code',
   );
-  String em(StockSearchResult s, {Object price = 86}) => jsonEncode({
-    'data': {
-      'diff': [
-        {
-          'f12': s.code,
-          'f13': int.parse(s.secid.split('.').first),
-          'f1': 2,
-          'f2': price,
-          'f3': 0,
+  String em(StockSearchResult s, {Object price = 86, DateTime? marketTime}) =>
+      jsonEncode({
+        'data': {
+          'diff': [
+            {
+              'f12': s.code,
+              'f13': int.parse(s.secid.split('.').first),
+              'f1': 2,
+              'f2': price,
+              'f3': 0,
+              if (marketTime != null)
+                'f124': marketTime.millisecondsSinceEpoch ~/ 1000,
+            },
+          ],
         },
-      ],
-    },
+      });
+
+  test('可展示无行情时间的价格，采样则回退到带时间的来源并拒绝倒退', () async {
+    final s = stock('TIME_SAMPLE', market: 'NASDAQ', id: '105');
+    final latest = DateTime.now().toUtc().subtract(const Duration(minutes: 1));
+    var timestamp = latest;
+    var fallbackCalls = 0;
+    await http.runWithClient(
+      () async {
+        final quotes = StockQuoteService();
+        final display = await quotes.getStockQuotesBatch([s], force: true);
+        expect(display[s.secid]?.currentPrice, 10);
+        expect(display[s.secid]?.marketTime, isNull);
+
+        final sample = await quotes.getStockQuotesBatch([s], forSampling: true);
+        expect(sample[s.secid]?.currentPrice, .86);
+        expect(
+          sample[s.secid]?.marketTime?.millisecondsSinceEpoch,
+          latest.millisecondsSinceEpoch ~/ 1000 * 1000,
+        );
+
+        timestamp = latest.subtract(const Duration(minutes: 5));
+        expect(
+          await quotes.getStockQuotesBatch([s], forSampling: true, force: true),
+          isEmpty,
+        );
+        expect(fallbackCalls, 2);
+        expect(quotes.getCachedQuote(s.secid)?.currentPrice, .86);
+      },
+      () => MockClient((request) async {
+        if (request.url.host == 'qt.gtimg.cn') {
+          return http.Response('v_test="200~Test~TIME_SAMPLE~10~10";', 200);
+        }
+        if (request.url.host == 'push2.eastmoney.com') {
+          fallbackCalls++;
+          return http.Response(em(s, marketTime: timestamp), 200);
+        }
+        return http.Response('{}', 404);
+      }),
+    );
   });
 
   test('仅在备用源未补齐时报告超时的证券', () async {

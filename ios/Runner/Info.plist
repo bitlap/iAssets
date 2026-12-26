@@ -7,6 +7,7 @@
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
 		<string>profit-snapshot</string>
+		<string>stock-close-history</string>
 	</array>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>

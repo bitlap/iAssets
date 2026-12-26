@@ -45,7 +45,7 @@ class EastMoneyQuoteService {
       final secids = stocks.map((s) => s.secid).join(',');
       final uri = Uri.parse(
         '$_batchBaseUrl?secids=$secids'
-        '&fields=f12,f13,f1,f2,f3',
+        '&fields=f12,f13,f1,f2,f3,f124',
       );
 
       final response = await client
@@ -121,6 +121,8 @@ class EastMoneyQuoteService {
       changePercent: changePercent,
       market: market,
       logoUrl: logoUrl,
+      fromProvider: true,
+      marketTime: StockQuote.epochTime(item['f124']),
     );
   }
 

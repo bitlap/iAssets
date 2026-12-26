@@ -18,6 +18,7 @@ class DetailListSheet extends StatelessWidget {
     required this.header,
     this.headerGap = AppLayout.sectionGap,
     required this.note,
+    this.showNoteWhenEmpty = false,
     required this.empty,
     required this.itemCount,
     required this.itemBuilder,
@@ -29,6 +30,7 @@ class DetailListSheet extends StatelessWidget {
   final Widget? header;
   final double headerGap;
   final String note;
+  final bool showNoteWhenEmpty;
   final EmptyStateWidget empty;
   final int itemCount;
   final IndexedWidgetBuilder itemBuilder;
@@ -50,7 +52,11 @@ class DetailListSheet extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 spacing: AppFormSpacing.action,
-                children: [?header, empty],
+                children: [
+                  ?header,
+                  empty,
+                  if (showNoteWhenEmpty) DetailNote(note),
+                ],
               ),
             )
           : Padding(

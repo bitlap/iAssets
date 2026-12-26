@@ -100,6 +100,8 @@ class ProService extends ChangeNotifier {
       _kind == 'legacy' ||
       _kind == 'lifetime' ||
       (_kind == 'subscription' && (_expiresAt?.isAfter(_now()) ?? false));
+  bool get portfolioAccessKnown =>
+      isPro || (!loading && error == null && legacyVerified);
   String get kind => isPro ? _kind : 'free';
   bool get hasSubscription => _expiresAt?.isAfter(_now()) ?? false;
   bool get isStoreTesting => appTransactionEnvironment == 'testing';

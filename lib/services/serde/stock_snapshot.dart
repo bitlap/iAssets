@@ -1,3 +1,4 @@
+import '../asset_history.dart';
 import 'closed_position.dart';
 import 'replicated_document.dart';
 import '../../models/stock_model.dart';
@@ -60,6 +61,53 @@ class StockSnapshot {
     revision: revision,
     ordering: ordering,
   );
+
+  String get valuationKey => storageFingerprint([
+    for (final stock in stocks)
+      [
+        stock.positionKey,
+        stock.secid,
+        stock.marketType,
+        stock.institutionId,
+        stock.shares,
+        stock.currentPrice,
+        stock.totalValue,
+        stock.profitLossAmount,
+        stock.currency,
+        stock.hasTradeConflict,
+      ],
+    recordsToJson(operations),
+    dividendRecordsToJson(dividends),
+  ]);
+
+  String get closeBackfillKey => storageFingerprint([
+    for (final stock in stocks)
+      [
+        stock.positionKey,
+        stock.securityKey,
+        stock.currency,
+        stock.shares,
+        stock.isCustom,
+        stock.hasTradeConflict,
+      ],
+    recordsToJson(operations),
+    dividendRecordsToJson(dividends),
+    for (final item in closed)
+      [item.toJson(), revision?.needsResolution('closed/${item.id}') ?? false],
+  ]);
+
+  bool hasConfirmedFinalClose(DateTime now) {
+    if (stocks.any((stock) => stock.shares != 0 || stock.hasTradeConflict)) {
+      return false;
+    }
+    final day = localPortfolioDay(now);
+    return closed.any((position) {
+      final saved = position.sale.date;
+      return !saved.isAfter(now) &&
+          localPortfolioDay(saved) == day &&
+          revision?.needsResolution('closed/${position.id}') != true;
+    });
+  }
 
   Map<String, Object?> get entities {
     final result = <String, Object?>{};

@@ -177,6 +177,9 @@ class L10n {
         : text;
   }
 
+  static String dailyComparisonHelp(String detailKey) =>
+      "${t('dailyComparisonTimeHelp')}\n\n${t(detailKey)}";
+
   /// 基数变化使用当前语言的 CLDR 规则，不以 count == 1 代替所有语言。
   static String counted(String key, int count, {String? parameter}) {
     final result = Intl.plural(

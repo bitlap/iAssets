@@ -26,6 +26,7 @@ class StubQuoteService implements StockQuoteService {
   Future<Map<String, StockQuote?>> getStockQuotesBatch(
     List<StockSearchResult> stocks, {
     bool force = false,
+    bool forSampling = false,
     void Function(String secid)? onTimeout,
   }) async {
     requested = stocks;
@@ -86,6 +87,42 @@ void main() {
     );
     expect(StockDataManager.canSample([a, stock(shares: 0)], quotes), isTrue);
     expect(StockDataManager.canSample([], {}), isFalse);
+  });
+
+  test('采样核对行情时间，允许休市收盘价并拒绝盘中过旧和未来报价', () {
+    final open = DateTime.utc(2026, 7, 6, 13, 30);
+    final close = DateTime.utc(2026, 7, 6, 20);
+    StockQuote quote(DateTime? marketTime) => StockQuote(
+      code: 'TEST',
+      name: 'Test',
+      market: 'NASDAQ',
+      currentPrice: 10,
+      changePercent: 0,
+      fromProvider: true,
+      marketTime: marketTime,
+      regularSession: (start: open, end: close),
+    );
+    final now = open.add(const Duration(hours: 2));
+    expect(quote(open).canSampleAt(now), isFalse);
+    expect(
+      quote(now.subtract(const Duration(minutes: 15))).canSampleAt(now),
+      isTrue,
+    );
+    expect(
+      quote(now.add(const Duration(minutes: 5))).canSampleAt(now),
+      isFalse,
+    );
+    expect(quote(null).canSampleAt(now), isFalse);
+    expect(
+      quote(close).canSampleAt(close.add(const Duration(hours: 8))),
+      isTrue,
+    );
+    expect(StockQuote.tencentTime('2026-07-06 09:30:00', 'us'), open);
+    expect(
+      StockQuote.tencentTime('2026/07/06 09:30:00', 'hk'),
+      DateTime.utc(2026, 7, 6, 1, 30),
+    );
+    expect(StockQuote.tencentTime('20260231093000', 'hk'), isNull);
   });
 
   test('组合缺一只行情时保留整批旧价，不保存部分更新', () async {

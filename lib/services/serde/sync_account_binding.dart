@@ -7,6 +7,9 @@ class SyncAccountBinding {
   SyncAccountBinding(String directory)
     : _file = AtomicDocument(directory, syncAccountBindingFile);
   final AtomicDocument _file;
+  Future<bool> isBound() =>
+      _file.locked(() async => await _file.read() != null);
+
   Future<bool> checkOrBind(String identity) => _file.locked(() async {
     final value = await _file.read();
     if (value != null &&

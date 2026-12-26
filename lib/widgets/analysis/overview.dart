@@ -142,6 +142,11 @@ class _DashboardState extends State<_Dashboard>
 
   int generation = 0;
   int? _requestedRevision;
+  bool? _requestedCryptoScope;
+  bool get _historyCryptoScope =>
+      widget.input.includeCrypto ||
+      widget.input.status == ValuationStatus.checkingAccess ||
+      widget.input.status == ValuationStatus.accessFailed;
   bool historyLoading = true;
   bool historyError = false;
   double? total;
@@ -203,7 +208,9 @@ class _DashboardState extends State<_Dashboard>
   void didUpdateWidget(_Dashboard oldWidget) {
     super.didUpdateWidget(oldWidget);
     final sourceChanged = oldWidget.input.demo != widget.input.demo;
-    if (oldWidget.input.includeCrypto != widget.input.includeCrypto) {
+    final coverageChanged =
+        oldWidget.input.includeCrypto != widget.input.includeCrypto;
+    if (coverageChanged) {
       live = null;
       total = null;
       selectedSlice = null;
@@ -228,7 +235,8 @@ class _DashboardState extends State<_Dashboard>
         (sourceChanged ||
             !oldWidget.active ||
             (!sampling &&
-                _requestedRevision != widget.input.historyRevision))) {
+                (_requestedRevision != widget.input.historyRevision ||
+                    _requestedCryptoScope != _historyCryptoScope)))) {
       _readHistory();
     }
     _updateValuation();
@@ -275,6 +283,7 @@ class _DashboardState extends State<_Dashboard>
 
   void _readHistory() {
     _requestedRevision = widget.input.historyRevision;
+    _requestedCryptoScope = _historyCryptoScope;
     final token = ++generation;
     historyLoading = true;
     historyError = false;
@@ -656,7 +665,8 @@ class _DashboardState extends State<_Dashboard>
                   middleValueColor: rate.$2,
                   lastValueColor: fx.$2,
                 ),
-          note: t('dashboardDailyHelp'),
+          note: L10n.dailyComparisonHelp('dashboardDailyHelp'),
+          showNoteWhenEmpty: true,
           empty: EmptyStateWidget(
             icon: Icons.show_chart,
             title: hidden ? '••••' : t('profitNoData'),

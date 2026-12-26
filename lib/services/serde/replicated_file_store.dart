@@ -29,6 +29,7 @@ class ReplicatedFileStore {
     this.mergeDocuments,
     this.beforeUpdate,
     this.conflictError,
+    this.supersededPendingIsResolved,
   }) {
     _file = AtomicDocument(directory, name, validate: _validate);
   }
@@ -53,6 +54,8 @@ class ReplicatedFileStore {
   )?
   beforeUpdate;
   final Object Function(ReplicatedDocument)? conflictError;
+  final bool Function(String, RecordVersion, RecordVersion)?
+  supersededPendingIsResolved;
   Object? _reportedCloudError;
   void _report(Object? error) {
     _reportedCloudError = error;
@@ -293,7 +296,11 @@ class ReplicatedFileStore {
       final replicas = Directory('$cloud/$name.replicas');
       await replicas.create(recursive: true);
       await for (final entry in replicas.list()) {
-        if (entry is! File || !entry.path.endsWith('.json')) continue;
+        if (entry is! File ||
+            (!entry.path.endsWith('.json') &&
+                !entry.path.endsWith('.json.icloud'))) {
+          continue;
+        }
         try {
           final candidate = _merge(
             merged,
@@ -315,7 +322,9 @@ class ReplicatedFileStore {
                   storageFingerprint(value.value)) {
             continue;
           }
-          if (winner.dominates(value)) {
+          if (winner.dominates(value) &&
+              supersededPendingIsResolved?.call(entry.key, winner, value) !=
+                  true) {
             unresolved.add(entry.key);
             merged.conflicts.putIfAbsent(entry.key, () => {}).addAll({
               value.fingerprint: value,

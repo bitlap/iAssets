@@ -144,7 +144,6 @@ void main() {
       ProfitChartWidget chart() =>
           tester.widget<ProfitChartWidget>(find.byType(ProfitChartWidget));
       expect(chart().includeDividends, isTrue);
-      expect(chart().currentHoldingProfit, 14);
       expect(find.text('+14.00'), findsOneWidget);
       expect(find.text('+3.50%'), findsOneWidget);
       await tester.tap(find.text('+14.00'));
@@ -229,7 +228,6 @@ void main() {
       expect(find.text('+3.00'), findsOneWidget);
       expect(chart().totalProfit, -4);
       expect(chart().includeDividends, isFalse);
-      expect(chart().currentHoldingProfit, -4);
       await tester.fling(pages, Offset(-width * .7, 0), 1500);
       await tester.pumpAndSettle();
       expect(rootPages.page, 1);
@@ -241,7 +239,6 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(r'+$8.50'), findsOneWidget);
       expect(order(), withDividends);
-      expect(chart().currentHoldingProfit, 14);
       await tester.drag(
         find.text(L10n.t('profitWithDividends')),
         Offset(width * .72, 0),
@@ -710,6 +707,7 @@ void main() {
                 todaySeries: (
                   day: TradingDayUtil.tradingDayKey(now),
                   baseline: 19.0,
+                  latest: null,
                   points: [
                     ProfitSnapshot(time: now, totalProfit: 19),
                     ProfitSnapshot(
@@ -767,6 +765,7 @@ void main() {
         todaySeries: const (
           day: '',
           baseline: null,
+          latest: null,
           points: <ProfitSnapshot>[],
         ),
         todayProfit: 1,
@@ -1025,6 +1024,10 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(findTooltip(StockConfig.assetTodayProfitHelp));
         await tester.pumpAndSettle();
+        expect(
+          find.textContaining(L10n.t('dailyComparisonTimeHelp')),
+          findsOneWidget,
+        );
         expect(
           find.textContaining(L10n.t('profitChartRateHelp')),
           findsOneWidget,

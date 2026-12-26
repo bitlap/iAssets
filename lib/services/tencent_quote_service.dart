@@ -42,7 +42,7 @@ class TencentQuoteService {
           .timeout(Duration(seconds: AppConfig.httpTimeoutSec));
       if (response.statusCode == 200) {
         _breaker.onSuccess();
-        final quote = _parseQuote(response.body, stock);
+        final quote = _parseQuote(response.body, stock, prefix);
         if (quote != null) {
           debugPrint(
             '[${DateTime.now().toString().substring(11, 19)}][腾讯] ===> ${stock.code}: ${quote.currentPrice} (${quote.changePercent}%)',
@@ -66,7 +66,11 @@ class TencentQuoteService {
     }
   }
 
-  StockQuote? _parseQuote(String responseBody, StockSearchResult stock) {
+  StockQuote? _parseQuote(
+    String responseBody,
+    StockSearchResult stock,
+    String prefix,
+  ) {
     try {
       final match = RegExp(r'"([^"]+)"').firstMatch(responseBody);
       if (match == null) return null;
@@ -97,6 +101,10 @@ class TencentQuoteService {
         changePercent: changePercent,
         market: stock.market,
         logoUrl: logoUrl,
+        fromProvider: true,
+        marketTime: parts.length <= 30
+            ? null
+            : StockQuote.tencentTime(parts[30], prefix),
       );
     } catch (e) {
       debugPrint(

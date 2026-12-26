@@ -484,7 +484,19 @@ void main() {
       await tester.pumpAndSettle();
       final sheet = find.byType(DetailListSheet);
       expect(tester.widget<DetailListSheet>(sheet).itemCount, 2);
-      expect(find.text(L10n.t('dashboardDailyHelp')), findsOneWidget);
+      expect(
+        find.text(L10n.dailyComparisonHelp('dashboardDailyHelp')),
+        findsOneWidget,
+      );
+      hide.value = true;
+      await tester.pumpAndSettle();
+      expect(tester.widget<DetailListSheet>(sheet).itemCount, 0);
+      expect(
+        find.text(L10n.dailyComparisonHelp('dashboardDailyHelp')),
+        findsOneWidget,
+      );
+      hide.value = false;
+      await tester.pumpAndSettle();
       final stockRow = find
           .descendant(
             of: sheet,

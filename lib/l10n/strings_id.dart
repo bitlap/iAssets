@@ -305,7 +305,8 @@ const Map<String, String> stringsId = {
   "dataSourceAuthorTencent": "Tencent",
   "assetTotalAssets": "Jumlah Aset",
   "assetTodayProfit": "Laba/rugi hari ini",
-  "assetTodayProfitHelp": "Laba/rugi hari ini adalah laba/rugi saham yang masih dimiliki tanpa selisih pembukuan kumulatif dari penyesuaian posisi, dikurangi acuan hari perdagangan pukul 09.00 Waktu Timur AS. Acuan menggunakan perhitungan yang sama dan mengikuti waktu musim panas AS.",
+  "assetTodayProfitHelp":
+      "Tidak mencakup selisih pembukuan kumulatif dari penyesuaian posisi.",
   "assetTotalCost": "Nilai Pasar",
   "profitWithDividends": "Dengan dividen",
   "profitWithoutDividends": "Tanpa dividen",
@@ -451,7 +452,7 @@ const Map<String, String> stringsId = {
   "recordsEmptyDivHint":
       "Buka kartu saham dan pilih {action} untuk menambah dividen",
   "profitResetToday": "Atur ulang grafik hari ini",
-  "profitResetTodayHint": "Hapus titik hari ini dan mulai laba rugi hari ini dari nol berdasarkan nilai saat ini. Data hari sebelumnya dan transaksi tetap ada. Perubahan akan disinkronkan.",
+  "profitResetTodayHint": "Hapus titik grafik hari ini dan simpan valuasi lengkap untuk perbandingan besok. Perubahan disinkronkan.",
   "profitSelectPointHint":
       "Ketuk atau seret pada grafik untuk memilih titik yang ingin dihapus",
   "profitRemovePoint": "Hapus titik terpilih",
@@ -488,6 +489,7 @@ const Map<String, String> stringsId = {
   "resultAddStockSuccess": "Ditambahkan",
   "profitExpand": "Perluas",
   "profitCollapse": "Runtuh",
+  "profitCloseBackfilled": "Dihitung ulang saat penutupan",
   "profitChartTitle": "Grafik keuntungan investasi",
   "profitRangeToday": "Hari ini",
   "profitRange7d": "7D",
@@ -702,7 +704,7 @@ const Map<String, String> stringsId = {
   "cryptoNoTime": "Belum disinkronkan",
   "cryptoUpdated": "{time} yang diperbarui",
   "cryptoIncomplete": "Penilaian tidak lengkap",
-  "cryptoRefreshHint": "Disegarkan setiap 5 menit saat aplikasi berada di latar depan. Tarik ke bawah untuk segera menyegarkan. Data aset disimpan hanya untuk sesi saat ini dan tidak disimpan ke perangkat ini.",
+  "cryptoRefreshHint": "Disegarkan setiap {minutes} menit saat aplikasi berada di latar depan. Tarik ke bawah untuk segera menyegarkan. Data aset disimpan hanya untuk sesi saat ini dan tidak disimpan ke perangkat ini.",
   "cryptoUnknown": "Tidak dihargai",
   "cryptoAvailable": "Saldo tersedia",
   "cryptoFrozen": "Saldo terkunci",
@@ -977,10 +979,12 @@ const Map<String, String> stringsId = {
 
   // 收入日历与股票分析。
   "dashboardHeat": "Peta panas kepemilikan",
-  "dashboardDailyHelp": "Hari dimulai pada tengah malam sesuai zona waktu perangkat. Perubahan sejak penilaian lengkap terakhir kemarin mencakup dana masuk dan keluar serta perubahan kurs. Hari untuk laba rugi saham dimulai pukul 09.00 waktu Timur AS.",
+  "dailyComparisonTimeHelp": "Tanggal mengikuti waktu lokal perangkat dan berganti pada tengah malam. Sampel lengkap terakhir kemarin menjadi acuan. Perubahan ditampilkan jika ada sampel lengkap dari kemarin.",
+  "dashboardDailyHelp": "Mencakup dana masuk, dana keluar, dan perubahan kurs. Grafik total aset menyimpan penilaian lengkap terakhir setiap hari.",
   "dashboardDaily": "Perubahan harian",
   "dashboardDailyPercent": "Perubahan %",
   "dashboardDailyFx": "Dampak kurs",
+  "profitChartSourceHelp": "Titik harian baru dihitung terpisah dari harga penutupan tiap pasar. Riwayat lama tetap tersimpan.",
   "profitChartRateHelp": "Grafik laba rugi menggunakan kurs yang tercatat untuk setiap hari. Untuk hari ini atau jika kurs historis tidak tersedia, grafik menggunakan kurs terbaru yang tersedia.",
   "profitTrendHint": "Tren muncul setelah dua data tercatat",
   "dashboardHistory": "Tren muncul setelah data dua hari tersedia",

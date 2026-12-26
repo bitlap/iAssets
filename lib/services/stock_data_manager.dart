@@ -4,6 +4,7 @@ import '../../models/stock_search_models.dart';
 import '../../models/calculator_models.dart';
 import '../../services/stock_quote_service.dart';
 import 'stock_name_service.dart';
+import 'sample_write_result.dart';
 import '../../services/exchange_rate_service.dart';
 import '../../services/icloud_storage.dart';
 import '../../utils/stock_calculator.dart';
@@ -88,26 +89,42 @@ class StockDataManager {
     StockQuoteService quoteService,
     List<StockModel> stocks, {
     bool force = false,
+    bool forSampling = false,
     void Function(String secid)? onTimeout,
   }) async {
     final searchResults = buildSearchResults(stocks);
     return await quoteService.getStockQuotesBatch(
       searchResults,
       force: force,
+      forSampling: forSampling,
       onTimeout: onTimeout,
     );
   }
+
+  static bool hasCompletePositionHistory(
+    Iterable<StockModel> stocks,
+    Map<String, List<OperationRecord>> records,
+  ) => stocks.every(
+    (stock) =>
+        stock.shares <= 0 || (records[stock.positionKey]?.isNotEmpty ?? false),
+  );
 
   // 只有全部持仓均可估值时才允许采样。
   static bool canSample(
     List<StockModel> stocks,
     Map<String, StockQuote?> quotes, {
     bool allowEmpty = false,
+    DateTime? now,
   }) {
     if (!allowEmpty && !stocks.any((s) => s.shares > 0)) return false;
+    final sampleTime = now ?? DateTime.now();
     for (final stock in stocks) {
-      if (stock.hasTradeConflict) return false;
-      if (stock.shares <= 0) continue;
+      if (stock.hasTradeConflict ||
+          !stock.shares.isFinite ||
+          stock.shares < 0) {
+        return false;
+      }
+      if (stock.shares == 0) continue;
       final fx = ExchangeRateService();
       if (ExchangeRateService.requiresExchangeRate(
             stock.currency,
@@ -121,9 +138,15 @@ class StockDataManager {
                   null)) {
         return false;
       }
-      if (stock.isCustom) continue;
+      if (stock.isCustom) {
+        if (!stock.currentPrice.isFinite || stock.currentPrice <= 0) {
+          return false;
+        }
+        continue;
+      }
       final quote = quotes[stock.secid];
       if (quote == null ||
+          !quote.canSampleAt(sampleTime) ||
           !quote.currentPrice.isFinite ||
           quote.currentPrice <= 0 ||
           (ExchangeRateService.requiresExchangeRate(
@@ -154,6 +177,11 @@ class StockDataManager {
       onBatch?.call(QuoteBatch.fresh);
       return stocks;
     }
+    if (onBatch != null &&
+        !hasCompletePositionHistory(stocks, operationRecords)) {
+      onBatch(QuoteBatch.incomplete);
+      return stocks;
+    }
     // 名称与行情并行查询；英文名不作为行情更新时间，也不改写成本或记录。
     final names = nameService ?? StockNameService.instance;
     final namesFuture = names
@@ -164,6 +192,7 @@ class StockDataManager {
       quoteService,
       stocks,
       force: forceQuotes,
+      forSampling: onBatch != null,
       onTimeout: onTimeout,
     );
     final fresh = onBatch == null
@@ -231,12 +260,9 @@ class StockDataManager {
     )
   >
   loadStocks() async {
-    final data = await IcloudStorage.loadStocks();
-    return (
-      data.$1.map((s) => recalculateStock(s, data.$2[s.positionKey])).toList(),
-      data.$2,
-      data.$3,
-    );
+    // 存储层已按交易流水重算，并区分历史缺失与明确清空持仓。
+    final data = await IcloudStorage.loadStockSnapshot();
+    return (data.stocks, data.operations, data.dividends);
   }
 
   /// 保存股票 + 操作记录 + 派息记录 + 设置到本地
@@ -252,7 +278,7 @@ class StockDataManager {
   }
 
   /// 记录收益快照（自动同步到 iCloud）
-  static Future<void> recordProfitIfNeeded(
+  static Future<SampleWriteResult> recordProfitIfNeeded(
     double totalProfit,
     String currency,
   ) => IcloudStorage.recordProfitIfNeeded(totalProfit, currency);
@@ -263,10 +289,7 @@ class StockDataManager {
   /// 加载天级收益快照历史
   static Future<List<ProfitSnapshot>> loadDailyProfitHistory({
     String targetCurrency = AppConfig.defaultCurrency,
-  }) => IcloudStorage.loadDailyProfitHistory(
-    targetCurrency: targetCurrency,
-    includePending: true,
-  );
+  }) => IcloudStorage.loadDailyProfitHistory(targetCurrency: targetCurrency);
 
   /// 加载日内收益快照历史
   static Future<List<ProfitSnapshot>> loadIntradayProfitHistory({

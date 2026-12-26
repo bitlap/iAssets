@@ -28,6 +28,7 @@ import 'serde/storage_file_lock.dart';
 import 'serde/reliable_settings_store.dart';
 import 'serde/reliable_profit_store.dart';
 import 'asset_history.dart';
+import 'sample_write_result.dart';
 import 'profit_history_fx.dart';
 import 'settings_service.dart';
 import 'platform/cloud_backend.dart';
@@ -58,6 +59,7 @@ class IcloudStorage {
   static Future<void>? _initializing;
   static DateTime? _lastCloudCheck;
   static bool _cloudPending = false;
+  static bool _confirmedLocalOnly = false;
   static String? _activeAccount, _pendingAccount;
   static bool get accountChangePending => _pendingAccount != null;
   static Future<SyncAccountBinding> _accountBinding() async {
@@ -115,6 +117,7 @@ class IcloudStorage {
 
   static Future<void> _initialize() async {
     _cloudPath = null;
+    _confirmedLocalOnly = false;
     _activeAccount = null;
     _pendingAccount = null;
     _localPath ??= (await getApplicationDocumentsDirectory()).path;
@@ -154,6 +157,9 @@ class IcloudStorage {
       );
     } catch (error) {
       _cloudPath = null;
+      if (error is PlatformException && error.code == 'cloud_not_configured') {
+        _confirmedLocalOnly = !await (await _accountBinding()).isBound();
+      }
       _cloudWriteErrors['availability'] = error;
     }
   }
@@ -249,11 +255,203 @@ class IcloudStorage {
   static Future<List<PortfolioDay>> portfolioDays([
     PortfolioDay? observation,
     bool Function()? isCurrent,
+    DateTime? startedAt,
   ]) async {
     final portfolio = await _portfolio();
     return observation == null
         ? portfolio.read()
-        : portfolio.observe(observation, isCurrent: isCurrent);
+        : portfolio.observe(
+            observation,
+            isCurrent: isCurrent,
+            startedAt: startedAt,
+          );
+  }
+
+  static Future<List<PortfolioDay>> portfolioDaysForDisplay(
+    bool includeCrypto,
+  ) async => (await _portfolio()).read(includeCrypto: includeCrypto);
+
+  static bool _samplingCloudReady({required bool includeAssets}) =>
+      canSampleCloudSources(
+        syncEnabled:
+            _nativeCloud &&
+            SettingsService.cachedSyncEnabled &&
+            !_confirmedLocalOnly,
+        available:
+            _cloudPath != null &&
+            _activeAccount != null &&
+            !_cloudWriteErrors.containsKey('availability'),
+        pending: _cloudPending || _pendingAccount != null,
+        sourceError:
+            _cloudWriteErrors.containsKey(stockStateFile) ||
+            (includeAssets &&
+                (_cloudWriteErrors.containsKey(assetSyncStateFile) ||
+                    _cloudWriteErrors.containsKey(settingsSyncStateFile))),
+      );
+
+  static bool _awaitingSamplingSource(Object error) =>
+      error is PlatformException &&
+      const {
+        'cloud_pending',
+        'cloud_unavailable',
+        'cloud_account_changed',
+        'cloud_sign_in_required',
+      }.contains(error.code);
+
+  static SampleWriteResult classifySampleFailure(Object error) =>
+      _awaitingSamplingSource(error)
+      ? SampleWriteResult.skippedIncomplete
+      : SampleWriteResult.failed;
+
+  static Future<SampleWriteResult> recordPortfolioSample(
+    PortfolioDay observation,
+    DateTime startedAt, {
+    required AssetSnapshot assetSource,
+    StockSnapshot? stockSource,
+    DateTime? quoteStartedAt,
+    bool Function()? isCurrent,
+  }) async {
+    try {
+      await ensureInit();
+      return await StorageTransaction.guard(_localPath!, () async {
+        final stock = await loadStockSnapshot();
+        final assets = await (await _assetStorage()).read();
+        if ((stockSource != null &&
+                storageFingerprint(stock.revision?.visible) !=
+                    storageFingerprint(stockSource.revision?.visible)) ||
+            storageFingerprint(assets.revision?.visible) !=
+                storageFingerprint(assetSource.revision?.visible)) {
+          return SampleWriteResult.skippedIncomplete;
+        }
+        if (observation.ledgerCoverage != null &&
+            PortfolioDay.ledgerScope(assets.assets, stock.stocks) !=
+                observation.ledgerCoverage) {
+          return SampleWriteResult.skippedIncomplete;
+        }
+        bool ready() =>
+            _samplingCloudReady(includeAssets: true) &&
+            isCurrentPortfolioSample(startedAt, DateTime.now()) &&
+            (quoteStartedAt == null ||
+                isCurrentPortfolioSample(quoteStartedAt, DateTime.now())) &&
+            (isCurrent?.call() ?? true);
+        if (!ready()) return SampleWriteResult.skippedIncomplete;
+        final assetRevision = assets.revision;
+        final stockRevision = stock.revision;
+        final verified = assetRevision == null || stockRevision == null
+            ? observation
+            : observation.withLedgerRevision(
+                PortfolioDay.ledgerVersion(assetRevision, stockRevision),
+              );
+        return (await _portfolio()).recordSample(
+          verified,
+          startedAt: startedAt,
+          isCurrent: ready,
+        );
+      });
+    } catch (error) {
+      return classifySampleFailure(error);
+    }
+  }
+
+  static Future<AtomicDocument> _closeBackfillSchedule() async =>
+      AtomicDocument(
+        (await getApplicationDocumentsDirectory()).path,
+        'stock_close_backfill_schedule.json',
+      );
+
+  static bool closeBackfillDue(
+    Map<String, dynamic>? state,
+    DateTime now, {
+    required bool hourly,
+  }) {
+    if (!hourly && state?['day'] == now.toIso8601String().substring(0, 10)) {
+      return false;
+    }
+    final last = state?['attemptAt'];
+    final attempted = last is String ? DateTime.tryParse(last) : null;
+    return attempted == null ||
+        now.difference(attempted) >= const Duration(hours: 1);
+  }
+
+  static Future<bool> shouldCheckCloseBackfill(
+    DateTime now, {
+    required bool hourly,
+  }) async {
+    final doc = await _closeBackfillSchedule();
+    return doc.locked(
+      () async => closeBackfillDue(await doc.read(), now, hourly: hourly),
+    );
+  }
+
+  static Future<bool> claimCloseBackfill(
+    DateTime now, {
+    required bool hourly,
+  }) async {
+    final doc = await _closeBackfillSchedule();
+    return doc.locked(() async {
+      final state = await doc.read();
+      if (!closeBackfillDue(state, now, hourly: hourly)) return false;
+      await doc.write({...?state, 'attemptAt': now.toUtc().toIso8601String()});
+      return true;
+    });
+  }
+
+  static Future<void> setLastCloseBackfillDay(String day) async {
+    final doc = await _closeBackfillSchedule();
+    await doc.locked(() async {
+      await doc.write({...?await doc.read(), 'day': day});
+    });
+  }
+
+  static final closeBackfillRevision = ValueNotifier<int>(0);
+
+  static bool get _closeBackfillCloudAvailable =>
+      !_nativeCloud ||
+      !SettingsService.cachedSyncEnabled ||
+      (_cloudPath != null &&
+          _activeAccount != null &&
+          _pendingAccount == null &&
+          !_cloudPending);
+
+  static bool get _closeBackfillReady =>
+      _closeBackfillCloudAvailable &&
+      _samplingCloudReady(includeAssets: false) &&
+      (!SettingsService.cachedSyncEnabled ||
+          (!_cloudWriteErrors.containsKey(profitSyncStateFile) &&
+              !_cloudWriteErrors.containsKey(portfolioStateFile)));
+
+  static Future<StockSnapshot?> closeBackfillSource() async {
+    await ensureInit();
+    if (!_closeBackfillCloudAvailable) return null;
+    final stock = await loadStockSnapshot();
+    await (await _profits()).synchronize();
+    await portfolioDays();
+    return _closeBackfillReady ? stock : null;
+  }
+
+  static Future<Set<String>> closeBackfillOccupiedDays() async =>
+      (await _profits()).occupiedDays();
+
+  static Future<bool> writeCloseBackfills(
+    StockSnapshot source,
+    List<ProfitSnapshot> rows,
+    DateTime now,
+  ) async {
+    await ensureInit();
+    return StorageTransaction.guard(_localPath!, () async {
+      final current = await loadStockSnapshot();
+      if (!_closeBackfillReady ||
+          source.closeBackfillKey != current.closeBackfillKey) {
+        return false;
+      }
+      final count = await (await _profits()).insertBackfills(
+        rows,
+        now: now,
+        isCurrent: () => _closeBackfillReady,
+      );
+      if (count > 0) closeBackfillRevision.value++;
+      return _closeBackfillReady;
+    });
   }
 
   static Future<void> restorePortfolio(List<PortfolioDay> days) async =>
@@ -715,14 +913,10 @@ class IcloudStorage {
 
   static Future<List<ProfitSnapshot>> _displayHistory(
     String kind,
-    String currency, {
-    bool includePending = false,
-  }) async {
+    String currency,
+  ) async {
     final store = await _profits();
-    final snapshots = await store.readHistory(
-      kind,
-      includePending: includePending,
-    );
+    final snapshots = await store.readHistory(kind);
     final converted = await convertProfitHistory(
       snapshots,
       currency,
@@ -735,17 +929,9 @@ class IcloudStorage {
     return converted;
   }
 
-  // 收益快照 - 天粒度（历史）
   static Future<List<ProfitSnapshot>> loadDailyProfitHistory({
-    bool includePending = false,
     String targetCurrency = AppConfig.defaultCurrency,
-  }) async {
-    return _displayHistory(
-      'daily',
-      targetCurrency,
-      includePending: includePending,
-    );
-  }
+  }) => _displayHistory('daily', targetCurrency);
 
   static Future<void> saveDailyProfitHistory(
     List<ProfitSnapshot> snapshots,
@@ -1105,6 +1291,16 @@ class IcloudStorage {
   static Future<TodayProfitSeries> loadTodayProfit() async =>
       (await _profits()).today();
 
+  static Future<TodayProfitSeries> loadLocalTodayProfit({
+    DateTime? now,
+  }) async => (await _profits()).localToday(now: now);
+
+  static Future<TodayProfitSeries> clearLocalTodayProfit(
+    String day,
+    double baseline, {
+    DateTime? at,
+  }) async => (await _profits()).clearLocalToday(day, baseline, at: at);
+
   static Future<TodayProfitSeries> resetTodayProfit(
     String day,
     double profitInUsd, {
@@ -1116,19 +1312,29 @@ class IcloudStorage {
 
   static Future<TodayProfitSeries> removeTodayPoint(
     ProfitSnapshot point,
-    double baseline,
-  ) async => (await _profits()).removePoint(point, baseline);
+    double baseline, {
+    bool localDay = false,
+    DateTime? at,
+  }) async => (await _profits()).removePoint(
+    point,
+    baseline,
+    localDay: localDay,
+    at: at,
+  );
 
-  static Future<void> recordProfitIfNeeded(
+  static Future<SampleWriteResult> recordProfitIfNeeded(
     double totalProfit,
     String sourceCurrency, {
     bool Function()? isCurrent,
-    StockSnapshot? backgroundSource,
+    StockSnapshot? stockSource,
     double? holdingProfit,
     double? holdingDividends,
+    bool finalClose = false,
     DateTime? startedAt,
+    bool localDay = false,
+    DateTime Function()? clock,
   }) async {
-    if (!totalProfit.isFinite) return;
+    if (!totalProfit.isFinite) return SampleWriteResult.skippedIncomplete;
     double? inUsd(double? value) {
       if (value == null || !value.isFinite) return null;
       final converted = CurrencyUtil.convertCurrency(
@@ -1140,24 +1346,53 @@ class IcloudStorage {
     }
 
     final amount = inUsd(totalProfit);
-    if (amount == null) return;
-    await ensureInit();
-    await StorageTransaction.guard(_localPath!, () async {
-      if (isCurrent?.call() == false) return;
-      if (backgroundSource != null) {
-        // Imports and edits may have replaced the portfolio during a network call.
-        final live = await loadStockSnapshot();
-        if (storageFingerprint(live.revision?.visible) !=
-            storageFingerprint(backgroundSource.revision?.visible)) {
-          return;
+    final holding = inUsd(holdingProfit);
+    final dividends = inUsd(holdingDividends);
+    if (amount == null ||
+        (holdingProfit != null && holding == null) ||
+        (holdingDividends != null && dividends == null)) {
+      return SampleWriteResult.skippedIncomplete;
+    }
+    try {
+      await ensureInit();
+      return await StorageTransaction.guard(_localPath!, () async {
+        if (isCurrent?.call() == false) {
+          return SampleWriteResult.skippedIncomplete;
         }
-      }
-      await (await _profits()).record(
-        amount,
-        startedAt: startedAt,
-        holdingProfit: inUsd(holdingProfit),
-        holdingDividends: inUsd(holdingDividends),
-      );
-    });
+        if (stockSource != null || finalClose) {
+          // Recheck the sampled stock ledger after network calls and iCloud merges.
+          final live = await loadStockSnapshot();
+          if ((stockSource != null &&
+                  storageFingerprint(live.revision?.visible) !=
+                      storageFingerprint(stockSource.revision?.visible)) ||
+              (finalClose &&
+                  !live.hasConfirmedFinalClose(
+                    clock?.call() ?? DateTime.now(),
+                  ))) {
+            return SampleWriteResult.skippedIncomplete;
+          }
+        }
+        if (!_samplingCloudReady(includeAssets: false)) {
+          return SampleWriteResult.skippedIncomplete;
+        }
+        var outcome = SampleWriteResult.skippedIncomplete;
+        await (await _profits()).record(
+          amount,
+          startedAt: startedAt,
+          localDay: localDay,
+          clock: clock,
+          holdingProfit: holding,
+          holdingDividends: dividends,
+          finalClose: finalClose,
+          onResult: (result) => outcome = result,
+          isCurrent: () =>
+              _samplingCloudReady(includeAssets: false) &&
+              (isCurrent?.call() ?? true),
+        );
+        return outcome;
+      });
+    } catch (error) {
+      return classifySampleFailure(error);
+    }
   }
 }

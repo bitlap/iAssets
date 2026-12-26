@@ -299,7 +299,7 @@ const Map<String, String> stringsJa = {
   "dataSourceAuthorTencent": "Tencent",
   "assetTotalAssets": "総資産",
   "assetTodayProfit": "本日の損益",
-  "assetTodayProfitHelp": "本日の損益は、累積した保有補正による帳簿上の差額を除いた保有損益から、米国東部時間午前9時の取引日基準値を差し引いた額です。基準値も同じ方法で計算し、米国の夏時間に対応します。",
+  "assetTodayProfitHelp": "保有補正に伴う累積の帳簿上の差額を除きます。",
   "assetTotalCost": "市場価値",
   "profitWithDividends": "配当込み",
   "profitWithoutDividends": "配当なし",
@@ -443,8 +443,7 @@ const Map<String, String> stringsJa = {
   "recordsEmptyDiv": "まだ配当はありません",
   "recordsEmptyDivHint": "銘柄カードを開き「{action}」から配当を追加",
   "profitResetToday": "本日のグラフをリセット",
-  "profitResetTodayHint":
-      "本日のデータ点を消去し、現在値を基準に本日の損益をゼロから記録します。過去の日のグラフと取引履歴は残ります。同期中の端末にも反映されます。",
+  "profitResetTodayHint": "本日のチャートの点を消去し、翌日の比較に使う完全な評価額は保持します。同期済みの端末にも反映されます。",
   "profitSelectPointHint": "グラフをタップまたはドラッグして削除する点を選択",
   "profitRemovePoint": "選択した点を削除",
   "profitRemovePointHint": "この時刻の点だけを削除します。本日の基準値とほかの点は残ります。同期中の端末にも反映されます。",
@@ -479,6 +478,7 @@ const Map<String, String> stringsJa = {
   "resultAddStockSuccess": "追加されました",
   "profitExpand": "拡大する",
   "profitCollapse": "崩壊する",
+  "profitCloseBackfilled": "終値で補完",
   "profitChartTitle": "投資利益チャート",
   "profitRangeToday": "今日",
   "profitRange7d": "7D",
@@ -685,7 +685,7 @@ const Map<String, String> stringsJa = {
   "cryptoNoTime": "まだ同期されていません",
   "cryptoUpdated": "{time}を更新しました",
   "cryptoIncomplete": "不完全な評価",
-  "cryptoRefreshHint": "アプリがフォアグラウンドにある間は 5 分ごとに更新されます。プルダウンするとすぐに更新されます。アセット データは現在のセッションの間のみ保持され、このデバイスには保存されません。",
+  "cryptoRefreshHint": "アプリがフォアグラウンドにある間は {minutes} 分ごとに更新されます。プルダウンするとすぐに更新されます。アセット データは現在のセッションの間のみ保持され、このデバイスには保存されません。",
   "cryptoUnknown": "評価されていない",
   "cryptoAvailable": "利用可能残高",
   "cryptoFrozen": "凍結残高",
@@ -957,10 +957,13 @@ const Map<String, String> stringsJa = {
 
   // 收入日历与股票分析。
   "dashboardHeat": "保有銘柄ヒートマップ",
-  "dashboardDailyHelp": "端末の現地時間で午前0時に日付が切り替わります。昨日の最後の評価額（全資産分）と比較しています。入出金と為替レートの変動を含みます。株式の損益は米国東部時間の午前9時を日付の区切りとします。",
+  "dailyComparisonTimeHelp":
+      "端末の現地日付に従い、午前0時に日付が切り替わります。基準は昨日の最後の完全な計測値です。昨日の完全な計測値が揃うまで、変動は表示されません。",
+  "dashboardDailyHelp": "入出金と為替レートの変動を含みます。総資産チャートは、各日の最後の完全な評価額を記録します。",
   "dashboardDaily": "前日比",
   "dashboardDailyPercent": "騰落率",
   "dashboardDailyFx": "為替影響",
+  "profitChartSourceHelp": "新しい日次データは各市場の終値から個別に計算します。既存の履歴は保持されます。",
   "profitChartRateHelp":
       "損益チャートには各日の記録時の為替レートを使用します。当日分や過去のレートがない場合は、利用可能な最新レートで換算します。",
   "profitTrendHint": "2件の記録で推移が表示されます",

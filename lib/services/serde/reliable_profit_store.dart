@@ -4,6 +4,10 @@ import 'dart:io';
 import '../../config/app_config.dart';
 import '../../models/stock_model.dart';
 import '../../utils/trading_day_util.dart';
+import '../../utils/us_equity_session.dart';
+import '../sample_write_result.dart';
+import '../asset_history.dart';
+import '../exchange_rate_service.dart';
 import 'storage_transaction.dart';
 import 'file_io.dart';
 import 'replicated_document.dart';
@@ -15,6 +19,7 @@ const profitSyncStateFile = 'profit_sync_state.json';
 typedef TodayProfitSeries = ({
   String day,
   double? baseline,
+  ProfitSnapshot? latest,
   List<ProfitSnapshot> points,
 });
 
@@ -38,6 +43,13 @@ class ReliableProfitStore {
       writeReplica: writeReplica,
       readReplica: readReplica,
       validateEntities: validateEntities,
+      mergeDocuments: _mergeProfit,
+      supersededPendingIsResolved: (id, winner, pending) =>
+          (_openingBaseline(id, pending) ||
+              _backfilled(id, pending) ||
+              _closingBaseline(id, winner)) &&
+          !winner.deleted,
+
       readLegacy: () async {
         final result = <String, Object?>{};
         for (final (kind, file) in [
@@ -71,15 +83,11 @@ class ReliableProfitStore {
       },
       compatibilityFiles: (data, _) {
         final baselines = _baselines(data);
+        final daily = _history(data, 'daily');
+        final intraday = _history(data, 'intraday');
         return {
-          dailyProfitFile: _history(
-            data,
-            'daily',
-          ).map((s) => s.toJson()).toList(),
-          intradayProfitFile: _history(
-            data,
-            'intraday',
-          ).map((s) => s.toJson()).toList(),
+          dailyProfitFile: _dailyHistory(daily).map((s) => s.toJson()).toList(),
+          intradayProfitFile: intraday.map((s) => s.toJson()).toList(),
           // 空对象是明确的“尚无基线”，不是损坏数据；权威状态仍在原子文档中。
           todayBaselineFile: baselines.isEmpty
               ? <String, Object?>{}
@@ -113,6 +121,37 @@ class ReliableProfitStore {
           throw const FormatException('Invalid profit amount');
         }
       }
+      if ((value.containsKey('finalClose') && value['finalClose'] is! bool) ||
+          (value['finalClose'] == true &&
+              (value['holdingProfit'] != 0 ||
+                  value['holdingDividends'] != 0))) {
+        throw const FormatException('Invalid closing sample');
+      }
+      for (final key in [
+        'regularSessionSample',
+        'localDaySample',
+        'chartHidden',
+      ]) {
+        if (value.containsKey(key) && value[key] is! bool) {
+          throw const FormatException('Invalid intraday sample metadata');
+        }
+      }
+      if (value.containsKey('closingRates')) {
+        final rates = value['closingRates'];
+        if (rates is! Map ||
+            rates['USD'] != 1 ||
+            rates.entries.any(
+              (e) =>
+                  !ExchangeRateService.supportedCurrencies.contains(e.key) ||
+                  e.value is! num ||
+                  !e.value.isFinite ||
+                  e.value <= 0,
+            ) ||
+            value['holdingProfit'] == null ||
+            value['holdingDividends'] == null) {
+          throw const FormatException('Invalid close backfill');
+        }
+      }
       result.add(ProfitSnapshot.fromJson(value));
     }
     return result;
@@ -142,6 +181,75 @@ class ReliableProfitStore {
     return result;
   }
 
+  static bool _openingBaseline(String id, RecordVersion version) =>
+      id.startsWith('baseline/') &&
+      !version.deleted &&
+      (version.value as Map)['openingAt'] != null;
+
+  static bool _closingBaseline(String id, RecordVersion version) =>
+      id.startsWith('baseline/') &&
+      !version.deleted &&
+      (version.value as Map)['referenceCloseAt'] != null;
+
+  static bool _backfilled(String id, RecordVersion version) =>
+      id.startsWith('daily/') &&
+      !version.deleted &&
+      (version.value as Map)['closingRates'] != null;
+
+  static ReplicatedDocument _mergeProfit(
+    ReplicatedDocument left,
+    ReplicatedDocument right,
+  ) {
+    final merged = left.merge(right);
+    for (final entry in merged.records.entries.toList()) {
+      final id = entry.key;
+      final versions = entry.value;
+      if (versions.length < 2 || versions.any((version) => version.deleted)) {
+        continue;
+      }
+      final baseline = id.startsWith('baseline/');
+      final confirmed = versions.where((v) => _closingBaseline(id, v)).toList();
+      final generated = confirmed.isNotEmpty
+          ? (String id, RecordVersion v) => id.startsWith('baseline/')
+          : baseline
+          ? _openingBaseline
+          : _backfilled;
+      final automatic = versions.where((v) => generated(id, v)).toList();
+      final explicit = versions.where((v) => !generated(id, v)).toList();
+      if (automatic.isEmpty || explicit.length > 1) continue;
+      automatic.sort((a, b) {
+        if (confirmed.isNotEmpty) {
+          final order = (_closingBaseline(id, a) ? 0 : 1).compareTo(
+            _closingBaseline(id, b) ? 0 : 1,
+          );
+          if (order != 0) return order;
+        } else if (baseline) {
+          final aTime = DateTime.parse((a.value as Map)['openingAt'] as String);
+          final bTime = DateTime.parse((b.value as Map)['openingAt'] as String);
+          final order = aTime.compareTo(bTime);
+          if (order != 0) return order;
+        }
+        return storageFingerprint(a.value)
+            .compareTo(storageFingerprint(b.value));
+      });
+      final clock = <String, int>{};
+      for (final version in versions) {
+        for (final entry in version.clock.entries) {
+          if (entry.value > (clock[entry.key] ?? 0)) {
+            clock[entry.key] = entry.value;
+          }
+        }
+      }
+      merged.records[id] = [
+        RecordVersion(clock, (explicit.firstOrNull ?? automatic.first).value),
+      ];
+      final archived = merged.conflicts[id];
+      archived?.removeWhere((_, v) => generated(id, v));
+      if (archived?.isEmpty == true) merged.conflicts.remove(id);
+    }
+    return merged;
+  }
+
   static void validateEntities(Map<String, Object?> data) {
     for (final e in data.entries) {
       if (e.value is! Map) throw const FormatException('Invalid profit entity');
@@ -149,12 +257,30 @@ class ReliableProfitStore {
       if (e.key.startsWith('baseline/')) {
         final day = value['day'];
         final amount = value['baseline'];
+        final openingAt = value['openingAt'];
+        final opening = openingAt is String
+            ? DateTime.tryParse(openingAt)
+            : null;
+        final reference = value['referenceCloseAt'];
+        final close = reference is String ? DateTime.tryParse(reference) : null;
         if (day is! String ||
             !RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(day) ||
             DateTime.tryParse(day)?.toIso8601String().substring(0, 10) != day ||
             e.key != 'baseline/$day' ||
             amount is! num ||
-            !amount.toDouble().isFinite) {
+            !amount.toDouble().isFinite ||
+            (value.containsKey('referenceCloseAt') &&
+                (close == null ||
+                    !close.isUtc ||
+                    close !=
+                        UsEquitySession.forDate(DateTime.parse(day))
+                            ?.previous
+                            .close ||
+                    value.containsKey('openingAt'))) ||
+            (value.containsKey('openingAt') &&
+                (opening == null ||
+                    !opening.isUtc ||
+                    TradingDayUtil.tradingDayKey(opening) != day))) {
           throw const FormatException('Invalid baseline');
         }
       } else {
@@ -163,7 +289,14 @@ class ReliableProfitStore {
           throw const FormatException('Invalid profit kind');
         }
         final row = _parseHistory([value]).single;
-        if (e.key != _pointId(kind, row.time)) {
+        if (e.key != _pointId(kind, row.time) ||
+            (row.closeBackfilled && kind != 'daily') ||
+            (row.verifiedIntraday && kind != 'intraday') ||
+            (row.chartHidden && !row.verifiedIntraday) ||
+            (row.regularSessionSample &&
+                (kind != 'intraday' ||
+                    UsEquitySession.forInstant(row.time)?.contains(row.time) !=
+                        true))) {
           throw const FormatException('Invalid profit identity');
         }
       }
@@ -190,47 +323,23 @@ class ReliableProfitStore {
 
   Future<void> synchronize() async => _store.read();
 
-  // Rollover is committed by the next successful sample. Until then, the
-  // previous session's last point is still in intraday, including on relaunch.
-  // Read both from one revision without creating a quote or moving a baseline.
-  static List<ProfitSnapshot> _dailyWithPending(
-    Map<String, Object?> data, {
-    required bool portable,
-  }) {
-    final daily = _history(data, 'daily');
-    final latest = <String, ProfitSnapshot>{};
-    final session = TradingDayUtil.tradingDayKey(DateTime.now());
-    for (final point in _history(data, 'intraday')) {
-      final key = TradingDayUtil.tradingDayKey(point.time);
-      if (key.compareTo(session) <= 0) latest[key] = point;
-    }
-    // Legacy portable backups intentionally exclude intraday performance.
-    latest.removeWhere(
-      (key, point) =>
-          point.holdingProfit == null && (portable || key == session),
-    );
-    final legacy = <ProfitSnapshot>[];
-    for (final point in daily) {
-      final key = TradingDayUtil.tradingDayKey(point.time);
-      if (point.holdingProfit == null && !latest.containsKey(key)) {
-        legacy.add(point);
-        continue;
-      }
-      final other = latest[key];
-      if (other == null || point.time.isAfter(other.time)) latest[key] = point;
-    }
-    return [...legacy, ...latest.values]
-      ..sort((a, b) => a.time.compareTo(b.time));
+  static List<ProfitSnapshot> _dailyHistory(List<ProfitSnapshot> rows) {
+    final legacyDays = {
+      for (final row in rows)
+        if (!row.closeBackfilled) TradingDayUtil.tradingDayKey(row.time),
+    };
+    return [
+      for (final row in rows)
+        if (!row.closeBackfilled ||
+            !legacyDays.contains(TradingDayUtil.tradingDayKey(row.time)))
+          row,
+    ];
   }
 
-  Future<List<ProfitSnapshot>> readHistory(
-    String kind, {
-    bool includePending = false,
-  }) async {
+  Future<List<ProfitSnapshot>> readHistory(String kind) async {
     final state = await _store.read();
-    final result = kind == 'daily' && includePending
-        ? _dailyWithPending(state.visible, portable: false)
-        : _history(state.visible, kind);
+    final rows = _history(state.visible, kind);
+    final result = kind == 'daily' ? _dailyHistory(rows) : rows;
     _revisions[result] = state.revision;
     return result;
   }
@@ -256,16 +365,54 @@ class ReliableProfitStore {
     _revisions[rows] = saved.revision;
   }
 
+  Future<Set<String>> occupiedDays() async {
+    final data = (await _store.read()).visible;
+    return {
+      for (final point in _history(data, 'daily'))
+        TradingDayUtil.tradingDayKey(point.time),
+    };
+  }
+
+  Future<int> insertBackfills(
+    List<ProfitSnapshot> samples, {
+    required DateTime now,
+    required bool Function() isCurrent,
+  }) => StorageTransaction.guard(_store.directory, () async {
+    if (samples.isEmpty) return 0;
+    final state = await _store.read();
+    if (!isCurrent()) return 0;
+    final occupied = {
+      for (final point in _history(state.visible, 'daily'))
+        TradingDayUtil.tradingDayKey(point.time),
+    };
+    final rows = [
+      for (final sample in samples)
+        if (sample.closeBackfilled &&
+            sample.time.isBefore(now) &&
+            occupied.add(TradingDayUtil.tradingDayKey(sample.time)))
+          sample,
+    ];
+    if (rows.isEmpty) return 0;
+    await _store.update(
+      (current) => {...current, ..._encodeHistory('daily', rows)},
+      baseRevision: state.revision,
+    );
+    return rows.length;
+  });
+
   static TodayProfitSeries _series(Map<String, Object?> data, String day) {
     final base = data['baseline/$day'] as Map?;
+    final points = base == null
+        ? <ProfitSnapshot>[]
+        : _history(
+            data,
+            'intraday',
+          ).where((s) => TradingDayUtil.tradingDayKey(s.time) == day).toList();
     return (
       day: day,
       baseline: (base?['baseline'] as num?)?.toDouble(),
-      points: base == null
-          ? <ProfitSnapshot>[]
-          : _history(data, 'intraday')
-                .where((s) => TradingDayUtil.tradingDayKey(s.time) == day)
-                .toList(),
+      latest: points.lastOrNull,
+      points: points,
     );
   }
 
@@ -274,50 +421,118 @@ class ReliableProfitStore {
     return _series(state.visible, TradingDayUtil.tradingDayKey(DateTime.now()));
   }
 
-  // Keep rollover, the initial baseline and the first sample in one commit.
+  static TodayProfitSeries _localSeries(
+    List<ProfitSnapshot> history,
+    DateTime now,
+  ) {
+    final day = localPortfolioDay(now);
+    final yesterday = previousLocalPortfolioDay(now);
+    double? baseline;
+    ProfitSnapshot? latest;
+    final points = <ProfitSnapshot>[];
+    for (final point in history) {
+      if (!point.verifiedIntraday || point.time.isAfter(now)) continue;
+      final sampleDay = localPortfolioDay(point.time);
+      if (sampleDay == yesterday) {
+        baseline = point.totalProfit;
+      } else if (sampleDay == day) {
+        latest = point;
+        if (!point.chartHidden) points.add(point);
+      }
+    }
+    return (day: day, baseline: baseline, latest: latest, points: points);
+  }
+
+  Future<TodayProfitSeries> localToday({DateTime? now}) async {
+    final state = await _store.read();
+    return _localSeries(
+      _history(state.visible, 'intraday'),
+      now ?? DateTime.now(),
+    );
+  }
+
+  // Retire expired intraday points without turning them into closing prices.
   // The transaction gate also serializes foreground and background isolates.
   Future<TodayProfitSeries> record(
     double amount, {
     DateTime? startedAt,
+    bool localDay = false,
+    DateTime Function()? clock,
     double? holdingProfit,
     double? holdingDividends,
+    bool finalClose = false,
     ({String day, double baseline})? reset,
+    void Function(SampleWriteResult)? onResult,
+    bool Function()? isCurrent,
   }) => StorageTransaction.guard(_store.directory, () async {
     if (!amount.isFinite) throw const FormatException('Invalid profit');
     final state = await _store.read();
-    final now = DateTime.now();
-    final day = TradingDayUtil.tradingDayKey(now);
+    final now = clock?.call() ?? DateTime.now();
+    final day = localDay
+        ? localPortfolioDay(now)
+        : TradingDayUtil.tradingDayKey(now);
     final data = state.visible;
-    final series = _series(data, day);
+    final history = _history(data, 'intraday');
+    final series = localDay ? _localSeries(history, now) : _series(data, day);
     if (reset != null &&
-        (day != reset.day || reset.baseline != series.baseline)) {
+        (day != reset.day ||
+            reset.baseline != series.baseline ||
+            (data['baseline/$day'] as Map?)?['referenceCloseAt'] != null)) {
       throw StateError('Trading day or baseline changed');
     }
     // A slower request must not append an older quote after a reset or refresh.
     final last = series.points.lastOrNull;
-    if (startedAt != null &&
-        (TradingDayUtil.tradingDayKey(startedAt) != day ||
-            (last != null && last.time.isAfter(startedAt)))) {
+    final latest = series.latest;
+    if (isCurrent?.call() == false ||
+        (startedAt != null &&
+            (now.isBefore(startedAt) ||
+                now.difference(startedAt) >=
+                    const Duration(minutes: AppConfig.quoteCacheTTLMin) ||
+                (localDay
+                        ? localPortfolioDay(startedAt)
+                        : TradingDayUtil.tradingDayKey(startedAt)) !=
+                    day ||
+                (latest != null && latest.time.isAfter(startedAt))))) {
+      onResult?.call(SampleWriteResult.skippedIncomplete);
       return series;
     }
-    final previous = <String, ProfitSnapshot>{};
+    if (finalClose) {
+      // Closing the last position ends the holding curve without turning the
+      // removal of that position into a loss on the intraday curve.
+      amount = latest?.totalProfit ?? series.baseline ?? amount;
+      holdingProfit = 0;
+      holdingDividends = 0;
+      if (latest?.finalClose == true && latest?.chartHidden != true) {
+        onResult?.call(SampleWriteResult.deduplicated);
+        return series;
+      }
+    }
     final remove = <String>{};
-    for (final point in _history(data, 'intraday')) {
-      final key = TradingDayUtil.tradingDayKey(point.time);
-      if (key.compareTo(day) < 0) {
-        previous[key] = point;
-      } else if (key != day || (series.baseline != null && reset == null)) {
+    for (final point in history) {
+      if (localDay || point.verifiedIntraday) {
+        // UTC identities keep the same points usable in different time zones.
+        // Retain enough days for yesterday after a time-zone change.
+        if (point.time.isBefore(now.subtract(const Duration(days: 4)))) {
+          remove.add(_pointId('intraday', point.time));
+        }
         continue;
       }
-      remove.add(_pointId('intraday', point.time));
+      final key = TradingDayUtil.tradingDayKey(point.time);
+      if (key.compareTo(day) < 0 ||
+          (key == day && (series.baseline == null || reset != null))) {
+        remove.add(_pointId('intraday', point.time));
+      }
     }
     if (reset != null && last != null && last.totalProfit == amount) {
       holdingProfit = last.holdingProfit;
       holdingDividends = last.holdingDividends;
+      finalClose = last.finalClose;
     }
     final skip =
+        !finalClose &&
         reset == null &&
         last != null &&
+        !last.finalClose &&
         (!now.isAfter(last.time) ||
             (last.totalProfit == amount &&
                 now.difference(last.time) < const Duration(minutes: 10)));
@@ -329,17 +544,18 @@ class ReliableProfitStore {
         holdingProfit != null &&
         (last.holdingProfit != holdingProfit ||
             last.holdingDividends != holdingDividends);
-    if (skip && !refreshBreakdown && previous.isEmpty) return series;
+    if (skip && !refreshBreakdown && remove.isEmpty) {
+      onResult?.call(SampleWriteResult.deduplicated);
+      return series;
+    }
     final saved = await _store.update((current) {
       final next = Map.of(current)
         ..removeWhere((key, _) => remove.contains(key));
-      if (previous.isNotEmpty) {
-        next.addAll(_encodeHistory('daily', previous.values.toList()));
-      }
-      if (series.baseline == null || reset != null) {
+      if (!localDay && (series.baseline == null || reset != null)) {
         next['baseline/$day'] = {
           'day': day,
           'baseline': amount,
+          if (reset == null) 'openingAt': now.toUtc().toIso8601String(),
           'currency': AppConfig.defaultCurrency,
         };
       }
@@ -351,23 +567,62 @@ class ReliableProfitStore {
               totalProfit: amount,
               holdingProfit: holdingProfit,
               holdingDividends: holdingDividends,
+              finalClose: finalClose,
+              localDaySample: localDay,
             ),
           ]),
         );
       }
       return next;
     }, baseRevision: state.revision);
-    return _series(saved.visible, day);
+    onResult?.call(SampleWriteResult.written);
+    return localDay
+        ? _localSeries(_history(saved.visible, 'intraday'), now)
+        : _series(saved.visible, day);
+  });
+
+  Future<TodayProfitSeries> clearLocalToday(
+    String day,
+    double expectedBaseline, {
+    DateTime? at,
+  }) => StorageTransaction.guard(_store.directory, () async {
+    final state = await _store.read();
+    final now = at ?? DateTime.now();
+    final series = _localSeries(_history(state.visible, 'intraday'), now);
+    if (series.day != day || series.baseline != expectedBaseline) {
+      throw StateError('Trading day or baseline changed');
+    }
+    final hidden = {
+      for (final p in series.points) _pointId('intraday', p.time),
+    };
+    final saved = await _store.update(
+      (data) => {
+        for (final entry in data.entries)
+          entry.key: hidden.contains(entry.key)
+              ? {
+                  ...(entry.value as Map).cast<String, dynamic>(),
+                  'chartHidden': true,
+                }
+              : entry.value,
+      },
+      baseRevision: state.revision,
+    );
+    return _localSeries(_history(saved.visible, 'intraday'), now);
   });
 
   /// A point's identity is its original UTC time, never its chart index.
   Future<TodayProfitSeries> removePoint(
     ProfitSnapshot point,
-    double expectedBaseline,
-  ) => StorageTransaction.guard(_store.directory, () async {
+    double expectedBaseline, {
+    bool localDay = false,
+    DateTime? at,
+  }) => StorageTransaction.guard(_store.directory, () async {
     final state = await _store.read();
-    final day = TradingDayUtil.tradingDayKey(DateTime.now());
-    final series = _series(state.visible, day);
+    final now = at ?? DateTime.now();
+    final day = TradingDayUtil.tradingDayKey(now);
+    final series = localDay
+        ? _localSeries(_history(state.visible, 'intraday'), now)
+        : _series(state.visible, day);
     if (series.baseline != expectedBaseline ||
         !series.points.any(
           (s) =>
@@ -380,7 +635,9 @@ class ReliableProfitStore {
       (data) => Map.of(data)..remove(_pointId('intraday', point.time)),
       baseRevision: state.revision,
     );
-    return _series(saved.visible, day);
+    return localDay
+        ? _localSeries(_history(saved.visible, 'intraday'), now)
+        : _series(saved.visible, day);
   });
 
   Future<(String, double)?> readBaseline() async {
@@ -396,20 +653,20 @@ class ReliableProfitStore {
     await _store.update(
       (data) => {
         ...data,
-        'baseline/$day': {
-          'day': day,
-          'baseline': amount,
-          'currency': AppConfig.defaultCurrency,
-        },
+        if ((data['baseline/$day'] as Map?)?['referenceCloseAt'] == null)
+          'baseline/$day': {
+            'day': day,
+            'baseline': amount,
+            'currency': AppConfig.defaultCurrency,
+          },
       },
     );
   }
 
   Future<Map<String, dynamic>> exportData({bool portable = false}) async {
     final data = (await _store.read()).visible;
-    final daily = portable
-        ? _dailyWithPending(data, portable: true)
-        : _history(data, 'daily');
+    final rows = _history(data, 'daily');
+    final daily = portable ? _dailyHistory(rows) : rows;
     return {
       'daily': daily.map((s) => s.toJson()).toList(),
       'intraday': portable

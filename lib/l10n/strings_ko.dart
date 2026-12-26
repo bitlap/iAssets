@@ -300,7 +300,7 @@ const Map<String, String> stringsKo = {
   "dataSourceAuthorTencent": "Tencent",
   "assetTotalAssets": "총자산",
   "assetTodayProfit": "오늘 손익",
-  "assetTodayProfitHelp": "오늘의 손익은 누적 보유 조정 차액을 제외한 보유 손익에서 미국 동부 시간 오전 9시의 거래일 기준값을 뺀 금액입니다. 기준값도 같은 방식으로 계산하며 미국 서머타임을 따릅니다.",
+  "assetTodayProfitHelp": "보유 조정에서 발생한 누적 회계 차이는 제외합니다.",
   "assetTotalCost": "시장 가치",
   "profitWithDividends": "배당금 포함",
   "profitWithoutDividends": "배당금 제외",
@@ -444,7 +444,8 @@ const Map<String, String> stringsKo = {
   "recordsEmptyDiv": "아직 배당금이 없습니다",
   "recordsEmptyDivHint": "종목 카드를 열고 {action}에서 배당 추가",
   "profitResetToday": "오늘 차트 초기화",
-  "profitResetTodayHint": "오늘의 모든 점을 지우고 현재 값을 기준으로 오늘 손익을 0부터 기록합니다. 이전 날짜의 차트와 거래 기록은 유지됩니다. 동기화된 기기에도 적용됩니다.",
+  "profitResetTodayHint":
+      "오늘의 차트 점을 지우고 내일 비교에 쓸 완전한 평가값은 남깁니다. 변경 사항은 동기화됩니다.",
   "profitSelectPointHint": "차트를 탭하거나 드래그하여 삭제할 지점을 선택하세요",
   "profitRemovePoint": "선택한 점 삭제",
   "profitRemovePointHint":
@@ -482,6 +483,7 @@ const Map<String, String> stringsKo = {
   "resultAddStockSuccess": "추가됨",
   "profitExpand": "펼치기",
   "profitCollapse": "접기",
+  "profitCloseBackfilled": "종가로 재계산",
   "profitChartTitle": "투자 수익 차트",
   "profitRangeToday": "오늘",
   "profitRange7d": "7D",
@@ -688,7 +690,7 @@ const Map<String, String> stringsKo = {
   "cryptoNoTime": "아직 동기화되지 않음",
   "cryptoUpdated": "{time}를 업데이트했습니다.",
   "cryptoIncomplete": "불완전한 평가",
-  "cryptoRefreshHint": "앱이 포그라운드에 있는 동안 5분마다 새로 고침됩니다. 아래로 당겨 즉시 새로고침하세요. 자산 데이터는 현재 세션 동안만 보관되며 이 장치에는 저장되지 않습니다.",
+  "cryptoRefreshHint": "앱이 포그라운드에 있는 동안 {minutes}분마다 새로 고침됩니다. 아래로 당겨 즉시 새로고침하세요. 자산 데이터는 현재 세션 동안만 보관되며 이 장치에는 저장되지 않습니다.",
   "cryptoUnknown": "가치가 없음",
   "cryptoAvailable": "사용 가능한 잔액",
   "cryptoFrozen": "잠긴 잔액",
@@ -957,10 +959,12 @@ const Map<String, String> stringsKo = {
 
   // 收入日历与股票分析。
   "dashboardHeat": "보유 종목 히트맵",
-  "dashboardDailyHelp": "기기의 현지 시간 기준으로 자정에 날짜가 바뀝니다. 어제 모든 자산을 마지막으로 평가한 시점과 비교합니다. 입출금과 환율 변동이 포함됩니다. 주식 손익의 기준일은 미국 동부 시간 오전 9시에 바뀝니다.",
+  "dailyComparisonTimeHelp": "기기의 현지 날짜를 기준으로 자정에 날짜가 바뀝니다. 어제 마지막으로 수집한 완전한 값이 비교 기준입니다. 어제의 완전한 측정값이 있어야 변동이 표시됩니다.",
+  "dashboardDailyHelp": "입출금과 환율 변동이 포함됩니다. 총자산 차트는 매일 마지막으로 완료된 평가값을 저장합니다.",
   "dashboardDaily": "일간 등락률",
   "dashboardDailyPercent": "등락률",
   "dashboardDailyFx": "환율 영향",
+  "profitChartSourceHelp": "새 일별 데이터는 각 시장의 종가로 별도 계산하며 기존 기록은 유지됩니다.",
   "profitChartRateHelp":
       "손익 차트는 날짜별로 기록된 환율을 적용합니다. 오늘 또는 과거 환율이 없는 날에는 사용 가능한 최신 환율을 적용합니다.",
   "profitTrendHint": "기록이 두 개 쌓이면 추이가 표시됩니다",

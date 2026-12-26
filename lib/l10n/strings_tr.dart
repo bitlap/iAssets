@@ -306,7 +306,7 @@ const Map<String, String> stringsTr = {
   "dataSourceAuthorTencent": "Tencent",
   "assetTotalAssets": "Toplam Varlıklar",
   "assetTodayProfit": "Bugünkü kâr/zarar",
-  "assetTodayProfitHelp": "Bugünkü kâr/zarar, birikmiş pozisyon düzeltme farkları çıkarılmış elde tutulan hisse kâr/zararından, ABD Doğu Saati 09.00 işlem günü bazının çıkarılmasıdır. Baz aynı yöntemle hesaplanır ve ABD yaz saatine uyar.",
+  "assetTodayProfitHelp": "Pozisyon düzeltmelerinden kaynaklanan birikmiş muhasebe farkları hariçtir.",
   "assetTotalCost": "Piyasa Değeri",
   "profitWithDividends": "Temettü dahil",
   "profitWithoutDividends": "Temettü hariç",
@@ -450,7 +450,7 @@ const Map<String, String> stringsTr = {
   "recordsEmptyDivHint":
       "Hisse kartını açın ve temettü eklemek için {action} seçin",
   "profitResetToday": "Bugünkü grafiği sıfırla",
-  "profitResetTodayHint": "Bugünkü noktaları silip güncel değeri temel alarak bugünkü kâr ve zararı sıfırdan başlatır. Önceki günler ve işlemler korunur. Değişiklik eşzamanlanır.",
+  "profitResetTodayHint": "Bugünün grafik noktalarını sil ve yarınki karşılaştırma için tam değerlemeleri koru. Değişiklik eşitlenir.",
   "profitSelectPointHint":
       "Silinecek noktayı seçmek için grafiğe dokunun veya parmağınızı kaydırın",
   "profitRemovePoint": "Seçili noktayı sil",
@@ -487,6 +487,7 @@ const Map<String, String> stringsTr = {
   "resultAddStockSuccess": "Eklendi",
   "profitExpand": "Genişlet",
   "profitCollapse": "Daralt",
+  "profitCloseBackfilled": "Kapanış fiyatıyla yeniden hesaplandı",
   "profitChartTitle": "Yatırım kâr tablosu",
   "profitRangeToday": "Bugün",
   "profitRange7d": "7 boyutlu",
@@ -697,7 +698,7 @@ const Map<String, String> stringsTr = {
   "cryptoNoTime": "Henüz senkronize edilmedi",
   "cryptoUpdated": "{time} güncellendi",
   "cryptoIncomplete": "Eksik değerleme",
-  "cryptoRefreshHint": "Uygulama ön plandayken her 5 dakikada bir yenilenir. Hemen yenilemek için aşağı çekin. Varlık verileri yalnızca geçerli oturum için tutulur ve bu cihaza kaydedilmez.",
+  "cryptoRefreshHint": "Uygulama ön plandayken her {minutes} dakikada bir yenilenir. Hemen yenilemek için aşağı çekin. Varlık verileri yalnızca geçerli oturum için tutulur ve bu cihaza kaydedilmez.",
   "cryptoUnknown": "Değer verilmedi",
   "cryptoAvailable": "Mevcut bakiye",
   "cryptoFrozen": "Kilitli bakiye",
@@ -975,10 +976,12 @@ const Map<String, String> stringsTr = {
 
   // 收入日历与股票分析。
   "dashboardHeat": "Pozisyon ısı haritası",
-  "dashboardDailyHelp": "Gün, cihazın yerel saatine göre gece yarısında başlar. Dünkü son tam değerlemeye göre değişim, para giriş ve çıkışları ile döviz kuru değişimlerini içerir. Hisse senedi kâr ve zararı için gün, ABD Doğu saatiyle 09.00’da başlar.",
+  "dailyComparisonTimeHelp": "Gün, cihazın yerel tarihine göre gece yarısında değişir. Karşılaştırmada dünün son eksiksiz ölçümü esas alınır. Düne ait eksiksiz bir ölçüm olduğunda değişim gösterilir.",
+  "dashboardDailyHelp": "Para giriş ve çıkışları ile döviz kuru değişimleri dahildir. Toplam varlık grafiği her günün son eksiksiz değerlemesini saklar.",
   "dashboardDaily": "Günlük değişim",
   "dashboardDailyPercent": "Değişim %",
   "dashboardDailyFx": "Kur etkisi",
+  "profitChartSourceHelp": "Yeni günlük noktalar her piyasanın kapanış fiyatlarıyla ayrı hesaplanır. Geçmiş korunur.",
   "profitChartRateHelp": "Kâr ve zarar grafiğinde her gün için o gün kaydedilen döviz kuru kullanılır. Bugün veya geçmiş kur verisi bulunmayan günler için mevcut en son kur uygulanır.",
   "profitTrendHint": "İki kayıt sonrasında eğilim gösterilir",
   "dashboardHistory": "İki günlük veri olduğunda eğilim gösterilir",

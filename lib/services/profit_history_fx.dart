@@ -14,14 +14,14 @@ Future<List<ProfitSnapshot>> convertProfitHistory(
 }) async {
   const usd = AppConfig.defaultCurrency;
   if (samples.isEmpty || (currency == usd && baseline == 0)) return samples;
-  // Match the local calendar dates on the chart, independently of the US
-  // trading session used to choose the USD baseline.
+  // Daily points still use the record's display date. All points measured
+  // against one intraday baseline share the card's current display rate.
   String date(DateTime time) =>
       time.toLocal().toIso8601String().substring(0, 10);
   final today = date(now);
   final factors = <String, double?>{};
   if (currency != usd) {
-    if (samples.any((s) => date(s.time) != today)) {
+    if (samples.any((s) => !s.verifiedIntraday && date(s.time) != today)) {
       try {
         for (final day in await readDays()) {
           factors[day.day] = ExchangeRateService.conversionRateFrom(
@@ -42,7 +42,13 @@ Future<List<ProfitSnapshot>> convertProfitHistory(
   }
   final fallback = currency == usd ? 1.0 : factors[today] ?? double.nan;
   return samples.map((s) {
-    final factor = factors[date(s.time)] ?? fallback;
+    final stored = s.closingRates;
+    final factor = s.verifiedIntraday
+        ? fallback
+        : stored == null
+        ? factors[date(s.time)] ?? fallback
+        : ExchangeRateService.conversionRateFrom(stored, usd, currency) ??
+              double.nan;
     return ProfitSnapshot(
       time: s.time,
       totalProfit: (s.totalProfit - baseline) * factor,
@@ -50,6 +56,11 @@ Future<List<ProfitSnapshot>> convertProfitHistory(
       holdingDividends: s.holdingDividends == null
           ? null
           : s.holdingDividends! * factor,
+      finalClose: s.finalClose,
+      closingRates: stored,
+      regularSessionSample: s.regularSessionSample,
+      localDaySample: s.localDaySample,
+      chartHidden: s.chartHidden,
     );
   }).toList();
 }

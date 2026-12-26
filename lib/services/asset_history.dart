@@ -3,12 +3,13 @@ import 'dart:math' as math;
 
 import 'package:path_provider/path_provider.dart';
 
-import '../config/asset_config.dart';
+import '../config/app_config.dart';
 import '../models/asset_account.dart';
 import '../models/asset_category.dart';
 import '../models/stock_model.dart';
 import '../utils/asset_calculator.dart';
 import 'exchange_rate_service.dart';
+import 'sample_write_result.dart';
 import 'serde/file_io.dart';
 import 'serde/replicated_document.dart';
 import 'serde/replicated_file_store.dart';
@@ -32,6 +33,21 @@ typedef AssetBucket = ({
 });
 
 String _day(DateTime date) => date.toIso8601String().substring(0, 10);
+
+String localPortfolioDay(DateTime time) => _day(time.toLocal());
+
+String previousLocalPortfolioDay(DateTime time) {
+  final local = time.toLocal();
+  return _day(DateTime(local.year, local.month, local.day - 1));
+}
+
+bool isCurrentPortfolioSample(DateTime startedAt, DateTime now) {
+  final age = now.difference(startedAt);
+  return !age.isNegative &&
+      age < const Duration(minutes: AppConfig.quoteCacheTTLMin) &&
+      localPortfolioDay(startedAt) == localPortfolioDay(now);
+}
+
 DateTime _parseDay(String day) {
   final d = DateTime.tryParse(day);
   if (d == null || _day(d) != day) {
@@ -54,6 +70,14 @@ class PortfolioDay {
   final Map<String, double> rates;
   final Map<AssetBucket, double> amounts;
   final Map<String, double>? legacy;
+  final bool? cryptoIncluded;
+  final String? ledgerCoverage, cryptoCoverage;
+  final bool? cryptoConfigured;
+  final Map<String, int>? ledgerRevision;
+
+  bool get hasConfiguredCrypto =>
+      cryptoConfigured ?? amounts.keys.any((key) => key.kind == 'crypto');
+
   PortfolioDay._(
     this.day,
     this.captured,
@@ -62,6 +86,11 @@ class PortfolioDay {
     this.rates,
     this.amounts, [
     this.legacy,
+    this.cryptoIncluded,
+    this.ledgerCoverage,
+    this.cryptoCoverage,
+    this.cryptoConfigured,
+    this.ledgerRevision,
   ]);
   DateTime get date => _parseDay(day);
 
@@ -70,11 +99,17 @@ class PortfolioDay {
     required List<AssetCategory> categories,
     required List<StockModel> stocks,
     required double cryptoUsd,
+    bool? cryptoIncluded,
+    String? cryptoCoverage,
+    bool? cryptoConfigured,
     required DateTime now,
     required Map<String, double> rates,
     DateTime? fetched,
     DateTime? source,
   }) {
+    if (!cryptoUsd.isFinite || (cryptoIncluded == false && cryptoUsd != 0)) {
+      return null;
+    }
     final amounts = <AssetBucket, double>{};
     void add(
       String kind,
@@ -127,12 +162,17 @@ class PortfolioDay {
           e.key: e.value,
     };
     final result = PortfolioDay._(
-      _day(now),
+      localPortfolioDay(now),
       now.toUtc(),
       fetched?.toUtc(),
       source?.toUtc(),
       Map.unmodifiable(fx),
       Map.unmodifiable(amounts),
+      null,
+      cryptoIncluded,
+      cryptoIncluded == null ? null : ledgerScope(assets, stocks),
+      cryptoCoverage,
+      cryptoConfigured,
     );
     if (!result.valid) return null;
     return result;
@@ -143,6 +183,9 @@ class PortfolioDay {
     List<AssetCategory> categories,
     List<StockModel> stocks,
     double cryptoUsd, {
+    bool? cryptoIncluded,
+    String? cryptoCoverage,
+    bool? cryptoConfigured,
     DateTime? now,
   }) {
     final fx = ExchangeRateService();
@@ -151,6 +194,9 @@ class PortfolioDay {
       categories: categories,
       stocks: stocks,
       cryptoUsd: cryptoUsd,
+      cryptoIncluded: cryptoIncluded,
+      cryptoCoverage: cryptoCoverage,
+      cryptoConfigured: cryptoConfigured,
       now: now ?? DateTime.now(),
       rates: fx.effectiveRates,
       fetched: fx.lastUpdatedAt,
@@ -158,7 +204,66 @@ class PortfolioDay {
     );
   }
 
-  String get contentKey => storageFingerprint(toJson()..remove('captured'));
+  static String ledgerScope(
+    Iterable<AssetBase> assets,
+    Iterable<StockModel> stocks,
+  ) => storageFingerprint([
+    assets.map((asset) => asset.id).toList()..sort(),
+    stocks
+        .where((stock) => stock.shares > 0)
+        .map((stock) => stock.positionKey)
+        .toList()
+      ..sort(),
+  ]);
+
+  PortfolioDay withLedgerRevision(Map<String, int> revision) => PortfolioDay._(
+    day,
+    captured,
+    fetched,
+    source,
+    rates,
+    amounts,
+    legacy,
+    cryptoIncluded,
+    ledgerCoverage,
+    cryptoCoverage,
+    cryptoConfigured,
+    Map.unmodifiable(revision),
+  );
+
+  // Device counters are hashed by source and only used for causal ordering.
+  static Map<String, int> ledgerVersion(
+    ReplicatedDocument assets,
+    ReplicatedDocument stocks,
+  ) {
+    final result = <String, int>{};
+    for (final (kind, document) in [('asset', assets), ('stock', stocks)]) {
+      for (final versions in document.records.values) {
+        for (final version in versions) {
+          for (final counter in version.clock.entries) {
+            final key = storageFingerprint([kind, counter.key]);
+            result[key] = math.max(result[key] ?? 0, counter.value);
+          }
+        }
+      }
+    }
+    return result;
+  }
+
+  bool followsLedger(PortfolioDay prior) {
+    final a = ledgerRevision;
+    final b = prior.ledgerRevision;
+    if (a == null || b == null || !captured.isAfter(prior.captured)) {
+      return false;
+    }
+    return RecordVersion(a, null).dominates(RecordVersion(b, null));
+  }
+
+  String get contentKey => storageFingerprint(
+    toJson()
+      ..remove('captured')
+      ..remove('ledgerRevision'),
+  );
   bool get valid =>
       rates['USD'] == 1 &&
       rates.entries.every(
@@ -205,6 +310,23 @@ class PortfolioDay {
     final yesterday = _day(DateTime(date.year, date.month, date.day - 1));
     final prior = history.where((d) => d.day == yesterday).firstOrNull;
     if (prior == null || prior.legacy != null || legacy != null) return null;
+    if (includeCrypto) {
+      final hasCrypto = amounts.keys.any((key) => key.kind == 'crypto');
+      final priorHasCrypto = prior.amounts.keys.any(
+        (key) => key.kind == 'crypto',
+      );
+      // Legacy records without a crypto amount cannot establish its coverage.
+      final includesCrypto = cryptoIncluded ?? hasCrypto;
+      final priorIncludesCrypto = prior.cryptoIncluded ?? priorHasCrypto;
+      if ((hasCrypto || priorHasCrypto) &&
+          (!includesCrypto ||
+              !priorIncludesCrypto ||
+              (cryptoCoverage != null &&
+                  prior.cryptoCoverage != null &&
+                  cryptoCoverage != prior.cryptoCoverage))) {
+        return null;
+      }
+    }
     final before = prior.total(currency, includeCrypto: includeCrypto);
     final after = total(currency, includeCrypto: includeCrypto);
     if (before == null || after == null || !(after - before).isFinite) {
@@ -252,6 +374,11 @@ class PortfolioDay {
       if (fetched != null) 'fetched': fetched!.toIso8601String(),
       if (source != null) 'source': source!.toIso8601String(),
       'rates': rates,
+      if (cryptoIncluded != null) 'cryptoIncluded': cryptoIncluded,
+      if (ledgerCoverage != null) 'ledgerCoverage': ledgerCoverage,
+      if (cryptoCoverage != null) 'cryptoCoverage': cryptoCoverage,
+      if (cryptoConfigured != null) 'cryptoConfigured': cryptoConfigured,
+      if (ledgerRevision != null) 'ledgerRevision': ledgerRevision,
       'amounts': [
         for (final e in amounts.entries)
           {
@@ -303,7 +430,40 @@ class PortfolioDay {
       return DateTime.parse(value);
     }
 
-    if (raw['amounts'] is! List) throw invalid;
+    String? parseCoverage(String key) {
+      if (!raw.containsKey(key)) return null;
+      final value = raw[key];
+      if (value is! String || !RegExp(r'^[0-9a-f]{64}$').hasMatch(value)) {
+        throw invalid;
+      }
+      return value;
+    }
+
+    final rawRevision = raw['ledgerRevision'];
+    Map<String, int>? ledgerRevision;
+    if (raw.containsKey('ledgerRevision')) {
+      if (rawRevision is! Map) throw invalid;
+      ledgerRevision = {};
+      for (final entry in rawRevision.entries) {
+        final key = entry.key;
+        final value = entry.value;
+        if (key is! String ||
+            !RegExp(r'^[0-9a-f]{64}$').hasMatch(key) ||
+            value is! int ||
+            value <= 0) {
+          throw invalid;
+        }
+        ledgerRevision[key] = value;
+      }
+    }
+    final configured = raw['cryptoConfigured'];
+    final cryptoIncluded = raw['cryptoIncluded'];
+    if ((raw.containsKey('cryptoIncluded') && cryptoIncluded is! bool) ||
+        (raw.containsKey('cryptoConfigured') &&
+            (configured is! bool || cryptoIncluded != true)) ||
+        raw['amounts'] is! List) {
+      throw invalid;
+    }
     final amounts = <AssetBucket, double>{};
     for (final v in raw['amounts'] as List) {
       if (v is! Map ||
@@ -320,7 +480,10 @@ class PortfolioDay {
       ].contains(kind)) {
         throw invalid;
       }
-      if (kind == 'crypto' && v['currency'] != 'USD') throw invalid;
+      if (kind == 'crypto' &&
+          (v['currency'] != 'USD' || cryptoIncluded == false)) {
+        throw invalid;
+      }
       if (kind != 'stock' && (v['market'] != null || v['account'] != null)) {
         throw invalid;
       }
@@ -355,8 +518,17 @@ class PortfolioDay {
       raw['source'] == null ? null : time(raw['source']),
       numbers(raw['rates']),
       Map.unmodifiable(amounts),
+      null,
+      cryptoIncluded as bool?,
+      parseCoverage('ledgerCoverage'),
+      parseCoverage('cryptoCoverage'),
+      configured as bool?,
+      ledgerRevision == null ? null : Map.unmodifiable(ledgerRevision),
     );
-    if (!result.valid) throw invalid;
+    if (!result.valid ||
+        (result.cryptoCoverage != null && result.cryptoIncluded != true)) {
+      throw invalid;
+    }
     return result;
   }
 
@@ -473,49 +645,147 @@ class AssetHistory {
     return rows;
   }
 
-  static List<PortfolioDay> _days(Map<String, Object?> data) {
-    final byDay = <String, PortfolioDay>{};
+  static bool _compatible(
+    PortfolioDay left,
+    PortfolioDay right, {
+    bool compareCrypto = true,
+  }) =>
+      (left.ledgerCoverage == null ||
+          right.ledgerCoverage == null ||
+          left.ledgerCoverage == right.ledgerCoverage ||
+          right.followsLedger(left)) &&
+      (!compareCrypto ||
+          left.cryptoCoverage == null ||
+          right.cryptoCoverage == null ||
+          left.cryptoCoverage == right.cryptoCoverage);
+
+  static List<PortfolioDay> _days(
+    Map<String, Object?> data, {
+    bool includeCrypto = true,
+  }) {
+    final byDay = <String, List<PortfolioDay>>{};
     for (final key in data.keys.toList()..sort()) {
       final item = PortfolioDay.fromJson(data[key]);
-      final old = byDay[item.day];
-      if (old?.legacy != null && item.legacy != null) {
-        byDay[item.day] = PortfolioDay.fromJson({
-          'day': item.day,
-          'totals': {...old!.legacy!, ...item.legacy!},
-        });
-      } else if (old == null ||
-          old.legacy != null ||
-          item.legacy == null && !item.captured.isBefore(old.captured)) {
-        byDay[item.day] = item;
-      }
+      byDay.putIfAbsent(item.day, () => []).add(item);
     }
-    return byDay.values.toList();
+    return [for (final day in byDay.values) _selectDay(day, includeCrypto)];
   }
 
-  Future<List<PortfolioDay>> read() async =>
-      _days((await store.read()).visible);
+  static PortfolioDay _selectDay(List<PortfolioDay> day, bool includeCrypto) {
+    final complete = day.where((row) => row.legacy == null).toList()
+      ..sort((a, b) => a.captured.compareTo(b.captured));
+    if (complete.isEmpty) {
+      return PortfolioDay.fromJson({
+        'day': day.first.day,
+        'totals': {for (final row in day) ...row.legacy!},
+      });
+    }
+    final preferred = complete
+        .where((row) => includeCrypto && row.cryptoIncluded == true)
+        .toList();
+    final candidates = preferred.isEmpty ? complete : preferred;
+    // A Pro installation with no credentials cannot displace a verified account.
+    final configured = candidates.where((row) => row.hasConfiguredCrypto);
+    final scoped = includeCrypto && configured.isNotEmpty
+        ? configured.toList()
+        : candidates;
+    var best = scoped.firstWhere(
+      (row) => row.ledgerCoverage != null,
+      orElse: () => scoped.first,
+    );
+    for (final row in scoped) {
+      if (row.captured.isBefore(best.captured) ||
+          (best.ledgerCoverage != null && row.ledgerCoverage == null) ||
+          (includeCrypto &&
+              best.cryptoCoverage != null &&
+              row.cryptoCoverage == null)) {
+        continue;
+      }
+      if (_compatible(best, row, compareCrypto: includeCrypto)) best = row;
+    }
+    return best;
+  }
+
+  Future<List<PortfolioDay>> read({bool includeCrypto = true}) async =>
+      _days((await store.read()).visible, includeCrypto: includeCrypto);
 
   Future<List<PortfolioDay>> observe(
     PortfolioDay observation, {
     bool Function()? isCurrent,
-  }) => StorageTransaction.guard(directory, () async {
+    DateTime? startedAt,
+  }) async {
+    final (_, days) = await _write(observation, isCurrent, startedAt);
+    return days;
+  }
+
+  Future<SampleWriteResult> recordSample(
+    PortfolioDay observation, {
+    bool Function()? isCurrent,
+    DateTime? startedAt,
+  }) async {
+    try {
+      final (result, _) = await _write(observation, isCurrent, startedAt);
+      return result;
+    } catch (error) {
+      return SampleWriteResult.failed;
+    }
+  }
+
+  Future<(SampleWriteResult, List<PortfolioDay>)> _write(
+    PortfolioDay observation,
+    bool Function()? isCurrent,
+    DateTime? startedAt,
+  ) => StorageTransaction.guard(directory, () async {
     final state = await store.read();
-    final key = '${observation.day}/${await store.writerSlot()}';
-    if (isCurrent?.call() == false) return _days(state.visible);
+    final writer = await store.writerSlot();
+    final scope = observation.cryptoIncluded;
+    final slot = scope == null ? writer : storageFingerprint([writer, scope]);
+    final key = '${observation.day}/$slot';
+    if (isCurrent?.call() == false) {
+      return (SampleWriteResult.skippedIncomplete, _days(state.visible));
+    }
     final json = observation.toJson();
     if (state.visible[key] case final Map old) {
       final previous = PortfolioDay.fromJson(old);
-      if (previous.captured.isAfter(observation.captured) ||
-          storageFingerprint({...old}..remove('captured')) ==
-              storageFingerprint({...json}..remove('captured'))) {
-        return _days(state.visible);
+      if (previous.contentKey == observation.contentKey) {
+        return (SampleWriteResult.deduplicated, _days(state.visible));
+      }
+      if (previous.captured.isAfter(startedAt ?? observation.captured)) {
+        return (SampleWriteResult.skippedIncomplete, _days(state.visible));
+      }
+    } else if (observation.ledgerCoverage != null) {
+      final relevant =
+          [
+                for (final entry in state.visible.entries)
+                  if (entry.key.startsWith('${observation.day}/'))
+                    PortfolioDay.fromJson(entry.value),
+              ]
+              .where(
+                (row) =>
+                    row.ledgerCoverage != null &&
+                    (scope != true || row.cryptoIncluded == true),
+              )
+              .toList();
+      if (relevant.isNotEmpty) {
+        final previous = _selectDay(relevant, scope == true);
+        if (!_compatible(previous, observation) &&
+            !(scope == true &&
+                !previous.hasConfiguredCrypto &&
+                observation.hasConfiguredCrypto &&
+                (previous.ledgerCoverage == observation.ledgerCoverage ||
+                    observation.followsLedger(previous)))) {
+          return (SampleWriteResult.skippedIncomplete, _days(state.visible));
+        }
+        if (previous.contentKey == observation.contentKey) {
+          return (SampleWriteResult.deduplicated, _days(state.visible));
+        }
       }
     }
     final updated = await store.update(
       (current) => {...current, key: json},
       baseRevision: state.revision,
     );
-    return _days(updated.visible);
+    return (SampleWriteResult.written, _days(updated.visible));
   });
 
   Future<void> restore(List<PortfolioDay> days) =>

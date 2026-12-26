@@ -921,6 +921,8 @@ class CryptoPageState extends State<CryptoPage>
           context,
           cryptoError(widget.store.errors.values.first),
         );
+      } else if (widget.store.incomplete) {
+        CenterToast.warning(context, L10n.t('analysisUnavailable'));
       } else {
         CenterToast.success(context, L10n.t('operationCompleted'));
       }

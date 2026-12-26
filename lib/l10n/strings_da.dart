@@ -306,7 +306,7 @@ const Map<String, String> stringsDa = {
   "dataSourceAuthorTencent": "Tencent",
   "assetTotalAssets": "Samlede aktiver",
   "assetTodayProfit": "Dagens gevinst/tab",
-  "assetTodayProfitHelp": "Dagens resultat er resultatet af aktier, der stadig ejes, uden akkumulerede bogføringsforskelle fra beholdningskorrektioner, minus handelsdagens basis kl. 9 Eastern Time. Basis bruger samme beregning og følger amerikansk sommertid.",
+  "assetTodayProfitHelp": "Akkumulerede bogføringsforskelle fra beholdningskorrektioner er udeladt.",
   "assetTotalCost": "Markedsværdi",
   "profitWithDividends": "Med udbytte",
   "profitWithoutDividends": "Uden udbytte",
@@ -451,7 +451,7 @@ const Map<String, String> stringsDa = {
   "recordsEmptyDivHint":
       "Åbn et aktiekort, og vælg {action} for at tilføje udbytte",
   "profitResetToday": "Nulstil dagens graf",
-  "profitResetTodayHint": "Slet dagens punkter, og start dagens resultat fra nul med den aktuelle værdi som udgangspunkt. Tidligere dage og handler bevares. Ændringen synkroniseres.",
+  "profitResetTodayHint": "Ryd dagens grafpunkter og behold fulde værdiansættelser til sammenligning i morgen. Ændringen synkroniseres.",
   "profitSelectPointHint":
       "Tryk eller træk på diagrammet for at vælge et punkt, der skal slettes",
   "profitRemovePoint": "Slet det valgte punkt",
@@ -488,6 +488,7 @@ const Map<String, String> stringsDa = {
   "resultAddStockSuccess": "Tilføjet",
   "profitExpand": "Udvid",
   "profitCollapse": "Kollaps",
+  "profitCloseBackfilled": "Efterberegnet ved lukning",
   "profitChartTitle": "Overskudsdiagram for investeringer",
   "profitRangeToday": "I dag",
   "profitRange7d": "7D",
@@ -699,7 +700,7 @@ const Map<String, String> stringsDa = {
   "cryptoNoTime": "Ikke synkroniseret endnu",
   "cryptoUpdated": "Opdateret {time}",
   "cryptoIncomplete": "Ufuldstændig værdiansættelse",
-  "cryptoRefreshHint": "Opdateres hvert 5. minut, mens appen er i forgrunden. Træk ned for at opdatere med det samme. Aktivdata opbevares kun for den aktuelle session og gemmes ikke på denne enhed.",
+  "cryptoRefreshHint": "Opdateres hvert {minutes}. minut, mens appen er i forgrunden. Træk ned for at opdatere med det samme. Aktivdata opbevares kun for den aktuelle session og gemmes ikke på denne enhed.",
   "cryptoUnknown": "Ikke værdsat",
   "cryptoAvailable": "Tilgængelig saldo",
   "cryptoFrozen": "Låst saldo",
@@ -978,10 +979,12 @@ const Map<String, String> stringsDa = {
 
   // 收入日历与股票分析。
   "dashboardHeat": "Varmekort over beholdninger",
-  "dashboardDailyHelp": "Dagen starter ved midnat i enhedens lokale tidszone. Ændringen siden gårsdagens sidste fulde værdiansættelse omfatter ind- og udbetalinger samt valutakursændringer. For aktiers gevinst og tab starter dagen kl. 9 amerikansk østkysttid.",
+  "dailyComparisonTimeHelp": "Dagen følger enhedens lokale dato og skifter ved midnat. Gårsdagens sidste fulde måling bruges som reference. Ændringen vises, når der findes en fuld måling fra i går.",
+  "dashboardDailyHelp": "Ind- og udbetalinger samt valutakursændringer er medregnet. Grafen over de samlede aktiver gemmer den sidste fulde værdiansættelse for hver dag.",
   "dashboardDaily": "Dagens ændring",
   "dashboardDailyPercent": "Ændring i %",
   "dashboardDailyFx": "Valutakurseffekt",
+  "profitChartSourceHelp": "Nye dagspunkter beregnes særskilt med hvert markeds lukkekurser. Tidligere historik bevares.",
   "profitChartRateHelp": "Gevinst- og tabskurven bruger dagens registrerede valutakurs. For i dag og dage uden en gemt kurs bruges den senest tilgængelige kurs.",
   "profitTrendHint": "Tendensen vises efter to målinger",
   "dashboardHistory": "Tendensen vises efter to dages data",

@@ -56,7 +56,8 @@ Android 内测需额外验证 `store` 包不能获得测试 Pro、`internal` 的
 | 并发交易与转存 | 两台离线设备卖出引起股数不足、原记录保留、选择后的复合校验和不复现；同一期自动转存只有一条活动 | `test/services/sync_business_safety_test.dart`；真实两设备另验 |
 | 账号切换 | 切换后不上传、不读入、保留本机；明确确认才合并，深浅主题/小屏大字 | `test/services/sync_account_boundary_test.dart`、`test/sync_account_recovery_ui_test.dart`、`ios/RunnerTests/RunnerTests.swift`；原生注入令牌与容器模拟不替代实际 Apple 账号切换 |
 | 整包导入事务 | 后段失败回滚所有数据组及原备份、SIGKILL 后读取前恢复、与设置和资产保存并发无死锁 | `test/services/storage_transaction_test.dart`、`test/services/backup_import_transaction_test.dart`、`test/support/import_crash_worker.dart` |
-| 盈亏历史同步 | 每日/日内与交易日基线、时区身份、未见远端新增保护、损坏与旧镜像、首次下载中不迁空 | `test/services/reliable_profit_store_test.dart`、`test/services/profit_history_test.dart`、`test/services/profit_migration_pending_test.dart` |
+| 盈亏历史同步和补算 | 本地午夜换日、跨设备日内估值、重置后保留卡片金额、收盘价和汇率回退、缺数跳过、旧日线优先、便携备份与本机回滚 | `test/services/reliable_profit_store_test.dart`、`test/services/profit_history_test.dart`、`test/services/stock_close_backfill_test.dart`、`test/services/profit_migration_pending_test.dart`、`test/profit_correction_flow_test.dart` |
+| 总资产曲线与今日涨跌 | UTC 时刻按本地日期归组、完整估值去重、缺数据保留旧曲线、跨设备估值范围、Pro／数字币分组以及空状态帮助 | `test/services/asset_history_test.dart`、`test/services/position_adjustment_background_test.dart`、`test/dashboard_test.dart` |
 | 同步状态与冲突处理 | 开关隐藏入口、手动时间持久化与本地化、成功/失败/下载中、恢复失败保留、成功移除、旧副本不复现、新并发再显示及历史归档 | `test/services/sync_request_history_test.dart`、`test/settings_sync_visibility_test.dart`、`test/sync_request_time_layout_test.dart`、`test/services/resolved_conflict_test.dart`、`test/sync_recovery_page_test.dart` |
 | Pro 与购买 | 免费额度、老用户、订阅/买断、取消/待批准、恢复、到期/退款、跨设备 | `test/services/pro_service_test.dart`、`test/services/pro_purchase_test.dart`、`test/pro_limits_widget_test.dart`、`ios/RunnerTests/`；另做 StoreKit/沙盒及生产凭据验证 |
 | 隐私与应用锁 | 隐藏金额、Face ID/Touch ID、后台预览、共享快照脱敏和恢复 | `test/privacy_widget_test.dart`、`test/widget_snapshot_service_test.dart`、`ios/RunnerTests/RunnerTests.swift`；另做真机验证 |

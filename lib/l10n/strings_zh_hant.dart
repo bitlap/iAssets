@@ -300,8 +300,7 @@ const Map<String, String> stringsZhHant = {
   // 股票顶部汇总卡片文案
   'assetTotalAssets': '總資產',
   'assetTodayProfit': '今日盈虧',
-  'assetTodayProfitHelp':
-      "今日損益＝扣除累計校正帳面差額後的持倉損益－美東時間9:00交易日基準。基準依相同口徑儲存，日界隨美國夏令時間調整。",
+  'assetTodayProfitHelp': "扣除累計持倉調整產生的帳面差額。",
   'assetTotalCost': '持倉市值',
   "profitWithDividends": "包含股息",
   "profitWithoutDividends": "不包含股息",
@@ -464,8 +463,7 @@ const Map<String, String> stringsZhHant = {
   'recordsEmptyDiv': '尚無派息記錄',
   'recordsEmptyDivHint': '展開股票卡片，點按「{action}」',
   "profitResetToday": "重設今日曲線",
-  "profitResetTodayHint":
-      "清除今日所有資料點，以目前數值為起點，今日盈虧從零開始。保留過往曲線和交易紀錄。此操作會同步至其他已開啟同步的裝置。",
+  "profitResetTodayHint": "清除今天的曲線點，保留完整估值供次日比較。這項操作會同步到其他裝置。",
   "profitSelectPointHint": "點一下或拖曳曲線，選取要刪除的資料",
   "profitRemovePoint": "刪除所選資料",
   "profitRemovePointHint": "只刪除該時間的資料，保留今日起點和其他紀錄。此操作會隨資料同步。",
@@ -504,6 +502,7 @@ const Map<String, String> stringsZhHant = {
   // 收益曲线
   'profitExpand': '展開',
   'profitCollapse': '收起',
+  'profitCloseBackfilled': '收盤補算',
   'profitChartTitle': '盈虧曲線',
   'profitRangeToday': '今天',
   'profitRange7d': '7天',
@@ -720,7 +719,7 @@ const Map<String, String> stringsZhHant = {
   "cryptoUpdated": "更新於 {time}",
   "cryptoIncomplete": "估值不完整",
   "cryptoRefreshHint":
-      "App 在前景時每 5 分鐘自動重新整理，也可下拉立即重新整理。資產資料僅用於目前工作階段顯示，不儲存於本機。",
+      "App 在前景時每 {minutes} 分鐘自動重新整理，也可下拉立即重新整理。資產資料僅用於目前工作階段顯示，不儲存於本機。",
   "cryptoUnknown": "未估值",
   "cryptoAvailable": "可用數量",
   "cryptoFrozen": "凍結數量",
@@ -983,11 +982,12 @@ const Map<String, String> stringsZhHant = {
 
   // 收入日历与股票分析。
   "dashboardHeat": "持倉熱力圖",
-  "dashboardDailyHelp":
-      "依裝置本地日期統計，午夜換日。與昨天最後一次完整估值相比，包含資金進出和匯率變化。股票頁的今日損益以美東時間 09:00 換日。",
+  "dailyComparisonTimeHelp": "按裝置本地日期統計，午夜換日。以昨天最後一次完整取樣為基準。昨天缺少完整取樣時，暫不顯示變化。",
+  "dashboardDailyHelp": "包含資金進出和匯率變化。總資產曲線每天保留最後一次完整估值。",
   "dashboardDaily": "今日漲跌",
   "dashboardDailyPercent": "漲跌幅",
   "dashboardDailyFx": "匯率漲跌",
+  "profitChartSourceHelp": "新日線按各市場收盤價獨立計算，保留既有歷史記錄。",
   "profitChartRateHelp": "損益曲線優先使用記錄當天的匯率。當日或缺少歷史匯率時，按目前可用的匯率換算。",
   "profitTrendHint": "有兩筆記錄後顯示趨勢",
   "dashboardHistory": "記錄滿兩天後顯示趨勢",

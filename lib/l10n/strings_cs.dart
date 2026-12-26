@@ -306,7 +306,7 @@ const Map<String, String> stringsCs = {
   "dataSourceAuthorTencent": "Tencent",
   "assetTotalAssets": "Celková aktiva",
   "assetTodayProfit": "Dnešní zisk/ztráta",
-  "assetTodayProfitHelp": "Dnešní výsledek je výsledek držených akcií bez kumulovaných účetních rozdílů z oprav pozic, snížený o základ obchodního dne v 9:00 východního času USA. Základ používá stejný výpočet a zohledňuje americký letní čas.",
+  "assetTodayProfitHelp": "Nezahrnuje kumulované účetní rozdíly z oprav pozic.",
   "assetTotalCost": "Tržní hodnota",
   "profitWithDividends": "S dividendami",
   "profitWithoutDividends": "Bez dividend",
@@ -450,7 +450,7 @@ const Map<String, String> stringsCs = {
   "recordsEmptyDivHint":
       "Otevřete kartu akcie a výběrem {action} přidejte dividendu",
   "profitResetToday": "Vynulovat dnešní graf",
-  "profitResetTodayHint": "Smažte dnešní body a začněte počítat dnešní výsledek od nuly podle aktuální hodnoty. Předchozí dny a obchody zůstanou zachovány. Změna se synchronizuje.",
+  "profitResetTodayHint": "Vymažte dnešní body grafu a zachovejte úplná ocenění pro zítřejší srovnání. Změna se synchronizuje.",
   "profitSelectPointHint":
       "Klepnutím nebo tažením v grafu vyberte bod, který chcete smazat",
   "profitRemovePoint": "Smazat vybraný bod",
@@ -487,6 +487,7 @@ const Map<String, String> stringsCs = {
   "resultAddStockSuccess": "Přidáno",
   "profitExpand": "Rozbalit",
   "profitCollapse": "kolaps",
+  "profitCloseBackfilled": "Dopočet při uzavření",
   "profitChartTitle": "Graf zisku z investic",
   "profitRangeToday": "dnes",
   "profitRange7d": "7D",
@@ -699,7 +700,7 @@ const Map<String, String> stringsCs = {
   "cryptoNoTime": "Dosud nesynchronizováno",
   "cryptoUpdated": "Aktualizováno {time}",
   "cryptoIncomplete": "Neúplné ocenění",
-  "cryptoRefreshHint": "Obnovuje se každých 5 minut, když je aplikace v popředí. Zatažením dolů okamžitě obnovíte. Data aktiv se uchovávají pouze pro aktuální relaci a neukládají se do tohoto zařízení.",
+  "cryptoRefreshHint": "Obnovuje se každých {minutes} minut, když je aplikace v popředí. Zatažením dolů okamžitě obnovíte. Data aktiv se uchovávají pouze pro aktuální relaci a neukládají se do tohoto zařízení.",
   "cryptoUnknown": "Není oceněn",
   "cryptoAvailable": "Disponibilní zůstatek",
   "cryptoFrozen": "Uzamčený zůstatek",
@@ -980,10 +981,12 @@ const Map<String, String> stringsCs = {
 
   // 收入日历与股票分析。
   "dashboardHeat": "Mapa pozic",
-  "dashboardDailyHelp": "Den začíná o půlnoci místního času zařízení. Změna oproti poslednímu úplnému ocenění ze včerejška zahrnuje příchozí a odchozí platby i změny kurzů. U zisku a ztráty z akcií den začíná v 9:00 východoamerického času.",
+  "dailyComparisonTimeHelp": "Den se řídí místním datem zařízení a mění se o půlnoci. Základem je poslední úplná včerejší hodnota. Změna se zobrazí, jakmile je k dispozici úplná včerejší hodnota.",
+  "dashboardDailyHelp": "Zahrnuje příchozí a odchozí platby i změny měnových kurzů. Graf celkových aktiv uchovává poslední úplné ocenění každého dne.",
   "dashboardDaily": "Denní změna",
   "dashboardDailyPercent": "Změna v %",
   "dashboardDailyFx": "Vliv kurzu",
+  "profitChartSourceHelp": "Nové denní body se počítají samostatně ze závěrečných cen jednotlivých trhů. Historie zůstává.",
   "profitChartRateHelp": "Graf zisků a ztrát používá kurz zaznamenaný pro každý den. Pro dnešek a dny bez uloženého kurzu se použije poslední dostupný kurz.",
   "profitTrendHint": "Trend se zobrazí po dvou záznamech",
   "dashboardHistory": "Trend se zobrazí po dvou dnech záznamů",

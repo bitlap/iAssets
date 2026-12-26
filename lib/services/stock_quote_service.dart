@@ -19,6 +19,7 @@ class StockQuoteService {
 
   final Map<String, DateTime> _cacheTime = {};
   final Map<String, StockQuote> _cacheValue = {};
+  final Map<String, DateTime> _latestMarketTime = {};
   static const Duration _cacheTTL = Duration(
     minutes: AppConfig.quoteCacheTTLMin,
   );
@@ -26,10 +27,25 @@ class StockQuoteService {
   Future<Map<String, StockQuote?>> getStockQuotesBatch(
     List<StockSearchResult> stocks, {
     bool force = false,
+    bool forSampling = false,
     void Function(String secid)? onTimeout,
   }) async {
     final result = <String, StockQuote?>{};
     final needFetch = <StockSearchResult>[];
+    bool accept(String secid, StockQuote quote, DateTime requestedAt) {
+      final previous = _latestMarketTime[secid];
+      final time = quote.marketTime;
+      final eligible = quote.canSampleAt(DateTime.now());
+      if ((forSampling && !eligible) ||
+          (time != null && previous != null && time.isBefore(previous))) {
+        return false;
+      }
+      if (eligible && time != null) _latestMarketTime[secid] = time;
+      _setCache(secid, quote, requestedAt);
+      result[secid] = quote;
+      return true;
+    }
+
     final seenSecids = <String>{};
     final now = DateTime.now();
 
@@ -42,6 +58,8 @@ class StockQuoteService {
       if (!force &&
           cachedValue != null &&
           cachedTime != null &&
+          (!forSampling || cachedValue.canSampleAt(now)) &&
+          !now.isBefore(cachedTime) &&
           now.difference(cachedTime) < _cacheTTL) {
         result[stock.secid] = cachedValue;
       } else {
@@ -63,10 +81,7 @@ class StockQuoteService {
         stock,
         onTimeout: () => timedOut.add(stock.secid),
       );
-      if (quote != null) {
-        _setCache(stock.secid, quote, requestedAt);
-        result[stock.secid] = quote;
-      } else {
+      if (quote == null || !accept(stock.secid, quote, requestedAt)) {
         tencentFailed.add(stock);
       }
     }
@@ -80,8 +95,7 @@ class StockQuoteService {
     if (eastMoneyStocks.isNotEmpty) {
       final requestedAt = DateTime.now();
       await _eastMoney.fetchBatch(eastMoneyStocks, (secid, quote) {
-        _setCache(secid, quote, requestedAt);
-        result[secid] = quote;
+        accept(secid, quote, requestedAt);
       }, onTimeout: () => timedOut.addAll(eastMoneyStocks.map((s) => s.secid)));
     }
 
@@ -100,8 +114,7 @@ class StockQuoteService {
               onTimeout: () => timedOut.add(stock.secid),
             );
             if (quote != null) {
-              _setCache(stock.secid, quote, requestedAt);
-              result[stock.secid] = quote;
+              accept(stock.secid, quote, requestedAt);
             }
           }),
     );

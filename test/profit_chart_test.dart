@@ -16,7 +16,6 @@ import 'package:assets/widgets/common/profit_chart.dart';
 import 'support/core_fixtures.dart' show waitForTestCondition;
 
 class _ChartDemo extends DemoPortfolio {
-  bool hasCurrentSample = true;
   _ChartDemo() : super(DateTime(2026, 12, 22, 12), seed: 1);
   @override
   Future<List<ProfitSnapshot>> loadDailyProfitHistory({
@@ -29,7 +28,6 @@ class _ChartDemo extends DemoPortfolio {
       holdingProfit: 18,
       holdingDividends: 4,
     ),
-    if (hasCurrentSample) ProfitSnapshot(time: now, totalProfit: 19),
   ];
 }
 
@@ -59,11 +57,12 @@ void main() {
   });
 
   for (final wide in [false, true]) {
-    testWidgets('含息切换更新所有日线和末点，保留旧点及今日基线 wide=$wide', (tester) async {
+    testWidgets('含息切换只更新收盘日线，实时采样不进入长周期 wide=$wide', (tester) async {
       final demo = _ChartDemo();
       final series = (
         day: TradingDayUtil.tradingDayKey(demo.now),
         baseline: 2.0,
+        latest: null,
         points: [
           ProfitSnapshot(
             time: demo.now,
@@ -74,7 +73,6 @@ void main() {
         ],
       );
       Future<void> render(bool include, {bool fresh = true}) async {
-        demo.hasCurrentSample = fresh;
         await tester.pumpWidget(
           MaterialApp(
             home: Scaffold(
@@ -84,13 +82,13 @@ void main() {
                   wide: wide,
                   totalProfit: 23,
                   includeDividends: include,
-                  currentHoldingProfit: include ? 29 : 23,
                   targetCurrency: 'USD',
                   todaySeries: fresh
                       ? series
                       : (
                           day: series.day,
                           baseline: null,
+                          latest: null,
                           points: <ProfitSnapshot>[],
                         ),
                 ),
@@ -115,21 +113,34 @@ void main() {
       await tester.tap(find.byIcon(Icons.expand_more));
       await tester.pumpAndSettle();
       expect(values(), [3]);
+      await tester.tap(find.byKey(const ValueKey('profit-chart-help')));
+      await tester.pumpAndSettle();
+      expect(find.byIcon(Icons.show_chart_rounded), findsOneWidget);
+      expect(
+        find.textContaining(L10n.t('dailyComparisonTimeHelp')),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining(L10n.t('profitChartSourceHelp')),
+        findsOneWidget,
+      );
+      tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+      await tester.pumpAndSettle();
       for (final range in ChartPeriod.values.skip(1)) {
         await tester.tap(find.byKey(ValueKey('chart-period-${range.name}')));
         await tester.pumpAndSettle();
-        expect(values(), [8, 22, 29]);
+        expect(values(), [8, 22]);
         await render(false);
-        expect(values(), [8, 18, 23]);
+        expect(values(), [8, 18]);
         await render(true);
-        expect(values(), [8, 22, 29]);
+        expect(values(), [8, 22]);
       }
       await render(true, fresh: false);
       expect(values(), [8, 22]); // No new point from the cached header.
       await render(false, fresh: false);
       expect(values(), [8, 18]);
       await render(true);
-      expect(values(), [8, 22, 29]);
+      expect(values(), [8, 22]);
       await tester.tap(find.byKey(const ValueKey('chart-period-today')));
       await tester.pumpAndSettle();
       await render(false);
@@ -152,6 +163,7 @@ void main() {
                 todaySeries: (
                   day: TradingDayUtil.tradingDayKey(now),
                   baseline: 0.0,
+                  latest: null,
                   points: [
                     for (final (i, value) in values.indexed)
                       ProfitSnapshot(
@@ -219,6 +231,7 @@ void main() {
     final series = (
       day: TradingDayUtil.tradingDayKey(now),
       baseline: 3.0,
+      latest: null,
       points: [ProfitSnapshot(time: now, totalProfit: 4)],
     );
     final chart = find.byType(ProfitChartWidget);

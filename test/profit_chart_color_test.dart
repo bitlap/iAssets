@@ -30,17 +30,6 @@ void main() {
           final now = DateTime.now();
           final baseline = dailyProfit > 0 ? -100.0 : 100.0;
           await tester.runAsync(() async {
-            await IcloudStorage.saveTodayBaseline(
-              TradingDayUtil.tradingDayKey(now),
-              baseline,
-            );
-            await IcloudStorage.saveIntradayProfitHistory([
-              ProfitSnapshot(
-                time: now.subtract(const Duration(seconds: 1)),
-                totalProfit: baseline,
-              ),
-              ProfitSnapshot(time: now, totalProfit: baseline + dailyProfit),
-            ]);
             await IcloudStorage.saveDailyProfitHistory([
               for (final days in [800, 300, 140, 60])
                 ProfitSnapshot(
@@ -64,6 +53,21 @@ void main() {
                   body: ProfitChartWidget(
                     totalProfit: baseline + dailyProfit,
                     targetCurrency: 'USD',
+                    todaySeries: (
+                      day: TradingDayUtil.tradingDayKey(now),
+                      baseline: baseline,
+                      latest: null,
+                      points: [
+                        ProfitSnapshot(
+                          time: now.subtract(const Duration(seconds: 1)),
+                          totalProfit: baseline,
+                        ),
+                        ProfitSnapshot(
+                          time: now,
+                          totalProfit: baseline + dailyProfit,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),

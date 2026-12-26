@@ -148,7 +148,7 @@ void main() {
     }
   });
 
-  test('跨日前导出，恢复保留当日最后一次持仓金额，日内基线重新建立', () async {
+  test('普通备份保留收盘补录，不导出盘中点或基线', () async {
     for (final amount in [10.0, 15.0]) {
       await IcloudStorage.recordProfitIfNeeded(
         amount,
@@ -157,15 +157,24 @@ void main() {
         holdingDividends: 4,
       );
     }
+    await IcloudStorage.saveDailyProfitHistory([
+      ProfitSnapshot(
+        time: DateTime.utc(2026, 12, 22, 22),
+        totalProfit: 25,
+        holdingProfit: 30,
+        holdingDividends: 5,
+        closingRates: {'USD': 1},
+      ),
+    ]);
     final backup = await BackupService.exportAll();
     final history = backup['profitHistory'] as Map;
     expect(history['intraday'], isEmpty);
     expect(history['baselines'], isEmpty);
-    expect((history['daily'] as List).single['holdingProfit'], 20);
+    expect((history['daily'] as List).single['holdingProfit'], 30);
     expect(await BackupService.importAll(backup, throwOnError: true), isTrue);
     expect((await IcloudStorage.loadTodayProfit()).baseline, isNull);
     final restored = await StockDataManager.loadDailyProfitHistory();
-    expect(restored.single.holdingAmount(true), 24);
+    expect(restored.single.holdingAmount(true), 35);
     await IcloudStorage.recordProfitIfNeeded(
       16,
       'USD',
@@ -176,7 +185,7 @@ void main() {
       (await StockDataManager.loadDailyProfitHistory()).single.holdingAmount(
         true,
       ),
-      25,
+      35,
     );
   });
 
