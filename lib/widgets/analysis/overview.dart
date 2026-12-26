@@ -650,7 +650,7 @@ class _DashboardState extends State<_Dashboard>
     showPositiveSign: true,
   );
 
-  void showDailyChange(DailyAssetChange? change) {
+  void showDailyChange(DailyAssetChange? change, PortfolioDay? today) {
     (String, Color) display(double? value, {bool percentage = false}) {
       if (value == null || !value.isFinite) {
         return ('—', AppColors.textSecondary);
@@ -666,6 +666,7 @@ class _DashboardState extends State<_Dashboard>
     final total = display(change?.total);
     final rate = display(change?.percent, percentage: true);
     final fx = display(change?.exchangeRateChange);
+    final assets = today == null ? null : value(today);
     final rows = change?.amounts.entries.toList() ?? [];
     rows.sort((a, b) => b.value.abs().compareTo(a.value.abs()));
     showAppBottomSheet<void>(
@@ -674,15 +675,31 @@ class _DashboardState extends State<_Dashboard>
         valueListenable: PrivacyService.instance.hideAmounts,
         builder: (context, hidden, _) => DetailListSheet(
           title: t('dashboardDaily'),
+          headerGap: 0,
           header: hidden || change == null
               ? null
-              : HoldingSummaryRow(
-                  first: (t('activityChange'), total.$1),
-                  middle: (t('dashboardDailyPercent'), rate.$1),
-                  last: (t('dashboardDailyFx'), fx.$1),
-                  firstValueColor: total.$2,
-                  middleValueColor: rate.$2,
-                  lastValueColor: fx.$2,
+              : Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    HoldingSummaryRow(
+                      first: (t('activityChange'), total.$1),
+                      last: (t('dashboardDailyPercent'), rate.$1),
+                      firstValueColor: total.$2,
+                      lastValueColor: rate.$2,
+                    ),
+                    const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 4),
+                      child: HoldingSummaryDivider(),
+                    ),
+                    HoldingSummaryRow(
+                      first: (t('dashboardDailyFx'), fx.$1),
+                      last: (
+                        t('assetTotalAssets'),
+                        assets == null ? '—' : money(assets),
+                      ),
+                      firstValueColor: fx.$2,
+                    ),
+                  ],
                 ),
           note: L10n.dailyComparisonHelp('dashboardDailyHelp'),
           numberNotes: true,
@@ -785,7 +802,7 @@ class _DashboardState extends State<_Dashboard>
           sign(change?.total ?? 0),
           change == null && (sampling || historyLoading)
               ? null
-              : () => showDailyChange(change),
+              : () => showDailyChange(change, today),
           loading: !hide && change == null && (sampling || historyLoading),
         ),
         const SizedBox(width: 10),
@@ -810,6 +827,7 @@ class _DashboardState extends State<_Dashboard>
     Color color, {
     VoidCallback? onTap,
     bool muted = false,
+    bool percentage = false,
   }) => InkWell(
     onTap: onTap,
     child: Padding(
@@ -819,14 +837,17 @@ class _DashboardState extends State<_Dashboard>
           Icon(Icons.circle, size: 9, color: color),
           const SizedBox(width: 7),
           Expanded(
+            flex: percentage ? 62 : 1,
             child: Text(
               label,
-              maxLines: 1,
+              maxLines: percentage ? 2 : 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(fontSize: 13),
             ),
           ),
+          if (percentage) const SizedBox(width: 4),
           Expanded(
+            flex: percentage ? 38 : 1,
             child: amount(
               text,
               size: 13,
@@ -1023,6 +1044,7 @@ class _DashboardState extends State<_Dashboard>
                       e.key,
                       CurrencyUtil.formatRatio(e.value, sum),
                       palette[i],
+                      percentage: true,
                       onTap: () {
                         if (i == 5) {
                           showAppBottomSheet<void>(

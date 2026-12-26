@@ -1,5 +1,5 @@
-• Check symbols and markets in annual results. Expand a stock to see account icons and P&L.
-• Fill gaps in P&L history. Check that missing exchange rates use the latest available rate. Review the numbered notes in Analysis.
+• Change the P&L date range. Check progress and why days were skipped.
+• In Annual summary, expand a stock to check P&L and trade counts by account and compare with last year.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

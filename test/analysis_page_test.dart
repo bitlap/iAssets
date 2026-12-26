@@ -584,7 +584,14 @@ void main() {
     await tester.tap(close);
     await tester.pumpAndSettle();
     expect(find.byType(AppFormSheet), findsOneWidget);
-    expect(find.text(L10n.t('analysisDetails')), findsNothing);
+    // 折叠后背景列表也可能显示「派息详情」，这里只检查待核对弹窗。
+    expect(
+      find.descendant(
+        of: sheet,
+        matching: find.text(L10n.t('analysisDetails')),
+      ),
+      findsNothing,
+    );
     expect(
       find.text(L10n.t('incomeReviewTitle')).hitTestable(),
       findsOneWidget,
@@ -611,6 +618,7 @@ void main() {
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = Size(width, 850);
       addTearDown(tester.view.reset);
+      L10n.applyLanguage('zh');
       final a = stock(custom: true).openIn('IBKR');
       final b = stock(custom: true).openIn('CMB');
       await tester.pumpWidget(
@@ -624,6 +632,11 @@ void main() {
                     date: DateTime(2026, 3),
                     through: DateTime(2026, 3, 17),
                     amount: 80.0,
+                    priorAccounts: [(stock: a, amount: 40.0)],
+                    trades: {
+                      (a.securityKey, 'IBKR'): 2,
+                      (b.securityKey, 'CMB'): 1,
+                    },
                     accounts: [
                       (stock: a, amount: 100.0),
                       (stock: b, amount: -20.0),
@@ -638,6 +651,11 @@ void main() {
       final button = find.byKey(
         ValueKey('stock-income-toggle-${a.securityKey}'),
       );
+      expect(find.text('盈亏占比'), findsOneWidget);
+      expect(find.text('100.0%'), findsOneWidget);
+      expect(find.text('交易 3 笔'), findsOneWidget);
+      expect(find.text('同比 +100.00%'), findsOneWidget);
+      expect(find.text('上年同期'), findsNothing);
       expect(button, findsOneWidget);
       expect(
         find.text('${a.symbol} · ${MarketUtil.marketLabel(a.marketType)}'),
@@ -647,6 +665,10 @@ void main() {
       expect(find.text(accountName('IBKR')), findsNothing);
       await tester.tap(button);
       await tester.pumpAndSettle();
+      expect(find.text('上年同期'), findsOneWidget);
+      expect(find.textContaining('40.00'), findsOneWidget);
+      expect(find.text('交易 2 笔'), findsOneWidget);
+      expect(find.text('交易 1 笔'), findsOneWidget);
       expect(find.text(accountName('IBKR')), findsOneWidget);
       expect(find.byType(TradingAccountLabel), findsNWidgets(2));
       expect(
@@ -656,8 +678,17 @@ void main() {
         unorderedEquals(['IBKR', 'CMB']),
       );
       expect(find.text(accountName('CMB')), findsOneWidget);
-      expect(find.textContaining('100.00'), findsOneWidget);
-      expect(find.textContaining('20.00'), findsOneWidget);
+      expect(find.text(r'+$100.00'), findsOneWidget);
+      expect(find.text(r'-$20.00'), findsOneWidget);
+      final hide = PrivacyService.instance.hideAmounts;
+      addTearDown(() => hide.value = false);
+      hide.value = true;
+      await tester.pumpAndSettle();
+      expect(find.textContaining('%'), findsNothing);
+      expect(find.textContaining(r'$'), findsNothing);
+      expect(find.byType(LinearProgressIndicator), findsNothing);
+      hide.value = false;
+      await tester.pumpAndSettle();
       await tester.tap(button);
       await tester.pumpAndSettle();
       expect(find.text(accountName('CMB')), findsNothing);
@@ -1328,7 +1359,7 @@ void main() {
     final top = tester.getTopLeft(label).dy;
     await tester.tap(toggle);
     await tester.pumpAndSettle();
-    expect(tester.getTopLeft(label).dy, lessThan(top - 100));
+    expect(tester.getTopLeft(label).dy, greaterThan(top + 100));
     expect(find.text(DateTime.now().day.toString()), findsOneWidget);
     await tester.tap(toggle);
     await tester.pumpAndSettle();

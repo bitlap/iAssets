@@ -1,23 +1,19 @@
 iAssets: Vermogen & dividend
 
-Vermogensprognose · Pro
-Schat uw vermogen voor 3 maanden tot 5 jaar op basis van uw historie zonder extra invoer. Kies uit tien modellen, vergelijk er maximaal vijf tegelijk en toets fouten aan eerdere saldi. Alleen schattingen. Eerdere resultaten bieden geen garantie voor de toekomst.
-
-Hoeveel dividend en rente verwacht je deze maand? Bekijk aandelen, fondsen, contant geld en deposito’s in je eigen valuta.
-
-Tik of sleep op de overzichtsgrafiek om de totale waarde van je bezittingen per datum te zien. Bij een andere valuta gelden de opgeslagen dagkoersen.
+Aandelen, fondsen, crypto en deposito’s in één valuta. Vergelijk rekeningen en volg dividend en rente. Crypto is alleen te bekijken met Pro.
 
 Aandelen, fondsen en ETF’s
 • Zoek aandelen, fondsen en ETF’s op verschillende markten. Leg aan- en verkopen vast, bekijk winst en verlies apart van nettodividend en volg aandelensplitsingen en samenvoegingen. Ook na verkoop kun je je transacties en dividend terugzien. Houd hetzelfde aandeel bij op verschillende rekeningen en vergelijk kosten en dividend per rekening.
 
-Inkomstenkalender
-• Vergelijk verwacht dividend en depositorente met de bedragen die je zelf als ontvangen boekt. Bekijk je maandgemiddelde en vergelijk dezelfde periode in verschillende jaren. De jaarstatistieken tonen per aandeel het aandeel in de inkomsten, veranderingen ten opzichte van vorig jaar en totalen per rekening; de dividendhistorie toont elke ontvangst. Bekijk maandinkomsten en vergelijk met de vorige maand en hetzelfde tijdvak vorig jaar.
+Vermogen in meerdere valuta’s
+• Deel geld, deposito’s en beleggingen in eigen categorieën in. Stel herinneringen in voor vervaldata en bereken wat een koerswijziging van een valuta voor je totale vermogen betekent. Leg saldotoenames, saldoafnames en overboekingen tussen vermogensrekeningen in dezelfde valuta vast. Bekijk ze in de wijzigingsgeschiedenis.
+Tik of sleep op de overzichtsgrafiek om de totale waarde van je bezittingen per datum te zien. Bij een andere valuta gelden de opgeslagen dagkoersen.
 
 Crypto · Pro
 • Bekijk Binance-spot-, futures- en lead-traderbezittingen via API-toegang met alleen leesrechten.
 
-Vermogen in meerdere valuta’s
-• Deel geld, deposito’s en beleggingen in eigen categorieën in. Stel herinneringen in voor vervaldata en bereken wat een koerswijziging van een valuta voor je totale vermogen betekent. Leg saldotoenames, saldoafnames en overboekingen tussen vermogensrekeningen in dezelfde valuta vast. Bekijk ze in de wijzigingsgeschiedenis.
+Inkomstenkalender
+• Vergelijk verwacht dividend en depositorente met de bedragen die je zelf als ontvangen boekt. Bekijk je maandgemiddelde en vergelijk dezelfde periode in verschillende jaren. De jaarstatistieken tonen per aandeel het aandeel in de inkomsten, veranderingen ten opzichte van vorig jaar en totalen per rekening; de dividendhistorie toont elke ontvangst. Bekijk maandinkomsten en vergelijk met de vorige maand en hetzelfde tijdvak vorig jaar.
 
 Privacy en beveiliging
 • Aanmelden hoeft niet. Je gegevens worden lokaal opgeslagen. Als de iCloud-sleutelhanger van het systeem is ingeschakeld, kunnen inloggegevens synchroniseren tussen apparaten met dezelfde Apple Account. Ze worden niet naar servers van de ontwikkelaar gestuurd en niet in JSON-exports opgenomen. Beveilig de app met Face ID / Touch ID en verberg bedragen met één tik.
@@ -25,6 +21,11 @@ Privacy en beveiliging
 
 Op iPhone en iPad
 • Bekijk je vermogen met widgets op het beginscherm en toegangsscherm. De app ondersteunt ook de donkere modus.
+
+Vermogensprognose · Pro
+Schat uw vermogen voor 3 maanden tot 5 jaar op basis van uw historie zonder extra invoer. Kies uit tien modellen, vergelijk er maximaal vijf tegelijk en toets fouten aan eerdere saldi. Alleen schattingen. Eerdere resultaten bieden geen garantie voor de toekomst.
+
+iAssets Pro
 • Gebruik basisfuncties gratis of ontgrendel Pro met een abonnement of een eenmalige aankoop voor levenslang gebruik. Met Pro kun je onbeperkt aandelen en andere bezittingen vastleggen, eigen aandelen toevoegen en gegevens importeren en exporteren. In aanmerking komende accounts kunnen het maandabonnement 1 maand gratis proberen. Daarna wordt het automatisch verlengd tegen de lokale maandprijs. Apple bepaalt wie in aanmerking komt.
 
 De app voert geen orders uit en geeft geen beleggingsadvies. Koersen, wisselkoersen en berichten over bedrijfsacties kunnen vertraagd of onvolledig zijn.

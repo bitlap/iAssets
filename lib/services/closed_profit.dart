@@ -1,5 +1,6 @@
 import '../config/stock_config.dart';
 import '../models/stock_model.dart';
+import '../utils/exchange_session.dart';
 import '../utils/stock_calculator.dart';
 import 'asset_history.dart';
 import 'exchange_rate_service.dart';
@@ -35,17 +36,33 @@ typedef _Event = ({DateTime at, double profit, double dividends});
 class ClosedProfitTimeline {
   final List<_Event> _sums = [];
   DateTime? _flatSince;
+  final StockSnapshot _source;
+  final String _currency;
+  late final bySession = ClosedProfitTimeline(
+    _source,
+    _currency,
+    marketSessions: true,
+  );
+
   ClosedProfitTimeline(
     StockSnapshot source,
     String currency, {
     bool intraday = false,
+    bool marketSessions = false,
     void Function(StockModel stock, DateTime time, double value)? onSale,
-  }) {
+  }) : _source = source,
+       _currency = currency {
+    DateTime saleTime(StockModel stock, OperationRecord sale) {
+      if (intraday) return sale.date;
+      final t = sale.executedAt ?? sale.date;
+      return marketSessions ? ExchangeSession.recognizedAt(stock, t) : t;
+    }
+
     final events = <_Event>[];
     for (final p in source.closed) {
       // Live samples reflect when a trade entered the ledger. A backdated
       // sale must not change samples taken before the user recorded it.
-      final at = intraday ? p.sale.date : p.sale.executedAt ?? p.sale.date;
+      final at = saleTime(p.stock, p.sale);
       final amount =
           _profit(source, p) - (intraday ? p.stats.profitAdjustment : 0);
       final realized = _convert(p, amount, p.stock.currency, currency);
@@ -80,7 +97,7 @@ class ClosedProfitTimeline {
             .firstOrNull;
         if (sale == null || archived.contains(sale.id)) continue;
         final stats = StockCalculator.calculateRecordStats(rows);
-        final at = sale.executedAt ?? sale.date;
+        final at = saleTime(s, sale);
         final amount =
             stats.hasShareDeficit ||
                 s.hasTradeConflict ||
@@ -100,7 +117,7 @@ class ClosedProfitTimeline {
       }
       if (source.closed.isNotEmpty && source.stocks.isEmpty) {
         _flatSince = source.closed
-            .map((p) => p.sale.executedAt ?? p.sale.date)
+            .map((p) => saleTime(p.stock, p.sale))
             .reduce((a, b) => a.isAfter(b) ? a : b);
       }
     }
@@ -133,7 +150,8 @@ class ClosedProfitTimeline {
   double dividendsAt(DateTime at) => _through(at)?.dividends ?? 0;
 
   double dailyValue(ProfitSnapshot point, bool included) =>
-      point.holdingAmount(included) + amount(point.time, included);
+      point.holdingAmount(included) +
+      (point.marketCloseCutoff ? bySession : this).amount(point.time, included);
 
   double amount(DateTime at, bool included) {
     final e = _through(at);

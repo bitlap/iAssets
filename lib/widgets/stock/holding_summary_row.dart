@@ -169,12 +169,7 @@ class HoldingCumulativeRow extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Divider(
-            height: 1,
-            thickness: .5,
-            color: AppColors.separator.withValues(alpha: .55),
-          ),
-          const SizedBox(height: AppLayout.listItemGap),
+          const HoldingSummaryDivider(),
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             spacing: AppLayout.sectionGap,
@@ -202,4 +197,18 @@ class HoldingCumulativeRow extends StatelessWidget {
       ),
     );
   }
+}
+
+class HoldingSummaryDivider extends StatelessWidget {
+  const HoldingSummaryDivider({super.key});
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: AppLayout.listItemGap),
+    child: Divider(
+      height: 1,
+      thickness: .5,
+      color: AppColors.separator.withValues(alpha: .55),
+    ),
+  );
 }

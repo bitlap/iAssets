@@ -20,10 +20,12 @@
 | App Store 送审 | 3.3.0（117）已通过审核 | [构建 117 送审](3.3.0-117-app-store.md) |
 | App Store 在售 | 3.3.0（117）已上架，后台和美区公开页面一致 | [上架回读](3.3.0-117-github.md) · [上版记录](3.2.0-72-github.md) |
 | GitHub 源码 | [v3.3.0](https://github.com/bitlap/iAssets/releases/tag/v3.3.0) 已公开并设为 Latest，标签指向构建 117 的归档 | [源码发布核对](3.3.0-117-github.md) |
-| 3.4.0 发布文案 | 预测说明已同步到 App Store 草稿和 TestFlight，3.3.1 的更新说明已并入同版本 GitHub 草稿 | [渠道文案核对](3.4.0-forecast-copy.md) |
+| 3.4.0 发布文案 | 商店草稿和 TestFlight 共享介绍突出股票、基金、数字币和存款，32 个地区均已回读 | [四类资产文案](3.4.0-core-copy.md) |
+| 3.4.0 历史文案 | 预测说明已同步到 App Store 草稿和 TestFlight，3.3.1 的更新说明已并入同版本 GitHub 草稿 | [渠道文案核对](3.4.0-forecast-copy.md) |
 | App Store 历史草稿 | 3.2.0 送审前曾精简 32 份更新说明，最终文案见送审记录 | [更新说明核对](3.2.0-无构建-whats-new.md) |
 | 发布文案 | 32 个 Apple 地区已同步描述、关键词和版本更新说明 | [构建 117 送审](3.3.0-117-app-store.md) |
-| TestFlight 当前 | 3.4.0（127）内测组可更新。年度收益卡片、分析说明与汇率回退 | [构建 127](3.4.0-127-testflight.md) |
+| TestFlight 当前 | 3.4.0（128）内测组可更新。收盘补算、今日涨跌汇总与收益日历周视图 | [构建 128](3.4.0-128-testflight.md) |
+| TestFlight 历史 | 3.4.0（127）内测组可更新。年度收益卡片、分析说明与汇率回退 | [构建 127](3.4.0-127-testflight.md) |
 | TestFlight 历史 | 3.4.0（126）内测组可更新。收益日历、股票收益与收盘补算 | [构建 126](3.4.0-126-testflight.md) |
 | TestFlight 历史 | 3.4.0（125）内测组可更新。统一滑动方向 | [构建 125](3.4.0-125-testflight.md) |
 | TestFlight 历史 | 3.4.0（124）内测组可更新。复核导航、浮窗、官网与三语截图 | [构建 124](3.4.0-124-testflight.md) |

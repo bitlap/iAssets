@@ -69,6 +69,7 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
   int? _selectedIndex;
   Timer? _selectionHintTimer;
   List<ProfitSnapshot> _snapshots = [];
+  final _flatPoints = <DateTime>{};
   List<ProfitSnapshot> _dailySnapshots = [];
   List<ProfitSnapshot> _intradaySnapshots = [];
   bool _intradayLoading = true, _dailyLoading = true;
@@ -230,6 +231,7 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
 
   void _applyRange() {
     _incomplete = false;
+    _flatPoints.clear();
     if (_selectedRange == ChartPeriod.today) {
       // The chart and stock card share yesterday's final local valuation.
       _snapshots = List.of(_intradaySnapshots);
@@ -254,20 +256,22 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
               time: point.time,
               totalProfit: value(point),
               closingRates: point.closingRates,
+              marketCloseCutoff: point.marketCloseCutoff,
             ),
       ];
       if (closed != null) {
         final occupied = _snapshots
             .map((p) => TradingDayUtil.tradingDayKey(p.time))
             .toSet();
-        for (final at in closed.flatBoundaries(
+        for (final at in closed.bySession.flatBoundaries(
           since,
           now,
           widget.includeDividends,
         )) {
           if (!occupied.add(TradingDayUtil.tradingDayKey(at))) continue;
-          final extra = closed.amount(at, widget.includeDividends);
+          final extra = closed.bySession.amount(at, widget.includeDividends);
           if (!extra.isFinite) _incomplete = true;
+          _flatPoints.add(at);
           _snapshots.add(ProfitSnapshot(time: at, totalProfit: extra));
         }
       }
@@ -479,6 +483,7 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
           content: Text(
             [
               L10n.t('profitChartSourceHelp'),
+              L10n.t('profitChartCarryHelp'),
               if (_demo == null)
                 L10n.t('profitChartBackfillHelp')
                     .replaceAll('{action}', L10n.t('backfillTitle')),
@@ -518,21 +523,7 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
                   ),
                 ),
                 const SizedBox(width: 36),
-                Expanded(
-                  child: IgnorePointer(
-                    child: Text(
-                      _snapshots.any(
-                            (s) => s.closeBackfilled && s.totalProfit.isFinite,
-                          )
-                          ? L10n.t('profitCloseBackfilled')
-                          : '',
-                      textAlign: TextAlign.end,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyles.caption,
-                    ),
-                  ),
-                ),
+                const Spacer(),
               ],
             ),
           ),
@@ -709,30 +700,38 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
               padding: _plotInsets,
               child: LayoutBuilder(
                 builder: (context, constraints) {
-                  return GestureDetector(
-                    onTapDown: (details) => _onTapDownAt(
-                      details.localPosition.dx,
-                      constraints,
-                      data,
-                    ),
-                    onHorizontalDragUpdate: (details) => _onTapDownAt(
-                      details.localPosition.dx,
-                      constraints,
-                      data,
-                    ),
-                    child: CustomPaint(
-                      key: const ValueKey('profit-plot'),
-                      size: Size(constraints.maxWidth, constraints.maxHeight),
-                      painter: _ProfitChartPainter(
-                        snapshots: data,
-                        isPositive: data.last.totalProfit >= 0,
-                        color: ProfitUtil.colorOf(data.last.totalProfit),
-                        selectedIndex:
-                            _selectedIndex != null &&
-                                _selectedIndex! < data.length
-                            ? _selectedIndex
-                            : null,
-                        selectedRange: _selectedRange,
+                  final selected = _selectedIndex;
+                  final point = selected != null && selected < data.length
+                      ? data[selected]
+                      : null;
+                  final label = point == null ? null : _pointLabel(point);
+                  return Semantics(
+                    label: label,
+                    child: GestureDetector(
+                      onTapDown: (details) => _onTapDownAt(
+                        details.localPosition.dx,
+                        constraints,
+                        data,
+                      ),
+                      onHorizontalDragUpdate: (details) => _onTapDownAt(
+                        details.localPosition.dx,
+                        constraints,
+                        data,
+                      ),
+                      child: CustomPaint(
+                        key: const ValueKey('profit-plot'),
+                        size: Size(constraints.maxWidth, constraints.maxHeight),
+                        painter: _ProfitChartPainter(
+                          snapshots: data,
+                          isPositive: data.last.totalProfit >= 0,
+                          color: ProfitUtil.colorOf(data.last.totalProfit),
+                          selectedIndex:
+                              _selectedIndex != null &&
+                                  _selectedIndex! < data.length
+                              ? _selectedIndex
+                              : null,
+                          selectedLabel: label,
+                        ),
                       ),
                     ),
                   );
@@ -785,6 +784,17 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
     );
   }
 
+  String _pointLabel(ProfitSnapshot point) {
+    if (_selectedRange == ChartPeriod.today) {
+      return AppDateTime.time(point.time);
+    }
+    final date = AppDateTime.date(
+      point.closeBackfilled ? point.time.toUtc() : point.time.toLocal(),
+    );
+    if (_flatPoints.contains(point.time)) return date;
+    return "$date · ${L10n.t(point.closeBackfilled ? 'profitCloseBackfilled' : 'profitHistorySample')}";
+  }
+
   void _onTapDownAt(
     double localX,
     BoxConstraints constraints,
@@ -815,7 +825,7 @@ class _ProfitChartPainter extends CustomPainter {
   final bool isPositive;
   final Color color;
   final int? selectedIndex;
-  final ChartPeriod selectedRange;
+  final String? selectedLabel;
   final Color axisLabelColor = AppColors.chartAxisLabel;
 
   _ProfitChartPainter({
@@ -823,7 +833,7 @@ class _ProfitChartPainter extends CustomPainter {
     required this.isPositive,
     required this.color,
     this.selectedIndex,
-    required this.selectedRange,
+    required this.selectedLabel,
   });
 
   @override
@@ -934,7 +944,6 @@ class _ProfitChartPainter extends CustomPainter {
     // 选中指示器：垂直虚线、数值和日期
     if (selectedIndex != null && selectedIndex! < data.length) {
       final selX = scaleX(selectedIndex!);
-      final selSnapshot = snapshots[selectedIndex!];
 
       // 选中虚线只覆盖绘图区，保留底部日期标签。
       final dashPaint = Paint()
@@ -980,24 +989,20 @@ class _ProfitChartPainter extends CustomPainter {
       valueTp.paint(canvas, Offset(labelX + 5, 3));
 
       // 底部日期标签
-      final dateText = selectedRange == ChartPeriod.today
-          ? AppDateTime.time(selSnapshot.time)
-          : AppDateTime.date(
-              selSnapshot.closeBackfilled
-                  ? selSnapshot.time.toUtc()
-                  : selSnapshot.time.toLocal(),
-            );
+      if (paintWidth <= 10 || selectedLabel == null) return;
       final dateTp = TextPainter(
         text: TextSpan(
-          text: dateText,
+          text: selectedLabel,
           style: TextStyles.label.copyWith(
             color: AppColors.textPrimary.withValues(alpha: 0.7),
             fontWeight: FontWeight.w500,
           ),
         ),
+        maxLines: 1,
+        ellipsis: '…',
         textDirection: ui.TextDirection.ltr,
-      )..layout();
-      final dateLabelW = dateTp.width + 10;
+      )..layout(maxWidth: paintWidth - 10);
+      final dateLabelW = (dateTp.width + 10).clamp(0.0, paintWidth);
       final dateLabelH = dateTp.height + 6;
       final dateLabelX = (selX - dateLabelW / 2).clamp(
         0.0,
@@ -1026,7 +1031,8 @@ class _ProfitChartPainter extends CustomPainter {
         oldDelegate.axisLabelColor != axisLabelColor ||
         oldDelegate.isPositive != isPositive ||
         oldDelegate.color != color ||
-        oldDelegate.selectedIndex != selectedIndex;
+        oldDelegate.selectedIndex != selectedIndex ||
+        oldDelegate.selectedLabel != selectedLabel;
   }
 }
 

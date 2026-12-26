@@ -1,5 +1,5 @@
-• Tjek aktiesymbol og marked i årsoversigten. Fold aktien ud for at se ikoner og resultater pr. konto.
-• Udfyld huller i historikken, og tjek, at den seneste valutakurs bruges, når en kurs mangler. Læs noterne i analysen.
+• Skift beregningsperiode, og se, hvorfor dage blev sprunget over.
+• Fold en aktie ud i årsoversigten. Tjek resultat og antal handler pr. konto, og sammenlign med sidste år.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

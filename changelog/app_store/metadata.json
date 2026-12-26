@@ -8,193 +8,193 @@
       "app_language": "zh",
       "name": "iAssets - 股票基金与多币种资产管理",
       "subtitle": "股息日历、投资组合与存款提醒",
-      "promotional_text": "资产预测 · Pro — 根据已有资产变化估算未来 3 个月至 5 年的总资产，无需额外填写。 十种模型可选，最多同时对比五种，用实际资产记录检验预测误差。"
+      "promotional_text": "股票、基金、数字币和存款，一眼看清总资产。分账户查盈亏，按月核对股息和利息，还能设置存款到期提醒。数字币为 Pro 只读功能。"
     },
     "zh-Hant": {
       "app_language": "zh_Hant",
       "name": "iAssets - 股票基金與多幣別資產管理",
       "subtitle": "股息日曆、投資組合與定存提醒",
-      "promotional_text": "資產預測 · Pro — 根據已有資產變化估算未來 3 個月至 5 年的總資產，無需額外填寫。 十種模型可選，最多同時比較五種，以實際資產紀錄檢驗預測誤差。"
+      "promotional_text": "股票、基金、數字幣和存款，一眼看清資產總額。分帳戶查看損益，按月核對股息和利息，還能設定定存到期提醒。數字幣為 Pro 唯讀功能。"
     },
     "en-US": {
       "app_language": "en",
       "name": "iAssets: Stocks & Funds",
       "subtitle": "Dividend Calendar & Deposits",
-      "promotional_text": "Asset forecast · Pro — Choose from ten models, compare up to five and backtest against actual balances."
+      "promotional_text": "See stocks, funds, crypto and deposits in one currency. Compare gains by account, track dividends and set maturity reminders. Crypto is read-only with Pro."
     },
     "en-GB": {
       "app_language": "en",
       "name": "iAssets: Stocks & Funds",
       "subtitle": "Dividend Calendar & Deposits",
-      "promotional_text": "Asset forecast · Pro — Choose from ten models, compare up to five and backtest against actual balances."
+      "promotional_text": "See stocks, funds, crypto and deposits in one currency. Compare gains by account, track dividends and set maturity reminders. Crypto is read-only with Pro."
     },
     "ja": {
       "app_language": "ja",
       "name": "iAssets - 資産管理と投資記録",
       "subtitle": "株式・投資信託・配当金・定期預金の満期通知",
-      "promotional_text": "資産予測 · Pro — 追加入力なしで資産履歴から3か月～5年後の総資産を推定します。 10種類のモデルから選び、最大5つを同時比較し、過去の資産額で予測誤差を検証します。"
+      "promotional_text": "株式、投資信託、暗号資産、預金を好きな通貨でまとめて確認。口座ごとの損益を比較し、配当や利息、定期預金の満期をチェック。暗号資産はProで閲覧のみ可能です。"
     },
     "ko": {
       "app_language": "ko",
       "name": "iAssets - 자산 관리",
       "subtitle": "주식, 펀드, 배당금과 예금 만기 알림",
-      "promotional_text": "자산 예측 · Pro — 추가 입력 없이 기존 기록으로 3개월에서 5년 후의 총자산을 추정합니다. 10개 모델 중 선택해 최대 5개를 동시에 비교하고 과거 자산으로 예측 오차를 확인합니다."
+      "promotional_text": "주식, 펀드, 가상자산, 예금을 원하는 통화로 한눈에 확인하세요. 계좌별 손익을 비교하고 배당금과 이자를 확인하세요. 가상자산은 Pro에서 조회만 가능합니다."
     },
     "fr-FR": {
       "app_language": "fr",
       "name": "iAssets : Portefeuille",
       "subtitle": "Actions, dividendes et crypto",
-      "promotional_text": "Prévision du patrimoine · Pro — Choisissez parmi dix modèles, comparez-en jusqu’à cinq à la fois et mesurez leurs erreurs sur vos soldes passés."
+      "promotional_text": "Actions, fonds, cryptomonnaies et dépôts dans une seule devise. Comparez vos comptes et suivez dividendes et intérêts. Crypto en lecture seule avec Pro."
     },
     "de-DE": {
       "app_language": "de",
       "name": "iAssets: Vermögen & Dividenden",
       "subtitle": "Aktien, Dividenden & Krypto",
-      "promotional_text": "Vermögensprognose · Pro — Wählen Sie aus zehn Modellen, vergleichen Sie bis zu fünf gleichzeitig und prüfen Sie Prognosefehler anhand früherer Kontostände."
+      "promotional_text": "Aktien, Fonds, Krypto und Einlagen in einer Währung. Vergleichen Sie Depots und verfolgen Sie Dividenden und Zinsen. Krypto mit Pro nur lesbar."
     },
     "es-ES": {
       "app_language": "es",
       "name": "iAssets: Tu cartera",
       "subtitle": "Acciones, dividendos y cripto",
-      "promotional_text": "Proyección patrimonial · Pro — Elige entre diez modelos, compara hasta cinco a la vez y comprueba sus errores con saldos anteriores."
+      "promotional_text": "Acciones, fondos, criptomonedas y depósitos en una moneda. Compara cuentas y revisa dividendos e intereses. Criptomonedas en modo de solo lectura con Pro."
     },
     "pt-BR": {
       "app_language": "pt_BR",
       "name": "iAssets: Seu patrimônio",
       "subtitle": "Ações, dividendos e cripto",
-      "promotional_text": "Projeção patrimonial · Pro — Escolha entre dez modelos, compare até cinco de cada vez e verifique os erros com os saldos anteriores."
+      "promotional_text": "Ações, fundos, criptoativos e depósitos em uma só moeda. Compare contas e acompanhe dividendos e juros. Criptoativos em modo somente leitura com o Pro."
     },
     "it": {
       "app_language": "it",
       "name": "iAssets: Il tuo portafoglio",
       "subtitle": "Azioni, dividendi e cripto",
-      "promotional_text": "Previsione patrimoniale · Pro — Scegli tra dieci modelli, confrontane fino a cinque alla volta e verifica gli errori sui saldi passati."
+      "promotional_text": "Azioni, fondi, criptovalute e depositi in una valuta. Confronta i conti e controlla dividendi e interessi. Criptovalute in sola lettura con Pro."
     },
     "ru": {
       "app_language": "ru",
       "name": "iAssets: Активы и дивиденды",
       "subtitle": "Акции, дивиденды и крипто",
-      "promotional_text": "Прогноз активов · Pro — Выберите из десяти моделей, сравните до пяти одновременно и проверьте ошибки на прошлых балансах."
+      "promotional_text": "Акции, фонды, криптовалюты и вклады в одной валюте. Сравнивайте счета и следите за дивидендами и процентами. Криптовалюты в Pro только для просмотра."
     },
     "ar-SA": {
       "app_language": "ar",
       "name": "iAssets: متابعة الأصول",
       "subtitle": "الأسهم وتوزيعات الأرباح",
-      "promotional_text": "توقع الأصول · Pro — اختر من عشرة نماذج وقارن حتى خمسة منها وتحقق من أخطاء التوقع باستخدام الأرصدة السابقة."
+      "promotional_text": "الأسهم والصناديق والعملات المشفرة والودائع بعملة واحدة. قارن حساباتك وتابع توزيعات الأرباح والفوائد. العملات المشفرة للقراءة فقط مع Pro."
     },
     "hi": {
       "app_language": "hi",
       "name": "iAssets: संपत्ति और लाभांश",
       "subtitle": "शेयर, लाभांश और क्रिप्टो",
-      "promotional_text": "संपत्ति अनुमान · Pro — दस मॉडलों में से चुनें, एक साथ अधिकतम पाँच की तुलना करें और पिछले शेष से त्रुटियाँ जाँचें।"
+      "promotional_text": "शेयर, फ़ंड, क्रिप्टो और जमा एक मुद्रा में देखें। खातों की तुलना करें और लाभांश व ब्याज पर नज़र रखें। Pro में क्रिप्टो केवल देखने के लिए है।"
     },
     "id": {
       "app_language": "id",
       "name": "iAssets: Aset dan dividen",
       "subtitle": "Saham, dividen & kripto",
-      "promotional_text": "Proyeksi aset · Pro — Pilih dari sepuluh model, bandingkan hingga lima sekaligus dan periksa galat dengan saldo terdahulu."
+      "promotional_text": "Saham, reksa dana, aset kripto, dan deposito dalam satu mata uang. Bandingkan akun serta pantau dividen dan bunga. Aset kripto hanya bisa dilihat dengan Pro."
     },
     "vi": {
       "app_language": "vi",
       "name": "iAssets: Theo dõi tài sản",
       "subtitle": "Cổ phiếu, cổ tức, tiền mã hóa",
-      "promotional_text": "Dự báo tài sản · Pro — Chọn từ mười mô hình, so sánh tối đa năm mô hình cùng lúc và kiểm tra sai số với số dư trước đây."
+      "promotional_text": "Cổ phiếu, chứng chỉ quỹ, tiền mã hóa và tiền gửi trong một loại tiền tệ. So sánh tài khoản, theo dõi cổ tức và lãi. Tiền mã hóa chỉ để xem với Pro."
     },
     "th": {
       "app_language": "th",
       "name": "iAssets: ติดตามสินทรัพย์",
       "subtitle": "หุ้น เงินปันผล และคริปโต",
-      "promotional_text": "คาดการณ์สินทรัพย์ · Pro — เลือกจาก 10 โมเดลและเปรียบเทียบพร้อมกันได้สูงสุด 5 โมเดลและตรวจสอบความคลาดเคลื่อนจากยอดในอดีต"
+      "promotional_text": "ดูหุ้น กองทุน คริปโต และเงินฝากในสกุลเงินเดียว เปรียบเทียบบัญชีและติดตามเงินปันผลกับดอกเบี้ย คริปโตเปิดให้ดูอย่างเดียวใน Pro"
     },
     "tr": {
       "app_language": "tr",
       "name": "iAssets: Varlık ve temettü",
       "subtitle": "Hisse, temettü ve kripto",
-      "promotional_text": "Varlık tahmini · Pro — On model arasından seçim yapın, aynı anda en fazla beşini karşılaştırın ve geçmiş bakiyelerle hataları ölçün."
+      "promotional_text": "Hisseler, fonlar, kripto varlıklar ve mevduatlar tek para biriminde. Hesapları karşılaştırın, temettü ve faizi izleyin. Kripto Pro’da salt okunurdur."
     },
     "nl-NL": {
       "app_language": "nl",
       "name": "iAssets: Vermogen & dividend",
       "subtitle": "Aandelen, dividend en crypto",
-      "promotional_text": "Vermogensprognose · Pro — Kies uit tien modellen, vergelijk er maximaal vijf tegelijk en toets fouten aan eerdere saldi."
+      "promotional_text": "Aandelen, fondsen, crypto en deposito’s in één valuta. Vergelijk rekeningen en volg dividend en rente. Crypto is alleen te bekijken met Pro."
     },
     "pl": {
       "app_language": "pl",
       "name": "iAssets: Twój portfel",
       "subtitle": "Akcje, dywidendy i krypto",
-      "promotional_text": "Prognoza aktywów · Pro — Wybierz spośród dziesięciu modeli, porównuj do pięciu naraz i sprawdź błędy na wcześniejszych saldach."
+      "promotional_text": "Akcje, fundusze, kryptowaluty i lokaty w jednej walucie. Porównuj rachunki i sprawdzaj dywidendy oraz odsetki. Kryptowaluty w Pro tylko do odczytu."
     },
     "pt-PT": {
       "app_language": "pt_PT",
       "name": "iAssets: O seu património",
       "subtitle": "Ações, dividendos e cripto",
-      "promotional_text": "Projeção patrimonial · Pro — Escolha entre dez modelos, compare até cinco de cada vez e verifique os erros com os saldos anteriores."
+      "promotional_text": "Ações, fundos, criptoativos e depósitos numa só moeda. Compare contas e acompanhe dividendos e juros. Criptoativos apenas para consulta com o Pro."
     },
     "uk": {
       "app_language": "uk",
       "name": "iAssets: Активи та дивіденди",
       "subtitle": "Акції, дивіденди та крипто",
-      "promotional_text": "Прогноз активів · Pro — Виберіть із десяти моделей, порівняйте до п’яти одночасно і перевірте похибки за минулими балансами."
+      "promotional_text": "Акції, фонди, криптовалюти й вклади в одній валюті. Порівнюйте рахунки та перевіряйте дивіденди й відсотки. Криптовалюти у Pro лише для перегляду."
     },
     "ms": {
       "app_language": "ms",
       "name": "iAssets: Jejak aset",
       "subtitle": "Saham, dividen & kripto",
-      "promotional_text": "Unjuran aset · Pro — Pilih daripada sepuluh model, bandingkan sehingga lima serentak dan semak ralat berdasarkan baki terdahulu."
+      "promotional_text": "Saham, dana, aset kripto dan deposit dalam satu mata wang. Bandingkan akaun dan pantau dividen serta faedah. Aset kripto untuk paparan sahaja dengan Pro."
     },
     "bn-BD": {
       "app_language": "bn",
       "name": "iAssets: সম্পদ ব্যবস্থাপনা",
       "subtitle": "শেয়ার, লভ্যাংশ ও ক্রিপ্টো",
-      "promotional_text": "সম্পদের পূর্বাভাস · Pro — দশটি মডেল থেকে বেছে একসঙ্গে সর্বোচ্চ পাঁচটি তুলনা করুন এবং পুরোনো ব্যালেন্স দিয়ে ত্রুটি যাচাই করুন।"
+      "promotional_text": "শেয়ার, ফান্ড, ক্রিপ্টো ও আমানত এক মুদ্রায় দেখুন। অ্যাকাউন্ট তুলনা করুন এবং লভ্যাংশ ও সুদের হিসাব রাখুন। Pro-তে ক্রিপ্টো শুধু দেখা যায়।"
     },
     "he": {
       "app_language": "he",
       "name": "iAssets: מעקב נכסים",
       "subtitle": "מניות, דיבידנדים וקריפטו",
-      "promotional_text": "תחזית נכסים · Pro — בחירה מתוך עשרה מודלים והשוואה של עד חמישה במקביל ובדיקת שגיאות מול יתרות קודמות."
+      "promotional_text": "מניות, קרנות, מטבעות קריפטוגרפיים ופיקדונות במטבע אחד. השוו בין חשבונות ועקבו אחר דיבידנדים וריבית. קריפטו זמין לצפייה בלבד עם Pro."
     },
     "sv": {
       "app_language": "sv",
       "name": "iAssets: Dina tillgångar",
       "subtitle": "Aktier, utdelning och krypto",
-      "promotional_text": "Tillgångsprognos · Pro — Välj bland tio modeller, jämför upp till fem samtidigt och kontrollera felen mot tidigare saldon."
+      "promotional_text": "Aktier, fonder, krypto och insättningar i en valuta. Jämför konton och följ utdelningar och räntor. Krypto visas i skrivskyddat läge med Pro."
     },
     "da": {
       "app_language": "da",
       "name": "iAssets: Dine aktiver",
       "subtitle": "Aktier, udbytte og krypto",
-      "promotional_text": "Formueprognose · Pro — Vælg mellem ti modeller, sammenlign op til fem ad gangen og kontrollér fejl i forhold til tidligere saldi."
+      "promotional_text": "Aktier, fonde, krypto og indskud i én valuta. Sammenlign konti, og følg udbytte og renter. Krypto kan kun læses med Pro."
     },
     "no": {
       "app_language": "nb",
       "name": "iAssets: Dine eiendeler",
       "subtitle": "Aksjer, utbytte og krypto",
-      "promotional_text": "Formuesprognose · Pro — Velg blant ti modeller, sammenlign opptil fem samtidig og sjekk feil mot tidligere saldoer."
+      "promotional_text": "Aksjer, fond, krypto og innskudd i én valuta. Sammenlign kontoer og følg med på utbytte og renter. Krypto er kun tilgjengelig for visning med Pro."
     },
     "fi": {
       "app_language": "fi",
       "name": "iAssets: Varojen seuranta",
       "subtitle": "Osakkeet, osingot ja krypto",
-      "promotional_text": "Varallisuusennuste · Pro — Valitse kymmenestä mallista, vertaa enintään viittä kerrallaan ja tarkista virheet aiemmista saldoista."
+      "promotional_text": "Osakkeet, rahastot, kryptovarat ja talletukset yhdessä valuutassa. Vertaa tilejä ja seuraa osinkoja ja korkoja. Kryptovarat näkyvät Prossa vain lukutilassa."
     },
     "cs": {
       "app_language": "cs",
       "name": "iAssets: Majetek a dividendy",
       "subtitle": "Akcie, dividendy a krypto",
-      "promotional_text": "Prognóza majetku · Pro — Vyberte z deseti modelů, porovnejte až pět najednou a ověřte chyby vůči minulým zůstatkům."
+      "promotional_text": "Akcie, fondy, kryptoměny a vklady v jedné měně. Porovnávejte účty a sledujte dividendy i úroky. Kryptoměny jsou v Pro pouze ke čtení."
     },
     "ro": {
       "app_language": "ro",
       "name": "iAssets: Evidența activelor",
       "subtitle": "Acțiuni, dividende și cripto",
-      "promotional_text": "Prognoza activelor · Pro — Alege dintre zece modele, compară până la cinci simultan și verifică erorile față de soldurile trecute."
+      "promotional_text": "Acțiuni, fonduri, criptomonede și depozite într-o singură monedă. Compară conturi și urmărește dividende și dobânzi. Criptomonedele sunt doar pentru consultare în Pro."
     },
     "el": {
       "app_language": "el",
       "name": "iAssets: Χαρτοφυλάκιο",
       "subtitle": "Μετοχές, μερίσματα και κρύπτο",
-      "promotional_text": "Πρόβλεψη περιουσίας · Pro — Επιλέξτε από δέκα μοντέλα, συγκρίνετε έως πέντε ταυτόχρονα και ελέγξτε τα σφάλματα με παλαιότερα υπόλοιπα."
+      "promotional_text": "Μετοχές, αμοιβαία κεφάλαια, κρυπτονομίσματα και καταθέσεις σε ένα νόμισμα. Συγκρίνετε λογαριασμούς, μερίσματα και τόκους. Κρυπτονομίσματα μόνο για προβολή με Pro."
     }
   }
 }

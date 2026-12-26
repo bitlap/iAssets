@@ -1,5 +1,5 @@
-• Confirme o símbolo e o mercado no resumo anual. Expanda uma ação para ver os ícones e o resultado por conta.
-• Complete o histórico e verifique se a última taxa de câmbio disponível substitui as taxas em falta. Confira as notas da análise.
+• Altere o período de cálculo e verifique por que motivo foram ignorados alguns dias.
+• No resumo anual, expanda uma ação e verifique os resultados e o número de operações por conta e a comparação com o ano anterior.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

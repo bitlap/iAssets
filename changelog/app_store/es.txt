@@ -1,23 +1,19 @@
 iAssets: Tu cartera
 
-Proyección patrimonial · Pro
-Estima tu patrimonio de 3 meses a 5 años usando tu historial sin añadir datos. Elige entre diez modelos, compara hasta cinco a la vez y comprueba sus errores con saldos anteriores. Solo estimaciones. Los resultados pasados no garantizan resultados futuros.
-
-¿Cuánto esperas cobrar este mes en dividendos e intereses? Consulta acciones, fondos, efectivo y depósitos en tu moneda.
-
-Toca o desliza el dedo por la gráfica de resumen para ver el valor total de los activos por fecha. Al cambiar de moneda se usan los tipos de cambio guardados ese día.
+Acciones, fondos, criptomonedas y depósitos en una moneda. Compara cuentas y revisa dividendos e intereses. Criptomonedas en modo de solo lectura con Pro.
 
 Acciones, fondos y ETF
 • Busca acciones, fondos y ETF en varios mercados. Registra compras y ventas, consulta las ganancias y pérdidas por separado de los dividendos netos y revisa los avisos de desdoblamientos y agrupaciones de acciones. Conserva el historial de operaciones y dividendos al cerrar una posición. Registra la misma acción en distintas cuentas y compara los costes y dividendos de cada una.
 
-Calendario de ingresos
-• Consulta los dividendos e intereses de depósitos a plazo previstos y anota a mano lo que recibes. Revisa tu media mensual y compara el mismo periodo de distintos años. Las estadísticas anuales muestran la proporción de ingresos de cada acción, los cambios interanuales y los totales por cuenta; el historial de dividendos muestra cada abono. Revisa los ingresos mensuales y compáralos con el mes y el año anteriores.
+Patrimonio en varias divisas
+• Agrupa efectivo, depósitos e inversiones en categorías propias. Activa recordatorios de vencimiento y simula cómo afectarían los cambios de divisa a tu patrimonio total. Registra aumentos y reducciones de saldo y traspasos entre cuentas de activos en la misma divisa. Revísalos en el historial de cambios.
+Toca o desliza el dedo por la gráfica de resumen para ver el valor total de los activos por fecha. Al cambiar de moneda se usan los tipos de cambio guardados ese día.
 
 Criptomonedas · Pro
 • Consulta activos de Binance al contado, de futuros y de trader principal mediante acceso API de solo lectura.
 
-Patrimonio en varias divisas
-• Agrupa efectivo, depósitos e inversiones en categorías propias. Activa recordatorios de vencimiento y simula cómo afectarían los cambios de divisa a tu patrimonio total. Registra aumentos y reducciones de saldo y traspasos entre cuentas de activos en la misma divisa. Revísalos en el historial de cambios.
+Calendario de ingresos
+• Consulta los dividendos e intereses de depósitos a plazo previstos y anota a mano lo que recibes. Revisa tu media mensual y compara el mismo periodo de distintos años. Las estadísticas anuales muestran la proporción de ingresos de cada acción, los cambios interanuales y los totales por cuenta; el historial de dividendos muestra cada abono. Revisa los ingresos mensuales y compáralos con el mes y el año anteriores.
 
 Privacidad y seguridad
 • Sin registro. Con el llavero de iCloud del sistema activado, las credenciales pueden sincronizarse entre dispositivos de la misma cuenta de Apple. No se envían a servidores del desarrollador ni se incluyen en las exportaciones JSON. Protege la app con Face ID / Touch ID y oculta los importes con un toque.
@@ -25,6 +21,11 @@ Privacidad y seguridad
 
 En iPhone y iPad
 • Consulta tus activos con widgets para la pantalla de inicio y la pantalla de bloqueo. También puedes usar el modo oscuro.
+
+Proyección patrimonial · Pro
+Estima tu patrimonio de 3 meses a 5 años usando tu historial sin añadir datos. Elige entre diez modelos, compara hasta cinco a la vez y comprueba sus errores con saldos anteriores. Solo estimaciones. Los resultados pasados no garantizan resultados futuros.
+
+iAssets Pro
 • Usa las funciones básicas gratis o desbloquea Pro con una suscripción o una compra de por vida. Con Pro puedes registrar acciones y activos sin límite, añadir valores personalizados e importar y exportar datos. Las cuentas que cumplan los requisitos pueden probar el plan mensual gratis durante 1 mes. Después se renueva automáticamente al precio mensual local. Apple determina la elegibilidad.
 
 La app no ejecuta operaciones ni ofrece asesoramiento financiero. Las cotizaciones, los tipos de cambio y los avisos corporativos pueden llegar tarde o estar incompletos.

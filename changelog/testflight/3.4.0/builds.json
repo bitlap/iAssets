@@ -7,5 +7,8 @@
   "124": { "historical": true },
   "125": { "historical": true },
   "126": { "historical": true },
-  "127": { "includeChangelog": false }
+  "127": { "historical": true },
+  "128": { "historical": true },
+  "129": { "historical": true },
+  "130": { "includeChangelog": false }
 }

@@ -671,14 +671,21 @@ void main() {
         tester.getCenter(monday).dx < tester.getCenter(sunday).dx,
         start == 1,
       );
-      await tester.tap(find.byKey(const ValueKey('calendar-week-toggle')));
-      await tester.pumpAndSettle();
       expect(first, findsOneWidget);
       expect(
         day(2),
         start == 0 ? findsOneWidget : findsNothing,
         reason: language,
       );
+      expect(day(8), findsNothing);
+      final toggle = find.byKey(const ValueKey('calendar-week-toggle'));
+      await tester.tap(toggle);
+      await tester.pumpAndSettle();
+      expect(day(8), findsOneWidget);
+      expect(day(28), findsOneWidget);
+      await tester.tap(toggle);
+      await tester.pumpAndSettle();
+      expect(first, findsOneWidget);
       expect(day(8), findsNothing);
       await tester.pumpWidget(const SizedBox.shrink());
     }

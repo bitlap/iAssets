@@ -1,23 +1,19 @@
 iAssets: Majetek a dividendy
 
-Prognóza majetku · Pro
-Odhadněte majetek na 3 měsíce až 5 let podle historie bez dalších vstupů. Vyberte z deseti modelů, porovnejte až pět najednou a ověřte chyby vůči minulým zůstatkům. Pouze odhad. Minulé výsledky nezaručují budoucí výsledky.
-
-Kolik tento měsíc očekáváte na dividendách a úrocích? Zjistěte hodnotu akcií, fondů, hotovosti a vkladů ve zvolené měně.
-
-Klepnutím nebo tažením po grafu přehledu zobrazíte celkovou hodnotu aktiv podle data. Při změně měny se použijí uložené denní kurzy.
+Akcie, fondy, kryptoměny a vklady v jedné měně. Porovnávejte účty a sledujte dividendy i úroky. Kryptoměny jsou v Pro pouze ke čtení.
 
 Akcie, fondy a ETF
 • Vyhledávejte akcie, fondy a ETF na různých trzích. Zapisujte nákupy i prodeje, sledujte zisky a ztráty odděleně od čistých dividend a kontrolujte oznámení o štěpení a slučování akcií. Historie obchodů a dividend zůstane dostupná i po uzavření pozice. Evidujte stejnou akcii na více účtech a porovnejte náklady a dividendy podle účtu.
 
-Kalendář příjmů
-• Porovnejte očekávané dividendy a úroky z termínovaných vkladů s ručně zadanými platbami. Sledujte měsíční průměr a porovnávejte stejná období různých let. Roční statistiky zobrazují podíl každé akcie na příjmu, meziroční změny a součty podle účtů; záznamy dividend ukazují jednotlivé platby. Prohlížejte měsíční příjmy s meziměsíčním a meziročním srovnáním.
+Majetek ve více měnách
+• Rozdělte hotovost, vklady a investice do vlastních kategorií. Nastavte si připomínky splatnosti a zjistěte, jak by změny měnových kurzů ovlivnily celkovou hodnotu majetku. Zaznamenávejte zvýšení a snížení zůstatků i přesuny mezi majetkovými účty ve stejné měně a kontrolujte je v historii změn.
+Klepnutím nebo tažením po grafu přehledu zobrazíte celkovou hodnotu aktiv podle data. Při změně měny se použijí uložené denní kurzy.
 
 Kryptoměny · Pro
 • Prohlížejte spotová, futures a lead trader aktiva Binance přes API pouze pro čtení.
 
-Majetek ve více měnách
-• Rozdělte hotovost, vklady a investice do vlastních kategorií. Nastavte si připomínky splatnosti a zjistěte, jak by změny měnových kurzů ovlivnily celkovou hodnotu majetku. Zaznamenávejte zvýšení a snížení zůstatků i přesuny mezi majetkovými účty ve stejné měně a kontrolujte je v historii změn.
+Kalendář příjmů
+• Porovnejte očekávané dividendy a úroky z termínovaných vkladů s ručně zadanými platbami. Sledujte měsíční průměr a porovnávejte stejná období různých let. Roční statistiky zobrazují podíl každé akcie na příjmu, meziroční změny a součty podle účtů; záznamy dividend ukazují jednotlivé platby. Prohlížejte měsíční příjmy s meziměsíčním a meziročním srovnáním.
 
 Soukromí a zabezpečení
 • Bez registrace. Při zapnuté systémové Klíčence na iCloudu lze přihlašovací údaje synchronizovat mezi zařízeními se stejným účtem Apple. Neodesílají se na servery vývojáře ani se nezahrnují do exportů JSON. Chraňte aplikaci pomocí Face ID / Touch ID a skryjte částky jedním klepnutím.
@@ -25,6 +21,11 @@ Soukromí a zabezpečení
 
 Na iPhonu a iPadu
 • Prohlížejte přehled aktiv pomocí widgetů na ploše a zamčené obrazovce. K dispozici je i tmavý režim.
+
+Prognóza majetku · Pro
+Odhadněte majetek na 3 měsíce až 5 let podle historie bez dalších vstupů. Vyberte z deseti modelů, porovnejte až pět najednou a ověřte chyby vůči minulým zůstatkům. Pouze odhad. Minulé výsledky nezaručují budoucí výsledky.
+
+iAssets Pro
 • Používejte základní funkce zdarma nebo odemkněte Pro předplatným či jednorázovým nákupem na doživotí. S Pro můžete evidovat neomezený počet akcií a aktiv, přidávat vlastní akcie a importovat i exportovat data. Způsobilé účty mohou měsíční předplatné vyzkoušet 1 měsíc zdarma. Poté se automaticky obnovuje za místní měsíční cenu. Způsobilost určuje Apple.
 
 Aplikace neprovádí obchody ani neposkytuje investiční poradenství. Ceny, kurzy a zprávy o firemních událostech mohou být opožděné nebo neúplné.

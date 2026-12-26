@@ -1,23 +1,19 @@
 iAssets: Seu patrimônio
 
-Projeção patrimonial · Pro
-Estime seu patrimônio de 3 meses a 5 anos com o histórico, sem inserir mais dados. Escolha entre dez modelos, compare até cinco de cada vez e verifique os erros com os saldos anteriores. Apenas estimativas. Resultados passados não garantem resultados futuros.
-
-Quanto você espera receber em dividendos e juros este mês? Veja ações, fundos, dinheiro e depósitos na moeda que preferir.
-
-Toque ou deslize o dedo no gráfico da visão geral para ver o valor total dos ativos por data. Ao trocar a moeda, são usadas as taxas de câmbio salvas em cada dia.
+Ações, fundos, criptoativos e depósitos em uma só moeda. Compare contas e acompanhe dividendos e juros. Criptoativos em modo somente leitura com o Pro.
 
 Ações, fundos e ETFs
 • Busque ações, fundos e ETFs em vários mercados. Registre compras e vendas, veja ganhos e perdas separados dos dividendos líquidos e confira avisos de desdobramentos e grupamentos de ações. Mesmo depois de encerrar a posição, você pode consultar o histórico de operações e dividendos. Registre a mesma ação em várias contas e compare os custos e dividendos de cada uma.
 
-Calendário de renda
-• Confira as previsões de dividendos e juros de depósitos a prazo e registre manualmente o que recebeu. Veja a renda média mensal e compare o mesmo período de anos diferentes. As estatísticas anuais mostram a participação de cada ação na renda, as variações em relação ao ano anterior e os totais por conta; o histórico de dividendos mostra cada recebimento. Revise a renda mensal e compare com o mês e o ano anteriores.
+Patrimônio em várias moedas
+• Organize dinheiro, depósitos e investimentos por categoria. Ative lembretes de vencimento e simule o impacto das variações cambiais no patrimônio por moeda. Registre aumentos e reduções de saldo e transferências entre contas de ativos na mesma moeda. Confira tudo no histórico de alterações.
+Toque ou deslize o dedo no gráfico da visão geral para ver o valor total dos ativos por data. Ao trocar a moeda, são usadas as taxas de câmbio salvas em cada dia.
 
 Criptoativos · Pro
 • Consulte ativos spot, de futuros e de lead trader da Binance por meio de acesso à API somente para leitura.
 
-Patrimônio em várias moedas
-• Organize dinheiro, depósitos e investimentos por categoria. Ative lembretes de vencimento e simule o impacto das variações cambiais no patrimônio por moeda. Registre aumentos e reduções de saldo e transferências entre contas de ativos na mesma moeda. Confira tudo no histórico de alterações.
+Calendário de renda
+• Confira as previsões de dividendos e juros de depósitos a prazo e registre manualmente o que recebeu. Veja a renda média mensal e compare o mesmo período de anos diferentes. As estatísticas anuais mostram a participação de cada ação na renda, as variações em relação ao ano anterior e os totais por conta; o histórico de dividendos mostra cada recebimento. Revise a renda mensal e compare com o mês e o ano anteriores.
 
 Privacidade e segurança
 • Sem cadastro. Com as Chaves do iCloud do sistema ativadas, as credenciais podem ser sincronizadas entre dispositivos da mesma Conta Apple. Elas não são enviadas aos servidores do desenvolvedor nem incluídas nas exportações JSON. Proteja o app com Face ID / Touch ID e oculte os valores com um toque.
@@ -25,6 +21,11 @@ Privacidade e segurança
 
 No iPhone e no iPad
 • Confira seus ativos com widgets na Tela de Início e na Tela Bloqueada. O app também oferece modo escuro.
+
+Projeção patrimonial · Pro
+Estime seu patrimônio de 3 meses a 5 anos com o histórico, sem inserir mais dados. Escolha entre dez modelos, compare até cinco de cada vez e verifique os erros com os saldos anteriores. Apenas estimativas. Resultados passados não garantem resultados futuros.
+
+iAssets Pro
 • Use os recursos básicos de graça ou desbloqueie o Pro com uma assinatura ou compra vitalícia. Com o Pro, registre ações e ativos sem limite, adicione ações personalizadas e importe e exporte dados. Contas elegíveis podem testar o plano mensal grátis por 1 mês. Depois, ele se renova automaticamente pelo preço mensal local. A Apple determina a elegibilidade.
 
 O app não executa ordens nem oferece consultoria de investimentos. Cotações, taxas de câmbio e avisos de eventos corporativos podem sofrer atrasos ou estar incompletos.

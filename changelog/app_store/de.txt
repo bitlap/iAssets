@@ -1,23 +1,19 @@
 iAssets: Vermögen & Dividenden
 
-Vermögensprognose · Pro
-Schätzen Sie Ihr Vermögen für 3 Monate bis 5 Jahre anhand des Verlaufs ohne weitere Eingaben. Wählen Sie aus zehn Modellen, vergleichen Sie bis zu fünf gleichzeitig und prüfen Sie Prognosefehler anhand früherer Kontostände. Schätzwerte. Frühere Ergebnisse garantieren keine künftigen Ergebnisse.
-
-Welche Dividenden und Zinsen stehen diesen Monat an? Sehen Sie Aktien, Fonds, Bargeld und Einlagen in Ihrer Währung.
-
-Tippe auf die Übersichtskurve oder ziehe den Finger darüber, um Gesamtwert der Vermögenswerte je Tag zu sehen. Beim Währungswechsel gelten die gespeicherten Tageskurse.
+Aktien, Fonds, Krypto und Einlagen in einer Währung. Vergleichen Sie Depots und verfolgen Sie Dividenden und Zinsen. Krypto mit Pro nur lesbar.
 
 Aktien, Fonds und ETFs
 • Suchen Sie Aktien, Fonds und ETFs an verschiedenen Märkten. Erfassen Sie Käufe und Verkäufe, sehen Sie Gewinne und Verluste getrennt von Nettodividenden und prüfen Sie Hinweise zu Aktiensplits und Zusammenlegungen. Auch nach dem Verkauf bleiben Käufe, Verkäufe und Dividenden einsehbar. Erfassen Sie dieselbe Aktie in mehreren Depots und vergleichen Sie Kosten und Dividenden je Depot.
 
-Einnahmenkalender
-• Gleichen Sie erwartete Dividenden und Festgeldzinsen mit manuell erfassten Zahlungen ab. Vergleichen Sie Monatsdurchschnitte und dieselben Zeiträume mehrerer Jahre. Die Jahresstatistik zeigt für jede Aktie den Anteil an den Einnahmen, Veränderungen zum Vorjahr und Summen je Konto; die Dividendenhistorie zeigt einzelne Zahlungen. Prüfe Monatseinnahmen im Vergleich zum Vormonat und Vorjahr.
+Vermögen in mehreren Währungen
+• Ordnen Sie Bargeld, Einlagen und Anlagen eigenen Kategorien zu. Lassen Sie sich an Fälligkeiten erinnern und simulieren Sie, wie sich Wechselkurse auf Ihr Gesamtvermögen auswirken. Erfassen Sie Zu- und Abgänge sowie Umbuchungen zwischen Konten derselben Währung und prüfen Sie die Änderungen im Verlauf.
+Tippen oder ziehen Sie auf der Kurve, um das Gesamtvermögen an einem bestimmten Tag zu sehen. Beim Währungswechsel gelten die gespeicherten Tageskurse.
 
 Kryptowährungen · Pro
 • Sehen Sie Binance-Spot-, Futures- und Lead-Trader-Vermögen über einen API-Zugriff mit reinen Leserechten.
 
-Vermögen in mehreren Währungen
-• Ordnen Sie Bargeld, Einlagen und Anlagen eigenen Kategorien zu. Lassen Sie sich an Fälligkeiten erinnern und simulieren Sie, wie sich Wechselkurse auf Ihr Gesamtvermögen auswirken. Erfasse Zu- und Abgänge sowie Umbuchungen zwischen Vermögenskonten derselben Währung und sieh sie im Änderungsverlauf nach.
+Einnahmenkalender
+• Gleichen Sie erwartete Dividenden und Festgeldzinsen mit manuell erfassten Zahlungen ab. Vergleichen Sie Monatsdurchschnitte und dieselben Zeiträume mehrerer Jahre. Die Jahresstatistik zeigt für jede Aktie den Anteil an den Einnahmen, Veränderungen zum Vorjahr und Summen je Konto; die Dividendenhistorie zeigt einzelne Zahlungen. Prüfe Monatseinnahmen im Vergleich zum Vormonat und Vorjahr.
 
 Datenschutz und Sicherheit
 • Keine Registrierung nötig. Ihre Daten werden lokal gespeichert. Bei aktiviertem iCloud-Schlüsselbund des Systems können Zugangsdaten zwischen Geräten desselben Apple Accounts synchronisiert werden. Sie werden weder an Entwicklerserver gesendet noch in JSON-Exporte aufgenommen. Sperren Sie die App mit Face ID / Touch ID und blenden Sie Beträge mit einem Tippen aus.
@@ -25,6 +21,11 @@ Datenschutz und Sicherheit
 
 Auf iPhone und iPad
 • Prüfen Sie Ihre Vermögensübersicht mit Widgets für Home- und Sperrbildschirm. Die App unterstützt den Dunkelmodus.
+
+Vermögensprognose · Pro
+Schätzen Sie Ihr Vermögen für 3 Monate bis 5 Jahre anhand des Verlaufs ohne weitere Eingaben. Wählen Sie aus zehn Modellen, vergleichen Sie bis zu fünf gleichzeitig und prüfen Sie Prognosefehler anhand früherer Kontostände. Schätzwerte. Frühere Ergebnisse garantieren keine künftigen Ergebnisse.
+
+iAssets Pro
 • Nutzen Sie Grundfunktionen kostenlos oder schalten Sie Pro per Abo oder einmaligem Kauf dauerhaft frei. Mit Pro erfassen Sie unbegrenzt viele Aktien und Vermögenswerte, legen eigene Titel an und importieren oder exportieren Ihre Daten. Berechtigte Accounts können das Monatsabo 1 Monat kostenlos testen. Danach verlängert es sich automatisch zum lokalen Monatspreis. Apple bestimmt die Berechtigung.
 
 Keine Handelsausführung oder Anlageberatung. Kurse, Wechselkurse und Meldungen zu Kapitalmaßnahmen können verzögert oder unvollständig sein.

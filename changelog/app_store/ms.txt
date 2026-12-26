@@ -1,23 +1,19 @@
 iAssets: Jejak aset
 
-Unjuran aset · Pro
-Anggar aset bagi 3 bulan hingga 5 tahun berdasarkan sejarah tanpa input tambahan. Pilih daripada sepuluh model, bandingkan sehingga lima serentak dan semak ralat berdasarkan baki terdahulu. Anggaran sahaja. Prestasi lalu tidak menjamin hasil masa hadapan.
-
-Berapakah dividen dan faedah yang anda jangka bulan ini? Semak saham, dana, tunai dan deposit dalam mata wang pilihan anda.
-
-Ketik atau seret pada carta ringkasan untuk melihat jumlah nilai aset mengikut tarikh. Apabila mata wang ditukar, kadar yang disimpan bagi setiap hari digunakan.
+Saham, dana, aset kripto dan deposit dalam satu mata wang. Bandingkan akaun dan pantau dividen serta faedah. Aset kripto untuk paparan sahaja dengan Pro.
 
 Saham, dana dan ETF
 • Cari saham, dana dan ETF di pelbagai pasaran. Rekod belian dan jualan, semak untung rugi berasingan daripada dividen bersih serta ikuti pengumuman pecahan dan penggabungan saham. Sejarah urus niaga dan dividen masih boleh dilihat selepas kedudukan ditutup. Rekod saham yang sama dalam beberapa akaun dan bandingkan kos serta dividen mengikut akaun.
 
-Kalendar pendapatan
-• Bandingkan jangkaan dividen dan faedah deposit tetap dengan bayaran yang anda rekod secara manual. Semak purata pendapatan bulanan dan bandingkan tempoh yang sama pada tahun berlainan. Statistik tahunan menunjukkan bahagian pendapatan setiap saham, perubahan berbanding tahun sebelumnya dan jumlah mengikut akaun; rekod dividen menunjukkan setiap penerimaan. Semak pendapatan bulanan dan bandingkan dengan bulan serta tahun sebelumnya.
+Aset dalam pelbagai mata wang
+• Susun tunai, deposit dan pelaburan mengikut kategori sendiri. Tetapkan peringatan tarikh matang dan anggarkan kesan perubahan kadar tukaran terhadap jumlah aset. Rekod kenaikan dan pengurangan baki serta pindahan antara akaun aset dalam mata wang yang sama. Semak dalam sejarah perubahan.
+Ketik atau seret pada carta ringkasan untuk melihat jumlah nilai aset mengikut tarikh. Apabila mata wang ditukar, kadar yang disimpan bagi setiap hari digunakan.
 
 Aset kripto · Pro
 • Lihat aset spot, niaga hadapan dan pedagang utama Binance melalui akses API baca sahaja.
 
-Aset dalam pelbagai mata wang
-• Susun tunai, deposit dan pelaburan mengikut kategori sendiri. Tetapkan peringatan tarikh matang dan anggarkan kesan perubahan kadar tukaran terhadap jumlah aset. Rekod kenaikan dan pengurangan baki serta pindahan antara akaun aset dalam mata wang yang sama. Semak dalam sejarah perubahan.
+Kalendar pendapatan
+• Bandingkan jangkaan dividen dan faedah deposit tetap dengan bayaran yang anda rekod secara manual. Semak purata pendapatan bulanan dan bandingkan tempoh yang sama pada tahun berlainan. Statistik tahunan menunjukkan bahagian pendapatan setiap saham, perubahan berbanding tahun sebelumnya dan jumlah mengikut akaun; rekod dividen menunjukkan setiap penerimaan. Semak pendapatan bulanan dan bandingkan dengan bulan serta tahun sebelumnya.
 
 Privasi dan keselamatan
 • Tiada pendaftaran diperlukan. Apabila Rantai Kunci iCloud sistem diaktifkan, bukti kelayakan boleh disegerakkan antara peranti dengan Akaun Apple yang sama. Ia tidak dihantar ke pelayan pembangun atau disertakan dalam eksport JSON. Lindungi aplikasi dengan Face ID / Touch ID dan sembunyikan amaun dengan satu ketikan.
@@ -25,6 +21,11 @@ Privasi dan keselamatan
 
 Pada iPhone dan iPad
 • Semak gambaran keseluruhan aset dengan widget Skrin Utama dan Skrin Kunci. Mod gelap turut tersedia.
+
+Unjuran aset · Pro
+Anggar aset bagi 3 bulan hingga 5 tahun berdasarkan sejarah tanpa input tambahan. Pilih daripada sepuluh model, bandingkan sehingga lima serentak dan semak ralat berdasarkan baki terdahulu. Anggaran sahaja. Prestasi lalu tidak menjamin hasil masa hadapan.
+
+iAssets Pro
 • Gunakan ciri asas secara percuma atau buka Pro melalui langganan atau pembelian sekali seumur hidup. Dengan Pro, anda boleh merekod saham dan aset tanpa had, menambah saham tersuai serta mengimport dan mengeksport data. Akaun yang layak boleh mencuba pelan bulanan secara percuma selama 1 bulan, kemudian diperbaharui secara automatik pada harga bulanan tempatan. Apple menentukan kelayakan.
 
 Aplikasi ini tidak melaksanakan dagangan atau memberikan nasihat pelaburan. Harga, kadar tukaran dan pengumuman tindakan korporat mungkin lewat atau tidak lengkap.

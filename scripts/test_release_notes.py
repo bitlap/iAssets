@@ -94,6 +94,39 @@ class ReleaseNotesTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '8 aligned product features'):
             checker.validate('2.2.0')
 
+    def test_shared_beta_copy_keeps_features_but_omits_billing(self):
+        texts = checker.descriptions(self.root)
+        self.assertEqual(len(texts), 32)
+        self.assertEqual(texts['en-US'], texts['en-GB'])
+        for locale, text in texts.items():
+            self.assertLess(text.index('API'), text.index('Face ID'), locale)
+            self.assertIn('https://bitlap.org/iAssets/privacy/', text)
+            self.assertIn('Pro', text.split('\n\n')[1], locale)
+        self.assertIn('收益日历', texts['zh-Hans'])
+        self.assertIn('资产预测', texts['zh-Hans'])
+        self.assertNotIn('自动续订', texts['zh-Hans'])
+        self.assertNotIn('renews automatically', texts['en-US'])
+
+    def test_asset_types_in_store_and_beta_openings(self):
+        beta = checker.descriptions(self.root)
+        for code, locale, topics in [
+            ('zh', 'zh-Hans', ('股票', '基金', '数字币', '存款')),
+            ('zh_Hant', 'zh-Hant', ('股票', '基金', '數字幣', '存款')),
+            ('en', 'en-US', ('stocks', 'funds', 'crypto', 'deposits')),
+        ]:
+            for text in (checker.product_path(code).read_text(), beta[locale]):
+                opening = text.split('\n\n')[1].lower()
+                for topic in topics:
+                    self.assertIn(topic, opening)
+
+    def test_store_cannot_lead_with_pro(self):
+        path = checker.product_path('en')
+        blocks = path.read_text().split('\n\n')
+        blocks[1], blocks[8] = blocks[8], blocks[1]
+        path.write_text('\n\n'.join(blocks))
+        with self.assertRaisesRegex(ValueError, 'expected core features'):
+            checker.validate('2.2.0')
+
     def test_missing_sync_topic_is_rejected(self):
         path = checker.product_path('ja')
         path.write_text(path.read_text().replace('iCloud', 'Cloud'))
