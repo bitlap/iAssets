@@ -966,7 +966,7 @@ const Map<String, String> stringsJa = {
   "profitCumulative": "累計損益",
   "incomeStock": "株式損益",
   "annualTotal": "年間収益",
-  "annualStockNote": "株式損益は、決済済みを含み配当を除く累計損益の前月末比です。\n\n今月は最新の終値を使い、両方の終値がある月のみ各日の記録レートで換算します。",
+  "annualStockNote": "株式損益は、決済済みを含み配当を除く累計損益の前月末比です。\n\n各月の最後の有効な終値を使い、両方の終値がある月のみ各日の記録レートで換算します。",
   "closedDividends": "決済済みの配当金",
   "cumulativeDividends": "累計配当金",
   "closedCumulative": "累計決済損益",

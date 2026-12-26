@@ -985,7 +985,7 @@ const Map<String, String> stringsVi = {
   "profitCumulative": "Lãi lỗ lũy kế",
   "incomeStock": "Lãi lỗ cổ phiếu",
   "annualTotal": "Thu nhập năm",
-  "annualStockNote": "Chênh lệch lãi lỗ lũy kế giữa hai kỳ đóng cửa cuối tháng, gồm vị thế đã đóng và không tính cổ tức.\n\nTháng này dùng phiên đóng cửa gần nhất. Cần đủ cả hai giá trị theo tỷ giá đã lưu của từng phiên.",
+  "annualStockNote": "Chênh lệch lãi lỗ lũy kế giữa hai kỳ đóng cửa cuối tháng, gồm vị thế đã đóng và không tính cổ tức.\n\nMỗi tháng dùng giá trị đóng cửa hợp lệ cuối cùng. Cần đủ cả hai giá trị theo tỷ giá đã lưu của từng phiên.",
   "closedDividends": "Cổ tức từ vị thế đã đóng",
   "cumulativeDividends": "Cổ tức lũy kế",
   "closedCumulative": "Lãi lỗ từ vị thế đã đóng",

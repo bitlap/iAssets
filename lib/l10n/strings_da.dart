@@ -988,7 +988,7 @@ const Map<String, String> stringsDa = {
   "profitCumulative": "Samlet resultat",
   "incomeStock": "Aktieresultat",
   "annualTotal": "Årsindkomst",
-  "annualStockNote": "Ændring i samlet resultat mellem månedslukninger, med lukkede positioner og uden udbytte.\n\nAktuel måned bruger seneste dagslukning. Begge slutværdier kræves med hver sin gemte valutakurs.",
+  "annualStockNote": "Ændring i samlet resultat mellem månedslukninger, med lukkede positioner og uden udbytte.\n\nHver måned bruges den seneste gyldige lukkekurs. Begge slutværdier kræves med hver sin gemte valutakurs.",
   "closedDividends": "Udbytte fra lukkede positioner",
   "cumulativeDividends": "Samlet udbytte",
   "closedCumulative": "Resultat af lukkede positioner",

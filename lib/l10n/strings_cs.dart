@@ -992,7 +992,7 @@ const Map<String, String> stringsCs = {
   "profitCumulative": "Celkový výsledek",
   "incomeStock": "Výsledek akcií",
   "annualTotal": "Roční příjem",
-  "annualStockNote": "Změna kumulovaného výsledku mezi konci měsíců včetně uzavřených pozic, bez dividend.\n\nTento měsíc se použije poslední denní závěr. Jsou nutné obě závěrečné hodnoty s příslušnými uloženými kurzy.",
+  "annualStockNote": "Změna kumulovaného výsledku mezi konci měsíců včetně uzavřených pozic, bez dividend.\n\nZa každý měsíc se použije poslední platná denní závěrečná hodnota. Jsou nutné obě závěrečné hodnoty s příslušnými uloženými kurzy.",
   "closedDividends": "Dividendy z uzavřených pozic",
   "cumulativeDividends": "Dividendy celkem",
   "closedCumulative": "Výsledek uzavřených pozic",

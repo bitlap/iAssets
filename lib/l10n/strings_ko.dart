@@ -966,7 +966,7 @@ const Map<String, String> stringsKo = {
   "profitCumulative": "누적 손익",
   "incomeStock": "주식 손익",
   "annualTotal": "연간 수입",
-  "annualStockNote": "주식 손익은 청산 손익을 포함하고 배당금을 제외한 월말 누적 손익의 전월 말 대비 차이입니다.\n\n이번 달은 최신 종가를 사용합니다. 두 종가가 모두 있는 달만 각 종가 기록의 환율로 환산합니다.",
+  "annualStockNote": "주식 손익은 청산 손익을 포함하고 배당금을 제외한 월말 누적 손익의 전월 말 대비 차이입니다.\n\n매월 마지막으로 확인된 유효한 종가를 사용합니다. 두 종가가 모두 있는 달만 각 종가 기록의 환율로 환산합니다.",
   "closedDividends": "청산한 종목의 배당금",
   "cumulativeDividends": "누적 배당금",
   "closedCumulative": "누적 청산 손익",

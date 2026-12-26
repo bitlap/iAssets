@@ -981,7 +981,7 @@ const Map<String, String> stringsFr = {
   "profitCumulative": "Résultat cumulé",
   "incomeStock": "Résultat des actions",
   "annualTotal": "Revenu annuel",
-  "annualStockNote": "Variation du résultat cumulé entre deux clôtures mensuelles, positions closes incluses et dividendes exclus.\n\nPour le mois en cours, la dernière clôture est retenue. Les deux clôtures sont requises, chacune à son taux de change enregistré.",
+  "annualStockNote": "Variation du résultat cumulé entre deux clôtures mensuelles, positions closes incluses et dividendes exclus.\n\nChaque mois, la dernière clôture journalière valide est retenue. Les deux clôtures sont requises, chacune à son taux de change enregistré.",
   "closedDividends": "Dividendes des positions closes",
   "cumulativeDividends": "Dividendes cumulés",
   "closedCumulative": "Résultat cumulé des positions closes",

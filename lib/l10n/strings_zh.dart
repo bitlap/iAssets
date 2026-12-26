@@ -990,7 +990,7 @@ const Map<String, String> stringsZh = {
   "profitCumulative": "累计盈亏",
   "incomeStock": "股票收益",
   "annualTotal": "年度收益",
-  "annualStockNote": "每月股票收益＝本月末累计盈亏 − 上月末累计盈亏。本月用最新收盘值。\n\n含平仓盈亏，股息另计。按各自收盘记录的汇率折算。\n\n缺少任一收盘值时跳过该月，股票月均只算有效月份。",
+  "annualStockNote": "每月取最后一条有效收盘记录。股票收益＝该月累计盈亏 − 上月累计盈亏。\n\n含平仓盈亏，股息另计。按各自收盘记录的汇率折算。\n\n两个月都要有记录才能计算。月均只算有效月份。",
   "closedDividends": "累计平仓股息",
   "cumulativeDividends": "累计股息",
   "closedCumulative": "累计平仓盈亏",

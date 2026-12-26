@@ -989,7 +989,7 @@ const Map<String, String> stringsSv = {
   "profitCumulative": "Samlat resultat",
   "incomeStock": "Aktieresultat",
   "annualTotal": "Årsinkomst",
-  "annualStockNote": "Förändring i ackumulerat resultat mellan månadsslut, inklusive stängda positioner men utan utdelningar.\n\nFör aktuell månad används senaste dagsstängning. Båda slutvärdena krävs med respektive sparad växelkurs.",
+  "annualStockNote": "Förändring i ackumulerat resultat mellan månadsslut, inklusive stängda positioner men utan utdelningar.\n\nFör varje månad används det sista giltiga stängningsvärdet. Båda slutvärdena krävs med respektive sparad växelkurs.",
   "closedDividends": "Utdelning från stängda positioner",
   "cumulativeDividends": "Total utdelning",
   "closedCumulative": "Resultat för stängda positioner",

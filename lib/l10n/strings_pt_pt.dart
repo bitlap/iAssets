@@ -990,7 +990,7 @@ const Map<String, String> stringsPtPt = {
   "profitCumulative": "Resultado acumulado",
   "incomeStock": "Resultado das ações",
   "annualTotal": "Rendimento anual",
-  "annualStockNote": "Variação do resultado acumulado entre fechos mensais, incluindo posições fechadas e sem dividendos.\n\nEste mês usa-se o último fecho diário. São necessários ambos os fechos, cada um com a taxa de câmbio registada.",
+  "annualStockNote": "Variação do resultado acumulado entre fechos mensais, incluindo posições fechadas e sem dividendos.\n\nEm cada mês, usa-se o último fecho diário válido. São necessários ambos os fechos, cada um com a taxa de câmbio registada.",
   "closedDividends": "Dividendos de posições fechadas",
   "cumulativeDividends": "Dividendos acumulados",
   "closedCumulative": "Resultado das posições fechadas",

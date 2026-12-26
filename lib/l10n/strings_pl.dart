@@ -986,7 +986,7 @@ const Map<String, String> stringsPl = {
   "profitCumulative": "Wynik łączny",
   "incomeStock": "Wynik z akcji",
   "annualTotal": "Dochód roczny",
-  "annualStockNote": "Zmiana łącznego wyniku między zamknięciami miesięcy, z zamkniętymi pozycjami, bez dywidend.\n\nW bieżącym miesiącu używane jest ostatnie zamknięcie dnia. Wymagane są oba zamknięcia z zapisanymi kursami walut.",
+  "annualStockNote": "Zmiana łącznego wyniku między zamknięciami miesięcy, z zamkniętymi pozycjami, bez dywidend.\n\nDla każdego miesiąca stosuje się ostatnią prawidłową wartość zamknięcia. Wymagane są oba zamknięcia z zapisanymi kursami walut.",
   "closedDividends": "Dywidendy z zamkniętych pozycji",
   "cumulativeDividends": "Dywidendy łącznie",
   "closedCumulative": "Wynik zamkniętych pozycji",

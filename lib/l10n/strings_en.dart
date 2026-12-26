@@ -1023,7 +1023,7 @@ const Map<String, String> stringsEn = {
   "profitCumulative": "Cumulative P&L",
   "incomeStock": "Stock P&L",
   "annualTotal": "Annual earnings",
-  "annualStockNote": "Monthly stock P&L is the change in cumulative P&L between month ends. This month uses the latest close.\n\nClosed positions count. Dividends are separate. Each close uses its recorded exchange rate.\n\nMonths missing either close are excluded from stock totals and averages.",
+  "annualStockNote": "Monthly stock P&L compares cumulative P&L at the last valid close of each month with that of the previous month.\n\nClosed positions count. Dividends are separate. Each close uses its recorded exchange rate.\n\nBoth months need a valid close. Only months with a result count toward the average.",
   "closedDividends": "Closed-position dividends",
   "cumulativeDividends": "Cumulative dividends",
   "closedCumulative": "Closed P&L to date",

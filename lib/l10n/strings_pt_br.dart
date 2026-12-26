@@ -984,7 +984,7 @@ const Map<String, String> stringsPtBr = {
   "profitCumulative": "Resultado acumulado",
   "incomeStock": "Resultado das ações",
   "annualTotal": "Renda anual",
-  "annualStockNote": "Variação do resultado acumulado entre fechamentos mensais, incluindo posições encerradas e sem dividendos.\n\nNeste mês vale o último fechamento diário. São necessários os dois fechamentos, cada um com seu câmbio registrado.",
+  "annualStockNote": "Variação do resultado acumulado entre fechamentos mensais, incluindo posições encerradas e sem dividendos.\n\nEm cada mês, usa-se o último fechamento diário válido. São necessários os dois fechamentos, cada um com seu câmbio registrado.",
   "closedDividends": "Dividendos de posições encerradas",
   "cumulativeDividends": "Dividendos acumulados",
   "closedCumulative": "Resultado das posições encerradas",

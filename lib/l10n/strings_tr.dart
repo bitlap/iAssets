@@ -986,7 +986,7 @@ const Map<String, String> stringsTr = {
   "profitCumulative": "Birikimli kâr/zarar",
   "incomeStock": "Hisse kâr/zararı",
   "annualTotal": "Yıllık gelir",
-  "annualStockNote": "Kapalı pozisyonlar dahil, temettüler hariç birikimli kâr/zararın önceki ay sonuna göre farkıdır.\n\nBu ay için son günlük kapanış kullanılır. Her iki kapanış değeri gerekir ve kayıtlı kurlarıyla çevrilir.",
+  "annualStockNote": "Kapalı pozisyonlar dahil, temettüler hariç birikimli kâr/zararın önceki ay sonuna göre farkıdır.\n\nHer ayın son geçerli günlük kapanış değeri kullanılır. Her iki kapanış değeri gerekir ve kayıtlı kurlarıyla çevrilir.",
   "closedDividends": "Kapanan pozisyonların temettüleri",
   "cumulativeDividends": "Toplam temettü",
   "closedCumulative": "Kapanan pozisyonların kâr/zararı",

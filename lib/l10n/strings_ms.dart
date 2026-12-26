@@ -986,7 +986,7 @@ const Map<String, String> stringsMs = {
   "profitCumulative": "Untung rugi terkumpul",
   "incomeStock": "Untung rugi saham",
   "annualTotal": "Pendapatan tahunan",
-  "annualStockNote": "Perubahan untung rugi terkumpul antara penutupan bulanan, termasuk kedudukan ditutup tanpa dividen.\n\nBulan ini menggunakan penutupan harian terkini. Kedua-dua nilai mesti ada, dengan kadar tukaran yang direkodkan bagi setiap penutupan.",
+  "annualStockNote": "Perubahan untung rugi terkumpul antara penutupan bulanan, termasuk kedudukan ditutup tanpa dividen.\n\nSetiap bulan menggunakan nilai penutupan harian sah yang terakhir. Kedua-dua nilai mesti ada, dengan kadar tukaran yang direkodkan bagi setiap penutupan.",
   "closedDividends": "Dividen kedudukan ditutup",
   "cumulativeDividends": "Jumlah dividen",
   "closedCumulative": "Untung rugi kedudukan ditutup",

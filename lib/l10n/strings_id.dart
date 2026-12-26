@@ -988,7 +988,7 @@ const Map<String, String> stringsId = {
   "profitCumulative": "Laba rugi kumulatif",
   "incomeStock": "Laba rugi saham",
   "annualTotal": "Pendapatan tahunan",
-  "annualStockNote": "Selisih laba rugi kumulatif antara penutupan bulanan, termasuk posisi tertutup tanpa dividen.\n\nBulan ini memakai penutupan harian terbaru. Kedua nilai penutupan wajib tersedia dan memakai kurs masing-masing yang tercatat.",
+  "annualStockNote": "Selisih laba rugi kumulatif antara penutupan bulanan, termasuk posisi tertutup tanpa dividen.\n\nSetiap bulan menggunakan nilai penutupan harian terakhir yang valid. Kedua nilai penutupan wajib tersedia dan memakai kurs masing-masing yang tercatat.",
   "closedDividends": "Dividen posisi tertutup",
   "cumulativeDividends": "Total dividen",
   "closedCumulative": "Laba rugi posisi tertutup",

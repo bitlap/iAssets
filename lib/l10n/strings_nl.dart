@@ -978,7 +978,7 @@ const Map<String, String> stringsNl = {
   "profitCumulative": "Cumulatief resultaat",
   "incomeStock": "Aandelenresultaat",
   "annualTotal": "Jaarinkomen",
-  "annualStockNote": "Verandering in het cumulatieve resultaat tussen maandeinden, inclusief gesloten posities en zonder dividend.\n\nDeze maand telt de laatste dagsluiting. Beide slotwaarden zijn vereist, elk tegen de opgeslagen wisselkoers.",
+  "annualStockNote": "Verandering in het cumulatieve resultaat tussen maandeinden, inclusief gesloten posities en zonder dividend.\n\nVoor elke maand geldt de laatste geldige slotwaarde. Beide slotwaarden zijn vereist, elk tegen de opgeslagen wisselkoers.",
   "closedDividends": "Dividend uit gesloten posities",
   "cumulativeDividends": "Totaal dividend",
   "closedCumulative": "Resultaat gesloten posities",

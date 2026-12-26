@@ -980,7 +980,7 @@ const Map<String, String> stringsFi = {
   "profitCumulative": "Kokonaistulos",
   "incomeStock": "Osaketulos",
   "annualTotal": "Vuositulot",
-  "annualStockNote": "Kumulatiivisen tuloksen muutos kuun lopusta toiseen, suljetut positiot mukana ilman osinkoja.\n\nKuluvana kuukautena käytetään uusinta päätösarvoa. Molemmat päätösarvot tarvitaan omilla tallennetuilla valuuttakursseillaan.",
+  "annualStockNote": "Kumulatiivisen tuloksen muutos kuun lopusta toiseen, suljetut positiot mukana ilman osinkoja.\n\nKustakin kuukaudesta käytetään viimeistä kelvollista päätösarvoa. Molemmat päätösarvot tarvitaan omilla tallennetuilla valuuttakursseillaan.",
   "closedDividends": "Suljettujen positioiden osingot",
   "cumulativeDividends": "Osingot yhteensä",
   "closedCumulative": "Suljettujen positioiden tulos",

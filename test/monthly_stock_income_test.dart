@@ -111,20 +111,38 @@ void main() {
     expect(rows.last.through.day, 17);
     expect(rows.first.date, DateTime(2026, 1));
   });
-  test('缺上月末不能用更早的日线替代，不能跨月补差或用盘中样本', () {
+  test('月末缺价使用当月最后有效收盘，前后两个月共用该点，不跨空月或用盘中样本', () {
     final rows = read([
       point(1, 30, 20),
       point(2, 26, 6),
       point(2, 27, 8, close: false),
       point(3, 17, 38),
     ]);
-    expect(rows, isEmpty);
+    expect(rows.map((m) => m.amount), [-14, 32]);
+    expect(rows.first.through.day, 26);
+    expect(read([point(1, 30, 20), point(3, 17, 38)]), isEmpty);
     expect(read([point(2, 27, 2), point(3, 17, 8, intraday: true)]), isEmpty);
     expect(
-      read([point(2, 27, 2), point(3, 16, 8), point(3, 17, double.nan)]),
-      isEmpty,
+      read([point(2, 27, 2), point(3, 16, 8), point(3, 17, double.nan)])
+          .single
+          .amount,
+      6,
     );
     expect(read([point(2, 27, 2), point(3, 16, 8), point(3, 16, 12)]), isEmpty);
+  });
+  test('跨年回退，乱序冲突日和无效日不参与月度对比', () {
+    final points = [
+      point(1, 30, 101),
+      point(0, 29, 50),
+      point(1, 28, 62),
+      point(0, 31, double.nan),
+      point(1, 30, 100),
+    ];
+    final months = read(points);
+    expect(months.single.through.day, 28);
+    expect(months.single.amount, 12);
+    final periods = StockPeriods(months, points, ledger, 'USD', now);
+    expect(periods.amount(DateTime(2026, 1), day: 30), 12);
   });
   test('股票月均只除以有效月份，真实零值计入，缺失不计', () {
     final stats = AnnualIncome(
@@ -158,7 +176,8 @@ void main() {
     expect(stats.stockByMonth[2].amount, 50);
     expect(stats.history[2025]!.amount, 24);
     expect(periods.amount(DateTime(2026, 2), day: 17), 5);
-    expect(periods.amount(DateTime(2026, 2), day: 18)!.isNaN, isTrue);
+    expect(periods.amount(DateTime(2026, 2), day: 18), 5);
+    expect(periods.amount(DateTime(2026, 2), day: 16)!.isNaN, isTrue);
     expect(periods.amount(DateTime(2026, 2), day: 28), 30);
   });
   test('有持仓却缺收盘记录时现金合计标为部分数据，不计算同比', () {

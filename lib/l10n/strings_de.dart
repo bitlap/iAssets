@@ -989,7 +989,7 @@ const Map<String, String> stringsDe = {
   "profitCumulative": "Kumulierte G/V",
   "incomeStock": "Aktienergebnis",
   "annualTotal": "Jahreseinkommen",
-  "annualStockNote": "Differenz des kumulierten Ergebnisses zum Vormonatsende, inklusive geschlossener Positionen, ohne Dividenden.\n\nIm laufenden Monat zählt der letzte Tagesschluss. Beide Schlusswerte sind erforderlich, jeweils zum gespeicherten Wechselkurs.",
+  "annualStockNote": "Differenz des kumulierten Ergebnisses zum Vormonatsende, inklusive geschlossener Positionen, ohne Dividenden.\n\nFür jeden Monat zählt der letzte verfügbare gültige Schlusswert. Beide Schlusswerte sind erforderlich, jeweils zum gespeicherten Wechselkurs.",
   "closedDividends": "Dividenden geschlossener Positionen",
   "cumulativeDividends": "Dividenden gesamt",
   "closedCumulative": "G/V geschlossener Positionen",

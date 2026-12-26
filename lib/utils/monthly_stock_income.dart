@@ -46,6 +46,37 @@ List<StockIncomeGroup> stockIncomeGroups(Iterable<StockMonth> months) {
   });
 }
 
+int _monthKey(DateTime date) => date.year * 12 + date.month - 1;
+
+// The calendar, comparison periods and account detail must agree on the
+// same close. Exclude conflicting dates even when input arrives out of order.
+Map<int, ProfitSnapshot> _validCloses(
+  Iterable<ProfitSnapshot> points,
+  ClosedProfitTimeline closed,
+  DateTime now,
+  bool demo,
+) {
+  final byDay = <int, ProfitSnapshot>{};
+  final seen = <int>{};
+  for (final p in points) {
+    if (p.verifiedIntraday ||
+        p.time.isAfter(now) ||
+        (!demo && !p.closeBackfilled)) {
+      continue;
+    }
+    final d = demo ? p.time : p.time.toUtc();
+    if (d.weekday > 5 || _monthKey(d) > _monthKey(now)) continue;
+    final key = _monthKey(d) * 32 + d.day;
+    if (!seen.add(key)) {
+      byDay.remove(key);
+    } else if (p.holdingProfit != null &&
+        closed.dailyValue(p, false).isFinite) {
+      byDay[key] = p;
+    }
+  }
+  return byDay;
+}
+
 /// Separate the full calendar series from comparable, elapsed periods.
 /// Null means no exposure, NaN means an expected close could not be verified.
 class StockPeriods {
@@ -58,7 +89,6 @@ class StockPeriods {
   final Map<int, double> _daily;
   final Set<int> _invested;
   final Map<int, StockMonth> _byMonth;
-  static int _key(DateTime d) => d.year * 12 + d.month - 1;
   StockPeriods(
     this.months,
     List<ProfitSnapshot> points,
@@ -66,29 +96,19 @@ class StockPeriods {
     String currency,
     DateTime now, {
     bool demo = false,
-  }) : _byMonth = {for (final m in months) _key(m.date): m},
+  }) : _byMonth = {for (final m in months) _monthKey(m.date): m},
        _daily = {},
        _invested = {} {
     final closed = ClosedProfitTimeline(ledger, currency);
-    final current = _key(now);
-    for (final p in points) {
-      if (p.verifiedIntraday ||
-          p.time.isAfter(now) ||
-          (!demo && !p.closeBackfilled)) {
-        continue;
-      }
-      final d = demo ? p.time : p.time.toUtc();
-      if (d.weekday > 5) continue;
-      final key = _key(d) * 32 + d.day;
-      _daily[key] = _daily.containsKey(key) || p.holdingProfit == null
-          ? double.nan
-          : closed.dailyValue(p, false);
+    final current = _monthKey(now);
+    for (final e in _validCloses(points, closed, now, demo).entries) {
+      _daily[e.key] = closed.dailyValue(e.value, false);
     }
     void mark(List<OperationRecord> rows, int last) {
       int? first;
       for (final row in rows) {
         final t = row.executedAt ?? row.date;
-        final k = _key(demo ? t : t.toUtc());
+        final k = _monthKey(demo ? t : t.toUtc());
         if (first == null || k < first) first = k;
       }
       // Without a purchase date we can only establish exposure this month.
@@ -104,7 +124,7 @@ class StockPeriods {
     }
     for (final p in ledger.closed) {
       final t = p.sale.executedAt ?? p.sale.date;
-      mark(p.operations, _key(demo ? t : t.toUtc()));
+      mark(p.operations, _monthKey(demo ? t : t.toUtc()));
     }
     // Daily-only legacy imports may have no surviving transaction ledger.
     if (_daily.isNotEmpty && _invested.isEmpty) {
@@ -116,21 +136,19 @@ class StockPeriods {
       }
     }
   }
-  DateTime? through(DateTime month) => _byMonth[_key(month)]?.through;
+  DateTime? through(DateTime month) => _byMonth[_monthKey(month)]?.through;
   double? amount(DateTime month, {int? day}) {
-    final key = _key(month);
+    final key = _monthKey(month);
     final full = _byMonth[key];
     if (day == null) {
       return full?.amount ?? (_invested.contains(key) ? double.nan : null);
     }
     double? close(int k, int day) {
-      final end = DateTime.utc(k ~/ 12, k % 12 + 2, 0);
-      var d = DateTime.utc(end.year, end.month, day > end.day ? end.day : day);
-      while (d.weekday > 5) {
-        d = d.subtract(const Duration(days: 1));
+      for (var d = day > 31 ? 31 : day; d >= 1; d--) {
+        final value = _daily[k * 32 + d];
+        if (value != null) return value;
       }
-      if (_key(d) != k) return null;
-      return _daily[k * 32 + d.day];
+      return null;
     }
 
     final from = close(key - 1, 31), to = close(key, day);
@@ -228,41 +246,6 @@ List<StockMonth> monthlyStockIncome(
   Set<ProfitSnapshot>? missing,
   Map<DateTime, Map<String, double>> recovered = const {},
 }) {
-  final ends = <int, ProfitSnapshot>{};
-  final duplicates = <int>{};
-  final current = now.year * 12 + now.month - 1;
-  for (final p in points) {
-    if (p.verifiedIntraday ||
-        p.time.isAfter(now) ||
-        (!demo && !p.closeBackfilled)) {
-      continue;
-    }
-    final at = demo ? p.time : p.time.toUtc();
-    final key = at.year * 12 + at.month - 1;
-    if (key > current || at.weekday > DateTime.friday) continue;
-    if (key != current) {
-      var end = DateTime.utc(at.year, at.month + 1, 0);
-      while (end.weekday > DateTime.friday) {
-        end = end.subtract(const Duration(days: 1));
-      }
-      if (at.day != end.day) continue;
-    }
-    final previous = ends[key];
-    if (previous != null) {
-      final last = demo ? previous.time : previous.time.toUtc();
-      if (last.day == at.day) duplicates.add(key);
-      if (last.day >= at.day) continue;
-      duplicates.remove(key);
-    }
-    ends[key] = p;
-  }
-  if (ends.length < 2) return const [];
-  final byCycle = {
-    for (final s in ledger.stocks)
-      profitCycleKey(s, ledger.operations[s.positionKey] ?? const []): s,
-    for (final p in ledger.closed)
-      profitCycleKey(p.stock, p.operations): p.stock,
-  };
   final sales =
       <
         ({StockModel stock, DateTime time, DateTime recognized, double value})
@@ -277,6 +260,21 @@ List<StockMonth> monthlyStockIncome(
       value: value,
     )),
   );
+  final ends = <int, ProfitSnapshot>{};
+  for (final entry in _validCloses(points, closed, now, demo).entries) {
+    final month = entry.key ~/ 32;
+    final previous = ends[month];
+    if (previous == null || entry.value.time.isAfter(previous.time)) {
+      ends[month] = entry.value;
+    }
+  }
+  if (ends.length < 2) return const [];
+  final byCycle = {
+    for (final s in ledger.stocks)
+      profitCycleKey(s, ledger.operations[s.positionKey] ?? const []): s,
+    for (final p in ledger.closed)
+      profitCycleKey(p.stock, p.operations): p.stock,
+  };
   List<StockAccountResult>? split(
     ProfitSnapshot before,
     ProfitSnapshot after,
@@ -319,9 +317,7 @@ List<StockMonth> monthlyStockIncome(
   }
 
   final values = {
-    for (final e in ends.entries)
-      if (!duplicates.contains(e.key) && e.value.holdingProfit != null)
-        e.key: closed.dailyValue(e.value, false),
+    for (final e in ends.entries) e.key: closed.dailyValue(e.value, false),
   };
   final result = <StockMonth>[];
   for (final key in values.keys.toList()..sort()) {

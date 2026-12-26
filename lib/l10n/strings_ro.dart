@@ -980,7 +980,7 @@ const Map<String, String> stringsRo = {
   "profitCumulative": "Rezultat cumulat",
   "incomeStock": "Rezultat din acțiuni",
   "annualTotal": "Venit anual",
-  "annualStockNote": "Diferența rezultatului cumulat între închiderile lunare, cu pozițiile închise și fără dividende.\n\nLuna curentă folosește ultima închidere zilnică. Sunt necesare ambele valori, fiecare la cursul înregistrat.",
+  "annualStockNote": "Diferența rezultatului cumulat între închiderile lunare, cu pozițiile închise și fără dividende.\n\nPentru fiecare lună se folosește ultima închidere zilnică validă. Sunt necesare ambele valori, fiecare la cursul înregistrat.",
   "closedDividends": "Dividende din poziții închise",
   "cumulativeDividends": "Dividende cumulate",
   "closedCumulative": "Rezultatul pozițiilor închise",
