@@ -1,23 +1,19 @@
 iAssets: Varlık ve temettü
 
-Varlık tahmini · Pro
-Ek veri girmeden geçmiş kayıtlarla 3 ay ile 5 yıl arasındaki varlıklarınızı tahmin edin. On model arasından seçim yapın, aynı anda en fazla beşini karşılaştırın ve geçmiş bakiyelerle hataları ölçün. Yalnızca tahmindir. Geçmiş sonuçlar geleceği garanti etmez.
-
-Bu ay ne kadar temettü ve faiz bekliyorsunuz? Hisseleri, fonları, nakdi ve mevduatı seçtiğiniz para biriminde görün.
-
-Tarihe göre toplam varlık değerini görmek için genel bakış grafiğine dokunun veya parmağınızı üzerinde gezdirin. Para birimi değiştiğinde o gün kaydedilen kurlar kullanılır.
+Hisseler, fonlar, kripto varlıklar ve mevduatlar tek para biriminde. Hesapları karşılaştırın, temettü ve faizi izleyin. Kripto Pro’da salt okunurdur.
 
 Hisseler, fonlar ve ETF’ler
 • Farklı piyasalarda hisse, fon ve ETF arayın. Alım satımları kaydedin, kâr ve zararı net temettülerden ayrı inceleyin. Hisse bölünmelerini ve birleştirmelerini takip edin. Pozisyonu kapattıktan sonra da işlem ve temettü geçmişini görebilirsiniz. Aynı hisseyi farklı hesaplarda kaydedin ve maliyetleri ve temettüleri hesap bazında karşılaştırın.
 
-Gelir takvimi
-• Beklenen temettüleri ve vadeli mevduat faizlerini elle kaydettiğiniz ödemelerle karşılaştırın. Aylık ortalamayı görün ve farklı yılların aynı dönemlerini karşılaştırın. Yıllık istatistikler her hissenin gelir payını, önceki yıla göre değişimleri ve hesap bazında toplamları gösterir; temettü kayıtları her tahsilatı ayrı ayrı gösterir. Aylık geliri inceleyin ve önceki ay ve yılla karşılaştırın.
+Farklı para birimlerinde varlıklar
+• Nakit, mevduat ve yatırımlarınızı kendi kategorilerinize ayırın. Vade hatırlatıcıları ayarlayın ve döviz kuru değişimlerinin toplam değere etkisini hesaplayın. Bakiye artışlarını, azalışlarını ve aynı para birimindeki varlık hesapları arasındaki aktarımları kaydedin. Bunları değişiklik geçmişinde inceleyin.
+Tarihe göre toplam varlık değerini görmek için genel bakış grafiğine dokunun veya parmağınızı üzerinde gezdirin. Para birimi değiştiğinde o gün kaydedilen kurlar kullanılır.
 
 Kripto varlıklar · Pro
 • Binance spot, vadeli işlem ve lider yatırımcı varlıklarını salt okunur API erişimiyle görüntüleyin.
 
-Farklı para birimlerinde varlıklar
-• Nakit, mevduat ve yatırımlarınızı kendi kategorilerinize ayırın. Vade hatırlatıcıları ayarlayın ve döviz kuru değişimlerinin toplam değere etkisini hesaplayın. Bakiye artışlarını, azalışlarını ve aynı para birimindeki varlık hesapları arasındaki aktarımları kaydedin. Bunları değişiklik geçmişinde inceleyin.
+Gelir takvimi
+• Beklenen temettüleri ve vadeli mevduat faizlerini elle kaydettiğiniz ödemelerle karşılaştırın. Aylık ortalamayı görün ve farklı yılların aynı dönemlerini karşılaştırın. Yıllık istatistikler her hissenin gelir payını, önceki yıla göre değişimleri ve hesap bazında toplamları gösterir; temettü kayıtları her tahsilatı ayrı ayrı gösterir. Aylık geliri inceleyin ve önceki ay ve yılla karşılaştırın.
 
 Gizlilik ve güvenlik
 • Kayıt gerekmez. Sistemin iCloud Anahtar Zinciri açıkken kimlik bilgileri aynı Apple Hesabını kullanan aygıtlar arasında eşzamanlanabilir. Geliştirici sunucularına gönderilmez veya JSON dışa aktarımlarına dahil edilmez. Uygulamayı Face ID / Touch ID ile kilitleyin ve tutarları tek dokunuşla gizleyin.
@@ -25,6 +21,11 @@ Gizlilik ve güvenlik
 
 iPhone ve iPad’de
 • Ana Ekran ve Kilitli Ekran araç takımlarıyla varlık özetinizi hızla kontrol edin. Koyu mod da desteklenir.
+
+Varlık tahmini · Pro
+Ek veri girmeden geçmiş kayıtlarla 3 ay ile 5 yıl arasındaki varlıklarınızı tahmin edin. On model arasından seçim yapın, aynı anda en fazla beşini karşılaştırın ve geçmiş bakiyelerle hataları ölçün. Yalnızca tahmindir. Geçmiş sonuçlar geleceği garanti etmez.
+
+iAssets Pro
 • Temel özellikleri ücretsiz kullanın veya abonelik ya da tek seferlik ömür boyu satın alımla Pro’yu açın. Pro ile sınırsız sayıda hisse ve varlık kaydedebilir, özel hisse ekleyebilir, verileri içe ve dışa aktarabilirsiniz. Uygun hesaplar aylık planı 1 ay ücretsiz deneyebilir. Ardından yerel aylık fiyat üzerinden otomatik yenilenir. Uygunluğu Apple belirler.
 
 Uygulama işlem yapmaz ve yatırım tavsiyesi vermez. Fiyatlar, döviz kurları ve şirket duyuruları gecikebilir veya eksik olabilir.

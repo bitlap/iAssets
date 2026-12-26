@@ -1,23 +1,19 @@
 iAssets: Evidența activelor
 
-Prognoza activelor · Pro
-Estimează activele de la 3 luni la 5 ani din istoricul existent, fără date noi. Alege dintre zece modele, compară până la cinci simultan și verifică erorile față de soldurile trecute. Doar estimări. Rezultatele trecute nu garantează rezultate viitoare.
-
-Ce dividende și dobânzi aștepți luna aceasta? Vezi valoarea acțiunilor, fondurilor, numerarului și depozitelor în moneda preferată.
-
-Atingeți graficul de ansamblu sau glisați pe el pentru a vedea valoarea totală a activelor pe zile. La schimbarea monedei se folosesc cursurile salvate în ziua respectivă.
+Acțiuni, fonduri, criptomonede și depozite într-o singură monedă. Compară conturi și urmărește dividende și dobânzi. Criptomonedele sunt doar pentru consultare în Pro.
 
 Acțiuni, fonduri și ETF-uri
 • Caută acțiuni, fonduri și ETF-uri pe mai multe piețe. Notează cumpărările și vânzările, vezi câștigurile și pierderile separat de dividendele nete și urmărește divizările și consolidările de acțiuni. Istoricul tranzacțiilor și dividendelor rămâne disponibil după închiderea poziției. Înregistrează aceeași acțiune în mai multe conturi și compară costurile și dividendele pe cont.
 
-Calendar venituri
-• Compară dividendele și dobânzile estimate la depozitele la termen cu încasările introduse manual. Vezi media lunară și compară aceeași perioadă din ani diferiți. Statisticile anuale arată ponderea fiecărei acțiuni în venituri, variațiile față de anul precedent și totalurile pe cont; istoricul dividendelor arată fiecare încasare. Analizați venitul lunar și comparați-l cu luna și anul anterior.
+Active în mai multe valute
+• Grupează numerarul, depozitele și investițiile în categorii proprii. Setează mementouri pentru scadențe și estimează efectul cursului valutar asupra totalului. Înregistrează creșterile și scăderile de sold și transferurile între conturi de active în aceeași monedă. Verifică-le în istoricul modificărilor.
+Atingeți graficul de ansamblu sau glisați pe el pentru a vedea valoarea totală a activelor pe zile. La schimbarea monedei se folosesc cursurile salvate în ziua respectivă.
 
 Criptomonede · Pro
 • Vezi activele Binance spot, futures și ale traderului principal prin acces API doar pentru citire.
 
-Active în mai multe valute
-• Grupează numerarul, depozitele și investițiile în categorii proprii. Setează mementouri pentru scadențe și estimează efectul cursului valutar asupra totalului. Înregistrează creșterile și scăderile de sold și transferurile între conturi de active în aceeași monedă. Verifică-le în istoricul modificărilor.
+Calendar venituri
+• Compară dividendele și dobânzile estimate la depozitele la termen cu încasările introduse manual. Vezi media lunară și compară aceeași perioadă din ani diferiți. Statisticile anuale arată ponderea fiecărei acțiuni în venituri, variațiile față de anul precedent și totalurile pe cont; istoricul dividendelor arată fiecare încasare. Analizați venitul lunar și comparați-l cu luna și anul anterior.
 
 Confidențialitate și securitate
 • Fără înregistrare. Când Portchei iCloud al sistemului este activat, datele de acces se pot sincroniza între dispozitive cu același Cont Apple. Nu sunt trimise serverelor dezvoltatorului și nu sunt incluse în exporturile JSON. Protejează aplicația cu Face ID / Touch ID și ascunde sumele cu o atingere.
@@ -25,6 +21,11 @@ Confidențialitate și securitate
 
 Pe iPhone și iPad
 • Consultă rapid activele cu widgeturi pe ecranul principal și pe ecranul blocat. Poți folosi și modul întunecat.
+
+Prognoza activelor · Pro
+Estimează activele de la 3 luni la 5 ani din istoricul existent, fără date noi. Alege dintre zece modele, compară până la cinci simultan și verifică erorile față de soldurile trecute. Doar estimări. Rezultatele trecute nu garantează rezultate viitoare.
+
+iAssets Pro
 • Folosește gratuit funcțiile de bază sau deblochează Pro prin abonament ori achiziție unică pe viață. Cu Pro poți înregistra acțiuni și active fără limită, adăuga acțiuni personalizate și importa sau exporta date. Conturile eligibile pot încerca planul lunar gratuit timp de 1 lună. Apoi se reînnoiește automat la prețul lunar local. Apple stabilește eligibilitatea.
 
 Aplicația nu execută tranzacții și nu oferă consultanță în investiții. Cotațiile, cursurile valutare și anunțurile companiilor pot întârzia sau lipsi.

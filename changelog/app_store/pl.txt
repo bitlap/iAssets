@@ -1,23 +1,19 @@
 iAssets: Twój portfel
 
-Prognoza aktywów · Pro
-Oszacuj aktywa na okres od 3 miesięcy do 5 lat na podstawie historii bez dodatkowych danych. Wybierz spośród dziesięciu modeli, porównuj do pięciu naraz i sprawdź błędy na wcześniejszych saldach. Tylko szacunki. Wyniki historyczne nie gwarantują przyszłych.
-
-Ile dywidend i odsetek spodziewasz się w tym miesiącu? Sprawdź wartość akcji, funduszy, gotówki i lokat w wybranej walucie.
-
-Dotknij wykresu podsumowania lub przesuń po nim palcem, aby zobaczyć łączną wartość aktywów według daty. Przy zmianie waluty obowiązują kursy zapisane danego dnia.
+Akcje, fundusze, kryptowaluty i lokaty w jednej walucie. Porównuj rachunki i sprawdzaj dywidendy oraz odsetki. Kryptowaluty w Pro tylko do odczytu.
 
 Akcje, fundusze i ETF-y
 • Wyszukuj akcje, fundusze i ETF-y na różnych rynkach. Zapisuj zakupy i sprzedaż, przeglądaj zyski i straty oddzielnie od dywidend netto i sprawdzaj informacje o podziałach i scaleniach akcji. Historia transakcji i dywidend pozostaje dostępna po zamknięciu pozycji. Zapisuj akcje tej samej spółki na różnych rachunkach i porównuj koszty oraz dywidendy dla każdego z nich.
 
-Kalendarz dochodów
-• Porównuj planowane dywidendy i odsetki z lokat z ręcznie wpisanymi wpływami. Sprawdź średni miesięczny dochód i porównaj te same okresy w różnych latach. Statystyki roczne pokazują udział każdej akcji w dochodzie, zmiany rok do roku i sumy według kont; historia dywidend pokazuje każdy wpływ osobno. Przeglądaj miesięczne dochody i porównuj je z poprzednim miesiącem i rokiem.
+Majątek w wielu walutach
+• Grupuj gotówkę, lokaty i inwestycje we własnych kategoriach. Ustaw przypomnienia o końcu lokat i sprawdź, jak zmiany kursów walut wpłynęłyby na całość majątku. Zapisuj zwiększenia i zmniejszenia salda oraz przesunięcia między rachunkami aktywów w tej samej walucie. Sprawdzaj je w historii zmian.
+Dotknij wykresu podsumowania lub przesuń po nim palcem, aby zobaczyć łączną wartość aktywów według daty. Przy zmianie waluty obowiązują kursy zapisane danego dnia.
 
 Kryptowaluty · Pro
 • Przeglądaj aktywa spot, futures i głównego tradera Binance przez API tylko do odczytu.
 
-Majątek w wielu walutach
-• Grupuj gotówkę, lokaty i inwestycje we własnych kategoriach. Ustaw przypomnienia o końcu lokat i sprawdź, jak zmiany kursów walut wpłynęłyby na całość majątku. Zapisuj zwiększenia i zmniejszenia salda oraz przesunięcia między rachunkami aktywów w tej samej walucie. Sprawdzaj je w historii zmian.
+Kalendarz dochodów
+• Porównuj planowane dywidendy i odsetki z lokat z ręcznie wpisanymi wpływami. Sprawdź średni miesięczny dochód i porównaj te same okresy w różnych latach. Statystyki roczne pokazują udział każdej akcji w dochodzie, zmiany rok do roku i sumy według kont; historia dywidend pokazuje każdy wpływ osobno. Przeglądaj miesięczne dochody i porównuj je z poprzednim miesiącem i rokiem.
 
 Prywatność i bezpieczeństwo
 • Bez rejestracji. Po włączeniu systemowego Pęku kluczy iCloud dane dostępu mogą synchronizować się między urządzeniami tego samego konta Apple. Nie są wysyłane na serwery dewelopera ani umieszczane w eksportach JSON. Chroń aplikację za pomocą Face ID / Touch ID i ukrywaj kwoty jednym stuknięciem.
@@ -25,6 +21,11 @@ Prywatność i bezpieczeństwo
 
 Na iPhonie i iPadzie
 • Sprawdzaj majątek w widżetach na ekranie początkowym i ekranie blokady. Dostępny jest też tryb ciemny.
+
+Prognoza aktywów · Pro
+Oszacuj aktywa na okres od 3 miesięcy do 5 lat na podstawie historii bez dodatkowych danych. Wybierz spośród dziesięciu modeli, porównuj do pięciu naraz i sprawdź błędy na wcześniejszych saldach. Tylko szacunki. Wyniki historyczne nie gwarantują przyszłych.
+
+iAssets Pro
 • Korzystaj z podstawowych funkcji za darmo lub odblokuj Pro subskrypcją albo jednorazowym zakupem na stałe. Pro pozwala zapisywać akcje i aktywa bez limitu, dodawać własne akcje oraz importować i eksportować dane. Uprawnione konta mogą wypróbować plan miesięczny bezpłatnie przez 1 miesiąc. Następnie odnawia się on automatycznie w lokalnej cenie miesięcznej. Apple określa uprawnienia.
 
 Aplikacja nie realizuje zleceń ani nie doradza w inwestowaniu. Notowania, kursy walut i informacje o zdarzeniach korporacyjnych mogą być opóźnione lub niepełne.

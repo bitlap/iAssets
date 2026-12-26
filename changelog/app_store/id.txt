@@ -1,23 +1,19 @@
 iAssets: Aset dan dividen
 
-Proyeksi aset · Pro
-Perkirakan aset untuk 3 bulan hingga 5 tahun dari riwayat tanpa input tambahan. Pilih dari sepuluh model, bandingkan hingga lima sekaligus dan periksa galat dengan saldo terdahulu. Hanya estimasi. Hasil masa lalu tidak menjamin hasil mendatang.
-
-Berapa dividen dan bunga yang Anda nantikan bulan ini? Lihat saham, reksa dana, kas, dan deposito dalam mata uang pilihan Anda.
-
-Ketuk atau geser pada grafik ringkasan untuk melihat nilai total aset per tanggal. Saat mata uang berubah, kurs yang tersimpan untuk tiap hari digunakan.
+Saham, reksa dana, aset kripto, dan deposito dalam satu mata uang. Bandingkan akun serta pantau dividen dan bunga. Aset kripto hanya bisa dilihat dengan Pro.
 
 Saham, reksa dana, dan ETF
 • Cari saham, reksa dana, dan ETF di berbagai pasar. Catat pembelian dan penjualan, lihat laba rugi terpisah dari dividen bersih, serta pantau pemecahan dan penggabungan saham. Riwayat transaksi dan dividen tetap tersedia setelah posisi ditutup. Catat saham yang sama di beberapa akun dan bandingkan biaya serta dividen tiap akun.
 
-Kalender pendapatan
-• Bandingkan perkiraan dividen dan bunga deposito dengan pembayaran yang Anda catat secara manual. Lihat rata-rata pendapatan bulanan dan bandingkan periode yang sama pada tahun berbeda. Statistik tahunan menampilkan porsi pendapatan setiap saham, perubahan dibanding tahun sebelumnya, dan total per akun; catatan dividen menampilkan setiap penerimaan. Tinjau pendapatan bulanan dengan perbandingan terhadap bulan dan tahun sebelumnya.
+Aset dalam berbagai mata uang
+• Kelompokkan kas, deposito, dan investasi sesuai kebutuhan. Atur pengingat jatuh tempo dan simulasikan dampak perubahan kurs terhadap total aset. Catat penambahan dan pengurangan saldo serta pemindahan antar akun aset dengan mata uang yang sama. Lihat hasilnya di riwayat perubahan.
+Ketuk atau geser pada grafik ringkasan untuk melihat nilai total aset per tanggal. Saat mata uang berubah, kurs yang tersimpan untuk tiap hari digunakan.
 
 Aset kripto · Pro
 • Lihat aset spot, futures, dan lead trader Binance melalui akses API hanya baca.
 
-Aset dalam berbagai mata uang
-• Kelompokkan kas, deposito, dan investasi sesuai kebutuhan. Atur pengingat jatuh tempo dan simulasikan dampak perubahan kurs terhadap total aset. Catat penambahan dan pengurangan saldo serta pemindahan antar akun aset dengan mata uang yang sama. Lihat hasilnya di riwayat perubahan.
+Kalender pendapatan
+• Bandingkan perkiraan dividen dan bunga deposito dengan pembayaran yang Anda catat secara manual. Lihat rata-rata pendapatan bulanan dan bandingkan periode yang sama pada tahun berbeda. Statistik tahunan menampilkan porsi pendapatan setiap saham, perubahan dibanding tahun sebelumnya, dan total per akun; catatan dividen menampilkan setiap penerimaan. Tinjau pendapatan bulanan dengan perbandingan terhadap bulan dan tahun sebelumnya.
 
 Privasi dan keamanan
 • Tanpa pendaftaran. Jika Rantai Kunci iCloud sistem diaktifkan, kredensial dapat disinkronkan antarperangkat dengan Akun Apple yang sama. Kredensial tidak dikirim ke server pengembang atau disertakan dalam ekspor JSON. Lindungi aplikasi dengan Face ID / Touch ID dan sembunyikan nominal dengan satu ketukan.
@@ -25,6 +21,11 @@ Privasi dan keamanan
 
 Di iPhone dan iPad
 • Lihat ringkasan aset dengan widget Layar Utama dan Layar Terkunci. Mode gelap juga tersedia.
+
+Proyeksi aset · Pro
+Perkirakan aset untuk 3 bulan hingga 5 tahun dari riwayat tanpa input tambahan. Pilih dari sepuluh model, bandingkan hingga lima sekaligus dan periksa galat dengan saldo terdahulu. Hanya estimasi. Hasil masa lalu tidak menjamin hasil mendatang.
+
+iAssets Pro
 • Gunakan fitur dasar secara gratis atau buka Pro dengan langganan atau pembelian seumur hidup. Dengan Pro, Anda dapat mencatat saham dan aset tanpa batas, menambahkan saham kustom, serta mengimpor dan mengekspor data. Akun yang memenuhi syarat dapat mencoba paket bulanan gratis selama 1 bulan, lalu diperpanjang otomatis dengan harga bulanan setempat. Apple menentukan kelayakan.
 
 Aplikasi ini tidak menjalankan transaksi atau memberikan saran investasi. Harga, kurs, dan pengumuman aksi korporasi dapat terlambat atau tidak lengkap.

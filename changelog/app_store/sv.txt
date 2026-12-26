@@ -1,23 +1,19 @@
 iAssets: Dina tillgångar
 
-Tillgångsprognos · Pro
-Uppskatta tillgångarna 3 månader till 5 år framåt med din historik utan extra inmatning. Välj bland tio modeller, jämför upp till fem samtidigt och kontrollera felen mot tidigare saldon. Endast uppskattningar. Tidigare resultat garanterar inte framtida utfall.
-
-Hur mycket väntar du dig i utdelning och ränta den här månaden? Se aktier, fonder, kontanter och sparande i valfri valuta.
-
-Tryck eller dra på översiktsdiagrammet för att se tillgångarnas totala värde per datum. Vid valutabyte används de sparade dagskurserna.
+Aktier, fonder, krypto och insättningar i en valuta. Jämför konton och följ utdelningar och räntor. Krypto visas i skrivskyddat läge med Pro.
 
 Aktier, fonder och ETF:er
 • Sök efter aktier, fonder och ETF:er på flera marknader. Registrera köp och försäljningar, se vinster och förluster separat från nettoutdelningar och följ aktiesplittar och sammanläggningar. Du kan se affärer och utdelningar även efter att du sålt hela innehavet. Registrera samma aktie på flera konton och jämför kostnader och utdelningar per konto.
 
-Inkomstkalender
-• Jämför väntade utdelningar och räntor på fasträntekonton med beloppen du registrerar manuellt. Se snittet per månad och jämför samma period olika år. Årsstatistiken visar varje akties andel av inkomsten, förändringar jämfört med föregående år och summor per konto; utdelningshistoriken visar varje inbetalning. Granska månadsinkomster och jämför med föregående månad och år.
+Tillgångar i flera valutor
+• Ordna kontanter, sparande och investeringar i egna kategorier. Få påminnelser inför förfallodagar och se hur ändrade valutakurser skulle påverka totalen. Registrera saldoökningar, saldominskningar och överföringar mellan tillgångskonton i samma valuta. Se dem i ändringshistoriken.
+Tryck eller dra på översiktsdiagrammet för att se tillgångarnas totala värde per datum. Vid valutabyte används de sparade dagskurserna.
 
 Krypto · Pro
 • Se Binance-tillgångar för spot, terminer och lead trader via API-åtkomst med enbart läsbehörighet.
 
-Tillgångar i flera valutor
-• Ordna kontanter, sparande och investeringar i egna kategorier. Få påminnelser inför förfallodagar och se hur ändrade valutakurser skulle påverka totalen. Registrera saldoökningar, saldominskningar och överföringar mellan tillgångskonton i samma valuta. Se dem i ändringshistoriken.
+Inkomstkalender
+• Jämför väntade utdelningar och räntor på fasträntekonton med beloppen du registrerar manuellt. Se snittet per månad och jämför samma period olika år. Årsstatistiken visar varje akties andel av inkomsten, förändringar jämfört med föregående år och summor per konto; utdelningshistoriken visar varje inbetalning. Granska månadsinkomster och jämför med föregående månad och år.
 
 Integritet och säkerhet
 • Ingen registrering krävs. När systemets iCloud-nyckelring är aktiverad kan inloggningsuppgifter synkas mellan enheter med samma Apple-konto. De skickas inte till utvecklarens servrar och ingår inte i JSON-exporter. Lås appen med Face ID / Touch ID och dölj belopp med ett tryck.
@@ -25,6 +21,11 @@ Integritet och säkerhet
 
 På iPhone och iPad
 • Se tillgångsöversikten med widgetar på hemskärmen och låsskärmen. Appen har även mörkt läge.
+
+Tillgångsprognos · Pro
+Uppskatta tillgångarna 3 månader till 5 år framåt med din historik utan extra inmatning. Välj bland tio modeller, jämför upp till fem samtidigt och kontrollera felen mot tidigare saldon. Endast uppskattningar. Tidigare resultat garanterar inte framtida utfall.
+
+iAssets Pro
 • Använd grundfunktionerna gratis eller lås upp Pro med en prenumeration eller ett engångsköp för livstidsåtkomst. Med Pro kan du registrera obegränsat med aktier och tillgångar, lägga in egna aktier samt importera och exportera data. Berättigade konton kan prova månadsabonnemanget gratis i 1 månad. Därefter förnyas det automatiskt till det lokala månadspriset. Apple avgör vilka konton som är berättigade.
 
 Appen utför inga affärer och ger inga investeringsråd. Kurser, växelkurser och information om bolagshändelser kan vara försenade eller saknas.

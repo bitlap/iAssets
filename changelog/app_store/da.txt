@@ -1,23 +1,19 @@
 iAssets: Dine aktiver
 
-Formueprognose · Pro
-Anslå formuen 3 måneder til 5 år frem med din historik uden ekstra indtastning. Vælg mellem ti modeller, sammenlign op til fem ad gangen og kontrollér fejl i forhold til tidligere saldi. Kun skøn. Tidligere resultater garanterer ikke fremtidige resultater.
-
-Hvor meget forventer du i udbytte og renter denne måned? Se aktier, fonde, kontanter og indskud i din foretrukne valuta.
-
-Tryk eller træk på oversigtsgrafen for at se aktivernes samlede værdi pr. dato. Ved valutaskift bruges de gemte dagskurser.
+Aktier, fonde, krypto og indskud i én valuta. Sammenlign konti, og følg udbytte og renter. Krypto kan kun læses med Pro.
 
 Aktier, fonde og ETF’er
 • Find aktier, fonde og ETF’er på flere markeder. Registrér køb og salg, se gevinster og tab adskilt fra nettoudbytte, og følg aktiesplit og aktiesammenlægninger. Se handler og udbytte, selv efter at du har solgt hele beholdningen. Registrer samme aktie på flere konti, og sammenlign omkostninger og udbytte pr. konto.
 
-Indkomstkalender
-• Sammenhold forventet udbytte og renter på tidsindskud med de beløb, du selv registrerer. Se dit månedlige gennemsnit, og sammenlign samme periode på tværs af år. Årsstatistikken viser hver akties andel af indkomsten, ændringer i forhold til året før og summer pr. konto; udbyttehistorikken viser hver indbetaling. Gennemgå månedens indkomst og sammenlign med sidste måned og sidste år.
+Formue i flere valutaer
+• Inddel kontanter, indskud og investeringer i egne kategorier. Få påmindelser før udløb, og se, hvad ændrede valutakurser kan betyde for din samlede formue. Registrér stigninger, fald og overførsler mellem aktivkonti i samme valuta, og se dem i ændringshistorikken.
+Tryk eller træk på oversigtsgrafen for at se aktivernes samlede værdi pr. dato. Ved valutaskift bruges de gemte dagskurser.
 
 Krypto · Pro
 • Se Binance-aktiver for spot, futures og lead trader via API-adgang med kun læserettigheder.
 
-Formue i flere valutaer
-• Inddel kontanter, indskud og investeringer i egne kategorier. Få påmindelser før udløb, og se, hvad ændrede valutakurser kan betyde for din samlede formue. Registrér stigninger, fald og overførsler mellem aktivkonti i samme valuta, og se dem i ændringshistorikken.
+Indkomstkalender
+• Sammenhold forventet udbytte og renter på tidsindskud med de beløb, du selv registrerer. Se dit månedlige gennemsnit, og sammenlign samme periode på tværs af år. Årsstatistikken viser hver akties andel af indkomsten, ændringer i forhold til året før og summer pr. konto; udbyttehistorikken viser hver indbetaling. Gennemgå månedens indkomst og sammenlign med sidste måned og sidste år.
 
 Privatliv og sikkerhed
 • Ingen tilmelding. Når systemets iCloud-nøglering er slået til, kan loginoplysninger synkroniseres mellem enheder med samme Apple-konto. De sendes ikke til udviklerens servere og medtages ikke i JSON-eksporter. Lås appen med Face ID / Touch ID, og skjul beløb med ét tryk.
@@ -25,6 +21,11 @@ Privatliv og sikkerhed
 
 På iPhone og iPad
 • Se aktivoversigten med widgets på hjemmeskærmen og låseskærmen. Appen understøtter også mørk tilstand.
+
+Formueprognose · Pro
+Anslå formuen 3 måneder til 5 år frem med din historik uden ekstra indtastning. Vælg mellem ti modeller, sammenlign op til fem ad gangen og kontrollér fejl i forhold til tidligere saldi. Kun skøn. Tidligere resultater garanterer ikke fremtidige resultater.
+
+iAssets Pro
 • Brug basisfunktionerne gratis, eller lås op for Pro med et abonnement eller et engangskøb med livstidsadgang. Med Pro kan du registrere ubegrænset mange aktier og aktiver, oprette egne aktier samt importere og eksportere data. Berettigede konti kan prøve månedsabonnementet gratis i 1 måned. Derefter fornyes det automatisk til den lokale månedspris. Apple afgør berettigelsen.
 
 Appen udfører ikke handler og giver ikke investeringsråd. Kurser, valutakurser og oplysninger om selskabshændelser kan være forsinkede eller mangle.
