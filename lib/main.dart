@@ -34,6 +34,7 @@ import 'widgets/common/app_colors.dart';
 import 'widgets/common/app_theme.dart';
 import 'widgets/common/floating_bottom_bar.dart';
 import 'l10n/l10n.dart';
+import 'l10n/hong_kong_dates.dart';
 import 'services/settings_service.dart';
 import 'services/dividend_announcement_service.dart';
 import 'services/privacy_service.dart';
@@ -133,7 +134,17 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
   void didChangeLocales(List<Locale>? locales) {
     if (locales == null || locales.isEmpty) return;
     L10n.deviceLocale = locales.first;
-    if (L10n.followSystem) L10n.applyLanguage(L10n.langSystem);
+    if (L10n.followSystem || L10n.currentLang == L10n.langZhHant) {
+      final previous = L10n.currentLocale;
+      L10n.applyLanguage(
+        L10n.followSystem ? L10n.langSystem : L10n.currentLang,
+      );
+      // Changing regions leaves the language notifier unchanged.
+      if (previous != L10n.currentLocale &&
+          previous.languageCode == L10n.currentLocale.languageCode) {
+        setState(() {});
+      }
+    }
   }
 
   @override
@@ -158,6 +169,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
                 debugShowCheckedModeBanner: false,
                 locale: L10n.currentLocale,
                 localizationsDelegates: const [
+                  HongKongDates(),
                   GlobalMaterialLocalizations.delegate,
                   GlobalWidgetsLocalizations.delegate,
                   GlobalCupertinoLocalizations.delegate,
@@ -920,7 +932,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                         onCurrencyChanged: _changeCurrency,
                       ),
                       analysisUpdatedAt: _analysisUpdatedAt,
-                      stockTitle: StockConfig.homeTitle,
+                      stockTitle: StockConfig.tabStock,
                       stockUpdatedAt: _stockKey.currentState?.lastRefreshedAt,
                       cryptoTitle: L10n.t('cryptoTitle'),
                       cryptoUpdatedAt: _crypto.oldestUpdate,

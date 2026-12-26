@@ -87,7 +87,7 @@ void main() {
           ),
         );
         await settleStorage(tester);
-        expect(find.text('${L10n.t('syncProfitHistory')}(1)'), findsOneWidget);
+        expect(find.text('${L10n.t('syncProfitHistory')} (1)'), findsOneWidget);
         expect(find.text(r'-$52.43'), findsNothing);
         await toggleGroup(tester, 'profit');
         expect(find.text(L10n.t('syncDailyProfits')), findsOneWidget);
@@ -271,7 +271,7 @@ void main() {
       expect(find.text(r'$2.00'), findsNothing);
       await toggleGroup(tester, 'dividend');
       expect(
-        find.text('${L10n.t('dividendOverviewTitle')}(1)'),
+        find.text('${L10n.t('dividendOverviewTitle')} (1)'),
         findsOneWidget,
       );
       expect(find.text(L10n.t('syncHoldingDetails')), findsNothing);

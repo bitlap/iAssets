@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'android_strings.dart';
+import 'hong_kong.dart';
 
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
@@ -130,8 +131,26 @@ class L10n {
   static Locale deviceLocale = const Locale('zh', 'CN');
   static final ValueNotifier<String> notifier = ValueNotifier(langZh);
 
+  // 英文共用一份翻译。跟随系统时保留支持的区域日期、时制和每周首日。
+  static const _regionalEnglish = [
+    Locale('en', 'GB'),
+    Locale('en', 'IE'),
+    Locale('en', 'CA'),
+    Locale('en', 'AU'),
+    Locale('en', 'NZ'),
+  ];
+
+  static const _hongKong = Locale.fromSubtags(
+    languageCode: 'zh',
+    scriptCode: 'Hant',
+    countryCode: 'HK',
+  );
+  static bool get isHongKong => currentLocale == _hongKong;
+
   static List<Locale> get supportedLocales => [
     for (final language in languages.values) language.locale,
+    ..._regionalEnglish,
+    _hongKong,
     const Locale('zh', 'TW'),
     const Locale('zh', 'HK'),
   ];
@@ -140,7 +159,8 @@ class L10n {
   static String get intlLocale {
     // 本地符号同步装载，独立组件首次格式化时也能使用默认语言。
     unawaited(_dateFormatting);
-    // intl 的繁中日期符号注册在 zh_TW，zh_Hant_TW 会回退到 zh。
+    // intl 的繁中日期符号按地区注册，传入带 Hant 的代码会回退到 zh。
+    if (isHongKong) return 'zh_HK';
     if (currentLang == langZhHant) return 'zh_TW';
     return currentLocale.toString();
   }
@@ -161,13 +181,20 @@ class L10n {
         ? resolveSystemLang(deviceLocale)
         : normalizePreference(preferred);
     currentLang = lang;
+    final region = Locale(deviceLocale.languageCode, deviceLocale.countryCode);
     currentLocale = localeOf(lang);
+    if (lang == langZhHant && region.countryCode == 'HK') {
+      currentLocale = _hongKong;
+    } else if (followSystem && _regionalEnglish.contains(region)) {
+      currentLocale = region;
+    }
     Intl.defaultLocale = intlLocale;
     notifier.value = lang;
   }
 
   static String t(String key) {
     final text =
+        (isHongKong ? hongKongText[key] : null) ??
         translations[currentLang]?[key] ??
         stringsEn[key] ??
         stringsZh[key] ??
@@ -176,6 +203,11 @@ class L10n {
         ? androidText(currentLang, key, text) ?? text
         : text;
   }
+
+  // 香港的證券戶口和交易所帳戶使用不同稱呼。
+  static String get allStockAccounts => isHongKong ? '全部戶口' : t('cryptoAll');
+  static String get exchangeAccount =>
+      isHongKong ? '交易帳戶' : t('tradingAccount');
 
   static String dailyComparisonHelp(String detailKey) =>
       "${t('dailyComparisonTimeHelp')}\n\n${t(detailKey)}";

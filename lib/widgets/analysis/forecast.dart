@@ -217,7 +217,7 @@ class _ForecastState extends State<_ForecastPage> {
   String money(double v) => CurrencyUtil.formatMoney(v, owner.widget.currency);
   String period(int n) =>
       n < 12 ? '$n${t('forecastMonths')}' : '${n ~/ 12}${t('forecastYears')}';
-  String date(int d) => DateFormat('yyyy/MM/dd').format(forecastDate(d));
+  String date(int d) => AppDateTime.date(forecastDate(d));
   Color color(int i) => [
     AppColors.accent,
     AppColors.isDark ? const Color(0xffbb9aff) : const Color(0xff8050cc),
@@ -972,7 +972,6 @@ class _ForecastState extends State<_ForecastPage> {
     final low = simulation ? band(data.low) : null,
         high = simulation ? band(data.high) : null;
     final now = history.length;
-    final format = DateFormat('yy/MM/dd');
     return [
       Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1083,12 +1082,7 @@ class _ForecastState extends State<_ForecastPage> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             for (final d in [dates.first, if (dates.length > 1) dates.last])
-              Flexible(
-                child: Text(
-                  format.format(forecastDate(d)),
-                  style: TextStyles.caption,
-                ),
-              ),
+              Flexible(child: Text(date(d), style: TextStyles.caption)),
           ],
         ),
       ),

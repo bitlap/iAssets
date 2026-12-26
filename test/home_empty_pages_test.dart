@@ -31,7 +31,7 @@ void main() {
   });
   tearDownAll(() => storage.deleteSync(recursive: true));
 
-  for (final page in ['股票', '股息', '资产', '数字币', '变更记录']) {
+  for (final page in ['股票', '股息', '资产', '加密货币', '变更记录']) {
     testWidgets('$page 实际页面空状态在剩余区域上下左右居中', (tester) async {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
@@ -42,7 +42,7 @@ void main() {
         persistence: fixtures.MemoryPersistence(),
       );
       addTearDown(store.dispose);
-      if (page == '数字币') await store.initialize();
+      if (page == '加密货币') await store.initialize();
       for (final brightness in Brightness.values) {
         for (final (width, scale) in [
           (390.0, 1.0),
@@ -65,7 +65,7 @@ void main() {
                     selectedCurrency: 'USD',
                   ),
                   '资产' => const AssetsPage(stockTotalValue: 0, currency: 'USD'),
-                  '数字币' => CryptoPage(store: store, currency: 'USD'),
+                  '加密货币' => CryptoPage(store: store, currency: 'USD'),
                   _ => const AssetActivityPage(),
                 },
               ),

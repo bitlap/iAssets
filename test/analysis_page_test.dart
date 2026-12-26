@@ -1,3 +1,4 @@
+import 'package:assets/l10n/hong_kong_dates.dart';
 import 'package:assets/utils/market_util.dart';
 import 'package:assets/widgets/asset/institution_picker.dart';
 import 'package:assets/widgets/analysis/stock_income_details.dart';
@@ -81,9 +82,17 @@ void main() {
   tearDownAll(() async {
     await directory.delete(recursive: true);
   });
-  for (final language in L10n.languages.keys) {
+  for (final language in [...L10n.languages.keys, 'zh_HK']) {
     testWidgets('收益来源在窄屏大字下完整显示 $language', (tester) async {
-      L10n.applyLanguage(language);
+      if (language == 'zh_HK') {
+        final device = L10n.deviceLocale;
+        addTearDown(() => L10n.deviceLocale = device);
+        L10n.deviceLocale = const Locale('zh', 'HK');
+        L10n.applyLanguage(L10n.langSystem);
+        expect(L10n.isHongKong, isTrue);
+      } else {
+        L10n.applyLanguage(language);
+      }
       addTearDown(() => L10n.applyLanguage('zh'));
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = const Size(320, 900);
@@ -105,7 +114,10 @@ void main() {
         MaterialApp(
           theme: AppTheme.data(Brightness.light),
           locale: L10n.currentLocale,
-          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          localizationsDelegates: const [
+            HongKongDates(),
+            ...GlobalMaterialLocalizations.delegates,
+          ],
           supportedLocales: L10n.supportedLocales,
           home: Scaffold(
             body: AnalysisPage(
@@ -122,6 +134,20 @@ void main() {
           ),
         ),
       );
+      if (language == 'zh_HK' || language == 'zh') {
+        final local = MaterialLocalizations.of(
+          tester.element(find.byType(AnalysisPage)),
+        );
+        final date = DateTime(2026, 12, 17);
+        final text = language == 'zh_HK' ? '17/12/2026' : '2026/12/17';
+        expect(local.formatCompactDate(date), text);
+        expect(local.parseCompactDate(text), date);
+        expect(local.firstDayOfWeekIndex, language == 'zh_HK' ? 0 : 1);
+        expect(
+          DateUtils.firstDayOffset(2026, 12, local),
+          language == 'zh_HK' ? 2 : 1,
+        );
+      }
       await tester.pumpAndSettle();
       await drainTestStorage(tester);
       Future<void> select(String key, String label) async {
@@ -2347,7 +2373,7 @@ void main() {
         home: Scaffold(
           bottomNavigationBar: FloatingBottomBar(
             selectedIndex: 0,
-            labels: const ['分析', '股票', '数字币', '资产', '添加'],
+            labels: const ['分析', '股票', '加密货币', '资产', '添加'],
             onSelected: (_) {},
             onAdd: () {},
           ),
@@ -2355,7 +2381,7 @@ void main() {
       ),
     );
     expect(findTooltip('添加'), findsOneWidget);
-    for (final label in ['分析', '股票', '数字币', '资产']) {
+    for (final label in ['分析', '股票', '加密货币', '资产']) {
       expect(find.text(label), findsOneWidget);
     }
   });

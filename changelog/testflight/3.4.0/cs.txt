@@ -1,5 +1,5 @@
-• Změňte období výpočtu a ověřte důvody vynechání dnů.
-• V ročním přehledu rozbalte akcii a ověřte výsledek a počet obchodů na jednotlivých účtech i srovnání s loňskem.
+• V rozložení majetku klepněte na „Jiné“ a zkontrolujte částky pod grafem. Dalším klepnutím je skryjete.
+• Zobrazte a skryjte čas poslední aktualizace. Zkontrolujte názvosloví v části s kryptoměnami.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

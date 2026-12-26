@@ -50,14 +50,14 @@ Android 内测需额外验证 `store` 包不能获得测试 Pro、`internal` 的
 | 详情弹窗 | 标题居中、明暗主题、卡片与按钮边距、长文本、平板横屏、键盘及从右向左的布局 | `test/detail_sheet_layout_test.dart`、`test/ui_consistency_test.dart` |
 | 定期自动转存 | 默认关闭与序列化、到期/闰月、跨多期补算、并发读取幂等、金额溢出/保存失败恢复、删除失败后重试、开关持久化、31 语言窄屏/大字体布局、到期日期标记 | `test/time_deposit_auto_renew_test.dart`；另做真机跨日、重启、iCloud 多设备和银行金额核对 |
 | 定期本息转存 | 31 语言预填、实际银行金额/新利率、到期限制、取消、免费超额记录更新、保存失败重试、单笔落盘与金额汇总 | `test/time_deposit_rollover_test.dart`；另做真机到期转存验收 |
-| 数字币 | 普通/带单账户、只读权限、现货/合约、估值不完整、断网和缓存保留；钥匙串跨设备增删、重复账户与钱包合并估值、凭证变化清理旧值、读取失败保留数据 | `test/crypto/exchange_client_test.dart`、`test/crypto/crypto_store_test.dart`、`test/crypto/crypto_widgets_test.dart`；原生 `ios/RunnerTests/RunnerTests.swift` 覆盖可同步/解锁属性、旧本机迁移及失败重试、独立删除标记与迟到条目清理。真实多设备钥匙串传播、锁屏及账号切换另做真机验收 |
+| 加密货币 | 普通/带单账户、只读权限、现货/合约、估值不完整、断网和缓存保留；钥匙串跨设备增删、重复账户与钱包合并估值、凭证变化清理旧值、读取失败保留数据 | `test/crypto/exchange_client_test.dart`、`test/crypto/crypto_store_test.dart`、`test/crypto/crypto_widgets_test.dart`；原生 `ios/RunnerTests/RunnerTests.swift` 覆盖可同步/解锁属性、旧本机迁移及失败重试、独立删除标记与迟到条目清理。真实多设备钥匙串传播、锁屏及账号切换另做真机验收 |
 | 汇率与数字输入 | 成功请求时间持久化，缓存/失败不前移更新时间、源日期过期判断；币种换算、旧单位兼容、各语言统一小数点与千位分组、非法输入和回填后保存 | `test/utils/currency_profit_test.dart`、`test/portfolio_amount_test.dart`、`test/currency_popup_layout_test.dart`（首页与表单的汇率副标题、回调和滚动）、`test/native_currency_widgets_test.dart`、`test/localized_number_input_test.dart`、`test/localized_financial_forms_test.dart` |
 | 存储、同步与备份 | 原子提交、版本合并/删除、旧数据迁移、持久待同步任务、回退保护、坏副本、上一版本恢复、导入导出及保留内部文件。按[备份规则](sync-storage.md)验证格式 1、2、3，区分缺少归档和空数组 | `test/services/serde_test.dart`、`test/services/atomic_document_test.dart`、`test/services/atomic_process_crash_test.dart`、`test/services/replicated_document_test.dart`、`test/services/reliable_storage_sync_test.dart`、`test/services/backup_service_test.dart`；另做真实 iCloud 多设备验收 |
 | 并发交易与转存 | 两台离线设备卖出引起股数不足、原记录保留、选择后的复合校验和不复现；同一期自动转存只有一条活动 | `test/services/sync_business_safety_test.dart`；真实两设备另验 |
 | 账号切换 | 切换后不上传、不读入、保留本机；明确确认才合并，深浅主题/小屏大字 | `test/services/sync_account_boundary_test.dart`、`test/sync_account_recovery_ui_test.dart`、`ios/RunnerTests/RunnerTests.swift`；原生注入令牌与容器模拟不替代实际 Apple 账号切换 |
 | 整包导入事务 | 后段失败回滚所有数据组及原备份、SIGKILL 后读取前恢复、与设置和资产保存并发无死锁 | `test/services/storage_transaction_test.dart`、`test/services/backup_import_transaction_test.dart`、`test/support/import_crash_worker.dart` |
 | 盈亏历史同步和补算 | 部分卖出后平仓、空仓与重开、含息与不含息、平仓汇率跨设备及备份恢复（`test/services/closed_profit_test.dart`）、本地午夜换日、跨设备日内估值、重置后保留卡片金额、自动 30 天与手动 3/6 个月、1 年，跨年补算、同股去重及限流、收盘价和汇率回退、各市场收盘前后成交、美英夏冬令时、半日市、跨月盘后平仓、交易所休市、全天停牌、缺价跳过重试、优先使用收盘记录并保留旧日线、便携备份与本机回滚 | `test/services/reliable_profit_store_test.dart`、`test/services/profit_history_test.dart`、`test/services/stock_close_backfill_test.dart`、`test/services/manual_close_backfill_test.dart`、`test/services/exchange_close_test.dart`、`integration_test/close_replay_test.dart`、`test/services/profit_migration_pending_test.dart`、`test/profit_correction_flow_test.dart` |
-| 总资产曲线与今日涨跌 | UTC 时刻按本地日期归组、完整估值去重、缺数据保留旧曲线、跨设备估值范围、Pro／数字币分组以及空状态帮助 | `test/services/asset_history_test.dart`、`test/services/position_adjustment_background_test.dart`、`test/dashboard_test.dart` |
+| 总资产曲线与今日涨跌 | UTC 时刻按本地日期归组、完整估值去重、缺数据保留旧曲线、跨设备估值范围、Pro／加密货币分组以及空状态帮助 | `test/services/asset_history_test.dart`、`test/services/position_adjustment_background_test.dart`、`test/dashboard_test.dart` |
 | 同步状态与冲突处理 | 开关隐藏入口、手动时间持久化与本地化、成功/失败/下载中、恢复失败保留、成功移除、旧副本不复现、新并发再显示及历史归档 | `test/services/sync_request_history_test.dart`、`test/settings_sync_visibility_test.dart`、`test/sync_request_time_layout_test.dart`、`test/services/resolved_conflict_test.dart`、`test/sync_recovery_page_test.dart` |
 | Pro 与购买 | 免费额度、老用户、订阅/买断、取消/待批准、恢复、到期/退款、跨设备 | `test/services/pro_service_test.dart`、`test/services/pro_purchase_test.dart`、`test/pro_limits_widget_test.dart`、`ios/RunnerTests/`；另做 StoreKit/沙盒及生产凭据验证 |
 | 隐私与应用锁 | 隐藏金额、Face ID/Touch ID、后台预览、共享快照脱敏和恢复 | `test/privacy_widget_test.dart`、`test/widget_snapshot_service_test.dart`、`ios/RunnerTests/RunnerTests.swift`；另做真机验证 |
@@ -84,7 +84,7 @@ Android 内测需额外验证 `store` 包不能获得测试 Pro、`internal` 的
 | 组件 | 小号/中号桌面、行内/矩形锁屏；空数据、过期、不完整、隐藏金额、语言切换和点击跳转。 |
 | 真实链路 | TestFlight 安装、iCloud 多设备、行情/交易所只读连接、StoreKit 沙盒及生产老用户凭据分别记录。 |
 
-修改功能或测试文件后同步维护此索引。详细行为见 [组件](widgets.md)、[数字币同步](crypto-sync.md)、[资产分类](asset-categories.md)、[Pro](pro.md) 和 [购买测试](pro-testing.md)。
+修改功能或测试文件后同步维护此索引。详细行为见 [组件](widgets.md)、[加密货币同步](crypto-sync.md)、[资产分类](asset-categories.md)、[Pro](pro.md) 和 [购买测试](pro-testing.md)。
 
 TestFlight 构建 39 的表单保存状态及股票记录权限，检查入口与边界见[表单保存与记录权限](form-save-and-record-permissions.md)。普通交易和校正无编辑删除入口，只有派息可编辑删除；已有测试中的历史交易编辑预期已替换为只读与防删除检查。
 

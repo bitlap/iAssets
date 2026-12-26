@@ -21,7 +21,7 @@ import 'serde/replicated_document.dart';
 import 'serde/reliable_profit_store.dart';
 
 /// 将股票、操作/股息记录、盈亏历史、手动资产及设置合并为 JSON 备份。
-/// 资产总览只带数字币美元汇总估值，不含逐币余额、交易所凭据、Pro 凭据或本机隐私偏好。
+/// 资产总览只带加密货币美元汇总估值，不含逐币余额、交易所凭据、Pro 凭据或本机隐私偏好。
 class BackupService {
   BackupService._();
 

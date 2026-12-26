@@ -1338,6 +1338,7 @@ class AnalysisPageState extends State<AnalysisPage>
                         color: AppColors.warning,
                       ),
                       Flexible(
+                        flex: 3,
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.start,

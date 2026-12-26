@@ -97,7 +97,7 @@ void main() {
         Finder nameIn(Finder parent, String name) => find.descendant(
           of: parent,
           matching: find.byWidgetPredicate(
-            (w) => w is RichText && w.text.toPlainText() == '$name(1)',
+            (w) => w is RichText && w.text.toPlainText() == '$name (1)',
           ),
         );
         int lines(RenderParagraph paragraph, String name) => paragraph

@@ -143,7 +143,7 @@ class _DashboardState extends State<_Dashboard>
   ChartPeriod period = ChartPeriod.month;
   String? selectedDay;
   List<PortfolioDay> _days = [];
-  // 权益确认前无法判断历史是否应计入数字币，不能先按免费版重算。
+  // 权益确认前无法判断历史是否应计入加密货币，不能先按免费版重算。
   List<PortfolioDay> get days =>
       widget.input.status == ValuationStatus.checkingAccess ||
           widget.input.status == ValuationStatus.accessFailed
@@ -154,7 +154,8 @@ class _DashboardState extends State<_Dashboard>
       days.where((d) => d.day == selectedDay).firstOrNull;
   double? value(PortfolioDay d) =>
       d.total(widget.currency, includeCrypto: widget.input.includeCrypto);
-  String? selectedSlice;
+  // 合并项不使用展示文案作标识，避免与自定义分类同名。
+  ({String? category})? selectedSlice;
 
   int generation = 0;
   int? _requestedRevision;
@@ -954,16 +955,26 @@ class _DashboardState extends State<_Dashboard>
         !sum.isFinite ||
         frame == null ||
         frame.legacy != null;
-    final selected = items.where((e) => e.key == selectedSlice).firstOrNull;
-    final shown = items.take(5).toList();
-    if (items.length > 5) {
+    const limit = 5;
+    final rest = items.skip(limit).toList();
+    final shown = items.take(limit).toList();
+    if (rest.isNotEmpty) {
       shown.add(
         MapEntry(
-          "${t('sectionOther')} +${items.length - 5}",
-          items.skip(5).fold(0.0, (a, b) => a + b.value),
+          "${t('sectionOther')} +${rest.length}",
+          rest.fold(0.0, (a, b) => a + b.value),
         ),
       );
     }
+    ({String? category}) slice(int index) =>
+        (category: index == limit ? null : shown[index].key);
+    final index = shown
+        .asMap()
+        .keys
+        .where((i) => slice(i) == selectedSlice)
+        .firstOrNull;
+    final selected = index == null ? null : shown[index];
+    final details = index == limit ? rest : [?selected];
     return card([
       heading(
         dimension < 2 ? 'assetPositionRatioLabel' : 'assetTotalCost',
@@ -1046,32 +1057,8 @@ class _DashboardState extends State<_Dashboard>
                       palette[i],
                       percentage: true,
                       onTap: () {
-                        if (i == 5) {
-                          showAppBottomSheet<void>(
-                            context: context,
-                            builder: (ctx) => AppFormSheet(
-                              title: t('sectionOther'),
-                              onClose: () => Navigator.pop(ctx),
-                              child: AppSheetBody(
-                                child: Column(
-                                  children: [
-                                    for (final item in items.skip(5))
-                                      row(
-                                        item.key,
-                                        money(item.value),
-                                        palette[i],
-                                      ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          );
-                          return;
-                        }
                         setState(
-                          () => selectedSlice = e.key == selectedSlice
-                              ? null
-                              : e.key,
+                          () => selectedSlice = i == index ? null : slice(i),
                         );
                       },
                     ),
@@ -1080,22 +1067,27 @@ class _DashboardState extends State<_Dashboard>
             ),
           ],
         ),
-        if (selected != null)
-          row(
-            selected.key,
-            money(selected.value),
-            palette[shown.indexWhere((e) => e.key == selected.key).clamp(0, 5)],
-          ),
-        if (selected != null)
-          for (final item in native[selected.key]!.entries)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 3),
-              child: Text(
-                '${CurrencyUtil.formatMoney(item.value, item.key)} · ${item.key} → ${widget.currency} × ${CurrencyUtil.formatDecimal(ExchangeRateService.conversionRateFrom(frame.rates, item.key, widget.currency)!, digits: 6)}',
-                style: small,
-              ),
-            ),
-        if (selected != null && (frame.source ?? frame.fetched) != null)
+        if (index != null) ...[
+          if (details.length > 1) ...[
+            row(selected!.key, money(selected.value), palette[index]),
+            const AppDivider(height: 1),
+          ],
+          for (final detail in details) ...[
+            row(detail.key, money(detail.value), palette[index]),
+            if (index != limit)
+              for (final item in native[detail.key]!.entries)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 3),
+                  child: Text(
+                    '${CurrencyUtil.formatMoney(item.value, item.key)} · ${item.key} → ${widget.currency} × ${CurrencyUtil.formatDecimal(ExchangeRateService.conversionRateFrom(frame.rates, item.key, widget.currency)!, digits: 6)}',
+                    style: small,
+                  ),
+                ),
+          ],
+        ],
+        if (selected != null &&
+            (frame.source ?? frame.fetched) != null &&
+            index != limit)
           Text(
             "${t('exchangeRateDate')} · ${DateFormat.yMd(L10n.intlLocale).format((frame.source ?? frame.fetched)!.toLocal())}",
             style: small,

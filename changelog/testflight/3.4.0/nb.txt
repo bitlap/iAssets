@@ -1,5 +1,5 @@
-• Endre beregningsperioden og se hvorfor dager ble hoppet over.
-• Utvid en aksje i årsoversikten. Kontroller resultat og antall handler per konto og sammenlign med i fjor.
+• Trykk på «Annet» i fordelingen av eiendeler og sjekk beløpene under diagrammet. Trykk igjen for å skjule dem.
+• Vis og skjul tidspunktet for siste oppdatering. Sjekk ordbruken i kryptodelen.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

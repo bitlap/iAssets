@@ -94,7 +94,7 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
       gradient: StockStyle.summaryGradient,
       borderColor: StockStyle.summaryBorder,
       child: PortfolioSummaryContent(
-        titleLabel: PortfolioSummaryContent.allAccountsTitle,
+        titleLabel: PortfolioSummaryContent.allStockAccountsTitle,
         dataPhase: widget.dataPhase,
         usesExchangeRates:
             widget.usesExchangeRates ||
@@ -266,7 +266,7 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
 
   void _showTotalAssetsHelpDialog() {
     _helpDialogFrame(
-      title: PortfolioSummaryContent.allAccountsTitle,
+      title: PortfolioSummaryContent.allStockAccountsTitle,
       icon: Icons.account_balance_wallet,
       iconColor: AppColors.warning,
       children: [

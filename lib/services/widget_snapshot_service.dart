@@ -15,7 +15,7 @@ class WidgetSnapshotService {
     'org.bitlap.assets/widget-snapshot',
   );
 
-  /// 未完成权益校验或没有可用数字币估值时，保留组件上次的共享快照。
+  /// 未完成权益校验或没有可用加密货币估值时，保留组件上次的共享快照。
   static Future<void> publishPortfolio({
     required double stocks,
     required double other,

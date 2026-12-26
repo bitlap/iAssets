@@ -107,13 +107,15 @@ class StockListHeader extends StatelessWidget {
                           color: AppColors.textSecondary,
                         ),
                       ),
-                      if (stockCount > 0)
+                      if (stockCount > 0) ...[
+                        const SizedBox(width: 4),
                         Text(
                           '($stockCount)',
                           style: TextStyles.body13.copyWith(
                             color: AppColors.textSecondary,
                           ),
                         ),
+                      ],
                       SortIndicator(
                         isActive: sortColumn == 'name',
                         isAscending: sortAscending,

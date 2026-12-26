@@ -183,7 +183,7 @@ void main() {
           var selected = 0;
           var currency = 'USD';
           var saved = 0;
-          final labels = ['分析', '股票', '数字币', '资产', '添加'];
+          final labels = ['分析', '股票', '加密货币', '资产', '添加'];
           await tester.pumpWidget(
             MaterialApp(
               theme: AppTheme.data(brightness).copyWith(platform: platform),
@@ -211,7 +211,7 @@ void main() {
                           page: 0,
                           analysisTitle: '分析',
                           stockTitle: '股票',
-                          cryptoTitle: '数字币',
+                          cryptoTitle: '加密货币',
                           assetTitle: '资产',
                           currency: currency,
                           onSelectCurrency: (anchor) => CurrencySelector.show(

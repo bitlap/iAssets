@@ -1,6 +1,7 @@
 import 'dart:ui' show Locale;
 
 import 'package:assets/l10n/l10n.dart';
+import 'package:assets/l10n/hong_kong.dart';
 import 'package:assets/utils/date_time_util.dart';
 import 'package:assets/widgets/common/app_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -83,7 +84,48 @@ void main() {
     }
   });
 
-  test('设备地区不覆盖简中、繁中和英文的日期顺序与时制', () {
+  test('大陆及香港按地区显示日期，香港手选繁中和跟随系统一致', () {
+    final previous = L10n.deviceLocale;
+    addTearDown(() => L10n.deviceLocale = previous);
+    final at = DateTime(2026, 12, 17, 15, 7);
+    L10n.deviceLocale = const Locale('zh', 'CN');
+    L10n.applyLanguage(L10n.langSystem);
+    expect(AppDateTime.timestamp(at), '2026/12/17 15:07');
+    expect(L10n.t('sectionCurrency'), '显示币种');
+    for (final pref in [L10n.langSystem, L10n.langZhHant]) {
+      L10n.deviceLocale = Locale(pref == L10n.langSystem ? 'zh' : 'en', 'HK');
+      L10n.applyLanguage(pref);
+      expect(L10n.followSystem, pref == L10n.langSystem);
+      expect(L10n.currentLang, L10n.langZhHant);
+      expect(L10n.supportedLocales, contains(L10n.currentLocale));
+      expect(AppDateTime.timestamp(at), '17/12/2026 下午3:07');
+      expect(L10n.t('sectionCurrency'), '顯示貨幣');
+      expect(L10n.t('searchStockCode'), '股份代號');
+      expect(L10n.allStockAccounts, '全部戶口');
+      expect(L10n.t('cryptoAll'), '全部帳戶');
+      expect(L10n.exchangeAccount, '交易帳戶');
+      expect(L10n.t('profitCloseBackfilled'), '收市價');
+    }
+    L10n.applyLanguage(L10n.langZh);
+    expect(L10n.t('searchStockCode'), '股票代码');
+    L10n.deviceLocale = const Locale('zh', 'TW');
+    L10n.applyLanguage(L10n.langSystem);
+    expect(AppDateTime.timestamp(at), '2026/12/17 下午3:07');
+    expect(L10n.t('searchStockCode'), '股票代碼');
+  });
+
+  test('香港地区文案只覆盖现有字段，保留所有参数', () {
+    final base = L10n.translations[L10n.langZhHant]!;
+    List<String> args(String value) =>
+        RegExp(r'[{]\w+[}]').allMatches(value).map((m) => m[0]!).toList()
+          ..sort();
+    for (final entry in hongKongText.entries) {
+      expect(base, contains(entry.key));
+      expect(args(entry.value), args(base[entry.key]!), reason: entry.key);
+    }
+  });
+
+  test('手选语言沿用对应格式，跟随系统区分英美日期及时制', () {
     final previous = L10n.deviceLocale;
     addTearDown(() => L10n.deviceLocale = previous);
     L10n.deviceLocale = const Locale('en', 'GB');
@@ -93,15 +135,22 @@ void main() {
     expect(AppDateTime.headerTime(instant, now: nextDay), '2026/12/17 15:07');
     L10n.applyLanguage('zh_Hant');
     expect(AppDateTime.headerTime(instant, now: nextDay), '2026/12/17 下午3:07');
-    for (final language in ['en', L10n.langSystem]) {
-      L10n.applyLanguage(language);
+    L10n.applyLanguage('en');
+    expect(
+      AppDateTime.headerTime(instant, now: nextDay),
+      '12/17/2026 3:07\u202fPM',
+    );
+    L10n.applyLanguage(L10n.langSystem);
+    expect(AppDateTime.headerTime(instant, now: nextDay), '17/12/2026 15:07');
+    for (final country in ['GB', 'IE', 'CA', 'AU', 'NZ', 'US']) {
+      L10n.deviceLocale = Locale('en', country);
+      L10n.applyLanguage(L10n.langSystem);
+      expect(L10n.currentLang, 'en');
+      expect(L10n.currentLocale, L10n.deviceLocale);
+      expect(L10n.supportedLocales, contains(L10n.currentLocale));
       expect(
-        AppDateTime.headerTime(instant, now: nextDay),
-        '12/17/2026 3:07\u202fPM',
-      );
-      expect(
-        AppDateTime.date(DateTime.utc(2026, 12, 17, 23, 59)),
-        '12/17/2026',
+        AppDateTime.date(instant),
+        DateFormat.yMd('en_$country').format(instant),
       );
     }
   });

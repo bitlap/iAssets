@@ -40,7 +40,7 @@ void main() {
     expect(IcloudStorage.hasPendingStorageWork, isFalse);
   }
 
-  testWidgets('演示首页启动数字币查询时同步更新加载状态', (tester) async {
+  testWidgets('演示首页启动加密货币查询时同步更新加载状态', (tester) async {
     final sample = DemoPortfolio(DateTime(2026, 12, 23));
     try {
       await tester.pumpWidget(

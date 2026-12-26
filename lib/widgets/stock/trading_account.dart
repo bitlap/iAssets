@@ -145,7 +145,7 @@ class TradingAccountFilter extends StatelessWidget {
       value: value,
       onChanged: onChanged,
       items: [
-        DropdownMenuItem(value: null, child: Text(L10n.t('cryptoAll'))),
+        DropdownMenuItem(value: null, child: Text(L10n.allStockAccounts)),
         for (final id in ids)
           DropdownMenuItem(value: id, child: TradingAccountLabel(id)),
       ],

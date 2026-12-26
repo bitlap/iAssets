@@ -1,4 +1,5 @@
 import 'app_glass.dart';
+import 'app_tap_surface.dart';
 import 'app_popup_menu.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -44,7 +45,7 @@ class SectionTitle extends StatelessWidget {
 }
 
 /// 首页各页标题共用相同位置和字号，切换页面时仅交叉淡入文字。
-class AnimatedHomeHeader extends StatelessWidget {
+class AnimatedHomeHeader extends StatefulWidget {
   final VoidCallback? onExitDemo;
   final double page;
   final String currency;
@@ -81,14 +82,25 @@ class AnimatedHomeHeader extends StatelessWidget {
   });
 
   @override
+  State<AnimatedHomeHeader> createState() => _AnimatedHomeHeaderState();
+}
+
+class _AnimatedHomeHeaderState extends State<AnimatedHomeHeader> {
+  // 所有主页共享本次会话的显示选择，滑动和数据刷新不重置。
+  bool _expanded = true;
+
+  @override
   Widget build(BuildContext context) {
-    final progress = page.clamp(analysisTitle == null ? 0.0 : -1.0, 2.0);
+    final progress = widget.page.clamp(
+      widget.analysisTitle == null ? 0.0 : -1.0,
+      2.0,
+    );
     final compactDemo =
-        onExitDemo != null &&
+        widget.onExitDemo != null &&
         MediaQuery.sizeOf(context).width /
                 MediaQuery.textScalerOf(context).scale(13) <
             24;
-    final demo = onExitDemo != null;
+    final demo = widget.onExitDemo != null;
     Widget title(int index, String text, DateTime? updatedAt) {
       final opacity = (1 - (progress - index).abs()).clamp(0.0, 1.0);
       if (opacity == 0) return const SizedBox.shrink();
@@ -105,7 +117,8 @@ class AnimatedHomeHeader extends StatelessWidget {
                     demo: true,
                   )
                 : _UpdateTitle(
-                    key: ValueKey((index, progress == index)),
+                    expanded: _expanded,
+                    onToggle: () => setState(() => _expanded = !_expanded),
                     title: text,
                     updatedAt: updatedAt,
                   ),
@@ -124,11 +137,11 @@ class AnimatedHomeHeader extends StatelessWidget {
             child: Stack(
               alignment: AlignmentDirectional.centerStart,
               children: [
-                if (analysisTitle != null)
-                  title(-1, analysisTitle!, analysisUpdatedAt),
-                title(0, stockTitle, stockUpdatedAt),
-                title(1, cryptoTitle, cryptoUpdatedAt),
-                title(2, assetTitle, assetUpdatedAt),
+                if (widget.analysisTitle != null)
+                  title(-1, widget.analysisTitle!, widget.analysisUpdatedAt),
+                title(0, widget.stockTitle, widget.stockUpdatedAt),
+                title(1, widget.cryptoTitle, widget.cryptoUpdatedAt),
+                title(2, widget.assetTitle, widget.assetUpdatedAt),
               ],
             ),
           ),
@@ -141,7 +154,7 @@ class AnimatedHomeHeader extends StatelessWidget {
             child: FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(
-                currency,
+                widget.currency,
                 style: TextStyles.body13.copyWith(
                   color: AppColors.headerAction,
                   fontWeight: FontWeight.w600,
@@ -151,24 +164,24 @@ class AnimatedHomeHeader extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           _HomeActionsMenu(
-            onSelectCurrency: onSelectCurrency,
-            onBackup: demo ? null : onBackup,
-            onSettings: demo ? null : onSettings,
-            onPrivacy: demo ? null : onPrivacy,
+            onSelectCurrency: widget.onSelectCurrency,
+            onBackup: demo ? null : widget.onBackup,
+            onSettings: demo ? null : widget.onSettings,
+            onPrivacy: demo ? null : widget.onPrivacy,
           ),
           if (compactDemo)
             IconButton(
               tooltip: L10n.t('demoExit'),
               icon: Icon(Icons.close_rounded, color: AppColors.accent),
-              onPressed: onExitDemo,
+              onPressed: widget.onExitDemo,
             )
-          else if (onExitDemo != null)
+          else if (widget.onExitDemo != null)
             ConstrainedBox(
               constraints: BoxConstraints(
                 maxWidth: MediaQuery.sizeOf(context).width * .35,
               ),
               child: TextButton(
-                onPressed: onExitDemo,
+                onPressed: widget.onExitDemo,
                 child: Text(
                   L10n.t('demoExit'),
                   textAlign: TextAlign.center,
@@ -185,25 +198,24 @@ class AnimatedHomeHeader extends StatelessWidget {
   }
 }
 
-/// 只在标题旁有足够空间时展开，避免长译文、分屏或大字体挤动内容。
-class _UpdateTitle extends StatefulWidget {
-  const _UpdateTitle({super.key, required this.title, required this.updatedAt});
+/// 优先保留完整时间，跨日不能省略日期。无记录或空间不足时按需查看。
+class _UpdateTitle extends StatelessWidget {
+  const _UpdateTitle({
+    required this.title,
+    required this.updatedAt,
+    required this.expanded,
+    required this.onToggle,
+  });
   final String title;
   final DateTime? updatedAt;
-
-  @override
-  State<_UpdateTitle> createState() => _UpdateTitleState();
-}
-
-class _UpdateTitleState extends State<_UpdateTitle> {
-  bool _expanded = false;
+  final bool expanded;
+  final VoidCallback onToggle;
 
   @override
   Widget build(BuildContext context) {
-    final time = widget.updatedAt;
-    final label = L10n.t(
-      'homeSubtitleRefresh',
-    ).replaceAll('{time}', time == null ? '-' : AppDateTime.headerTime(time));
+    final time = updatedAt == null ? null : AppDateTime.headerTime(updatedAt!);
+    final label = L10n.t('homeSubtitleRefresh')
+        .replaceAll('{time}', time ?? '-');
     final titleStyle = TextStyles.headline.copyWith(fontSize: 22, height: 1.2);
     final detailStyle = TextStyles.body13.copyWith(
       color: AppColors.textSecondary,
@@ -222,47 +234,48 @@ class _UpdateTitleState extends State<_UpdateTitle> {
         const gap = 7.0;
         const icon = 16.0;
         const spacing = 5.0;
-        bool fits() =>
-            width(widget.title, titleStyle) +
-                gap +
-                icon +
-                spacing +
-                width(label, detailStyle) <=
-            bounds.maxWidth;
-        final visible = _expanded && fits();
-        final content = ConstrainedBox(
-          constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Flexible(child: Text(widget.title, style: titleStyle)),
+        final available = bounds.maxWidth - width(title, titleStyle);
+        // 窄屏大字先保留完整标题，时间仍可点按标题查看。
+        final showClock = available >= gap + icon;
+        final room = available - gap - icon - spacing;
+        final detail = time == null || width(time, detailStyle) > room
+            ? null
+            : width(label, detailStyle) <= room
+            ? label
+            : time;
+        final visible = expanded && detail != null;
+        final content = Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(child: Text(title, style: titleStyle)),
+            if (showClock) ...[
               const SizedBox(width: gap),
               Icon(
                 Icons.schedule_rounded,
                 size: icon,
                 color: visible ? AppColors.accent : AppColors.textSecondary,
               ),
-              if (visible) ...[
-                const SizedBox(width: spacing),
-                Text(label, style: detailStyle),
-              ],
             ],
-          ),
+            if (visible) ...[
+              const SizedBox(width: spacing),
+              Text(detail, style: detailStyle),
+            ],
+          ],
         );
+        final toggle = detail == null
+            ? () => _showUpdate(context, label)
+            : onToggle;
         return Semantics(
           button: true,
           header: true,
-          expanded: visible,
-          value: visible ? null : label,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () {
-              if (fits()) {
-                setState(() => _expanded = !_expanded);
-              } else {
-                _showUpdate(context, label);
-              }
-            },
+          expanded: detail == null ? null : visible,
+          label: title,
+          value: label,
+          excludeSemantics: true,
+          onTap: toggle,
+          child: AppTapSurface(
+            onTap: toggle,
+            scaleOnPress: false,
             child: content,
           ),
         );

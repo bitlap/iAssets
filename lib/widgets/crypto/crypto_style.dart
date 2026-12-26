@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../common/app_colors.dart';
 import '../../models/crypto/crypto_models.dart';
 
-/// 数字币分类配色；浅色使用较深前景，深色使用较亮前景。
+/// 加密货币分类配色；浅色使用较深前景，深色使用较亮前景。
 class CryptoStyle {
   CryptoStyle._();
   static Color get lead =>

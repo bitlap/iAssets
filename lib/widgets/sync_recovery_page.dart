@@ -810,7 +810,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
                       children: [
                         TextSpan(text: _kindLabel(kind)),
                         TextSpan(
-                          text: '(${records.length})',
+                          text: ' (${records.length})',
                           style: TextStyles.body13.copyWith(
                             fontSize: 14,
                             color: AppColors.textSecondary,

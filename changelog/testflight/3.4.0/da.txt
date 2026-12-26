@@ -1,5 +1,5 @@
-• Skift beregningsperiode, og se, hvorfor dage blev sprunget over.
-• Fold en aktie ud i årsoversigten. Tjek resultat og antal handler pr. konto, og sammenlign med sidste år.
+• Tryk på »Andet« i aktivfordelingen, og tjek beløbene under diagrammet. Tryk igen for at skjule dem.
+• Vis og skjul tidspunktet for seneste opdatering. Tjek ordvalget under kryptovaluta.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

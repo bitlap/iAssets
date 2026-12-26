@@ -1936,7 +1936,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     );
   }
 
-  // 设置页面本地货币变更回调
+  // 设置页面显示币种变更回调
   Future<void> _onCurrencyChanged(
     String newCurrency, {
     bool notify = true,
@@ -2081,7 +2081,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   /// 股票标签页内容
   Widget _buildStockTab(bool wide) {
     final sorted = _sortedStocks;
-    // 与数字币页一致，账户和市场只筛选列表，顶部始终汇总全部账户。
+    // 与加密货币页一致，账户和市场只筛选列表，顶部始终汇总全部账户。
     final summary = _assetSummary;
     return GestureDetector(
       behavior: HitTestBehavior.deferToChild,

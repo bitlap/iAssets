@@ -2,6 +2,7 @@ import 'package:assets/widgets/common/app_glass.dart';
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
 import 'package:assets/l10n/l10n.dart';
+import 'package:assets/utils/date_time_util.dart';
 import 'package:assets/services/privacy_service.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/section_title.dart';
@@ -10,31 +11,37 @@ import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
 import 'package:flutter_test/flutter_test.dart';
 
-AnimatedHomeHeader header({double page = 0, ValueChanged<String>? selected}) =>
-    AnimatedHomeHeader(
-      page: page,
-      analysisTitle: L10n.t('analysisTitle'),
-      currency: 'USD',
-      onSelectCurrency: (_) => selected?.call('currency'),
-      stockTitle: L10n.t('homeTitle'),
-      stockUpdatedAt: DateTime(2026, 12, 9, 21, 30),
-      cryptoTitle: L10n.t('cryptoTitle'),
-      assetTitle: L10n.t('tabAsset'),
-      onBackup: () => selected?.call('backup'),
-      onSettings: () => selected?.call('settings'),
-      onPrivacy: () {
-        PrivacyService.instance.hideAmounts.value =
-            !PrivacyService.instance.hideAmounts.value;
-        selected?.call('privacy');
-      },
-    );
+AnimatedHomeHeader header({
+  double page = 0,
+  ValueChanged<String>? selected,
+  DateTime? updated,
+}) => AnimatedHomeHeader(
+  page: page,
+  analysisUpdatedAt: updated,
+  analysisTitle: L10n.t('analysisTitle'),
+  currency: 'USD',
+  onSelectCurrency: (_) => selected?.call('currency'),
+  stockTitle: L10n.t('tabStock'),
+  stockUpdatedAt: updated ?? DateTime(2026, 12, 9, 21, 30),
+  cryptoUpdatedAt: updated,
+  cryptoTitle: L10n.t('cryptoTitle'),
+  assetUpdatedAt: updated,
+  assetTitle: L10n.t('tabAsset'),
+  onBackup: () => selected?.call('backup'),
+  onSettings: () => selected?.call('settings'),
+  onPrivacy: () {
+    PrivacyService.instance.hideAmounts.value =
+        !PrivacyService.instance.hideAmounts.value;
+    selected?.call('privacy');
+  },
+);
 
 void main() {
   tearDown(() {
     L10n.applyLanguage('zh');
     PrivacyService.instance.hideAmounts.value = false;
   });
-  testWidgets('标题点击展开当前页时间，再次点击或翻页收起，内容位置不变', (tester) async {
+  testWidgets('默认显示更新时间，收起后跨页保留，内容位置不变', (tester) async {
     L10n.applyLanguage('zh');
     final initial = L10n.deviceLocale;
     addTearDown(() => L10n.deviceLocale = initial);
@@ -62,26 +69,96 @@ void main() {
     await show(0);
     final summary = find.byKey(const ValueKey('summary-card-boundary'));
     final top = tester.getTopLeft(summary);
-    expect(find.textContaining('最近更新'), findsNothing);
+    final updated = find.text('最近更新 2026/12/9 21:30');
+    expect(updated, findsOneWidget);
     expect(top.dy, 52);
-    await tester.tap(find.text('股票'));
-    await tester.pumpAndSettle();
-    expect(find.textContaining('最近更新 2026/12/9 21:30'), findsOneWidget);
-    expect(tester.getTopLeft(summary), top);
     await tester.tap(find.byIcon(Icons.schedule_rounded));
     await tester.pumpAndSettle();
-    expect(find.textContaining('最近更新'), findsNothing);
-    await tester.tap(find.text('股票'));
-    await tester.pumpAndSettle();
+    expect(updated, findsNothing);
+    expect(tester.getTopLeft(summary), top);
     await show(.5);
     await show(1);
-    expect(find.textContaining('最近更新'), findsNothing);
-    await tester.tap(find.text('数字币'));
-    await tester.pumpAndSettle();
-    expect(find.text('最近更新 -'), findsOneWidget);
     await show(0);
+    expect(updated, findsNothing);
+    await tester.tap(find.text('股票'));
+    await tester.pumpAndSettle();
+    expect(updated, findsOneWidget);
+    await show(1);
     expect(find.textContaining('最近更新'), findsNothing);
+    await show(0);
+    expect(updated, findsOneWidget);
     expect(tester.getTopLeft(summary), top);
+  });
+
+  testWidgets('四页在简中、香港繁中及英德法西语中共享时间开关，短时间和完整说明都不改变内容位置', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final at = DateTime.now();
+    final previous = L10n.deviceLocale;
+    addTearDown(() => L10n.deviceLocale = previous);
+    for (final language in ['zh', 'zh_Hant', 'en', 'de', 'fr', 'es']) {
+      L10n.deviceLocale = language == 'zh_Hant'
+          ? const Locale('zh', 'HK')
+          : L10n.localeOf(language);
+      L10n.applyLanguage(language);
+      final time = AppDateTime.headerTime(at);
+      final full = L10n.t('homeSubtitleRefresh').replaceAll('{time}', time);
+      Future<void> show(int index, double width) async {
+        tester.view.physicalSize = Size(width, 768);
+        await tester.pumpWidget(
+          MaterialApp(
+            key: ValueKey(language),
+            home: Scaffold(
+              body: Column(
+                children: [
+                  header(page: index.toDouble(), updated: at),
+                  const SizedBox(key: ValueKey('body'), height: 20),
+                ],
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.getTopLeft(find.byKey(const ValueKey('body'))).dy, 48);
+        expect(tester.takeException(), isNull, reason: language);
+      }
+
+      await show(-1, 1024);
+      expect(find.text(full), findsOneWidget);
+      await tester.tap(find.byIcon(Icons.schedule_rounded));
+      await show(0, 1024);
+      expect(find.textContaining(time), findsNothing);
+      await tester.tap(find.byIcon(Icons.schedule_rounded));
+      for (var index = -1; index <= 2; index++) {
+        await show(index, 1024);
+        expect(find.text(full), findsOneWidget);
+      }
+      await show(0, 420);
+      expect(find.textContaining(time), findsOneWidget, reason: language);
+    }
+  });
+
+  testWidgets('加密货币标题在窄屏两倍字号保持单行，点标题能查看跨日时间', (tester) async {
+    L10n.applyLanguage('zh');
+    tester.view.physicalSize = const Size(320, 720);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    final at = DateTime(2024, 1, 1, 14, 8);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: header(page: 1, updated: at)),
+      ),
+    );
+    final title = find.text('加密货币');
+    final before = tester.getRect(title);
+    expect(before.height, lessThan(60));
+    await tester.tap(title);
+    await tester.pumpAndSettle();
+    expect(find.text('最近更新 2024/1/1 14:08'), findsOneWidget);
+    expect(tester.getRect(title), before);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('分析页窄屏大字体使用浮层，币种通过更多菜单切换', (tester) async {
@@ -118,7 +195,7 @@ void main() {
     final menu = find.byKey(const ValueKey('home-actions-menu'));
     await tester.tapAt(tester.getTopLeft(menu) + const Offset(7, 5));
     await tester.pumpAndSettle();
-    expect(find.text('系统设置'), findsOneWidget);
+    expect(find.text('设置'), findsOneWidget);
     await tester.tap(find.text('显示币种'));
     await tester.pumpAndSettle();
     expect(taps, ['currency']);
@@ -148,7 +225,7 @@ void main() {
             );
             await tester.pumpAndSettle();
             final title = tester.getRect(
-              find.text(['分析', '股票', '数字币', '资产'][page + 1]),
+              find.text(['分析', '股票', '加密货币', '资产'][page + 1]),
             );
             titlePosition ??= title;
             expect(title.topLeft, titlePosition.topLeft);
@@ -192,7 +269,7 @@ void main() {
       for (final item in [
         ('显示币种', 'currency', Icons.currency_exchange_rounded),
         ('导入导出', 'backup', Icons.import_export),
-        ('系统设置', 'settings', Icons.settings_outlined),
+        ('设置', 'settings', Icons.settings_outlined),
         ('隐藏金额', 'privacy', Icons.shield_outlined),
         ('显示金额', 'privacy', Icons.shield),
       ]) {
@@ -250,7 +327,8 @@ void main() {
       );
       final title = find.text(L10n.t('analysisTitle'));
       final rect = tester.getRect(title);
-      await tester.tap(find.byIcon(Icons.schedule_rounded));
+      final clock = find.byIcon(Icons.schedule_rounded);
+      await tester.tap(clock.evaluate().isEmpty ? title : clock);
       await tester.pumpAndSettle();
       expect(
         find.text(L10n.t('homeSubtitleRefresh').replaceAll('{time}', '-')),
