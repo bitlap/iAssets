@@ -1,5 +1,7 @@
 # TestFlight 测试说明
 
+[3.4.0（125）](../../docs/release-checks/3.4.0-125-testflight.md) 内测组可更新。检查主导航、分析和资产变动的左右滑动。
+
 [3.4.0（124）](../../docs/release-checks/3.4.0-124-testflight.md) 内测组可更新。重点检查分析与资产变动滑动、浮窗及深浅主题。
 
 [3.4.0（122）](../../docs/release-checks/3.4.0-122-testflight.md) 仅限内测。重点检查总览刷新、股票记录菜单、列表间距和左右翻页。
