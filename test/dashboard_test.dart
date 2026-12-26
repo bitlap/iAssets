@@ -254,6 +254,102 @@ void main() {
     }
   });
   for (final width in [360.0, 1024.0]) {
+    for (final count in [6, 7]) {
+      testWidgets('资产分布在图下展开其他，支持切换和再次收起 $width / $count', (tester) async {
+        L10n.applyLanguage('zh');
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = Size(width, 1100);
+        addTearDown(tester.view.reset);
+        final assets = <AssetBase>[
+          for (var i = 1; i <= count; i++)
+            CashAccount(
+              id: 'a$i',
+              categoryId: 'g$i',
+              currency: 'USD',
+              balance: i * 10.0,
+            ),
+        ];
+        final groups = [
+          for (var i = 1; i <= count; i++)
+            AssetCategory(
+              id: 'g$i',
+              calculationType: AssetType.cash,
+              labelKey: '',
+              customName: '分组$i',
+            ),
+        ];
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: AnalysisPage(
+                active: true,
+                currency: 'USD',
+                currencyInHeader: true,
+                onCurrencyChanged: (_) {},
+                onRegister: (_, _) {},
+                stocks: const [],
+                operations: const {},
+                dividends: const {},
+                dashboard: (
+                  load: () async => (assets, groups, <String>[]),
+                  stockValue: 0.0,
+                  cryptoUsd: 0.0,
+                  includeCrypto: false,
+                  status: ValuationStatus.ready,
+                  loading: false,
+                  sampling: false,
+                  demo: false,
+                  historyRevision: 0,
+                  loadHistory: () async => [],
+                  refresh: () async => true,
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final card = find.byKey(const ValueKey('overview-allocation'));
+        Finder inside(String text) =>
+            find.descendant(of: card, matching: find.text(text));
+        Future<void> tapLegend(String label) async {
+          final target = find
+              .descendant(
+                of: card,
+                matching: find.widgetWithText(InkWell, label),
+              )
+              .first;
+          await tester.tap(target);
+          await tester.pumpAndSettle();
+        }
+
+        final other = '其他 +${count - 5}';
+        expect(inside(other), findsOneWidget);
+        expect(inside('分组1'), findsNothing);
+        final height = tester.getSize(card).height;
+        await tapLegend(other);
+        expect(Navigator.of(tester.element(card)).canPop(), isFalse);
+        expect(inside(other), findsNWidgets(count == 6 ? 2 : 3));
+        for (final label in [
+          '分组1',
+          r'$10.00',
+          if (count == 7) ...['分组2', r'$20.00', r'$30.00'],
+        ]) {
+          expect(inside(label), findsOneWidget);
+        }
+        expect(tester.getSize(card).height, greaterThan(height));
+        await tapLegend(other);
+        expect(inside('分组1'), findsNothing);
+        expect(tester.getSize(card).height, height);
+        await tapLegend(other);
+        await tapLegend('分组6');
+        expect(inside(r'$60.00'), findsOneWidget);
+        expect(inside('分组1'), findsNothing);
+        await tapLegend(other);
+        expect(inside(r'$60.00'), findsNothing);
+        expect(inside('分组1'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+    }
     testWidgets('总览等待估值和历史时不显示空状态 $width', (tester) async {
       L10n.applyLanguage('zh');
       tester.view.devicePixelRatio = 1;

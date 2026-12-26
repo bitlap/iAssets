@@ -455,7 +455,7 @@ class StatMetricCard extends StatelessWidget {
   }
 }
 
-/// 股票、资产与数字币顶部共用的汇总卡片。
+/// 股票、资产与加密货币顶部共用的汇总卡片。
 class SummaryCardFrame extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry? margin;

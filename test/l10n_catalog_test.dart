@@ -156,6 +156,44 @@ void main() {
     },
   );
 
+  test('加密货币导航和小组件名称一致，Pro 说明指向交易所资产', () {
+    const titles = {
+      'zh': '加密货币',
+      'zh_Hant': '加密貨幣',
+      'en': 'Crypto',
+      'ja': '暗号資産',
+      'vi': 'Tiền mã hóa',
+    };
+    final wrongMeaning = RegExp(
+      r'cryptograph|criptograf|criptográfic|crittografic|kryptografic|κρυπτογράφ|encriptação|حسابات التشفير|บัญชีการเข้ารหัสลับ|salaukseen|暗号口座|tiền điện tử',
+      caseSensitive: false,
+    );
+    for (final entry in L10n.translations.entries) {
+      final code = entry.key;
+      final text = entry.value;
+      expect(text['widgetCrypto'], text['cryptoTitle'], reason: code);
+      if (titles.containsKey(code)) {
+        expect(text['cryptoTitle'], titles[code], reason: code);
+      }
+      expect(
+        text['proFeatures'],
+        contains(text['proBenefitCrypto']!),
+        reason: code,
+      );
+      for (final key in [
+        'proFeatures',
+        'proCryptoTitle',
+        'proCryptoDescription',
+        'proBenefitCrypto',
+        'proBenefitCryptoDetail',
+        'proHeroSubtitle',
+        'proReasonCrypto',
+      ]) {
+        expect(text[key], isNot(matches(wrongMeaning)), reason: '$code $key');
+      }
+    }
+  });
+
   test('stock modules and lead portfolios keep their financial meaning', () {
     for (final entry in L10n.translations.entries) {
       final table = entry.value;
@@ -378,7 +416,7 @@ void main() {
                     currency: 'USD',
                     onSelectCurrency: (_) {},
                     page: 0,
-                    stockTitle: L10n.t('homeTitle'),
+                    stockTitle: L10n.t('tabStock'),
                     cryptoTitle: L10n.t('cryptoTitle'),
                     assetTitle: L10n.t('tabAsset'),
                     onBackup: () {},

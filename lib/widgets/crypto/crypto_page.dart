@@ -305,7 +305,7 @@ class CryptoPageState extends State<CryptoPage>
                       const SizedBox(height: AppLayout.sectionGap),
                       PortfolioSectionHeading(
                         title: Text(
-                          L10n.t('tradingAccount'),
+                          L10n.exchangeAccount,
                           style: TextStyles.sectionTitle,
                         ),
                       ),

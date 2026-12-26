@@ -15,7 +15,7 @@
 | [发布记录索引](release-checks/index.md) | 最新内测、待审及 GitHub tag/Release 的时点与历史记录。 |
 | [iOS 发布指南](../scripts/README.md) | 签名、归档、TestFlight 上传及正式配置。 |
 | [Pro 说明](pro.md) / [购买测试](pro-testing.md) | 免费限制、Apple／Google 分开购买、内测 Pro、StoreKit 与沙盒验证。 |
-| [数字币只读同步](crypto-sync.md) | 账户范围、权限、估值、凭据与刷新边界。 |
+| [加密货币只读同步](crypto-sync.md) | 账户范围、权限、估值、凭据与刷新边界。 |
 | [资产分类](asset-categories.md) | 分类、模板、估值方式、排序与迁移。 |
 | [记录菜单](implementation-checks/record-choice-menu.md) | 交易与派息独立底部列表、移除 Tab、共用「操作」选项样式。 |
 | [同步、保存与恢复](sync-storage.md) | 原子保存、盈亏与自定义图片、同步时间、冲突处理、备份兼容与真机验证边界。 |
@@ -32,7 +32,7 @@
 | [构建53后仓库复查](implementation-checks/repository-audit-build53.md) | 文档、注释、33语言、间距、36张展示图及商店文案核对。 |
 | [全语言国际化复查](implementation-checks/2026-12-11-i18n-audit.md) | 33语言术语、数量词形、键/参数、原生权限及区域格式；区分自动检查与真人验收。 |
 | [仓库视觉、国际化与截图审查](implementation-checks/repository-visual-localization-review.md) | 主要组件 8 点、卡片 4 点，33 语言检查与历次截图来源。 |
-| [数字币与资产逐行复查](implementation-checks/crypto-asset-row-spacing.md) | 信息行行高、操作记录筛选和卡片间距。 |
+| [加密货币与资产逐行复查](implementation-checks/crypto-asset-row-spacing.md) | 信息行行高、操作记录筛选和卡片间距。 |
 | [首页留白复查](implementation-checks/portfolio-spacing-audit.md) | 首页汇总、列表与底部避让检查；后续间距规则见仓库审查。 |
 | [更新日志](../changelog/README.md) | 当前及历史版本说明，产品描述源文件。 |
 | [TestFlight CI 检查](implementation-checks/2026-12-13-testflight-ci.md) | 初版验证记录。当前入口及签名校验见[手动上传指南](../scripts/README.md#testflight-构建上传-ci) |

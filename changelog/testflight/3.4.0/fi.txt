@@ -1,5 +1,5 @@
-• Vaihda laskentajaksoa ja tarkista, miksi päiviä ohitettiin.
-• Avaa osakkeen tiedot vuosiyhteenvedossa. Tarkista tilikohtainen tulos ja kauppojen määrä ja vertaa viime vuoteen.
+• Napauta varojen jakaumassa kohtaa ”muu” ja tarkista summat kaavion alta. Piilota ne napauttamalla uudelleen.
+• Näytä ja piilota viimeisin päivitysaika. Tarkista kryptovaluuttaosion sanasto.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

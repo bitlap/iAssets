@@ -205,8 +205,16 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    for (final language in L10n.languages.keys) {
-      L10n.applyLanguage(language);
+    for (final language in [...L10n.languages.keys, 'zh_HK']) {
+      if (language == 'zh_HK') {
+        final device = L10n.deviceLocale;
+        addTearDown(() => L10n.deviceLocale = device);
+        L10n.deviceLocale = const Locale('zh', 'HK');
+        L10n.applyLanguage(L10n.langSystem);
+        expect(L10n.isHongKong, isTrue);
+      } else {
+        L10n.applyLanguage(language);
+      }
       await tester.pumpWidget(
         MaterialApp(
           key: ValueKey(language),

@@ -13,6 +13,8 @@ import 'sensitive_text.dart';
 
 /// 三个资产首页共用字号、标题、金额和汇总间距，股票可插入收益图，资产可附加定期收益入口。
 class PortfolioSummaryContent extends StatelessWidget {
+  static String get allStockAccountsTitle =>
+      "${L10n.allStockAccounts} · ${StockConfig.assetTotalAssets}";
   static String get allAccountsTitle =>
       "${L10n.t('cryptoAll')} · ${StockConfig.assetTotalAssets}";
 

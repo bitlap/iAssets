@@ -1,5 +1,5 @@
-• Đổi khoảng thời gian tính và kiểm tra lý do bỏ qua một số ngày.
-• Trong tổng kết năm, mở rộng một cổ phiếu để kiểm tra lãi lỗ và số giao dịch theo tài khoản, rồi so sánh với năm trước.
+• Trong phần phân bổ tài sản, chạm vào “Khác” để kiểm tra số tiền dưới biểu đồ. Chạm lần nữa để thu gọn.
+• Hiện rồi ẩn thời gian cập nhật gần nhất. Kiểm tra thuật ngữ trên màn hình tiền mã hóa.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

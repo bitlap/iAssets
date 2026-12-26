@@ -110,8 +110,8 @@ class ReleaseNotesTests(unittest.TestCase):
     def test_asset_types_in_store_and_beta_openings(self):
         beta = checker.descriptions(self.root)
         for code, locale, topics in [
-            ('zh', 'zh-Hans', ('股票', '基金', '数字币', '存款')),
-            ('zh_Hant', 'zh-Hant', ('股票', '基金', '數字幣', '存款')),
+            ('zh', 'zh-Hans', ('股票', '基金', '加密货币', '存款')),
+            ('zh_Hant', 'zh-Hant', ('股票', '基金', '加密貨幣', '存款')),
             ('en', 'en-US', ('stocks', 'funds', 'crypto', 'deposits')),
         ]:
             for text in (checker.product_path(code).read_text(), beta[locale]):

@@ -62,7 +62,7 @@ void main() {
     );
     Future<void> openSettings() async {
       await tap(find.byKey(const ValueKey('home-actions-menu')));
-      await tap(find.text('系统设置'));
+      await tap(find.text('设置'));
       await tester.scrollUntilVisible(
         find.text('使用指南'),
         300,
@@ -119,7 +119,7 @@ void main() {
       expect(receipts(), before + 1);
       await tab('分析');
       await capture('$theme-calendar');
-      await tab('数字币');
+      await tab('加密货币');
       await capture('$theme-crypto');
       await tab('资产');
       await capture('$theme-assets');

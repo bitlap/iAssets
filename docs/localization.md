@@ -2,7 +2,7 @@
 
 ## 3.4 资产预测用词
 
-预测与回测使用各语言资产、余额和时间单位的现有表达。算法名称对照 `lib/utils/asset_forecast.dart`，百分比误差指平均绝对百分比误差（MAPE），区间标签 P10–P90 表示模拟分位数。产品说明中的预测段落沿用同一语言的预测字段。推广文本与 TestFlight 共享介绍沿用各语言产品描述的股票、基金、数字币和存款用语，按 [Pro 说明](pro.md)标明数字币只读范围，不更改交易方向及交易所术语。
+预测与回测使用各语言资产、余额和时间单位的现有表达。算法名称对照 `lib/utils/asset_forecast.dart`，百分比误差指平均绝对百分比误差（MAPE），区间标签 P10–P90 表示模拟分位数。产品说明中的预测段落沿用同一语言的预测字段。推广文本与 TestFlight 共享介绍沿用各语言产品描述的股票、基金、加密货币和存款用语，按 [Pro 说明](pro.md)标明加密货币只读范围，不更改交易方向及交易所术语。
 
 ## 语言来源与覆盖
 
@@ -24,11 +24,11 @@ App Store 搜索与转化文案见 [ASO 维护说明](app-store-optimization.md)
 
 股票卡片的更多菜单现在使用 `opChangeAssignedAccount`，简中按产品指定为「更换账户」，英文为 Change account。该按钮选择持仓归属，交易记录继续使用原有的「修改证券账户」说明。
 
-2026-12-18 股票卡片操作 `opChangeSecuritiesAccount` 按产品指定使用「修改证券账户」，只改变持仓的机构归属。英文 Change brokerage account 沿用 [Fidelity 证券账户介绍](https://www.fidelity.com/investing/brokerage-account) 的 Brokerage Account。股票与数字币列表的共用标题仍为「交易账户」。其余语言为本应用菜单译文，未逐语种核对机构官网。
+2026-12-18 股票卡片操作 `opChangeSecuritiesAccount` 按产品指定使用「修改证券账户」，只改变持仓的机构归属。英文 Change brokerage account 沿用 [Fidelity 证券账户介绍](https://www.fidelity.com/investing/brokerage-account) 的 Brokerage Account。股票与加密货币列表的共用标题仍为「交易账户」。其余语言为本应用菜单译文，未逐语种核对机构官网。
 
-2026-12-18 新增共用界面字段 `tradingAccount`。简中按产品约定使用「交易账户」。英文采用 Trading account，参照 [IBKR 账户说明](https://www.interactivebrokers.com/support/faq/content/ib-australia-account-types-product-1117409435) 中的 Trading Account。[币安演示交易说明](https://www.binance.com/en-NG/learn/binance-demo-trading) 分列 Spot 和 Futures Accounts。这里的标题用于股票机构归属和数字币账户筛选，不改变产品名称、账户权限或现货及合约分类。其余语言为应用界面译文，未逐语种取得机构官方译名。
+2026-12-18 新增共用界面字段 `tradingAccount`。简中按产品约定使用「交易账户」。英文采用 Trading account，参照 [IBKR 账户说明](https://www.interactivebrokers.com/support/faq/content/ib-australia-account-types-product-1117409435) 中的 Trading Account。[币安演示交易说明](https://www.binance.com/en-NG/learn/binance-demo-trading) 分列 Spot 和 Futures Accounts。这里的标题用于股票机构归属和加密货币账户筛选，不改变产品名称、账户权限或现货及合约分类。其余语言为应用界面译文，未逐语种取得机构官方译名。
 
-数字币以币安官方帮助中心、交易界面及API字段定义为主要依据；OKX、Bybit专属账户和产品名称再核对各自官方文档。股票以Yahoo Finance帮助中心及证券交易所、券商等金融机构的术语为依据。不得用普通词典的字面含义替换行业惯用词，也不得因为界面中出现英文就认定漏译。修改须记录术语、目标语言、实际读取的来源正文、对应字段及理由。
+加密货币以币安官方帮助中心、交易界面及API字段定义为主要依据；OKX、Bybit专属账户和产品名称再核对各自官方文档。股票以Yahoo Finance帮助中心及证券交易所、券商等金融机构的术语为依据。不得用普通词典的字面含义替换行业惯用词，也不得因为界面中出现英文就认定漏译。修改须记录术语、目标语言、实际读取的来源正文、对应字段及理由。
 
 英文合约方向保留 **Long / Short**，它们是标准交易术语，不是待翻译的“长／短”。其他语言采用对应金融语境的惯用表达；不能一律强制翻译，也不能一律替换成英文。官方页面URL含目标语言但正文回退英文时，只能作为英文依据，不能标记为已核对目标语言译文。未取得来源的项目保留待核对状态，不根据AI判断批量改写。
 
@@ -37,6 +37,11 @@ App Store 搜索与转化文案见 [ASO 维护说明](app-store-optimization.md)
 | 合约方向 | Long / Short；中文做多／做空、多头／空头，区别于长度、期限 | [币安英文方向说明](https://www.binance.com/en/support/faq/detail/489c90b44dbe454d85fc4cbdca10dcb1)、[币安中文合约指南](https://www.binance.com/zh-CN/support/faq/detail/360039304272) |
 | 合约产品及估值 | Futures、USDⓈ-M、COIN-M、Mark Price、Unrealized PNL、Leverage；参考价不能改称标记价格 | [币安合约指南](https://www.binance.com/en/support/faq/detail/360039304272) |
 | 带单与跟单 | Lead Trader、Copy Trader、Copy Trading；lead不是潜在客户或金属铅，copy不是复制按钮 | [币安现货跟单参数](https://www.binance.com/en/support/faq/detail/08f6143fc9d84ced97213d35f08ad60b) |
+| 简中股票与资产 | `searchStockCode` 保留股票代码，`opChangeSecuritiesAccount` 指证券账户。自定义股票的计价币种与汇总用的显示币种分开。 | [上交所技术文档](https://www.sse.com.cn/services/tradingtech/development/c/10781338/files/b251f026187849cdb57db7d4e2205269.pdf)中的证券账户、证券代码、成交数量（2026-12-26） |
+| 香港繁中股票 | `searchStockCode` 和 `customStockCode` 用「股份代號」，`profitCloseBackfilled` 和日线说明用「收市價」。`assetTotalProfit` 与累计值统一使用「盈虧」。 | [披露易年报](https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042401439_c.pdf)中的港交所股份代号、[港交所交易须知](https://www.hkex.com.hk/global/exchange/faq/securities-market/trading/securities-market-operations?sc_lang=zh-hk)的收市价说明、[香港汇丰投资指南](https://www.hsbc.com.hk/zh-hk/investments/investment-platform-guide/)的投资盈亏（2026-12-26） |
+| 香港繁中账户与收益 | `tradingAccount` 在股票页用「交易戶口」，`fieldBalance` 用「結餘」。`incomeYoY` 和 `incomeMoM` 分别表示按年、按月比较。 | [香港汇丰户口说明](https://www.hsbc.com.hk/zh-hk/help/faq/accounts/)的可用结余、[香港统计月刊](https://www.censtatd.gov.hk/en/data/stat_report/product/B1010002/att/B10100022026MM04B0100.pdf)的按年与按月变动率（2026-12-26） |
+| 繁中加密货币 | `cryptoTitle`、`proBenefitCrypto`、`widgetCrypto` 统一用「加密貨幣」。交易所保留「帳戶」和「現貨」，区别于证券户口。 | [币安繁中现货指南](https://www.binance.com/zh-TC/support/faq/detail/115003765031)的加密货币、现货账户余额（2026-12-26） |
+| 英文股票搜索与手动录入 | Yahoo Finance 将证券代码称为 ticker symbol，可按名称或代码搜索。`searchStockCode` 与 `customStockCode` 统一为 Ticker symbol，`searchInitHint` 提示两种搜索方式。`searchRealtimePrice` 显示最近取得的报价，使用 Latest price，避免承诺实时。 | [Yahoo Finance 搜索说明](https://help.yahoo.com/kb/finance-for-web/find-ticker-symbol-quotes-company-names-market-info-sln2340.html)（2026-12-26） |
 | 股票盈亏 | Unrealized / Realized Gains/Losses须与计算范围匹配；采用术语不代表照搬网站公式 | [Yahoo Finance组合说明](https://help.yahoo.com/kb/finance-for-web/started-yahoo-finance-portfolio-sln36927.html) |
 
 2026-12-11核对：当前英文 `cryptoLong` / `cryptoShort` 仍为Long / Short，从未在前次复查中改成普通形容词。其他语言已有的金融表达不因与英文不同而判错。本次补充来源规范并纠正前次审查记录的笼统表述，不将其追溯标记为33语言均经官方资料核验。
@@ -56,6 +61,51 @@ App仍有持仓股票的盈亏包含部分卖出影响，并不等于纯未实�
 选中日线点时，`profitHistorySample` 指 App 旧版保存的历史估值，`profitCloseBackfilled` 说明按收盘价计价，沿用各语言 `profitChartSourceHelp` 和 `backfillHint` 的收盘价术语，参照[日线补算逻辑](../lib/services/stock_close_backfill.dart)。`profitChartBackfillHelp` 引用本语言菜单名，不将补算误写为覆盖已有记录。
 
 分析页说明沿用现有各语言的收盘价、股息和利息用语。多项说明按段落编号，缺失数据提示优先。回测说明 `forecastErrorNote` 依据[平均绝对百分比误差的计算](../lib/utils/asset_forecast.dart)及[回测说明](forecast.md)，零实际值不参与百分比平均。
+
+### 加密货币的地区用语
+
+2026-12-26 核对 31 种语言。下表列出界面短名称、Pro 权益名称及实际查阅的目标语言用词。来源用于确认资产类别，账户名称和完整句子按 App 功能及当地语法编写。币安没有相应语言正文或返回英文时，另查当地机构或交易平台。未进行全部语言的母语者审校。
+
+1. 导航和小组件使用同一短名称（`cryptoTitle`、`widgetCrypto`）。中英文、日文等分别沿用当地惯用词，避免把中文逐字翻译为数字形式的货币。
+2. 账户指用户已连接的交易所账户。`proBenefitCrypto` 和 `proFeatures` 保持一致。`proReasonCrypto`、`proCryptoTitle`、`proCryptoDescription`、`proBenefitCryptoDetail` 和 `proHeroSubtitle` 按句子处理单复数、词形和语气。连接说明明确只读范围，避免暗示能下单。
+3. `fxExposure` 与 `assetOverallAssetsHelp` 表示估值和分类，保留相应语言的资产类用语。英语标题用 Crypto，正文可用 cryptocurrency。法语可用 crypto 或 cryptomonnaie，不能把资产写作 cryptographie。葡语加密资产类别可写 criptoativos，账户用 contas de criptomoedas。阿拉伯语界面沿用商店文案的 العملات المشفرة，与来源的 العملات الرقمية 区分。
+4. 加密算法、API 凭证保护和备份加密按安全语境翻译。现货、合约、带单、跟单和 Long / Short 沿用交易所定义。语言切换不改变存储键、交易对代码、币种符号或估值方式。
+
+| 语言 | 导航与小组件 | Pro 权益 | 参考正文用词（按词形归纳） |
+|---|---|---|---|
+| 简中 | 加密货币 | 加密货币账户 | [币安 · 加密货币](https://www.binance.com/zh-CN/how-to-buy/all-coins) |
+| 繁中 | 加密貨幣 | 加密貨幣帳戶 | [币安 · 加密貨幣](https://www.binance.com/zh-TC/how-to-buy/all-coins) |
+| 英语 | Crypto | Crypto accounts | [币安 · cryptocurrency](https://www.binance.com/en/how-to-buy/all-coins) |
+| 日语 | 暗号資産 | 暗号資産口座 | [币安日本 · 暗号資産](https://www.binance.com/ja) |
+| 韩语 | 암호화폐 | 암호화폐 계정 | [Upbit · 암호화폐](https://static.upbit.com/guide/senior_goldenbell_textbook.pdf#page=48) |
+| 法语 | Crypto | Comptes crypto | [币安 · cryptomonnaies](https://www.binance.com/fr/how-to-buy/all-coins) |
+| 德语 | Krypto | Krypto-Konten | [币安 · Kryptowährungen](https://www.binance.com/de/how-to-buy/all-coins) |
+| 西班牙语 | Cripto | Cuentas de criptomonedas | [币安 · criptomonedas](https://www.binance.com/es/how-to-buy/all-coins) |
+| 巴西葡语 | Cripto | Contas de criptomoedas | [币安 · criptomoedas](https://www.binance.com/pt-BR/how-to-buy/all-coins) |
+| 意大利语 | Cripto | Conti in criptovalute | [币安 · criptovalute](https://www.binance.com/it/how-to-buy/all-coins) |
+| 俄语 | Крипто | Криптосчета | [币安 · криптовалюты](https://www.binance.com/ru/how-to-buy/all-coins) |
+| 阿拉伯语 | عملات مشفرة | حسابات العملات المشفرة | [币安 · العملات الرقمية](https://www.binance.com/ar/how-to-buy/all-coins) |
+| 印地语 | क्रिप्टो | क्रिप्टो खाते | [币安 · क्रिप्टो](https://www.binance.com/en-IN/blog/p2p/421499824684901839) |
+| 印尼语 | Kripto | Akun kripto | [币安 · mata uang kripto](https://www.binance.com/id/how-to-buy/all-coins) |
+| 越南语 | Tiền mã hóa | Tài khoản tiền mã hóa | [币安 · tiền mã hóa](https://www.binance.com/vi/how-to-buy/all-coins) |
+| 泰语 | คริปโท | บัญชีคริปโท | [币安泰国 · คริปโท](https://www.binance.th/th/aboutus/security-%7C-2fa/bfdc74b69d83464b9831866b439e4423) |
+| 土耳其语 | Kripto | Kripto para hesapları | [币安土耳其 · kripto para](https://www.binance.tr/tr/blog/UserGuideFAQ/44f777f63f1d42aca6685ba17d422304) |
+| 荷兰语 | Crypto | Crypto-accounts | [荷兰税务局 · cryptovaluta](https://download.belastingdienst.nl/knw/assets/bestanden/Handout_voorjaarswebinar_2024.pdf#page=6) |
+| 葡萄牙葡语 | Cripto | Contas de criptomoedas | [Coinbase · criptomoedas](https://www.coinbase.com/pt-pt) |
+| 马来语 | Kripto | Akaun kripto | [马来西亚证券委员会 · mata wang kripto](https://www.sc.com.my/bm/sumber/siaran-akhbar-dan-pengumuman/siaran-akhbar/kenyataan-bersama-bnm-dan-sc-berkenaan-kekeliruan-dasar-terhadap-mata-wang-kripto) |
+| 孟加拉语 | ক্রিপ্টো | ক্রিপ্টো অ্যাকাউন্ট | [币安 · ক্রিপ্টো](https://www.binance.com/en-IN/blog/p2p/421499824684903849) |
+| 希伯来语 | קריפטו | חשבונות קריפטו | [以色列证券管理局 · מטבעות קריפטוגרפיים](https://www.new.isa.gov.il/images/Fittings/isa/asset_library_pic/al_lobby/al_lobby-637a14ea5b6d9/amir_a.pdf#page=10) |
+| 瑞典语 | Krypto | Kryptokonton | [币安 · kryptovalutor](https://www.binance.com/sv/how-to-buy/all-coins) |
+| 丹麦语 | Krypto | Kryptokonti | [丹麦税务局 · kryptovaluta](https://skat.dk/skole/investering/krypto) |
+| 挪威博克马尔语 | Krypto | Kryptokontoer | [挪威税务局 · kryptovaluta](https://www.skatteetaten.no/rettskilder/type/handboker/skatte-abc/skatte-abc-2024-2025/v-13-virtuelle-eiendeler-/V-13.001/V-13.003/) |
+| 芬兰语 | Krypto | Kryptotilit | [芬兰金融监管局 · kryptovarat](https://www.finanssivalvonta.fi/globalassets/fi/rahanpesun-estaminen/tilaisuuden-22.5.2024-esitys.pdf#page=5) |
+| 波兰语 | Krypto | Konta kryptowalutowe | [币安 · kryptowaluty](https://www.binance.com/pl/how-to-buy/all-coins) |
+| 乌克兰语 | Крипто | Крипторахунки | [币安 · криптовалюта](https://www.binance.com/uk-UA) |
+| 罗马尼亚语 | Cripto | Conturi cripto | [Revolut 罗马尼亚 · criptomonede](https://help.revolut.com/ro-RO/help/wealth/cryptocurrencies/understanding-revolut-cryptocurrency/are-there-any-limits-on-crypto-exchanges/) |
+| 捷克语 | Krypto | Kryptoúčty | [币安 · kryptoměny](https://www.binance.com/cs/how-to-buy/all-coins) |
+| 希腊语 | Κρύπτο | Λογαριασμοί κρυπτονομισμάτων | [币安 · κρυπτονομίσματα](https://www.binance.com/el/how-to-buy/all-coins) |
+
+维护时检查 App、原生小组件、官网、隐私政策、产品描述和 TestFlight 共享简介。同步原生文案后运行 `test/l10n_catalog_test.dart`、`scripts/test_native_l10n.py` 和 `scripts/test_release_notes.py`。已发布的版本日志和核验记录保留原文。
 
 ### 收益来源筛选
 
@@ -320,7 +370,7 @@ Apple 的[可本地化语言列表](https://developer.apple.com/help/app-store-c
 
 普通金额按正负号、货币符号、数值的顺序展示，如 `-$1,234.56`、`HK$42.68`。股票搜索保留原报价精度，平仓详情按派息原币分列，冲突预览保留可供比对的小数位。金额已带符号时，汇总标题与收益日历日期旁不重复标注币种。币种选择、证券标识、无符号输入框和合约计价或结算单位仍显示对应代码。
 
-金额、总额、盈亏、到账股息和百分比通常展示两位小数，单价、每股股息、净值、汇率和手续费保留两到四位小数，例如 `143.52`、`0.125`、`0.0025`。股数和份额最多四位，不补末尾零。资产占比和持仓权重统一显示两位小数。年利率输入框的标题标明单位，只读时百分号跟在数字后。数字币沿用最多八位的规则。
+金额、总额、盈亏、到账股息和百分比通常展示两位小数，单价、每股股息、净值、汇率和手续费保留两到四位小数，例如 `143.52`、`0.125`、`0.0025`。股数和份额最多四位，不补末尾零。资产占比和持仓权重统一显示两位小数。年利率输入框的标题标明单位，只读时百分号跟在数字后。加密货币沿用最多八位的规则。
 
 同步冲突和合并派息公告中供比对的原始金额至少显示两位小数，保留更多有效位。持仓校正前后值若舍入后相同，会增加展示位数以区分变动。
 
@@ -328,7 +378,7 @@ Apple 的[可本地化语言列表](https://developer.apple.com/help/app-store-c
 
 ## 日期与时间显示
 
-日期顺序、月份与星期名称、每周首日和 12／24 小时制均按应用语言确定。选择「跟随系统」时，先匹配应用支持的语言，再使用该语言的格式。设备地区和系统 24 小时开关不单独覆盖应用格式。简体中文使用 `zh_CN`，繁体中文使用 `zh_TW`，英文使用 `en_US`。
+日期顺序、月份与星期名称、每周首日和 12／24 小时制均按应用语言确定。选择「跟随系统」时，英国、爱尔兰、加拿大、澳大利亚和新西兰的英语环境使用对应地区的日期、时制和每周首日。其他英语环境和手动选择英语时使用 `en_US`。简体中文使用 `zh_CN`（年/月/日，24 小时制，周一为每周首日）。当设备地区为香港且 App 使用繁体中文时，使用 `zh_HK`（日/月/年，上午或下午，周日为每周首日），其他繁中环境沿用 `zh_TW`。香港用语见[地区文案](../lib/l10n/hong_kong.dart)，沿用 `zh_Hant` 语言标识，不新增备份或同步字段。预测图与其他页面共用日期格式，历史数据与金额精度不变。
 
 首页四个页面的更新时间当天只显示时分，跨日附上完整日期。汇率、交易、派息、平仓、资产操作及公告读取时间均使用 `AppDateTime`，按页面需要保留到分钟或秒。真实时间戳先转设备本地时区，格式切换不改变请求时间或缓存判断。
 
@@ -401,7 +451,7 @@ TestFlight 测试重点覆盖全部 App 语言，按实际版本与构建生成�
 `syncScope` 的 31 种语言说明统一精简，保留两点：隐私设置和提醒仅留本机；凭证同步受系统钥匙串设置控制。钥匙串名称及凭证用词沿用各语言原文，没有改变同步开关、凭证保存或同步行为。其他语言仍按翻译草稿记录。
 ### 购买页功能说明（2026-12-20）
 
-购买页的六张 Pro 权益卡片覆盖 31 种语言。原数量不限权益拆为股票、资产分类、资产记录三项，其余为数字币账户、导入导出与自定义股票；不单列免费功能区。数量文案依据 `ProAccess.canAddStock`、`ProAccess.canAddAsset`、[Pro 功能表](pro.md#免费版与-pro)和[账户计数说明](trading-accounts.md)，明确全部账户合计的持仓卡片、有资产的分类与每类记录。此处描述 App 内卡片计数，不改变股票、交易方向或交易所术语。31 种语言的文案与布局由自动检查覆盖，未完成母语者审校。
+购买页的八张 Pro 权益卡片覆盖 31 种语言。原数量不限权益拆为股票、资产分类、资产记录三项，其余为加密货币账户、导入导出、自定义股票、资产预测和模型对比与回测；不单列免费功能区。数量文案依据 `ProAccess.canAddStock`、`ProAccess.canAddAsset`、[Pro 功能表](pro.md#免费版与-pro)和[账户计数说明](trading-accounts.md)，明确全部账户合计的持仓卡片、有资产的分类与每类记录。此处描述 App 内卡片计数，不改变股票、交易方向或交易所术语。31 种语言的文案与布局由自动检查覆盖，未完成母语者审校。
 
 购买方案的 `proPlanAccess`、`proNoAds` 和 `proDataStorage` 覆盖 31 种语言；月付试用保留单独的价格与续费披露，年付说明自动续订和可取消，买断说明一次购买永久解锁。隐私措辞依据[现有隐私政策](../site/privacy/zh.html)的数据存储、广告与分析章节，使用「本机存储／个人 iCloud 同步」，不声称数据只在本地。
 

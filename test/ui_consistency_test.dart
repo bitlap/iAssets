@@ -358,7 +358,7 @@ void main() {
                       onSelectCurrency: (_) {},
                       page: 0,
                       stockTitle: '股票',
-                      cryptoTitle: '数字币',
+                      cryptoTitle: '加密货币',
                       assetTitle: '资产',
                       onBackup: () {},
                       onSettings: () {},

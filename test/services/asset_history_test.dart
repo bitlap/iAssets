@@ -76,7 +76,7 @@ void main() {
     await SettingsService.reload();
   });
 
-  test('今日涨跌按两天各自汇率及类型汇总，排除隐藏数字币，缺昨日不跨日估算', () {
+  test('今日涨跌按两天各自汇率及类型汇总，排除隐藏加密货币，缺昨日不跨日估算', () {
     final yesterday = sample(1);
     final today = sample(2, usdHkd: 10);
     final delta = today.dailyChange([yesterday], 'USD', includeCrypto: true)!;
@@ -252,7 +252,7 @@ void main() {
     expect((await fresh.read()).first.legacy, {'USD': 99, 'CNY': 99});
   });
 
-  test('多设备拒绝缺资产或不同数字币账户的快照，免费设备仍可记录', () async {
+  test('多设备拒绝缺资产或不同加密货币账户的快照，免费设备仍可记录', () async {
     final cloud = await Directory('${dir.path}/coverage-cloud').create();
     AssetHistory store(String label) => AssetHistory(
       '${dir.path}/$label',
@@ -373,7 +373,7 @@ void main() {
     expect((await two.read()).single.total('USD'), 50);
   });
 
-  test('更早的离线未配置设备不能遮盖已核验的数字币余额', () async {
+  test('更早的离线未配置设备不能遮盖已核验的加密货币余额', () async {
     final cloud = await Directory('${dir.path}/empty-wallet-cloud').create();
     final one = AssetHistory(
       '${dir.path}/empty-wallet',
@@ -557,7 +557,7 @@ void main() {
     expect(await IcloudStorage.portfolioDays(), hasLength(2));
     expect(BackupExportPolicy.isReservedName(portfolioStateFile), isTrue);
   });
-  test('旧行情有效时，余额和数字币变化均可推进今日采样', () async {
+  test('旧行情有效时，余额和加密货币变化均可推进今日采样', () async {
     await IcloudStorage.saveStocks([], {}, {});
     final clock = DateTime.now();
     final quoteTime = clock.subtract(const Duration(seconds: 10));

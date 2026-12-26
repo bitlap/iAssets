@@ -161,7 +161,7 @@ void main() {
     expect(snapshots.last.totalProfit, 310);
   });
 
-  test('后台总览支持无股票账户，并保留数字币刷新失败前的快照', () async {
+  test('后台总览支持无股票账户，并保留加密货币刷新失败前的快照', () async {
     await IcloudStorage.saveStocks([], {}, {});
     Future<void> saveBalance(double balance) => IcloudStorage.saveAssets([
       CashAccount(id: 'cash', currency: 'USD', balance: balance),

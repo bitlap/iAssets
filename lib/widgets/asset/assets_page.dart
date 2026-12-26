@@ -1145,7 +1145,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                           children: [
                             TextSpan(text: L10n.t('assetListTitle')),
                             TextSpan(
-                              text: '(${_assets.length})',
+                              text: ' (${_assets.length})',
                               style: TextStyles.body13.copyWith(
                                 fontSize: 14,
                                 color: AppColors.textSecondary,
@@ -1264,7 +1264,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                           ),
                         ),
                         TextSpan(
-                          text: '($count)',
+                          text: ' ($count)',
                           style: TextStyles.body13.copyWith(
                             fontSize: 14,
                             color: AppColors.textSecondary,

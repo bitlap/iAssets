@@ -61,7 +61,25 @@ void main() {
           (call) async => testDirectory.path,
         );
   });
-  testWidgets('数字币首次读取显示加载，切回时保留已加载的账户和估值', (tester) async {
+  test('连接提示使用前台检查周期，不能用报价缓存时长替代', () {
+    final original = L10n.currentLang;
+    addTearDown(() => L10n.applyLanguage(original));
+    for (final code in L10n.languages.keys) {
+      L10n.applyLanguage(code);
+      final hint = cryptoRefreshHint();
+      expect(
+        hint,
+        contains(AppConfig.refreshIntervalSec.toString()),
+        reason: code,
+      );
+      expect(hint, isNot(contains('{')), reason: code);
+    }
+    L10n.applyLanguage(L10n.langZh);
+    expect(cryptoRefreshHint(), contains('按需刷新'));
+    expect(cryptoRefreshHint(), contains('后台刷新由系统安排'));
+  });
+
+  testWidgets('加密货币首次读取显示加载，切回时保留已加载的账户和估值', (tester) async {
     final now = DateTime.now();
     final reader = fixtures.FakeReader(fixtures.sample(now))
       ..gate = Completer<void>();
@@ -1364,7 +1382,7 @@ void main() {
         );
         expect(find.text(L10n.t('cryptoScope')), findsOneWidget);
         final refreshHint = cryptoRefreshHint();
-        expect(refreshHint, contains(AppConfig.quoteCacheTTLMin.toString()));
+        expect(refreshHint, contains('background'));
         expect(find.text(refreshHint), findsOneWidget);
         expect(find.text(L10n.t('cryptoNotes')), findsOneWidget);
         final fields = find.byType(TextFormField);

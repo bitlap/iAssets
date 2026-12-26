@@ -707,7 +707,7 @@ const Map<String, String> stringsVi = {
   "cryptoNoTime": "Chưa được đồng bộ hóa",
   "cryptoUpdated": "Đã cập nhật {time}",
   "cryptoIncomplete": "Định giá chưa đầy đủ",
-  "cryptoRefreshHint": "Làm mới cứ sau {minutes} phút khi ứng dụng ở nền trước. Kéo xuống để làm mới ngay lập tức. Dữ liệu nội dung chỉ được lưu giữ cho phiên hiện tại và không được lưu vào thiết bị này.",
+  "cryptoRefreshHint": "Như với cổ phiếu, khi ứng dụng đang mở, dữ liệu được kiểm tra khoảng {seconds} giây một lần và cập nhật nếu cần. Hệ thống lên lịch cập nhật nền. Kéo xuống để làm mới ngay. Chi tiết từ sàn chỉ được giữ trong phiên này.",
   "cryptoUnknown": "Không có giá trị",
   "cryptoAvailable": "Số dư khả dụng",
   "cryptoFrozen": "Số dư bị khóa",
@@ -784,7 +784,7 @@ const Map<String, String> stringsVi = {
   "proLegacy": "Cảm ơn bạn! Tài khoản hiện tại của bạn có Pro trọn đời.",
   "proLifetimeActive": "Đã mở khóa Pro trọn đời",
   "proSubscriptionActive": "Đăng ký Pro đang hoạt động",
-  "proFeatures": "Pro: Tài sản không giới hạn (Cổ phiếu / Tài sản) · Tài khoản tiền điện tử · Xuất nhập khẩu · Cổ phiếu tùy chỉnh · Dự báo tài sản",
+  "proFeatures": "Pro: Tài sản không giới hạn (Cổ phiếu / Tài sản) · Tài khoản tiền mã hóa · Nhập và xuất dữ liệu · Cổ phiếu tùy chỉnh · Dự báo tài sản",
   "proFreeLimits": "Miễn phí: tối đa 3 thẻ vị thế cổ phiếu trên tất cả tài khoản, 3 danh mục có tài sản và 3 bản ghi mỗi danh mục. Dữ liệu hiện có được giữ lại khi đăng ký hết hạn.",
   "proMonthly": "Hàng tháng · tự động gia hạn hàng tháng",
   "proYearly": "Hàng năm · tự động gia hạn hàng năm",
@@ -823,16 +823,18 @@ const Map<String, String> stringsVi = {
   "proReasonAssetTypes":
       "Bạn đã đạt đến giới hạn 3 loại nội dung. Pro mở khóa mọi loại tài sản.",
   "proReasonAssetRecords": "Loại tài sản này đã đạt tới 3 bản ghi. Mở khóa Pro để có hồ sơ không giới hạn.",
-  "proReasonCrypto": "Tài khoản tiền điện tử yêu cầu Pro. Nâng cấp để kết nối và xem tài khoản trao đổi của bạn.",
+  "proReasonCrypto":
+      "Dùng Pro để kết nối tài khoản trên các sàn giao dịch tiền mã hóa.",
   "proReasonBackup": "Nhập và xuất yêu cầu Pro. Sao lưu và di chuyển dữ liệu tài sản của bạn một cách dễ dàng.",
   "proReasonCustom": "Cổ phiếu tùy chỉnh yêu cầu Pro.",
-  "proCryptoTitle": "Tiền điện tử của bạn, ở một nơi",
-  "proCryptoDescription": "Kết nối tài khoản trao đổi của bạn với iAssets Pro.\nXem số dư, tài sản giao ngay và vị thế hợp đồng tương lai.\nQuyền truy cập chỉ xem. Không giao dịch.",
+  "proCryptoTitle": "Tiền mã hóa của bạn ở cùng một nơi",
+  "proCryptoDescription": "Dùng Pro để kết nối tài khoản trên các sàn giao dịch tiền mã hóa.\nXem số dư, tài sản giao ngay và vị thế hợp đồng tương lai.\nChỉ xem, không thể giao dịch.",
   "proLegacyHint": "Người dùng hiện tại nhận được Pro trọn đời miễn phí. Nhấn vào Khôi phục để xác minh.",
   "proLegacyTestingHint": "TestFlight không thể xác minh bản tải xuống App Store trả phí trước đó. Khôi phục ở đây chỉ khôi phục các giao dịch mua thử nghiệm Pro. Bản phát hành công khai sẽ tự động xác minh quyền truy cập của chủ sở hữu hiện tại.",
   "proRestoreShort": "Khôi phục",
   "proHeroTitle": "Nhiều tài sản hơn.\nA hình ảnh rõ ràng hơn.",
-  "proHeroSubtitle": "Từ cổ phiếu đến tiền điện tử, theo dõi đến sao lưu.\nMở khóa các công cụ để có được bức tranh tài chính đầy đủ của bạn.",
+  "proHeroSubtitle":
+      "Theo dõi cổ phiếu và tiền mã hóa, đồng thời sao lưu dữ liệu.",
   "proBenefitsHeading": "Mọi thứ cho danh mục đầu tư của bạn",
   "proBenefitUnlimited": "Cổ phiếu không giới hạn",
   "proBenefitUnlimitedDetail":
@@ -842,10 +844,9 @@ const Map<String, String> stringsVi = {
   "proBenefitRecords": "Bản ghi không giới hạn",
   "proBenefitRecordsDetail":
       "Không giới hạn bản ghi tài sản trong mỗi danh mục",
-  "proBenefitCrypto": "Tài khoản tiền điện tử",
-  "proBenefitCryptoDetail":
-      "Xem số dư và vị thế trao đổi với đồng bộ hóa chỉ đọc",
-  "proBenefitBackup": "Xuất nhập khẩu",
+  "proBenefitCrypto": "Tài khoản tiền mã hóa",
+  "proBenefitCryptoDetail": "Xem số dư và vị thế ở chế độ chỉ đọc",
+  "proBenefitBackup": "Nhập và xuất dữ liệu",
   "proBenefitBackupDetail":
       "Sao lưu, di chuyển và khôi phục hồ sơ tài sản của bạn",
   "proBenefitCustom": "Cổ phiếu tùy chỉnh",

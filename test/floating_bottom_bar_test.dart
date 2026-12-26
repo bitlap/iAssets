@@ -31,7 +31,7 @@ void main() {
                     backgroundColor: const Color(0xFF306060),
                     bottomNavigationBar: FloatingBottomBar(
                       selectedIndex: 0,
-                      labels: const ['分析', '股票', '数字币', '资产', '添加'],
+                      labels: const ['分析', '股票', '加密货币', '资产', '添加'],
                       onSelected: (_) {},
                       onAdd: () {},
                     ),
@@ -105,7 +105,7 @@ void main() {
               child: Scaffold(
                 bottomNavigationBar: FloatingBottomBar(
                   selectedIndex: 1,
-                  labels: const ['分析', '股票', '数字币', '资产', '添加'],
+                  labels: const ['分析', '股票', '加密货币', '资产', '添加'],
                   onSelected: (_) {},
                   onAdd: () {},
                 ),
@@ -194,7 +194,7 @@ void main() {
     testWidgets('按住滑选跟手，松手只切换一次，取消不切换：$direction', (tester) async {
       var selected = 0;
       final selections = <int>[];
-      const labels = ['分析', '股票', '数字币', '资产', '添加'];
+      const labels = ['分析', '股票', '加密货币', '资产', '添加'];
       await tester.pumpWidget(
         MaterialApp(
           home: Directionality(
@@ -251,8 +251,8 @@ void main() {
     });
   }
   for (final labels in [
-    const ['股票', '数字币', '资产', '添加'],
-    const ['分析', '股票', '数字币', '资产', '添加'],
+    const ['股票', '加密货币', '资产', '添加'],
+    const ['分析', '股票', '加密货币', '资产', '添加'],
   ]) {
     for (final brightness in Brightness.values) {
       for (final reduceMotion in [false, true]) {
@@ -408,7 +408,7 @@ void main() {
             child: Scaffold(
               bottomNavigationBar: FloatingBottomBar(
                 selectedIndex: 0,
-                labels: const ['股票', '数字币', '资产', '添加'],
+                labels: const ['股票', '加密货币', '资产', '添加'],
                 onSelected: (_) {},
                 onAdd: () {},
               ),

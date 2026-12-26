@@ -5,7 +5,7 @@ import '../common/app_ui.dart';
 
 String cryptoRefreshHint() =>
     L10n.t('cryptoRefreshHint')
-        .replaceAll('{minutes}', AppConfig.quoteCacheTTLMin.toString());
+        .replaceAll('{seconds}', AppConfig.refreshIntervalSec.toString());
 
 String cryptoExchangeName(CryptoExchange exchange) => switch (exchange) {
   CryptoExchange.binance => 'Binance',

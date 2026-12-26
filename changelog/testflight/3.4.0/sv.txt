@@ -1,5 +1,5 @@
-• Ändra beräkningsperioden och kontrollera varför dagar hoppades över.
-• Expandera en aktie i årsöversikten. Kontrollera resultat och antal affärer per konto och jämför med förra året.
+• Tryck på ”Annat” i tillgångsfördelningen och kontrollera beloppen under diagrammet. Tryck igen för att dölja dem.
+• Visa och dölj tiden för senaste uppdatering. Granska ordvalet i kryptoavsnittet.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

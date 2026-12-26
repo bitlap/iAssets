@@ -157,7 +157,7 @@ void main() {
                     onSelectCurrency: (_) {},
                     page: 0,
                     stockTitle: '股票',
-                    cryptoTitle: '数字币',
+                    cryptoTitle: '加密货币',
                     assetTitle: '资产',
                     onBackup: () {},
                     onSettings: () {},
@@ -176,7 +176,7 @@ void main() {
                 FloatingActionButtonLocation.centerDocked,
             floatingActionButton: FloatingBottomBar(
               selectedIndex: 1,
-              labels: ['分析', '股票', '数字币', '资产', '添加'],
+              labels: ['分析', '股票', '加密货币', '资产', '添加'],
               onSelected: (_) {},
               onAdd: () {},
             ),

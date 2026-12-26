@@ -1,5 +1,5 @@
-• Schimbați perioada de calcul și verificați de ce au fost omise unele zile.
-• În rezumatul anual, extindeți o acțiune și verificați rezultatul și numărul tranzacțiilor pe cont și comparația cu anul trecut.
+• În distribuția activelor, atinge „Altele” și verifică sumele de sub grafic. Atinge din nou pentru a le ascunde.
+• Afișează și ascunde ora ultimei actualizări. Verifică termenii din secțiunea de criptomonede.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

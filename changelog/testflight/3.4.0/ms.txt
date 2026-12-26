@@ -1,5 +1,5 @@
-• Tukar tempoh pengiraan dan semak sebab hari dilangkau.
-• Dalam ringkasan tahunan, kembangkan butiran saham dan semak untung rugi serta bilangan urus niaga setiap akaun dan perbandingan dengan tahun lalu.
+• Ketik “Lain-lain” dalam agihan aset dan semak jumlah di bawah carta. Ketik sekali lagi untuk menyembunyikannya.
+• Tunjukkan dan sembunyikan masa kemas kini terakhir. Semak istilah pada skrin kripto.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

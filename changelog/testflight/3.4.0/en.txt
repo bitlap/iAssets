@@ -1,5 +1,5 @@
-• Change the P&L date range. Check progress and why days were skipped.
-• In Annual summary, expand a stock to check P&L and trade counts by account and compare with last year.
+• In asset allocation, tap “Other” to check the amounts below the chart. Tap again to collapse.
+• Show and hide the last update time. Check the wording on the crypto screen.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 
