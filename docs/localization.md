@@ -20,7 +20,7 @@ App Store 搜索与转化文案见 [ASO 维护说明](app-store-optimization.md)
 
 交易记录的 `stockDetailMinPrice` 和 `stockDetailMaxPrice` 按产品约定为「最低交易价」「最高交易价」。[IBKR Status Columns](https://www.ibkrguides.com/traderworkstation/status-columns.htm) 将 Trade Price 定义为订单或其部分实际成交的价格。[IBKR 交易报表](https://ibkrguides.com/reportingreference/reportguide/tradesfq.htm) 分列买卖方向、价格、数量和佣金。这里对同一持仓买入和卖出记录的 `OperationRecord.amount` 取极值，不计手续费或持仓校正。英文为 Lowest Trade Price 和 Highest Trade Price，繁中为「最低交易價」和「最高交易價」。其余界面语言对照本地成交价字段 `editPriceHint` 翻译，未逐语种经过母语审校。
 
-2026-12-22 分析总览新增 `dashboardHeat`（持仓热力图）与 `dashboardDaily`（今日涨跌）。[Charles Schwab 的 Heat Map 说明](https://www.schwab.com/learn/story/using-thinkorswim-to-spot-sector-strength) 用颜色表示单只股票的当日价格变化，并列出每日涨跌百分比。热力图的 Daily change 对应 `StockModel.changePercent`。总览同名卡片按 `PortfolioDay.dailyChange` 比较本地相邻两日的资产余额，`dashboardDailyHelp` 说明其中包含资金进出与汇率变化。`dailyComparisonTimeHelp` 统一说明今日涨跌、今日盈亏和股票盈亏曲线的本地午夜换日及昨日完整采样基准。`profitChartRateHelp` 说明曲线的汇率换算方式。参见[计算口径](financial-terms.md)。面积按用户持仓市值计算，红绿方向沿用用户设置。各语言对照本地 `dataSourceDescTencent` 和 `analysisHoldings`，保留原有行情术语。其他语言尚未逐一经过母语审校。
+2026-12-22 分析总览新增 `dashboardHeat`（持仓热力图）与 `dashboardDaily`（今日涨跌）。[Charles Schwab 的 Heat Map 说明](https://www.schwab.com/learn/story/using-thinkorswim-to-spot-sector-strength) 用颜色表示单只股票的当日价格变化，并列出每日涨跌百分比。热力图的 Daily change 对应 `StockModel.changePercent`。总览同名卡片按 `PortfolioDay.dailyChange` 比较本地相邻两日的资产余额，`dashboardDailyHelp` 说明其中包含资金进出与汇率变化，并用昨日余额按两天汇率换算的差额解释汇率涨跌。`dailyComparisonTimeHelp` 统一说明今日涨跌、今日盈亏和股票盈亏曲线的本地午夜换日及昨日完整采样基准。`todayProfitRateHelp` 对应股票页 `todayProfit`，先计算美元盈亏差额，再按当前可用汇率换算。`profitChartRateHelp` 说明曲线的汇率换算方式。参见[计算口径](financial-terms.md)。股票曲线的 `backfillTitle` 和 `backfillHint` 指按收盘价补齐日线缺口，沿用 `profitCloseBackfilled` 的语义。补算结果中的三个数字均为天数。面积按用户持仓市值计算，红绿方向沿用用户设置。各语言对照本地 `dataSourceDescTencent` 和 `analysisHoldings`，保留原有行情术语。其他语言尚未逐一经过母语审校。
 
 股票卡片的更多菜单现在使用 `opChangeAssignedAccount`，简中按产品指定为「更换账户」，英文为 Change account。该按钮选择持仓归属，交易记录继续使用原有的「修改证券账户」说明。
 
@@ -41,15 +41,25 @@ App Store 搜索与转化文案见 [ASO 维护说明](app-store-optimization.md)
 
 2026-12-11核对：当前英文 `cryptoLong` / `cryptoShort` 仍为Long / Short，从未在前次复查中改成普通形容词。其他语言已有的金融表达不因与英文不同而判错。本次补充来源规范并纠正前次审查记录的笼统表述，不将其追溯标记为33语言均经官方资料核验。
 
+`closedCumulative` 对应 [ClosedPosition.profit](../lib/services/serde/closed_position.dart) 的跨周期合计，英文为 Closed P&L to date。`profitCumulative` 对应[持仓与平仓合计](financial-terms.md)，英文为 Cumulative P&L。各语言沿用现有平仓、盈亏和股息术语，区分完整平仓周期与部分卖出。
+
+`closedDividends` 和 `cumulativeDividends` 沿用各语言 `assetTotalDividends` 的股息用词与 `closedCumulative` 的平仓表述。前者取 [ClosedProfitTimeline.dividendsAt](../lib/services/closed_profit.dart) 中已归档的税后到账金额，后者再加本轮持仓股息。两项都以金额显示。
+
 App仍有持仓股票的盈亏包含部分卖出影响，并不等于纯未实现盈亏；旧版保留的已平仓股票统计也不等于账户完整已实现收益。因此英文说明中的 `Holding P&L`、`Closed-position P&L` 保留本App范围限定，不机械替换为Yahoo的指标名或计算公式。
 
 平仓记录使用 Closed positions，状态筛选为 Open / Closed。参照 [IBKR 对持仓状态和盈亏的区分](https://www.ibkrguides.com/releasenotes/archive/statements-and-reports-archive.htm)，结合本 App 的交易范围，Net proceeds 仅指最后一笔卖出净额，Position P&L 在平仓记录中指平仓盈亏（该次持仓周期），股息另列。详见[汇总范围与全部平仓](financial-terms.md#汇总范围与全部平仓)。
 
-年度统计的 `analysisMonthly` 对应[月度图表](../lib/widgets/analysis/analysis_page.dart)和[年度收入汇总](../lib/utils/annual_income.dart)，供全部收入、股息和定期利息三种筛选共用。2026-12-17 逐项对照 31 种语言的 `incomeMonthlyAverage`、`incomeNetDividends` 和 `incomeTermInterest`，保留简繁中文“月度到账／月度到帳”，其余 29 种语言去掉仅限股息的含义，英文为 Monthly income。此处是 App 内收入范围的修正，不调整证券术语或金额计算。
+年度统计的 `analysisMonthly` 对应[月度图表](../lib/widgets/analysis/analysis_page.dart)和[年度收益汇总](../lib/utils/annual_income.dart)，供全部收益、股息、定期利息和股票收益四种筛选共用。年度筛选 `annualAll` 包含股票盈亏，使用「全部收益」。收益日历的 `incomeAll` 也使用「全部收益」，仅筛选日历内的股息与定期利息。股息贡献的 `incomeShare` 只按实际到账金额计算，使用「到账占比」。总览和年度统计共用 `analysisMonthly` 和 `incomeDetails`，简中为「月度收益」「收益明细」，英文为 Monthly earnings 和 Earnings details。31 种语言对照现有收入和盈亏用语，范围包括未实现盈亏，避免暗示已收到现金。
 
-### 收入来源筛选
+曲线标签 `profitCloseBackfilled` 说明计价依据，沿用各语言 `profitChartSourceHelp` 和 `backfillHint` 的收盘价术语，参照[日线补算逻辑](../lib/services/stock_close_backfill.dart)。`profitChartBackfillHelp` 引用本语言菜单名，不将补算误写为覆盖已有记录。
 
-收入日历、待核对收入和年度统计共用 `incomeDividends`。日历涵盖已登记和预计的股息，年度统计汇总已登记的税后股息。筛选名表达股息带来的收入，不限定税前税后，也不表示股息率或股价涨跌。收入日历、待核对筛选和年度统计统一使用 `incomeTermInterest`，范围为利息，不含本金。简繁中文按本次产品命名要求使用「股息分红／股息分紅」。下表的原始用语保留为语义参考。资产页原有的 `depositIncome` 仍表示定期收益功能。
+分析页说明沿用现有各语言的收盘价、股息和利息用语。多项说明按段落编号，缺失数据提示优先。回测说明 `forecastErrorNote` 依据[平均绝对百分比误差的计算](../lib/utils/asset_forecast.dart)及[回测说明](forecast.md)，零实际值不参与百分比平均。
+
+### 收益来源筛选
+
+年度统计的 `incomeStock` 参考各语言已有的 `profitCumulative` 与股票页面术语，按[月度股票收益](../lib/utils/monthly_stock_income.dart)取两个收盘值之差。英文采用 Stock P&L，包含亏损。`annualTotal` 表示包含股票盈亏的年度合计，区别于实际到账。
+
+收益日历、待核对收益和年度统计共用 `incomeDividends`。日历涵盖已登记和预计的股息，年度统计汇总已登记的税后股息。筛选名表达股息带来的收入，不限定税前税后，也不表示股息率或股价涨跌。收益日历、待核对筛选和年度统计统一使用 `incomeTermInterest`，范围为利息，不含本金。简繁中文按本次产品命名要求使用「股息分红／股息分紅」。下表的原始用语保留为语义参考。资产页原有的 `depositIncome` 仍表示定期收益功能。
 
 新增分析文案沿用下表的股息用语及各语言已有的 `incomeNetDividends`、`depositRollover`、`fieldPrincipal` 和 `incomeYoY`。每股净派息指登记的税后到账额除以派息股数，`scenarioGap` 的参数为百分点差，非收益率。新增译文已按字段校对，尚未经全部语言的母语者确认。
 
@@ -57,7 +67,7 @@ App仍有持仓股票的盈亏包含部分卖出影响，并不等于纯未实�
 
 股息记录的 31 种语言逐项对照同语言的 `dividendOverviewTitle`、`analysisHoldings`、`tabStock`、`incomeNetDividends` 和 `incomeUnit`。新增标题、股票数、持仓分析链接及每股税后股息标签沿用这些用词和下表依据。[逐笔记录](../lib/widgets/dividend/dividend_record_list.dart)按股数和税率计算税后总额与每股税后股息，填写的实际税后到账额另起一行显示；日期使用当前语言的年月日格式，股数使用原有复数规则。
 
-下表记录各语言中表示股息收入的用语依据。结合原有 `incomeAll`、`incomeNetDividends` 和定期利息文案，按当地用法选择短语或复合词。资料中的税务和会计规则不用于应用计算。
+下表记录各语言中表示股息收益的用语依据。结合原有 `incomeAll`、`incomeNetDividends` 和定期利息文案，按当地用法选择短语或复合词。资料中的税务和会计规则不用于应用计算。
 
 | 语言代码 | 筛选名称 | 目标语言来源 |
 | --- | --- | --- |
@@ -175,7 +185,7 @@ App仍有持仓股票的盈亏包含部分卖出影响，并不等于纯未实�
 
 2026-12-18 对照 [31 种语言目录](../lib/l10n/)中的 `analysisDeclaredDate`、`analysisSourceAmount` 和 `incomeReview`，按[派息详情](../lib/widgets/dividend/dividend_announcement_sheet.dart)和[校正表单](../lib/widgets/dividend/dividend_estimate_sheet.dart)区分提示。沿用各语言已有的公告日与金额术语。缺失公告日使用 `analysisNoDeclaredDate`，参考金额使用 `analysisReferenceOnly`，多个待核对金额使用 `analysisAmountReview`。`analysisTapToFill` 只表示填入表单，不能译作确认到账或保存。
 
-2026-12-19 收入日历已登记到账卡片与年度统计到账明细共用 `analysisAfterTaxReceived`，表示已实际到账的税后金额，简中为「税后到账」、繁中为「稅後到帳」、英文为 After-tax received，沿用各语言 `analysisAfterTax` 的税后用语并搭配已到账表达。31 种语言均已补齐，尚未经母语者审校。
+2026-12-19 收益日历已登记到账卡片与年度统计收益明细共用 `analysisAfterTaxReceived`，表示已实际到账的税后金额，简中为「税后到账」、繁中为「稅後到帳」、英文为 After-tax received，沿用各语言 `analysisAfterTax` 的税后用语并搭配已到账表达。31 种语言均已补齐，尚未经母语者审校。
 
 31 种语言为来源缺项提供完整句子，分别对应除息日 `exDate`、派息日 `paymentDate`、公告日 `declaredDate`、每股金额、校正前的来源金额和 `currency`，避免在所有语言中拼接同一组前后缀。简中沿用「暂无××数据」。本地估算不使用来源缺项提示。
 
@@ -306,7 +316,7 @@ Apple 的[可本地化语言列表](https://developer.apple.com/help/app-store-c
 
 金额在所有界面语言下都按 `1,234,567.89` 显示。大额摘要在简体中文下使用「万、亿」，其他语言使用 K、M、B。切换语言不改动存储的数值。
 
-普通金额按正负号、货币符号、数值的顺序展示，如 `-$1,234.56`、`HK$42.68`。股票搜索保留原报价精度，平仓详情按派息原币分列，冲突预览保留可供比对的小数位。金额已带符号时，汇总标题与收入日历日期旁不重复标注币种。币种选择、证券标识、无符号输入框和合约计价或结算单位仍显示对应代码。
+普通金额按正负号、货币符号、数值的顺序展示，如 `-$1,234.56`、`HK$42.68`。股票搜索保留原报价精度，平仓详情按派息原币分列，冲突预览保留可供比对的小数位。金额已带符号时，汇总标题与收益日历日期旁不重复标注币种。币种选择、证券标识、无符号输入框和合约计价或结算单位仍显示对应代码。
 
 金额、总额、盈亏、到账股息和百分比通常展示两位小数，单价、每股股息、净值、汇率和手续费保留两到四位小数，例如 `143.52`、`0.125`、`0.0025`。股数和份额最多四位，不补末尾零。资产占比和持仓权重统一显示两位小数。年利率输入框的标题标明单位，只读时百分号跟在数字后。数字币沿用最多八位的规则。
 
@@ -320,9 +330,9 @@ Apple 的[可本地化语言列表](https://developer.apple.com/help/app-store-c
 
 首页四个页面的更新时间当天只显示时分，跨日附上完整日期。汇率、交易、派息、平仓、资产操作及公告读取时间均使用 `AppDateTime`，按页面需要保留到分钟或秒。真实时间戳先转设备本地时区，格式切换不改变请求时间或缓存判断。
 
-「待核对收入」入口使用 `incomeReviewDays` 表示过去 30 天。弹窗和日历「后续日程」标题下方的筛选共用 `marketAll` 和 `profitRange7d/30d/180d`。日期范围按应用语言显示，弹窗截至昨天，日程从今天开始。右侧收入类型菜单使用相同译文，放不下时换行。空列表使用 `incomeReviewEmpty`，保留时间按钮和收入类型菜单。测试说明沿用各语言现有股息与交易账户术语。
+「待核对收益」入口使用 `incomeReviewDays` 表示过去 30 天。弹窗和日历「后续日程」标题下方的筛选共用 `marketAll` 和 `profitRange7d/30d/180d`。日期范围按应用语言显示，弹窗截至昨天，日程从今天开始。右侧收益类型菜单使用相同译文，放不下时换行。空列表使用 `incomeReviewEmpty`，保留时间按钮和收益类型菜单。测试说明沿用各语言现有股息与交易账户术语。
 
-「待核对收入」先显示「派息日」或「到期日」，后接与收入日历一致的短日期。到期提醒的时分是用户指定的本地钟点，切换语言只改变显示方式。
+「待核对收益」先显示「派息日」或「到期日」，后接与收益日历一致的短日期。到期提醒的时分是用户指定的本地钟点，切换语言只改变显示方式。
 
 派息日期、除息日、存入日期和到期日属于业务日期，只按原年月日进行本地化展示，不将UTC零点转换到本地时区而提前或延后一天。日历、年度和月份标题保留相应语言的长日期格式；原生小组件使用语言对应的紧凑月日及含秒时间，并转换为本地时区。存储、API、备份时间及备份文件名继续使用稳定格式，不随界面语言重写。
 
@@ -354,11 +364,11 @@ TestFlight 测试重点覆盖全部 App 语言，按实际版本与构建生成�
 
 总资产卡片的 `depositUnmaturedInterest` 与定期收益详情的 `depositTermInterest` 均取自 `DepositIncomeSummary.interest`。范围按 `DepositIncome.active` 限定在已起存、未到期的当前存期，包含整期利息。翻译时应保留预计性质，区别于累计至昨天的 `depositAccrued` 和已到账的 `incomeActual`。详情末尾的 `depositIncomeNote` 与 `depositIncomeHelp` 沿用同一估值口径。
 
-年度收入沿用各语言的 `dividendTotalAfterTax`、`depositIncome` 和 `incomeActual` 口径，对应 `DividendRecord.afterTaxAmount` 与已登记的 `DepositTerm.amount`。月均收入是已到账收入的月平均值，区别于按本金和利率估算的 `depositMonthlyAverage`。年度总额标签 `analysisAnnualReceived` 同时适用于两种收入，税后限定只用于股息分项。
+年度收入沿用各语言的 `dividendTotalAfterTax`、`depositIncome` 和 `incomeActual` 口径，对应 `DividendRecord.afterTaxAmount` 与已登记的 `DepositTerm.amount`。月均收益是已到账收入的月平均值，区别于按本金和利率估算的 `depositMonthlyAverage`。年度总额标签 `analysisAnnualReceived` 同时适用于两种收入，税后限定只用于股息分项。
 
 ## 发布文案核对记录
 
-3.2.0 构建 70 的测试说明和产品描述沿用各语言收入日历、定期利息及股息用语。待核对列表对应已过期但未登记的收入，月均收入取已登记的到账金额，历年对比按同期计算。关键词补充收入相关搜索词，英文已含 income。未改动交易方向或交易所术语。本地产品描述与关键词供下次商店更新使用，内测只写入该构建的测试说明。
+3.2.0 构建 70 的测试说明和产品描述沿用各语言收益日历、定期利息及股息用语。待核对列表对应已过期但未登记的收入，月均收益取已登记的到账金额，历年对比按同期计算。关键词补充收入相关搜索词，英文已含 income。未改动交易方向或交易所术语。本地产品描述与关键词供下次商店更新使用，内测只写入该构建的测试说明。
 
 3.1.0 的[构建 63 内测说明](release-checks/3.1.0-63-testflight.md)和[构建 64 送审文案](release-checks/3.1.0-64-app-store.md)分别回读了 32 个地区。简体中文、繁体中文和英文使用对应语言的展示图，其余 28 个地区使用英文图。商店文案按上表映射，这些回读不代表已完成母语审校。
 
@@ -382,7 +392,7 @@ TestFlight 测试重点覆盖全部 App 语言，按实际版本与构建生成�
 
 ## 本轮年度筛选标题
 
-`incomeThisYearTitle` 表示当前年份所选收入的标题，默认筛选为今年和全部收入，简中与繁中为「今年收入」，英文为「Income this year」。数字摘要继续沿用 `incomeThisYear`（今年已到账），不改变到账口径。其他语言沿用各自现有 `incomeAll`、`incomeMonthlyAverage` 的收入用词和 `incomeThisYear` 的年份表达，未修改股票或数字币专业术语。31 种语言均补齐键；中英繁已核对，其他语言为翻译草稿，尚未经母语者人工审校。
+总览与年度筛选的 `incomeThisYearTitle` 使用「今年收益」，英语为 Earnings this year。选择「全部收益」时使用 `annualTotal`，仅筛选股息或利息时保留「已到账」。`overviewIncomeNote` 对照[总览](../lib/widgets/analysis/overview.dart)的总资产变动和股票收益定义，`dividendLedgerNote` 对照[股息记录](../lib/widgets/dividend/global_dividend_page.dart)的原币税后金额与持仓范围。31 种语言均已提供这两处说明，未逐语种进行母语审校。
 
 股息标题复用 `dividendThisYear`。其他语言原值已表达「今年股息」，保持不变；简中、繁中去掉末尾「记录」，与该含义及当前精简标题一致。全部时间和往年仍使用已有时间范围译文。
 

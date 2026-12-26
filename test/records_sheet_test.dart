@@ -141,7 +141,7 @@ void main() {
       expect(StockConfig.recordsDeleteHint, contains(action));
     }
     expect(StockConfig.recordsDivDeleteHint, contains('删除派息记录后无法恢复'));
-    expect(StockConfig.recordsDivDeleteHint, contains('「分析」页将重新计算股息收入'));
+    expect(StockConfig.recordsDivDeleteHint, contains('「分析」页将重新计算股息收益'));
   });
 
   for (final succeeds in [false, true]) {

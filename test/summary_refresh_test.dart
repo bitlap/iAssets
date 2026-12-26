@@ -47,7 +47,9 @@ void checkHoldingSpacing(WidgetTester tester, {required bool hasTabs}) {
   final label = tester.getRect(
     find.descendant(
       of: summary,
-      matching: find.text(StockConfig.stockTotalValue),
+      matching: find.text(
+        hasTabs ? StockConfig.homeProfitHeader : StockConfig.recordsDivLabel,
+      ),
     ),
   );
   final values = tester.getRect(
@@ -62,8 +64,41 @@ void checkHoldingSpacing(WidgetTester tester, {required bool hasTabs}) {
   final start = hasTabs ? tester.getRect(track).bottom : header.bottom;
   expect(label.top - start, closeTo(AppLayout.sectionGap, .1));
   expect(values.top - label.bottom, closeTo(AppLayout.listItemGap, .1));
+  final next = find.byKey(const ValueKey('cumulative-summary'));
+  expect(find.text(StockConfig.stockTotalValue), findsNothing);
   expect(
-    tester.getRect(find.byType(HoldingStockCard).first).top - values.bottom,
+    find.text(L10n.t(hasTabs ? 'closedCumulative' : 'closedDividends')),
+    findsOneWidget,
+  );
+  expect(
+    find.text(L10n.t(hasTabs ? 'profitCumulative' : 'cumulativeDividends')),
+    findsOneWidget,
+  );
+  final amounts = find.descendant(
+    of: next,
+    matching: find.byType(SensitiveText),
+  );
+  expect(amounts, findsNWidgets(2));
+  final closed = tester.getRect(amounts.first);
+  final cumulative = tester.getRect(amounts.last);
+  expect(closed.right, lessThan(cumulative.left));
+  final upper = find.descendant(
+    of: summary,
+    matching: find.byType(SensitiveText),
+  );
+  expect(tester.getRect(upper.first).left, closeTo(closed.left, .1));
+  expect(tester.getRect(upper.last).right, closeTo(cumulative.right, .1));
+  expect(closed.bottom, closeTo(cumulative.bottom, .1));
+  expect(
+    tester.getRect(next).bottom - cumulative.bottom,
+    closeTo(AppLayout.sectionGap, .1),
+  );
+  expect(
+    tester.getRect(find.byType(HoldingStockCard).first).top,
+    closeTo(tester.getRect(next).bottom, .1),
+  );
+  expect(
+    tester.getRect(next).top - values.bottom,
     closeTo(AppLayout.sectionGap, .1),
   );
 }
@@ -108,6 +143,7 @@ void main() {
       expect(summary.holdingInvestment, 400);
       expect(summary.totalProfit, -4);
       expect(summary.holdingDividends.total, 18);
+      var openedHistory = false;
       final rootPages = PageController(initialPage: 1);
       addTearDown(rootPages.dispose);
       await tester.pumpWidget(
@@ -128,6 +164,7 @@ void main() {
                     totalRealizedPL: summary.totalRealizedPL,
                     totalProfitPercent: summary.totalProfitPercent,
                     holdingInvestment: summary.holdingInvestment,
+                    onClosedHistory: () => openedHistory = true,
                     holdingProfits: summary.holdingProfits,
                     holdingDividends: summary.holdingDividends,
                     todayProfit: 3,
@@ -155,7 +192,18 @@ void main() {
       // 含息时 8.50 > 3.50 > 2.00，不含息时 4.00 > 2.00 > -10.00。
       void checkSummary(String amount, String percent) {
         final row = find.byType(HoldingSummaryRow);
-        final values = [r'$360.00', amount, percent]
+        expect(
+          find.descendant(
+            of: row,
+            matching: find.text(StockConfig.stockTotalValue),
+          ),
+          findsNothing,
+        );
+        expect(
+          find.descendant(of: row, matching: find.byType(SensitiveText)),
+          findsNWidgets(2),
+        );
+        final values = [amount, percent]
             .map((text) => find.descendant(of: row, matching: find.text(text)))
             .toList();
         for (final value in values) {
@@ -259,7 +307,8 @@ void main() {
         closeTo(left + width * (1 - progress), .1),
       );
       await tester.pumpAndSettle();
-      Navigator.of(tester.element(find.byType(AppFormSheet))).pop();
+      await tester.tap(find.text(L10n.t('closedCumulative')));
+      expect(openedHistory, isTrue);
       await tester.pumpAndSettle();
       expect(find.text('-4.00'), findsOneWidget);
       await tester.tap(find.text('-4.00'));
@@ -348,7 +397,7 @@ void main() {
       findsNothing,
     );
     expect(find.byType(RecordList), findsOneWidget);
-    expect(find.text(r'$123.00'), findsOneWidget);
+    expect(find.text(r'$123.00'), findsNWidgets(2));
     expect(find.text('0.90%'), findsOneWidget);
     expect(find.text(StockConfig.recordsDivLabel), findsOneWidget);
     expect(find.text(L10n.t('holdingMarketYield')), findsOneWidget);
@@ -485,6 +534,7 @@ void main() {
       t.element(find.byType(Scaffold)),
       dividends: dividends,
       marketValue: 1000,
+      closedDividends: 5,
       currency: 'USD',
     );
     await t.pumpAndSettle();
@@ -520,6 +570,8 @@ void main() {
       );
     }
     expect(find.byIcon(Icons.sort), findsNothing);
+    expect(find.text(r'$5.00'), findsOneWidget);
+    expect(find.text(r'$53.01'), findsOneWidget);
     expect(find.text('3.00%'), findsOneWidget);
     expect(find.text('4.00%'), findsOneWidget);
     expect(find.text('2.00%'), findsOneWidget);
@@ -565,7 +617,7 @@ void main() {
     expect(find.text(r'≈ $10.00'), findsOneWidget);
     expect(find.text('€35.00'), findsOneWidget);
     expect(find.textContaining('≈'), findsOneWidget);
-    expect(find.text('—'), findsNWidgets(4));
+    expect(find.text('—'), findsNWidgets(5));
     await tester.tap(find.byIcon(Icons.close));
     await tester.pumpAndSettle();
   });
@@ -1016,7 +1068,9 @@ void main() {
         expect(find.text(L10n.t('profitWithoutDividends')), findsOneWidget);
         expect(find.text(StockConfig.homeProfitHeader), findsOneWidget);
         expect(find.text(L10n.t('holdingProfitRate')), findsOneWidget);
-        expect(find.text(StockConfig.stockTotalValue), findsOneWidget);
+        expect(find.text(StockConfig.stockTotalValue), findsNothing);
+        expect(find.text(L10n.t('closedCumulative')), findsOneWidget);
+        expect(find.text(L10n.t('profitCumulative')), findsOneWidget);
         expect(find.text(StockConfig.assetCostDetailLabel), findsNothing);
         expect(find.text(StockConfig.assetTotalRealizedPL), findsNothing);
         expect(tester.takeException(), isNull);
@@ -1029,7 +1083,7 @@ void main() {
           findsOneWidget,
         );
         expect(
-          find.textContaining(L10n.t('profitChartRateHelp')),
+          find.textContaining(L10n.t('todayProfitRateHelp')),
           findsOneWidget,
         );
         Navigator.of(

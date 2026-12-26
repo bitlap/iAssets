@@ -1,8 +1,8 @@
 import 'annual_income.dart';
 import 'currency_util.dart';
 
-/// Actual receipts only. Open months compare the same elapsed natural days;
-/// completed months compare whole months, including December across years.
+/// Cash receipts follow elapsed calendar days. Stock returns are one entry
+/// per valid month, with the latest actual close shown for the open month.
 class MonthlyIncomeReview {
   MonthlyIncomeReview({
     required this.year,
@@ -10,12 +10,15 @@ class MonthlyIncomeReview {
     required this.today,
     required this.currency,
     this.complete = true,
+    this.stockOnly = false,
+    this.stockThrough,
   }) : assert(month >= 1 && month <= 12);
 
   final int year, month;
   final DateTime today;
+  final DateTime? stockThrough;
   final String currency;
-  final bool complete;
+  final bool complete, stockOnly;
   final _totals = List.generate(
     3,
     (_) => (amount: 0.0, missing: 0, counted: 0),
@@ -39,6 +42,24 @@ class MonthlyIncomeReview {
       : (total.amount / baseline.amount - 1) * 100;
   double? get monthChange => _percent(previous);
   double? get yearChange => _percent(lastYear);
+
+  void missingStock(DateTime date) {
+    final offset = (year - date.year) * 12 + month - date.month;
+    final i = switch (offset) {
+      0 => 0,
+      1 => 1,
+      12 => 2,
+      _ => -1,
+    };
+    if (i >= 0) {
+      final old = _totals[i];
+      _totals[i] = (
+        amount: old.amount,
+        missing: old.missing + 1,
+        counted: old.counted,
+      );
+    }
+  }
 
   void add(
     DateTime date,

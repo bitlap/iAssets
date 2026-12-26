@@ -1,4 +1,5 @@
 import '../../services/serde/closed_position.dart';
+import '../../l10n/l10n.dart';
 import '../common/sliver_empty_state.dart';
 import '../common/floating_bottom_bar.dart';
 
@@ -215,6 +216,12 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
         : 40.0;
     const padding = EdgeInsets.symmetric(horizontal: 16);
     const gap = SizedBox(height: AppLayout.sectionGap);
+    final note = SliverToBoxAdapter(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, AppLayout.sectionGap, 16, 0),
+        child: Text(L10n.t('dividendLedgerNote'), style: TextStyles.caption),
+      ),
+    );
     final bottom = SliverToBoxAdapter(child: SizedBox(height: inset));
     VoidCallback? holdings(DividendGroup group) {
       if (!group.hasHoldings) return null;
@@ -292,6 +299,7 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
                   ),
                 ),
               ),
+              if (!wide || selected == null) note,
               bottom,
             ],
           ],
@@ -304,6 +312,7 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
                       child: card(selected, detail: true),
                     ),
                   ),
+                  note,
                   bottom,
                 ]
               : null,

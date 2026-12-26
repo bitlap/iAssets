@@ -1,5 +1,5 @@
-• Estime o património de 3 meses a 5 anos com o histórico, sem inserir mais dados. Escolha entre dez modelos, compare até cinco de cada vez e verifique os erros com os saldos anteriores. Apenas estimativas. Resultados passados não garantem resultados futuros.
-• Atualize o resumo. Verifique se o total aguarda os dados e se surge um aviso quando faltam cotações.
+• Confirme o símbolo e o mercado no resumo anual. Expanda uma ação para ver os ícones e o resultado por conta.
+• Complete o histórico e verifique se a última taxa de câmbio disponível substitui as taxas em falta. Confira as notas da análise.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

@@ -43,6 +43,19 @@ extension _DashboardPage on AnalysisPageState {
             : _money(amount, _projection(s, e).currency),
       ));
     }
+    if (widget.stockRecordsReady == true) _periods.apply(stats);
+    final loading =
+        _termsLoading ||
+        _stockRecordsLoading ||
+        _annualLoading ||
+        _dashboardRefreshing;
+    final failed = _termError || _stockRecordsFailed || _annualFailed;
+    if (!loading && !failed) _previousIncome = stats;
+    final previous = _previousIncome;
+    final cached =
+        previous != null &&
+        previous.today == today &&
+        previous.currency == widget.currency;
     rows.sort((a, b) => a.date.compareTo(b.date));
     return _Dashboard(
       input: widget.dashboard!,
@@ -53,11 +66,12 @@ extension _DashboardPage on AnalysisPageState {
       failed: _balanceError,
       balancesLoading: _balancesLoading,
       refreshing: _dashboardRefreshing,
-      incomeError: _termError || _stockRecordsFailed,
-      incomeLoading: _termsLoading || _stockRecordsLoading,
+      incomeError: failed,
+      scheduleError: _termError || _stockRecordsFailed,
+      incomeLoading: loading && !cached,
       scheduleLoading: _termsLoading || _stockRecordsLoading || _loading,
       stockRecordsReady: widget.stockRecordsReady,
-      stats: stats,
+      stats: cached ? previous : stats,
       rows: rows.take(3).toList(),
       amount: _incomeTotal,
       refresh: _refreshDashboard,
@@ -68,7 +82,8 @@ extension _DashboardPage on AnalysisPageState {
           _month = DateTime(date.year, date.month);
         }
       },
-      annual: (month) {
+      annual: (month, {bool details = false}) {
+        _revealDetails = details;
         _year = today.year;
         _annualSource = IncomeSource.all;
         _selectedMonth = month;
@@ -93,6 +108,7 @@ class _Dashboard extends StatefulWidget {
     required this.incomeError,
     required this.incomeLoading,
     required this.scheduleLoading,
+    required this.scheduleError,
     required this.stockRecordsReady,
     required this.stats,
     required this.rows,
@@ -108,14 +124,14 @@ class _Dashboard extends StatefulWidget {
   final bool active;
   final _Balance? balances;
   final bool failed, balancesLoading, refreshing;
-  final bool incomeError, incomeLoading, scheduleLoading;
+  final bool incomeError, incomeLoading, scheduleLoading, scheduleError;
   final bool? stockRecordsReady;
   final AnnualIncome stats;
   final List<_Schedule> rows;
   final String Function(ConvertedTotal) amount;
   final RefreshCallback refresh;
   final ValueChanged<DateTime?> calendar;
-  final ValueChanged<int?> annual;
+  final void Function(int?, {bool details}) annual;
   final ValueChanged<String?> holding;
   @override
   State<_Dashboard> createState() => _DashboardState();
@@ -182,12 +198,12 @@ class _DashboardState extends State<_Dashboard>
   ];
   String t(String key) => L10n.t(key);
   String money(double n) => CurrencyUtil.formatMoney(n, widget.currency);
-  String percent(double n) => n.isFinite
-      ? "${n > 0 ? '+' : ''}${CurrencyUtil.formatDecimal(n, digits: 2)}%"
-      : '—';
+  String percent(double n) => signedPercent(n);
   TextStyle get small =>
       TextStyle(fontSize: 12, color: AppColors.textSecondary);
-  Color sign(double n) => n > 0
+  Color sign(double n) => n.abs() < .005
+      ? AppColors.textSecondary
+      : n > 0
       ? AppColors.rise
       : n < 0
       ? AppColors.fall
@@ -505,7 +521,7 @@ class _DashboardState extends State<_Dashboard>
               children: [
                 Text(t('activityChange'), style: small),
                 Text(
-                  '${change > 0 ? '+' : ''}${money(change)}',
+                  signedMoney(change),
                   style: small.copyWith(
                     color: sign(change),
                     fontWeight: FontWeight.bold,
@@ -628,8 +644,11 @@ class _DashboardState extends State<_Dashboard>
     _ => name ?? AssetConfig.labelForType(AssetType.values.byName(kind)),
   };
 
-  String signedMoney(double value) =>
-      CurrencyUtil.formatMoney(value, widget.currency, showPositiveSign: true);
+  String signedMoney(double value) => CurrencyUtil.formatMoney(
+    visibleAmount(value),
+    widget.currency,
+    showPositiveSign: true,
+  );
 
   void showDailyChange(DailyAssetChange? change) {
     (String, Color) display(double? value, {bool percentage = false}) {
@@ -666,6 +685,7 @@ class _DashboardState extends State<_Dashboard>
                   lastValueColor: fx.$2,
                 ),
           note: L10n.dailyComparisonHelp('dashboardDailyHelp'),
+          numberNotes: true,
           showNoteWhenEmpty: true,
           empty: EmptyStateWidget(
             icon: Icons.show_chart,
@@ -770,48 +790,62 @@ class _DashboardState extends State<_Dashboard>
         ),
         const SizedBox(width: 10),
         tile(
-          t('incomeThisYear'),
-          widget.incomeError || (widget.incomeLoading && s.total.counted == 0)
+          t('incomeThisYearTitle'),
+          widget.incomeError || widget.incomeLoading
               ? '—'
               : widget.amount(s.total),
           "${t('incomeYoY')} ${s.changePercent == null || widget.incomeError || widget.incomeLoading ? '—' : percent(s.changePercent!)}",
-          AppColors.warningText,
+          s.total.amount.abs() < .005
+              ? AppColors.textSecondary
+              : AppColors.warningText,
           () => widget.annual(null),
         ),
       ],
     );
   }
 
-  Widget row(String label, String text, Color color, {VoidCallback? onTap}) =>
-      InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 6),
-          child: Row(
-            children: [
-              Icon(Icons.circle, size: 9, color: color),
-              const SizedBox(width: 7),
-              Expanded(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 13),
-                ),
-              ),
-              Expanded(child: amount(text, size: 13, end: true)),
-            ],
+  Widget row(
+    String label,
+    String text,
+    Color color, {
+    VoidCallback? onTap,
+    bool muted = false,
+  }) => InkWell(
+    onTap: onTap,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(
+        children: [
+          Icon(Icons.circle, size: 9, color: color),
+          const SizedBox(width: 7),
+          Expanded(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontSize: 13),
+            ),
           ),
-        ),
-      );
+          Expanded(
+            child: amount(
+              text,
+              size: 13,
+              end: true,
+              color: muted ? AppColors.textSecondary : null,
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
   Widget monthly(bool wide) {
     final s = widget.stats;
     return card([
       heading(
         'analysisMonthly',
-        link('analysisAnnual', () => widget.annual(null)),
+        link('incomeDetails', () => widget.annual(null, details: true)),
       ),
-      if (widget.incomeLoading && s.total.counted == 0)
+      if (widget.incomeLoading)
         SizedBox(
           height: 102,
           child: Center(
@@ -822,7 +856,7 @@ class _DashboardState extends State<_Dashboard>
             ),
           ),
         )
-      else if (widget.incomeError && s.total.counted == 0)
+      else if (widget.incomeError)
         empty('analysisUnavailable')
       else ...[
         MonthlyAmountChart(
@@ -830,6 +864,9 @@ class _DashboardState extends State<_Dashboard>
           plotHeight: wide ? 140 + extraHeight : 102,
           values: [for (final m in s.monthly) m.amount],
           upperValues: [for (final m in s.interestByMonth) m.amount],
+          stockValues: s.stock.counted > 0
+              ? [for (final m in s.stockByMonth) m.amount]
+              : null,
           amounts: s.monthly.map(widget.amount).toList(),
           color: AppColors.warning,
           upperColor: AppColors.accent,
@@ -839,13 +876,29 @@ class _DashboardState extends State<_Dashboard>
           t('incomeNetDividends'),
           widget.amount(s.dividends),
           AppColors.warning,
+          muted: s.dividends.amount.abs() < .005,
         ),
         const AppDivider(height: 1),
         row(
           t('incomeTermInterest'),
           widget.amount(s.interest),
           AppColors.accent,
+          muted: s.interest.amount.abs() < .005,
         ),
+        const AppDivider(height: 1),
+        row(
+          t('incomeStock'),
+          s.stock.counted == 0
+              ? '—'
+              : "${signedMoney(s.stock.amount)}${s.stock.missing > 0 ? ' *' : ''}",
+          AppColors.purple,
+          muted: s.stock.amount.abs() < .005,
+        ),
+        const SizedBox(height: AppLayout.listItemGap),
+        OrderedNotes([
+          if (s.total.missing > 0) t('analysisPartialData'),
+          t('overviewIncomeNote'),
+        ]),
       ],
     ], key: const ValueKey('overview-monthly'));
   }
@@ -1206,7 +1259,9 @@ class _DashboardState extends State<_Dashboard>
           if (widget.scheduleLoading)
             const SizedBox(height: 44)
           else
-            empty(widget.incomeError ? 'analysisUnavailable' : 'profitNoData'),
+            empty(
+              widget.scheduleError ? 'analysisUnavailable' : 'profitNoData',
+            ),
         for (final (index, event) in widget.rows.indexed) ...[
           const SizedBox(height: AppLayout.listItemGap),
           InkWell(

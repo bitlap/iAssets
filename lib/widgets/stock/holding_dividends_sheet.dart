@@ -22,6 +22,8 @@ Future<void> showHoldingDividendsSheet(
   required HoldingDividends dividends,
   required String currency,
   required double marketValue,
+  double closedDividends = 0,
+  VoidCallback? onClosedHistory,
 }) {
   final items = dividends.items.toList()
     ..sort((a, b) {
@@ -32,20 +34,30 @@ Future<void> showHoldingDividendsSheet(
           ? order
           : a.stock.positionKey.compareTo(b.stock.positionKey);
     });
-  final summary = HoldingSummaryRow(
-    first: (
-      StockConfig.stockTotalValue,
-      CurrencyUtil.formatMoney(marketValue, currency, compact: true),
-    ),
-    middle: (
-      StockConfig.recordsDivLabel,
-      CurrencyUtil.formatMoney(dividends.total, currency, compact: true),
-    ),
-    last: (
-      L10n.t('holdingMarketYield'),
-      _percent(dividends.marketYield(marketValue)),
-    ),
-    highlight: AppColors.warningText,
+  final summary = Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      HoldingSummaryRow(
+        first: (
+          StockConfig.recordsDivLabel,
+          CurrencyUtil.formatMoney(dividends.total, currency, compact: true),
+        ),
+        last: (
+          L10n.t('holdingMarketYield'),
+          _percent(dividends.marketYield(marketValue)),
+        ),
+        firstValueColor: AppColors.warningText,
+        lastValueColor: AppColors.warningText,
+      ),
+      HoldingCumulativeRow(
+        key: const ValueKey('cumulative-summary'),
+        currency: currency,
+        dividends: true,
+        closed: closedDividends,
+        cumulative: dividends.total + closedDividends,
+        openHistory: onClosedHistory,
+      ),
+    ],
   );
   return showAppBottomSheet<void>(
     context: context,

@@ -349,6 +349,10 @@ class ProfitSnapshot {
   final double? holdingDividends;
   final bool finalClose;
   final Map<String, double>? closingRates;
+
+  /// Optional, unrounded open P&L per holding cycle in the point's currency.
+  /// Only anonymous cycle keys are stored, never account names.
+  final Map<String, double>? cycleProfits;
   final bool regularSessionSample;
   final bool localDaySample;
   final bool chartHidden;
@@ -363,6 +367,7 @@ class ProfitSnapshot {
     this.holdingDividends,
     this.finalClose = false,
     this.closingRates,
+    this.cycleProfits,
     this.regularSessionSample = false,
     this.localDaySample = false,
     this.chartHidden = false,
@@ -383,6 +388,7 @@ class ProfitSnapshot {
     if (holdingDividends != null) 'holdingDividends': holdingDividends,
     if (finalClose) 'finalClose': true,
     if (closingRates != null) 'closingRates': closingRates,
+    if (cycleProfits != null) 'cycleProfits': cycleProfits,
     if (regularSessionSample) 'regularSessionSample': true,
     if (localDaySample) 'localDaySample': true,
     if (chartHidden) 'chartHidden': true,
@@ -397,6 +403,12 @@ class ProfitSnapshot {
     regularSessionSample: json['regularSessionSample'] == true,
     localDaySample: json['localDaySample'] == true,
     chartHidden: json['chartHidden'] == true,
+    cycleProfits: json['cycleProfits'] == null
+        ? null
+        : Map.unmodifiable({
+            for (final e in (json['cycleProfits'] as Map).entries)
+              e.key as String: (e.value as num).toDouble(),
+          }),
     closingRates: json['closingRates'] == null
         ? null
         : Map.unmodifiable({

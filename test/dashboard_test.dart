@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:assets/models/asset_account.dart';
+import 'package:assets/models/stock_model.dart';
 import 'package:assets/models/asset_category.dart';
 import 'package:assets/models/deposit_term.dart';
 import 'package:assets/utils/center_toast.dart';
@@ -29,6 +30,67 @@ void main() {
   });
   tearDownAll(() async {
     await dir.delete(recursive: true);
+  });
+  testWidgets('日线读取失败仅影响收益，后续日程仍显示正常空状态', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(1024, 1366);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: AnalysisPage(
+            active: true,
+            currency: 'USD',
+            currencyInHeader: true,
+            onCurrencyChanged: (_) {},
+            onRegister: (_, _) {},
+            loadAnnualCloses: ({targetCurrency = 'USD'}) async =>
+                throw const FormatException('invalid close'),
+            loadTerms: () async => [],
+            stocks: const [],
+            operations: const {},
+            dividends: const {},
+            dashboard: (
+              load: () async =>
+                  const (<AssetBase>[], <AssetCategory>[], <String>[]),
+              stockValue: 0.0,
+              cryptoUsd: 0.0,
+              includeCrypto: false,
+              status: ValuationStatus.ready,
+              loading: false,
+              sampling: false,
+              demo: false,
+              historyRevision: 0,
+              loadHistory: () async => [],
+              refresh: () async => true,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final schedule = find
+        .ancestor(
+          of: find.text(L10n.t('analysisUpcoming')),
+          matching: find.byType(Container),
+        )
+        .first;
+    expect(
+      find.descendant(
+        of: schedule,
+        matching: find.text(L10n.t('profitNoData')),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('overview-monthly')),
+        matching: find.text(L10n.t('analysisUnavailable')),
+      ),
+      findsOneWidget,
+    );
+    await tester.pumpWidget(const SizedBox.shrink());
+    await drainTestStorage(tester);
   });
   testWidgets('forecast supports tap-only modes, privacy and tablet panes', (
     tester,
@@ -106,6 +168,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(L10n.t('forecastMin')), findsOneWidget);
       expect(find.text(L10n.t('forecastSmartHint')), findsOneWidget);
+      expect(find.text("1. ${L10n.t('forecastSmart')}"), findsOneWidget);
       expect(find.text(L10n.t('forecastMet')), findsWidgets);
       await tester.tap(find.byIcon(Icons.close));
       await tester.pumpAndSettle();
@@ -433,11 +496,29 @@ void main() {
             ),
           ),
       ];
+      ProfitSnapshot close(int month, double amount) {
+        var d = DateTime.utc(nextYear - 1, month + 1, 0, 22);
+        while (d.weekday > 5) {
+          d = d.subtract(const Duration(days: 1));
+        }
+        return ProfitSnapshot(
+          time: d,
+          totalProfit: amount,
+          holdingProfit: amount,
+          holdingDividends: 0,
+          closingRates: const {'USD': 1},
+        );
+      }
+
+      final closes = [close(0, 90), close(1, 70)];
+      final firstRead = Completer<List<ProfitSnapshot>>();
       Widget shell(String currency, {bool active = true}) => MaterialApp(
         home: Scaffold(
           body: AnalysisPage(
             active: active,
             loadTerms: () async => terms,
+            loadAnnualCloses: ({targetCurrency = 'USD'}) async =>
+                firstRead.future,
             stocks: [
               stock(custom: true, value: 60),
               stock(custom: true, value: 60).openIn('IBKR'),
@@ -467,6 +548,9 @@ void main() {
         ),
       );
       await tester.pumpWidget(shell('USD'));
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.byType(MonthlyAmountChart), findsNothing);
+      firstRead.complete(closes);
       await tester.pumpAndSettle();
       expect(find.byType(AnalysisTab), findsNWidgets(6));
       expect(
@@ -484,17 +568,27 @@ void main() {
       await tester.pumpAndSettle();
       final sheet = find.byType(DetailListSheet);
       expect(tester.widget<DetailListSheet>(sheet).itemCount, 2);
-      expect(
-        find.text(L10n.dailyComparisonHelp('dashboardDailyHelp')),
-        findsOneWidget,
-      );
+      for (final (index, item) in L10n.dailyComparisonHelp(
+        'dashboardDailyHelp',
+      ).split('\n\n').indexed) {
+        expect(
+          find.descendant(of: sheet, matching: find.text('${index + 1}.')),
+          findsOneWidget,
+        );
+        expect(find.text(item), findsOneWidget);
+      }
       hide.value = true;
       await tester.pumpAndSettle();
       expect(tester.widget<DetailListSheet>(sheet).itemCount, 0);
-      expect(
-        find.text(L10n.dailyComparisonHelp('dashboardDailyHelp')),
-        findsOneWidget,
-      );
+      for (final (index, item) in L10n.dailyComparisonHelp(
+        'dashboardDailyHelp',
+      ).split('\n\n').indexed) {
+        expect(
+          find.descendant(of: sheet, matching: find.text('${index + 1}.')),
+          findsOneWidget,
+        );
+        expect(find.text(item), findsOneWidget);
+      }
       hide.value = false;
       await tester.pumpAndSettle();
       final stockRow = find
@@ -699,7 +793,7 @@ void main() {
             .widget<MonthlyAmountChart>(find.byType(MonthlyAmountChart))
             .values
             .first,
-        9,
+        closes.last.time.isAfter(DateTime.now()) ? 9 : 9 - 20,
       );
       if (width > 840) {
         expect(find.text('TEST company'), findsOneWidget);
@@ -787,6 +881,12 @@ void main() {
       expect(tester.getRect(shortDate).right, tester.getRect(longDate).right);
       final bar = find.byKey(const ValueKey('monthly-bar-0'));
       await tester.ensureVisible(bar);
+      final before = tester
+          .widget<MonthlyAmountChart>(find.byType(MonthlyAmountChart))
+          .stockValues;
+      if (!closes.last.time.isAfter(DateTime.now())) {
+        expect(before?.first, -20);
+      }
       await tester.tap(bar);
       await tester.pumpAndSettle();
       expect(
@@ -796,9 +896,29 @@ void main() {
         0,
       );
       expect(tester.takeException(), isNull);
+      expect(
+        tester
+            .widget<MonthlyAmountChart>(find.byType(MonthlyAmountChart))
+            .stockValues,
+        before,
+      );
       await tester.ensureVisible(find.byKey(const ValueKey('cryptoOverview')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('cryptoOverview')));
+      await tester.pumpAndSettle();
+      final jump = find.text("${L10n.t('incomeDetails')} ›");
+      await tester.ensureVisible(jump);
+      await tester.pumpAndSettle();
+      await tester.tap(jump);
+      await tester.pumpAndSettle();
+      final details = find.text(L10n.t('incomeDetails')).hitTestable();
+      expect(details, findsOneWidget);
+      if (width >= 840) {
+        expect(tester.getCenter(details).dx, greaterThan(width / 2));
+      }
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('analysisCalendar')),
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('analysisCalendar')));
       await tester.pumpAndSettle();

@@ -1,3 +1,4 @@
+import '../../services/closed_profit.dart';
 import '../common/data_load_status.dart';
 import '../asset/institution_picker.dart';
 import 'trading_account.dart';
@@ -667,7 +668,10 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     TodayProfitSeries? series;
     if (_demo == null) {
       try {
-        series = await IcloudStorage.loadLocalTodayProfit(now: _profitNow());
+        series = await IcloudStorage.loadLocalTodayProfit(
+          now: _profitNow(),
+          stocks: snapshot,
+        );
       } catch (error) {
         // A damaged history must not prevent loading the portfolio.
         if (mounted && generation == _loadGeneration) {
@@ -1063,6 +1067,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     }
     try {
       final series = await IcloudStorage.loadLocalTodayProfit(
+        stocks: source,
         now: _profitNow(),
       );
       if (!isCurrent() || !identical(stocks, updated)) return false;
@@ -1152,6 +1157,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   double get totalAssets => _assetSummary.totalAssets;
   bool _quoteRefreshFailed = false;
   bool get quoteRefreshFailed => _quoteRefreshFailed;
+  StockSnapshot? get stockLedger => _storageBase;
   bool get isLoaded => _stocksLoaded;
   bool? get portfolioReady =>
       _stocksLoaded || _initialLoadFailed ? _stocksLoaded : null;
@@ -1196,9 +1202,16 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     );
   }
 
-  /// 今日盈亏率 = 今日盈亏 ÷（当前总资产 − 今日盈亏）；分母非正时为 0。
+  /// 还原今日已移出持仓的平仓净额，避免清仓后分母变为零。
   double get todayProfitPercent {
-    final baseAssets = totalAssets - todayProfit;
+    final baseAssets =
+        totalAssets +
+        ClosedProfitTimeline.todayNet(
+          _storageBase,
+          _currentSeries?.latest?.time ?? _profitNow(),
+          selectedCurrency,
+        ) -
+        todayProfit;
     if (baseAssets <= 0) return 0;
     return todayProfit / baseAssets * 100;
   }
@@ -1348,14 +1361,39 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
           (record.shares - original.shares).abs() > 1e-9) {
         throw StateError('Position changed');
       }
+      final saleTime = record.executedAt ?? record.date;
+      Map<String, double>? rates;
+      if (localPortfolioDay(saleTime) == localPortfolioDay(record.date)) {
+        rates = _exchangeRateService.effectiveRates;
+      } else if (_demo == null) {
+        // Backdated entries use a known historical rate when available.
+        try {
+          final day = localPortfolioDay(saleTime);
+          rates = (await IcloudStorage.portfolioDays())
+              .where((e) => e.day == day)
+              .firstOrNull
+              ?.rates;
+        } catch (_) {
+          // An unavailable optional rate must not prevent recording a trade.
+        }
+      }
       archive = ClosedPosition(
+        saleRates: rates == null || rates['USD'] != 1
+            ? null
+            : Map.unmodifiable(rates),
         stock: original.copyWith(
           shares: 0,
           totalValue: 0,
           profitLossAmount: 0,
           profitLossPercent: 0,
         ),
-        operations: [record, ...?nextOperations[original.positionKey]],
+        operations: [
+          record.copyWith(
+            date: record.date.toUtc(),
+            operationTime: record.operationTime,
+          ),
+          ...?nextOperations[original.positionKey],
+        ],
         dividends: nextDividends[original.positionKey] ?? [],
       );
       nextStocks.removeWhere((s) => s.positionKey == updatedStock.positionKey);
@@ -1383,7 +1421,11 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     Navigator.pop(context);
     final committed = _storageBase;
     if (isClosed && committed != null) {
-      unawaited(_recordConfirmedClose(committed));
+      if (committed.stocks.any((s) => s.shares > 0)) {
+        unawaited(refreshQuotes());
+      } else {
+        unawaited(_recordConfirmedClose(committed));
+      }
     }
     CenterToast.saved(
       context,
@@ -1407,11 +1449,12 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                 storageFingerprint(position.toJson()));
   }
 
-  void _showHistory() async {
+  int _historyGeneration = 0;
+  void _showHistory({bool allAccounts = false}) async {
     collapseExpandedStock();
     final opened = await Navigator.push<bool>(
       context,
-      MaterialPageRoute(builder: (_) => _historyPage()),
+      MaterialPageRoute(builder: (_) => _historyPage(allAccounts: allAccounts)),
     );
     if (opened == true) _didReopen();
   }
@@ -1428,55 +1471,58 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       (_operationRecords[key]?.isNotEmpty ?? false) ||
       (_dividendRecords[key]?.isNotEmpty ?? false);
 
-  ClosedPositionsPage _historyPage({bool embedded = false}) =>
-      ClosedPositionsPage(
-        initialAccount: _account,
-        onInlineReopen: embedded ? _didReopen : null,
-        positions: () => closedPositions,
-        canEdit: _canUseStock,
-        canOpen: (stock) => _canUseStock(stock) && _canAddStock(),
-        holdings: () => stocks,
-        held: _positionKeyInUse,
-        onChange: (position, rows) async {
-          if (!_hasCurrentArchive(position)) {
-            throw StateError('Position changed');
-          }
-          await _commitStockState(
-            stocks,
-            _operationRecords,
-            _dividendRecords,
-            closed: [
-              for (final p in closedPositions)
-                if (p.id != position.id)
-                  p
-                else if (rows != null)
-                  p.withDividends(rows),
-            ],
-          );
-          return closedPositions.where((p) => p.id == position.id).firstOrNull;
-        },
-        onOpen: (position, stock, record) async {
-          if (!_hasCurrentArchive(position) ||
-              positionExists(stocks, stock.symbol, stock.institutionId) ||
-              _positionKeyInUse(stock.positionKey) ||
-              !_canUseStock(stock) ||
-              !_canAddStock()) {
-            throw StateError('Position unavailable');
-          }
-          await _commitStockState(
-            [
-              ...stocks,
-              StockDataManager.recalculateStock(stock, [record]),
-            ],
-            {
-              ..._operationRecords,
-              stock.positionKey: [record],
-            },
-            _dividendRecords,
-          );
-          if (mounted) setState(() => _filterMarket = null);
-        },
+  ClosedPositionsPage _historyPage({
+    bool embedded = false,
+    bool allAccounts = false,
+  }) => ClosedPositionsPage(
+    key: ValueKey(_historyGeneration),
+    initialAccount: allAccounts ? null : _account,
+    onInlineReopen: embedded ? _didReopen : null,
+    positions: () => closedPositions,
+    canEdit: _canUseStock,
+    canOpen: (stock) => _canUseStock(stock) && _canAddStock(),
+    holdings: () => stocks,
+    held: _positionKeyInUse,
+    onChange: (position, rows) async {
+      if (!_hasCurrentArchive(position)) {
+        throw StateError('Position changed');
+      }
+      await _commitStockState(
+        stocks,
+        _operationRecords,
+        _dividendRecords,
+        closed: [
+          for (final p in closedPositions)
+            if (p.id != position.id)
+              p
+            else if (rows != null)
+              p.withDividends(rows),
+        ],
       );
+      return closedPositions.where((p) => p.id == position.id).firstOrNull;
+    },
+    onOpen: (position, stock, record) async {
+      if (!_hasCurrentArchive(position) ||
+          positionExists(stocks, stock.symbol, stock.institutionId) ||
+          _positionKeyInUse(stock.positionKey) ||
+          !_canUseStock(stock) ||
+          !_canAddStock()) {
+        throw StateError('Position unavailable');
+      }
+      await _commitStockState(
+        [
+          ...stocks,
+          StockDataManager.recalculateStock(stock, [record]),
+        ],
+        {
+          ..._operationRecords,
+          stock.positionKey: [record],
+        },
+        _dividendRecords,
+      );
+      if (mounted) setState(() => _filterMarket = null);
+    },
+  );
 
   Future<void> _onDeleteStock(StockModel stock) async {
     try {
@@ -2061,6 +2107,19 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                   totalCost: summary.totalCost,
                   totalProfit: summary.totalProfit,
                   totalRealizedPL: summary.totalRealizedPL,
+                  ledger: _storageBase,
+                  onClosedHistory: () {
+                    if (!mounted) return;
+                    if (wide) {
+                      setState(() {
+                        _account = null;
+                        _filterMarket = null;
+                        _historyGeneration++;
+                      });
+                    } else {
+                      _showHistory(allAccounts: true);
+                    }
+                  },
                   holdingProfits: summary.holdingProfits,
                   holdingInvestment: summary.holdingInvestment,
                   totalProfitPercent: summary.totalProfitPercent,

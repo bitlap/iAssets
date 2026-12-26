@@ -1,5 +1,5 @@
-• Oszacuj aktywa na okres od 3 miesięcy do 5 lat na podstawie historii bez dodatkowych danych. Wybierz spośród dziesięciu modeli, porównuj do pięciu naraz i sprawdź błędy na wcześniejszych saldach. Tylko szacunki. Wyniki historyczne nie gwarantują przyszłych.
-• Odśwież przegląd. Sprawdź, czy suma czeka na dane i czy pojawia się ostrzeżenie o brakujących notowaniach.
+• Sprawdź symbol i rynek w podsumowaniu rocznym. Rozwiń akcję i sprawdź ikony oraz wyniki dla każdego konta.
+• Uzupełnij historię i sprawdź, czy brakujące kursy walut zastępuje ostatni dostępny kurs. Przejrzyj uwagi w analizie.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

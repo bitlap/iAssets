@@ -1,5 +1,5 @@
-• Odhadněte majetek na 3 měsíce až 5 let podle historie bez dalších vstupů. Vyberte z deseti modelů, porovnejte až pět najednou a ověřte chyby vůči minulým zůstatkům. Pouze odhad. Minulé výsledky nezaručují budoucí výsledky.
-• Obnovte přehled. Zkontrolujte, zda součet čeká na data a zda se zobrazí upozornění na chybějící kurzy.
+• V ročním přehledu ověřte symbol a trh. Rozbalte akcii a zkontrolujte ikony a výsledky podle účtu.
+• Doplňte historii a ověřte, že chybějící měnové kurzy nahradí poslední dostupný kurz. Zkontrolujte poznámky v analýze.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

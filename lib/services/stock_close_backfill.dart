@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
@@ -13,90 +14,230 @@ import 'exchange_rate_service.dart';
 import 'historical_stock_closes.dart';
 import 'icloud_storage.dart';
 import 'serde/stock_snapshot.dart';
+import 'serde/closed_position.dart';
 import 'serde/atomic_document.dart';
+import 'serde/storage_file_lock.dart';
 
 const stockCloseHistoryTask = 'stock-close-history';
+
+class BackfillThrottled implements Exception {
+  const BackfillThrottled();
+}
+
+enum BackfillRange {
+  quarter(3),
+  halfYear(6),
+  year(12);
+
+  const BackfillRange(this.months);
+  final int months;
+
+  DateTime start(DateTime utc) {
+    final last = DateTime.utc(utc.year, utc.month - months + 1, 0);
+    return DateTime.utc(last.year, last.month, math.min(utc.day, last.day));
+  }
+}
+
+typedef BackfillResult = ({int added, int skipped, int failed});
+typedef BackfillProgress = void Function(int done, int total);
 
 class StockCloseBackfill {
   Future<bool>? _running;
 
   Future<bool> check({bool hourly = false}) {
-    return _running ??= _check(hourly: hourly)
+    return _running ??= _run(hourly: hourly)
+        .then((_) => true)
+        .catchError((Object error) {
+          debugPrint('[CloseBackfill] ${error.runtimeType}');
+          return false;
+        })
         .whenComplete(() => _running = null);
   }
 
-  Future<bool> _check({required bool hourly}) async {
-    final started = DateTime.now();
-    final deadline = started.add(Duration(seconds: hourly ? 18 : 45));
-    final day = closeCalendarDay(started);
-    final client = http.Client();
+  Future<BackfillResult> manual(
+    BackfillRange range,
+    BackfillProgress progress,
+  ) => _run(hourly: false, range: range, progress: progress);
+
+  Future<BackfillResult> _run({
+    required bool hourly,
+    BackfillRange? range,
+    BackfillProgress? progress,
+  }) async {
+    // Serialize foreground and native workers without holding any ledger lock
+    // during HTTP requests. The OS releases the lock on process termination.
+    final dir = await getApplicationDocumentsDirectory();
+    final gate = AtomicDocument(dir.path, 'stock_close_manual.json');
+    final requested = DateTime.now();
+    const empty = (added: 0, skipped: 0, failed: 0);
+    final StorageFileLock lock;
     try {
-      if (!await IcloudStorage.shouldCheckCloseBackfill(
-        started,
-        hourly: hourly,
-      )) {
-        return true;
+      lock = await StorageFileLock.acquire(
+        '${gate.file.path}.lock',
+        waitLimit: range == null ? Duration.zero : const Duration(seconds: 50),
+      );
+    } on TimeoutException {
+      if (range == null) return empty;
+      rethrow;
+    }
+    try {
+      final started = DateTime.now();
+      final manual = range != null;
+      final deadline = manual
+          ? started.add(const Duration(minutes: 4))
+          : requested.add(Duration(seconds: hourly ? 18 : 45));
+      if (started.isAfter(deadline)) return empty;
+      final day = closeCalendarDay(started);
+      if (!manual &&
+          !await IcloudStorage.shouldCheckCloseBackfill(
+            started,
+            hourly: hourly,
+          )) {
+        return empty;
+      }
+      final state = await gate.read() ?? <String, dynamic>{};
+      final until = DateTime.tryParse(state['retryAt'] as String? ?? '');
+      if (manual &&
+          until != null &&
+          started.isBefore(until) &&
+          until.difference(started) <= const Duration(minutes: 1)) {
+        throw const BackfillThrottled();
       }
       final source = await IcloudStorage.closeBackfillSource();
-      if (source == null) return false;
+      if (source == null) throw StateError('Sync pending');
       final occupied = await IcloudStorage.closeBackfillOccupiedDays();
-      final dates = missingDates(started, occupied);
-      if (!await IcloudStorage.claimCloseBackfill(
-        DateTime.now(),
-        hourly: hourly,
-      )) {
-        return true;
+      final dates = missingDates(started, occupied, range: range);
+      if (!manual &&
+          !await IcloudStorage.claimCloseBackfill(
+            DateTime.now(),
+            hourly: hourly,
+          )) {
+        return empty;
       }
       if (dates.isEmpty) {
-        if (!hourly) await IcloudStorage.setLastCloseBackfillDay(day);
-        return true;
+        if (!manual && !hourly) {
+          await IcloudStorage.setLastCloseBackfillDay(day);
+        }
+        return empty;
       }
-      final provider = HistoricalStockCloses(client, deadline: deadline);
-      final cache = await _CloseQuoteCache.open();
-      final latestEligible = missingDates(started, {}).last;
-      final rows = await reconstruct(
-        source: source,
-        dates: dates,
-        loadCloses: (stock, days) => cache.load(
-          stock,
-          days,
-          latestDay: closeCalendarDay(latestEligible),
-          now: started,
-          deadline: deadline,
-          fetch: () => provider.load(
-            stock,
-            from: dates.first.subtract(const Duration(days: 7)),
-            now: started.toUtc(),
-            days: days,
-          ),
-        ),
-        loadRates: () => provider.loadRates(dates.first, dates.last),
-        savedRates: await IcloudStorage.portfolioDays(),
+      if (manual) {
+        state['retryAt'] = started
+            .add(const Duration(minutes: 1))
+            .toUtc()
+            .toIso8601String();
+        await gate.write(state);
+      }
+      final cooldowns = <String, DateTime>{};
+      for (final entry in (state['hosts'] as Map? ?? {}).entries) {
+        final until = DateTime.tryParse(entry.value.toString());
+        if (until != null && until.isAfter(started)) {
+          cooldowns[entry.key as String] = until;
+        }
+      }
+      final client = http.Client();
+      final provider = HistoricalStockCloses(
+        client,
+        deadline: deadline,
+        spacing: manual ? const Duration(milliseconds: 200) : Duration.zero,
+        cooldowns: cooldowns,
       );
-      await cache.flush(started);
-      if (!await IcloudStorage.writeCloseBackfills(
-        source,
-        rows,
-        DateTime.now(),
-      )) {
-        return false;
+      try {
+        final cache = await _CloseQuoteCache.open();
+        final latestEligible = missingDates(started, {}).last;
+        final failed = <String>{};
+        var checked = 0;
+        Iterable<DateTime> candidates = dates;
+        final rows = await reconstruct(
+          source: source.stock,
+          dates: dates,
+          progress: progress,
+          onCandidates: (days) => candidates = days,
+          loadCloses: (stock, days) async {
+            final result = await cache.load(
+              stock,
+              days,
+              latestDay: closeCalendarDay(latestEligible),
+              now: started,
+              deadline: deadline,
+              manual: manual,
+              fetch: () => provider.load(
+                stock,
+                from: DateTime.parse('${days.first}T00:00:00Z')
+                    .subtract(const Duration(days: 7)),
+                now: started.toUtc(),
+                days: days,
+              ),
+            );
+            if (manual) {
+              if (HistoricalStockCloses.exchangeZone(stock) != null &&
+                  (!DateTime.now().isBefore(deadline) ||
+                      result.prices.isEmpty)) {
+                failed.addAll(
+                  days.where((day) => !result.prices.containsKey(day)),
+                );
+              }
+              if (++checked % 12 == 0) await cache.flush(started);
+            }
+            return result;
+          },
+          loadRates: () =>
+              provider.loadRates(candidates.first, candidates.last),
+          savedRates: await IcloudStorage.portfolioDays(),
+          loadCurrentRates: () async {
+            final service = ExchangeRateService();
+            final remaining = deadline.difference(DateTime.now());
+            if (remaining > Duration.zero) {
+              await service.fetchRates().timeout(
+                remaining,
+                onTimeout: () => null,
+              );
+            }
+            return service.effectiveRates;
+          },
+        );
+        await cache.flush(started);
+        final count = await IcloudStorage.writeCloseBackfills(
+          source,
+          rows,
+          DateTime.now(),
+        );
+        if (count == null) throw StateError('Source changed');
+        if (!manual && !hourly) {
+          await IcloudStorage.setLastCloseBackfillDay(day);
+        }
+        return (
+          added: count,
+          skipped: candidates.length - count - failed.length,
+          failed: failed.length,
+        );
+      } finally {
+        client.close();
+        if (!mapEquals(provider.cooldowns, cooldowns)) {
+          state['hosts'] = provider.cooldowns.map(
+            (host, until) => MapEntry(host, until.toIso8601String()),
+          );
+          await gate.write(state);
+        }
       }
-      if (!hourly) await IcloudStorage.setLastCloseBackfillDay(day);
-      return true;
-    } catch (error) {
-      debugPrint('[CloseBackfill] ${error.runtimeType}');
-      return false;
     } finally {
-      client.close();
+      lock.close();
     }
   }
 
   // One portfolio valuation time after regular market closes, shared across
   // exchanges. The extra microsecond identifies reconstructed dates reliably.
-  static List<DateTime> missingDates(DateTime now, Set<String> occupied) {
+  static List<DateTime> missingDates(
+    DateTime now,
+    Set<String> occupied, {
+    BackfillRange? range,
+  }) {
     final today = now.toUtc();
     final dates = <DateTime>[];
-    for (var i = 29; i >= 0; i--) {
+    final midnight = DateTime.utc(today.year, today.month, today.day);
+    final first = range == null
+        ? 29
+        : midnight.difference(range.start(today)).inDays;
+    for (var i = first; i >= 0; i--) {
       final cutoff = DateTime.utc(
         today.year,
         today.month,
@@ -116,6 +257,45 @@ class StockCloseBackfill {
     return dates;
   }
 
+  /// Read-only recovery for older endpoints. Never fetch quotes or replace
+  /// the original daily point. A mismatch leaves the detail unavailable.
+  static Future<Map<DateTime, Map<String, double>>> cachedBreakdowns(
+    StockSnapshot ledger,
+    List<ProfitSnapshot> points,
+    String currency,
+  ) async {
+    if (points.isEmpty) return {};
+    final cache = await _CloseQuoteCache.open();
+    final originals = {for (final p in points) p.time.toUtc(): p};
+    final dates = originals.keys.toList()..sort();
+    final rebuilt = await reconstruct(
+      source: ledger,
+      dates: dates,
+      savedRates: const [],
+      loadRates: () async => {
+        for (final d in dates) closeCalendarDay(d): originals[d]!.closingRates!,
+      },
+      loadCloses: (stock, days) async => cache.read(stock).data,
+    );
+    final result = <DateTime, Map<String, double>>{};
+    for (final p in rebuilt) {
+      final factor =
+          ExchangeRateService.conversionRateFrom(
+            p.closingRates,
+            'USD',
+            currency,
+          ) ??
+          ExchangeRateService().cachedConversionRate('USD', currency);
+      if (factor == null) continue;
+      final original = originals[p.time]!;
+      if ((original.holdingProfit! - p.holdingProfit! * factor).abs() <
+          .00001) {
+        result[p.time] = p.cycleProfits!.map((k, v) => MapEntry(k, v * factor));
+      }
+    }
+    return result;
+  }
+
   static Future<List<ProfitSnapshot>> reconstruct({
     required StockSnapshot source,
     required List<DateTime> dates,
@@ -123,6 +303,9 @@ class StockCloseBackfill {
     loadCloses,
     required Future<Map<String, Map<String, double>>> Function() loadRates,
     required List<PortfolioDay> savedRates,
+    Future<Map<String, double>> Function()? loadCurrentRates,
+    void Function(Iterable<DateTime>)? onCandidates,
+    BackfillProgress? progress,
   }) async {
     if (dates.isEmpty) return [];
     if (source.stocks.any(
@@ -155,11 +338,19 @@ class StockCloseBackfill {
             position.dividends,
           ),
     ];
-    if (cycles.isEmpty) return [];
 
     final states = <DateTime, List<_HistoricalPosition>>{};
+    if (cycles.isEmpty) {
+      onCandidates?.call(const []);
+      return [];
+    }
     final needs = <String, (StockModel, Set<String>)>{};
+    final budget = Stopwatch()..start();
     for (final date in dates) {
+      if (budget.elapsedMilliseconds >= 8) {
+        await Future<void>.delayed(Duration.zero);
+        budget.reset();
+      }
       final positions = <_HistoricalPosition>[];
       var uncertain = false;
       for (final cycle in cycles) {
@@ -183,14 +374,17 @@ class StockCloseBackfill {
         }
       }
     }
+    onCandidates?.call(states.keys);
     if (needs.isEmpty) return [];
 
     final queue = needs.values.toList();
+    progress?.call(0, needs.length);
     final quotes = <String, HistoricalCloses>{};
     Future<void> worker() async {
       while (queue.isNotEmpty) {
         final (stock, days) = queue.removeLast();
         quotes[stock.securityKey] = await loadCloses(stock, days);
+        progress?.call(quotes.length, needs.length);
       }
     }
 
@@ -204,11 +398,35 @@ class StockCloseBackfill {
       for (final row in savedRates)
         if (row.rates.isNotEmpty) row.day: row.rates,
     };
+    // One shared fallback per run. Read-only reconstruction uses recorded rates only.
+    Map<String, double>? current;
     final result = <ProfitSnapshot>[];
     for (final entry in states.entries) {
+      if (budget.elapsedMilliseconds >= 8) {
+        await Future<void>.delayed(Duration.zero);
+        budget.reset();
+      }
       final date = entry.key;
       final day = closeCalendarDay(date);
       final fx = {'USD': 1.0, ...?rates[day], ...?saved[day]};
+      Future<void> fillMissing(String currency) async {
+        if (loadCurrentRates == null ||
+            ExchangeRateService.conversionRateFrom(fx, currency, 'USD') !=
+                null) {
+          return;
+        }
+        current ??= await loadCurrentRates();
+        // Store the actual conversion used, never a synthetic penny currency.
+        final code = currency == 'GBp' || currency == 'GBX' ? 'GBP' : currency;
+        final rate = current![code];
+        if (ExchangeRateService.supportedCurrencies.contains(code) &&
+            rate != null &&
+            rate.isFinite &&
+            rate > 0) {
+          fx[code] = rate;
+        }
+      }
+
       double? usd(double value, String currency) {
         if (value == 0) return 0;
         final factor = ExchangeRateService.conversionRateFrom(
@@ -219,6 +437,7 @@ class StockCloseBackfill {
         return factor == null ? null : value * factor;
       }
 
+      final parts = <String, double>{};
       var holding = 0.0;
       var adjusted = 0.0;
       var dividends = 0.0;
@@ -234,6 +453,8 @@ class StockCloseBackfill {
         // Match the existing holding curve: a confirmed full exit contributes
         // zero. The closing row still requires that day's market data.
         if (p.shares == 0) continue;
+        await fillMissing(close.currency);
+        if (stock.currency != close.currency) await fillMissing(stock.currency);
         final price = usd(close.price * p.shares, close.currency);
         final cost = usd(p.cost, stock.currency);
         final correction = usd(p.adjustment, stock.currency);
@@ -241,10 +462,12 @@ class StockCloseBackfill {
           complete = false;
           break;
         }
+        parts[p.cycle.key] = price - cost;
         holding += price - cost;
         adjusted += price - cost - correction;
         for (final dividend in p.cycle.dividends) {
           if (closeCalendarDay(dividend.date).compareTo(day) > 0) continue;
+          await fillMissing(dividend.currency);
           final converted = usd(dividend.afterTaxAmount, dividend.currency);
           if (converted == null) {
             complete = false;
@@ -265,6 +488,7 @@ class StockCloseBackfill {
             holdingProfit: holding,
             holdingDividends: dividends,
             closingRates: Map.unmodifiable(fx),
+            cycleProfits: Map.unmodifiable(parts),
           ),
         );
       }
@@ -280,23 +504,37 @@ class _HoldingCycle {
   final List<OperationRecord> records;
   final List<DividendRecord> dividends;
 
+  late final key = profitCycleKey(stock, records);
+  late final _timed =
+      [
+        for (final (index, row) in records.indexed)
+          (
+            index,
+            row,
+            row.corporateAction?.event.effectiveAt ??
+                row.executedAt ??
+                row.date,
+          ),
+      ]..sort((a, b) {
+        final order = b.$3.compareTo(a.$3);
+        return order == 0 ? a.$1.compareTo(b.$1) : order;
+      });
+  _HistoricalPosition? _lastPosition;
   _HistoricalPosition? positionAt(DateTime cutoff) {
-    final timed =
-        [
-          for (final (index, row) in records.indexed)
-            (
-              index,
-              row,
-              row.corporateAction?.event.effectiveAt ??
-                  row.executedAt ??
-                  row.date,
-            ),
-        ]..sort((a, b) {
-          final order = b.$3.compareTo(a.$3);
-          return order == 0 ? a.$1.compareTo(b.$1) : order;
-        });
+    // Reuse cost and split history between trades. Keep checking zero-share
+    // positions because the closing day is special.
+    final previous = _lastPosition;
+    if (previous != null &&
+        previous.shares > 0 &&
+        !previous.rows.first.date.isAfter(cutoff) &&
+        (_timed.length == previous.rows.length ||
+            _timed[_timed.length - previous.rows.length - 1].$3.isAfter(
+              cutoff,
+            ))) {
+      return previous;
+    }
     final asOf = [
-      for (final (_, row, time) in timed)
+      for (final (_, row, time) in _timed)
         if (!time.isAfter(cutoff))
           row.copyWith(date: time, operationTime: row.operationTime),
     ];
@@ -323,7 +561,7 @@ class _HoldingCycle {
         )) {
       return null;
     }
-    return _HistoricalPosition(
+    return _lastPosition = _HistoricalPosition(
       this,
       stats.currentShares,
       stats.netCost,
@@ -381,7 +619,7 @@ class _CloseQuoteCache {
 
   static Future<_CloseQuoteCache> open() async {
     final dir = await getApplicationDocumentsDirectory();
-    final file = AtomicDocument(dir.path, 'stock_close_quote_cache.json');
+    final file = AtomicDocument(dir.path, 'stock_close_verified_cache.json');
     try {
       final entries = await file.locked(file.read);
       return _CloseQuoteCache(file, entries ?? {});
@@ -390,16 +628,10 @@ class _CloseQuoteCache {
     }
   }
 
-  Future<HistoricalCloses> load(
+  ({HistoricalCloses data, Set<String> checked, DateTime? checkedAt}) read(
     StockModel stock,
-    Set<String> days, {
-    required String latestDay,
-    required DateTime now,
-    required DateTime deadline,
-    required Future<HistoricalCloses> Function() fetch,
-  }) async {
-    final key = stock.securityKey;
-    final raw = _entries[key];
+  ) {
+    final raw = _entries[stock.securityKey];
     final prices = <String, HistoricalClose>{};
     var splitEvents = <CorporateAction>[];
     DateTime? checkedAt;
@@ -426,11 +658,34 @@ class _CloseQuoteCache {
         checkedAt = null;
       }
     }
+    return (
+      data: (prices: prices, splits: splitEvents),
+      checked: checked,
+      checkedAt: checkedAt,
+    );
+  }
+
+  Future<HistoricalCloses> load(
+    StockModel stock,
+    Set<String> days, {
+    required String latestDay,
+    required DateTime now,
+    required DateTime deadline,
+    required Future<HistoricalCloses> Function() fetch,
+    required bool manual,
+  }) async {
+    final key = stock.securityKey;
+    final cached = read(stock);
+    final prices = cached.data.prices;
+    final splitEvents = cached.data.splits;
+    final checked = cached.checked;
+    final checkedAt = cached.checkedAt;
     final age = checkedAt == null ? null : now.difference(checkedAt);
     final hasRequests = days.any(
       (day) =>
           !prices.containsKey(day) &&
-          (!checked.contains(day) ||
+          (manual ||
+              !checked.contains(day) ||
               age == null ||
               age.isNegative ||
               age >= Duration(hours: day == latestDay ? 1 : 6)),
@@ -439,14 +694,17 @@ class _CloseQuoteCache {
       return (prices: prices, splits: splitEvents);
     }
     final result = await fetch();
-    prices.addAll(result.prices);
+    // A range response may include today's still-trading candle.
+    for (final entry in result.prices.entries) {
+      if (entry.key.compareTo(latestDay) <= 0) prices[entry.key] = entry.value;
+    }
     final events = {
       for (final event in splitEvents) event.id: event,
       for (final event in result.splits) event.id: event,
     };
     if (DateTime.now().isBefore(deadline) || result.prices.isNotEmpty) {
       final earliest = closeCalendarDay(
-        now.toUtc().subtract(const Duration(days: 38)),
+        now.toUtc().subtract(const Duration(days: 375)),
       );
       _entries[key] = {
         'checkedAt': now.toUtc().toIso8601String(),
@@ -470,7 +728,7 @@ class _CloseQuoteCache {
     final document = _document;
     if (document == null || !_dirty) return;
     final earliest = now
-        .subtract(const Duration(days: 38))
+        .subtract(const Duration(days: 375))
         .toUtc()
         .toIso8601String();
     try {

@@ -209,7 +209,7 @@ StoreKit 2 交易在设备端验证，应用启动、回到前台、收到交易
 
 只复查股票时使用 `--stock-pages`，保持所有股票卡片收起。复查更多页面时使用 `--review`，额外截取币种余额、合约仓位和股息记录。窄屏再单独截平仓和资产变更记录，宽屏在主页右侧展示。两种复查模式互斥，请单独指定输出目录，正式排版仍用标准八场景。
 
-展示图统一按资产、收入日历、股票、年度收入、币种分布、到期提醒、资产预测、数字币排序。`scripts/app_store/screenshots.json` 维护三语标题与说明，`screenshot.html` 负责手机/iPad版式。使用完整真实界面等比例排版，不重绘行情或功能。仓库保留48张 WebP，两份 README 各引用六张对应语言的手机图；其他 Markdown 不嵌图。
+展示图统一按资产、收益日历、股票、年度收入、币种分布、到期提醒、资产预测、数字币排序。`scripts/app_store/screenshots.json` 维护三语标题与说明，`screenshot.html` 负责手机/iPad版式。使用完整真实界面等比例排版，不重绘行情或功能。仓库保留48张 WebP，两份 README 各引用六张对应语言的手机图；其他 Markdown 不嵌图。
 
 将手机和 iPad 的采集结果分别保存到 `output/readme-refresh/iphone-17-pro` 和 `output/readme-refresh/ipad-air-13`。两台设备使用同一干净提交，保留各自的 `captures.json`。原图校验需要 Python 3.9+ 和 Pillow。以下命令只更新本地素材，使用原始截图避免重复加标题。
 

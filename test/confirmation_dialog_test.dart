@@ -29,7 +29,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.textContaining('持仓分析'), findsOneWidget);
-    expect(find.textContaining('收入日历'), findsNothing);
+    expect(find.textContaining('收益日历'), findsNothing);
     await tester.tap(find.text(AppConfig.btnCancel));
     await tester.pumpAndSettle();
     expect(await custom, isFalse);
@@ -58,7 +58,7 @@ void main() {
           closed ? findsNothing : findsOneWidget,
         );
         expect(
-          find.textContaining('收入日历'),
+          find.textContaining('收益日历'),
           !closed || paid ? findsOneWidget : findsNothing,
         );
         for (final label in ['年度统计', '股息记录']) {

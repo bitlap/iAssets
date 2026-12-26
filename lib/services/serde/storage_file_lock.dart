@@ -61,7 +61,10 @@ class StorageFileLock implements Finalizable {
     return pointer;
   }
 
-  static Future<StorageFileLock> acquire(String path) async {
+  static Future<StorageFileLock> acquire(
+    String path, {
+    Duration? waitLimit,
+  }) async {
     if (!Platform.isIOS &&
         !Platform.isMacOS &&
         !Platform.isLinux &&
@@ -87,6 +90,7 @@ class StorageFileLock implements Finalizable {
     try {
       final descriptor = _descriptor(stream);
       // LOCK_EX | LOCK_NB：异步等待，不阻塞 Flutter UI 所在的线程。
+      final waiting = waitLimit == null ? null : (Stopwatch()..start());
       while (_lock(descriptor, 2 | 4) != 0) {
         final code = _errno().value;
         if (code != 11 && code != 35 && code != 4) {
@@ -95,6 +99,9 @@ class StorageFileLock implements Finalizable {
             path,
             OSError('lock', code),
           );
+        }
+        if (waitLimit != null && waiting!.elapsed >= waitLimit) {
+          throw TimeoutException('Storage lock busy', waitLimit);
         }
         await Future<void>.delayed(const Duration(milliseconds: 10));
       }

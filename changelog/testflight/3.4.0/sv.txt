@@ -1,5 +1,5 @@
-• Uppskatta tillgångarna 3 månader till 5 år framåt med din historik utan extra inmatning. Välj bland tio modeller, jämför upp till fem samtidigt och kontrollera felen mot tidigare saldon. Endast uppskattningar. Tidigare resultat garanterar inte framtida utfall.
-• Uppdatera översikten. Kontrollera att summan inväntar data och att en varning visas när kurser saknas.
+• Kontrollera symbol och marknad i årsöversikten. Fäll ut en aktie för att se ikoner och resultat per konto.
+• Fyll i historiken och kontrollera att den senaste tillgängliga växelkursen används när en kurs saknas. Läs analysens kommentarer.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

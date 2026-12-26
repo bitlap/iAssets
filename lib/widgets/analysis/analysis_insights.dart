@@ -31,10 +31,13 @@ class _HoldingGroup {
 
 /// Uses the same panels, sensitive values and spacing as the existing analysis tabs.
 extension _AnalysisInsights on AnalysisPageState {
-  String _signed(double value) =>
-      CurrencyUtil.formatMoney(value, widget.currency, showPositiveSign: true);
+  String _signed(double value) => CurrencyUtil.formatMoney(
+    visibleAmount(value),
+    widget.currency,
+    showPositiveSign: true,
+  );
   String _percent(double value, {int digits = 2}) =>
-      "${value > 0 ? '+' : ''}${CurrencyUtil.formatDecimal(value, digits: digits)}%";
+      signedPercent(value, digits: digits);
 
   Widget _choiceRow<T>(
     Map<T, String> choices,
@@ -636,8 +639,11 @@ extension _ChangeDetails on AnalysisPageState {
         'incomeUnit': sum((e) => e.perShare),
         if (changes.any((e) => e.unmatched != 0)) 'incomeUnpaired': unmatched,
       },
+      if (data.hasStock) 'incomeStock': data.stockChange,
       if (interest &&
-          (changes.isEmpty || data.interest != 0 || data.previousInterest != 0))
+          ((changes.isEmpty && !data.hasStock) ||
+              data.interest != 0 ||
+              data.previousInterest != 0))
         'incomeInterestChange': data.interest - data.previousInterest,
     };
     final peak = effects.values.fold(0.0, (s, e) => math.max(e.abs(), s));
@@ -653,25 +659,15 @@ extension _ChangeDetails on AnalysisPageState {
             spacing: AppLayout.sectionGap,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 8,
-                runSpacing: 4,
-                children: [
-                  SensitiveText(
-                    _signed(data.change),
-                    style: TextStyles.headline.copyWith(
-                      color: AppColors.accent,
-                    ),
-                  ),
-                  SensitiveText(
-                    data.before > 0
-                        ? _percent(data.change / data.before * 100)
-                        : '—',
-                    style: TextStyles.subtitle,
-                  ),
-                ],
+              _line(
+                L10n.t('incomeYoYChange'),
+                _signed(data.change),
+                sensitive: true,
+                color: data.change.abs() < .005
+                    ? AppColors.textSecondary
+                    : data.change > 0
+                    ? AppColors.rise
+                    : AppColors.fall,
               ),
               _line(
                 L10n.t('priorPeriod'),

@@ -45,7 +45,9 @@ const Map<String, String> stringsPl = {
   "incomeIncludesCurrent": "z bieżącym miesiącem",
   "incomeHistory": "Wpływy w tym samym okresie według roku",
   "incomeThrough": "Do {date}",
-  "incomeDetails": "Szczegóły wpływów",
+  "stockBreakdownMissing":
+      "Dla poniższych miesięcy dostępny jest tylko wynik całego portfela.",
+  "incomeDetails": "Szczegóły wyniku",
   "incomeMonthDetails": "Wpływy ({month})",
   "incomeSamePeriod": "Porównaj lata",
   "incomeInterestOnly": "Uwzględniono tylko otrzymane odsetki, bez kapitału.",
@@ -54,6 +56,10 @@ const Map<String, String> stringsPl = {
   "incomeMonthRecorded": "Zapisano ({month})",
   "incomeReview": "Do sprawdzenia",
   "incomeAll": "Wszystkie dochody",
+  "overviewIncomeNote":
+      "Wynik akcji opiera się na cenach zamknięcia bez dywidend.",
+  "dividendLedgerNote": "Dywidendy netto w walucie akcji.",
+  "annualAll": "Wszystkie dochody",
   "incomeDividends": "Dochody z dywidend",
   "incomePending": "Szacowane, niezapisane",
   "incomeReceived": "Zapisano w tym miesiącu",
@@ -303,12 +309,11 @@ const Map<String, String> stringsPl = {
   "dataSourceAuthorTencent": "Tencent",
   "assetTotalAssets": "Aktywa ogółem",
   "assetTodayProfit": "Dzisiejszy zysk/strata",
-  "assetTodayProfitHelp":
-      "Pomija skumulowane różnice księgowe wynikające z korekt pozycji.",
+  "assetTodayProfitHelp": "Uwzględnia wynik zamykania pozycji bez różnic księgowych wynikających z korekt.",
   "assetTotalCost": "Wartość rynkowa",
   "profitWithDividends": "Z dywidendami",
   "profitWithoutDividends": "Bez dywidend",
-  "holdingProfitScope": "Liczą się tylko dywidendy netto otrzymane w bieżącym okresie posiadania. Wybór dotyczy wszystkich okresów wykresu z wyjątkiem dzisiejszego dnia.",
+  "holdingProfitScope": "Wynik łączy otwarte i zamknięte pozycje. Opcja dodaje otrzymane dywidendy netto z obu grup. Dziś i starsze wpisy pozostają bez zmian.",
   "assetTotalProfit": "Zysk/strata posiadanych pozycji",
   "assetTotalDividends": "Dywidendy",
   "assetExchangeRate": "Kurs wymiany",
@@ -487,7 +492,7 @@ const Map<String, String> stringsPl = {
   "resultAddStockSuccess": "Dodano",
   "profitExpand": "Rozwiń",
   "profitCollapse": "Zwiń",
-  "profitCloseBackfilled": "Odtworzone według kursu zamknięcia",
+  "profitCloseBackfilled": "Na zamknięciu",
   "profitChartTitle": "Wykres zysków z inwestycji",
   "profitRangeToday": "Dzisiaj",
   "profitRange7d": "7D",
@@ -975,14 +980,32 @@ const Map<String, String> stringsPl = {
   "positionPerformanceHint":
       "Wynik pozycji jest obliczany według skorygowanego kosztu.",
 
-  // 收入日历与股票分析。
+  // 收益日历与股票分析。
   "dashboardHeat": "Mapa pozycji",
+  "profitCumulative": "Wynik łączny",
+  "incomeStock": "Wynik z akcji",
+  "annualTotal": "Dochód roczny",
+  "annualStockNote": "Zmiana łącznego wyniku między zamknięciami miesięcy, z zamkniętymi pozycjami, bez dywidend.\n\nW bieżącym miesiącu używane jest ostatnie zamknięcie dnia. Wymagane są oba zamknięcia z zapisanymi kursami walut.",
+  "closedDividends": "Dywidendy z zamkniętych pozycji",
+  "cumulativeDividends": "Dywidendy łącznie",
+  "closedCumulative": "Wynik zamkniętych pozycji",
+  "profitIncomplete": "Brak kosztów lub kursów. Wynik jest niepełny.",
+  "backfillTitle": "Uzupełnij wyniki",
+  "backfillYear": "1 rok",
+  "backfillStart": "Rozpocznij",
+  "backfillHint": "Tylko brakujące wyniki dzienne są obliczane na podstawie cen zamknięcia. Dni z niepełnymi danymi są pomijane. Możesz zamknąć okno.",
+  "backfillResult":
+      "Dodane dni: {added} · Pominięte: {skipped} · Błędy: {failed}",
+  "backfillUnavailable":
+      "Trwa synchronizacja lub zmieniły się pozycje. Spróbuj później.",
+  "todayProfitRateHelp": "Zmianę zysku lub straty obliczamy w USD, a następnie przeliczamy na walutę wyświetlania po ostatnim dostępnym kursie.",
   "dailyComparisonTimeHelp": "Dzień jest wyznaczany według lokalnej daty urządzenia i zmienia się o północy. Podstawą porównania jest ostatni pełny pomiar z wczoraj. Zmiana pojawia się, gdy dostępny jest pełny pomiar z wczoraj.",
-  "dashboardDailyHelp": "Uwzględnia wpłaty, wypłaty i zmiany kursów walut. Wykres aktywów ogółem zachowuje ostatnią pełną wycenę z każdego dnia.",
+  "dashboardDailyHelp": "Wykres zachowuje ostatnią pełną wycenę aktywów z każdego dnia.\n\nDzisiejsza zmiana obejmuje wpłaty, wypłaty i różnicę kursową. To różnica między wczorajszymi saldami przeliczonymi po dzisiejszych i wczorajszych kursach.",
   "dashboardDaily": "Zmiana dzienna",
   "dashboardDailyPercent": "Zmiana w %",
   "dashboardDailyFx": "Wpływ kursu walut",
-  "profitChartSourceHelp": "Nowe punkty dzienne są obliczane osobno z kursów zamknięcia każdego rynku. Historia zostaje zachowana.",
+  "profitChartSourceHelp": "Dzienny wynik zależy od pozycji z danego dnia i kursów zamknięcia na każdym rynku. Jeśli brakuje kursu waluty, do oszacowania służy ostatni dostępny kurs.",
+  "profitChartBackfillHelp": "Ostatnie 30 dni jest sprawdzane automatycznie. Wybierz ⋯ → {action}, aby uzupełnić braki do roku wstecz. Istniejące wpisy pozostają bez zmian. Dni z niepełnymi danymi o pozycjach lub kursach zamknięcia są pomijane.",
   "profitChartRateHelp": "Wykres zysków i strat korzysta z kursu walutowego zapisanego dla każdego dnia. Dla dzisiejszej daty i dni bez zapisanego kursu stosuje ostatni dostępny kurs.",
   "profitTrendHint": "Trend pojawi się po dwóch pomiarach",
   "dashboardHistory": "Trend pojawi się po zebraniu danych z dwóch dni",
@@ -1042,6 +1065,7 @@ const Map<String, String> stringsPl = {
   "forecastDetail": "Oszacuj aktywa na okres od 3 miesięcy do 5 lat na podstawie historii bez dodatkowych danych.",
   "forecastCompareDetail":
       "Porównaj pięć modeli i sprawdź błędy na wcześniejszych saldach.",
+  "forecastErrorNote": "Im mniejszy średni błąd, tym bliższa rzeczywistości była prognoza. Salda zerowe są pomijane.",
   "forecastNote":
       "Tylko szacunki. Wyniki historyczne nie gwarantują przyszłych.",
   "forecastMonths": "mies.",
@@ -1088,7 +1112,7 @@ const Map<String, String> stringsPl = {
   "analysisNoEvents": "Brak wydarzeń w tym dniu",
   "analysisNoStocksHint":
       "Dodaj akcje na karcie Akcje, aby wyświetlić ich analizę.",
-  "analysisMonthly": "Miesięczny dochód",
+  "analysisMonthly": "Wynik miesięczny",
   "analysisContribution": "Wkład w dywidendę",
   "analysisCurrentRates": "Waluty obce korzystają z dostępnych kursów bieżących, a nie historycznych kursów z dnia otrzymania.",
   "analysisConcentration": "Koncentracja holdingów",

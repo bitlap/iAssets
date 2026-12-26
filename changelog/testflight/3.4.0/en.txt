@@ -1,5 +1,5 @@
-• Open Analysis → Asset Forecast. Try the ten models, compare up to five, and check backtesting and insufficient-history messages.
-• Refresh the overview. Check that totals wait for asset data and missing quotes trigger a warning.
+• Check symbols and markets in annual results. Expand a stock to see account icons and P&L.
+• Fill gaps in P&L history. Check that missing exchange rates use the latest available rate. Review the numbered notes in Analysis.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

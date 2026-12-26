@@ -1,5 +1,5 @@
 name: assets
-description: "资产管理与投资组合：股票持仓、收入日历与多币种汇总"
+description: "资产管理与投资组合：股票持仓、收益日历与多币种汇总"
 # 禁止通过 flutter pub publish 意外将此私有项目发布到 pub.dev。
 publish_to: 'none' # 如需发布到 pub.dev，可删除本行
 
@@ -11,7 +11,7 @@ publish_to: 'none' # 如需发布到 pub.dev，可删除本行
 # iOS 版本说明：
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # Windows 使用版本号作为产品和文件版本的前三段，构建号作为后缀。
-version: 3.4.0+125
+version: 3.4.0+127
 
 environment:
   sdk: ^3.14.3

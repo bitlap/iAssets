@@ -66,7 +66,7 @@ class DividendAnnouncement {
       values[estimateKey(positionId)] ??
       values[previousEstimateKey(positionId)];
   DateTime? get calendarDate => paymentDate ?? exDate;
-  // 公告和登记仅用于股票提醒，不能作为收入日历中的到账日或除息日。
+  // 公告和登记仅用于股票提醒，不能作为收益日历中的到账日或除息日。
   DateTime? get noticeDate => calendarDate ?? declaredDate ?? recordDate;
 
   bool get announcementConfirmed =>

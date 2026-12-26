@@ -420,37 +420,49 @@ class IcloudStorage {
           (!_cloudWriteErrors.containsKey(profitSyncStateFile) &&
               !_cloudWriteErrors.containsKey(portfolioStateFile)));
 
-  static Future<StockSnapshot?> closeBackfillSource() async {
+  static Future<({StockSnapshot stock, String? account, bool syncing})?>
+  closeBackfillSource() async {
     await ensureInit();
     if (!_closeBackfillCloudAvailable) return null;
     final stock = await loadStockSnapshot();
     await (await _profits()).synchronize();
     await portfolioDays();
-    return _closeBackfillReady ? stock : null;
+    return _closeBackfillReady
+        ? (
+            stock: stock,
+            account: _activeAccount,
+            syncing: SettingsService.cachedSyncEnabled,
+          )
+        : null;
   }
 
   static Future<Set<String>> closeBackfillOccupiedDays() async =>
       (await _profits()).occupiedDays();
 
-  static Future<bool> writeCloseBackfills(
-    StockSnapshot source,
+  static Future<int?> writeCloseBackfills(
+    ({StockSnapshot stock, String? account, bool syncing}) source,
     List<ProfitSnapshot> rows,
     DateTime now,
   ) async {
     await ensureInit();
     return StorageTransaction.guard(_localPath!, () async {
       final current = await loadStockSnapshot();
-      if (!_closeBackfillReady ||
-          source.closeBackfillKey != current.closeBackfillKey) {
-        return false;
+      bool valid() =>
+          _closeBackfillReady &&
+          source.account == _activeAccount &&
+          source.syncing == SettingsService.cachedSyncEnabled;
+      if (!valid() ||
+          source.stock.closeBackfillKey != current.closeBackfillKey) {
+        return null;
       }
       final count = await (await _profits()).insertBackfills(
         rows,
         now: now,
-        isCurrent: () => _closeBackfillReady,
+        isCurrent: valid,
       );
+      if (count == 0 && !valid()) return null;
       if (count > 0) closeBackfillRevision.value++;
-      return _closeBackfillReady;
+      return count;
     });
   }
 
@@ -1293,13 +1305,22 @@ class IcloudStorage {
 
   static Future<TodayProfitSeries> loadLocalTodayProfit({
     DateTime? now,
-  }) async => (await _profits()).localToday(now: now);
+    StockSnapshot? stocks,
+  }) async => (await _profits()).localToday(
+    now: now,
+    stocks: stocks ?? await loadStockSnapshot(),
+  );
 
   static Future<TodayProfitSeries> clearLocalTodayProfit(
     String day,
     double baseline, {
     DateTime? at,
-  }) async => (await _profits()).clearLocalToday(day, baseline, at: at);
+  }) async => (await _profits()).clearLocalToday(
+    day,
+    baseline,
+    at: at,
+    stocks: await loadStockSnapshot(),
+  );
 
   static Future<TodayProfitSeries> resetTodayProfit(
     String day,
@@ -1319,6 +1340,7 @@ class IcloudStorage {
     point,
     baseline,
     localDay: localDay,
+    stocks: localDay ? await loadStockSnapshot() : null,
     at: at,
   );
 
@@ -1384,6 +1406,11 @@ class IcloudStorage {
           holdingProfit: holding,
           holdingDividends: dividends,
           finalClose: finalClose,
+          lastCloseAt: stockSource?.closed.fold<DateTime?>(
+            null,
+            (last, p) =>
+                last == null || p.sale.date.isAfter(last) ? p.sale.date : last,
+          ),
           onResult: (result) => outcome = result,
           isCurrent: () =>
               _samplingCloudReady(includeAssets: false) &&

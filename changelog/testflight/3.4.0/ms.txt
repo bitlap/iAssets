@@ -1,5 +1,5 @@
-• Anggar aset bagi 3 bulan hingga 5 tahun berdasarkan sejarah tanpa input tambahan. Pilih daripada sepuluh model, bandingkan sehingga lima serentak dan semak ralat berdasarkan baki terdahulu. Anggaran sahaja. Prestasi lalu tidak menjamin hasil masa hadapan.
-• Muat semula ringkasan. Pastikan jumlah menunggu data aset dan amaran muncul jika harga tiada.
+• Semak simbol dan pasaran dalam ringkasan tahunan. Buka kad untuk melihat ikon serta untung rugi setiap akaun.
+• Lengkapkan sejarah dan semak penggunaan kadar tukaran terkini jika kadar lama tiada. Semak nota analisis.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

@@ -27,7 +27,7 @@ iAssets 是支持 iPhone、iPad 和 Android 手机／平板的开源资产管理
 
 - **资产预测（3.4 测试版 · Pro）**　在**分析 → 资产预测**用每日资产快照估算未来 3 个月至 5 年的变化。十种模型可选，最多同时比较五种，并用实际余额做[历史回测](docs/forecast.md)。每种模型都显示所需记录。
 - **追踪股票持仓**　同一只股票可分[交易账户](docs/trading-accounts.md)记录成本、股息和平仓历史。可校正股数与成本，查看盈亏曲线和[公司行动](docs/corporate-actions.md)。平仓后仍可回看交易、股息和盈亏，重新开仓单独记账。
-- **查看收入日历**　在[收入日历](docs/dividend-analysis.md)按时间和收入类型筛选待核对项，分账户登记股息，试算存款到期可用资金。查看持股数量、每股派息和定期利息变化对同比收入的影响。
+- **查看收益日历**　在[收益日历](docs/dividend-analysis.md)按时间和收益类型筛选待核对项，分账户登记股息，试算存款到期可用资金。查看持股数量、每股派息和定期利息变化对同比收益的影响。
 - **只读查看币安资产**　查看现货、合约和带单资产。iOS 可通过系统 iCloud 钥匙串同步凭证；Android 凭证在本机加密保存，JSON 导出均不包含凭证。App 不执行交易或转账。
 - **管理现金与存款**　记录现金、存款、理财和自定义资产，可选填[银行、钱包或证券标识](docs/asset-categories.md#银行钱包或证券)。查看[定期月均收益与到期利息](docs/asset-categories.md#定期收益)。允许通知后，[到期提醒](docs/asset-categories.md#到期提醒)默认在到期前 3 天上午 9 点发送，自动转存的存款默认不提醒。
 - **查看资产总览**　在[总览](docs/dividend-analysis.md)查看各类资产的今日涨跌，缩放持仓热力图。拖动曲线回看历史总资产，切换币种按当天记录的汇率换算。每日记录支持 iCloud 同步和备份恢复。
@@ -45,9 +45,9 @@ iAssets 是支持 iPhone、iPad 和 Android 手机／平板的开源资产管理
 | --- | --- | --- |
 | [<img src="docs/images/iphone-17-pro/zh-light-assets.webp" width="220" alt="多币种资产汇总及每笔资产的银行、钱包或证券标识">](docs/images/iphone-17-pro/zh-light-assets.webp) | [<img src="docs/images/iphone-17-pro/zh-light-analysis-calendar.webp" width="220" alt="查看股息和利息日程">](docs/images/iphone-17-pro/zh-light-analysis-calendar.webp) | [<img src="docs/images/iphone-17-pro/zh-light-stocks.webp" width="220" alt="记录股票买卖与盈亏">](docs/images/iphone-17-pro/zh-light-stocks.webp) |
 
-| 查看年度收入贡献 | 预测资产变化 · Pro | 只读查看币安资产 |
+| 查看年度收益贡献 | 预测资产变化 · Pro | 只读查看币安资产 |
 | --- | --- | --- |
-| [<img src="docs/images/iphone-17-pro/zh-light-analysis-annual.webp" width="220" alt="查看年度收入贡献">](docs/images/iphone-17-pro/zh-light-analysis-annual.webp) | [<img src="docs/images/iphone-17-pro/zh-light-analysis-forecast.webp" width="220" alt="预测资产变化 · Pro">](docs/images/iphone-17-pro/zh-light-analysis-forecast.webp) | [<img src="docs/images/iphone-17-pro/zh-light-crypto.webp" width="220" alt="只读查看币安资产">](docs/images/iphone-17-pro/zh-light-crypto.webp) |
+| [<img src="docs/images/iphone-17-pro/zh-light-analysis-annual.webp" width="220" alt="查看年度收益贡献">](docs/images/iphone-17-pro/zh-light-analysis-annual.webp) | [<img src="docs/images/iphone-17-pro/zh-light-analysis-forecast.webp" width="220" alt="预测资产变化 · Pro">](docs/images/iphone-17-pro/zh-light-analysis-forecast.webp) | [<img src="docs/images/iphone-17-pro/zh-light-crypto.webp" width="220" alt="只读查看币安资产">](docs/images/iphone-17-pro/zh-light-crypto.webp) |
 
 [iPad 展示图](docs/images/ipad-air-13/zh-light-analysis-forecast.webp) · [更多 iPhone 截图](docs/images/iphone-17-pro)
 
@@ -57,9 +57,9 @@ iAssets 是支持 iPhone、iPad 和 Android 手机／平板的开源资产管理
 | --- | --- | --- |
 | [<img src="docs/images/android-beta/phone/zh-light-assets.png" width="220" alt="多币种资产汇总及每笔资产的银行、钱包或证券标识">](docs/images/android-beta/phone/zh-light-assets.png) | [<img src="docs/images/android-beta/phone/zh-light-analysis-calendar.png" width="220" alt="查看股息和利息日程">](docs/images/android-beta/phone/zh-light-analysis-calendar.png) | [<img src="docs/images/android-beta/phone/zh-light-stocks.png" width="220" alt="记录股票买卖与盈亏">](docs/images/android-beta/phone/zh-light-stocks.png) |
 
-| 查看年度收入贡献 | 预测资产变化 · Pro | 只读查看币安资产 |
+| 查看年度收益贡献 | 预测资产变化 · Pro | 只读查看币安资产 |
 | --- | --- | --- |
-| [<img src="docs/images/android-beta/phone/zh-light-analysis-annual.png" width="220" alt="查看年度收入贡献">](docs/images/android-beta/phone/zh-light-analysis-annual.png) | [<img src="docs/images/android-beta/phone/zh-light-analysis-forecast.png" width="220" alt="预测资产变化 · Pro">](docs/images/android-beta/phone/zh-light-analysis-forecast.png) | [<img src="docs/images/android-beta/phone/zh-light-crypto.png" width="220" alt="只读查看币安资产">](docs/images/android-beta/phone/zh-light-crypto.png) |
+| [<img src="docs/images/android-beta/phone/zh-light-analysis-annual.png" width="220" alt="查看年度收益贡献">](docs/images/android-beta/phone/zh-light-analysis-annual.png) | [<img src="docs/images/android-beta/phone/zh-light-analysis-forecast.png" width="220" alt="预测资产变化 · Pro">](docs/images/android-beta/phone/zh-light-analysis-forecast.png) | [<img src="docs/images/android-beta/phone/zh-light-crypto.png" width="220" alt="只读查看币安资产">](docs/images/android-beta/phone/zh-light-crypto.png) |
 
 [平板展示图](docs/images/android-beta/tablet/zh-light-analysis-forecast.png) · [更多 Android 截图](docs/images/android-beta/phone)
 

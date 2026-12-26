@@ -1,5 +1,5 @@
-• Stima il patrimonio da 3 mesi a 5 anni usando lo storico, senza inserire altri dati. Scegli tra dieci modelli, confrontane fino a cinque alla volta e verifica gli errori sui saldi passati. Solo stime. I risultati passati non garantiscono quelli futuri.
-• Aggiorna il riepilogo. Verifica che il totale attenda i dati e che le quotazioni mancanti siano segnalate.
+• Controlla simbolo e mercato nel riepilogo annuale. Espandi un titolo per vedere icone e risultati per conto.
+• Completa lo storico e verifica che i cambi mancanti usino l’ultimo tasso disponibile. Controlla le note di analisi.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

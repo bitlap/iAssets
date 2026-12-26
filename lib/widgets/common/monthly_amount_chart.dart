@@ -9,7 +9,7 @@ import 'app_borders.dart';
 import 'app_colors.dart';
 import 'app_ui.dart';
 
-/// 股息和定期收益共用。整列可点，隐藏金额时不暴露柱高、金额或提示。
+/// 股息、定期利息与股票收益共用。整列可点，隐藏金额时不暴露柱高、金额或提示。
 class MonthlyAmountChart extends StatefulWidget {
   final int year;
   final List<double> values;
@@ -19,6 +19,9 @@ class MonthlyAmountChart extends StatefulWidget {
 
   /// 已包含在 values 中的上层金额。
   final List<double>? upperValues;
+
+  /// Included in the net total. Losses extend below the common zero line.
+  final List<double>? stockValues;
   final Color? upperColor;
   final int? selectedMonth;
   final ValueChanged<int>? onSelected;
@@ -30,10 +33,12 @@ class MonthlyAmountChart extends StatefulWidget {
     this.color,
     this.plotHeight = 100,
     this.upperValues,
+    this.stockValues,
     this.upperColor,
     this.selectedMonth,
     this.onSelected,
   }) : assert(plotHeight > 0 && plotHeight < double.infinity),
+       assert(stockValues == null || stockValues.length == 12),
        assert(values.length == 12 && amounts.length == 12),
        assert(
          upperValues == null ||
@@ -49,36 +54,66 @@ class _MonthlyAmountChartState extends State<MonthlyAmountChart> {
 
   @override
   Widget build(BuildContext context) {
-    final maxValue = widget.values
-        .where((value) => value.isFinite)
-        .fold<double>(0, math.max);
-    double ratio(int i) => maxValue > 0 && widget.values[i].isFinite
-        ? widget.values[i] / maxValue
-        : 0;
+    final segments = List.generate(12, (i) {
+      final total = widget.values[i].isFinite ? widget.values[i] : 0.0;
+      final upper = widget.upperValues?[i] ?? 0.0;
+      final stock = widget.stockValues?[i] ?? 0.0;
+      return [
+        (total - upper - stock, widget.color ?? AppColors.accent),
+        (upper, widget.upperColor ?? AppColors.accent),
+        (stock, AppColors.purple),
+      ];
+    });
+    final tops = [
+      for (final group in segments)
+        group.fold(0.0, (v, e) => v + math.max(0.0, e.$1)),
+    ];
+    final bottoms = [
+      for (final group in segments)
+        group.fold(0.0, (v, e) => v + math.max(0.0, -e.$1)),
+    ];
+    final peak = tops.reduce(math.max);
+    final loss = bottoms.reduce(math.max);
+    final scale = peak + loss > 0 ? widget.plotHeight / (peak + loss) : 0.0;
+    double ratio(int i) => (tops[i] + bottoms[i]) * scale / widget.plotHeight;
     Widget bar(int i) {
-      final height = ratio(i).clamp(0.0, 1.0) * widget.plotHeight;
-      final upper = widget.upperValues?[i] ?? 0;
+      final zero = peak * scale;
+      Widget side(bool positive) => ClipRRect(
+        borderRadius: BorderRadius.circular(3),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          verticalDirection: positive
+              ? VerticalDirection.up
+              : VerticalDirection.down,
+          children: [
+            for (final (value, color) in segments[i])
+              if (positive ? value > 0 : value < 0)
+                Container(width: 16, height: value.abs() * scale, color: color),
+          ],
+        ),
+      );
       return Opacity(
         opacity: widget.selectedMonth == null || widget.selectedMonth == i
             ? 1
             : .45,
-        child: Container(
-          width: 16,
-          height: height,
-          clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(
-            color: widget.color ?? AppColors.accent,
-            borderRadius: BorderRadius.circular(3),
-          ),
-          child: upper <= 0 || height == 0
-              ? null
-              : Align(
-                  alignment: Alignment.topCenter,
-                  child: Container(
-                    color: widget.upperColor,
-                    height: height * (upper / widget.values[i]).clamp(0, 1),
-                  ),
+        child: SizedBox(
+          height: widget.plotHeight,
+          width: double.infinity,
+          child: Stack(
+            alignment: Alignment.topCenter,
+            children: [
+              if (tops[i] > 0)
+                Positioned(bottom: widget.plotHeight - zero, child: side(true)),
+              if (bottoms[i] > 0) Positioned(top: zero, child: side(false)),
+              if (loss > 0)
+                Positioned(
+                  top: zero.clamp(0.0, math.max(0.0, widget.plotHeight - 1)),
+                  left: 0,
+                  right: 0,
+                  child: Container(height: 1, color: AppColors.separator),
                 ),
+            ],
+          ),
         ),
       );
     }

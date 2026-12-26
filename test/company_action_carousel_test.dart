@@ -340,7 +340,7 @@ void main() {
       expect(tester.takeException(), isNull, reason: lang);
     }
   });
-  test('股票提醒单独回退日期，不把公告或登记计入收入日历', () {
+  test('股票提醒单独回退日期，不把公告或登记计入收益日历', () {
     L10n.applyLanguage('zh');
     final now = DateTime(2026, 12, 18);
     final dates = [

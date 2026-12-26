@@ -540,6 +540,10 @@ class _ForecastState extends State<_ForecastPage> {
   Widget requirements(_ForecastRead read, List<Trial> trials) {
     final data = read.data;
     final checkingTrials = test && data != null;
+    final order = <int>{
+      if (compare) ...selected else model,
+      for (var i = 0; i < keys.length; i++) i,
+    }.toList();
     final sampleCount = trials
         .where((trial) => trial.predictions[model] != null)
         .length;
@@ -568,21 +572,21 @@ class _ForecastState extends State<_ForecastPage> {
       ),
       owner._panel(
         column([
-          for (int i = 0; i < keys.length; i++) ...[
-            if (i > 0) const AppDivider(height: 1),
+          for (final (index, i) in order.indexed) ...[
+            if (index > 0) const AppDivider(height: 1),
             Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: 4,
               children: [
                 _condition(
-                  name(i),
+                  "${index + 1}. ${name(i)}",
                   checkingTrials
                       ? trials.any((t) => t.predictions[i] != null)
                       : data?.paths[i].isNotEmpty ?? false,
                 ),
-                Text(t('${keys[i]}Hint'), style: TextStyles.body13Grey),
                 if (i == cashModel || i == compoundModel || i == seasonalModel)
                   Text(t('${keys[i]}Min'), style: TextStyles.body13Grey),
+                Text(t('${keys[i]}Hint'), style: TextStyles.body13Grey),
               ],
             ),
           ],
@@ -853,7 +857,6 @@ class _ForecastState extends State<_ForecastPage> {
             ranges(),
           ]),
         );
-        final info = Text(t('forecastNote'), style: TextStyles.body13Grey);
         final basis = owner._panel(
           column([
             if (test)
@@ -881,14 +884,11 @@ class _ForecastState extends State<_ForecastPage> {
                 ],
               ),
             ),
-            if (test)
-              Text(
-                '${t('forecastError')} · MAPE · ${t('profitRange30d')}',
-                style: TextStyles.body13Grey,
-              ),
-            if (failed)
-              Text(t('analysisUnavailable'), style: TextStyles.body13Grey),
-            info,
+            OrderedNotes([
+              if (failed) t('analysisUnavailable'),
+              if (test) t('forecastErrorNote'),
+              t('forecastNote'),
+            ], style: TextStyles.body13Grey),
           ]),
         );
         final summary = column([

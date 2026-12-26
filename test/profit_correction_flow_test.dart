@@ -156,7 +156,13 @@ void main() {
     expect(tester.getCenter(arrow).dx, tester.getCenter(chart).dx);
     expect(tester.getCenter(arrow).dy, tester.getCenter(menu).dy);
     await tap(find.text(AssetConfig.monthDuration(1)));
-    expect(menu, findsNothing);
+    expect(menu, findsOneWidget);
+    await tap(menu);
+    expect(find.text('补算历史盈亏'), findsOneWidget);
+    expect(find.text('删除选中数据'), findsNothing);
+    expect(find.text('重置今日曲线'), findsNothing);
+    await tester.tapAt(const Offset(2, 2));
+    await tester.pumpAndSettle();
     await tap(find.text('今天'));
     final hint = find.text(L10n.t('profitSelectPointHint'));
     expect(hint, findsNothing);

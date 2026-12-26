@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../config/institution.dart';
 import '../../models/stock_model.dart';
+import '../../utils/market_util.dart';
 import '../asset/institution_picker.dart';
 import '../common/app_colors.dart';
 import '../common/app_ui.dart';
@@ -17,6 +18,9 @@ class StockCardIdentity extends StatelessWidget {
     this.title,
     this.subtitle,
   });
+  static String symbolAndMarket(StockModel stock) =>
+      '${stock.symbol} · ${MarketUtil.marketLabel(stock.marketType)}';
+
   final StockModel stock;
   final String? title;
   final String? subtitle;

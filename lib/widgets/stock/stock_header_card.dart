@@ -1,3 +1,5 @@
+import '../../services/closed_profit.dart';
+import '../../services/serde/stock_snapshot.dart';
 import '../common/data_load_status.dart';
 import '../../models/stock_model.dart';
 import '../../models/calculator_models.dart';
@@ -24,6 +26,8 @@ import '../common/summary_metric.dart';
 
 class StockHeaderCard extends StatefulWidget {
   final bool wide;
+  final StockSnapshot? ledger;
+  final VoidCallback? onClosedHistory;
   final DataLoadPhase? dataPhase;
   final String selectedCurrency;
   final double totalAssets;
@@ -47,6 +51,8 @@ class StockHeaderCard extends StatefulWidget {
   const StockHeaderCard({
     super.key,
     this.wide = false,
+    this.ledger,
+    this.onClosedHistory,
     this.dataPhase,
     required this.selectedCurrency,
     required this.totalAssets,
@@ -116,6 +122,7 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
               : ProfitChartWidget(
                   wide: widget.wide,
                   todaySeries: widget.todaySeries,
+                  ledger: widget.ledger,
                   onResetToday: widget.onResetToday,
                   onRemovePoint: widget.onRemovePoint,
                   totalProfit: widget.totalProfit,
@@ -193,6 +200,8 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
               onTap: () => showHoldingDividendsSheet(
                 context,
                 dividends: dividends,
+                closedDividends: _closedTimeline().dividendsAt(DateTime.now()),
+                onClosedHistory: widget.onClosedHistory,
                 marketValue: widget.totalMarketValue,
                 currency: widget.selectedCurrency,
               ),
@@ -269,13 +278,21 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
     );
   }
 
+  ClosedProfitTimeline _closedTimeline() => ClosedProfitTimeline(
+    widget.ledger ?? const StockSnapshot([], {}, {}),
+    widget.selectedCurrency,
+  );
   void _showHoldingProfit() {
+    final closed = _closedTimeline();
+    final now = DateTime.now();
     showHoldingProfitSheet(
       context,
+      closedProfit: closed.amount(now, false),
+      closedWithDividends: closed.amount(now, true),
+      onClosedHistory: widget.onClosedHistory,
       currency: widget.selectedCurrency,
       positions: widget.holdingProfits,
       total: _profit,
-      marketValue: widget.totalMarketValue,
       included: _includeDividends,
       onChanged: (value) {
         if (mounted) setState(() => _includeDividends = value);

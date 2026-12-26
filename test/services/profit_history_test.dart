@@ -121,6 +121,27 @@ void main() {
     expect(intraday.map((p) => p.totalProfit), [-12, -13, -14]);
     expect(intraday.map((p) => p.time), samples.map((p) => p.time));
   });
+  test('收盘记录缺少显示币种时按当前汇率展示，不改写原记录', () async {
+    final samples = [
+      for (final cny in [null, 6.0])
+        ProfitSnapshot(
+          time: DateTime.utc(2020, 1, 2),
+          totalProfit: 10,
+          closingRates: {'USD': 1, 'CNY': ?cny},
+          cycleProfits: {'account': 10},
+        ),
+    ];
+    final points = await convertProfitHistory(
+      samples,
+      'CNY',
+      now: DateTime(2026),
+      readDays: () async => [],
+    );
+    expect(points.map((p) => p.totalProfit), [70, 60]);
+    expect(points.first.cycleProfits!['account'], 70);
+    expect(samples.first.closingRates, {'USD': 1});
+  });
+
   test('常规交易时段的今日曲线跨本地午夜仍和卡片使用同一汇率', () async {
     final points = [
       ProfitSnapshot(
