@@ -3,7 +3,7 @@ import '../asset/institution_picker.dart';
 import 'trading_account.dart';
 import '../../utils/date_time_util.dart';
 import '../../services/serde/reliable_profit_store.dart';
-import '../../utils/trading_day_util.dart';
+import '../../services/asset_history.dart';
 import '../common/confirm_delete_dialog.dart';
 import '../common/demo_scope.dart';
 import '../common/portfolio_panes.dart';
@@ -49,6 +49,7 @@ import '../../services/stock_quote_service.dart';
 import '../../services/exchange_rate_service.dart';
 import '../../services/settings_service.dart';
 import '../../services/stock_data_manager.dart';
+import '../../services/sample_write_result.dart';
 import '../../services/stock_name_service.dart';
 import '../../utils/stock_name.dart';
 import '../common/empty_state_widget.dart';
@@ -79,7 +80,11 @@ class StockPortfolioPage extends StatefulWidget {
   final VoidCallback? onFreshValuation;
   final ValueChanged<bool>? onRefreshingChanged;
 
+  @visibleForTesting
+  final DateTime Function()? profitClock;
+
   const StockPortfolioPage({
+    this.profitClock,
     super.key,
     this.corporateActionService,
     this.quoteService,
@@ -289,6 +294,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   bool _loadingCorporate = false;
   Future<void>? _corporateLoad;
   final _corporateConflicts = <String, Set<String>>{};
+  final _verifiedCorporate = <String>{};
   Future<void> _loadCorporateActions(
     List<StockModel> queue, {
     required bool force,
@@ -300,10 +306,19 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         while (queue.isNotEmpty && mounted) {
           final stock = queue.removeLast();
           final result = await _corporateService.fetch(stock, force: force);
-          if (mounted && !result.unavailable) {
+          if (!mounted) return;
+          final key = _security(stock);
+          if (result.unavailable ||
+              result.partial ||
+              result.conflictingIds.isNotEmpty) {
+            _verifiedCorporate.remove(key);
+          } else {
+            _verifiedCorporate.add(key);
+          }
+          if (!result.unavailable) {
             setState(() {
-              _corporateEvents[_security(stock)] = result.events;
-              _corporateConflicts[_security(stock)] = result.conflictingIds;
+              _corporateEvents[key] = result.events;
+              _corporateConflicts[key] = result.conflictingIds;
             });
           }
         }
@@ -486,10 +501,10 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   TodayProfitSeries? _today;
   int _loadGeneration = 0;
   bool _correctingProfit = false;
+  DateTime _profitNow() => widget.profitClock?.call() ?? DateTime.now();
+
   TodayProfitSeries? get _currentSeries =>
-      _today?.day == TradingDayUtil.tradingDayKey(DateTime.now())
-      ? _today
-      : null;
+      _today?.day == localPortfolioDay(_profitNow()) ? _today : null;
 
   // 排序状态
   String _sortColumn = 'holdings'; // 排序字段：name（代码）、holdings（持仓价值）。
@@ -652,7 +667,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     TodayProfitSeries? series;
     if (_demo == null) {
       try {
-        series = await IcloudStorage.loadTodayProfit();
+        series = await IcloudStorage.loadLocalTodayProfit(now: _profitNow());
       } catch (error) {
         // A damaged history must not prevent loading the portfolio.
         if (mounted && generation == _loadGeneration) {
@@ -672,14 +687,16 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       _dividendRecords
         ..clear()
         ..addAll(data.$3);
-      stocks = stocks
-          .map(
-            (s) => StockDataManager.recalculateStock(
-              s,
-              _operationRecords[s.positionKey],
-            ),
-          )
-          .toList();
+      if (_demo != null) {
+        stocks = stocks
+            .map(
+              (s) => StockDataManager.recalculateStock(
+                s,
+                _operationRecords[s.positionKey],
+              ),
+            )
+            .toList();
+      }
     });
     widget.onHeaderChanged?.call();
     if (_backfillAfterLoad) {
@@ -698,13 +715,13 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         baseline == null) {
       return;
     }
-    final reset = point == null;
     final openedGeneration = _loadGeneration;
+    final reset = point == null;
     final title = L10n.t(reset ? 'profitResetToday' : 'profitRemovePoint');
     final confirmed = await ConfirmDeleteDialog.show(
       context,
       title: title,
-      content: point == null
+      content: reset
           ? L10n.t('profitResetTodayHint')
           : "${AppDateTime.timestamp(point.time, seconds: true)}\n${L10n.t('profitRemovePointHint')}",
       icon: reset ? Icons.restart_alt : Icons.delete_outline,
@@ -716,27 +733,25 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       await _refreshInFlight;
       if (!mounted) return;
       final current = _currentSeries;
-      final amount = current?.points.lastOrNull?.totalProfit;
       if (openedGeneration != _loadGeneration ||
           current?.day != series.day ||
-          current?.baseline != baseline ||
-          (reset &&
-              (amount == null ||
-                  !amount.isFinite ||
-                  !_canRecordCorporatePerformance ||
-                  stocks.any((s) => s.hasTradeConflict) ||
-                  !stocks.any((s) => s.shares > 0)))) {
+          current?.baseline != baseline) {
         CenterToast.warning(context, L10n.t('analysisUnavailable'));
         return;
       }
       final generation = ++_loadGeneration;
-      final saved = point == null
-          ? await IcloudStorage.resetTodayProfit(
+      final saved = reset
+          ? await IcloudStorage.clearLocalTodayProfit(
               series.day,
-              amount!,
-              expectedBaseline: baseline,
+              baseline,
+              at: _profitNow(),
             )
-          : await IcloudStorage.removeTodayPoint(point, baseline);
+          : await IcloudStorage.removeTodayPoint(
+              point,
+              baseline,
+              localDay: true,
+              at: _profitNow(),
+            );
       if (!mounted || generation != _loadGeneration) return;
       setState(() => _today = saved);
       CenterToast.success(context, L10n.t('operationCompleted'));
@@ -832,12 +847,18 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   }
 
   /// Returns whether the requested quotes are fresh for this refresh.
-  Future<bool> refreshQuotes({bool publishOverview = true}) async {
+  Future<bool> refreshQuotes({
+    bool publishOverview = true,
+    bool forceQuotes = true,
+  }) async {
     if (_demo != null) {
       await _syncStockData();
       return true;
     }
-    return _refreshAll(forceQuotes: true, publishOverview: publishOverview);
+    return _refreshAll(
+      forceQuotes: forceQuotes,
+      publishOverview: publishOverview,
+    );
   }
 
   Future<void> _manualRefresh() async {
@@ -845,7 +866,9 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     try {
       final complete = await refreshQuotes();
       if (!mounted) return;
-      if (complete) {
+      if (complete &&
+          (_lastProfitWrite.accepted ||
+              !stocks.any((stock) => stock.shares > 0))) {
         CenterToast.success(context, L10n.t('operationCompleted'));
       } else {
         CenterToast.warning(
@@ -962,6 +985,8 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         forceQuotes ||
         (hasListedHoldings &&
             (lastFullRequest == null ||
+                localPortfolioDay(lastFullRequest) !=
+                    localPortfolioDay(startedAt) ||
                 startedAt.difference(lastFullRequest) >=
                     const Duration(minutes: AppConfig.quoteCacheTTLMin)));
     if (fetchFullBatch && hasListedHoldings) _lastFullQuoteRequest = startedAt;
@@ -994,7 +1019,15 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     await _corporateLoad;
     if (!isCurrent() || !identical(stocks, updated)) return false;
     ready = ready && _canRecordCorporatePerformance;
-    if (ready && updated.any((stock) => stock.shares > 0)) {
+    final hasHoldings = updated.any((stock) => stock.shares > 0);
+    final source = ready ? await IcloudStorage.loadStockSnapshot() : null;
+    if (!isCurrent() || !identical(stocks, updated)) return false;
+    if (source != null && source.valuationKey != _valuationIdentity) {
+      ready = false;
+      _lastFullQuoteRequest = null;
+    }
+    final finalClose = source?.hasConfirmedFinalClose(startedAt) ?? false;
+    if (ready && (hasHoldings || finalClose)) {
       const currency = AppConfig.defaultCurrency;
       final summary = StockDataManager.calculateAssetSummary(
         updated,
@@ -1002,7 +1035,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         _dividendRecords,
         currency,
       );
-      await IcloudStorage.recordProfitIfNeeded(
+      _lastProfitWrite = await IcloudStorage.recordProfitIfNeeded(
         summary.totalProfit -
             StockCalculator.performanceAdjustment(
               updated,
@@ -1012,24 +1045,68 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         currency,
         holdingProfit: summary.totalProfit,
         holdingDividends: summary.holdingDividends.total,
+        finalClose: finalClose,
+        stockSource: source,
         startedAt: startedAt,
+        localDay: true,
         isCurrent: () => isCurrent() && identical(stocks, updated),
       );
+      debugPrint('[ProfitHistory] ${_lastProfitWrite.name}');
+    } else {
+      _lastProfitWrite = SampleWriteResult.skippedIncomplete;
     }
     if (!isCurrent()) return false;
-    final series = await IcloudStorage.loadTodayProfit();
-    if (!isCurrent() || !identical(stocks, updated)) return false;
-    setState(() => _today = series);
+    if (!identical(stocks, updated)) return false;
+    if (ready) {
+      _lastFreshValuationStartedAt = startedAt;
+      lastFreshStockSource = source;
+    }
+    try {
+      final series = await IcloudStorage.loadLocalTodayProfit(
+        now: _profitNow(),
+      );
+      if (!isCurrent() || !identical(stocks, updated)) return false;
+      setState(() => _today = series);
+    } catch (error) {
+      debugPrint('[ProfitHistory] read: ${error.runtimeType}');
+    }
     return ready;
+  }
+
+  DateTime? _lastFreshValuationStartedAt;
+  StockSnapshot? lastFreshStockSource;
+  SampleWriteResult _lastProfitWrite = SampleWriteResult.skippedIncomplete;
+  String get _valuationIdentity =>
+      StockSnapshot(stocks, _operationRecords, _dividendRecords).valuationKey;
+  DateTime? get lastFreshValuationStartedAt {
+    final started = _lastFreshValuationStartedAt;
+    final now = DateTime.now();
+    if (started == null ||
+        _quoteRefreshFailed ||
+        !_canRecordCorporatePerformance ||
+        lastFreshStockSource?.valuationKey != _valuationIdentity ||
+        !DateUtils.isSameDay(started, now) ||
+        now.difference(started).isNegative ||
+        now.difference(started) >=
+            const Duration(minutes: AppConfig.quoteCacheTTLMin)) {
+      return null;
+    }
+    return started;
   }
 
   // A quote may switch units before the user confirms the matching split.
   // Keep existing performance history and baseline until units are reconciled.
   bool get _canRecordCorporatePerformance =>
       !_loadingCorporate &&
-      !stocks.any((stock) {
-        final event = _pendingCorporate(stock);
-        return event != null && event.isDue(DateTime.now());
+      stocks.every((stock) {
+        if (stock.isCustom || stock.shares <= 0) return true;
+        final key = _security(stock);
+        return _verifiedCorporate.contains(key) &&
+            !CorporateActionPolicy.pending(
+              stock,
+              _operationRecords[stock.positionKey] ?? [],
+              _corporateEvents[key] ?? [],
+            ).any((event) => event.isDue(DateTime.now()));
       });
 
   Future<void> _recordProfitOnPaused() async {
@@ -1110,7 +1187,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     }
     final series = _currentSeries;
     final baseline = series?.baseline;
-    final amount = series?.points.lastOrNull?.totalProfit;
+    final amount = series?.latest?.totalProfit;
     if (baseline == null || amount == null) return 0;
     return CurrencyUtil.convertCurrency(
       amount - baseline,
@@ -1175,6 +1252,31 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     }
     unawaited(showProPage(context, reason: ProReason.customStock));
     return false;
+  }
+
+  Future<void> _recordConfirmedClose(StockSnapshot snapshot) async {
+    final startedAt = DateTime.now();
+    if (_demo != null || !snapshot.hasConfirmedFinalClose(startedAt)) return;
+    final result = await IcloudStorage.recordProfitIfNeeded(
+      0,
+      AppConfig.defaultCurrency,
+      holdingProfit: 0,
+      holdingDividends: 0,
+      finalClose: true,
+      stockSource: snapshot,
+      startedAt: startedAt,
+      localDay: true,
+      isCurrent: () => mounted && identical(_storageBase, snapshot),
+    );
+    if (!result.accepted || !mounted) return;
+    try {
+      final today = await IcloudStorage.loadLocalTodayProfit(now: _profitNow());
+      if (mounted && identical(_storageBase, snapshot)) {
+        setState(() => _today = today);
+      }
+    } catch (error) {
+      debugPrint('[ProfitHistory] close read: ${error.runtimeType}');
+    }
   }
 
   /// 先保存候选状态，再发布到界面；失败由调用表单显示，不能提前报成功。
@@ -1279,6 +1381,10 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     );
     if (!mounted) return;
     Navigator.pop(context);
+    final committed = _storageBase;
+    if (isClosed && committed != null) {
+      unawaited(_recordConfirmedClose(committed));
+    }
     CenterToast.saved(
       context,
       message: L10n.t(switch (record?.action) {
@@ -1964,18 +2070,23 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                             const (
                               day: '',
                               baseline: null,
+                              latest: null,
                               points: <ProfitSnapshot>[],
                             ),
                   onResetToday:
                       _demo == null &&
-                          _currentSeries?.baseline != null &&
-                          stocks.any((s) => s.shares > 0)
+                          (_currentSeries?.baseline != null &&
+                              (_currentSeries?.points.isNotEmpty ?? false))
                       ? () => _correctToday()
                       : null,
                   onRemovePoint: _demo == null
                       ? (point) => _correctToday(point: point)
                       : null,
                   todayProfit: todayProfit,
+                  todayProfitAvailable:
+                      _demo != null ||
+                      (_currentSeries?.baseline != null &&
+                          _currentSeries?.latest != null),
                   todayProfitPercent: todayProfitPercent,
                   holdingDividends: summary.holdingDividends,
                   totalSellAmount: summary.totalSellAmount,

@@ -6,9 +6,11 @@ import 'package:decimal/decimal.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import '../../config/app_config.dart';
 import '../../models/crypto/crypto_models.dart';
-import 'exchange_client.dart';
+import '../../utils/trading_day_util.dart';
 import '../pro_service.dart';
+import 'exchange_client.dart';
 
 abstract interface class CryptoPersistence {
   Future<String?> readConnections();
@@ -70,11 +72,49 @@ class CryptoStore extends ChangeNotifier {
   final Map<String, CryptoSyncException> _errors = {};
   List<ExchangeConnection> get connections => List.unmodifiable(_connections);
   Map<String, CryptoSyncException> get errors => Map.unmodifiable(_errors);
+
+  /// A portfolio snapshot stores the scope digest, never the connection details.
+  static final emptyValuationCoverage = sha256
+      .convert(utf8.encode('[]'))
+      .toString();
+
+  String get valuationCoverage {
+    final accounts =
+        _connections
+            .map(
+              (account) => jsonEncode([
+                account.exchange.name,
+                account.region,
+                account.accountId,
+              ]),
+            )
+            .toList()
+          ..sort();
+    return sha256.convert(utf8.encode(jsonEncode(accounts))).toString();
+  }
+
   CryptoSyncException? storageError;
   bool initialized = false;
   bool syncing = false;
   Future<void>? _initializing;
   Future<bool>? _refreshing;
+  DateTime? _lastCompleteRefresh;
+
+  bool get isRefreshDue {
+    final last = _lastCompleteRefresh;
+    if (last == null || !initialized || incomplete) return true;
+    final current = now().toLocal();
+    final previous = last.toLocal();
+    final age = current.difference(previous);
+    return age.isNegative ||
+        age >= const Duration(minutes: AppConfig.quoteCacheTTLMin) ||
+        current.year != previous.year ||
+        current.month != previous.month ||
+        current.day != previous.day ||
+        TradingDayUtil.tradingDayKey(current) !=
+            TradingDayUtil.tradingDayKey(previous);
+  }
+
   Future<void> _writes = Future.value();
 
   CryptoSnapshot? snapshot(String id) {
@@ -323,6 +363,7 @@ class CryptoStore extends ChangeNotifier {
       _storedConnections = [..._storedConnections, tested.connection];
       _connectionAliases[tested.connection.id] = [tested.connection.id];
       _acceptSnapshot(tested.connection.id, tested.snapshot);
+      _lastCompleteRefresh = null;
       notifyListeners();
     });
   }
@@ -342,6 +383,7 @@ class CryptoStore extends ChangeNotifier {
     _snapshots.removeWhere((key, _) => ids.contains(key));
     _valuationSnapshots.removeWhere((key, _) => ids.contains(key));
     _errors.removeWhere((key, _) => ids.contains(key));
+    _lastCompleteRefresh = null;
     notifyListeners();
   });
 
@@ -351,11 +393,19 @@ class CryptoStore extends ChangeNotifier {
     return task;
   }
 
-  Future<bool> refresh() {
-    if (_refreshing != null) return _refreshing!;
-    final future = _refresh();
-    _refreshing = future;
-    return future.whenComplete(() => _refreshing = null);
+  Future<bool> refresh({bool force = true}) {
+    if (!canAccess()) return Future.value(false);
+    if (_refreshing case final running?) return running;
+    if (!force && !isRefreshDue) return Future.value(true);
+    final startedAt = now();
+    _lastCompleteRefresh = null;
+    final future = _refresh()
+        .then((complete) {
+          if (complete) _lastCompleteRefresh = startedAt;
+          return complete;
+        })
+        .whenComplete(() => _refreshing = null);
+    return _refreshing = future;
   }
 
   Future<bool> _refresh() async {

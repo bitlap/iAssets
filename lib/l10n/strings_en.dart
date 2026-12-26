@@ -311,7 +311,8 @@ const Map<String, String> stringsEn = {
   // 股票顶部汇总卡片文案
   'assetTotalAssets': 'Total Assets',
   'assetTodayProfit': "Today's P&L",
-  'assetTodayProfitHelp': "Today’s P&L is holding P&L excluding cumulative position-adjustment differences, minus the trading-day baseline at 9:00 AM Eastern Time. The baseline uses the same calculation and follows U.S. daylight saving time.",
+  'assetTodayProfitHelp':
+      "Excludes cumulative accounting differences from position adjustments.",
   'assetTotalCost': 'Market Value',
   "profitWithDividends": "With dividends",
   "profitWithoutDividends": "Without dividends",
@@ -474,7 +475,7 @@ const Map<String, String> stringsEn = {
   'recordsEmptyDivHint':
       'Open a stock card and choose {action} to add a dividend',
   "profitResetToday": "Reset today’s chart",
-  "profitResetTodayHint": "Clear today’s points and start today’s P&L at zero using the current value. Past days and trades stay intact. This change applies to synced devices.",
+  "profitResetTodayHint": "Clear today’s chart points and keep complete valuations for tomorrow’s comparison. This change syncs across devices.",
   "profitSelectPointHint":
       "Tap or drag on the chart to select a point to delete",
   "profitRemovePoint": "Delete selected point",
@@ -514,6 +515,7 @@ const Map<String, String> stringsEn = {
   // 收益曲线
   'profitExpand': 'Expand',
   'profitCollapse': 'Collapse',
+  'profitCloseBackfilled': 'Reconstructed at close',
   'profitChartTitle': 'Profit Curve',
   'profitRangeToday': 'Today',
   'profitRange7d': '7D',
@@ -737,7 +739,7 @@ const Map<String, String> stringsEn = {
   "cryptoNoTime": "Not synced yet",
   "cryptoUpdated": "Updated {time}",
   "cryptoIncomplete": "Incomplete valuation",
-  "cryptoRefreshHint": "Refreshes every 5 minutes while the app is in the foreground. Pull down to refresh immediately. Asset data is kept only for the current session and is not saved to this device.",
+  "cryptoRefreshHint": "Refreshes every {minutes} minutes while the app is in the foreground. Pull down to refresh immediately. Asset data is kept only for the current session and is not saved to this device.",
   "cryptoUnknown": "Not valued",
   "cryptoAvailable": "Available balance",
   "cryptoFrozen": "Locked balance",
@@ -1012,10 +1014,12 @@ const Map<String, String> stringsEn = {
 
   // 收入日历与股票分析。
   "dashboardHeat": "Holdings heatmap",
-  "dashboardDailyHelp": "The day starts at midnight in your device’s local time zone. Compared with yesterday’s last complete valuation. Includes money moved in or out and exchange rate changes. The stock P&L day starts at 9:00 a.m. U.S. Eastern time.",
+  "dailyComparisonTimeHelp": "Uses your device’s local date, with each day starting at midnight. The baseline is yesterday’s last complete sample. The change is shown once a complete sample from yesterday is available.",
+  "dashboardDailyHelp": "Includes money moved in or out and changes in exchange rates. The total assets chart keeps the last complete valuation for each day.",
   "dashboardDaily": "Daily change",
   "dashboardDailyPercent": "Change %",
   "dashboardDailyFx": "FX impact",
+  "profitChartSourceHelp": "New daily points are calculated independently from each market’s closing prices. Existing history is preserved.",
   "profitChartRateHelp": "The P&L chart uses each day’s recorded exchange rate. For today or when a historical rate is missing, it uses the latest available rate.",
   "profitTrendHint": "Trend available after two data points",
   "dashboardHistory": "Trend available after two days of data",

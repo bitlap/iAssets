@@ -890,7 +890,7 @@ void main() {
           expect(find.text(L10n.t('cryptoScope')), findsNothing);
           expect(find.text(L10n.t('cryptoIncomplete')), findsNothing);
           expect(find.text(L10n.t('cryptoNotes')), findsNothing);
-          expect(find.text(L10n.t('cryptoRefreshHint')), findsNothing);
+          expect(find.text(cryptoRefreshHint()), findsNothing);
 
           expect(find.text(r'$1,050.00'), findsAtLeastNWidgets(1));
           expect(tester.takeException(), isNull);
@@ -1363,6 +1363,9 @@ void main() {
           findsNothing,
         );
         expect(find.text(L10n.t('cryptoScope')), findsOneWidget);
+        final refreshHint = cryptoRefreshHint();
+        expect(refreshHint, contains(AppConfig.quoteCacheTTLMin.toString()));
+        expect(find.text(refreshHint), findsOneWidget);
         expect(find.text(L10n.t('cryptoNotes')), findsOneWidget);
         final fields = find.byType(TextFormField);
         await tester.enterText(fields.at(0), 'My account');

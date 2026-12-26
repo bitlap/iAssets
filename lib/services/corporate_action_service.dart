@@ -28,6 +28,8 @@ class CorporateActionResult {
 
 /// Public, unauthenticated sources; no inferred events from price jumps.
 /// Yahoo supplies historical events; Nasdaq's calendar can supply upcoming US events.
+enum CorporatePerformanceStatus { ready, unavailable, needsReview }
+
 class CorporateActionService {
   final http.Client _client;
   final DateTime Function() _clock;
@@ -114,25 +116,32 @@ class CorporateActionService {
     List<StockModel> stocks,
     Map<String, List<OperationRecord>> records, {
     Duration budget = const Duration(seconds: 20),
+  }) async =>
+      await performanceStatus(stocks, records, budget: budget) ==
+      CorporatePerformanceStatus.ready;
+
+  Future<CorporatePerformanceStatus> performanceStatus(
+    List<StockModel> stocks,
+    Map<String, List<OperationRecord>> records, {
+    Duration budget = const Duration(seconds: 20),
   }) async {
     final queue = StockModel.actionGroups(stocks).toList();
-    var safe = true;
+    var needsReview = false;
+    var unavailable = false;
     Future<void> worker() async {
-      while (queue.isNotEmpty && safe) {
+      while (queue.isNotEmpty && !needsReview && !unavailable) {
         final positions = queue.removeLast();
         final result = await fetch(positions.first);
-        if (result.unavailable ||
-            result.partial ||
+        unavailable |= result.unavailable || result.partial;
+        needsReview |=
             result.conflictingIds.isNotEmpty ||
             positions.any(
               (stock) => CorporateActionPolicy.pending(
                 stock,
                 records[stock.positionKey] ?? [],
                 result.events,
-              ).any((e) => e.isDue(_clock())),
-            )) {
-          safe = false;
-        }
+              ).any((event) => event.isDue(_clock())),
+            );
       }
     }
 
@@ -141,10 +150,13 @@ class CorporateActionService {
         .timeout(
           budget,
           onTimeout: () {
-            safe = false;
+            unavailable = true;
           },
         );
-    return safe;
+    if (needsReview) return CorporatePerformanceStatus.needsReview;
+    return unavailable
+        ? CorporatePerformanceStatus.unavailable
+        : CorporatePerformanceStatus.ready;
   }
 
   Future<CorporateActionResult> _fetch(StockModel stock) async {

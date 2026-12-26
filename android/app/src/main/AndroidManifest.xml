@@ -11,6 +11,9 @@
         android:usesCleartextTraffic="false"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
+        <meta-data
+            android:name="org.bitlap.assets.internal_pro"
+            android:value="${iassetsInternalPro}" />
         <activity
             android:name=".MainActivity"
             android:exported="true"

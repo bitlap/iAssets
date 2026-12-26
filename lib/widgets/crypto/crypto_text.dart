@@ -1,6 +1,11 @@
+import '../../config/app_config.dart';
 import '../../l10n/l10n.dart';
-import '../common/app_ui.dart';
 import '../../models/crypto/crypto_models.dart';
+import '../common/app_ui.dart';
+
+String cryptoRefreshHint() =>
+    L10n.t('cryptoRefreshHint')
+        .replaceAll('{minutes}', AppConfig.quoteCacheTTLMin.toString());
 
 String cryptoExchangeName(CryptoExchange exchange) => switch (exchange) {
   CryptoExchange.binance => 'Binance',

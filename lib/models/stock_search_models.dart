@@ -1,5 +1,6 @@
 import '../utils/market_util.dart';
 import '../utils/stock_name.dart';
+import '../utils/trading_day_util.dart';
 
 /// 股票搜索结果模型
 class StockSearchResult {
@@ -28,6 +29,9 @@ class StockQuote {
   final double changePercent;
   final String market;
   final String? logoUrl;
+  final DateTime? marketTime;
+  final ({DateTime start, DateTime end})? regularSession;
+  final bool fromProvider;
 
   StockQuote({
     required this.code,
@@ -36,6 +40,80 @@ class StockQuote {
     required this.changePercent,
     required this.market,
     this.logoUrl,
+    this.marketTime,
+    this.regularSession,
+    this.fromProvider = false,
     String? currency,
   }) : currency = currency ?? MarketUtil.currencyForMarket(market);
+
+  static DateTime? epochTime(Object? value) {
+    final seconds = num.tryParse(value.toString());
+    if (seconds == null ||
+        !seconds.isFinite ||
+        seconds < 946684800 ||
+        seconds >= 4102444800) {
+      return null;
+    }
+    return DateTime.fromMillisecondsSinceEpoch(
+      seconds.toInt() * 1000,
+      isUtc: true,
+    );
+  }
+
+  static DateTime? tencentTime(String value, String prefix) {
+    final digits = value.replaceAll(RegExp(r'[-/: ]'), '');
+    if (!RegExp(r'^\d{14}$').hasMatch(digits)) return null;
+    final date = DateTime.tryParse(
+      '${digits.substring(0, 8)}T${digits.substring(8)}Z',
+    );
+    if (date == null ||
+        date
+                .toIso8601String()
+                .replaceAll(RegExp(r'[-:T]'), '')
+                .substring(0, 14) !=
+            digits) {
+      return null;
+    }
+    if (prefix == 'us') {
+      final standard = date.add(const Duration(hours: 5));
+      return TradingDayUtil.isEasternDST(standard)
+          ? standard.subtract(const Duration(hours: 1))
+          : standard;
+    }
+    return date.subtract(const Duration(hours: 8));
+  }
+
+  bool canSampleAt(DateTime now) {
+    final time = marketTime;
+    if (time == null) return !fromProvider;
+    final age = now.difference(time);
+    if (age < const Duration(minutes: -2) || age > const Duration(days: 10)) {
+      return false;
+    }
+
+    final session = regularSession;
+    final trading =
+        session == null ||
+            now.difference(session.end) >= const Duration(hours: 18)
+        ? _normallyTrading(now)
+        : !now.isBefore(session.start.add(const Duration(minutes: 15))) &&
+              now.isBefore(session.end);
+    return !trading || age <= const Duration(minutes: 45);
+  }
+
+  bool _normallyTrading(DateTime time) {
+    final us = MarketUtil.isUSMarket(market);
+    final hk =
+        market == MarketUtil.exchangeHK || market == MarketUtil.searchMarketHK;
+    final cn = MarketUtil.isChineseMarket(market);
+    if (!us && !hk && !cn) return false;
+    final local = us
+        ? TradingDayUtil.toEastern(time)
+        : time.toUtc().add(const Duration(hours: 8));
+    if (local.weekday > DateTime.friday) return false;
+    final minute = local.hour * 60 + local.minute;
+    if (us) return minute >= 9 * 60 + 45 && minute < 16 * 60;
+    return (minute >= 9 * 60 + 45 && minute < (hk ? 12 * 60 : 11 * 60 + 30)) ||
+        (minute >= 13 * 60 + 15 && minute < (hk ? 16 : 15) * 60);
+  }
 }

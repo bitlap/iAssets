@@ -20,7 +20,7 @@ App Store 搜索与转化文案见 [ASO 维护说明](app-store-optimization.md)
 
 交易记录的 `stockDetailMinPrice` 和 `stockDetailMaxPrice` 按产品约定为「最低交易价」「最高交易价」。[IBKR Status Columns](https://www.ibkrguides.com/traderworkstation/status-columns.htm) 将 Trade Price 定义为订单或其部分实际成交的价格。[IBKR 交易报表](https://ibkrguides.com/reportingreference/reportguide/tradesfq.htm) 分列买卖方向、价格、数量和佣金。这里对同一持仓买入和卖出记录的 `OperationRecord.amount` 取极值，不计手续费或持仓校正。英文为 Lowest Trade Price 和 Highest Trade Price，繁中为「最低交易價」和「最高交易價」。其余界面语言对照本地成交价字段 `editPriceHint` 翻译，未逐语种经过母语审校。
 
-2026-12-22 分析总览新增 `dashboardHeat`（持仓热力图）与 `dashboardDaily`（今日涨跌）。[Charles Schwab 的 Heat Map 说明](https://www.schwab.com/learn/story/using-thinkorswim-to-spot-sector-strength) 用颜色表示单只股票的当日价格变化，并列出每日涨跌百分比。热力图的 Daily change 对应 `StockModel.changePercent`。总览同名卡片按 `PortfolioDay.dailyChange` 比较本地相邻两日的资产余额，`dashboardDailyHelp` 说明其中包含资金进出与汇率变化。股票页的今日盈亏按交易日基线计算，`profitChartRateHelp` 说明历史汇率缺失时的折算方式。参见[计算口径](financial-terms.md)。面积按用户持仓市值计算，红绿方向沿用用户设置。各语言对照本地 `dataSourceDescTencent` 和 `analysisHoldings`，保留原有行情术语。其他语言尚未逐一经过母语审校。
+2026-12-22 分析总览新增 `dashboardHeat`（持仓热力图）与 `dashboardDaily`（今日涨跌）。[Charles Schwab 的 Heat Map 说明](https://www.schwab.com/learn/story/using-thinkorswim-to-spot-sector-strength) 用颜色表示单只股票的当日价格变化，并列出每日涨跌百分比。热力图的 Daily change 对应 `StockModel.changePercent`。总览同名卡片按 `PortfolioDay.dailyChange` 比较本地相邻两日的资产余额，`dashboardDailyHelp` 说明其中包含资金进出与汇率变化。`dailyComparisonTimeHelp` 统一说明今日涨跌、今日盈亏和股票盈亏曲线的本地午夜换日及昨日完整采样基准。`profitChartRateHelp` 说明曲线的汇率换算方式。参见[计算口径](financial-terms.md)。面积按用户持仓市值计算，红绿方向沿用用户设置。各语言对照本地 `dataSourceDescTencent` 和 `analysisHoldings`，保留原有行情术语。其他语言尚未逐一经过母语审校。
 
 股票卡片的更多菜单现在使用 `opChangeAssignedAccount`，简中按产品指定为「更换账户」，英文为 Change account。该按钮选择持仓归属，交易记录继续使用原有的「修改证券账户」说明。
 

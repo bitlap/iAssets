@@ -347,12 +347,25 @@ class ProfitSnapshot {
   // for older clients. Legacy samples have no holding breakdown.
   final double? holdingProfit;
   final double? holdingDividends;
+  final bool finalClose;
+  final Map<String, double>? closingRates;
+  final bool regularSessionSample;
+  final bool localDaySample;
+  final bool chartHidden;
+
+  bool get verifiedIntraday => regularSessionSample || localDaySample;
+  bool get closeBackfilled => closingRates != null;
 
   ProfitSnapshot({
     required this.time,
     required this.totalProfit,
     this.holdingProfit,
     this.holdingDividends,
+    this.finalClose = false,
+    this.closingRates,
+    this.regularSessionSample = false,
+    this.localDaySample = false,
+    this.chartHidden = false,
   });
 
   double holdingAmount(bool includeDividends) {
@@ -368,6 +381,11 @@ class ProfitSnapshot {
     'totalProfit': totalProfit,
     if (holdingProfit != null) 'holdingProfit': holdingProfit,
     if (holdingDividends != null) 'holdingDividends': holdingDividends,
+    if (finalClose) 'finalClose': true,
+    if (closingRates != null) 'closingRates': closingRates,
+    if (regularSessionSample) 'regularSessionSample': true,
+    if (localDaySample) 'localDaySample': true,
+    if (chartHidden) 'chartHidden': true,
   };
 
   factory ProfitSnapshot.fromJson(Map<String, dynamic> json) => ProfitSnapshot(
@@ -375,5 +393,15 @@ class ProfitSnapshot {
     totalProfit: (json['totalProfit'] as num).toDouble(),
     holdingProfit: (json['holdingProfit'] as num?)?.toDouble(),
     holdingDividends: (json['holdingDividends'] as num?)?.toDouble(),
+    finalClose: json['finalClose'] == true,
+    regularSessionSample: json['regularSessionSample'] == true,
+    localDaySample: json['localDaySample'] == true,
+    chartHidden: json['chartHidden'] == true,
+    closingRates: json['closingRates'] == null
+        ? null
+        : Map.unmodifiable({
+            for (final e in (json['closingRates'] as Map).entries)
+              e.key as String: (e.value as num).toDouble(),
+          }),
   );
 }

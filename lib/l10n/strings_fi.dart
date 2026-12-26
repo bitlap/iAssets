@@ -303,7 +303,8 @@ const Map<String, String> stringsFi = {
   "dataSourceAuthorTencent": "Tencent",
   "assetTotalAssets": "Omaisuus yhteensä",
   "assetTodayProfit": "Päivän voitto/tappio",
-  "assetTodayProfitHelp": "Päivän tulos on omistettujen osakkeiden tulos ilman omistusten korjauksista kertyneitä kirjanpidollisia eroja, vähennettynä kaupankäyntipäivän vertailuarvolla kello 9 Yhdysvaltain itäistä aikaa. Vertailuarvo lasketaan samalla tavalla ja noudattaa Yhdysvaltain kesäaikaa.",
+  "assetTodayProfitHelp":
+      "Omistuskorjausten kertyneet kirjanpidolliset erot jätetään pois.",
   "assetTotalCost": "Markkina-arvo",
   "profitWithDividends": "Osingot mukana",
   "profitWithoutDividends": "Ilman osinkoja",
@@ -449,7 +450,7 @@ const Map<String, String> stringsFi = {
   "recordsEmptyDivHint":
       "Avaa osakekortti ja lisää osinko valitsemalla {action}",
   "profitResetToday": "Nollaa tämän päivän kaavio",
-  "profitResetTodayHint": "Poista päivän pisteet ja aloita päivän tuloksen laskenta nollasta nykyisen arvon perusteella. Aiemmat päivät ja kaupat säilyvät. Muutos synkronoidaan.",
+  "profitResetTodayHint": "Poista päivän kuvaajapisteet ja säilytä täydet arvostukset huomista vertailua varten. Muutos synkronoidaan.",
   "profitSelectPointHint":
       "Valitse poistettava piste napauttamalla tai vetämällä kaaviota",
   "profitRemovePoint": "Poista valittu piste",
@@ -486,6 +487,7 @@ const Map<String, String> stringsFi = {
   "resultAddStockSuccess": "Lisätty",
   "profitExpand": "Laajenna",
   "profitCollapse": "Kutista",
+  "profitCloseBackfilled": "Laskettu päätöskurssista",
   "profitChartTitle": "Sijoitusten tuottokaavio",
   "profitRangeToday": "Tänään",
   "profitRange7d": "7D",
@@ -696,7 +698,7 @@ const Map<String, String> stringsFi = {
   "cryptoNoTime": "Ei vielä synkronoitu",
   "cryptoUpdated": "Päivitetty {time}",
   "cryptoIncomplete": "Epätäydellinen arvostus",
-  "cryptoRefreshHint": "Päivittyy 5 minuutin välein, kun sovellus on etualalla. Vedä alas päivittääksesi välittömästi. Omaisuustiedot säilytetään vain nykyisen istunnon ajalta, eikä niitä tallenneta tälle laitteelle.",
+  "cryptoRefreshHint": "Päivittyy {minutes} minuutin välein, kun sovellus on etualalla. Vedä alas päivittääksesi välittömästi. Omaisuustiedot säilytetään vain nykyisen istunnon ajalta, eikä niitä tallenneta tälle laitteelle.",
   "cryptoUnknown": "Ei arvostettu",
   "cryptoAvailable": "Käytettävissä oleva saldo",
   "cryptoFrozen": "Lukittu saldo",
@@ -970,10 +972,12 @@ const Map<String, String> stringsFi = {
 
   // 收入日历与股票分析。
   "dashboardHeat": "Omistusten lämpökartta",
-  "dashboardDailyHelp": "Vuorokausi alkaa keskiyöllä laitteen paikallisessa ajassa. Muutos eilisestä viimeisestä täydestä arvostuksesta sisältää tulevat ja lähtevät rahavirrat sekä valuuttakurssien muutokset. Osakkeiden voitto- ja tappiolaskennassa vuorokausi alkaa klo 9 Yhdysvaltain itärannikon aikaa.",
+  "dailyComparisonTimeHelp": "Vuorokausi vaihtuu keskiyöllä laitteen paikallisen päivämäärän mukaan. Vertailukohtana on eilisen viimeinen kattava näyte. Muutos näkyy, kun eiliseltä on saatavilla kattava näyte.",
+  "dashboardDailyHelp": "Sisältää saapuvat ja lähtevät rahavirrat sekä valuuttakurssien muutokset. Kokonaisvarallisuuden kuvaaja säilyttää kunkin päivän viimeisen kattavan arvostuksen.",
   "dashboardDaily": "Päivämuutos",
   "dashboardDailyPercent": "Muutos %",
   "dashboardDailyFx": "Valuuttakurssivaikutus",
+  "profitChartSourceHelp": "Uudet päiväarvot lasketaan erikseen kunkin markkinan päätöskursseista. Aiempi historia säilyy.",
   "profitChartRateHelp": "Voitto- ja tappiokaavio käyttää kullekin päivälle tallennettua valuuttakurssia. Tälle päivälle ja puuttuvien kurssien tilalle käytetään viimeisintä saatavilla olevaa kurssia.",
   "profitTrendHint": "Trendi näkyy kahden mittauksen jälkeen",
   "dashboardHistory": "Trendi näkyy kahden päivän tietojen jälkeen",

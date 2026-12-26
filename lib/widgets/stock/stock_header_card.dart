@@ -39,6 +39,7 @@ class StockHeaderCard extends StatefulWidget {
   final VoidCallback? onResetToday;
   final ValueChanged<ProfitSnapshot>? onRemovePoint;
   final double todayProfit;
+  final bool todayProfitAvailable;
   final double todayProfitPercent;
   final HoldingDividends holdingDividends;
   final double totalSellAmount;
@@ -61,6 +62,7 @@ class StockHeaderCard extends StatefulWidget {
     this.onResetToday,
     this.onRemovePoint,
     required this.todayProfit,
+    this.todayProfitAvailable = true,
     required this.todayProfitPercent,
     this.holdingDividends = const HoldingDividends(),
     required this.totalSellAmount,
@@ -118,7 +120,7 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
                   onRemovePoint: widget.onRemovePoint,
                   totalProfit: widget.totalProfit,
                   includeDividends: _includeDividends,
-                  currentHoldingProfit: _profit.amount(_includeDividends),
+                  // Actual portfolios use the last stored, verified point.
                   targetCurrency: widget.selectedCurrency,
                 ),
         ),
@@ -171,8 +173,12 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
               label: StockConfig.assetTodayProfit,
               icon: Icons.today,
               color: ProfitUtil.colorOf(widget.todayProfit),
-              amount: ProfitUtil.amount(widget.todayProfit),
-              percent: ProfitUtil.percent(widget.todayProfitPercent),
+              amount: widget.todayProfitAvailable
+                  ? ProfitUtil.amount(widget.todayProfit)
+                  : '—',
+              percent: widget.todayProfitAvailable
+                  ? ProfitUtil.percent(widget.todayProfitPercent)
+                  : '—',
               help: StockConfig.assetTodayProfitHelp,
               onTap: _showTodayProfitHelpDialog,
             ),

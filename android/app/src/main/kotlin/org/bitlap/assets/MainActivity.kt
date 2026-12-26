@@ -22,13 +22,6 @@ class MainActivity : FlutterFragmentActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         val messenger = flutterEngine.dartExecutor.binaryMessenger
-        MethodChannel(messenger, "org.bitlap.assets/build-channel").setMethodCallHandler { call, result ->
-            if (call.method == "internalPro") {
-                result.success(BuildConfig.FLAVOR == "internal" && packageName == "org.bitlap.assets.internal")
-            } else result.notImplemented()
-        }
-        val integrity = PlayIntegrityBridge(this)
-        MethodChannel(messenger, "org.bitlap.assets/play-integrity").setMethodCallHandler(integrity::handle)
         reminders = DepositReminderBridge(this)
         MethodChannel(messenger, "org.bitlap.assets/deposit-reminders").setMethodCallHandler { call, result ->
             reminders!!.handle(call, result)
@@ -72,27 +65,6 @@ class MainActivity : FlutterFragmentActivity() {
                     }
                 }
                 else -> result.notImplemented()
-            }
-        }
-        val credentials = SecureCredentialStore(this)
-        MethodChannel(messenger, "org.bitlap.assets/crypto-storage").setMethodCallHandler { call, result ->
-            try {
-                when (call.method) {
-                    "readConnections" -> result.success(credentials.read())
-                    "saveConnection" -> {
-                        credentials.save(requireNotNull(call.argument<String>("id")), requireNotNull(call.argument<String>("value")))
-                        result.success(null)
-                    }
-                    "removeConnections" -> {
-                        credentials.remove((call.arguments as List<*>).map { it as String })
-                        result.success(null)
-                    }
-                    "clearLegacyCache" -> result.success(null)
-                    else -> result.notImplemented()
-                }
-            } catch (_: Exception) {
-                // 日志和界面不得暴露凭证或原始异常。
-                result.error("secure_storage", null, null)
             }
         }
         navigation = MethodChannel(messenger, "org.bitlap.assets/widget-navigation").also { channel ->

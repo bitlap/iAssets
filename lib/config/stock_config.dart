@@ -12,7 +12,9 @@ class StockConfig {
   // 股票顶部汇总卡片文案
   static String get assetTotalAssets => L10n.t('assetTotalAssets');
   static String get assetTodayProfit => L10n.t('assetTodayProfit');
-  static String get assetTodayProfitHelp => _profitHelp('assetTodayProfitHelp');
+  static String get assetTodayProfitHelp =>
+      "${L10n.dailyComparisonHelp('assetTodayProfitHelp')}\n\n"
+      "${L10n.t('profitChartRateHelp')}";
   static String get assetTotalCost => L10n.t('assetTotalCost');
   static String get assetTotalProfit => L10n.t('assetTotalProfit');
   static String get assetTotalDividends => L10n.t('assetTotalDividends');

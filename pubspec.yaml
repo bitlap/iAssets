@@ -49,6 +49,8 @@ dependencies:
   google_sign_in_platform_interface: ^3.1.0
   in_app_purchase_android: ^0.5.5
   in_app_purchase_platform_interface: ^1.4.1
+  iassets_valuation_bridge:
+    path: android/valuation_bridge
 
 dev_dependencies:
   integration_test:

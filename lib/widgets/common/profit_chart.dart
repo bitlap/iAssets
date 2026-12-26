@@ -8,6 +8,7 @@ import '../../services/profit_history_fx.dart';
 import '../../services/serde/reliable_profit_store.dart';
 import 'demo_scope.dart';
 import '../../utils/date_time_util.dart';
+import '../../services/asset_history.dart';
 import '../../l10n/l10n.dart';
 
 import 'dart:ui' as ui;
@@ -16,11 +17,11 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
 import 'app_menu_layout.dart';
+import 'dialog_utils.dart';
 import '../../config/app_config.dart';
 import '../../services/stock_data_manager.dart';
 import '../../models/stock_model.dart';
 import '../../utils/currency_util.dart';
-import '../../utils/trading_day_util.dart';
 import '../../utils/profit_util.dart';
 import 'app_ui.dart';
 
@@ -34,7 +35,6 @@ class ProfitChartWidget extends StatefulWidget {
   final VoidCallback? onResetToday;
   final ValueChanged<ProfitSnapshot>? onRemovePoint;
   final double totalProfit;
-  final double? currentHoldingProfit;
   final bool includeDividends;
   final String targetCurrency;
 
@@ -45,7 +45,6 @@ class ProfitChartWidget extends StatefulWidget {
     this.onResetToday,
     this.onRemovePoint,
     required this.totalProfit,
-    this.currentHoldingProfit,
     this.includeDividends = false,
     required this.targetCurrency,
   });
@@ -54,7 +53,8 @@ class ProfitChartWidget extends StatefulWidget {
   State<ProfitChartWidget> createState() => _ProfitChartWidgetState();
 }
 
-class _ProfitChartWidgetState extends State<ProfitChartWidget> {
+class _ProfitChartWidgetState extends State<ProfitChartWidget>
+    with WidgetsBindingObserver {
   late final _demo = DemoScope.read(context);
   bool _isExpanded = false;
   ChartPeriod _selectedRange = ChartPeriod.today;
@@ -72,11 +72,26 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
   void initState() {
     super.initState();
     _loadSnapshots();
+    WidgetsBinding.instance.addObserver(this);
+    IcloudStorage.closeBackfillRevision.addListener(_backfillChanged);
+    IcloudStorage.dataRevision.addListener(_backfillChanged);
+  }
+
+  void _backfillChanged() {
+    if (_demo == null && _isExpanded) _loadSnapshots();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _backfillChanged();
   }
 
   @override
   void dispose() {
     _selectionHintTimer?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
+    IcloudStorage.closeBackfillRevision.removeListener(_backfillChanged);
+    IcloudStorage.dataRevision.removeListener(_backfillChanged);
     super.dispose();
   }
 
@@ -105,48 +120,55 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
   void didUpdateWidget(covariant ProfitChartWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (_selectedRange != ChartPeriod.today &&
-        (widget.includeDividends != oldWidget.includeDividends ||
-            widget.currentHoldingProfit != oldWidget.currentHoldingProfit)) {
+        (widget.includeDividends != oldWidget.includeDividends)) {
       _selectedIndex = null;
       _applyRange();
     }
     if (widget.todaySeries != oldWidget.todaySeries ||
         widget.totalProfit != oldWidget.totalProfit ||
         widget.targetCurrency != oldWidget.targetCurrency) {
-      _selectedIndex = null;
-      _clearSelectionHint();
+      if (_selectedRange == ChartPeriod.today ||
+          widget.targetCurrency != oldWidget.targetCurrency) {
+        _selectedIndex = null;
+        _clearSelectionHint();
+      }
       if (widget.targetCurrency != oldWidget.targetCurrency) {
         _intradaySnapshots = [];
         _dailySnapshots = [];
         _snapshots = [];
       }
-      _loadSnapshots();
+      _loadSnapshots(
+        reloadDaily: widget.targetCurrency != oldWidget.targetCurrency,
+      );
     }
   }
 
-  Future<void> _loadSnapshots() async {
+  Future<void> _loadSnapshots({bool reloadDaily = true}) async {
     final generation = ++_generation;
     _intradayLoading = true;
     _intradayFailed = false;
-    if (_isExpanded) {
+    final readDaily = _isExpanded && (reloadDaily || _dailyLoading);
+    if (readDaily) {
       _dailyLoading = true;
       _dailyFailed = false;
     }
-    try {
-      await _readSnapshots(generation);
-    } catch (_) {
-      if (!mounted || generation != _generation) return;
-      setState(() {
-        if (_intradayLoading) {
+    await Future.wait([
+      _readSnapshots(generation).catchError((Object error) {
+        if (!mounted || generation != _generation) return;
+        setState(() {
           _intradayLoading = false;
           _intradayFailed = true;
-        }
-        if (_isExpanded && _dailyLoading) {
-          _dailyLoading = false;
-          _dailyFailed = true;
-        }
-      });
-    }
+        });
+      }),
+      if (readDaily)
+        _readDailySnapshots(generation).catchError((Object error) {
+          if (!mounted || generation != _generation) return;
+          setState(() {
+            _dailyLoading = false;
+            _dailyFailed = true;
+          });
+        }),
+    ]);
   }
 
   Future<void> _readSnapshots(int generation) async {
@@ -155,16 +177,18 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
     final series =
         widget.todaySeries ??
         (demo == null
-            ? await IcloudStorage.loadTodayProfit()
+            ? await IcloudStorage.loadLocalTodayProfit()
             : (
-                day: TradingDayUtil.tradingDayKey(demo.now),
+                day: localPortfolioDay(demo.now),
                 baseline: demo.todayBaseline,
+                latest: null,
                 points: await demo.loadIntradayProfitHistory(),
               ));
     if (!mounted || generation != _generation) return;
     final base = series.baseline;
-    final day = TradingDayUtil.tradingDayKey(demo?.now ?? DateTime.now());
-    final intraday = base == null || series.day != day
+    final day = localPortfolioDay(demo?.now ?? DateTime.now());
+    final intraday =
+        base == null || (widget.todaySeries == null && series.day != day)
         ? <ProfitSnapshot>[]
         : await convertProfitHistory(
             series.points,
@@ -179,7 +203,11 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
       _intradayLoading = false;
       _applyRange();
     });
-    if (!_isExpanded) return;
+  }
+
+  Future<void> _readDailySnapshots(int generation) async {
+    final demo = _demo;
+    final currency = widget.targetCurrency;
     final daily =
         await (demo?.loadDailyProfitHistory ??
             StockDataManager.loadDailyProfitHistory)(targetCurrency: currency);
@@ -193,32 +221,19 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
 
   void _applyRange() {
     if (_selectedRange == ChartPeriod.today) {
-      // 今日快照按美东 9:00 日界过滤，与卡片使用相同基线。
+      // The chart and stock card share yesterday's final local valuation.
       _snapshots = List.of(_intradaySnapshots);
     } else {
       final now = _demo?.now ?? DateTime.now();
       final since = _selectedRange.start(now);
-      final current = widget.currentHoldingProfit;
-      // A cached header alone cannot open a new session. Keep yesterday's
-      // actual last sample until the first successful refresh after rollover.
-      final session = TradingDayUtil.tradingDayKey(now);
-      final sampledAt = _intradaySnapshots.lastOrNull?.time;
-      final live =
-          current != null &&
-          current.isFinite &&
-          sampledAt != null &&
-          TradingDayUtil.tradingDayKey(sampledAt) == session;
       _snapshots = [
         for (final point in _dailySnapshots)
-          if ((since == null || !point.time.isBefore(since)) &&
-              (!live ||
-                  (point.time.isBefore(now) &&
-                      TradingDayUtil.tradingDayKey(point.time) != session)))
+          if (since == null || !point.time.isBefore(since))
             ProfitSnapshot(
               time: point.time,
               totalProfit: point.holdingAmount(widget.includeDividends),
+              closingRates: point.closingRates,
             ),
-        if (live) ProfitSnapshot(time: sampledAt, totalProfit: current),
       ];
     }
     _snapshots.sort((a, b) => a.time.compareTo(b.time));
@@ -267,6 +282,17 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
           if (_snapshots.any((s) => !s.totalProfit.isFinite) &&
               _snapshots.any((s) => s.totalProfit.isFinite))
             const TrendEmpty(missingRates: true),
+          if (_snapshots.any(
+            (point) => point.closeBackfilled && point.totalProfit.isFinite,
+          ))
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(
+                L10n.t('profitCloseBackfilled'),
+                textAlign: TextAlign.center,
+                style: TextStyles.caption,
+              ),
+            ),
           const SizedBox(height: TrendLayout.periodGap),
           ChartPeriodSelector(
             includeToday: true,
@@ -350,11 +376,43 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
         ),
       ),
     );
-    if (!_isExpanded ||
-        _selectedRange != ChartPeriod.today ||
-        (widget.onResetToday == null &&
-            (_snapshots.isEmpty || widget.onRemovePoint == null))) {
-      return toggle;
+    if (!_isExpanded) return toggle;
+    final hasCorrections =
+        _selectedRange == ChartPeriod.today &&
+        (widget.onResetToday != null ||
+            (_snapshots.isNotEmpty && widget.onRemovePoint != null));
+    final help = SizedBox(
+      width: 48,
+      height: 28,
+      child: IconButton(
+        key: const ValueKey('profit-chart-help'),
+        tooltip: StockConfig.profitChartTitle,
+        padding: EdgeInsets.zero,
+        icon: Icon(
+          Icons.help_outline,
+          size: 18,
+          color: AppColors.textSecondary,
+        ),
+        onPressed: () => showHelpDialog(
+          context,
+          title: StockConfig.profitChartTitle,
+          icon: Icons.show_chart_rounded,
+          iconColor: AppColors.accent,
+          content: Text(
+            "${L10n.dailyComparisonHelp('assetTodayProfitHelp')}\n\n"
+            "${L10n.t('profitChartSourceHelp')}\n\n${L10n.t('profitChartRateHelp')}",
+            style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
+          ),
+        ),
+      ),
+    );
+    if (!hasCorrections) {
+      return Stack(
+        children: [
+          toggle,
+          PositionedDirectional(start: 0, child: help),
+        ],
+      );
     }
     final style = DefaultTextStyle.of(context).style
         .merge(TextStyles.bodyRegular);
@@ -363,10 +421,9 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
         L10n.t('profitRemovePoint'),
       if (widget.onResetToday != null) L10n.t('profitResetToday'),
     ];
-    // Share the existing 28-point footer and keep the chevron centered.
     return Row(
       children: [
-        const SizedBox(width: 48),
+        help,
         Expanded(child: toggle),
         SizedBox(
           width: 48,
@@ -582,7 +639,11 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
       child: Text(
         _selectedRange == ChartPeriod.today
             ? AppDateTime.timestamp(point.time)
-            : AppDateTime.date(point.time.toLocal()),
+            : AppDateTime.date(
+                point.closeBackfilled
+                    ? point.time.toUtc()
+                    : point.time.toLocal(),
+              ),
         style: TextStyles.label.copyWith(color: AppColors.chartAxisLabel),
       ),
     );
@@ -801,7 +862,11 @@ class _ProfitChartPainter extends CustomPainter {
       // 底部日期标签
       final dateText = selectedRange == ChartPeriod.today
           ? AppDateTime.time(selSnapshot.time)
-          : AppDateTime.date(selSnapshot.time.toLocal());
+          : AppDateTime.date(
+              selSnapshot.closeBackfilled
+                  ? selSnapshot.time.toUtc()
+                  : selSnapshot.time.toLocal(),
+            );
       final dateTp = TextPainter(
         text: TextSpan(
           text: dateText,

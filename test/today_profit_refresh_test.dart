@@ -27,6 +27,7 @@ class _Quotes implements StockQuoteService {
   Future<Map<String, StockQuote?>> getStockQuotesBatch(
     List<StockSearchResult> stocks, {
     bool force = false,
+    bool forSampling = false,
     void Function(String secid)? onTimeout,
   }) async {
     forced.add(force);
@@ -138,8 +139,8 @@ void main() {
     expect(key.currentState!.quoteTimedOut, isTrue);
     expect(find.textContaining(L10n.t('operationTimeout')), findsOneWidget);
     await tester.runAsync(() async {
-      final series = await IcloudStorage.loadTodayProfit();
-      expect(series.baseline, 30);
+      final series = await IcloudStorage.loadLocalTodayProfit();
+      expect(series.baseline, isNull);
       expect(series.points.map((point) => point.totalProfit), [30]);
     });
 
@@ -147,106 +148,113 @@ void main() {
     quotes.fails = false;
     quotes.price = 14;
     expect(await refresh(), isTrue);
-    expect(key.currentState!.todayProfit, 10);
+    expect(key.currentState!.todayProfit, 0);
     expect(find.textContaining(L10n.t('operationTimeout')), findsNothing);
     await tester.runAsync(() async {
-      final series = await IcloudStorage.loadTodayProfit();
+      final series = await IcloudStorage.loadLocalTodayProfit();
       expect(series.points.map((point) => point.totalProfit), [30, 40]);
     });
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 5));
   });
 
-  for (final dueSplit in [false, true]) {
-    testWidgets(
-      dueSplit ? 'unconfirmed split still prevents a new baseline' : 'slow company actions no longer lose the baseline; later manual quote updates daily profit',
-      (tester) async {
-        final actions = _Actions();
-        final quotes = _Quotes();
-        final key = GlobalKey<StockPortfolioPageState>();
-        await tester.pumpWidget(
-          MaterialApp(
-            home: Scaffold(
-              body: StockPortfolioPage(
-                key: key,
-                quoteService: quotes,
-                corporateActionService: actions,
-              ),
+  for (final actionState in ['complete', 'split', 'partial']) {
+    final dueSplit = actionState == 'split';
+    final partial = actionState == 'partial';
+    final blocksSample = dueSplit || partial;
+    final title = switch (actionState) {
+      'split' => 'unconfirmed split still prevents a new baseline',
+      'partial' =>
+        'partial company action response cannot establish a baseline',
+      _ => 'manual quote refresh records local samples without a yesterday reference',
+    };
+    testWidgets(title, (tester) async {
+      final actions = _Actions();
+      final quotes = _Quotes();
+      final key = GlobalKey<StockPortfolioPageState>();
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: StockPortfolioPage(
+              key: key,
+              quoteService: quotes,
+              corporateActionService: actions,
             ),
           ),
+        ),
+      );
+      await _wait(tester, () => key.currentState?.isLoaded == true);
+      var done = false;
+      late Future<void> refresh;
+      await tester.runAsync(() async {
+        refresh = key.currentState!.refreshData().whenComplete(
+          () => done = true,
         );
-        await _wait(tester, () => key.currentState?.isLoaded == true);
-        var done = false;
-        late Future<void> refresh;
+      });
+      await _wait(
+        tester,
+        () =>
+            quotes.forced.isNotEmpty &&
+            key.currentState!.stocks.single.currentPrice == 13,
+      );
+      expect(done, isFalse);
+      expect(find.text(L10n.t('dataRefreshing')), findsOneWidget);
+      await tester.runAsync(() async {
+        expect((await IcloudStorage.loadLocalTodayProfit()).baseline, isNull);
+      });
+      Future<void>? queued;
+      var queuedDone = false;
+      if (!blocksSample) {
+        quotes.price = 14;
         await tester.runAsync(() async {
-          refresh = key.currentState!.refreshData().whenComplete(
-            () => done = true,
+          queued = key.currentState!.refreshData().whenComplete(
+            () => queuedDone = true,
           );
         });
-        await _wait(
-          tester,
-          () =>
-              quotes.forced.isNotEmpty &&
-              key.currentState!.stocks.single.currentPrice == 13,
-        );
-        expect(done, isFalse);
-        expect(find.text(L10n.t('dataRefreshing')), findsOneWidget);
+        expect(quotes.forced.length, 1);
+        expect(queuedDone, isFalse);
+      }
+      actions.pending.complete(
+        CorporateActionResult(
+          dueSplit
+              ? [
+                  CorporateAction(
+                    security: stock().securityKey,
+                    day: '2026-06-01',
+                    zone: 'America/New_York',
+                    numerator: 2,
+                    denominator: 1,
+                    source: 'fixture',
+                    sourceUrl: 'https://example.com/split',
+                  ),
+                ]
+              : [],
+          partial: partial,
+        ),
+      );
+      await _wait(tester, () => done && (blocksSample || queuedDone));
+      await tester.runAsync(() => refresh);
+      await tester.pump();
+      expect(find.text(L10n.t('dataRefreshing')), findsNothing);
+      expect(quotes.forced, everyElement(isTrue));
+      if (blocksSample) {
         await tester.runAsync(() async {
-          expect((await IcloudStorage.loadTodayProfit()).baseline, isNull);
+          expect((await IcloudStorage.loadLocalTodayProfit()).baseline, isNull);
         });
-        Future<void>? queued;
-        var queuedDone = false;
-        if (!dueSplit) {
-          quotes.price = 14;
-          await tester.runAsync(() async {
-            queued = key.currentState!.refreshData().whenComplete(
-              () => queuedDone = true,
-            );
-          });
-          expect(quotes.forced.length, 1);
-          expect(queuedDone, isFalse);
-        }
-        actions.pending.complete(
-          CorporateActionResult(
-            dueSplit
-                ? [
-                    CorporateAction(
-                      security: stock().securityKey,
-                      day: '2026-06-01',
-                      zone: 'America/New_York',
-                      numerator: 2,
-                      denominator: 1,
-                      source: 'fixture',
-                      sourceUrl: 'https://example.com/split',
-                    ),
-                  ]
-                : [],
-          ),
-        );
-        await _wait(tester, () => done && (dueSplit || queuedDone));
-        await tester.runAsync(() => refresh);
-        await tester.pump();
-        expect(find.text(L10n.t('dataRefreshing')), findsNothing);
-        expect(quotes.forced, everyElement(isTrue));
-        if (dueSplit) {
-          await tester.runAsync(() async {
-            expect((await IcloudStorage.loadTodayProfit()).baseline, isNull);
-          });
-        } else {
-          await tester.runAsync(() async {
-            expect((await IcloudStorage.loadTodayProfit()).baseline, 30);
-          });
-          await tester.runAsync(() => queued!);
-          expect(key.currentState!.todayProfit, 10);
-          await tester.runAsync(() async {
-            final series = await IcloudStorage.loadTodayProfit();
-            expect(series.baseline, 30);
-            expect(series.points.map((point) => point.totalProfit), [30, 40]);
-          });
-        }
-        await tester.pumpWidget(const SizedBox());
-        await tester.pump(const Duration(seconds: 5));
-      },
-    );
+      } else {
+        await tester.runAsync(() async {
+          expect((await IcloudStorage.loadLocalTodayProfit()).baseline, isNull);
+        });
+        await tester.runAsync(() => queued!);
+        expect(key.currentState!.todayProfit, 0);
+        await tester.runAsync(() async {
+          final series = await IcloudStorage.loadLocalTodayProfit();
+          expect(series.baseline, isNull);
+          expect(series.points.map((point) => point.totalProfit), [30, 40]);
+        });
+      }
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 5));
+    });
   }
 }

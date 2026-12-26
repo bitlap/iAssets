@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:assets/models/stock_model.dart';
+import 'package:assets/services/sample_write_result.dart';
 import 'package:assets/services/serde/reliable_profit_store.dart';
 import 'package:assets/services/serde/replicated_document.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -24,7 +25,71 @@ void main() {
   });
   tearDown(() => root.delete(recursive: true));
 
-  test('次日首次刷新前可从本机和同步副本还原末点，刷新后只追加新交易日', () async {
+  test('本地午夜换日，昨天最后一次有效采样同步后仍能用作基准', () async {
+    final before = DateTime(2026, 12, 27, 23, 59);
+    final first = DateTime(2026, 12, 28, 0, 1);
+    final second = DateTime(2026, 12, 28, 0, 15);
+    final end = DateTime(2026, 12, 28, 23, 59);
+    final tomorrow = DateTime(2026, 12, 29);
+    await one.saveHistory('daily', [
+      ProfitSnapshot(time: DateTime.utc(2026, 12, 24, 22), totalProfit: 90),
+    ]);
+    await one.saveBaseline('2026-12-28', 98);
+    await one.record(100, localDay: true, clock: () => before);
+    expect((await one.localToday(now: before)).baseline, isNull);
+    expect((await one.localToday(now: first)).baseline, 100);
+    await one.record(
+      199,
+      localDay: true,
+      startedAt: before,
+      clock: () => first,
+      onResult: (result) => expect(result, SampleWriteResult.skippedIncomplete),
+    );
+    await one.record(105, localDay: true, clock: () => first);
+    await one.record(103, localDay: true, clock: () => second);
+    one.cloudDirectory = two.cloudDirectory = cloud.path;
+    await two.synchronize();
+    await one.synchronize();
+    final restored = ReliableProfitStore('${root.path}/restored');
+    await restored.importData(await one.exportData());
+    for (final store in [one, two, restored]) {
+      final series = await store.localToday(now: end);
+      expect(series.baseline, 100);
+      expect(series.points.map((p) => p.totalProfit - series.baseline!), [
+        5,
+        3,
+      ]);
+      expect((await store.readHistory('daily')).single.totalProfit, 90);
+    }
+    final cleared = await two.clearLocalToday('2026-12-28', 100, at: end);
+    expect(cleared.baseline, 100);
+    expect(cleared.points, isEmpty);
+    expect(cleared.latest?.totalProfit, 103);
+    expect((await one.localToday(now: end)).points, isEmpty);
+    expect((await one.localToday(now: tomorrow)).baseline, 103);
+    expect(
+      (await one.localToday(now: DateTime(2026, 12, 30))).baseline,
+      isNull,
+    );
+    expect(await two.conflicts(unresolvedOnly: true), isEmpty);
+  });
+
+  test('已核验的旧盘中记录可兼容迁移，旧版起点不参与本地昨日估值', () async {
+    final past = DateTime.utc(2026, 12, 24, 14, 35);
+    final local = past.toLocal();
+    final now = DateTime(local.year, local.month, local.day + 1, 10);
+    await one.saveHistory('intraday', [
+      ProfitSnapshot(time: past, totalProfit: 100, regularSessionSample: true),
+      ProfitSnapshot(
+        time: past.add(const Duration(minutes: 1)),
+        totalProfit: 200,
+      ),
+    ]);
+    expect((await one.localToday(now: now)).baseline, 100);
+    expect((await one.localToday(now: now)).points, isEmpty);
+  });
+
+  test('盘中记录不进入日线或便携备份，收盘点独立同步', () async {
     one.cloudDirectory = two.cloudDirectory = cloud.path;
     final prior = DateTime.now().toUtc().subtract(const Duration(days: 2));
     final end = DateTime.utc(prior.year, prior.month, prior.day, 19);
@@ -43,20 +108,35 @@ void main() {
       ),
     ]);
     for (final store in [ReliableProfitStore(a.path), two]) {
-      final rows = await store.readHistory('daily', includePending: true);
-      expect(rows.single.time, end);
-      expect(rows.single.holdingAmount(false), 9);
-      expect(rows.single.holdingAmount(true), 12);
+      expect(await store.readHistory('daily'), isEmpty);
+      expect((await store.exportData(portable: true))['daily'], isEmpty);
       expect((await store.today()).points, isEmpty);
       expect(await store.readHistory('intraday'), hasLength(2));
     }
+    expect(
+      await one.insertBackfills(
+        [
+          ProfitSnapshot(
+            time: end.add(const Duration(hours: 3)),
+            totalProfit: 7,
+            holdingProfit: 15,
+            holdingDividends: 3,
+            closingRates: {'USD': 1},
+          ),
+        ],
+        now: DateTime.now(),
+        isCurrent: () => true,
+      ),
+      1,
+    );
     await one.record(6, holdingProfit: 11, holdingDividends: 3);
-    final after = await two.readHistory('daily', includePending: true);
-    expect(after.map((s) => s.holdingAmount(true)), [12, 14]);
-    expect(after.map((s) => s.holdingAmount(false)), [9, 11]);
+    final after = await two.readHistory('daily');
+    expect(after.single.holdingAmount(true), 18);
+    expect(after.single.closeBackfilled, isTrue);
+    expect((await two.today()).points.single.totalProfit, 6);
   });
 
-  test('跨交易日归档保留多年前的每日盈亏，设备同步和备份恢复不截断', () async {
+  test('跨交易日保留既有每日盈亏，设备同步和备份恢复不截断', () async {
     final now = DateTime.now();
     ProfitSnapshot old(int days, double amount) => ProfitSnapshot(
       time: now.subtract(Duration(days: days)),
@@ -78,20 +158,59 @@ void main() {
       expect((await store.readHistory('daily')).map((s) => s.totalProfit), [
         7,
         12,
-        28,
       ]);
     }
     final synced = await two.readHistory('daily');
-    expect(synced.map((p) => p.holdingAmount(true)), [7, 12, 40]);
-    expect(synced.map((p) => p.holdingAmount(false)), [7, 12, 36]);
+    expect(synced.map((p) => p.holdingAmount(true)), [7, 12]);
+    expect(synced.map((p) => p.holdingAmount(false)), [7, 12]);
     final restored = ReliableProfitStore('${root.path}/restored');
     await restored.importData(await two.exportData());
-    expect((await restored.readHistory('daily')).last.holdingAmount(true), 40);
+    expect((await restored.readHistory('daily')).last.holdingAmount(true), 12);
     expect((await restored.readHistory('daily')).map((s) => s.totalProfit), [
       7,
       12,
-      28,
     ]);
+  });
+
+  test('离线设备使用最早自动基线，保留后来显式重置', () async {
+    final first = await one.record(20);
+    await two.record(40);
+    one.cloudDirectory = two.cloudDirectory = cloud.path;
+    await two.synchronize();
+    await one.synchronize();
+    expect((await two.today()).baseline, 20);
+    expect((await one.today()).points.map((point) => point.totalProfit), [
+      20,
+      40,
+    ]);
+    expect(await one.conflicts(unresolvedOnly: true), isEmpty);
+
+    final offline = ReliableProfitStore('${root.path}/offline');
+    await offline.record(99);
+    await two.record(40, reset: (day: first.day, baseline: 20));
+    offline.cloudDirectory = cloud.path;
+    await offline.synchronize();
+    expect((await one.today()).baseline, 40);
+    expect((await offline.today()).baseline, 40);
+    expect(await offline.conflicts(unresolvedOnly: true), isEmpty);
+  });
+
+  test('确认清仓只追加一个零持仓终点，保持日内收益', () async {
+    await one.record(20, holdingProfit: 20, holdingDividends: 3);
+    await one.record(25, holdingProfit: 25, holdingDividends: 3);
+    final closed = await one.record(0, finalClose: true);
+    expect(closed.points.map((point) => point.totalProfit), [20, 25, 25]);
+    expect(closed.points.last.holdingAmount(false), 0);
+    expect(closed.points.last.holdingAmount(true), 0);
+    expect(await one.readHistory('daily'), isEmpty);
+    final repeat = await one.record(
+      0,
+      finalClose: true,
+      onResult: (result) {
+        expect(result, SampleWriteResult.deduplicated);
+      },
+    );
+    expect(repeat.points.length, 3);
   });
 
   test('删除与重置通过设备副本同步，旧基线无法覆盖新起点', () async {

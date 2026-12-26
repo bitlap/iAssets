@@ -16,6 +16,31 @@ import workmanager_apple
     materialChannel?.invokeMethod("changed", arguments: UIAccessibility.isReduceTransparencyEnabled)
   }
 
+  private static func bindCloudStorage(to messenger: FlutterBinaryMessenger) {
+    let channel = FlutterMethodChannel(name: "org.bitlap.assets/icloud", binaryMessenger: messenger)
+    channel.setMethodCallHandler { call, result in
+      StorageCloudBridge.handle(call, result: result)
+    }
+  }
+
+  private static func bindValuationChannels(to messenger: FlutterBinaryMessenger, background: Bool) {
+    let crypto = FlutterMethodChannel(name: "org.bitlap.assets/crypto-storage", binaryMessenger: messenger)
+    crypto.setMethodCallHandler { call, result in
+      guard !background || call.method == "readConnections" else {
+        return result(FlutterMethodNotImplemented)
+      }
+      CryptoStorage.handle(call, result: result)
+    }
+    let pro = FlutterMethodChannel(name: "org.bitlap.assets/pro", binaryMessenger: messenger)
+    pro.setMethodCallHandler { call, result in
+      guard !background || call.method == "status" else {
+        return result(FlutterMethodNotImplemented)
+      }
+      Task { @MainActor in await ProStore.shared.handle(call, result: result, background: background) }
+    }
+    if !background { ProStore.shared.observe(channel: pro) }
+  }
+
   private var widgetNavigationChannel: FlutterMethodChannel?
   private var pendingWidgetDestination: String?
 
@@ -68,17 +93,27 @@ import workmanager_apple
       WorkmanagerDebug.setCurrent(LoggingDebugHandler())
     }
 
+    WorkmanagerPlugin.setPluginRegistrantCallback { registry in
+      GeneratedPluginRegistrant.register(with: registry)
+      if let registrar = registry.registrar(forPlugin: "IASSETSStorageCloudBridge") {
+        AppDelegate.bindCloudStorage(to: registrar.messenger())
+        AppDelegate.bindValuationChannels(to: registrar.messenger(), background: true)
+      }
+    }
+
     if #available(iOS 13.0, *) {
-      BGTaskScheduler.shared.register(
-        forTaskWithIdentifier: "profit-snapshot",
-        using: nil
-      ) { task in
-        if let task = task as? BGAppRefreshTask {
-          WorkmanagerPlugin.handlePeriodicTask(
-            identifier: "profit-snapshot",
-            task: task,
-            earliestBeginInSeconds: 10 * 60
-          )
+      for (identifier, minutes) in [("profit-snapshot", 10), ("stock-close-history", 60)] {
+        BGTaskScheduler.shared.register(
+          forTaskWithIdentifier: identifier,
+          using: nil
+        ) { task in
+          if let task = task as? BGAppRefreshTask {
+            WorkmanagerPlugin.handlePeriodicTask(
+              identifier: identifier,
+              task: task,
+              earliestBeginInSeconds: Double(minutes * 60)
+            )
+          }
         }
       }
     }
@@ -118,26 +153,9 @@ import workmanager_apple
       Task { @MainActor in await MaturityNotifications.handle(call, result) }
     }
 
-    let iCloudChannel = FlutterMethodChannel(
-      name: "org.bitlap.assets/icloud",
-      binaryMessenger: flutterEngine.binaryMessenger)
-    iCloudChannel.setMethodCallHandler { call, result in
-      StorageCloudBridge.handle(call, result: result)
-    }
+    AppDelegate.bindCloudStorage(to: flutterEngine.binaryMessenger)
 
-    let cryptoChannel = FlutterMethodChannel(
-      name: "org.bitlap.assets/crypto-storage",
-      binaryMessenger: flutterEngine.binaryMessenger)
-    cryptoChannel.setMethodCallHandler { call, result in
-      CryptoStorage.handle(call, result: result)
-    }
-
-    let proChannel = FlutterMethodChannel(
-      name: "org.bitlap.assets/pro", binaryMessenger: flutterEngine.binaryMessenger)
-    proChannel.setMethodCallHandler { call, result in
-      Task { @MainActor in await ProStore.shared.handle(call, result: result) }
-    }
-    ProStore.shared.observe(channel: proChannel)
+    AppDelegate.bindValuationChannels(to: flutterEngine.binaryMessenger, background: false)
 
     let privacyChannel = FlutterMethodChannel(
       name: "org.bitlap.assets/privacy", binaryMessenger: flutterEngine.binaryMessenger)
@@ -457,12 +475,12 @@ final class ProStore {
     }
   }
 
-  func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) async {
+  func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult, background: Bool) async {
     do {
       switch call.method {
       case "status":
         let args = call.arguments as? [String: Any]
-        if args?["refreshProducts"] as? Bool == true { productsLoadedAt = nil }
+        if !background && args?["refreshProducts"] as? Bool == true { productsLoadedAt = nil }
         let formatter = ISO8601DateFormatter()
         let raw = args?["legacyCutoff"] as? String ?? ""
         cutoff = formatter.date(from: raw)
@@ -651,7 +669,14 @@ enum StorageCloudBridge {
           default: value = nil
           }
         } else {
-          // 明确报告云端不可用，由 Dart 保留本地状态并提供重试。
+          // An unconfigured device can value its local ledger. A device with
+          // an established sync account must wait until its replica is available.
+          if call.method == "getContainerUrl" && FileManager.default.ubiquityIdentityToken == nil {
+            DispatchQueue.main.async {
+              result(FlutterError(code: "cloud_not_configured", message: nil, details: nil))
+            }
+            return
+          }
           if call.method == "getContainerUrl" { value = nil }
           else { throw NSError(domain: "StorageSync", code: 2) }
         }

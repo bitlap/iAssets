@@ -402,6 +402,57 @@ void main() {
       expect(persistence.legacyCache, isNull);
     },
   );
+  test(
+    'automatic refresh uses the stock quote interval and retries failures',
+    () async {
+      persistence.connections = jsonEncode([
+        connection().identified('123').toSecureJson(),
+      ]);
+      expect(await store.refresh(force: false), isTrue);
+      expect(reader.calls, 1);
+
+      clock = clock.add(const Duration(minutes: 5));
+      expect(await store.refresh(force: false), isTrue);
+      clock = clock.add(const Duration(minutes: 9));
+      expect(await store.refresh(force: false), isTrue);
+      expect(reader.calls, 1);
+
+      clock = clock.add(const Duration(minutes: 1));
+      reader.fail = true;
+      expect(await store.refresh(force: false), isFalse);
+      expect(reader.calls, 2);
+      expect(store.totalUsd, amount('1050'));
+
+      clock = clock.add(const Duration(minutes: 1));
+      reader.fail = false;
+      reader.snapshot = sample(clock, equity: '1100');
+      expect(await store.refresh(force: false), isTrue);
+      expect(reader.calls, 3);
+      expect(store.totalUsd, amount('1100'));
+
+      expect(await store.refresh(force: false), isTrue);
+      expect(reader.calls, 3);
+      expect(await store.refresh(), isTrue);
+      expect(reader.calls, 4);
+    },
+  );
+
+  test(
+    'automatic refresh checks a new local day within the quote interval',
+    () async {
+      clock = DateTime(2026, 10, 17, 23, 59);
+      reader.snapshot = sample(clock);
+      persistence.connections = jsonEncode([
+        connection().identified('123').toSecureJson(),
+      ]);
+      expect(await store.refresh(force: false), isTrue);
+
+      clock = clock.add(const Duration(minutes: 1));
+      reader.snapshot = sample(clock);
+      expect(await store.refresh(force: false), isTrue);
+      expect(reader.calls, 2);
+    },
+  );
   test('overlapping refreshes share the in-flight request', () async {
     await store.add(await store.test(connection()));
     reader.gate = Completer<void>();

@@ -133,7 +133,8 @@ class BackupService {
       'dividendRecords': dividendRecordsToJson(snapshot.dividends),
       'settings': settings,
       'portfolioHistory': [
-        for (final day in await IcloudStorage.portfolioDays()) day.toJson(),
+        for (final day in await IcloudStorage.portfolioDays())
+          day.toJson()..remove('ledgerRevision'),
       ],
       'profitHistory': profits,
       'syncRecovery': recovery,

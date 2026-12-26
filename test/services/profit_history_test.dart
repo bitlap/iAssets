@@ -121,6 +121,28 @@ void main() {
     expect(intraday.map((p) => p.totalProfit), [-12, -13, -14]);
     expect(intraday.map((p) => p.time), samples.map((p) => p.time));
   });
+  test('常规交易时段的今日曲线跨本地午夜仍和卡片使用同一汇率', () async {
+    final points = [
+      ProfitSnapshot(
+        time: DateTime(2026, 12, 28, 23, 59),
+        totalProfit: 110,
+        regularSessionSample: true,
+      ),
+      ProfitSnapshot(
+        time: DateTime(2026, 12, 29, 0, 1),
+        totalProfit: 112,
+        regularSessionSample: true,
+      ),
+    ];
+    final converted = await convertProfitHistory(
+      points,
+      'CNY',
+      now: points.last.time,
+      readDays: () async => throw StateError('Only the current rate is needed'),
+      baseline: 100,
+    );
+    expect(converted.map((p) => p.totalProfit), [70, 84]);
+  });
   test('same value within ten minutes does not duplicate snapshot or reset baseline', () async {
     await IcloudStorage.recordProfitIfNeeded(700, 'CNY');
     await IcloudStorage.recordProfitIfNeeded(800, 'HKD');
@@ -247,7 +269,7 @@ void main() {
     expect(intraday.length + daily.length, 2);
     expect(intraday.last.totalProfit, 100);
   });
-  test('new trading day retains older history, archives the last value and updates baseline', () async {
+  test('new trading day retains older daily history without archiving the last intraday value', () async {
     final now = DateTime.now();
     final priorDate = now.toUtc().subtract(const Duration(days: 2));
     // UTC 18:00 在美东冬夏令时都远离 09:00 日界线，避免前一笔意外落入另一交易日。
@@ -276,8 +298,7 @@ void main() {
     );
     await IcloudStorage.recordProfitIfNeeded(30, 'USD');
     final daily = await IcloudStorage.loadDailyProfitHistory();
-    expect(daily.map((point) => point.totalProfit), [1, 20]);
-    expect(daily.last.time.isAtSameMomentAs(yesterday), isTrue);
+    expect(daily.map((point) => point.totalProfit), [1]);
     final intraday = await IcloudStorage.loadIntradayProfitHistory();
     expect(intraday.length, 1);
     expect(intraday.single.totalProfit, 30);

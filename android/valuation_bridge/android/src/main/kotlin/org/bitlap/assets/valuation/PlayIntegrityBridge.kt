@@ -1,4 +1,4 @@
-package org.bitlap.assets
+package org.bitlap.assets.valuation
 
 import android.content.Context
 import com.google.android.play.core.integrity.IntegrityManagerFactory

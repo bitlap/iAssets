@@ -110,6 +110,14 @@ class YahooQuoteService {
             previous <= 0) {
           continue;
         }
+        final periods = meta['currentTradingPeriod'];
+        final regular = periods is Map ? periods['regular'] : null;
+        final start = regular is Map
+            ? StockQuote.epochTime(regular['start'])
+            : null;
+        final end = regular is Map
+            ? StockQuote.epochTime(regular['end'])
+            : null;
         return StockQuote(
           code: stock.code,
           name: stock.name,
@@ -122,6 +130,11 @@ class YahooQuoteService {
           currentPrice: inPence ? price / 100 : price,
           currency: inPence ? 'GBP' : currency as String,
           changePercent: (price / previous - 1) * 100,
+          fromProvider: true,
+          marketTime: StockQuote.epochTime(meta['regularMarketTime']),
+          regularSession: start != null && end != null && start.isBefore(end)
+              ? (start: start, end: end)
+              : null,
         );
       }
     } catch (e) {

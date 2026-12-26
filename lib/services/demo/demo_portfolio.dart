@@ -13,7 +13,6 @@ import '../asset_history.dart';
 import '../profit_history_fx.dart';
 import '../../utils/stock_calculator.dart';
 import '../../utils/currency_util.dart';
-import '../../utils/trading_day_util.dart';
 import '../serde/closed_position.dart';
 import '../serde/stock_snapshot.dart';
 import 'demo_assets.dart';
@@ -67,7 +66,7 @@ class DemoPortfolio {
   double get todayBaseline => _openingProfit - _change;
 
   Future<(String, double)?> loadTodayBaseline() async =>
-      (TradingDayUtil.tradingDayKey(now), todayBaseline);
+      (localPortfolioDay(now), todayBaseline);
 
   // Use the same synthetic FX series as the demo overview, never user files.
   Future<List<PortfolioDay>> portfolioDays() async =>
@@ -77,23 +76,28 @@ class DemoPortfolio {
   Future<List<ProfitSnapshot>> loadIntradayProfitHistory({
     String targetCurrency = 'USD',
   }) async {
-    var step = const Duration(minutes: 10);
-    while (TradingDayUtil.tradingDayKey(now.subtract(step * 18)) !=
-            TradingDayUtil.tradingDayKey(now) &&
-        step.inMicroseconds > 1) {
-      step = step ~/ 2;
-    }
+    final local = now.toLocal();
+    final midnight = DateTime(local.year, local.month, local.day);
+    final span = math.min(
+      const Duration(hours: 3).inMicroseconds,
+      now.difference(midnight).inMicroseconds,
+    );
+    final count = math.min(18, span);
     final random = math.Random(seed);
     final start = todayBaseline;
     return convertProfitHistory(
       [
-        for (var i = 0; i <= 18; i++)
+        for (var i = 0; i <= count; i++)
           ProfitSnapshot(
-            time: now.subtract(step * (18 - i)),
+            time: count == 0
+                ? now
+                : now.subtract(
+                    Duration(microseconds: span * (count - i) ~/ count),
+                  ),
             totalProfit:
                 start +
-                _change * i / 18 +
-                (i == 0 || i == 18 ? 0 : random.nextDouble() * 70 - 35),
+                (count == 0 ? _change : _change * i / count) +
+                (i == 0 || i == count ? 0 : random.nextDouble() * 70 - 35),
           ),
       ],
       targetCurrency,

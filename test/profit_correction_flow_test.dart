@@ -35,6 +35,7 @@ void main() {
             todaySeries: (
               day: TradingDayUtil.tradingDayKey(now),
               baseline: 10.0,
+              latest: null,
               points: [
                 ProfitSnapshot(time: DateTime(2020), totalProfit: 9),
                 source,
@@ -74,7 +75,8 @@ void main() {
     expect(StorageTransaction.hasPendingWork, isFalse);
   });
 
-  testWidgets('今日曲线菜单不增加卡片高度，取消、删除与重置保留持仓', (tester) async {
+  testWidgets('今日曲线菜单不增加卡片高度，删除和重置保留昨日基准', (tester) async {
+    final now = DateTime(2026, 12, 28, 16);
     L10n.applyLanguage('zh');
     await tester.runAsync(() async {
       await SettingsService.setSyncSettings(false);
@@ -85,14 +87,30 @@ void main() {
         },
         {},
       );
-      for (final amount in [16.0, 500.0, 20.0]) {
-        await IcloudStorage.recordProfitIfNeeded(amount, 'USD');
-      }
+      await IcloudStorage.importProfitHistory({
+        'daily': [],
+        'baselines': [],
+        'intraday': [
+          ProfitSnapshot(
+            time: DateTime(2026, 12, 27, 23, 59),
+            totalProfit: 16,
+            localDaySample: true,
+          ).toJson(),
+          for (final (i, amount) in [16.0, 500.0, 20.0].indexed)
+            ProfitSnapshot(
+              time: now.subtract(Duration(minutes: 3 - i)),
+              totalProfit: amount,
+              localDaySample: true,
+            ).toJson(),
+        ],
+      });
     });
     final key = GlobalKey<StockPortfolioPageState>();
     await tester.pumpWidget(
       MaterialApp(
-        home: Scaffold(body: StockPortfolioPage(key: key)),
+        home: Scaffold(
+          body: StockPortfolioPage(key: key, profitClock: () => now),
+        ),
       ),
     );
     int? pointCount() => tester
@@ -198,15 +216,15 @@ void main() {
     await tap(menu);
     await tap(find.text('重置今日曲线'));
     await tap(find.text('重置今日曲线').last);
-    await waitUntil(() => pointCount() == 1);
-    expect(key.currentState!.todayProfit, 0);
+    await waitUntil(() => pointCount() == 0);
+    expect(key.currentState!.todayProfit, 4);
     expect(key.currentState!.performanceProfit, 20);
     expect(
       tester
           .widget<StockHeaderCard>(find.byType(StockHeaderCard))
           .todaySeries!
           .baseline,
-      20,
+      16,
     );
     expect(key.currentState!.stocks.single.shares, 10);
     await tester.pumpWidget(const SizedBox());

@@ -300,8 +300,7 @@ const Map<String, String> stringsZh = {
   // 股票顶部汇总卡片文案
   'assetTotalAssets': '总资产',
   'assetTodayProfit': '今日盈亏',
-  'assetTodayProfitHelp':
-      "今日盈亏＝剔除累计校正账面差额后的持仓盈亏－美东时间9:00交易日基线。基线按相同口径保存，日界随美国夏令时调整。",
+  'assetTodayProfitHelp': "扣除累计持仓调整产生的账面差额。",
   'assetTotalCost': '持仓市值',
   "profitWithDividends": "包含股息",
   "profitWithoutDividends": "不包含股息",
@@ -464,8 +463,7 @@ const Map<String, String> stringsZh = {
   'recordsEmptyDiv': '暂无派息记录',
   'recordsEmptyDivHint': '展开股票卡片，点按「{action}」',
   "profitResetToday": "重置今日曲线",
-  "profitResetTodayHint":
-      "清除今日所有点，以当前值为起点，今日盈亏从零开始。保留往日曲线和交易记录。此操作会同步到其他已开启同步的设备。",
+  "profitResetTodayHint": "清除今天的曲线点，保留完整估值供次日比较。此操作会同步到其他设备。",
   "profitSelectPointHint": "轻点或拖动曲线，选中要删除的数据",
   "profitRemovePoint": "删除选中数据",
   "profitRemovePointHint": "只删除该时刻的数据，保留今日起点和其他记录。此操作会随数据同步。",
@@ -504,6 +502,7 @@ const Map<String, String> stringsZh = {
   // 收益曲线
   'profitExpand': '展开',
   'profitCollapse': '收起',
+  'profitCloseBackfilled': '收盘补算',
   'profitChartTitle': '盈亏曲线',
   'profitRangeToday': '今天',
   'profitRange7d': '7天',
@@ -719,7 +718,8 @@ const Map<String, String> stringsZh = {
   "cryptoNoTime": "尚未同步",
   "cryptoUpdated": "更新于 {time}",
   "cryptoIncomplete": "估值不完整",
-  "cryptoRefreshHint": "App 在前台时每 5 分钟自动刷新，也可下拉立即刷新。资产数据仅用于当前会话展示，不保存到本机。",
+  "cryptoRefreshHint":
+      "App 在前台时每 {minutes} 分钟自动刷新，也可下拉立即刷新。资产数据仅用于当前会话展示，不保存到本机。",
   "cryptoUnknown": "未估值",
   "cryptoAvailable": "可用数量",
   "cryptoFrozen": "冻结数量",
@@ -982,11 +982,12 @@ const Map<String, String> stringsZh = {
 
   // 收入日历与股票分析。
   "dashboardHeat": "持仓热力图",
-  "dashboardDailyHelp":
-      "按设备本地日期统计，午夜换日。与昨天最后一次完整估值相比，包含资金进出和汇率变化。股票页的今日盈亏以美东时间 09:00 换日。",
+  "dailyComparisonTimeHelp": "按设备本地日期统计，午夜换日。以昨天最后一次完整采样为基准。昨天缺少完整采样时，暂不显示变化。",
+  "dashboardDailyHelp": "包含资金进出和汇率变化。总资产曲线每天保留最后一次完整估值。",
   "dashboardDaily": "今日涨跌",
   "dashboardDailyPercent": "涨跌幅",
   "dashboardDailyFx": "汇率涨跌",
+  "profitChartSourceHelp": "新日线按各市场收盘价独立计算，保留已有历史记录。",
   "profitChartRateHelp": "盈亏曲线优先使用记录当天的汇率。今天或缺少历史汇率时，按当前可用汇率折算。",
   "profitTrendHint": "有两条记录后显示趋势",
   "dashboardHistory": "记录满两天后显示趋势",

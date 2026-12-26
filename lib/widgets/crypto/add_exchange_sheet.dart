@@ -245,7 +245,7 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
                       body: L10n.t(_notes),
                       icon: Icons.shield_outlined,
                       color: CryptoStyle.caution,
-                      footer: L10n.t('cryptoRefreshHint'),
+                      footer: cryptoRefreshHint(),
                     ),
                     const SizedBox(height: AppFormSpacing.inputField),
                     _infoPanel(

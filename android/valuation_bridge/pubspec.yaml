@@ -1,0 +1,19 @@
+name: iassets_valuation_bridge
+description: Android platform channels used by both iAssets engines.
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: ^3.14.3
+  flutter: ">=3.50.3"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: org.bitlap.assets.valuation
+        pluginClass: ValuationBridgePlugin

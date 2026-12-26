@@ -62,7 +62,7 @@ class AssetsPage extends StatefulWidget {
   final bool cryptoIncomplete;
   final DateTime? cryptoUpdatedAt;
   final DateTime? stockUpdatedAt;
-  final Future<void> Function()? onRefreshCrypto;
+  final Future<void> Function()? onRefreshValuation;
   final String currency;
   final VoidCallback? onHeaderChanged;
 
@@ -76,7 +76,7 @@ class AssetsPage extends StatefulWidget {
     this.cryptoIncomplete = false,
     this.cryptoUpdatedAt,
     this.stockUpdatedAt,
-    this.onRefreshCrypto,
+    this.onRefreshValuation,
     required this.currency,
     this.onHeaderChanged,
   });
@@ -315,7 +315,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
     if (_refreshInFlight != null) return _refreshInFlight!;
     final future = Future.wait([
       _load(showOverlay: false),
-      if (widget.onRefreshCrypto != null) widget.onRefreshCrypto!(),
+      if (widget.onRefreshValuation != null) widget.onRefreshValuation!(),
     ]);
     setState(() {
       _refreshInFlight = future;

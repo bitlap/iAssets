@@ -5,6 +5,8 @@ import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
 
 import 'services/asset_history.dart';
+import 'services/stock_close_backfill.dart';
+import 'services/sample_write_result.dart';
 import 'services/icloud_storage.dart';
 import 'services/deposit_reminders.dart';
 import 'services/first_use.dart';
@@ -84,6 +86,17 @@ void main() async {
     ),
     existingWorkPolicy: ExistingPeriodicWorkPolicy.keep,
   );
+
+  if (Platform.isIOS || Platform.isAndroid) {
+    await Workmanager().registerPeriodicTask(
+      stockCloseHistoryTask,
+      stockCloseHistoryTask,
+      frequency: const Duration(hours: 1),
+      initialDelay: const Duration(hours: 1),
+      constraints: Constraints(networkType: NetworkType.connected),
+      existingWorkPolicy: ExistingPeriodicWorkPolicy.keep,
+    );
+  }
 
   unawaited(ProService.instance.initialize());
   runApp(MyApp(firstUse: fresh));
@@ -222,7 +235,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     if (_demo == null) {
       final pro = ProService.instance;
       if (pro.loading) return ValuationStatus.checkingAccess;
-      if (!pro.isPro && pro.error != null) return ValuationStatus.accessFailed;
+      if (!pro.portfolioAccessKnown) return ValuationStatus.accessFailed;
     }
     if (_showCrypto && (!_crypto.initialized || _crypto.incomplete)) {
       return _crypto.errors.values.any((error) => error.code == 'timeout')
@@ -251,9 +264,35 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
           : DemoDividends(_demo.market));
   late final _demoActions = DemoActions(_demo!.market);
   Timer? _cryptoTimer;
+  Timer? _closeBackfillTimer;
+  final _closeBackfill = StockCloseBackfill();
+
+  void _scheduleCloseBackfill([Duration delay = Duration.zero]) {
+    if (_demo != null ||
+        !(Platform.isIOS || Platform.isAndroid) ||
+        !mounted ||
+        !_foreground ||
+        _closeBackfillTimer?.isActive == true) {
+      return;
+    }
+    _closeBackfillTimer = Timer(delay, () async {
+      if (!mounted || !_foreground) return;
+      var done = false;
+      try {
+        done = await _closeBackfill.check();
+      } catch (error) {
+        debugPrint('[CloseBackfill] ${error.runtimeType}');
+      }
+      if (!done && mounted && _foreground) {
+        _scheduleCloseBackfill(const Duration(seconds: 30));
+      }
+    });
+  }
+
   Timer? _widgetSnapshotTimer;
   int _widgetSnapshotGeneration = 0;
   bool _foreground = true;
+  bool _lastProScope = false;
   final PageController _pageController = PageController(initialPage: 1);
   double _previousPage = 1;
 
@@ -289,6 +328,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       return;
     }
     _loadDefaultCurrency();
+    _lastProScope = _showCrypto;
     WidgetsBinding.instance.addObserver(this);
     ProService.instance.addListener(_onProChanged);
     PrivacyService.instance.hideAmounts.addListener(_scheduleWidgetSnapshot);
@@ -298,18 +338,50 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       if (call.method == 'openDestination') await _consumeWidgetDestination();
     });
     IcloudStorage.dataRevision.addListener(_incomeChanged);
-    IcloudStorage.assetRevision.addListener(_incomeChanged);
+    IcloudStorage.assetRevision.addListener(_onAssetRevision);
     L10n.notifier.addListener(DepositReminders.instance.refresh);
     unawaited(_startNavigation());
+    _scheduleCloseBackfill(const Duration(seconds: 2));
     unawaited(_refreshCrypto());
-    _cryptoTimer = Timer.periodic(const Duration(minutes: 5), (_) {
-      if (_foreground) unawaited(_refreshCrypto());
-    });
+    _cryptoTimer = Timer.periodic(
+      const Duration(seconds: AppConfig.refreshIntervalSec),
+      (_) => _refreshCryptoIfDue(),
+    );
   }
 
   void _incomeChanged() {
     DepositReminders.instance.refresh();
     if (mounted && _currentIndex == 0) _analysisKey.currentState?.reloadTerms();
+  }
+
+  bool _assetSamplePending = false;
+
+  void _onAssetRevision() {
+    _incomeChanged();
+    _assetSamplePending = true;
+    _sampleChangedAssets();
+  }
+
+  void _sampleChangedAssets() {
+    if (!_assetSamplePending || !_foreground || _automaticSamplesInFlight > 0) {
+      return;
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted &&
+          _assetSamplePending &&
+          _foreground &&
+          _automaticSamplesInFlight == 0) {
+        _assetSamplePending = false;
+        unawaited(_sampleOverviewFromCurrentInputs());
+      }
+    });
+    WidgetsBinding.instance.scheduleFrame();
+  }
+
+  void _finishAutomaticSample() {
+    if (!mounted) return;
+    setState(() => _automaticSamplesInFlight--);
+    _sampleChangedAssets();
   }
 
   Future<void> _startNavigation() async {
@@ -376,17 +448,29 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
 
   void _onProChanged() {
     _refreshHeader();
-    if (ProService.instance.isPro) unawaited(_refreshCrypto());
+    final current = ProService.instance.isPro;
+    if (_lastProScope == current) return;
+    _lastProScope = current;
+    unawaited(_sampleOverviewFromCurrentInputs(refreshCrypto: current));
   }
 
-  Future<bool> _refreshCrypto() {
+  void _refreshCryptoIfDue() {
+    if (_foreground && _showCrypto && _crypto.isRefreshDue) {
+      unawaited(_sampleOverviewFromCurrentInputs(refreshCrypto: true));
+    }
+  }
+
+  Future<bool> _refreshCrypto({bool force = false}) {
     if (_demo == null && !ProService.instance.isPro) {
       return Future.value(true);
     }
     if (_cryptoRefresh case final inFlight?) return inFlight;
+    if (_demo == null && !force && !_crypto.isRefreshDue) {
+      return Future.value(true);
+    }
     final future =
         () async {
-          final complete = await _crypto.refresh();
+          final complete = await _crypto.refresh(force: force || _demo != null);
           if (_demo == null) await ExchangeRateService().fetchRates();
           return complete;
         }().whenComplete(() {
@@ -406,9 +490,14 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     AppReview.instance.cancel();
     _foreground = state == AppLifecycleState.resumed;
     if (_foreground) {
+      setState(() => _portfolioHistoryRevision++);
       _incomeChanged();
       unawaited(ProService.instance.refresh());
-      unawaited(_refreshCrypto());
+      _refreshCryptoIfDue();
+      _sampleChangedAssets();
+      _scheduleCloseBackfill();
+    } else {
+      _closeBackfillTimer?.cancel();
     }
   }
 
@@ -481,22 +570,13 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     setState(() => _automaticSamplesInFlight++);
     unawaited(
       _recordOverview()
-          .then<void>(
-            (complete) {
-              if (!complete && _lastAutomaticPortfolioAttempt == now) {
-                _lastAutomaticPortfolioAttempt = null;
-              }
-            },
-            onError: (Object error) {
-              if (_lastAutomaticPortfolioAttempt == now) {
-                _lastAutomaticPortfolioAttempt = null;
-              }
-              debugPrint('[AssetHistory] Refresh failed: ${error.runtimeType}');
-            },
-          )
-          .whenComplete(() {
-            if (mounted) setState(() => _automaticSamplesInFlight--);
-          }),
+          .then<void>((result) {
+            if (!result.accepted && _lastAutomaticPortfolioAttempt == now) {
+              _lastAutomaticPortfolioAttempt = null;
+            }
+            debugPrint('[AssetHistory] stocks refresh: ${result.name}');
+          })
+          .whenComplete(_finishAutomaticSample),
     );
   }
 
@@ -512,23 +592,96 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       return false;
     }
     if (_demo != null) return _refreshCrypto();
-    return _recordOverview();
+    return (await _recordOverview(forceCrypto: true)).accepted;
   }
 
-  Future<bool> _recordOverview() async {
+  Future<void>? _coupledOverview;
+
+  Future<void> _refreshCryptoAndOverview() =>
+      _sampleOverviewFromCurrentInputs(refreshCrypto: true, forceCrypto: true);
+
+  Future<void> _sampleOverviewFromCurrentInputs({
+    bool refreshCrypto = false,
+    bool forceCrypto = false,
+  }) {
+    if (_demo != null) {
+      return _refreshCrypto().then<void>((_) {});
+    }
+    if (_coupledOverview case final running?) return running;
+    if (!mounted || !_foreground) return Future.value();
+    setState(() => _automaticSamplesInFlight++);
+    final future =
+        () async {
+          try {
+            if (refreshCrypto && !await _refreshCrypto(force: forceCrypto)) {
+              debugPrint('[AssetHistory] crypto refresh: skippedIncomplete');
+              return;
+            }
+            final stock = _stockKey.currentState;
+            if (stock == null || !mounted || !_foreground) return;
+            if (stock.lastFreshValuationStartedAt == null &&
+                !await stock.refreshQuotes(
+                  publishOverview: false,
+                  forceQuotes: !refreshCrypto || forceCrypto,
+                )) {
+              return;
+            }
+            final result = await _recordOverview(cryptoReady: refreshCrypto);
+            debugPrint('[AssetHistory] portfolio refresh: ${result.name}');
+          } catch (error) {
+            debugPrint(
+              '[AssetHistory] portfolio refresh: failed (${error.runtimeType})',
+            );
+          }
+        }().whenComplete(() {
+          _coupledOverview = null;
+          _finishAutomaticSample();
+        });
+    return _coupledOverview = future;
+  }
+
+  Future<SampleWriteResult> _recordOverview({
+    bool cryptoReady = false,
+    bool forceCrypto = false,
+  }) async {
+    try {
+      return await _writeOverview(
+        cryptoReady: cryptoReady,
+        forceCrypto: forceCrypto,
+      );
+    } catch (error) {
+      return IcloudStorage.classifySampleFailure(error);
+    }
+  }
+
+  Future<SampleWriteResult> _writeOverview({
+    required bool cryptoReady,
+    required bool forceCrypto,
+  }) async {
     final stock = _stockKey.currentState;
-    if (stock == null || !mounted || !_foreground) return false;
+    if (stock == null || !mounted || !_foreground) {
+      return SampleWriteResult.skippedIncomplete;
+    }
     final positions = stock.stocks;
     final startedAt = DateTime.now();
+    final quoteStartedAt = stock.lastFreshValuationStartedAt;
+    final stockSource = stock.lastFreshStockSource;
+    if (quoteStartedAt == null || stockSource == null) {
+      return SampleWriteResult.skippedIncomplete;
+    }
     final dataRevision = IcloudStorage.dataRevision.value;
     final pro = ProService.instance;
     // 复用启动中的权益查询，避免先按免费版采样，或错过本轮有效行情。
     if (pro.loading) await pro.refresh();
-    if (!mounted || !_foreground || (!pro.isPro && pro.error != null)) {
-      return false;
+    if (!mounted || !_foreground || !pro.portfolioAccessKnown) {
+      return SampleWriteResult.skippedIncomplete;
     }
     final includeCrypto = _showCrypto;
-    if (!await _refreshCrypto()) return false;
+    if (!cryptoReady && !await _refreshCrypto(force: forceCrypto)) {
+      return SampleWriteResult.skippedIncomplete;
+    }
+    final cryptoCoverage = includeCrypto ? _crypto.valuationCoverage : null;
+    final cryptoUsd = includeCrypto ? _crypto.totalUsd.toDouble() : 0.0;
 
     final assetRevision = IcloudStorage.assetRevision.value;
     final (assets, categories, _) = await AssetDataManager.loadCategoryState();
@@ -537,10 +690,16 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       assets,
       categories,
       positions,
-      includeCrypto ? _crypto.totalUsd.toDouble() : 0,
+      cryptoUsd,
+      cryptoIncluded: includeCrypto,
+      cryptoCoverage: cryptoCoverage,
+      cryptoConfigured: includeCrypto ? _crypto.connections.isNotEmpty : null,
       now: now,
     );
-    if (observation == null) return false;
+    final assetSource = IcloudStorage.assetSnapshotFor(assets);
+    if (observation == null || assetSource == null) {
+      return SampleWriteResult.skippedIncomplete;
+    }
     final fx = ExchangeRateService();
     final needsRates = observation.amounts.keys.any(
       (key) => ExchangeRateService.requiresExchangeRate(key.currency, 'USD'),
@@ -552,15 +711,29 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         _showCrypto == includeCrypto &&
         _valuationStatus == ValuationStatus.ready &&
         (!includeCrypto ||
-            (_crypto.initialized && !_crypto.syncing && !_crypto.incomplete)) &&
-        (!needsRates || fx.canSample) &&
-        DateUtils.isSameDay(startedAt, DateTime.now()) &&
+            (_crypto.initialized &&
+                !_crypto.syncing &&
+                !_crypto.incomplete &&
+                cryptoUsd == _crypto.totalUsd.toDouble() &&
+                cryptoCoverage == _crypto.valuationCoverage)) &&
+        (!needsRates ||
+            (fx.canSample &&
+                observation.fetched == fx.lastUpdatedAt?.toUtc() &&
+                observation.source == fx.sourceUpdatedAt?.toUtc())) &&
+        isCurrentPortfolioSample(quoteStartedAt, DateTime.now()) &&
         IcloudStorage.assetRevision.value == assetRevision &&
         IcloudStorage.dataRevision.value == dataRevision;
-    if (!isCurrent()) return false;
-    await IcloudStorage.portfolioDays(observation, isCurrent);
-    if (mounted) setState(() => _portfolioHistoryRevision++);
-    return true;
+    if (!isCurrent()) return SampleWriteResult.skippedIncomplete;
+    final result = await IcloudStorage.recordPortfolioSample(
+      observation,
+      startedAt,
+      assetSource: assetSource,
+      quoteStartedAt: quoteStartedAt,
+      stockSource: stockSource,
+      isCurrent: isCurrent,
+    );
+    if (mounted && result.accepted) setState(() => _portfolioHistoryRevision++);
+    return result;
   }
 
   Future<void> _publishWidgetSnapshot(int generation) async {
@@ -683,6 +856,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     if (widget.dividendService == null) _dividendService.dispose();
     WidgetsBinding.instance.removeObserver(this);
     _cryptoTimer?.cancel();
+    _closeBackfillTimer?.cancel();
     _widgetSnapshotTimer?.cancel();
     _crypto.removeListener(_refreshHeader);
     ExchangeRateService().removeListener(_refreshHeader);
@@ -696,7 +870,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       );
       L10n.notifier.removeListener(_scheduleWidgetSnapshot);
       IcloudStorage.dataRevision.removeListener(_incomeChanged);
-      IcloudStorage.assetRevision.removeListener(_incomeChanged);
+      IcloudStorage.assetRevision.removeListener(_onAssetRevision);
       L10n.notifier.removeListener(DepositReminders.instance.refresh);
       DepositReminders.instance.stop();
       _widgetNavigation.setMethodCallHandler(null);
@@ -812,7 +986,13 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                                                 false)),
                                 demo: _demo != null,
                                 historyRevision: _portfolioHistoryRevision,
-                                loadHistory: IcloudStorage.portfolioDays,
+                                loadHistory: () =>
+                                    IcloudStorage.portfolioDaysForDisplay(
+                                      _showCrypto ||
+                                          !ProService
+                                              .instance
+                                              .portfolioAccessKnown,
+                                    ),
                                 refresh: _refreshOverview,
                               ),
                               currencyInHeader: true,
@@ -891,6 +1071,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                             ),
                             CryptoPage(
                               key: _cryptoKey,
+                              onRefresh: _refreshCryptoAndOverview,
                               store: _crypto,
                               currency: _selectedCurrency,
                             ),
@@ -915,9 +1096,11 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                               cryptoUpdatedAt: _showCrypto
                                   ? _crypto.oldestUpdate
                                   : null,
-                              onRefreshCrypto: _showCrypto
-                                  ? () => _refreshCrypto()
-                                  : null,
+                              onRefreshValuation: () =>
+                                  _sampleOverviewFromCurrentInputs(
+                                    refreshCrypto: _showCrypto,
+                                    forceCrypto: _showCrypto,
+                                  ),
                               currency: _selectedCurrency,
                               onHeaderChanged: _refreshHeader,
                             ),
