@@ -25,7 +25,7 @@ iAssets 是支持 iPhone、iPad 和 Android 手机／平板的开源资产管理
 
 ## 主要功能
 
-- **资产预测（3.4 测试版 · Pro）**　用已有记录估算未来 3 个月至 5 年的资产变化，从十种模型中选择，最多叠加五条曲线，用实际余额做[历史回测](docs/forecast.md)。
+- **资产预测（3.4 测试版 · Pro）**　在**分析 → 资产预测**用每日资产快照估算未来 3 个月至 5 年的变化。十种模型可选，最多同时比较五种，并用实际余额做[历史回测](docs/forecast.md)。每种模型都显示所需记录。
 - **追踪股票持仓**　同一只股票可分[交易账户](docs/trading-accounts.md)记录成本、股息和平仓历史。可校正股数与成本，查看盈亏曲线和[公司行动](docs/corporate-actions.md)。平仓后仍可回看交易、股息和盈亏，重新开仓单独记账。
 - **查看收入日历**　在[收入日历](docs/dividend-analysis.md)按时间和收入类型筛选待核对项，分账户登记股息，试算存款到期可用资金。查看持股数量、每股派息和定期利息变化对同比收入的影响。
 - **只读查看币安资产**　查看现货、合约和带单资产。iOS 可通过系统 iCloud 钥匙串同步凭证；Android 凭证在本机加密保存，JSON 导出均不包含凭证。App 不执行交易或转账。
@@ -49,7 +49,7 @@ iAssets 是支持 iPhone、iPad 和 Android 手机／平板的开源资产管理
 | --- | --- | --- |
 | [<img src="docs/images/iphone-17-pro/zh-light-analysis-annual.webp" width="220" alt="查看年度收入贡献">](docs/images/iphone-17-pro/zh-light-analysis-annual.webp) | [<img src="docs/images/iphone-17-pro/zh-light-analysis-forecast.webp" width="220" alt="预测资产变化 · Pro">](docs/images/iphone-17-pro/zh-light-analysis-forecast.webp) | [<img src="docs/images/iphone-17-pro/zh-light-crypto.webp" width="220" alt="只读查看币安资产">](docs/images/iphone-17-pro/zh-light-crypto.webp) |
 
-[iPad 展示图](docs/images/ipad-air-13/zh-light-analysis-annual.webp) · [更多 iPhone 截图](docs/images/iphone-17-pro)
+[iPad 展示图](docs/images/ipad-air-13/zh-light-analysis-forecast.webp) · [更多 iPhone 截图](docs/images/iphone-17-pro)
 
 ### Android（测试版）
 
@@ -61,7 +61,7 @@ iAssets 是支持 iPhone、iPad 和 Android 手机／平板的开源资产管理
 | --- | --- | --- |
 | [<img src="docs/images/android-beta/phone/zh-light-analysis-annual.png" width="220" alt="查看年度收入贡献">](docs/images/android-beta/phone/zh-light-analysis-annual.png) | [<img src="docs/images/android-beta/phone/zh-light-analysis-forecast.png" width="220" alt="预测资产变化 · Pro">](docs/images/android-beta/phone/zh-light-analysis-forecast.png) | [<img src="docs/images/android-beta/phone/zh-light-crypto.png" width="220" alt="只读查看币安资产">](docs/images/android-beta/phone/zh-light-crypto.png) |
 
-[平板展示图](docs/images/android-beta/tablet/zh-light-analysis-annual.png) · [更多 Android 截图](docs/images/android-beta/phone)
+[平板展示图](docs/images/android-beta/tablet/zh-light-analysis-forecast.png) · [更多 Android 截图](docs/images/android-beta/phone)
 
 ## 反馈与交流
 

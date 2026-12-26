@@ -1,7 +1,7 @@
 iAssets: Dine aktiver
 
 Formueprognose · Pro
-Anslå formuen 3 måneder til 5 år frem med din historik uden ekstra indtastning. Sammenlign fem modeller og kontrollér fejl i forhold til tidligere saldi. Kun skøn. Tidligere resultater garanterer ikke fremtidige resultater.
+Anslå formuen 3 måneder til 5 år frem med din historik uden ekstra indtastning. Vælg mellem ti modeller, sammenlign op til fem ad gangen og kontrollér fejl i forhold til tidligere saldi. Kun skøn. Tidligere resultater garanterer ikke fremtidige resultater.
 
 Hvor meget forventer du i udbytte og renter denne måned? Se aktier, fonde, kontanter og indskud i din foretrukne valuta.
 

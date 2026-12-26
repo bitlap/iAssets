@@ -781,7 +781,6 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                       children: [
                         PageView(
                           key: const ValueKey('app-pages'),
-                          reverse: true,
                           controller: _pageController,
                           onPageChanged: (i) {
                             _syncStockTotalValue();

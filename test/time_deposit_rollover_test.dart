@@ -1,6 +1,6 @@
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
-import 'package:assets/widgets/common/app_popup_menu.dart';
+import 'package:assets/widgets/common/action_sheet.dart';
 
 import 'dart:convert';
 import 'dart:io';
@@ -59,14 +59,11 @@ Future<void> openCardMenu(WidgetTester tester, String assetId) async {
   await tester.pumpAndSettle();
   final card = find.byKey(ValueKey('asset_$assetId'));
   await tester.ensureVisible(card);
-  final trigger = find.descendant(
-    of: card,
-    matching: find.byType(AppPopupMenuButton<Object>),
-  );
+  final trigger = find.byKey(ValueKey('asset-actions-$assetId'));
   final anchor = tester.getRect(trigger);
   await tester.tap(trigger);
   await tester.pumpAndSettle();
-  final items = find.byType(PopupMenuItem<Object>);
+  final items = find.byType(AppSheetAction);
   final bounds = tester
       .getRect(items.first)
       .expandToInclude(tester.getRect(items.last));
@@ -224,14 +221,12 @@ void main() {
         await settleStorage(tester);
         await openCardMenu(tester, 'deposit');
         final actions = tester
-            .widgetList<PopupMenuItem<Object>>(
-              find.byWidgetPredicate((w) => w is PopupMenuItem<Object>),
-            )
+            .widgetList<AppSheetAction>(find.byType(AppSheetAction))
             .toList();
         expect(actions, hasLength(4));
-        expect((actions.first.child as Text).data, L10n.t('assetEdit'));
+        expect(actions.first.title, L10n.t('assetEdit'));
         expect(find.text(L10n.t('reminderTitle')), findsOneWidget);
-        expect(actions.every((action) => action.enabled), isTrue);
+        expect(actions.every((action) => action.onTap != null), isTrue);
         expect(find.text(L10n.t('assetCategoryMove')), findsOneWidget);
         expect(find.byType(TextField), findsNothing);
         await tester.tap(find.text(L10n.t('depositRollover')));
@@ -291,7 +286,7 @@ void main() {
     await settleStorage(tester);
     await openCardMenu(tester, 'cash');
     expect(find.text(L10n.t('depositRollover')), findsNothing);
-    expect(find.byType(PopupMenuItem<Object>), findsNWidgets(2));
+    expect(find.byType(AppSheetAction), findsNWidgets(2));
     expect(find.text(L10n.t('assetCategoryMove')), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());
     await drainTestStorage(tester);

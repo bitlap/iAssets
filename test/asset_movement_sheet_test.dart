@@ -169,7 +169,7 @@ void main() {
       final start = tester.getCenter(transfer);
       final transferHeight = tester.getSize(pages).height;
       final drag = await tester.startGesture(tester.getCenter(transfer));
-      await drag.moveBy(Offset(-width * .6, 0));
+      await drag.moveBy(Offset(width * .6, 0));
       await tester.pump();
       expect(
         tester.getCenter(indicator).dx,
@@ -178,11 +178,11 @@ void main() {
       final left = tester.getTopLeft(pages).dx;
       expect(
         tester.getTopLeft(transferBody).dx,
-        closeTo(left - width * .6, .1),
+        closeTo(left + width * .6, .1),
       );
       expect(
         tester.getTopLeft(decreaseBody).dx,
-        closeTo(left + width * .4, .1),
+        closeTo(left - width * .4, .1),
       );
       final midwayHeight = tester.getSize(pages).height;
       expect(destination, findsOneWidget);
@@ -203,7 +203,7 @@ void main() {
       );
 
       final cancelled = await tester.startGesture(tester.getCenter(decrease));
-      await cancelled.moveBy(Offset(width * .65, 0));
+      await cancelled.moveBy(Offset(-width * .65, 0));
       await tester.pump();
       expect(
         tester.getCenter(indicator).dx,
@@ -218,7 +218,7 @@ void main() {
         double fraction,
         Finder selected,
       ) async {
-        await tester.drag(origin, Offset(width * fraction, 0));
+        await tester.drag(origin, Offset(-width * fraction, 0));
         await tester.pumpAndSettle();
         expectIndicatorAt(selected);
         expect(appPages.page, 1);
@@ -227,7 +227,7 @@ void main() {
       }
 
       await swipe(decrease, .25, decrease);
-      await tester.fling(decrease, Offset(width * .3, 0), 1400);
+      await tester.fling(decrease, Offset(-width * .3, 0), 1400);
       await tester.pumpAndSettle();
       expectIndicatorAt(transfer);
       await swipe(transfer, .8, transfer);

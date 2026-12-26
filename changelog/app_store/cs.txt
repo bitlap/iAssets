@@ -1,7 +1,7 @@
 iAssets: Majetek a dividendy
 
 Prognóza majetku · Pro
-Odhadněte majetek na 3 měsíce až 5 let podle historie bez dalších vstupů. Porovnejte pět modelů a ověřte chyby vůči minulým zůstatkům. Pouze odhad. Minulé výsledky nezaručují budoucí výsledky.
+Odhadněte majetek na 3 měsíce až 5 let podle historie bez dalších vstupů. Vyberte z deseti modelů, porovnejte až pět najednou a ověřte chyby vůči minulým zůstatkům. Pouze odhad. Minulé výsledky nezaručují budoucí výsledky.
 
 Kolik tento měsíc očekáváte na dividendách a úrocích? Zjistěte hodnotu akcií, fondů, hotovosti a vkladů ve zvolené měně.
 

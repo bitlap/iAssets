@@ -1,5 +1,5 @@
+• Open Analysis → Asset Forecast. Try the ten models, compare up to five, and check backtesting and insufficient-history messages.
 • Refresh the overview. Check that totals wait for asset data and missing quotes trigger a warning.
-• In Analysis and asset changes, swipe on both the tabs and the content. Swipe left for the previous page and right for the next. Check list spacing and the top edges of pop-ups.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 
