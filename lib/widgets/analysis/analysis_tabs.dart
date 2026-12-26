@@ -114,7 +114,6 @@ class _AnalysisPagerState extends State<AnalysisPager> {
         Expanded(
           child: PageView.builder(
             key: const ValueKey('analysis-pages'),
-            reverse: true,
             controller: _pages,
             onPageChanged: widget.onPageChanged,
             physics: const NeverScrollableScrollPhysics(

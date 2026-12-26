@@ -11,7 +11,6 @@ mixin SheetModeSwipe<W extends StatefulWidget, M extends Enum> on State<W> {
   List<M> get modes;
   M get selectedMode;
   bool get modeLocked => false;
-  bool get dragFollowsSelection => false;
   void changeMode(M mode);
   String modeLabel(M mode);
   String get modeKeyPrefix;
@@ -81,7 +80,6 @@ mixin SheetModeSwipe<W extends StatefulWidget, M extends Enum> on State<W> {
           key: ValueKey('$modeKeyPrefix-pages'),
           controller: _pages,
           scrollDirection: Axis.horizontal,
-          reverse: dragFollowsSelection,
           physics: const NeverScrollableScrollPhysics(
             parent: PageScrollPhysics(parent: ClampingScrollPhysics()),
           ),
@@ -91,11 +89,7 @@ mixin SheetModeSwipe<W extends StatefulWidget, M extends Enum> on State<W> {
               final page = _page;
               return _PageRow(
                 page: page,
-                textDirection: dragFollowsSelection
-                    ? Directionality.of(context) == TextDirection.ltr
-                          ? TextDirection.rtl
-                          : TextDirection.ltr
-                    : Directionality.of(context),
+                textDirection: Directionality.of(context),
                 children: [
                   for (final mode in modes)
                     SizedBox(

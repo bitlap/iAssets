@@ -103,8 +103,6 @@ class _AssetMovementSheetState extends State<AssetMovementSheet>
   @override
   bool get modeLocked => _saving;
   @override
-  bool get dragFollowsSelection => true;
-  @override
   String get modeKeyPrefix => 'movement';
   @override
   String modeLabel(AssetMovementKind mode) => assetMovementLabel(mode);

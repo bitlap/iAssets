@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "f39fd85fcf662a6339454038f84c0e1df9272b7c067ceae003e02d99306f3042",
+    "uiSha256": "676f61afdc442b18048b301d9211b6031bf7da4fa495b67f33114a1807e9bae0",
     "iosManifestSha256": "a98ea7276525d4f8607400e516f91568f325301cdbc49ff867631f6e80b0c1e6",
     "androidCaptureSha256": "e89c5bdf3aea4425633010ba3c4f114b74654b8e17603202130b0a6b135bcfd8",
-    "reason": "同一干净提交 7861c03a、演示种子 20261225，重拍并检查 iPhone、iPad、Android 手机和平板的三语八个场景。核对预测页与平板分栏、股票和资产列表、币种弹窗及 Android 内测标识。"
+    "reason": "沿用已复核的 iPhone、iPad、Android 手机和平板三语八场景，原始截图和采集提交保持不变。本次调整横向翻页方向；归位后的标签顺序、内容布局和截图脚本的点按路径相同。"
   }
 }
