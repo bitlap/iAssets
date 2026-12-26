@@ -22,12 +22,12 @@ LANGUAGE_SCRIPT = (HERE / 'language.js').read_text(encoding='utf-8').strip()
 ICONS = {
     'stocks': 'M2 17L9 10L13 14L22 5 M16 5H22V11',
     'analysis-annual': 'M4 20V13 M12 20V4 M20 20V9',
-    'analysis-forecast': 'M3 3V21H21 M5 16L10 11L13 14L21 5 M16 5H21V10',
     'analysis-calendar': 'M3 5H21V21H3Z M7 3V7 M17 3V7 M3 10H21 M8 15H9 M14 15H15',
     'assets': 'M2 9L12 3L22 9H2Z M5 12V18 M12 12V18 M19 12V18 M2 21H22',
     'currency': 'M3 8H21L16 3 M21 16H3L8 21',
     'reminders': 'M4 17H20L18 13V9A6 6 0 0 0 6 9V13Z M10 21H14 M12 1V3',
     'crypto': 'M4 6L18 2V6 M4 6H21V21H4Z M21 11H15V16H21 M17 13.5H18',
+    'analysis-forecast': 'M3 3V21H21 M5 16L10 11L13 14L21 5 M16 5H21V10',
 }
 
 
@@ -131,7 +131,7 @@ def product(root, prefix, text):
     <div id="device-options" role="tabpanel" aria-labelledby="preview-ios">
       <div class="device-switch" data-device-group="ios" role="tablist" aria-label="{text['preview.device']}"><button type="button" role="tab" id="device-ios" data-device="ios" aria-controls="preview-panel" aria-selected="true">iPhone</button><button type="button" role="tab" id="device-ipad" data-device="ipad" aria-controls="preview-panel" aria-selected="false" tabindex="-1">iPad</button></div>
       <div class="device-switch" data-device-group="android" role="tablist" aria-label="{text['preview.device']}" hidden><button type="button" role="tab" id="device-android" data-device="android" aria-controls="preview-panel" aria-selected="true">{text['preview.phone']}</button><button type="button" role="tab" id="device-androidtablet" data-device="androidtablet" aria-controls="preview-panel" aria-selected="false" tabindex="-1">{text['preview.android.tablet']}</button></div>
-      <div class="art" id="preview-panel" role="tabpanel" aria-labelledby="device-ios">{screen('stocks', True)}{screen('analysis-forecast', True)}</div>
+      <div class="art" id="preview-panel" role="tabpanel" aria-labelledby="device-ios">{screen('stocks', True)}{screen('analysis-annual', True)}</div>
     </div></div>
   </section>
   <section class="workflow" aria-labelledby="workflow-title">
