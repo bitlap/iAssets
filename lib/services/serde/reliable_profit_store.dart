@@ -139,6 +139,11 @@ class ReliableProfitStore {
           throw const FormatException('Invalid intraday sample metadata');
         }
       }
+      if (value.containsKey('marketCloseCutoff') &&
+          (value['marketCloseCutoff'] is! bool ||
+              value['closingRates'] == null)) {
+        throw const FormatException('Invalid market cutoff metadata');
+      }
       if (value.containsKey('cycleProfits')) {
         final parts = value['cycleProfits'];
         if (value['holdingProfit'] is! num ||
@@ -346,15 +351,15 @@ class ReliableProfitStore {
   Future<void> synchronize() async => _store.read();
 
   static List<ProfitSnapshot> _dailyHistory(List<ProfitSnapshot> rows) {
-    final legacyDays = {
+    // Keep both sources in the replica. Only the display projection prefers
+    // a close, including when an older client syncs a legacy point later.
+    final closes = {
       for (final row in rows)
-        if (!row.closeBackfilled) TradingDayUtil.tradingDayKey(row.time),
+        if (row.closeBackfilled) TradingDayUtil.tradingDayKey(row.time): row,
     };
     return [
       for (final row in rows)
-        if (!row.closeBackfilled ||
-            !legacyDays.contains(TradingDayUtil.tradingDayKey(row.time)))
-          row,
+        if ((closes[TradingDayUtil.tradingDayKey(row.time)] ?? row) == row) row,
     ];
   }
 
@@ -380,6 +385,8 @@ class ReliableProfitStore {
       (data) => {
         for (final e in data.entries)
           if (!e.key.startsWith('$kind/')) e.key: e.value,
+        // Saving the displayed list must not delete the hidden originals.
+        if (kind == 'daily') ..._hiddenDaily(data),
         ...desired,
       },
       baseRevision: base,
@@ -387,13 +394,23 @@ class ReliableProfitStore {
     _revisions[rows] = saved.revision;
   }
 
-  Future<Set<String>> occupiedDays() async {
-    final data = (await _store.read()).visible;
+  static Map<String, Object?> _hiddenDaily(Map<String, Object?> data) {
+    final rows = _history(data, 'daily');
+    final shown = _dailyHistory(rows).toSet();
     return {
-      for (final point in _history(data, 'daily'))
-        TradingDayUtil.tradingDayKey(point.time),
+      for (final row in rows)
+        if (!shown.contains(row))
+          _pointId('daily', row.time): data[_pointId('daily', row.time)],
     };
   }
+
+  static Set<String> _closeDays(Map<String, Object?> data) => {
+    for (final point in _history(data, 'daily'))
+      if (point.closeBackfilled) TradingDayUtil.tradingDayKey(point.time),
+  };
+
+  Future<Set<String>> occupiedDays() async =>
+      _closeDays((await _store.read()).visible);
 
   Future<int> insertBackfills(
     List<ProfitSnapshot> samples, {
@@ -403,17 +420,29 @@ class ReliableProfitStore {
     if (samples.isEmpty) return 0;
     final state = await _store.read();
     if (!isCurrent()) return 0;
-    final occupied = {
-      for (final point in _history(state.visible, 'daily'))
-        TradingDayUtil.tradingDayKey(point.time),
-    };
-    final rows = [
-      for (final sample in samples)
-        if (sample.closeBackfilled &&
-            sample.time.isBefore(now) &&
-            occupied.add(TradingDayUtil.tradingDayKey(sample.time)))
-          sample,
-    ];
+    final occupied = _closeDays(state.visible);
+    final rows = <ProfitSnapshot>[];
+    for (final sample in samples) {
+      if (!sample.closeBackfilled ||
+          !sample.time.isBefore(now) ||
+          !occupied.add(TradingDayUtil.tradingDayKey(sample.time))) {
+        continue;
+      }
+      // IDs are timestamps. Never replace a legacy record at the exact cutoff.
+      var at = sample.time.toUtc();
+      while (state.visible.containsKey(_pointId('daily', at))) {
+        at = at.add(const Duration(microseconds: 1));
+      }
+      if (!at.isBefore(now)) continue;
+      rows.add(
+        at.isAtSameMomentAs(sample.time)
+            ? sample
+            : ProfitSnapshot.fromJson({
+                ...sample.toJson(),
+                'time': at.toIso8601String(),
+              }),
+      );
+    }
     if (rows.isEmpty) return 0;
     await _store.update(
       (current) => {...current, ..._encodeHistory('daily', rows)},
@@ -732,8 +761,7 @@ class ReliableProfitStore {
 
   Future<Map<String, dynamic>> exportData({bool portable = false}) async {
     final data = (await _store.read()).visible;
-    final rows = _history(data, 'daily');
-    final daily = portable ? _dailyHistory(rows) : rows;
+    final daily = _history(data, 'daily');
     return {
       'daily': daily.map((s) => s.toJson()).toList(),
       'intraday': portable

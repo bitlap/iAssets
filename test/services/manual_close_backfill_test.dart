@@ -55,7 +55,7 @@ void main() {
       for (final s in holdings)
         s.positionKey: [
           trade().copyWith(date: dates[100]),
-          trade().copyWith(date: dates.first.subtract(const Duration(days: 1))),
+          trade().copyWith(date: dates.first.subtract(const Duration(days: 3))),
         ],
     }, {});
     var calls = 0, active = 0, peak = 0, fx = 0;
@@ -75,6 +75,7 @@ void main() {
         active--;
         return (
           prices: {for (final day in days) day: (price: 12.0, currency: 'USD')},
+          suspensions: <String>{},
           splits: <CorporateAction>[],
         );
       },
@@ -90,7 +91,8 @@ void main() {
     expect(progress, List.generate(9, (i) => i));
     expect(rows.length, dates.length);
     expect(rows[99].totalProfit, 180);
-    expect(rows[100].totalProfit, 360);
+    expect(rows[100].totalProfit, 180);
+    expect(rows[101].totalProfit, 360);
   });
 
   test('手动补算跨年，保护原日线、复用缓存、限制重复请求，普通备份可恢复', () async {
@@ -109,7 +111,7 @@ void main() {
       [s],
       {
         s.positionKey: [
-          trade().copyWith(date: dates.first.subtract(const Duration(days: 2))),
+          trade().copyWith(date: dates.first.subtract(const Duration(days: 7))),
         ],
       },
       {},
@@ -124,7 +126,7 @@ void main() {
     await http.runWithClient(
       () async {
         final result = await run();
-        expect(result.added, dates.length - 1);
+        expect(result.added, dates.length);
         expect(result.failed, 0);
         expect(requests, 4);
         await expectLater(run(), throwsA(isA<BackfillThrottled>()));
@@ -189,8 +191,18 @@ void main() {
     expect(await BackupService.importAll(data, throwOnError: true), isTrue);
     final restored = await StockDataManager.loadDailyProfitHistory();
     expect(restored.length, dates.length);
-    expect(restored.where((r) => r.closeBackfilled).length, dates.length - 1);
-    expect(restored.singleWhere((r) => !r.closeBackfilled).totalProfit, 777);
+    expect(
+      restored.every((r) => r.closeBackfilled && r.marketCloseCutoff),
+      isTrue,
+    );
+    final raw = await IcloudStorage.exportProfitHistory(portable: true);
+    expect(raw['daily'], hasLength(dates.length + 1));
+    expect(
+      (raw['daily'] as List).singleWhere(
+        (r) => r['closingRates'] == null,
+      )['totalProfit'],
+      777,
+    );
     expect((await IcloudStorage.loadTodayProfit()).points, isEmpty);
     await IcloudStorage.saveStocks([], {}, {});
     expect(

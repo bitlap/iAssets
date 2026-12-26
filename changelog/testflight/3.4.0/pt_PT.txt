@@ -1,5 +1,5 @@
-• Confirme o símbolo e o mercado no resumo anual. Expanda uma ação para ver os ícones e o resultado por conta.
-• Complete o histórico e verifique se a última taxa de câmbio disponível substitui as taxas em falta. Confira as notas da análise.
+• Verifique os ganhos e perdas diários das operações antes e depois do fecho de cada bolsa. Inclua feriados, suspensões e fechos antecipados.
+• Complete um ano de ganhos e perdas mantendo os registos diários antigos. Verifique datas e símbolos sem preço de fecho e a data final das estatísticas anuais.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

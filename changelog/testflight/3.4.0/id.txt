@@ -1,5 +1,5 @@
-• Periksa kode saham dan pasar di ringkasan tahunan. Buka kartu untuk melihat ikon serta laba rugi tiap akun.
-• Lengkapi riwayat dan pastikan kurs terbaru digunakan jika kurs historis tidak tersedia. Periksa catatan analisis.
+• Periksa laba rugi harian untuk transaksi sebelum dan sesudah setiap bursa tutup. Periksa juga hari libur, suspensi, dan penutupan lebih awal.
+• Lengkapi laba rugi setahun dengan tetap menyimpan catatan harian lama. Periksa tanggal dan simbol tanpa harga penutupan serta tanggal akhir statistik tahunan.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

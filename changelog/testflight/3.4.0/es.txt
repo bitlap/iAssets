@@ -1,5 +1,5 @@
-• Revisa el símbolo y el mercado en el resumen anual. Despliega una acción para ver los iconos y el resultado por cuenta.
-• Completa el historial y comprueba que se use el último tipo de cambio disponible cuando falten datos. Revisa las notas del análisis.
+• Comprueba las ganancias y pérdidas diarias de las operaciones antes y después del cierre de cada mercado. Revisa festivos, suspensiones y cierres anticipados.
+• Completa un año de ganancias y pérdidas sin borrar datos diarios antiguos. Revisa las fechas y símbolos sin precio de cierre y la fecha de corte anual.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no pueden importar copias con datos de cuentas en formato 4. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

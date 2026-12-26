@@ -1,5 +1,5 @@
-• Verifică simbolul și piața în rezumatul anual. Extinde o acțiune pentru a vedea pictogramele și rezultatele pe cont.
-• Completează istoricul și verifică dacă ultimul curs valutar disponibil îl înlocuiește pe cel lipsă. Citește notele din analiză.
+• Verificați profitul și pierderea zilnică pentru tranzacțiile înainte și după închiderea fiecărei piețe. Includeți sărbătorile, suspendările și închiderile anticipate.
+• Completează un an de profit și pierdere păstrând înregistrările zilnice vechi. Verifică datele și simbolurile fără preț de închidere și ultima zi din statisticile anuale.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

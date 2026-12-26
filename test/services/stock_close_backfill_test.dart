@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:assets/config/stock_config.dart';
 import 'package:assets/models/corporate_action.dart';
 import 'package:assets/models/stock_model.dart';
+import 'package:assets/services/closed_profit.dart';
+import 'package:assets/utils/monthly_stock_income.dart';
 import 'package:assets/services/historical_stock_closes.dart';
 import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/services/serde/closed_position.dart';
@@ -38,6 +40,103 @@ void main() {
     shares: shares,
     amount: price,
   );
+
+  test('休市登记的平仓沿用前收，节后首日即使单独补算也显示归零', () async {
+    final holiday = DateTime.utc(2026, 12, 25, 22);
+    final reopen = DateTime.utc(2026, 12, 28, 22);
+    final source = StockSnapshot(
+      [],
+      {},
+      {},
+      closed: [
+        ClosedPosition(
+          stock: stock(shares: 0),
+          operations: [
+            tradeAt(DateTime.utc(2026, 12, 25, 15), close: true, price: 9),
+            tradeAt(DateTime.utc(2026, 12, 24, 17)),
+          ],
+          dividends: [],
+        ),
+      ],
+    );
+    Future<ProfitSnapshot> one(DateTime day) async =>
+        (await StockCloseBackfill.reconstruct(
+          source: source,
+          dates: [day],
+          savedRates: [],
+          loadRates: () async => {},
+          loadCloses: (_, days) async {
+            expect(days, {'2026-12-25'});
+            return (
+              prices: {'2026-12-24': (price: 12.0, currency: 'USD')},
+              splits: <CorporateAction>[],
+              suspensions: <String>{},
+            );
+          },
+        )).single;
+    final timeline = ClosedProfitTimeline(source, 'USD');
+    expect(timeline.dailyValue(await one(holiday), false), 20);
+    final flat = await one(reopen);
+    expect(flat.holdingProfit, 0);
+    expect(timeline.dailyValue(flat, false), -10);
+  });
+
+  test('月末盘后平仓，下一交易日才结转，不重复计入持仓与累计收益', () async {
+    final fri = DateTime.utc(2026, 7, 31, 22);
+    final mon = DateTime.utc(2026, 8, 3, 22);
+    final sale = DateTime.utc(2026, 7, 31, 20, 0, 0, 0, 1);
+    final source = StockSnapshot(
+      [],
+      {},
+      {},
+      closed: [
+        ClosedPosition(
+          stock: stock(shares: 0),
+          operations: [
+            tradeAt(mon, executed: sale, price: 15, close: true),
+            tradeAt(DateTime.utc(2026, 7, 31, 20)),
+          ],
+          dividends: [],
+        ),
+      ],
+    );
+    Future<List<ProfitSnapshot>> run(List<DateTime> dates) =>
+        StockCloseBackfill.reconstruct(
+          source: source,
+          dates: dates,
+          savedRates: [],
+          loadRates: () async => {},
+          loadCloses: (_, days) async {
+            expect(days, {'2026-07-31'});
+            return (
+              prices: {'2026-07-31': (price: 12.0, currency: 'USD')},
+              splits: <CorporateAction>[],
+              suspensions: <String>{},
+            );
+          },
+        );
+    final points = await run([fri, mon]);
+    expect(points.map((p) => p.holdingProfit), [20, 0]);
+    expect((await run([mon])).single.holdingProfit, 0);
+    final closed = ClosedProfitTimeline(source, 'USD');
+    expect(
+      points.map(
+        (p) => closed.dailyValue(ProfitSnapshot.fromJson(p.toJson()), false),
+      ),
+      [20, 50],
+    );
+    expect(closed.bySession.flatBoundaries(null, fri, false), isEmpty);
+    expect(
+      closed.dailyValue(
+        ProfitSnapshot(time: fri, totalProfit: 0, closingRates: {'USD': 1}),
+        false,
+      ),
+      50,
+    );
+    final month = monthlyStockIncome(points, source, 'USD', mon).single;
+    expect(month.amount, 30);
+    expect(month.accounts!.fold<double>(0, (a, b) => a + b.amount), 30);
+  });
 
   test('后台每小时可检查，前台同日一次，两端共用一小时请求间隔', () {
     final local = DateTime(2026, 12, 24, 10);
@@ -115,12 +214,13 @@ void main() {
     );
     final rows = await StockCloseBackfill.reconstruct(
       source: source,
-      dates: [close],
+      dates: [next],
       loadCloses: (stock, days) async {
         expect(stock.securityKey, a.securityKey);
         expect(days, {'2026-12-24'});
         return (
           prices: {'2026-12-24': (price: 14.0, currency: 'USD')},
+          suspensions: <String>{},
           splits: <CorporateAction>[],
         );
       },
@@ -161,7 +261,10 @@ void main() {
       closed: [
         ClosedPosition(
           stock: sold,
-          operations: [tradeAt(next, close: true), tradeAt(purchaseTime)],
+          operations: [
+            tradeAt(DateTime.utc(2026, 12, 24, 18), close: true),
+            tradeAt(purchaseTime),
+          ],
           dividends: [],
         ),
       ],
@@ -185,6 +288,7 @@ void main() {
                 currency: stock.currency,
               ),
           },
+          suspensions: <String>{},
           splits: <CorporateAction>[],
         );
       },
@@ -237,6 +341,7 @@ void main() {
       },
       loadCloses: (_, days) async => (
         prices: {for (final d in days) d: (price: 24.0, currency: 'HKD')},
+        suspensions: <String>{},
         splits: <CorporateAction>[],
       ),
     );
@@ -277,6 +382,7 @@ void main() {
               },
         loadCloses: (_, _) async => (
           prices: {if (skip != 'quote') date: (price: 24.0, currency: 'HKD')},
+          suspensions: <String>{},
           splits: [if (skip == 'split') split],
         ),
       );
@@ -432,7 +538,67 @@ void main() {
     expect(requests, before);
   });
 
-  test('补算写入幂等，实采跨设备合并优先，不改日内或基线', () async {
+  test('平仓日持仓归零不请求已卖股票的收盘价，空仓不重复生成零点', () async {
+    final sold = stock(symbol: 'EXIT', shares: 0);
+    final source = StockSnapshot(
+      [],
+      {},
+      {},
+      closed: [
+        ClosedPosition(
+          stock: sold,
+          operations: [
+            tradeAt(DateTime.utc(2026, 12, 23, 21), close: true),
+            tradeAt(purchaseTime),
+          ],
+          dividends: [],
+        ),
+      ],
+    );
+    final rows = await StockCloseBackfill.reconstruct(
+      source: source,
+      dates: [day, next],
+      savedRates: [],
+      loadCloses: (_, _) async => fail('fully closed'),
+      loadRates: () async => fail('no exposure'),
+    );
+    expect(rows.single.time, day);
+    expect(rows.single.holdingProfit, 0);
+    expect(rows.single.cycleProfits, isEmpty);
+  });
+
+  test('手动补算区分无持仓、市场休市及多只股票缺价，不写入部分估值', () async {
+    final stocks = [
+      for (final code in ['ABC', 'XYZ'])
+        stock(symbol: code).copyWith(marketType: 'NASDAQ'),
+    ];
+    final details = BackfillDetails();
+    final holiday = next.add(const Duration(days: 1));
+    final result = await StockCloseBackfill.reconstruct(
+      details: details,
+      source: StockSnapshot(stocks, {
+        for (final s in stocks) s.positionKey: [tradeAt(purchaseTime)],
+      }, {}),
+      dates: [day.subtract(const Duration(days: 7)), day, next, holiday],
+      loadCloses: (stock, days) async => (
+        prices: {date: (price: 14.0, currency: 'USD')},
+        suspensions: <String>{},
+        splits: <CorporateAction>[],
+      ),
+      loadRates: () async => {},
+      savedRates: [],
+    );
+    expect(result.single.time, day);
+    expect(details.noPosition, 1);
+    expect(details.issues[BackfillIssue.closed], {
+      holiday: {'ABC', 'XYZ'},
+    });
+    expect(details.issues[BackfillIssue.missingPrice], {
+      next: {'ABC', 'XYZ'},
+    });
+  });
+
+  test('补算写入幂等，收盘跨设备合并优先，不改日内或基线', () async {
     final root = Directory.systemTemp.createTempSync('close-backfill-');
     addTearDown(() => root.delete(recursive: true));
     final cloud = Directory('${root.path}/cloud')..createSync();
@@ -479,23 +645,19 @@ void main() {
     );
     await b.saveHistory('intraday', [real]);
     expect(await b.occupiedDays(), isEmpty);
-    expect(
-      await b.insertBackfills(
-        [reconstructed],
-        now: next,
-        isCurrent: () => true,
-      ),
-      1,
-    );
-    expect((await b.readHistory('daily')).single.totalProfit, 10);
+
     // A legacy daily point arriving from another device is still preserved.
     await b.saveHistory('daily', [real]);
+    expect(await b.occupiedDays(), isEmpty);
     a.cloudDirectory = b.cloudDirectory = cloud.path;
     await a.synchronize();
     await b.synchronize();
     final visible = await a.readHistory('daily');
-    expect(visible.single.totalProfit, 99);
-    expect(visible.single.closeBackfilled, isFalse);
+    expect(visible.single.totalProfit, 10);
+    expect(visible.single.closeBackfilled, isTrue);
+    expect(await b.occupiedDays(), {date});
+    await a.saveHistory('daily', visible);
+    expect((await b.exportData(portable: true))['daily'], hasLength(2));
     expect((await a.readHistory('intraday')).single.totalProfit, 99);
     expect((await a.exportData(portable: true))['intraday'], isEmpty);
     expect(await a.readBaseline(), isNull);

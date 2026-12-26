@@ -1,5 +1,5 @@
-• Sprawdź symbol i rynek w podsumowaniu rocznym. Rozwiń akcję i sprawdź ikony oraz wyniki dla każdego konta.
-• Uzupełnij historię i sprawdź, czy brakujące kursy walut zastępuje ostatni dostępny kurs. Przejrzyj uwagi w analizie.
+• Sprawdź dzienny zysk i stratę dla transakcji przed zamknięciem i po zamknięciu każdej giełdy. Uwzględnij święta, zawieszenia notowań i skrócone sesje.
+• Uzupełnij rok zysków i strat, zachowując stare dane dzienne. Sprawdź daty i symbole bez kursu zamknięcia oraz datę końcową statystyk rocznych.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

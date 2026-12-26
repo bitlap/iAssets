@@ -1,5 +1,5 @@
-• V ročním přehledu ověřte symbol a trh. Rozbalte akcii a zkontrolujte ikony a výsledky podle účtu.
-• Doplňte historii a ověřte, že chybějící měnové kurzy nahradí poslední dostupný kurz. Zkontrolujte poznámky v analýze.
+• Ověřte denní zisk a ztrátu u obchodů před a po uzavření jednotlivých burz. Zkontrolujte svátky, pozastavení obchodování a dřívější uzavření.
+• Doplňte roční historii zisků a ztrát se staršími denními záznamy. Zkontrolujte data a symboly bez závěrečné ceny a poslední den roční statistiky.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

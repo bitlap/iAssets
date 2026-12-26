@@ -222,7 +222,7 @@ class AnalysisPageState extends State<AnalysisPage>
 
   int _request = 0;
   bool _loading = false;
-  bool _weekOnly = false;
+  bool _weekOnly = true;
   DateTime _selected = DateUtils.dateOnly(DateTime.now());
   late DateTime _month = DateTime(_selected.year, _selected.month);
   PositionScope _scope = PositionScope.all;
@@ -497,7 +497,7 @@ class AnalysisPageState extends State<AnalysisPage>
       case 0:
         _selected = DateUtils.dateOnly(DateTime.now());
         _month = DateTime(_selected.year, _selected.month);
-        _weekOnly = false;
+        _weekOnly = true;
         _source = IncomeSource.all;
         _upcomingRange = IncomeRange.initial;
         _plans.clear();

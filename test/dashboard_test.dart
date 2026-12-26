@@ -568,6 +568,18 @@ void main() {
       await tester.pumpAndSettle();
       final sheet = find.byType(DetailListSheet);
       expect(tester.widget<DetailListSheet>(sheet).itemCount, 2);
+      Rect metric(String key) => tester.getRect(
+        find.descendant(of: sheet, matching: find.text(L10n.t(key))),
+      );
+      final changeLabel = metric('activityChange');
+      final percentLabel = metric('dashboardDailyPercent');
+      final fxLabel = metric('dashboardDailyFx');
+      final assetsLabel = metric('assetTotalAssets');
+      expect(changeLabel.top, percentLabel.top);
+      expect(fxLabel.top, assetsLabel.top);
+      expect(fxLabel.top, greaterThan(changeLabel.bottom));
+      expect(changeLabel.left, fxLabel.left);
+      expect(percentLabel.right, assetsLabel.right);
       for (final (index, item) in L10n.dailyComparisonHelp(
         'dashboardDailyHelp',
       ).split('\n\n').indexed) {

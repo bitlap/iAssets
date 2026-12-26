@@ -350,6 +350,9 @@ class ProfitSnapshot {
   final bool finalClose;
   final Map<String, double>? closingRates;
 
+  /// Older points used a single portfolio cutoff for both holdings and sales.
+  final bool marketCloseCutoff;
+
   /// Optional, unrounded open P&L per holding cycle in the point's currency.
   /// Only anonymous cycle keys are stored, never account names.
   final Map<String, double>? cycleProfits;
@@ -367,6 +370,7 @@ class ProfitSnapshot {
     this.holdingDividends,
     this.finalClose = false,
     this.closingRates,
+    this.marketCloseCutoff = false,
     this.cycleProfits,
     this.regularSessionSample = false,
     this.localDaySample = false,
@@ -387,6 +391,7 @@ class ProfitSnapshot {
     if (holdingProfit != null) 'holdingProfit': holdingProfit,
     if (holdingDividends != null) 'holdingDividends': holdingDividends,
     if (finalClose) 'finalClose': true,
+    if (marketCloseCutoff) 'marketCloseCutoff': true,
     if (closingRates != null) 'closingRates': closingRates,
     if (cycleProfits != null) 'cycleProfits': cycleProfits,
     if (regularSessionSample) 'regularSessionSample': true,
@@ -409,6 +414,7 @@ class ProfitSnapshot {
             for (final e in (json['cycleProfits'] as Map).entries)
               e.key as String: (e.value as num).toDouble(),
           }),
+    marketCloseCutoff: json['marketCloseCutoff'] == true,
     closingRates: json['closingRates'] == null
         ? null
         : Map.unmodifiable({
