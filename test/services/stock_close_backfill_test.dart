@@ -135,6 +135,8 @@ void main() {
     );
     final month = monthlyStockIncome(points, source, 'USD', mon).single;
     expect(month.amount, 30);
+    // The opening trade at the July close belongs to July. Only the sale rolls over.
+    expect(stockIncomeGroups([month]).single.tradeCount, 1);
     expect(month.accounts!.fold<double>(0, (a, b) => a + b.amount), 30);
   });
 

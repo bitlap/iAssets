@@ -89,9 +89,15 @@ class AppSlidingTabTrack extends StatelessWidget {
 }
 
 class AppSlidingTabDividers extends StatelessWidget {
-  const AppSlidingTabDividers({super.key, required this.count, this.keyPrefix});
+  const AppSlidingTabDividers({
+    super.key,
+    required this.count,
+    this.keyPrefix,
+    this.starts,
+  });
 
   final int count;
+  final List<double>? starts;
   final String? keyPrefix;
 
   @override
@@ -105,7 +111,7 @@ class AppSlidingTabDividers extends StatelessWidget {
           children: [
             for (var i = 1; i < count; i++)
               PositionedDirectional(
-                start: inset + width * i - .5,
+                start: inset + (starts?[i] ?? width * i) - .5,
                 top: side,
                 bottom: side,
                 width: 1,

@@ -1,5 +1,5 @@
-• Controleer de dagelijkse winst en het verlies voor transacties vóór en na sluiting van elke beurs. Controleer ook feestdagen, handelsonderbrekingen en vervroegde sluitingen.
-• Vul een jaar winst en verlies aan met behoud van oude daggegevens. Controleer datums en symbolen zonder slotkoers en de einddatum van de jaarstatistieken.
+• Wijzig de periode en controleer waarom dagen zijn overgeslagen.
+• Klap in het jaaroverzicht een aandeel uit. Controleer het resultaat en het aantal transacties per rekening en vergelijk met vorig jaar.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

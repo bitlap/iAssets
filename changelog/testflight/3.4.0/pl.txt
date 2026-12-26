@@ -1,5 +1,5 @@
-• Sprawdź dzienny zysk i stratę dla transakcji przed zamknięciem i po zamknięciu każdej giełdy. Uwzględnij święta, zawieszenia notowań i skrócone sesje.
-• Uzupełnij rok zysków i strat, zachowując stare dane dzienne. Sprawdź daty i symbole bez kursu zamknięcia oraz datę końcową statystyk rocznych.
+• Zmień okres obliczeń i sprawdź powody pominięcia dni.
+• W podsumowaniu rocznym rozwiń akcję i sprawdź wynik i liczbę transakcji na każdym rachunku oraz porównanie z ubiegłym rokiem.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

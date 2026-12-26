@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:assets/services/demo/demo_portfolio.dart';
 import 'package:assets/widgets/common/demo_scope.dart';
 import 'package:assets/widgets/common/chart_period.dart';
@@ -34,8 +36,116 @@ class _ChartDemo extends DemoPortfolio {
   ];
 }
 
+class _DelayedUpdate extends StockCloseBackfill {
+  final completer = Completer<BackfillResult>();
+  int calls = 0;
+  @override
+  Future<BackfillResult> manual(
+    BackfillRange range,
+    BackfillProgress progress,
+  ) {
+    calls++;
+    progress(2, 5);
+    return completer.future;
+  }
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  testWidgets('英文补算切换区间、关闭后继续，以及重新打开不重复请求', (t) async {
+    L10n.applyLanguage('en');
+    addTearDown(() => L10n.applyLanguage('zh'));
+    final service = _DelayedUpdate();
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Builder(
+            builder: (context) => TextButton(
+              onPressed: () =>
+                  showProfitBackfillSheet(context, service: service),
+              child: const Text('open'),
+            ),
+          ),
+        ),
+      ),
+    );
+    Future<void> tap(String value) async {
+      await t.tap(find.text(value).last);
+      await t.pumpAndSettle();
+    }
+
+    await tap('open');
+    String window() =>
+        t.widget<Text>(find.byKey(const ValueKey('backfill-window'))).data!;
+    final year = window();
+    await t.tap(find.byKey(const ValueKey('backfill-quarter')));
+    await t.pumpAndSettle();
+    final quarter = window();
+    expect(quarter, isNot(year));
+    await tap(L10n.t('backfillStart'));
+    expect(find.text('2 / 5'), findsOneWidget);
+    await tap('Close');
+    await tap('open');
+    expect(window(), quarter);
+    expect(service.calls, 1);
+    service.completer.complete((
+      added: 17,
+      skipped: 3,
+      failed: 1,
+      details: BackfillDetails()..existing = 32,
+    ));
+    await t.pumpAndSettle();
+    expect(find.text('Days added'), findsOneWidget);
+    expect(find.text('17'), findsOneWidget);
+    expect(find.text('32'), findsOneWidget);
+    expect(find.text(L10n.t('backfillHint')), findsNothing);
+    await tap(L10n.t('btnClose'));
+  });
+
+  testWidgets('31 种语言在窄屏大字下显示结果，全部已有时不重复显示三个零', (t) async {
+    addTearDown(() => L10n.applyLanguage('zh'));
+    t.view.devicePixelRatio = 1;
+    t.view.physicalSize = const Size(320, 960);
+    t.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(t.view.reset);
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    for (final lang in L10n.languages.keys) {
+      L10n.applyLanguage(lang);
+      await t.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: BackfillSummary((
+                added: 101,
+                skipped: 11,
+                failed: 2,
+                details: BackfillDetails()
+                  ..existing = 3
+                  ..noPosition = 7,
+              )),
+            ),
+          ),
+        ),
+      );
+      expect(find.text(L10n.t('backfillFailedDays')), findsOneWidget);
+      expect(t.takeException(), isNull, reason: lang);
+    }
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: BackfillSummary((
+            added: 0,
+            skipped: 0,
+            failed: 0,
+            details: BackfillDetails()..existing = 36,
+          )),
+        ),
+      ),
+    );
+    expect(find.text(L10n.t('backfillAddedDays')), findsNothing);
+    expect(find.text(L10n.t('backfillExisting')), findsOneWidget);
+  });
+
   testWidgets('补算结果按需展开缺价日期与股票代码', (tester) async {
     final day = DateTime.utc(2026, 12, 24, 22);
     final report = BackfillDetails()

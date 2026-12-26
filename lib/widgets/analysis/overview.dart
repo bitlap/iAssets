@@ -827,6 +827,7 @@ class _DashboardState extends State<_Dashboard>
     Color color, {
     VoidCallback? onTap,
     bool muted = false,
+    bool percentage = false,
   }) => InkWell(
     onTap: onTap,
     child: Padding(
@@ -836,14 +837,17 @@ class _DashboardState extends State<_Dashboard>
           Icon(Icons.circle, size: 9, color: color),
           const SizedBox(width: 7),
           Expanded(
+            flex: percentage ? 62 : 1,
             child: Text(
               label,
-              maxLines: 1,
+              maxLines: percentage ? 2 : 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(fontSize: 13),
             ),
           ),
+          if (percentage) const SizedBox(width: 4),
           Expanded(
+            flex: percentage ? 38 : 1,
             child: amount(
               text,
               size: 13,
@@ -1040,6 +1044,7 @@ class _DashboardState extends State<_Dashboard>
                       e.key,
                       CurrencyUtil.formatRatio(e.value, sum),
                       palette[i],
+                      percentage: true,
                       onTap: () {
                         if (i == 5) {
                           showAppBottomSheet<void>(
