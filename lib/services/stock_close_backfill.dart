@@ -8,8 +8,9 @@ import 'package:path_provider/path_provider.dart';
 import '../config/stock_config.dart';
 import '../models/corporate_action.dart';
 import '../models/stock_model.dart';
+import '../utils/exchange_session.dart';
 import '../utils/stock_calculator.dart';
-import '../utils/us_equity_session.dart';
+import '../utils/exchange_holidays.dart';
 import 'asset_history.dart';
 import 'exchange_rate_service.dart';
 import 'historical_stock_closes.dart';
@@ -188,7 +189,7 @@ class StockCloseBackfill {
               fetch: () => provider.load(
                 stock,
                 from: DateTime.parse('${days.first}T00:00:00Z')
-                    .subtract(const Duration(days: 7)),
+                    .subtract(const Duration(days: 40)),
                 now: started.toUtc(),
                 days: days,
               ),
@@ -200,7 +201,8 @@ class StockCloseBackfill {
                 failed.addAll(
                   days.where(
                     (day) =>
-                        !result.prices.containsKey(day) &&
+                        HistoricalStockCloses.resolve(stock, result, day) ==
+                            null &&
                         !_marketClosed(stock, DateTime.parse(day)),
                   ),
                 );
@@ -301,6 +303,10 @@ class StockCloseBackfill {
     final rebuilt = await reconstruct(
       source: ledger,
       dates: dates,
+      legacyDates: {
+        for (final p in points)
+          if (!p.marketCloseCutoff) p.time.toUtc(),
+      },
       savedRates: const [],
       loadRates: () async => {
         for (final d in dates) closeCalendarDay(d): originals[d]!.closingRates!,
@@ -327,11 +333,11 @@ class StockCloseBackfill {
   }
 
   static bool _marketClosed(StockModel stock, DateTime day) =>
-      HistoricalStockCloses.exchangeZone(stock) == 'America/New_York' &&
-      UsEquitySession.forDate(day) == null;
+      ExchangeHolidays.closed(HistoricalStockCloses.exchangeZone(stock), day);
 
   static Future<List<ProfitSnapshot>> reconstruct({
     BackfillDetails? details,
+    Set<DateTime> legacyDates = const {},
     required StockSnapshot source,
     required List<DateTime> dates,
     required Future<HistoricalCloses> Function(StockModel, Set<String>)
@@ -360,6 +366,18 @@ class StockCloseBackfill {
       }
       return [];
     }
+    final cutoffs = <(String, DateTime), DateTime>{};
+    DateTime cutoff(StockModel stock, DateTime date) {
+      final zone = ExchangeSession.exchangeZone(stock);
+      if (zone == null || legacyDates.contains(date)) return date;
+      return cutoffs.putIfAbsent((
+        zone,
+        date,
+      ), () => ExchangeSession.boundary(zone, date, forward: false));
+    }
+
+    final first = dates.reduce((a, b) => a.isBefore(b) ? a : b).toUtc();
+    final start = DateTime.utc(first.year, first.month, first.day);
     final cycles = [
       for (final stock in source.stocks)
         _HoldingCycle(
@@ -368,10 +386,10 @@ class StockCloseBackfill {
           source.dividends[stock.positionKey] ?? [],
         ),
       for (final position in source.closed)
-        if (!position.sale.date.isBefore(
-              dates.first.subtract(const Duration(days: 1)),
-            ) ||
-            (position.sale.executedAt?.isAfter(dates.first) ?? false))
+        if (!ExchangeSession.recognizedAt(
+          position.stock,
+          position.sale.executedAt ?? position.sale.date,
+        ).isBefore(start))
           _HoldingCycle(
             position.stock,
             position.operations,
@@ -396,7 +414,11 @@ class StockCloseBackfill {
       var uncertain = false;
       for (final cycle in cycles) {
         try {
-          final position = cycle.positionAt(date);
+          final position = cycle.positionAt(
+            cutoff(cycle.stock, date),
+            date,
+            legacyDates.contains(date),
+          );
           if (position != null) positions.add(position);
         } on FormatException {
           details?.add(BackfillIssue.ledger, date, cycle.stock);
@@ -412,7 +434,7 @@ class StockCloseBackfill {
       states[date] = positions;
       for (final position in positions) {
         final stock = position.cycle.stock;
-        if (!stock.isCustom) {
+        if (position.shares > 0 && !stock.isCustom) {
           needs
               .putIfAbsent(stock.securityKey, () => (stock, {}))
               .$2
@@ -421,16 +443,7 @@ class StockCloseBackfill {
       }
     }
     onCandidates?.call(states.keys);
-    if (needs.isEmpty) {
-      if (details != null) {
-        for (final row in states.entries) {
-          for (final p in row.value) {
-            details.add(BackfillIssue.missingPrice, row.key, p.cycle.stock);
-          }
-        }
-      }
-      return [];
-    }
+    if (states.isEmpty) return [];
 
     final queue = needs.values.toList();
     progress?.call(0, needs.length);
@@ -446,7 +459,7 @@ class StockCloseBackfill {
     // Start FX and quote requests together, and observe failures from both.
     var rates = <String, Map<String, double>>{};
     await Future.wait([
-      loadRates().then((value) => rates = value),
+      if (needs.isNotEmpty) loadRates().then((value) => rates = value),
       ...List.generate(math.min(3, queue.length), (_) => worker()),
     ]);
     final saved = {
@@ -499,8 +512,18 @@ class StockCloseBackfill {
       var complete = true;
       for (final p in entry.value) {
         final stock = p.cycle.stock;
-        final history = quotes[stock.securityKey];
-        final close = history?.prices[day];
+        // A confirmed exit is zero in the holding series. Realized P&L
+        // comes from the sale ledger, not an end-of-day quote.
+        if (p.shares == 0) continue;
+        final history = stock.isCustom ? null : quotes[stock.securityKey];
+        final close = history == null
+            ? null
+            : HistoricalStockCloses.resolve(
+                stock,
+                history,
+                day,
+                ledgerSplits: p.splitDays,
+              );
         if (close == null) {
           details?.add(
             _marketClosed(stock, date)
@@ -512,14 +535,11 @@ class StockCloseBackfill {
           complete = false;
           continue;
         }
-        if (!p.matchesSplits(history!.splits, date)) {
+        if (!p.matchesSplits(history!.splits, cutoff(stock, date))) {
           details?.add(BackfillIssue.ledger, date, stock);
           complete = false;
           continue;
         }
-        // Match the existing holding curve: a confirmed full exit contributes
-        // zero. The closing row still requires that day's market data.
-        if (p.shares == 0) continue;
         await fillMissing(close.currency);
         if (stock.currency != close.currency) await fillMissing(stock.currency);
         final price = usd(close.price * p.shares, close.currency);
@@ -557,6 +577,7 @@ class StockCloseBackfill {
             holdingProfit: holding,
             holdingDividends: dividends,
             closingRates: Map.unmodifiable(fx),
+            marketCloseCutoff: !legacyDates.contains(date),
             cycleProfits: Map.unmodifiable(parts),
           ),
         );
@@ -589,7 +610,7 @@ class _HoldingCycle {
         return order == 0 ? a.$1.compareTo(b.$1) : order;
       });
   _HistoricalPosition? _lastPosition;
-  _HistoricalPosition? positionAt(DateTime cutoff) {
+  _HistoricalPosition? positionAt(DateTime cutoff, DateTime date, bool legacy) {
     // Reuse cost and split history between trades. Keep checking zero-share
     // positions because the closing day is special.
     final previous = _lastPosition;
@@ -626,7 +647,13 @@ class _HoldingCycle {
         !asOf.any(
           (row) =>
               row.action == TradeAction.close &&
-              closeCalendarDay(row.date.toUtc()) == closeCalendarDay(cutoff),
+              closeCalendarDay(
+                    (legacy
+                            ? row.date
+                            : ExchangeSession.recognizedAt(stock, row.date))
+                        .toUtc(),
+                  ) ==
+                  closeCalendarDay(date.toUtc()),
         )) {
       return null;
     }
@@ -652,6 +679,11 @@ class _HistoricalPosition {
   final _HoldingCycle cycle;
   final double shares, cost, adjustment;
   final List<OperationRecord> rows;
+
+  late final splitDays = {
+    for (final row in rows)
+      if (row.corporateAction case final action?) action.event.day,
+  };
 
   bool matchesSplits(List<CorporateAction> events, DateTime cutoff) {
     final opened = rows.last.date;
@@ -703,6 +735,7 @@ class _CloseQuoteCache {
     final raw = _entries[stock.securityKey];
     final prices = <String, HistoricalClose>{};
     var splitEvents = <CorporateAction>[];
+    final suspensions = <String>{};
     DateTime? checkedAt;
     Set<String> checked = {};
     if (raw is Map) {
@@ -717,18 +750,26 @@ class _CloseQuoteCache {
             prices[e.key as String] = (price: price, currency: currency);
           }
         }
+        for (final day
+            in (raw['suspensions'] as List? ?? const []).whereType<String>()) {
+          if (DateTime.tryParse(day)?.toIso8601String().substring(0, 10) ==
+              day) {
+            suspensions.add(day);
+          }
+        }
         splitEvents = [
           for (final json in (raw['splits'] as List))
             CorporateAction.fromJson((json as Map).cast<String, dynamic>()),
         ];
       } catch (_) {
         prices.clear();
+        suspensions.clear();
         splitEvents.clear();
         checkedAt = null;
       }
     }
     return (
-      data: (prices: prices, splits: splitEvents),
+      data: (prices: prices, splits: splitEvents, suspensions: suspensions),
       checked: checked,
       checkedAt: checkedAt,
     );
@@ -747,12 +788,13 @@ class _CloseQuoteCache {
     final cached = read(stock);
     final prices = cached.data.prices;
     final splitEvents = cached.data.splits;
+    final suspensions = cached.data.suspensions;
     final checked = cached.checked;
     final checkedAt = cached.checkedAt;
     final age = checkedAt == null ? null : now.difference(checkedAt);
     final hasRequests = days.any(
       (day) =>
-          !prices.containsKey(day) &&
+          HistoricalStockCloses.resolve(stock, cached.data, day) == null &&
           (manual ||
               !checked.contains(day) ||
               age == null ||
@@ -760,24 +802,31 @@ class _CloseQuoteCache {
               age >= Duration(hours: day == latestDay ? 1 : 6)),
     );
     if (!hasRequests || !DateTime.now().isBefore(deadline)) {
-      return (prices: prices, splits: splitEvents);
+      return (prices: prices, splits: splitEvents, suspensions: suspensions);
     }
     final result = await fetch();
     // A range response may include today's still-trading candle.
     for (final entry in result.prices.entries) {
       if (entry.key.compareTo(latestDay) <= 0) prices[entry.key] = entry.value;
     }
+    suspensions.addAll(
+      result.suspensions.where((d) => d.compareTo(latestDay) <= 0),
+    );
+    suspensions.removeAll(prices.keys);
     final events = {
       for (final event in splitEvents) event.id: event,
       for (final event in result.splits) event.id: event,
     };
     if (DateTime.now().isBefore(deadline) || result.prices.isNotEmpty) {
       final earliest = closeCalendarDay(
-        now.toUtc().subtract(const Duration(days: 375)),
+        now.toUtc().subtract(const Duration(days: 410)),
       );
       _entries[key] = {
         'checkedAt': now.toUtc().toIso8601String(),
         'checked': days.toList(),
+        'suspensions': suspensions
+            .where((d) => d.compareTo(earliest) >= 0)
+            .toList(),
         'prices': {
           for (final e in prices.entries)
             if (e.key.compareTo(earliest) >= 0)
@@ -790,14 +839,18 @@ class _CloseQuoteCache {
       };
       _dirty = true;
     }
-    return (prices: prices, splits: events.values.toList());
+    return (
+      prices: prices,
+      splits: events.values.toList(),
+      suspensions: suspensions,
+    );
   }
 
   Future<void> flush(DateTime now) async {
     final document = _document;
     if (document == null || !_dirty) return;
     final earliest = now
-        .subtract(const Duration(days: 375))
+        .subtract(const Duration(days: 410))
         .toUtc()
         .toIso8601String();
     try {

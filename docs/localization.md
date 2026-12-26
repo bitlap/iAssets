@@ -51,7 +51,7 @@ App仍有持仓股票的盈亏包含部分卖出影响，并不等于纯未实�
 
 年度统计的 `analysisMonthly` 对应[月度图表](../lib/widgets/analysis/analysis_page.dart)和[年度收益汇总](../lib/utils/annual_income.dart)，供全部收益、股息、定期利息和股票收益四种筛选共用。年度筛选 `annualAll` 包含股票盈亏，使用「全部收益」。收益日历的 `incomeAll` 也使用「全部收益」，仅筛选日历内的股息与定期利息。股息贡献的 `incomeShare` 只按实际到账金额计算，使用「到账占比」。总览和年度统计共用 `analysisMonthly` 和 `incomeDetails`，简中为「月度收益」「收益明细」，英文为 Monthly earnings 和 Earnings details。31 种语言对照现有收入和盈亏用语，范围包括未实现盈亏，避免暗示已收到现金。
 
-曲线标签 `profitCloseBackfilled` 说明计价依据，沿用各语言 `profitChartSourceHelp` 和 `backfillHint` 的收盘价术语，参照[日线补算逻辑](../lib/services/stock_close_backfill.dart)。`profitChartBackfillHelp` 引用本语言菜单名，不将补算误写为覆盖已有记录。
+选中日线点时，`profitHistorySample` 指 App 旧版保存的历史估值，`profitCloseBackfilled` 说明按收盘价计价，沿用各语言 `profitChartSourceHelp` 和 `backfillHint` 的收盘价术语，参照[日线补算逻辑](../lib/services/stock_close_backfill.dart)。`profitChartBackfillHelp` 引用本语言菜单名，不将补算误写为覆盖已有记录。
 
 分析页说明沿用现有各语言的收盘价、股息和利息用语。多项说明按段落编号，缺失数据提示优先。回测说明 `forecastErrorNote` 依据[平均绝对百分比误差的计算](../lib/utils/asset_forecast.dart)及[回测说明](forecast.md)，零实际值不参与百分比平均。
 

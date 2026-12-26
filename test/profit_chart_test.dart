@@ -216,9 +216,21 @@ void main() {
       final plot = tester.getRect(find.byKey(const ValueKey('profit-plot')));
       await tester.tapAt(plot.centerRight - const Offset(5, 0));
       await tester.pumpAndSettle();
-      expect(find.text(L10n.t('profitCloseBackfilled')), findsOneWidget);
+      expect(find.text(L10n.t('profitCloseBackfilled')), findsNothing);
+      expect(
+        find.bySemanticsLabel(
+          RegExp(RegExp.escape(L10n.t('profitCloseBackfilled'))),
+        ),
+        findsOneWidget,
+      );
       await tester.tapAt(plot.centerLeft + const Offset(5, 0));
       await tester.pumpAndSettle();
+      expect(
+        find.bySemanticsLabel(
+          RegExp(RegExp.escape(L10n.t('profitHistorySample'))),
+        ),
+        findsOneWidget,
+      );
       expect(find.text(L10n.t('profitCloseBackfilled')), findsNothing);
       await render(true, fresh: false);
       expect(values(), [8, 22]); // No new point from the cached header.

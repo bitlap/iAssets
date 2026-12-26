@@ -520,6 +520,7 @@ const Map<String, String> stringsEn = {
   // 收益曲线
   'profitExpand': 'Expand',
   'profitCollapse': 'Collapse',
+  "profitHistorySample": "Historical sample",
   "profitCloseBackfilled": "Close prices",
   'profitChartTitle': 'Profit Curve',
   'profitRangeToday': 'Today',
@@ -1044,6 +1045,7 @@ const Map<String, String> stringsEn = {
   "dashboardDaily": "Daily change",
   "dashboardDailyPercent": "Change %",
   "dashboardDailyFx": "FX impact",
+  "profitChartCarryHelp": "On market holidays or confirmed full-day suspensions, the previous close is used.",
   "profitChartSourceHelp": "Daily P&L uses that day’s holdings and each market’s closing prices. If an exchange rate is missing, the latest available rate is used as an estimate.",
   "profitChartBackfillHelp": "The app checks the last 30 days automatically. Tap ⋯ → {action} to fill gaps up to a year back. Closing values take precedence without deleting older records. Days with incomplete holdings or closing prices are skipped.",
   "profitChartRateHelp": "The P&L chart uses each day’s recorded exchange rate. For today or when a historical rate is missing, it uses the latest available rate.",

@@ -139,6 +139,11 @@ class ReliableProfitStore {
           throw const FormatException('Invalid intraday sample metadata');
         }
       }
+      if (value.containsKey('marketCloseCutoff') &&
+          (value['marketCloseCutoff'] is! bool ||
+              value['closingRates'] == null)) {
+        throw const FormatException('Invalid market cutoff metadata');
+      }
       if (value.containsKey('cycleProfits')) {
         final parts = value['cycleProfits'];
         if (value['holdingProfit'] is! num ||

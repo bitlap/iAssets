@@ -1,5 +1,6 @@
 import '../models/stock_model.dart';
 import 'annual_income.dart';
+import 'exchange_session.dart';
 import '../services/closed_profit.dart';
 import '../services/serde/stock_snapshot.dart';
 import '../services/serde/closed_position.dart';
@@ -262,12 +263,19 @@ List<StockMonth> monthlyStockIncome(
     for (final p in ledger.closed)
       profitCycleKey(p.stock, p.operations): p.stock,
   };
-  final sales = <({StockModel stock, DateTime time, double value})>[];
+  final sales =
+      <
+        ({StockModel stock, DateTime time, DateTime recognized, double value})
+      >[];
   final closed = ClosedProfitTimeline(
     ledger,
     currency,
-    onSale: (stock, time, value) =>
-        sales.add((stock: stock, time: time, value: value)),
+    onSale: (stock, time, value) => sales.add((
+      stock: stock,
+      time: time,
+      recognized: ExchangeSession.recognizedAt(stock, time),
+      value: value,
+    )),
   );
   List<StockAccountResult>? split(
     ProfitSnapshot before,
@@ -297,7 +305,12 @@ List<StockMonth> monthlyStockIncome(
     }
     if (!complete) return null;
     for (final sale in sales) {
-      if (sale.time.isAfter(before.time) && !sale.time.isAfter(after.time)) {
+      if ((before.marketCloseCutoff ? sale.recognized : sale.time).isAfter(
+            before.time,
+          ) &&
+          !(after.marketCloseCutoff ? sale.recognized : sale.time).isAfter(
+            after.time,
+          )) {
         rows.add((stock: sale.stock, amount: sale.value));
       }
     }

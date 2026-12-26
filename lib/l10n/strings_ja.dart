@@ -483,6 +483,7 @@ const Map<String, String> stringsJa = {
   "resultAddStockSuccess": "追加されました",
   "profitExpand": "拡大する",
   "profitCollapse": "崩壊する",
+  "profitHistorySample": "過去の記録",
   "profitCloseBackfilled": "終値ベース",
   "profitChartTitle": "投資利益チャート",
   "profitRangeToday": "今日",
@@ -986,6 +987,7 @@ const Map<String, String> stringsJa = {
   "dashboardDaily": "前日比",
   "dashboardDailyPercent": "騰落率",
   "dashboardDailyFx": "為替影響",
+  "profitChartCarryHelp": "休場日や終日の売買停止が確認された日は、直前の終値を使います。",
   "profitChartSourceHelp":
       "日ごとの損益は当日の保有状況と各市場の終値から計算します。当日の為替レートがない場合は最新のレートで概算します。",
   "profitChartBackfillHelp": "直近30日間は自動で確認します。「⋯」→「{action}」で過去1年分まで補えます。既存の記録は変更せず、保有情報や終値が不足する日は除きます。",

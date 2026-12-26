@@ -1,5 +1,5 @@
+• Confira os lucros e prejuízos diários de operações antes e depois do fechamento de cada bolsa. Verifique feriados, suspensões e fechamentos antecipados.
 • Complete um ano de lucros e perdas mantendo os registros diários antigos. Confira datas e símbolos sem preço de fechamento e a data final das estatísticas anuais.
-• Confira o resumo diário em duas linhas e o calendário de rendimentos recolhido por padrão.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

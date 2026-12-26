@@ -1,5 +1,5 @@
+• Vérifiez les gains et pertes journaliers pour les opérations avant et après la clôture de chaque marché. Testez aussi les jours fériés, les suspensions et les clôtures anticipées.
 • Complétez un an de gains et pertes en conservant les anciennes données quotidiennes. Vérifiez les dates et symboles sans cours de clôture et la date de fin du bilan annuel.
-• Vérifiez le résumé du jour sur deux lignes et le calendrier des revenus replié par défaut.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

@@ -492,6 +492,7 @@ const Map<String, String> stringsTh = {
   "resultAddStockSuccess": "เพิ่มแล้ว",
   "profitExpand": "ขยาย",
   "profitCollapse": "ยุบ",
+  "profitHistorySample": "ข้อมูลเดิม",
   "profitCloseBackfilled": "ราคาปิด",
   "profitChartTitle": "กราฟกำไรจากการลงทุน",
   "profitRangeToday": "วันนี้",
@@ -1002,6 +1003,8 @@ const Map<String, String> stringsTh = {
   "dashboardDaily": "การเปลี่ยนแปลงรายวัน",
   "dashboardDailyPercent": "การเปลี่ยนแปลง %",
   "dashboardDailyFx": "ผลจากอัตราแลกเปลี่ยน",
+  "profitChartCarryHelp":
+      "หากตลาดหยุดทำการหรือยืนยันว่าหยุดซื้อขายทั้งวัน จะใช้ราคาปิดครั้งก่อน",
   "profitChartSourceHelp": "กำไรขาดทุนรายวันคำนวณจากหุ้นที่ถือในวันนั้นและราคาปิดของแต่ละตลาด หากไม่มีอัตราแลกเปลี่ยนของวันนั้น จะใช้อัตราล่าสุดในการประมาณ",
   "profitChartBackfillHelp": "ระบบตรวจสอบ 30 วันล่าสุดโดยอัตโนมัติ แตะ ⋯ → {action} เพื่อเติมข้อมูลที่ขาดย้อนหลังได้สูงสุดหนึ่งปี ข้อมูลเดิมจะไม่เปลี่ยนแปลง และระบบจะข้ามวันที่ข้อมูลหุ้นที่ถือหรือราคาปิดไม่ครบ",
   "profitChartRateHelp": "กราฟกำไรขาดทุนใช้อัตราแลกเปลี่ยนที่บันทึกไว้ในแต่ละวัน สำหรับวันนี้หรือวันที่ไม่มีข้อมูลย้อนหลัง จะใช้อัตราล่าสุดที่มี",

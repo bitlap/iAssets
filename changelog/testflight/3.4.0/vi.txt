@@ -1,5 +1,5 @@
+• Kiểm tra lãi lỗ hằng ngày của các giao dịch trước và sau khi từng thị trường đóng cửa. Kiểm tra cả ngày nghỉ, tạm ngừng giao dịch và đóng cửa sớm.
 • Bổ sung lãi lỗ một năm và giữ các bản ghi ngày cũ. Kiểm tra ngày và mã thiếu giá đóng cửa cùng ngày cuối trong thống kê năm.
-• Kiểm tra tóm tắt biến động hôm nay trên hai hàng và lịch thu nhập mặc định thu gọn.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

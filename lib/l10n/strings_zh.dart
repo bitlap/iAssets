@@ -506,7 +506,8 @@ const Map<String, String> stringsZh = {
   // 收益曲线
   'profitExpand': '展开',
   'profitCollapse': '收起',
-  "profitCloseBackfilled": "按收盘价",
+  "profitHistorySample": "历史采样",
+  "profitCloseBackfilled": "收盘价",
   'profitChartTitle': '盈亏曲线',
   'profitRangeToday': '今天',
   'profitRange7d': '7天',
@@ -1010,6 +1011,7 @@ const Map<String, String> stringsZh = {
   "dashboardDaily": "今日涨跌",
   "dashboardDailyPercent": "涨跌幅",
   "dashboardDailyFx": "汇率涨跌",
+  "profitChartCarryHelp": "休市或确认全天停牌时，沿用上次收盘价。",
   "profitChartSourceHelp": "日线按当天持仓和各市场收盘价计算盈亏。缺少当日汇率时，用当前可用汇率估算。",
   "profitChartBackfillHelp":
       "自动检查近 30 天。点「⋯」→「{action}」可补最近一年内的缺失日线。同日优先显示收盘记录，保留旧日线。持仓或收盘价不全时跳过。",

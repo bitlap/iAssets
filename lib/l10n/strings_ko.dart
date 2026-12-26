@@ -486,6 +486,7 @@ const Map<String, String> stringsKo = {
   "resultAddStockSuccess": "추가됨",
   "profitExpand": "펼치기",
   "profitCollapse": "접기",
+  "profitHistorySample": "과거 기록",
   "profitCloseBackfilled": "종가 기준",
   "profitChartTitle": "투자 수익 차트",
   "profitRangeToday": "오늘",
@@ -985,6 +986,7 @@ const Map<String, String> stringsKo = {
   "dashboardDaily": "일간 등락률",
   "dashboardDailyPercent": "등락률",
   "dashboardDailyFx": "환율 영향",
+  "profitChartCarryHelp": "휴장일이나 종일 거래 정지가 확인된 날에는 직전 종가를 사용합니다.",
   "profitChartSourceHelp":
       "일별 손익은 해당일의 보유 내역과 각 시장의 종가로 계산합니다. 당일 환율이 없으면 최신 환율로 추정합니다.",
   "profitChartBackfillHelp": "최근 30일은 자동으로 확인합니다. ⋯ → {action}에서 최대 1년 전까지 누락된 값을 채울 수 있습니다. 기존 기록은 유지하며 보유 내역이나 종가가 불완전한 날은 건너뜁니다.",
