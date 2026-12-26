@@ -521,11 +521,7 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
                 Expanded(
                   child: IgnorePointer(
                     child: Text(
-                      _snapshots.any(
-                            (s) => s.closeBackfilled && s.totalProfit.isFinite,
-                          )
-                          ? L10n.t('profitCloseBackfilled')
-                          : '',
+                      _showCloseSource ? L10n.t('profitCloseBackfilled') : '',
                       textAlign: TextAlign.end,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -651,6 +647,15 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
         ),
       ),
     );
+  }
+
+  bool get _showCloseSource {
+    final points = _snapshots.where((s) => s.totalProfit.isFinite);
+    final index = _selectedIndex;
+    if (index != null && index >= 0 && index < points.length) {
+      return points.elementAt(index).closeBackfilled;
+    }
+    return points.isNotEmpty && points.every((s) => s.closeBackfilled);
   }
 
   ProfitSnapshot? get _selectedPoint {

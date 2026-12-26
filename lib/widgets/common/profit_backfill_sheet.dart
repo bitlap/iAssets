@@ -7,6 +7,7 @@ import '../../l10n/l10n.dart';
 import '../../services/icloud_storage.dart';
 import '../../services/stock_close_backfill.dart';
 import '../../utils/center_toast.dart';
+import '../../utils/date_time_util.dart';
 import 'action_sheet.dart';
 import 'app_action_button.dart';
 import 'app_button_style.dart';
@@ -149,6 +150,8 @@ Future<void> showProfitBackfillSheet(BuildContext context) {
                         : AppColors.accent,
                   ),
                 ),
+                if (_job.result?.details case final details?)
+                  BackfillBreakdown(details),
                 if (!failed && IcloudStorage.pendingCloudError != null)
                   Text(
                     L10n.t('operationCloudPending'),
@@ -243,6 +246,75 @@ class _RangeTabs extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class BackfillBreakdown extends StatefulWidget {
+  const BackfillBreakdown(this.details, {super.key});
+  final BackfillDetails details;
+
+  @override
+  State<BackfillBreakdown> createState() => _BackfillBreakdownState();
+}
+
+class _BackfillBreakdownState extends State<BackfillBreakdown> {
+  final expanded = <BackfillIssue>{};
+
+  @override
+  Widget build(BuildContext context) {
+    final details = widget.details;
+    Widget summary(String label, int count, [BackfillIssue? issue]) {
+      final row = Row(
+        children: [
+          Expanded(child: Text(L10n.t(label), style: TextStyles.body13)),
+          Text('$count', style: TextStyles.body13Bold),
+          if (issue != null)
+            Icon(
+              expanded.contains(issue) ? Icons.expand_less : Icons.expand_more,
+              color: AppColors.textSecondary,
+              size: 18,
+            ),
+        ],
+      );
+      if (issue == null) return row;
+      return AppTapSurface(
+        onTap: () => setState(() {
+          if (!expanded.add(issue)) expanded.remove(issue);
+        }),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 44),
+          child: row,
+        ),
+      );
+    }
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (details.existing > 0) summary('backfillExisting', details.existing),
+        if (details.noPosition > 0)
+          summary('homeEmptyTitle', details.noPosition),
+        for (final issue in details.issues.entries) ...[
+          summary(
+            switch (issue.key) {
+              BackfillIssue.closed => 'backfillClosed',
+              BackfillIssue.missingPrice => 'backfillMissingPrice',
+              BackfillIssue.ledger => 'recordsOpTab',
+              BackfillIssue.valuation => 'exchangeRateCannotValue',
+            },
+            issue.value.length,
+            issue.key,
+          ),
+          if (expanded.contains(issue.key))
+            for (final entry in issue.value.entries.toList().reversed)
+              Text(
+                [AppDateTime.date(entry.key), ...entry.value].join(' · '),
+                style: TextStyles.caption,
+              ),
+        ],
+      ],
     );
   }
 }

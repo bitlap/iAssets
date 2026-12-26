@@ -584,7 +584,14 @@ void main() {
     await tester.tap(close);
     await tester.pumpAndSettle();
     expect(find.byType(AppFormSheet), findsOneWidget);
-    expect(find.text(L10n.t('analysisDetails')), findsNothing);
+    // 折叠后背景列表也可能显示「派息详情」，这里只检查待核对弹窗。
+    expect(
+      find.descendant(
+        of: sheet,
+        matching: find.text(L10n.t('analysisDetails')),
+      ),
+      findsNothing,
+    );
     expect(
       find.text(L10n.t('incomeReviewTitle')).hitTestable(),
       findsOneWidget,
@@ -1328,7 +1335,7 @@ void main() {
     final top = tester.getTopLeft(label).dy;
     await tester.tap(toggle);
     await tester.pumpAndSettle();
-    expect(tester.getTopLeft(label).dy, lessThan(top - 100));
+    expect(tester.getTopLeft(label).dy, greaterThan(top + 100));
     expect(find.text(DateTime.now().day.toString()), findsOneWidget);
     await tester.tap(toggle);
     await tester.pumpAndSettle();

@@ -993,6 +993,9 @@ const Map<String, String> stringsDa = {
   "closedCumulative": "Resultat af lukkede positioner",
   "profitIncomplete":
       "Omkostninger eller valutakurser mangler. Ufuldstændig sum.",
+  "backfillExisting": "Gemte lukkekurser",
+  "backfillClosed": "Markedet lukket",
+  "backfillMissingPrice": "Manglende lukkekurs",
   "backfillTitle": "Udfyld manglende resultater",
   "backfillYear": "1 år",
   "backfillStart": "Start",

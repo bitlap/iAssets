@@ -337,7 +337,7 @@ void main() {
     expect(
       find.descendant(
         of: key('calendar-week-toggle'),
-        matching: find.byIcon(Icons.expand_less),
+        matching: find.byIcon(Icons.expand_more),
       ),
       findsOneWidget,
     );

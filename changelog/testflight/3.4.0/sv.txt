@@ -1,5 +1,5 @@
-• Kontrollera symbol och marknad i årsöversikten. Fäll ut en aktie för att se ikoner och resultat per konto.
-• Fyll i historiken och kontrollera att den senaste tillgängliga växelkursen används när en kurs saknas. Läs analysens kommentarer.
+• Fyll i ett års vinst och förlust med äldre dagsdata kvar. Kontrollera datum och symboler utan stängningskurs samt slutdatumet i årsstatistiken.
+• Kontrollera dagens förändring på två rader och att avkastningskalendern är hopfälld från början.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

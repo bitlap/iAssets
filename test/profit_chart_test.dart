@@ -12,6 +12,8 @@ import 'package:assets/utils/trading_day_util.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/profit_chart.dart';
+import 'package:assets/services/stock_close_backfill.dart';
+import 'package:assets/widgets/common/profit_backfill_sheet.dart';
 
 import 'support/core_fixtures.dart' show waitForTestCondition, drainTestStorage;
 
@@ -27,12 +29,31 @@ class _ChartDemo extends DemoPortfolio {
       totalProfit: 12,
       holdingProfit: 18,
       holdingDividends: 4,
+      closingRates: const {'USD': 1},
     ),
   ];
 }
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  testWidgets('补算结果按需展开缺价日期与股票代码', (tester) async {
+    final day = DateTime.utc(2026, 12, 24, 22);
+    final report = BackfillDetails()
+      ..existing = 23
+      ..noPosition = 5;
+    report.issues[BackfillIssue.missingPrice] = {
+      day: {'ABC', 'XYZ'},
+    };
+    await tester.pumpWidget(
+      MaterialApp(home: Scaffold(body: BackfillBreakdown(report))),
+    );
+    expect(find.text('23'), findsOneWidget);
+    expect(find.textContaining('XYZ'), findsNothing);
+    await tester.tap(find.text(L10n.t('backfillMissingPrice')));
+    await tester.pumpAndSettle();
+    expect(find.text('${AppDateTime.date(day)} · ABC · XYZ'), findsOneWidget);
+  });
+
   test('按日历月倒推并处理月末、跨年和闰日', () {
     expect(
       ChartPeriod.month.start(DateTime(2024, 3, 31)),
@@ -186,11 +207,19 @@ void main() {
         await tester.tap(find.byKey(ValueKey('chart-period-${range.name}')));
         await tester.pumpAndSettle();
         expect(values(), [8, 22]);
+        expect(find.text(L10n.t('profitCloseBackfilled')), findsNothing);
         await render(false);
         expect(values(), [8, 18]);
         await render(true);
         expect(values(), [8, 22]);
       }
+      final plot = tester.getRect(find.byKey(const ValueKey('profit-plot')));
+      await tester.tapAt(plot.centerRight - const Offset(5, 0));
+      await tester.pumpAndSettle();
+      expect(find.text(L10n.t('profitCloseBackfilled')), findsOneWidget);
+      await tester.tapAt(plot.centerLeft + const Offset(5, 0));
+      await tester.pumpAndSettle();
+      expect(find.text(L10n.t('profitCloseBackfilled')), findsNothing);
       await render(true, fresh: false);
       expect(values(), [8, 22]); // No new point from the cached header.
       await render(false, fresh: false);

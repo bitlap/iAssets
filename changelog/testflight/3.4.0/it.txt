@@ -1,5 +1,5 @@
-• Controlla simbolo e mercato nel riepilogo annuale. Espandi un titolo per vedere icone e risultati per conto.
-• Completa lo storico e verifica che i cambi mancanti usino l’ultimo tasso disponibile. Controlla le note di analisi.
+• Completa un anno di profitti e perdite mantenendo i dati giornalieri precedenti. Verifica date e simboli senza prezzo di chiusura e la data finale delle statistiche annuali.
+• Controlla il riepilogo giornaliero su due righe e il calendario dei rendimenti inizialmente compresso.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

@@ -1027,10 +1027,13 @@ const Map<String, String> stringsEn = {
   "cumulativeDividends": "Cumulative dividends",
   "closedCumulative": "Closed P&L to date",
   "profitIncomplete": "Missing costs or rates. Cumulative P&L is incomplete.",
+  "backfillExisting": "Existing closes",
+  "backfillClosed": "Market closed",
+  "backfillMissingPrice": "Missing close price",
   "backfillTitle": "Fill P&L gaps",
   "backfillYear": "1 year",
   "backfillStart": "Start",
-  "backfillHint": "Only missing daily values are calculated from closing prices. Incomplete days are skipped. You can close this window while it runs.",
+  "backfillHint": "Fill missing closing values without deleting older records. Incomplete days are skipped. You can close this window while it runs.",
   "backfillResult":
       "Days added: {added} · Skipped: {skipped} · Failed: {failed}",
   "backfillUnavailable":
@@ -1042,7 +1045,7 @@ const Map<String, String> stringsEn = {
   "dashboardDailyPercent": "Change %",
   "dashboardDailyFx": "FX impact",
   "profitChartSourceHelp": "Daily P&L uses that day’s holdings and each market’s closing prices. If an exchange rate is missing, the latest available rate is used as an estimate.",
-  "profitChartBackfillHelp": "The app checks the last 30 days automatically. Tap ⋯ → {action} to fill gaps up to a year back. Existing records stay intact. Days with incomplete holdings or closing prices are skipped.",
+  "profitChartBackfillHelp": "The app checks the last 30 days automatically. Tap ⋯ → {action} to fill gaps up to a year back. Closing values take precedence without deleting older records. Days with incomplete holdings or closing prices are skipped.",
   "profitChartRateHelp": "The P&L chart uses each day’s recorded exchange rate. For today or when a historical rate is missing, it uses the latest available rate.",
   "profitTrendHint": "Trend available after two data points",
   "dashboardHistory": "Trend available after two days of data",

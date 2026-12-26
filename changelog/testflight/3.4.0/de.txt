@@ -1,5 +1,5 @@
-• Prüfe Kürzel und Börse in der Jahresübersicht. Klappe eine Aktie auf und prüfe Kontosymbole und Ergebnisse.
-• Ergänze den Verlauf und prüfe, ob bei fehlenden Wechselkursen der letzte verfügbare Kurs verwendet wird. Lies die Hinweise zur Analyse.
+• Ergänze ein Jahr Gewinn und Verlust bei vorhandenen Tagesdaten. Prüfe Daten und Symbole ohne Schlusskurs sowie den Stichtag der Jahresstatistik.
+• Prüfe die zweizeilige Tagesänderung und den anfangs eingeklappten Ertragskalender.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

@@ -1,5 +1,5 @@
-• Tjek aktiesymbol og marked i årsoversigten. Fold aktien ud for at se ikoner og resultater pr. konto.
-• Udfyld huller i historikken, og tjek, at den seneste valutakurs bruges, når en kurs mangler. Læs noterne i analysen.
+• Udfyld et års gevinst og tab med gamle dagsdata bevaret. Tjek datoer og symboler uden lukkekurs samt slutdatoen i årsoversigten.
+• Tjek dagens ændring i to rækker, og at afkastkalenderen er foldet sammen fra start.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:assets/services/serde/closed_position.dart';
+import 'package:assets/services/serde/reliable_profit_store.dart';
 
 import 'support/core_fixtures.dart';
 
@@ -37,6 +38,35 @@ void main() {
   );
   List<StockMonth> read(List<ProfitSnapshot> points) =>
       monthlyStockIncome(points, ledger, 'USD', now);
+
+  test('旧日线不挡住收盘补算，年度统计截止日从 12 月 3 日推进到 24 日', () async {
+    final store = ReliableProfitStore('${dir.path}/annual-closes');
+    final end = DateTime.utc(2026, 12, 26);
+    await store.saveHistory('daily', [
+      point(11, 30, 50),
+      point(12, 3, 40),
+      point(12, 24, 999, close: false),
+    ]);
+    Future<StockMonth> december() async => monthlyStockIncome(
+      await store.readHistory('daily'),
+      ledger,
+      'USD',
+      end,
+    ).single;
+    expect((await december()).through.day, 3);
+    expect(
+      await store.insertBackfills(
+        [point(12, 24, 75)],
+        now: end,
+        isCurrent: () => true,
+      ),
+      1,
+    );
+    final month = await december();
+    expect(month.through.day, 24);
+    expect(month.amount, 25);
+    expect((await store.exportData(portable: true))['daily'], hasLength(4));
+  });
 
   test('同代码按账户分拆，金额不符时保留组合收益并隐藏分拆', () {
     final a = stock(symbol: 'AAPL').openIn('IBKR');

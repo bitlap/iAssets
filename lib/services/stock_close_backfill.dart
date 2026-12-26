@@ -9,6 +9,7 @@ import '../config/stock_config.dart';
 import '../models/corporate_action.dart';
 import '../models/stock_model.dart';
 import '../utils/stock_calculator.dart';
+import '../utils/us_equity_session.dart';
 import 'asset_history.dart';
 import 'exchange_rate_service.dart';
 import 'historical_stock_closes.dart';
@@ -38,7 +39,25 @@ enum BackfillRange {
   }
 }
 
-typedef BackfillResult = ({int added, int skipped, int failed});
+enum BackfillIssue { closed, missingPrice, ledger, valuation }
+
+/// Only collected for a manual check. Never persisted or sent to a provider.
+class BackfillDetails {
+  int existing = 0, noPosition = 0;
+  final issues = <BackfillIssue, Map<DateTime, Set<String>>>{};
+
+  void add(BackfillIssue issue, DateTime day, [StockModel? stock]) {
+    final symbols = (issues[issue] ??= {})[day] ??= {};
+    if (stock != null) symbols.add(stock.symbol);
+  }
+}
+
+typedef BackfillResult = ({
+  int added,
+  int skipped,
+  int failed,
+  BackfillDetails? details,
+});
 typedef BackfillProgress = void Function(int done, int total);
 
 class StockCloseBackfill {
@@ -69,7 +88,8 @@ class StockCloseBackfill {
     final dir = await getApplicationDocumentsDirectory();
     final gate = AtomicDocument(dir.path, 'stock_close_manual.json');
     final requested = DateTime.now();
-    const empty = (added: 0, skipped: 0, failed: 0);
+    final details = range == null ? null : BackfillDetails();
+    final empty = (added: 0, skipped: 0, failed: 0, details: details);
     final StorageFileLock lock;
     try {
       lock = await StorageFileLock.acquire(
@@ -107,6 +127,10 @@ class StockCloseBackfill {
       if (source == null) throw StateError('Sync pending');
       final occupied = await IcloudStorage.closeBackfillOccupiedDays();
       final dates = missingDates(started, occupied, range: range);
+      if (details != null) {
+        details.existing =
+            missingDates(started, {}, range: range).length - dates.length;
+      }
       if (!manual &&
           !await IcloudStorage.claimCloseBackfill(
             DateTime.now(),
@@ -151,6 +175,7 @@ class StockCloseBackfill {
           source: source.stock,
           dates: dates,
           progress: progress,
+          details: details,
           onCandidates: (days) => candidates = days,
           loadCloses: (stock, days) async {
             final result = await cache.load(
@@ -173,7 +198,11 @@ class StockCloseBackfill {
                   (!DateTime.now().isBefore(deadline) ||
                       result.prices.isEmpty)) {
                 failed.addAll(
-                  days.where((day) => !result.prices.containsKey(day)),
+                  days.where(
+                    (day) =>
+                        !result.prices.containsKey(day) &&
+                        !_marketClosed(stock, DateTime.parse(day)),
+                  ),
                 );
               }
               if (++checked % 12 == 0) await cache.flush(started);
@@ -207,7 +236,8 @@ class StockCloseBackfill {
         }
         return (
           added: count,
-          skipped: candidates.length - count - failed.length,
+          skipped: dates.length - count - failed.length,
+          details: details,
           failed: failed.length,
         );
       } finally {
@@ -296,7 +326,12 @@ class StockCloseBackfill {
     return result;
   }
 
+  static bool _marketClosed(StockModel stock, DateTime day) =>
+      HistoricalStockCloses.exchangeZone(stock) == 'America/New_York' &&
+      UsEquitySession.forDate(day) == null;
+
   static Future<List<ProfitSnapshot>> reconstruct({
+    BackfillDetails? details,
     required StockSnapshot source,
     required List<DateTime> dates,
     required Future<HistoricalCloses> Function(StockModel, Set<String>)
@@ -318,6 +353,11 @@ class StockCloseBackfill {
           (position) =>
               source.revision?.needsResolution('closed/${position.id}') == true,
         )) {
+      if (details != null) {
+        for (final date in dates) {
+          details.add(BackfillIssue.ledger, date);
+        }
+      }
       return [];
     }
     final cycles = [
@@ -341,6 +381,7 @@ class StockCloseBackfill {
 
     final states = <DateTime, List<_HistoricalPosition>>{};
     if (cycles.isEmpty) {
+      details?.noPosition = dates.length;
       onCandidates?.call(const []);
       return [];
     }
@@ -358,11 +399,16 @@ class StockCloseBackfill {
           final position = cycle.positionAt(date);
           if (position != null) positions.add(position);
         } on FormatException {
+          details?.add(BackfillIssue.ledger, date, cycle.stock);
           uncertain = true;
           break;
         }
       }
-      if (uncertain || positions.isEmpty) continue;
+      if (uncertain) continue;
+      if (positions.isEmpty) {
+        details?.noPosition++;
+        continue;
+      }
       states[date] = positions;
       for (final position in positions) {
         final stock = position.cycle.stock;
@@ -375,7 +421,16 @@ class StockCloseBackfill {
       }
     }
     onCandidates?.call(states.keys);
-    if (needs.isEmpty) return [];
+    if (needs.isEmpty) {
+      if (details != null) {
+        for (final row in states.entries) {
+          for (final p in row.value) {
+            details.add(BackfillIssue.missingPrice, row.key, p.cycle.stock);
+          }
+        }
+      }
+      return [];
+    }
 
     final queue = needs.values.toList();
     progress?.call(0, needs.length);
@@ -446,9 +501,21 @@ class StockCloseBackfill {
         final stock = p.cycle.stock;
         final history = quotes[stock.securityKey];
         final close = history?.prices[day];
-        if (close == null || !p.matchesSplits(history!.splits, date)) {
+        if (close == null) {
+          details?.add(
+            _marketClosed(stock, date)
+                ? BackfillIssue.closed
+                : BackfillIssue.missingPrice,
+            date,
+            stock,
+          );
           complete = false;
-          break;
+          continue;
+        }
+        if (!p.matchesSplits(history!.splits, date)) {
+          details?.add(BackfillIssue.ledger, date, stock);
+          complete = false;
+          continue;
         }
         // Match the existing holding curve: a confirmed full exit contributes
         // zero. The closing row still requires that day's market data.
@@ -459,8 +526,9 @@ class StockCloseBackfill {
         final cost = usd(p.cost, stock.currency);
         final correction = usd(p.adjustment, stock.currency);
         if (price == null || cost == null || correction == null) {
+          details?.add(BackfillIssue.valuation, date, stock);
           complete = false;
-          break;
+          continue;
         }
         parts[p.cycle.key] = price - cost;
         holding += price - cost;
@@ -470,12 +538,13 @@ class StockCloseBackfill {
           await fillMissing(dividend.currency);
           final converted = usd(dividend.afterTaxAmount, dividend.currency);
           if (converted == null) {
+            details?.add(BackfillIssue.valuation, date, stock);
             complete = false;
             break;
           }
           dividends += converted;
         }
-        if (!complete) break;
+        if (!complete && details == null) break;
       }
       if (complete &&
           holding.isFinite &&

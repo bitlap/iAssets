@@ -994,6 +994,9 @@ const Map<String, String> stringsDe = {
   "closedCumulative": "G/V geschlossener Positionen",
   "profitIncomplete":
       "Kosten oder Wechselkurse fehlen. Die Summe ist unvollständig.",
+  "backfillExisting": "Gespeicherte Schlusskurse",
+  "backfillClosed": "Börse geschlossen",
+  "backfillMissingPrice": "Schlusskurs fehlt",
   "backfillTitle": "G/V-Verlauf ergänzen",
   "backfillYear": "1 Jahr",
   "backfillStart": "Starten",

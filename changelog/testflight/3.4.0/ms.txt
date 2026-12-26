@@ -1,5 +1,5 @@
-• Semak simbol dan pasaran dalam ringkasan tahunan. Buka kad untuk melihat ikon serta untung rugi setiap akaun.
-• Lengkapkan sejarah dan semak penggunaan kadar tukaran terkini jika kadar lama tiada. Semak nota analisis.
+• Lengkapkan untung rugi setahun sambil mengekalkan rekod harian lama. Semak tarikh dan simbol tanpa harga penutup serta tarikh akhir statistik tahunan.
+• Semak ringkasan perubahan harian dua baris dan kalendar pendapatan yang diciutkan pada mulanya.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

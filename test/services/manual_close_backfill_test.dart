@@ -124,7 +124,7 @@ void main() {
     await http.runWithClient(
       () async {
         final result = await run();
-        expect(result.added, dates.length - 1);
+        expect(result.added, dates.length);
         expect(result.failed, 0);
         expect(requests, 4);
         await expectLater(run(), throwsA(isA<BackfillThrottled>()));
@@ -189,8 +189,15 @@ void main() {
     expect(await BackupService.importAll(data, throwOnError: true), isTrue);
     final restored = await StockDataManager.loadDailyProfitHistory();
     expect(restored.length, dates.length);
-    expect(restored.where((r) => r.closeBackfilled).length, dates.length - 1);
-    expect(restored.singleWhere((r) => !r.closeBackfilled).totalProfit, 777);
+    expect(restored.every((r) => r.closeBackfilled), isTrue);
+    final raw = await IcloudStorage.exportProfitHistory(portable: true);
+    expect(raw['daily'], hasLength(dates.length + 1));
+    expect(
+      (raw['daily'] as List).singleWhere(
+        (r) => r['closingRates'] == null,
+      )['totalProfit'],
+      777,
+    );
     expect((await IcloudStorage.loadTodayProfit()).points, isEmpty);
     await IcloudStorage.saveStocks([], {}, {});
     expect(

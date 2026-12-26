@@ -1,5 +1,5 @@
-• Controleer symbool en markt in het jaaroverzicht. Klap een aandeel uit voor de pictogrammen en resultaten per rekening.
-• Vul de historie aan en controleer of bij ontbrekende wisselkoersen de laatste beschikbare koers wordt gebruikt. Lees de analyseopmerkingen.
+• Vul een jaar winst en verlies aan met behoud van oude daggegevens. Controleer datums en symbolen zonder slotkoers en de einddatum van de jaarstatistieken.
+• Controleer het dagoverzicht in twee rijen en de standaard ingeklapte opbrengstenkalender.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

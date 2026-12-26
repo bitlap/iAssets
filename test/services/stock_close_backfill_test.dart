@@ -432,7 +432,37 @@ void main() {
     expect(requests, before);
   });
 
-  test('补算写入幂等，实采跨设备合并优先，不改日内或基线', () async {
+  test('手动补算区分无持仓、市场休市及多只股票缺价，不写入部分估值', () async {
+    final stocks = [
+      for (final code in ['ABC', 'XYZ'])
+        stock(symbol: code).copyWith(marketType: 'NASDAQ'),
+    ];
+    final details = BackfillDetails();
+    final holiday = next.add(const Duration(days: 1));
+    final result = await StockCloseBackfill.reconstruct(
+      details: details,
+      source: StockSnapshot(stocks, {
+        for (final s in stocks) s.positionKey: [tradeAt(purchaseTime)],
+      }, {}),
+      dates: [day.subtract(const Duration(days: 7)), day, next, holiday],
+      loadCloses: (stock, days) async => (
+        prices: {date: (price: 14.0, currency: 'USD')},
+        splits: <CorporateAction>[],
+      ),
+      loadRates: () async => {},
+      savedRates: [],
+    );
+    expect(result.single.time, day);
+    expect(details.noPosition, 1);
+    expect(details.issues[BackfillIssue.closed], {
+      holiday: {'ABC', 'XYZ'},
+    });
+    expect(details.issues[BackfillIssue.missingPrice], {
+      next: {'ABC', 'XYZ'},
+    });
+  });
+
+  test('补算写入幂等，收盘跨设备合并优先，不改日内或基线', () async {
     final root = Directory.systemTemp.createTempSync('close-backfill-');
     addTearDown(() => root.delete(recursive: true));
     final cloud = Directory('${root.path}/cloud')..createSync();
@@ -479,23 +509,19 @@ void main() {
     );
     await b.saveHistory('intraday', [real]);
     expect(await b.occupiedDays(), isEmpty);
-    expect(
-      await b.insertBackfills(
-        [reconstructed],
-        now: next,
-        isCurrent: () => true,
-      ),
-      1,
-    );
-    expect((await b.readHistory('daily')).single.totalProfit, 10);
+
     // A legacy daily point arriving from another device is still preserved.
     await b.saveHistory('daily', [real]);
+    expect(await b.occupiedDays(), isEmpty);
     a.cloudDirectory = b.cloudDirectory = cloud.path;
     await a.synchronize();
     await b.synchronize();
     final visible = await a.readHistory('daily');
-    expect(visible.single.totalProfit, 99);
-    expect(visible.single.closeBackfilled, isFalse);
+    expect(visible.single.totalProfit, 10);
+    expect(visible.single.closeBackfilled, isTrue);
+    expect(await b.occupiedDays(), {date});
+    await a.saveHistory('daily', visible);
+    expect((await b.exportData(portable: true))['daily'], hasLength(2));
     expect((await a.readHistory('intraday')).single.totalProfit, 99);
     expect((await a.exportData(portable: true))['intraday'], isEmpty);
     expect(await a.readBaseline(), isNull);
