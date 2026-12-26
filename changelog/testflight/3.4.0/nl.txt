@@ -1,5 +1,5 @@
-• Vergelijk het resultaat van open posities met het cumulatieve resultaat. Controleer de dagen die met slotkoersen zijn aangevuld.
-• Controleer dividend en rente in de kalender en het jaarresultaat per aandeel en rekening.
+• Controleer symbool en markt in het jaaroverzicht. Klap een aandeel uit voor de pictogrammen en resultaten per rekening.
+• Vul de historie aan en controleer of bij ontbrekende wisselkoersen de laatste beschikbare koers wordt gebruikt. Lees de analyseopmerkingen.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

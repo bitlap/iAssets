@@ -1,5 +1,5 @@
-• Switch between open and cumulative P&L. Check closed positions and missing days filled with closing prices.
-• Verify dividends and deposit interest in the earnings calendar. Check annual returns by stock and account.
+• Check symbols and markets in annual results. Expand a stock to see account icons and P&L.
+• Fill gaps in P&L history. Check that missing exchange rates use the latest available rate. Review the numbered notes in Analysis.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

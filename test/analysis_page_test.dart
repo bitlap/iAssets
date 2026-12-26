@@ -1,3 +1,5 @@
+import 'package:assets/utils/market_util.dart';
+import 'package:assets/widgets/asset/institution_picker.dart';
 import 'package:assets/widgets/analysis/stock_income_details.dart';
 import 'package:assets/widgets/analysis/monthly_income_review_card.dart';
 import 'package:assets/widgets/analysis/annual_dividend_card.dart';
@@ -610,7 +612,7 @@ void main() {
       tester.view.physicalSize = Size(width, 850);
       addTearDown(tester.view.reset);
       final a = stock(custom: true).openIn('IBKR');
-      final b = stock(custom: true).openIn('FUTU');
+      final b = stock(custom: true).openIn('CMB');
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -637,16 +639,28 @@ void main() {
         ValueKey('stock-income-toggle-${a.securityKey}'),
       );
       expect(button, findsOneWidget);
+      expect(
+        find.text('${a.symbol} · ${MarketUtil.marketLabel(a.marketType)}'),
+        findsOneWidget,
+      );
+      expect(find.byType(InstitutionIcon), findsNothing);
       expect(find.text(accountName('IBKR')), findsNothing);
       await tester.tap(button);
       await tester.pumpAndSettle();
       expect(find.text(accountName('IBKR')), findsOneWidget);
-      expect(find.text(accountName('FUTU')), findsOneWidget);
+      expect(find.byType(TradingAccountLabel), findsNWidgets(2));
+      expect(
+        tester
+            .widgetList<InstitutionIcon>(find.byType(InstitutionIcon))
+            .map((icon) => icon.item.id),
+        unorderedEquals(['IBKR', 'CMB']),
+      );
+      expect(find.text(accountName('CMB')), findsOneWidget);
       expect(find.textContaining('100.00'), findsOneWidget);
       expect(find.textContaining('20.00'), findsOneWidget);
       await tester.tap(button);
       await tester.pumpAndSettle();
-      expect(find.text(accountName('FUTU')), findsNothing);
+      expect(find.text(accountName('CMB')), findsNothing);
     });
     testWidgets('股票收益筛选与月度复盘分离现金到账，支持负数 width=$width', (tester) async {
       L10n.applyLanguage('zh');
@@ -715,6 +729,11 @@ void main() {
       await tester.pumpAndSettle();
       MonthlyAmountChart chart() =>
           tester.widget<MonthlyAmountChart>(find.byType(MonthlyAmountChart));
+      final stockSectionTitle = find.descendant(
+        of: find.byType(StockIncomeDetails),
+        matching: find.text(L10n.t('incomeStock')),
+      );
+      expect(stockSectionTitle, findsOneWidget);
       expect(chart().values.take(3), [-11, 35, 0]);
       expect(chart().stockValues!.take(3), [-20, 35, 0]);
       final menu = find.byKey(const ValueKey('annual-source'));
@@ -728,6 +747,23 @@ void main() {
         );
       }
       await tester.pumpAndSettle();
+      expect(stockSectionTitle, findsNothing);
+      final footer = find.byKey(const ValueKey('annual-notes'));
+      final notes = tester
+          .widgetList<Text>(
+            find.descendant(of: footer, matching: find.byType(Text)),
+          )
+          .map((t) => t.data)
+          .toList();
+      final items = L10n.t('annualStockNote').split('\n\n');
+      expect(notes, [
+        for (final (i, line) in [
+          if (notes.contains(L10n.t('analysisPartialData')))
+            L10n.t('analysisPartialData'),
+          ...items,
+        ].indexed) ...['${i + 1}.', line],
+      ]);
+      expect(find.textContaining('截至$year年'), findsOneWidget);
       expect(chart().values.take(3), [-20, 35, 0]);
       expect(chart().amounts[2], '—');
       expect(find.byKey(const ValueKey('annual-stock-months')), findsOneWidget);
@@ -962,7 +998,18 @@ void main() {
         expect(heading.hitTestable(), findsOneWidget);
         final card = find.byType(AnnualDividendCard);
         expect(card, findsOneWidget);
-        expect(tester.widget<AnnualDividendCard>(card).recordCount, count);
+        final dividendCard = tester.widget<AnnualDividendCard>(card);
+        expect(dividendCard.recordCount, count);
+        final security = dividendCard.stock;
+        expect(
+          find.descendant(
+            of: card,
+            matching: find.text(
+              '${security.symbol} · ${MarketUtil.marketLabel(security.marketType)}',
+            ),
+          ),
+          findsOneWidget,
+        );
         expect(find.text(L10n.t('analysisAfterTaxReceived')), findsNothing);
         await tester.tap(
           find.descendant(of: card, matching: find.byType(InkWell)).first,

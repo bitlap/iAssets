@@ -81,6 +81,18 @@ void main() {
       await drainTestStorage(tester);
       await tester.tap(find.text(L10n.t('marketAll')));
       await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('profit-chart-help')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('自动检查近 30 天'), findsOneWidget);
+      expect(find.textContaining(L10n.t('backfillTitle')), findsOneWidget);
+      expect(find.textContaining(L10n.t('assetTodayProfitHelp')), findsNothing);
+      expect(
+        find.textContaining(L10n.t('dailyComparisonTimeHelp')),
+        findsNothing,
+      );
+      expect(find.textContaining('{action}'), findsNothing);
+      tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('profit-corrections')));
       await tester.pumpAndSettle();
       expect(find.text(L10n.t('profitResetToday')), findsNothing);
@@ -162,7 +174,7 @@ void main() {
       expect(find.byIcon(Icons.show_chart_rounded), findsOneWidget);
       expect(
         find.textContaining(L10n.t('dailyComparisonTimeHelp')),
-        findsOneWidget,
+        findsNothing,
       );
       expect(
         find.textContaining(L10n.t('profitChartSourceHelp')),

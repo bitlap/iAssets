@@ -122,8 +122,9 @@ class _AnnualDividendCardState extends State<AnnualDividendCard> {
                         builder: (context, box) {
                           final identity = StockCardIdentity(
                             stock: item.stock,
-                            subtitle:
-                                '${item.stock.symbol} · ${count(item.recordCount)}',
+                            subtitle: StockCardIdentity.symbolAndMarket(
+                              item.stock,
+                            ),
                           );
                           return box.maxWidth <
                                   MediaQuery.textScalerOf(context).scale(240)
@@ -164,7 +165,17 @@ class _AnnualDividendCardState extends State<AnnualDividendCard> {
                   spacing: 12,
                   runSpacing: 2,
                   children: [
-                    Text(L10n.t('incomeShare'), style: TextStyles.caption),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 2,
+                      children: [
+                        Text(L10n.t('incomeShare'), style: TextStyles.caption),
+                        Text(
+                          count(item.recordCount),
+                          style: TextStyles.caption,
+                        ),
+                      ],
+                    ),
                     SensitiveText(share, style: TextStyles.caption),
                   ],
                 ),

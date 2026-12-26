@@ -1,3 +1,4 @@
+import '../common/ordered_notes.dart';
 import 'analysis_amount.dart';
 import '../common/app_button_style.dart';
 import '../common/scroll_edges.dart';
@@ -1539,24 +1540,14 @@ class AnalysisPageState extends State<AnalysisPage>
               ),
             ),
       footer: [
-        if (received.missing > 0 || forecast.missing > 0) ...[
-          _gap(),
-          Text(L10n.t('analysisPartialData'), style: TextStyles.caption),
-        ],
         if (dividends && hasProblems) ...[_gap(), _sourceStatus()],
-        if (combined || dividends) ...[
-          _gap(),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: AppLayout.listItemGap,
-            children: [
-              if (combined)
-                Text(L10n.t('incomeNote'), style: TextStyles.caption),
-              if (dividends)
-                Text(L10n.t('analysisDataNotice'), style: TextStyles.caption),
-            ],
-          ),
-        ],
+        _gap(),
+        OrderedNotes([
+          if (received.missing > 0 || forecast.missing > 0)
+            L10n.t('analysisPartialData'),
+          if (dividends) L10n.t('analysisDataNotice'),
+          if (combined) L10n.t('incomeNote'),
+        ]),
       ],
     );
   }
@@ -2481,6 +2472,21 @@ class AnalysisPageState extends State<AnalysisPage>
     ];
 
     final detailsTitle = L10n.t('incomeDetails');
+    final detailActions = <Widget>[
+      if (stock && monthlyStocks.isNotEmpty)
+        StockIncomeDetails.cutoff(monthlyStocks.first.through),
+      if (!all && hasHistory && !inlineHistory)
+        TextButton(
+          key: const ValueKey('annual-history'),
+          style: TextButton.styleFrom(
+            textStyle: TextStyles.body13Bold,
+            padding: EdgeInsets.zero,
+            minimumSize: const Size(44, 44),
+          ),
+          onPressed: () => _showHistory(stats, through, error),
+          child: Text(L10n.t('incomeSamePeriod'), textAlign: TextAlign.end),
+        ),
+    ];
     // 所选时段的股息始终按股票分组，先按来源和持仓范围筛选再汇总。
     final showReceipts = all || dividend;
     final periodReceipts = showReceipts
@@ -2493,7 +2499,7 @@ class AnalysisPageState extends State<AnalysisPage>
             stats: stats,
             month: month,
             denominator: cash,
-            labelSections: monthlyStocks.isNotEmpty,
+            labelSections: all && monthlyStocks.isNotEmpty,
           )
         : const <Widget>[];
     final hasData = switch (_annualSource) {
@@ -2604,26 +2610,19 @@ class AnalysisPageState extends State<AnalysisPage>
         key: _detailsHeading,
         child: _heading(
           detailsTitle,
-          trailing: !all && hasHistory && !inlineHistory
-              ? Flexible(
+          trailing: detailActions.isEmpty
+              ? null
+              : Flexible(
                   child: Align(
                     alignment: AlignmentDirectional.centerEnd,
-                    child: TextButton(
-                      key: const ValueKey('annual-history'),
-                      style: TextButton.styleFrom(
-                        textStyle: TextStyles.body13Bold,
-                        padding: EdgeInsets.zero,
-                        minimumSize: const Size(44, 44),
-                      ),
-                      onPressed: () => _showHistory(stats, through, error),
-                      child: Text(
-                        L10n.t('incomeSamePeriod'),
-                        textAlign: TextAlign.end,
-                      ),
+                    child: Wrap(
+                      alignment: WrapAlignment.end,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: 8,
+                      children: detailActions,
                     ),
                   ),
-                )
-              : null,
+                ),
         ),
       ),
       _gap(),
@@ -2631,6 +2630,7 @@ class AnalysisPageState extends State<AnalysisPage>
         StockIncomeDetails(
           key: ValueKey(('stock-earnings', _year, month, widget.currency)),
           months: monthlyStocks,
+          showSectionTitle: all,
           currency: widget.currency,
         ),
         if (periodReceipts.isNotEmpty) _gap(),
@@ -2663,32 +2663,24 @@ class AnalysisPageState extends State<AnalysisPage>
           : _annualEmpty(dividend: dividend),
       footer: [
         _gap(),
-        Column(
-          key: const ValueKey('annual-notes'),
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: AppLayout.listItemGap,
-          children: [
-            if (!stock)
-              Text(
-                "${[if (!interest) L10n.t('incomeNetDividends'), if (!dividend) L10n.t('incomeTermInterest')].join(' / ')} · ${L10n.t('analysisCurrentRates')}",
-                style: TextStyles.caption,
-              ),
-            if (all || interest)
-              Text(L10n.t('incomeInterestOnly'), style: TextStyles.caption),
-            if (withStock)
-              Text(L10n.t('annualStockNote'), style: TextStyles.caption),
-          ],
-        ),
-        if (error ||
-            stats.total.missing > 0 ||
-            (hasHistory &&
-                stats.history.values.any(
-                  (e) => e.missing > 0 && e.counted > 0,
-                )) ||
-            forecast.missing > 0) ...[
-          _gap(),
-          Text(L10n.t('analysisPartialData'), style: TextStyles.caption),
-        ],
+        OrderedNotes([
+          if (error ||
+              stats.total.missing > 0 ||
+              (hasHistory &&
+                  stats.history.values.any(
+                    (e) => e.missing > 0 && e.counted > 0,
+                  )) ||
+              forecast.missing > 0)
+            L10n.t('analysisPartialData'),
+          if (withStock && monthlyStocks.isNotEmpty)
+            L10n.t('annualStockNote')
+          else if (withStock && !hasData)
+            L10n.t('overviewIncomeNote'),
+          if (interest || (all && term.counted > 0))
+            L10n.t('incomeInterestOnly'),
+          if (!stock && (!all || cash.counted > 0))
+            "${[if (!interest) L10n.t('incomeNetDividends'), if (!dividend) L10n.t('incomeTermInterest')].join(' / ')} · ${L10n.t('analysisCurrentRates')}",
+        ], key: const ValueKey('annual-notes')),
       ],
     );
   }
@@ -2771,38 +2763,36 @@ class AnalysisPageState extends State<AnalysisPage>
     title: L10n.t(dividend ? 'recordsEmptyDiv' : 'profitNoData'),
   );
 
-  Future<void> _showHistory(
-    AnnualIncome stats,
-    String? through,
-    bool error,
-  ) => showAppBottomSheet<void>(
-    context: context,
-    useRootNavigator: false,
-    builder: (context) => AppFormSheet(
-      title: L10n.t('incomeSamePeriod'),
-      subtitle: through,
-      onClose: () => Navigator.pop(context),
-      child: AppSheetBody(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: 8,
-          children: [
-            _historyRows(stats),
-            if (stats.history.isNotEmpty)
-              Text(
-                L10n.t(
-                  stats.stockOnly ? 'annualStockNote' : 'analysisCurrentRates',
-                ),
-                style: TextStyles.caption,
-              ),
-            if (error || stats.history.values.any((e) => e.missing > 0))
-              Text(L10n.t('analysisPartialData'), style: TextStyles.caption),
-          ],
+  Future<void> _showHistory(AnnualIncome stats, String? through, bool error) =>
+      showAppBottomSheet<void>(
+        context: context,
+        useRootNavigator: false,
+        builder: (context) => AppFormSheet(
+          title: L10n.t('incomeSamePeriod'),
+          subtitle: through,
+          onClose: () => Navigator.pop(context),
+          child: AppSheetBody(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 8,
+              children: [
+                _historyRows(stats),
+                OrderedNotes([
+                  if (error || stats.history.values.any((e) => e.missing > 0))
+                    L10n.t('analysisPartialData'),
+                  if (stats.history.isNotEmpty)
+                    L10n.t(
+                      stats.stockOnly
+                          ? 'annualStockNote'
+                          : 'analysisCurrentRates',
+                    ),
+                ]),
+              ],
+            ),
+          ),
         ),
-      ),
-    ),
-  );
+      );
 
   Widget _historyRows(AnnualIncome stats) {
     if (stats.history.isEmpty) return _annualEmpty();
@@ -3229,13 +3219,14 @@ class AnalysisPageState extends State<AnalysisPage>
           ],
         ),
       ),
-      Text(L10n.t('analysisHoldingsNotice'), style: TextStyles.caption),
-      if (total.missing > 0 ||
-          profit.missing > 0 ||
-          fees.missing > 0 ||
-          dividends.missing > 0) ...[
-        Text(L10n.t('analysisPartialData'), style: TextStyles.caption),
-      ],
+      OrderedNotes([
+        if (total.missing > 0 ||
+            profit.missing > 0 ||
+            fees.missing > 0 ||
+            dividends.missing > 0)
+          L10n.t('analysisPartialData'),
+        L10n.t('analysisHoldingsNotice'),
+      ]),
     ];
     final allocation = [_heading(L10n.t('incomeAllocation')), weights];
     if (wide) {

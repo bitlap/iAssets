@@ -1,5 +1,5 @@
-• Sammenlign resultatet for åbne positioner med det samlede resultat. Tjek dage udfyldt med lukkekurser.
-• Tjek udbytte og renter i kalenderen og årsresultatet pr. aktie og konto.
+• Tjek aktiesymbol og marked i årsoversigten. Fold aktien ud for at se ikoner og resultater pr. konto.
+• Udfyld huller i historikken, og tjek, at den seneste valutakurs bruges, når en kurs mangler. Læs noterne i analysen.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

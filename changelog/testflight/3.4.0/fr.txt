@@ -1,5 +1,5 @@
-• Comparez le résultat des positions ouvertes au résultat cumulé. Vérifiez les jours complétés avec les cours de clôture.
-• Vérifiez les dividendes et les intérêts dans le calendrier, puis le rendement annuel par action et par compte.
+• Vérifiez le symbole et le marché dans le bilan annuel. Dépliez une action pour voir les icônes et le résultat par compte.
+• Complétez l’historique et vérifiez que le dernier taux de change disponible remplace les taux manquants. Relisez les notes d’analyse.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

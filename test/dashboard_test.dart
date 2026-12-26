@@ -168,6 +168,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(L10n.t('forecastMin')), findsOneWidget);
       expect(find.text(L10n.t('forecastSmartHint')), findsOneWidget);
+      expect(find.text("1. ${L10n.t('forecastSmart')}"), findsOneWidget);
       expect(find.text(L10n.t('forecastMet')), findsWidgets);
       await tester.tap(find.byIcon(Icons.close));
       await tester.pumpAndSettle();
@@ -567,17 +568,27 @@ void main() {
       await tester.pumpAndSettle();
       final sheet = find.byType(DetailListSheet);
       expect(tester.widget<DetailListSheet>(sheet).itemCount, 2);
-      expect(
-        find.text(L10n.dailyComparisonHelp('dashboardDailyHelp')),
-        findsOneWidget,
-      );
+      for (final (index, item) in L10n.dailyComparisonHelp(
+        'dashboardDailyHelp',
+      ).split('\n\n').indexed) {
+        expect(
+          find.descendant(of: sheet, matching: find.text('${index + 1}.')),
+          findsOneWidget,
+        );
+        expect(find.text(item), findsOneWidget);
+      }
       hide.value = true;
       await tester.pumpAndSettle();
       expect(tester.widget<DetailListSheet>(sheet).itemCount, 0);
-      expect(
-        find.text(L10n.dailyComparisonHelp('dashboardDailyHelp')),
-        findsOneWidget,
-      );
+      for (final (index, item) in L10n.dailyComparisonHelp(
+        'dashboardDailyHelp',
+      ).split('\n\n').indexed) {
+        expect(
+          find.descendant(of: sheet, matching: find.text('${index + 1}.')),
+          findsOneWidget,
+        );
+        expect(find.text(item), findsOneWidget);
+      }
       hide.value = false;
       await tester.pumpAndSettle();
       final stockRow = find

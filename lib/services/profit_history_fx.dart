@@ -4,7 +4,7 @@ import 'asset_history.dart';
 import 'exchange_rate_service.dart';
 
 /// Use the current rate for today and for legacy samples without a daily rate.
-/// Never write the fallback to history. Only omit points with neither rate.
+/// Display conversion never rewrites existing history.
 Future<List<ProfitSnapshot>> convertProfitHistory(
   List<ProfitSnapshot> samples,
   String currency, {
@@ -48,7 +48,7 @@ Future<List<ProfitSnapshot>> convertProfitHistory(
         : stored == null
         ? factors[date(s.time)] ?? fallback
         : ExchangeRateService.conversionRateFrom(stored, usd, currency) ??
-              double.nan;
+              fallback;
     return ProfitSnapshot(
       time: s.time,
       totalProfit: (s.totalProfit - baseline) * factor,

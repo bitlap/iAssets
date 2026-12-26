@@ -18,9 +18,18 @@ class StockIncomeDetails extends StatelessWidget {
   const StockIncomeDetails({
     super.key,
     required this.months,
+    this.showSectionTitle = true,
     required this.currency,
   });
   final List<StockMonth> months;
+  final bool showSectionTitle;
+
+  static Widget cutoff(DateTime day) => Text(
+    L10n.t('incomeThrough')
+        .replaceAll('{date}', DateFormat.yMMMd(L10n.intlLocale).format(day)),
+    textAlign: TextAlign.end,
+    style: TextStyles.caption,
+  );
   final String currency;
 
   @override
@@ -33,22 +42,19 @@ class StockIncomeDetails extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppLayout.listItemGap,
       children: [
-        Padding(
-          padding: const EdgeInsets.only(bottom: AppLayout.listItemGap),
-          child: Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            spacing: 8,
-            runSpacing: 4,
-            children: [
-              Text(L10n.t('incomeStock'), style: TextStyles.body13Bold),
-              Text(
-                L10n.t('incomeThrough')
-                    .replaceAll('{date}', date.format(months.first.through)),
-                style: TextStyles.caption,
-              ),
-            ],
+        if (showSectionTitle)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppLayout.listItemGap),
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              spacing: 8,
+              runSpacing: 4,
+              children: [
+                Text(L10n.t('incomeStock'), style: TextStyles.body13Bold),
+                cutoff(months.first.through),
+              ],
+            ),
           ),
-        ),
         for (final group in groups)
           _SecurityResult(
             key: ValueKey(group.stock.securityKey),
@@ -107,6 +113,7 @@ class _SecurityResult extends StatefulWidget {
 
 class _SecurityResultState extends State<_SecurityResult> {
   bool expanded = false;
+
   @override
   Widget build(BuildContext context) {
     final group = widget.group;
@@ -136,7 +143,10 @@ class _SecurityResultState extends State<_SecurityResult> {
                       child: LayoutBuilder(
                         builder: (context, box) {
                           final identity = StockCardIdentity(
-                            stock: group.stock.copyWith(institutionId: ''),
+                            stock: group.stock,
+                            subtitle: StockCardIdentity.symbolAndMarket(
+                              group.stock,
+                            ),
                           );
                           final amount = _amount(group.total, widget.currency);
                           return box.maxWidth <
@@ -186,9 +196,10 @@ class _SecurityResultState extends State<_SecurityResult> {
                       spacing: 8,
                       children: [
                         Expanded(
-                          child: Text(
-                            accountName(entry.key),
-                            style: TextStyles.body13,
+                          child: TradingAccountLabel(
+                            entry.key,
+                            size: 17,
+                            style: TextStyles.body13Bold,
                           ),
                         ),
                         Flexible(

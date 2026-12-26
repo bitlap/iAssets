@@ -183,6 +183,17 @@ class StockCloseBackfill {
           loadRates: () =>
               provider.loadRates(candidates.first, candidates.last),
           savedRates: await IcloudStorage.portfolioDays(),
+          loadCurrentRates: () async {
+            final service = ExchangeRateService();
+            final remaining = deadline.difference(DateTime.now());
+            if (remaining > Duration.zero) {
+              await service.fetchRates().timeout(
+                remaining,
+                onTimeout: () => null,
+              );
+            }
+            return service.effectiveRates;
+          },
         );
         await cache.flush(started);
         final count = await IcloudStorage.writeCloseBackfills(
@@ -268,11 +279,13 @@ class StockCloseBackfill {
     );
     final result = <DateTime, Map<String, double>>{};
     for (final p in rebuilt) {
-      final factor = ExchangeRateService.conversionRateFrom(
-        p.closingRates,
-        'USD',
-        currency,
-      );
+      final factor =
+          ExchangeRateService.conversionRateFrom(
+            p.closingRates,
+            'USD',
+            currency,
+          ) ??
+          ExchangeRateService().cachedConversionRate('USD', currency);
       if (factor == null) continue;
       final original = originals[p.time]!;
       if ((original.holdingProfit! - p.holdingProfit! * factor).abs() <
@@ -290,6 +303,7 @@ class StockCloseBackfill {
     loadCloses,
     required Future<Map<String, Map<String, double>>> Function() loadRates,
     required List<PortfolioDay> savedRates,
+    Future<Map<String, double>> Function()? loadCurrentRates,
     void Function(Iterable<DateTime>)? onCandidates,
     BackfillProgress? progress,
   }) async {
@@ -384,6 +398,8 @@ class StockCloseBackfill {
       for (final row in savedRates)
         if (row.rates.isNotEmpty) row.day: row.rates,
     };
+    // One shared fallback per run. Read-only reconstruction uses recorded rates only.
+    Map<String, double>? current;
     final result = <ProfitSnapshot>[];
     for (final entry in states.entries) {
       if (budget.elapsedMilliseconds >= 8) {
@@ -393,6 +409,24 @@ class StockCloseBackfill {
       final date = entry.key;
       final day = closeCalendarDay(date);
       final fx = {'USD': 1.0, ...?rates[day], ...?saved[day]};
+      Future<void> fillMissing(String currency) async {
+        if (loadCurrentRates == null ||
+            ExchangeRateService.conversionRateFrom(fx, currency, 'USD') !=
+                null) {
+          return;
+        }
+        current ??= await loadCurrentRates();
+        // Store the actual conversion used, never a synthetic penny currency.
+        final code = currency == 'GBp' || currency == 'GBX' ? 'GBP' : currency;
+        final rate = current![code];
+        if (ExchangeRateService.supportedCurrencies.contains(code) &&
+            rate != null &&
+            rate.isFinite &&
+            rate > 0) {
+          fx[code] = rate;
+        }
+      }
+
       double? usd(double value, String currency) {
         if (value == 0) return 0;
         final factor = ExchangeRateService.conversionRateFrom(
@@ -419,6 +453,8 @@ class StockCloseBackfill {
         // Match the existing holding curve: a confirmed full exit contributes
         // zero. The closing row still requires that day's market data.
         if (p.shares == 0) continue;
+        await fillMissing(close.currency);
+        if (stock.currency != close.currency) await fillMissing(stock.currency);
         final price = usd(close.price * p.shares, close.currency);
         final cost = usd(p.cost, stock.currency);
         final correction = usd(p.adjustment, stock.currency);
@@ -431,6 +467,7 @@ class StockCloseBackfill {
         adjusted += price - cost - correction;
         for (final dividend in p.cycle.dividends) {
           if (closeCalendarDay(dividend.date).compareTo(day) > 0) continue;
+          await fillMissing(dividend.currency);
           final converted = usd(dividend.afterTaxAmount, dividend.currency);
           if (converted == null) {
             complete = false;

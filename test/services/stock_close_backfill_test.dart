@@ -205,6 +205,48 @@ void main() {
     expect(points.every((x) => x.closeBackfilled), isTrue);
   });
 
+  test('按币种补缺，优先历史汇率，多日及股息共用一次当前汇率', () async {
+    final a = stock(symbol: 'ABC', currency: 'HKD');
+    var calls = 0;
+    final rows = await StockCloseBackfill.reconstruct(
+      source: StockSnapshot(
+        [a],
+        {
+          a.positionKey: [tradeAt(purchaseTime)],
+        },
+        {
+          a.positionKey: [
+            DividendRecord(
+              date: day,
+              amount: 0,
+              shares: 0,
+              receivedAmount: 6,
+              currency: 'CNY',
+            ),
+          ],
+        },
+      ),
+      dates: [day, next],
+      savedRates: [],
+      loadRates: () async => {
+        date: {'HKD': 8},
+      },
+      loadCurrentRates: () async {
+        calls++;
+        return {'HKD': 7, 'CNY': 6, 'GBX': 125};
+      },
+      loadCloses: (_, days) async => (
+        prices: {for (final d in days) d: (price: 24.0, currency: 'HKD')},
+        splits: <CorporateAction>[],
+      ),
+    );
+    expect(calls, 1);
+    expect(rows.map((p) => p.holdingProfit), [17.5, 20]);
+    expect(rows.map((p) => p.holdingDividends), [1, 1]);
+    expect(rows.first.closingRates, {'USD': 1, 'HKD': 8, 'CNY': 6});
+    expect(rows.last.closingRates, {'USD': 1, 'HKD': 7, 'CNY': 6});
+  });
+
   test('缺汇率、缺行情、自定义价格和未确认拆股均保留缺口', () async {
     final a = stock(symbol: 'ABC', currency: 'HKD');
     final split = CorporateAction(

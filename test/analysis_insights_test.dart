@@ -622,7 +622,15 @@ void main() {
           expect(breakdown.dy, greaterThan(market.dy));
           expect(
             allocation.dy,
-            greaterThan(heading('analysisHoldingsNotice').dy),
+            greaterThan(
+              tester
+                  .getTopLeft(
+                    find.text(
+                      L10n.t('analysisHoldingsNotice').split('\n\n').first,
+                    ),
+                  )
+                  .dy,
+            ),
           );
           expect(scenario.dy, greaterThan(allocation.dy));
         }

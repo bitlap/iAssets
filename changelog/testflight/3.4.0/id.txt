@@ -1,5 +1,5 @@
-• Bandingkan laba rugi posisi terbuka dengan laba rugi kumulatif. Periksa hari yang dilengkapi dengan harga penutupan.
-• Periksa dividen dan bunga di kalender serta hasil tahunan per saham dan akun.
+• Periksa kode saham dan pasar di ringkasan tahunan. Buka kartu untuk melihat ikon serta laba rugi tiap akun.
+• Lengkapi riwayat dan pastikan kurs terbaru digunakan jika kurs historis tidak tersedia. Periksa catatan analisis.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

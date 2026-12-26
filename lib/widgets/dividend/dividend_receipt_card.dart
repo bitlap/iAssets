@@ -4,7 +4,6 @@ import 'package:intl/intl.dart' show DateFormat;
 import '../../l10n/l10n.dart';
 import '../../models/stock_model.dart';
 import '../../utils/currency_util.dart';
-import '../../utils/market_util.dart';
 import '../common/app_borders.dart';
 import '../common/app_colors.dart';
 import '../common/app_ui.dart';
@@ -153,7 +152,7 @@ class _DividendReceiptCardState extends State<DividendReceiptCard> {
                           final identity = StockCardIdentity(
                             stock: widget.stock,
                             subtitle:
-                                '${widget.stock.symbol} · ${MarketUtil.marketLabel(widget.stock.marketType)}${closed ? ' · ${L10n.t('closedScope')}' : ''}',
+                                '${StockCardIdentity.symbolAndMarket(widget.stock)}${closed ? ' · ${L10n.t('closedScope')}' : ''}',
                           );
                           final summary = amount(
                             widget.total,

@@ -1,5 +1,5 @@
-• Vergleiche offene und kumulierte Gewinne und Verluste. Prüfe die mit Schlusskursen ergänzten Tage.
-• Prüfe Dividenden und Zinsen im Kalender und die Jahresergebnisse je Aktie und Konto.
+• Prüfe Kürzel und Börse in der Jahresübersicht. Klappe eine Aktie auf und prüfe Kontosymbole und Ergebnisse.
+• Ergänze den Verlauf und prüfe, ob bei fehlenden Wechselkursen der letzte verfügbare Kurs verwendet wird. Lies die Hinweise zur Analyse.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

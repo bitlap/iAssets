@@ -685,6 +685,7 @@ class _DashboardState extends State<_Dashboard>
                   lastValueColor: fx.$2,
                 ),
           note: L10n.dailyComparisonHelp('dashboardDailyHelp'),
+          numberNotes: true,
           showNoteWhenEmpty: true,
           empty: EmptyStateWidget(
             icon: Icons.show_chart,
@@ -894,9 +895,10 @@ class _DashboardState extends State<_Dashboard>
           muted: s.stock.amount.abs() < .005,
         ),
         const SizedBox(height: AppLayout.listItemGap),
-        Text(t('overviewIncomeNote'), style: TextStyles.caption),
-        if (s.total.missing > 0)
-          Text(t('analysisPartialData'), style: TextStyles.caption),
+        OrderedNotes([
+          if (s.total.missing > 0) t('analysisPartialData'),
+          t('overviewIncomeNote'),
+        ]),
       ],
     ], key: const ValueKey('overview-monthly'));
   }

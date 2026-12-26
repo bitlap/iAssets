@@ -1,5 +1,5 @@
-• Confronta il risultato delle posizioni aperte con quello cumulato. Verifica i giorni integrati con i prezzi di chiusura.
-• Controlla dividendi e interessi nel calendario e il risultato annuo per titolo e conto.
+• Controlla simbolo e mercato nel riepilogo annuale. Espandi un titolo per vedere icone e risultati per conto.
+• Completa lo storico e verifica che i cambi mancanti usino l’ultimo tasso disponibile. Controlla le note di analisi.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

@@ -477,8 +477,12 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
           icon: Icons.show_chart_rounded,
           iconColor: AppColors.accent,
           content: Text(
-            "${L10n.dailyComparisonHelp('assetTodayProfitHelp')}\n\n"
-            "${L10n.t('profitChartSourceHelp')}\n\n${L10n.t('profitChartRateHelp')}",
+            [
+              L10n.t('profitChartSourceHelp'),
+              if (_demo == null)
+                L10n.t('profitChartBackfillHelp')
+                    .replaceAll('{action}', L10n.t('backfillTitle')),
+            ].join('\n\n'),
             style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
           ),
         ),
