@@ -65,6 +65,129 @@ void main() {
     List<CorporateAction> splits = const [],
   }) => (prices: {day: quote}, suspensions: halted, splits: splits);
 
+  test('部分日期缺价时逐源补齐，保留已有价格，全部来源都缺才留空', () async {
+    final asset = stock().copyWith(marketType: 'NASDAQ');
+    final hits = <String>[];
+    final provider = HistoricalStockCloses(
+      MockClient((r) async {
+        final host = r.url.host;
+        hits.add(host);
+        if (host == 'push2his.eastmoney.com') {
+          return http.Response(
+            '{"data":{"code":"TEST","market":105,"klines":["2026-12-21,12,55","2026-12-22,12,13"]}}',
+            200,
+          );
+        }
+        if (host == 'web.ifzq.gtimg.cn') {
+          final symbol = r.url.queryParameters['param']!.split(',').first;
+          return http.Response(
+            jsonEncode({
+              'data': {
+                symbol: {
+                  'day': [
+                    ['2026-12-23', 12, 14],
+                  ],
+                },
+              },
+            }),
+            200,
+          );
+        }
+        final main = host.startsWith('query1.');
+        return http.Response(
+          jsonEncode({
+            'chart': {
+              'result': [
+                {
+                  'meta': {
+                    'symbol': 'TEST',
+                    'currency': 'USD',
+                    'exchangeTimezoneName': 'America/New_York',
+                  },
+                  'timestamp': [
+                    DateTime.utc(
+                          2026,
+                          12,
+                          main ? 21 : 24,
+                          17,
+                        ).millisecondsSinceEpoch ~/
+                        1000,
+                  ],
+                  'indicators': {
+                    'quote': [
+                      {
+                        'close': [main ? 12 : 15],
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
+          }),
+          200,
+        );
+      }),
+    );
+    final result = await provider.load(
+      asset,
+      from: DateTime.utc(2026, 12, 18),
+      now: DateTime.utc(2026, 12, 29),
+      days: {
+        for (final d in [21, 22, 23, 24, 28]) '2026-12-$d',
+      },
+    );
+    expect(hits.first, 'query1.finance.yahoo.com');
+    expect(hits.last, 'query2.finance.yahoo.com');
+    expect(
+      [
+        for (final d in [21, 22, 23, 24, 28])
+          HistoricalStockCloses.resolve(asset, result, '2026-12-$d')?.price,
+      ],
+      [12, 13, 14, 15, null],
+    );
+  });
+
+  test('停牌前有行情但缺最后交易日时继续查腾讯', () async {
+    final asset = stock().copyWith(marketType: 'NASDAQ');
+    final provider = HistoricalStockCloses(
+      MockClient((r) async {
+        if (r.url.host == 'push2his.eastmoney.com') {
+          final row = r.url.queryParameters['end'] == '20261222'
+              ? '2026-12-21,12,13'
+              : '2026-12-23,-,SUSPENDED';
+          return http.Response(
+            jsonEncode({
+              'data': {
+                'code': 'TEST',
+                'market': 105,
+                'klines': [row],
+              },
+            }),
+            200,
+          );
+        }
+        if (r.url.host == 'web.ifzq.gtimg.cn' &&
+            r.url.queryParameters['param']!.contains('2026-12-22,')) {
+          return http.Response(
+            '{"data":{"usTEST.OQ":{"day":[["2026-12-22",13,14]]}}}',
+            200,
+          );
+        }
+        return http.Response('', 503);
+      }),
+    );
+    final result = await provider.load(
+      asset,
+      from: DateTime.utc(2026, 12, 23),
+      now: DateTime.utc(2026, 12, 24),
+      days: {'2026-12-23'},
+    );
+    expect(
+      HistoricalStockCloses.resolve(asset, result, '2026-12-23')?.price,
+      14,
+    );
+  });
+
   test('London backup verifies symbol, timezone and pence', () async {
     final asset = stock(
       symbol: 'ABC',

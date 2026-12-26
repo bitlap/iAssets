@@ -126,7 +126,7 @@ iOS 在协调读取和写入每个受控云文件前再次核对账号，防止�
 
 常规截止时间按交易所当地时区换算。[美股](https://www.nyse.com/trade/hours-calendars) 16:00，提前收盘日 13:00。[沪深京](https://english.sse.com.cn/start/trading/schedule/) 15:00。[港股](https://www.hkex.com.hk/global/exchange/faq/securities-market/trading/cas?sc_lang=en) 16:00，半日市 12:00。[东京](https://www.jpx.co.jp/english/equities/trading/domestic/01.html)和[首尔](https://www.truefriend.com/main/customer/notice/Notice.jsp?cmd=TF04ga000002&num=48007) 15:30，韩国已登记的高考延时日为 16:30。[伦敦](https://www.londonstockexchange.com/en/resources/markets-products/business-days?language=en) 16:30，半日市 12:30。美英各按本地夏令时规则转换。港股和伦敦按连续交易结束时间截断，日行情无法确认逐只证券收市竞价的实际结束秒数。
 
-每天首次打开 App 且同步就绪后尝试检查，系统后台以每小时为目标调度。自动补算仅检查最近 30 个自然日的缺口，前台和后台共享每小时一次的自动检查限制。最多并发查询 3 只股票，历史汇率同时请求。优先复用已核验的同日收盘价，缺价时按市场支持情况依次查询 Yahoo Finance、东方财富和腾讯。较旧的缺价按更长间隔重试。遇到限流，本轮停止请求相应来源。iOS 和 Android 的实际后台执行时间以系统调度为准。
+每天首次打开 App 且同步就绪后尝试检查，系统后台以每小时为目标调度。自动补算仅检查最近 30 个自然日的缺口，前台和后台共享每小时一次的自动检查限制。最多并发查询 3 只股票，历史汇率同时请求。优先复用已核验的同日收盘价，缺价时按市场支持情况依次查询 Yahoo Finance、东方财富、腾讯和 Yahoo 备用接口。只补尚缺的日期，返回其他日期不算成功。长期停牌需要另查停牌前收盘价时，也按这套规则核对。较旧的缺价按更长间隔重试。遇到限流，本轮停止请求相应来源。iOS 和 Android 的实际后台执行时间以系统调度为准。
 
 补算按证券逐日核对，不直接复制组合盈亏。
 

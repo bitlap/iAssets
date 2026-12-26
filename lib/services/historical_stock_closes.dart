@@ -261,6 +261,16 @@ class HistoricalStockCloses {
     required DateTime now,
     required Set<String> days,
   }) async {
+    return _load(stock, from, now, days, allowEarlier: true);
+  }
+
+  Future<HistoricalCloses> _load(
+    StockModel stock,
+    DateTime from,
+    DateTime now,
+    Set<String> days, {
+    required bool allowEarlier,
+  }) async {
     final zone = exchangeZone(stock);
     if (zone == null) {
       return (
@@ -269,14 +279,48 @@ class HistoricalStockCloses {
         splits: <CorporateAction>[],
       );
     }
-    var yahoo = await _yahoo(stock, from, now, zone);
-    // LSE lines may use pence or a foreign currency. Only accept a backup
-    // response with explicit currency and the same London symbol and zone.
-    if (zone == 'Europe/London' &&
+    final yahoo = await _yahoo(stock, from, now, zone);
+    final prices = <String, HistoricalClose>{};
+    if (yahoo != null) prices.addAll(yahoo.prices);
+    final suspended = <String>{...?yahoo?.suspensions};
+    final data = (
+      prices: prices,
+      splits: <CorporateAction>[...?yahoo?.splits],
+      suspensions: suspended,
+    );
+    bool complete() => days.every((day) => resolve(stock, data, day) != null);
+    // Do not accept a possible split without metadata. Reject only this
+    // response and keep looking for the missing dates on the next source.
+    void mergeRaw(Map<String, HistoricalClose> raw) {
+      if (raw.isEmpty) return;
+      if (yahoo == null || yahoo.prices.isEmpty) {
+        final combined = {...raw, ...prices};
+        final dates = combined.keys.toList()..sort();
+        for (var i = 1; i < dates.length; i++) {
+          final ratio =
+              combined[dates[i]]!.price / combined[dates[i - 1]]!.price;
+          if (ratio < .7 || ratio > 1.43) return;
+        }
+      }
+      for (final entry in raw.entries) {
+        prices.putIfAbsent(entry.key, () => entry.value);
+      }
+    }
+
+    if (!complete()) {
+      mergeRaw(await _eastMoney(stock, from, now, suspended));
+    }
+    if (!complete()) {
+      for (final symbol in tencentSymbols(stock)) {
+        mergeRaw(await _tencent(stock, symbol, from, now, suspended));
+        if (complete()) break;
+      }
+    }
+    // Check every requested day, including partially successful responses.
+    // Respect a Yahoo rate limit across both hosts.
+    if (!complete() &&
         !(cooldowns['query1.finance.yahoo.com']?.isAfter(DateTime.now()) ??
-            false) &&
-        (yahoo == null ||
-            days.any((day) => resolve(stock, yahoo!, day) == null))) {
+            false)) {
       final other = await _yahoo(
         stock,
         from,
@@ -284,85 +328,58 @@ class HistoricalStockCloses {
         zone,
         host: 'query2.finance.yahoo.com',
       );
-      if (other != null) {
-        if (yahoo == null || yahoo.prices.isEmpty) {
-          yahoo = other;
-        } else if (other.prices.values.every(
-              (q) => q.currency == yahoo!.prices.values.first.currency,
-            ) &&
-            other.splits.length == yahoo.splits.length &&
-            other.splits.every(
-              (s) => yahoo!.splits.any(
-                (a) => a.id == s.id && a.factor == s.factor,
-              ),
-            )) {
-          for (final row in other.prices.entries) {
-            yahoo.prices.putIfAbsent(row.key, () => row.value);
-          }
-          yahoo.suspensions.addAll(other.suspensions);
+      if (other != null &&
+          (prices.isEmpty ||
+              other.prices.values.every(
+                (q) => q.currency == prices.values.first.currency,
+              )) &&
+          (yahoo == null ||
+              (other.splits.length == data.splits.length &&
+                  other.splits.every(
+                    (s) => data.splits.any(
+                      (a) => a.id == s.id && a.factor == s.factor,
+                    ),
+                  )))) {
+        if (yahoo == null) data.splits.addAll(other.splits);
+        for (final row in other.prices.entries) {
+          prices.putIfAbsent(row.key, () => row.value);
         }
-      }
-    }
-    final prices = <String, HistoricalClose>{};
-    if (yahoo != null) prices.addAll(yahoo.prices);
-    final suspended = <String>{...?yahoo?.suspensions};
-    final data = (
-      prices: prices,
-      splits: yahoo?.splits ?? <CorporateAction>[],
-      suspensions: suspended,
-    );
-    bool complete() => days.every((day) => resolve(stock, data, day) != null);
-    if (!complete()) {
-      final raw = await _eastMoney(stock, from, now, suspended);
-      for (final entry in raw.entries) {
-        prices.putIfAbsent(entry.key, () => entry.value);
-      }
-    }
-    if (!complete()) {
-      for (final symbol in tencentSymbols(stock)) {
-        final raw = await _tencent(stock, symbol, from, now, suspended);
-        for (final entry in raw.entries) {
-          prices.putIfAbsent(entry.key, () => entry.value);
-        }
-        if (complete()) break;
-      }
-    }
-    // A raw fallback without corporate-action metadata cannot safely bridge a
-    // jump consistent with a split. Keep that security's gap unresolved.
-    if (yahoo == null) {
-      final dates = prices.keys.toList()..sort();
-      for (var i = 1; i < dates.length; i++) {
-        final ratio = prices[dates[i]]!.price / prices[dates[i - 1]]!.price;
-        if (ratio < .7 || ratio > 1.43) {
-          return (
-            prices: <String, HistoricalClose>{},
-            suspensions: <String>{},
-            splits: <CorporateAction>[],
-          );
-        }
+        suspended.addAll(other.suspensions);
       }
     }
     if (!complete()) await _checkNotices(stock, days, data);
     suspended.removeAll(prices.keys);
     // A long halt can start before the normal lookback. Fetch its anchor
     // once, using unadjusted bars and the same host limits and deadline.
-    if (suspended.isNotEmpty && !complete()) {
+    if (allowEarlier && suspended.isNotEmpty && !complete()) {
       final start = DateTime.parse(
         '${(suspended.toList()..sort()).first}T00:00:00Z',
       );
       if (!start.isAfter(from) && now.difference(start).inDays <= 730) {
         final earlier = start.subtract(const Duration(days: 40));
-        final until = start.subtract(const Duration(days: 1));
-        final prior = await _eastMoney(stock, earlier, until, suspended);
-        for (final symbol in tencentSymbols(stock)) {
-          if (prior.isNotEmpty) break;
-          prior.addAll(
-            await _tencent(stock, symbol, earlier, until, suspended),
+        final until = start.subtract(const Duration(seconds: 1));
+        final prior = await _load(stock, earlier, until, {
+          closeCalendarDay(until),
+        }, allowEarlier: false);
+        final anchor = resolve(stock, prior, closeCalendarDay(until));
+        if (anchor != null &&
+            (prices.isEmpty ||
+                prices.values.first.currency == anchor.currency)) {
+          for (final entry in prior.prices.entries) {
+            if (entry.key.compareTo(closeCalendarDay(start)) < 0) {
+              prices.putIfAbsent(entry.key, () => entry.value);
+            }
+          }
+          suspended.addAll(
+            prior.suspensions.where(
+              (d) => d.compareTo(closeCalendarDay(start)) < 0,
+            ),
           );
-        }
-        for (final entry in prior.entries) {
-          if (entry.key.compareTo(closeCalendarDay(start)) < 0) {
-            prices.putIfAbsent(entry.key, () => entry.value);
+          for (final split in prior.splits) {
+            if (split.isDue(until) &&
+                !data.splits.any((s) => s.id == split.id)) {
+              data.splits.add(split);
+            }
           }
         }
       }
