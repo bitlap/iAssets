@@ -72,11 +72,11 @@ async function checkLanguages(errors) {
   await plain.goto(origin);
   assert.equal(await plain.locator('html').getAttribute('lang'), 'en');
   await plain.locator('nav a[lang="zh-Hans"]').click();
-  assert.equal(plain.url(), origin + 'zh-hans/');
+  await plain.waitForURL(origin + 'zh-hans/', {waitUntil: 'domcontentloaded'});
   await plain.locator('footer a').last().click();
-  assert.equal(plain.url(), origin + 'privacy/zh-hans/');
+  await plain.waitForURL(origin + 'privacy/zh-hans/', {waitUntil: 'domcontentloaded'});
   await plain.locator('nav a[lang="zh-Hant"]').click();
-  assert.equal(plain.url(), origin + 'privacy/zh-hant/');
+  await plain.waitForURL(origin + 'privacy/zh-hant/', {waitUntil: 'domcontentloaded'});
   assert.equal(await plain.locator('article h2').count(), 11);
   await plain.close();
   console.log('Language routing, manual preference, direct links and fallbacks passed');
