@@ -1,5 +1,7 @@
 # TestFlight 测试说明
 
+[3.4.0（127）](../../docs/release-checks/3.4.0-127-testflight.md) 内测组可更新。核对股票代码和市场、账户展开、分析说明和补算时的汇率回退。
+
 [3.4.0（126）](../../docs/release-checks/3.4.0-126-testflight.md) 内测组可更新。核对收益日历、按股票和账户统计的收益、累计盈亏及收盘补算。
 
 [3.4.0（125）](../../docs/release-checks/3.4.0-125-testflight.md) 内测组可更新。检查主导航、分析和资产变动的左右滑动。
