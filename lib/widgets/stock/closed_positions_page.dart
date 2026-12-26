@@ -1,3 +1,4 @@
+import '../common/scroll_edges.dart';
 import 'trading_account.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -637,7 +638,7 @@ class _DetailState extends State<_Detail> {
               ],
             ),
           ],
-        ),
+        ).withScrollEdges(),
       ),
     );
   }

@@ -1,5 +1,5 @@
-• Compară cinci modele și verifică erorile față de soldurile trecute. Tendință liniară · Tendință amortizată · Revenire la mediană · Creștere compusă · Sezonalitate anuală
-• Creștere compusă — Minimum 12 puncte în cel puțin 365 de zile, toate pozitive. Sezonalitate anuală — Un punct în fiecare dintre ultimele 13 luni complete.
+• Estimează activele de la 3 luni la 5 ani din istoricul existent, fără date noi. Alege dintre zece modele, compară până la cinci simultan și verifică erorile față de soldurile trecute. Doar estimări. Rezultatele trecute nu garantează rezultate viitoare.
+• Reîmprospătați prezentarea generală. Verificați dacă totalul așteaptă datele și dacă apare o avertizare când lipsesc cotații.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

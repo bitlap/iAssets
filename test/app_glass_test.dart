@@ -1,5 +1,8 @@
 import 'dart:ui' as ui;
 
+import 'package:flutter/services.dart';
+import 'package:assets/widgets/common/scroll_edges.dart';
+
 import 'package:flutter/rendering.dart';
 import 'package:assets/widgets/common/app_action_button.dart';
 
@@ -11,6 +14,143 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  testWidgets('小浮窗顶部高光只改变透明度，不混入黑色', (tester) async {
+    for (final brightness in Brightness.values) {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(brightness),
+          home: const Center(
+            child: AppGlass(
+              panel: true,
+              child: SizedBox(width: 180, height: 120),
+            ),
+          ),
+        ),
+      );
+      final foreground = tester
+          .widgetList<DecoratedBox>(
+            find.descendant(
+              of: find.byType(AppGlass),
+              matching: find.byType(DecoratedBox),
+            ),
+          )
+          .singleWhere((box) => box.position == DecorationPosition.foreground);
+      final gradient =
+          (foreground.decoration as BoxDecoration).gradient! as LinearGradient;
+      expect(gradient.colors.first.a, greaterThan(0));
+      expect(gradient.colors.last.a, 0);
+      for (final color in gradient.colors) {
+        expect(color.withValues(alpha: 1), Colors.white);
+      }
+    }
+  });
+
+  testWidgets('读取 iOS 减少透明度并响应运行中的切换', (tester) async {
+    const channel = MethodChannel('org.bitlap.assets/material');
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(
+      channel,
+      (call) async => call.method == 'read',
+    );
+    addTearDown(() {
+      messenger.setMockMethodCallHandler(channel, null);
+      channel.setMethodCallHandler(null);
+      AppGlass.reduceTransparency.value = false;
+    });
+    await AppGlass.bindTransparency();
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(body: AppGlass(child: TextField())),
+      ),
+    );
+    bool blur() =>
+        tester.widget<BackdropFilter>(find.byType(BackdropFilter)).enabled;
+    expect(blur(), false);
+    await tester.enterText(find.byType(TextField), "23.45");
+    await messenger.handlePlatformMessage(
+      channel.name,
+      channel.codec.encodeMethodCall(const MethodCall('changed', false)),
+      null,
+    );
+    await tester.pump();
+    expect(blur(), true);
+    expect(find.text("23.45"), findsOneWidget);
+  });
+
+  testWidgets('裁切处只渐隐正文，不给浮窗空白区域叠加阴影', (tester) async {
+    final controller = ScrollController();
+    final key = GlobalKey();
+    addTearDown(controller.dispose);
+    addTearDown(() => AppGlass.reduceTransparency.value = false);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Center(
+          child: RepaintBoundary(
+            key: key,
+            child: ColoredBox(
+              color: const Color(0xFF303040),
+              child: SizedBox(
+                width: 200,
+                height: 120,
+                child: ScrollEdges(
+                  footer: true,
+                  child: SingleChildScrollView(
+                    controller: controller,
+                    child: const Padding(
+                      padding: EdgeInsets.only(left: 80),
+                      child: ColoredBox(
+                        color: Colors.white,
+                        child: SizedBox(height: 500, width: 120),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    Future<void> checkEdges({required bool top, required bool bottom}) async {
+      await tester.pumpAndSettle();
+      final values = await tester.runAsync(() async {
+        final boundary =
+            key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+        final image = await boundary.toImage();
+        final bytes = (await image.toByteData(
+          format: ui.ImageByteFormat.rawRgba,
+        ))!;
+        int red(int x, int y) => bytes.getUint8((y * image.width + x) * 4);
+        final result = [
+          red(20, 2),
+          red(20, 117),
+          red(120, 2),
+          red(120, 117),
+          red(120, 60),
+        ];
+        image.dispose();
+        return result;
+      });
+      expect(values, [
+        48,
+        48,
+        top ? inExclusiveRange(48, 255) : 255,
+        bottom ? inExclusiveRange(48, 255) : 255,
+        255,
+      ]);
+    }
+
+    await checkEdges(top: false, bottom: true);
+    controller.jumpTo(380);
+    await checkEdges(top: true, bottom: false);
+    controller.jumpTo(100);
+    await checkEdges(top: true, bottom: true);
+    AppGlass.reduceTransparency.value = true;
+    await checkEdges(top: false, bottom: false);
+    expect(controller.position.maxScrollExtent, 380);
+    expect(controller.offset, 100);
+  });
+
   for (final brightness in Brightness.values) {
     testWidgets('玻璃在辅助功能下回退实色，财务输入保持不透明：$brightness', (tester) async {
       AppColors.applyBrightness(brightness);

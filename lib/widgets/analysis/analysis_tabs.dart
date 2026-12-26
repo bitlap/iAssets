@@ -58,18 +58,7 @@ class _AnalysisPagerState extends State<AnalysisPager> {
           : details.delta.dx > 0;
       final outer = Scrollable.maybeOf(context, axis: Axis.horizontal);
       final canLeave = forward && inner.extentAfter == 0 && outer != null;
-      ScrollPosition target = canLeave ? outer.position : inner;
-      if (_strip.hasClients && _strip.position.maxScrollExtent > .5) {
-        final strip = _strip.position;
-        final box = strip.context.notificationContext?.findRenderObject();
-        final inStrip =
-            box is RenderBox &&
-            box.size.contains(box.globalToLocal(start.globalPosition));
-        // 先滚动超宽标签栏。只有末项已选中且起手时已到边缘，才向外翻页。
-        if (inStrip && !(canLeave && strip.extentAfter <= .5)) {
-          target = strip;
-        }
-      }
+      final target = canLeave ? outer.position : inner;
       _drag = target.drag(start, () => _drag = null);
     }
     _drag?.update(details);
@@ -176,7 +165,7 @@ class _AnalysisPagerState extends State<AnalysisPager> {
         key: const ValueKey('analysis-strip'),
         controller: _strip,
         scrollDirection: Axis.horizontal,
-        // 横向手势在 _update 中统一分配给标签栏、内容或主页面。
+        // 标题和正文共用翻页手势，超宽标签栏随页码滚动。
         physics: const NeverScrollableScrollPhysics(
           parent: ClampingScrollPhysics(),
         ),
@@ -186,7 +175,7 @@ class _AnalysisPagerState extends State<AnalysisPager> {
             final page = _pages.hasClients && _pages.position.hasPixels
                 ? (_pages.page ?? 0.0).clamp(0.0, labels.length - 1.0)
                 : 0.0;
-            // 数据刷新不应把用户刚滑到的标签重新拉回去。
+            // 仅在页码或尺寸变化时跟随选中项。
             final reveal = (page, width, available);
             if (overflow && _lastReveal != reveal) {
               _lastReveal = reveal;
@@ -199,7 +188,7 @@ class _AnalysisPagerState extends State<AnalysisPager> {
                   0.0,
                   _strip.position.maxScrollExtent,
                 );
-                if ((_strip.offset - target).abs() > .5) {
+                if (_strip.offset != target) {
                   _strip.jumpTo(target);
                 }
               });
@@ -218,9 +207,10 @@ class _AnalysisPagerState extends State<AnalysisPager> {
                     top: inset,
                     bottom: inset,
                     width: width,
-                    child: DecoratedBox(
-                      key: const ValueKey('analysis-selection'),
-                      decoration: AppSlidingTabTrack.selectionDecoration,
+                    child: AppSlidingTabTrack.slider(
+                      context,
+                      page,
+                      const ValueKey('analysis-selection'),
                     ),
                   ),
                   for (var i = 0; i < labels.length; i++)

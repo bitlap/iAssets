@@ -61,7 +61,7 @@ void main() {
                 stockValue: 0,
                 cryptoUsd: 0,
                 includeCrypto: false,
-                ready: true,
+                status: ValuationStatus.ready,
                 loading: false,
                 sampling: sampling,
                 demo: false,
@@ -140,7 +140,20 @@ void main() {
           expect(find.text(L10n.t('forecast${model}Use')), findsOneWidget);
         }
         final help = find.byKey(const ValueKey('forecastModelHelp'));
-        await tester.ensureVisible(help);
+        Future<void> revealInPane(Finder target) async {
+          final element = tester.element(target);
+          final pager = tester
+              .widget<PageView>(find.byKey(const ValueKey('analysis-pages')))
+              .controller!;
+          expect(pager.page, 1);
+          await Scrollable.of(
+            element,
+            axis: Axis.vertical,
+          ).position.ensureVisible(element.findRenderObject()!, alignment: .5);
+          expect(pager.page, 1);
+        }
+
+        await revealInPane(help);
         await tester.pumpAndSettle();
         await tester.tap(help);
         await tester.pumpAndSettle();
@@ -151,7 +164,7 @@ void main() {
         await tester.pumpAndSettle();
         Future<void> choose(String key) async {
           final row = find.text(L10n.t('forecast${key}Use'));
-          await Scrollable.ensureVisible(tester.element(row), alignment: .5);
+          await revealInPane(row);
           await tester.pumpAndSettle();
           await tester.tap(row);
           await tester.pumpAndSettle();
@@ -218,7 +231,7 @@ void main() {
                 stockValue: 0,
                 cryptoUsd: 0,
                 includeCrypto: false,
-                ready: true,
+                status: ValuationStatus.ready,
                 loading: false,
                 sampling: false,
                 demo: false,

@@ -282,7 +282,7 @@ class _ActivityDetailState extends State<_ActivityDetail> {
                           ),
                         ),
                     ],
-                  ),
+                  ).withScrollEdges(),
                 ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),

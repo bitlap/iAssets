@@ -1,3 +1,6 @@
+import 'common/form_sheet.dart';
+import 'common/scroll_edges.dart';
+import 'common/app_glass.dart';
 import '../services/platform/cloud_backend.dart';
 import '../services/platform/platform_services.dart';
 import 'asset/reminder_page.dart';
@@ -271,7 +274,7 @@ class _SettingsPageState extends State<SettingsPage> {
           _buildOtherGroup(),
           const SizedBox(height: 32),
         ],
-      ),
+      ).withScrollEdges(),
     );
   }
 
@@ -1228,65 +1231,47 @@ class _SettingsPageState extends State<SettingsPage> {
     showDialog(
       context: context,
       builder: (ctx) => Dialog(
-        backgroundColor: AppColors.surfaceOverlay,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        child: Container(
-          constraints: BoxConstraints(
-            maxWidth: 560,
-            maxHeight:
-                (MediaQuery.sizeOf(ctx).height -
-                        MediaQuery.viewInsetsOf(ctx).bottom -
-                        MediaQuery.paddingOf(ctx).vertical -
-                        48)
-                    .clamp(0.0, double.infinity) *
-                .9,
-          ),
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: AppColors.overlayBorder,
-              width: AppBorders.width,
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+        child: AppGlass(
+          panel: true,
+          borderRadius: BorderRadius.circular(28),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 560),
+            child: AppSheetBody(
+              footer: confirmButton(
+                onTap: () => Navigator.pop(ctx),
+                text: AppConfig.btnClose,
+                bgColor: AppColors.primaryButton,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    SettingsConfig.openSourceTitle,
+                    style: TextStyles.dialogTitle.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    SettingsConfig.openSourceDesc,
+                    style: TextStyles.bodySmall,
+                  ),
+                  const SizedBox(height: 16),
+                  _buildLicenseSection(
+                    SettingsConfig.licenseSectionLibs,
+                    openSourceLibs,
+                  ),
+                  const SizedBox(height: 12),
+                  _buildLicenseSection(
+                    SettingsConfig.licenseSectionData,
+                    dataSources,
+                  ),
+                ],
+              ),
             ),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                SettingsConfig.openSourceTitle,
-                style: TextStyles.dialogTitle.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(SettingsConfig.openSourceDesc, style: TextStyles.bodySmall),
-              const SizedBox(height: 16),
-              Flexible(
-                child: ListView(
-                  shrinkWrap: true,
-                  children: [
-                    _buildLicenseSection(
-                      SettingsConfig.licenseSectionLibs,
-                      openSourceLibs,
-                    ),
-                    const SizedBox(height: 12),
-                    _buildLicenseSection(
-                      SettingsConfig.licenseSectionData,
-                      dataSources,
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 12),
-              SizedBox(
-                width: double.infinity,
-                child: confirmButton(
-                  onTap: () => Navigator.pop(ctx),
-                  text: AppConfig.btnClose,
-                  bgColor: AppColors.primaryButton,
-                ),
-              ),
-            ],
           ),
         ),
       ),
@@ -1295,12 +1280,12 @@ class _SettingsPageState extends State<SettingsPage> {
 
   Widget _buildLicenseSection(String title, List<OpenSourceLib> libs) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
           title,
           style: TextStyles.body13.copyWith(
-            color: AppColors.grey500,
+            color: AppColors.textSecondary,
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -1315,6 +1300,7 @@ class _SettingsPageState extends State<SettingsPage> {
             ),
           ),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: libs.map((lib) {
               return Padding(
                 padding: const EdgeInsets.symmetric(
@@ -1322,20 +1308,22 @@ class _SettingsPageState extends State<SettingsPage> {
                   vertical: 10,
                 ),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Row(
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 4,
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
-                        Expanded(
-                          child: Text(lib.name, style: TextStyles.subtitle),
-                        ),
+                        Text(lib.name, style: TextStyles.subtitle),
                         Container(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 6,
                             vertical: 2,
                           ),
                           decoration: BoxDecoration(
-                            color: Colors.blue.withValues(alpha: 0.15),
+                            color: AppColors.accent.withValues(alpha: .10),
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: Text(
@@ -1351,7 +1339,7 @@ class _SettingsPageState extends State<SettingsPage> {
                     Text(
                       '${lib.author} · ${lib.description}',
                       style: TextStyles.caption.copyWith(
-                        color: AppColors.grey600,
+                        color: AppColors.textSecondary,
                       ),
                     ),
                   ],

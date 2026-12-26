@@ -1,5 +1,7 @@
 import 'dart:ui';
 
+import 'package:flutter/services.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 /// Flutter 玻璃材质只用于导航、操作和浮层；财务正文保持不透明。
@@ -22,24 +24,49 @@ class AppGlass extends StatelessWidget {
     this.borderColor,
   });
 
-  // Flutter 当前没有独立的系统“减少透明度”字段。高对比度、读屏导航
-  // 和反色模式保守回退为实色，不把“减少动态效果”误当透明度偏好。
+  static const _channel = MethodChannel('org.bitlap.assets/material');
+  static final reduceTransparency = ValueNotifier(false);
+
+  static Future<void> bindTransparency() async {
+    _channel.setMethodCallHandler((call) async {
+      if (call.method == 'changed') {
+        reduceTransparency.value = call.arguments == true;
+      }
+    });
+    try {
+      reduceTransparency.value =
+          await _channel.invokeMethod<bool>('read') ?? false;
+    } on MissingPluginException {
+      // 独立 Flutter 测试引擎不安装宿主通道。
+    } on PlatformException {
+      reduceTransparency.value = true;
+    }
+  }
+
   static bool opaque(BuildContext context) =>
       MediaQuery.highContrastOf(context) ||
       MediaQuery.accessibleNavigationOf(context) ||
       MediaQuery.invertColorsOf(context);
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
+    valueListenable: reduceTransparency,
+    child: child,
+    builder: (context, reduced, _) => _surface(context, reduced),
+  );
+
+  Widget _surface(BuildContext context, bool reduced) {
     final dark = Theme.brightnessOf(context) == Brightness.dark;
-    final solid = opaque(context);
+    final solid = reduced || opaque(context);
     final base =
         tint ?? (dark ? const Color(0xFF20232C) : const Color(0xFFF8FAFF));
     final border =
         borderColor ??
         (solid
             ? (dark ? const Color(0xFF969AA5) : const Color(0xFF737986))
-            : Colors.white.withValues(alpha: dark ? .22 : .85));
+            : !shadow && !dark
+            ? const Color(0x1F38495F)
+            : Colors.white.withValues(alpha: dark ? .19 : .78));
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: borderRadius,
@@ -47,7 +74,7 @@ class AppGlass extends StatelessWidget {
             ? [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: dark ? .24 : .09),
-                  blurRadius: 16,
+                  blurRadius: panel ? 24 : 16,
                   offset: const Offset(0, 3),
                 ),
               ]
@@ -73,13 +100,32 @@ class AppGlass extends StatelessWidget {
                         Color.alphaBlend(
                           Colors.white.withValues(alpha: dark ? .07 : .16),
                           base,
-                        ).withValues(alpha: panel ? .94 : .86),
-                        base.withValues(alpha: panel ? .90 : .72),
+                        ).withValues(alpha: panel ? .93 : .83),
+                        base.withValues(alpha: panel ? .90 : .69),
                       ],
               ),
               border: Border.all(color: border, width: .5),
             ),
-            child: child,
+            child: DecoratedBox(
+              position: DecorationPosition.foreground,
+              decoration: BoxDecoration(
+                borderRadius: borderRadius,
+                gradient: solid
+                    ? null
+                    : LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        stops: const [0, .055, 1],
+                        colors: [
+                          Colors.white.withValues(alpha: dark ? .09 : .18),
+                          // 只降低白色高光的透明度，避免向透明黑插值产生灰带。
+                          const Color(0x00FFFFFF),
+                          const Color(0x00FFFFFF),
+                        ],
+                      ),
+              ),
+              child: child,
+            ),
           ),
         ),
       ),

@@ -89,6 +89,7 @@ mixin SheetModeSwipe<W extends StatefulWidget, M extends Enum> on State<W> {
               final page = _page;
               return _PageRow(
                 page: page,
+                textDirection: Directionality.of(context),
                 children: [
                   for (final mode in modes)
                     SizedBox(
@@ -119,39 +120,61 @@ mixin SheetModeSwipe<W extends StatefulWidget, M extends Enum> on State<W> {
     AppSlidingTabTrack.animateTo(context, _pages, selectedMode.index);
   }
 
+  // Android 输入框的文字选择手势会抢先接受横拖。未聚焦时先识别横滑，
+  // 轻点仍落到输入框，聚焦后保留原生光标移动与选区手势。
+  Widget swipeField(Widget field) => Focus(
+    canRequestFocus: false,
+    child: Builder(
+      builder: (context) => Stack(
+        children: [
+          field,
+          if (!Focus.of(context).hasFocus)
+            Positioned.fill(child: _swipeDetector(null)),
+        ],
+      ),
+    ),
+  );
+
   Widget withModeSwipe(Widget child) => Listener(
     onPointerCancel: (_) => _cancelModeSwipe(),
-    child: GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      dragStartBehavior: DragStartBehavior.down,
-      // 标签和正文只驱动本地分页。即使在首尾也不转交外层主导航。
-      onHorizontalDragStart: (details) {
-        if (!modeLocked && _pages.hasClients) {
-          _drag = _pages.position.drag(details, () => _drag = null);
-        }
-      },
-      onHorizontalDragUpdate: (details) => _drag?.update(details),
-      onHorizontalDragEnd: (details) {
-        _drag?.end(details);
-        _drag = null;
-      },
-      onHorizontalDragCancel: _cancelModeSwipe,
-      child: child,
-    ),
+    child: _swipeDetector(child),
+  );
+
+  Widget _swipeDetector(Widget? child) => GestureDetector(
+    behavior: child == null
+        ? HitTestBehavior.translucent
+        : HitTestBehavior.opaque,
+    dragStartBehavior: DragStartBehavior.down,
+    // 标签和正文只驱动本地分页。即使在首尾也不转交外层主导航。
+    onHorizontalDragStart: (details) {
+      if (!modeLocked && _pages.hasClients) {
+        _drag = _pages.position.drag(details, () => _drag = null);
+      }
+    },
+    onHorizontalDragUpdate: (details) => _drag?.update(details),
+    onHorizontalDragEnd: (details) {
+      _drag?.end(details);
+      _drag = null;
+    },
+    onHorizontalDragCancel: _cancelModeSwipe,
+    child: child,
   );
 }
 
 class _PageRow extends Row {
-  const _PageRow({required this.page, required super.children})
-    : super(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-      );
+  const _PageRow({
+    required this.page,
+    required super.textDirection,
+    required super.children,
+  }) : super(
+         mainAxisSize: MainAxisSize.min,
+         crossAxisAlignment: CrossAxisAlignment.start,
+       );
   final double page;
 
   @override
   RenderFlex createRenderObject(BuildContext context) =>
-      _PageRowLayout(page, Directionality.of(context));
+      _PageRowLayout(page, textDirection!);
 
   @override
   void updateRenderObject(BuildContext context, _PageRowLayout renderObject) {
@@ -228,9 +251,10 @@ class _SheetModeTabs<M extends Enum> extends StatelessWidget {
                 child: FractionallySizedBox(
                   widthFactor: 1 / modes.length,
                   heightFactor: 1,
-                  child: DecoratedBox(
-                    key: ValueKey('$prefix-mode-indicator'),
-                    decoration: AppSlidingTabTrack.selectionDecoration,
+                  child: AppSlidingTabTrack.slider(
+                    context,
+                    page,
+                    ValueKey('$prefix-mode-indicator'),
                   ),
                 ),
               ),

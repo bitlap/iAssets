@@ -24,7 +24,7 @@ void main() {
   setUpAll(() async => storage = await initializeTestStorage());
   tearDownAll(() => storage.deleteSync(recursive: true));
 
-  testWidgets('主要分类间隔 8 点、内部卡片 4 点，窄屏大字自然撑高', (tester) async {
+  testWidgets('首个分类紧邻标题、其余分类与内部卡片间隔 4 点，窄屏大字自然撑高', (tester) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(600, 2000);
     addTearDown(tester.view.resetPhysicalSize);
@@ -91,8 +91,8 @@ void main() {
       final current = tester.getRect(surface('current'));
       expect(cash.left, heading.left);
       expect(cash.right, heading.right);
-      expect(cash.top - heading.bottom, closeTo(8, .01));
-      expect(current.top - cash.bottom, closeTo(8, .01));
+      expect(cash.top - heading.bottom, closeTo(0, .01));
+      expect(current.top - cash.bottom, closeTo(4, .01));
       expect(cash.height, greaterThanOrEqualTo(44));
       if (scale == 1 && sample.$1 == 1024) {
         Rect categoryText(String id) => tester.getRect(
@@ -107,7 +107,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(
         tester.getRect(surface('cash')).top - heading.bottom,
-        closeTo(8, .01),
+        closeTo(0, .01),
       );
       expect(find.byKey(const ValueKey('asset_cash')), findsOneWidget);
       final card = find.descendant(
@@ -168,7 +168,7 @@ void main() {
       );
       expect(
         tester.getRect(surface('current')).top - tester.getRect(card).bottom,
-        closeTo(8, .01),
+        closeTo(4, .01),
       );
       if (sample.$1 == 320 && scale == 3) {
         await tester.ensureVisible(entry);

@@ -12,7 +12,6 @@ import '../../models/stock_model.dart';
 import '../../config/app_config.dart';
 import '../common/app_colors.dart';
 import '../../utils/currency_util.dart';
-import '../../utils/stock_calculator.dart';
 import '../../utils/profit_util.dart';
 import '../common/app_ui.dart';
 import '../common/sensitive_text.dart';
@@ -24,9 +23,11 @@ class StockCard extends StatelessWidget {
   final StockModel stock;
   final bool isExpanded;
   final VoidCallback onExpandTap;
-  final VoidCallback onRecordTap;
-  final VoidCallback onMoreTap;
-  final List<OperationRecord> operationRecords;
+  final VoidCallback onAdd;
+  final VoidCallback onReduce;
+  final VoidCallback onDividend;
+  final ValueChanged<BuildContext> onRecordTap;
+  final ValueChanged<BuildContext> onMoreTap;
   final List<CompanyActionItem> companyActions;
   final CorporateAction? corporateAction;
   final VoidCallback? onCorporateActionTap;
@@ -37,9 +38,11 @@ class StockCard extends StatelessWidget {
     required this.stock,
     required this.isExpanded,
     required this.onExpandTap,
+    required this.onAdd,
+    required this.onReduce,
+    required this.onDividend,
     required this.onRecordTap,
     required this.onMoreTap,
-    this.operationRecords = const [],
     this.companyActions = const [],
     this.corporateAction,
     this.onCorporateActionTap,
@@ -47,10 +50,24 @@ class StockCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final actions = companyActions.isNotEmpty
+        ? companyActions
+        : [
+            if (corporateAction != null && onCorporateActionTap != null)
+              CompanyActionItem.forSplit(
+                corporateAction!,
+                onCorporateActionTap!,
+              ),
+          ];
+    final actionBottomGap = actions.length > 1
+        ? CompanyActionCarousel.dotOuterGap
+        : AppLayout.listItemGap;
     return AnimatedContainer(
       duration: AppButtonStyle.duration(context, 200),
       margin: const EdgeInsets.symmetric(horizontal: 16),
-      padding: AppLayout.listCardPadding,
+      padding: actions.isNotEmpty && !isExpanded
+          ? AppLayout.listCardPadding.copyWith(bottom: actionBottomGap)
+          : AppLayout.listCardPadding,
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
@@ -133,21 +150,16 @@ class StockCard extends StatelessWidget {
             key: ValueKey(
               'company-actions/${stock.marketType}/${stock.positionKey}/${stock.secid}',
             ),
-            items: companyActions.isNotEmpty
-                ? companyActions
-                : [
-                    if (corporateAction != null && onCorporateActionTap != null)
-                      CompanyActionItem.forSplit(
-                        corporateAction!,
-                        onCorporateActionTap!,
-                      ),
-                  ],
+            items: actions,
           ),
           if (isExpanded) ...[
-            const SizedBox(height: AppLayout.listItemGap),
-            const AppDivider(),
+            SizedBox(
+              height: actions.isEmpty ? AppLayout.sectionGap : actionBottomGap,
+            ),
             StockDetails(
-              operationRecords: operationRecords,
+              onAdd: onAdd,
+              onReduce: onReduce,
+              onDividend: onDividend,
               onRecordTap: onRecordTap,
               onMoreTap: onMoreTap,
             ),
@@ -203,230 +215,116 @@ class StockCard extends StatelessWidget {
 }
 
 class StockDetails extends StatelessWidget {
-  final List<OperationRecord> operationRecords;
-  final VoidCallback onRecordTap;
-  final VoidCallback onMoreTap;
+  final VoidCallback onAdd;
+  final VoidCallback onReduce;
+  final VoidCallback onDividend;
+  final ValueChanged<BuildContext> onRecordTap;
+  final ValueChanged<BuildContext> onMoreTap;
   const StockDetails({
     super.key,
-    required this.operationRecords,
+    required this.onAdd,
+    required this.onReduce,
+    required this.onDividend,
     required this.onRecordTap,
     required this.onMoreTap,
   });
 
   @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      ..._buildExpandedDetails(),
-      const AppDivider(),
-      const SizedBox(height: AppLayout.listItemGap),
-      Row(
+  Widget build(BuildContext context) {
+    final actions = [
+      (Icons.add, StockConfig.opAddPosition, (BuildContext _) => onAdd()),
+      (
+        Icons.remove,
+        StockConfig.opReducePosition,
+        (BuildContext _) => onReduce(),
+      ),
+      (
+        Icons.monetization_on_outlined,
+        StockConfig.opDividend,
+        (BuildContext _) => onDividend(),
+      ),
+      (Icons.receipt_long_outlined, StockConfig.stockRecord, onRecordTap),
+      (Icons.more_horiz, StockConfig.stockMore, onMoreTap),
+    ];
+    final style = TextStyles.filterLabel.copyWith(color: AppColors.textPrimary);
+    const gap = AppLayout.listItemGap;
+    const radius = BorderRadius.all(Radius.circular(22));
+    Widget row(int start, int end) => IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Expanded(child: _buildRecordButton()),
-          const SizedBox(width: 8),
-          Expanded(child: _buildMoreButton()),
-        ],
-      ),
-    ],
-  );
-
-  Widget _buildRecordButton() {
-    return AppTapSurface(
-      onTap: onRecordTap,
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 44),
-        padding: const EdgeInsets.symmetric(vertical: 10),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10),
-          color: AppColors.accent.withValues(
-            alpha: AppColors.isDark ? .18 : .08,
-          ),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.list_alt, size: 14, color: AppColors.accent),
-            const SizedBox(width: 4),
-            Flexible(
-              child: Text(
-                StockConfig.stockRecord,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyles.smallBold.copyWith(color: AppColors.accent),
+          for (int i = start; i < end; i++) ...[
+            if (i == 3 && start == 0)
+              VerticalDivider(
+                width: 1,
+                thickness: .5,
+                indent: AppLayout.sectionGap,
+                endIndent: AppLayout.sectionGap,
+                color: AppColors.border,
               ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildMoreButton() {
-    return AppTapSurface(
-      onTap: onMoreTap,
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 44),
-        padding: const EdgeInsets.symmetric(vertical: 10),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10),
-          color: AppColors.surfaceElevated,
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.more_horiz, size: 14, color: AppColors.textSecondary),
-            const SizedBox(width: 4),
-            Flexible(
-              child: Text(
-                StockConfig.stockMore,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyles.whiteBold12.copyWith(
-                  color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w500,
+            Expanded(
+              child: Builder(
+                builder: (anchor) => AppTapSurface(
+                  onTap: () => actions[i].$3(anchor),
+                  borderRadius: radius,
+                  child: Container(
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.all(gap),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: gap,
+                      children: [
+                        Icon(actions[i].$1, size: 18, color: AppColors.accent),
+                        Text(
+                          actions[i].$2,
+                          textAlign: TextAlign.center,
+                          style: style,
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-
-  /// 优先展示成本，买入价格和交易活动作为补充信息。
-  List<Widget> _buildExpandedDetails() {
-    final stats = StockCalculator.calculateRecordStats(operationRecords);
-    final totalCost = stats.netCost;
-    return [
-      const SizedBox(height: AppLayout.listItemGap),
-      _buildDetailPanel(
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            Expanded(
-              child: _buildDetailMetric(
-                label: StockConfig.stockDetailTotalCost,
-                value: CurrencyUtil.formatCompact(totalCost),
-                prominent: true,
-              ),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: _buildDetailMetric(
-                label: StockConfig.stockDetailAvgPrice,
-                value: CurrencyUtil.formatPrice(stats.avgBuyPrice),
-                prominent: true,
-              ),
-            ),
-          ],
-        ),
-      ),
-      const SizedBox(height: AppLayout.listItemGap),
-      _buildDetailPanel(
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            Expanded(
-              child: _buildDetailMetric(
-                label: StockConfig.stockDetailMinPrice,
-                value: CurrencyUtil.formatPrice(stats.minBuyPrice),
-              ),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: _buildDetailMetric(
-                label: StockConfig.stockDetailMaxPrice,
-                value: CurrencyUtil.formatPrice(stats.maxBuyPrice),
-              ),
-            ),
-          ],
-        ),
-      ),
-      const SizedBox(height: AppLayout.listItemGap),
-      Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: Text(
-              StockConfig.stockDetailTradingActivity,
-              style: TextStyles.caption,
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            flex: 2,
-            child: Wrap(
-              spacing: 12,
-              runSpacing: 4,
-              alignment: WrapAlignment.end,
-              children: [
-                _buildTradeCount(StockConfig.opBuy, stats.buyCount),
-                _buildTradeCount(StockConfig.opSell, stats.sellCount),
-              ],
-            ),
-          ),
         ],
       ),
-      const SizedBox(height: AppLayout.listItemGap),
-    ];
-  }
-
-  Widget _buildDetailPanel(Widget child) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 12,
-        vertical: AppLayout.sectionGap,
-      ),
+    );
+    return DecoratedBox(
       decoration: BoxDecoration(
-        color: AppColors.surfaceMuted,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: child,
-    );
-  }
-
-  Widget _buildDetailMetric({
-    required String label,
-    required String value,
-    bool prominent = false,
-  }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(label, style: TextStyles.caption),
-        const SizedBox(height: AppLayout.listItemGap),
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: AlignmentDirectional.centerStart,
-          child: SensitiveText(
-            value,
-            style: TextStyles.valueMedium.copyWith(
-              fontSize: prominent ? 16 : 14,
-              fontWeight: prominent ? FontWeight.w600 : FontWeight.w500,
-              color: AppColors.textPrimary,
-            ),
-          ),
+        color: AppColors.accent.withValues(
+          alpha: AppColors.isDark ? .10 : .055,
         ),
-      ],
-    );
-  }
-
-  Widget _buildTradeCount(String label, int count) {
-    return Text.rich(
-      TextSpan(
-        text: '$label ',
-        children: [
-          TextSpan(
-            text: '$count',
-            style: TextStyles.caption.copyWith(
-              color: AppColors.textPrimary,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          TextSpan(text: ' ${AppConfig.suffixCount}'),
-        ],
+        borderRadius: radius,
       ),
-      style: TextStyles.caption,
+      child: LayoutBuilder(
+        builder: (context, box) {
+          // 保留系统字号和完整文案。单排放不下时按交易、管理两组排列。
+          final width = (box.maxWidth - 1) / actions.length;
+          final measure = TextPainter(
+            textDirection: Directionality.of(context),
+            textScaler: MediaQuery.textScalerOf(context),
+            maxLines: 1,
+          );
+          final split =
+              width < 44 ||
+              actions.any((action) {
+                measure.text = TextSpan(text: action.$2, style: style);
+                measure.layout();
+                return measure.width + 2 * gap > width;
+              });
+          measure.dispose();
+          if (!split) return row(0, actions.length);
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              row(0, 3),
+              const AppDivider(height: AppDivider.thickness),
+              row(3, actions.length),
+            ],
+          );
+        },
+      ),
     );
   }
 }

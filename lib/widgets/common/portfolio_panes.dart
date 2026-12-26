@@ -6,6 +6,7 @@ import 'package:flutter/scheduler.dart';
 
 import '../../l10n/l10n.dart';
 import 'app_colors.dart';
+import 'scroll_edges.dart';
 import 'app_ui.dart';
 import 'floating_bottom_bar.dart';
 
@@ -41,8 +42,13 @@ void revealVertically(BuildContext anchor, {double alignment = 0}) {
   final start = position.pixels;
   double end() =>
       target.clamp(position.minScrollExtent, position.maxScrollExtent);
-  if ((end() - start).abs() < .5) return;
   _revealTickers[position]?.dispose();
+  _revealTickers[position] = null;
+  if ((end() - start).abs() < .5) return;
+  if (MediaQuery.disableAnimationsOf(anchor)) {
+    position.jumpTo(end());
+    return;
+  }
   const duration = Duration(milliseconds: 200);
   late final Ticker ticker;
   ticker = Ticker((elapsed) {
@@ -106,23 +112,25 @@ class PortfolioPanes extends StatelessWidget {
       onRefresh: onRefresh,
       color: AppColors.accent,
       backgroundColor: AppColors.surface,
-      child: CustomScrollView(
-        key: detail ? detailKey : null,
-        primary: false,
-        controller: detail ? null : controller,
-        physics: const AlwaysScrollableScrollPhysics(),
-        slivers: !detail && showRefreshStatus
-            ? [
-                const SliverToBoxAdapter(
-                  key: ValueKey('portfolio-refresh-status'),
-                  child: Padding(
-                    padding: EdgeInsets.only(bottom: AppLayout.listItemGap),
-                    child: DataLoadStatus(phase: DataLoadPhase.refreshing),
+      child: ScrollEdges(
+        child: CustomScrollView(
+          key: detail ? detailKey : null,
+          primary: false,
+          controller: detail ? null : controller,
+          physics: const AlwaysScrollableScrollPhysics(),
+          slivers: !detail && showRefreshStatus
+              ? [
+                  const SliverToBoxAdapter(
+                    key: ValueKey('portfolio-refresh-status'),
+                    child: Padding(
+                      padding: EdgeInsets.only(bottom: AppLayout.listItemGap),
+                      child: DataLoadStatus(phase: DataLoadPhase.refreshing),
+                    ),
                   ),
-                ),
-                ...items,
-              ]
-            : items,
+                  ...items,
+                ]
+              : items,
+        ),
       ),
     );
     if (details == null && history == null) return pane(slivers);
@@ -179,7 +187,7 @@ class PortfolioHistory extends StatelessWidget {
     if (!embedded) {
       return Scaffold(
         appBar: AppBar(title: heading(TextStyles.appBarTitle)),
-        body: SafeArea(child: child),
+        body: SafeArea(child: child.withScrollEdges()),
       );
     }
     // 首页的悬浮导航不会随键盘缩放，记录栏需自行避开搜索键盘。
@@ -197,7 +205,7 @@ class PortfolioHistory extends StatelessWidget {
             padding: EdgeInsets.only(
               bottom: keyboard > inset ? keyboard : inset,
             ),
-            child: child,
+            child: child.withScrollEdges(),
           ),
         ),
       ],

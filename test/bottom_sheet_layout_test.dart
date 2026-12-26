@@ -80,10 +80,7 @@ void main() {
           context: context,
           builder: (_) => MoreOptionsDialog(
             stock: stock(),
-            onAdd: () {},
-            onReduce: () {},
             onDelete: () {},
-            onDividend: () {},
             onAdjust: () {},
             onChangeAccount: () {},
           ),

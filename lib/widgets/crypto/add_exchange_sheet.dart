@@ -1,3 +1,4 @@
+import '../common/scroll_edges.dart';
 import '../common/operation_feedback_anchor.dart';
 import '../common/app_borders.dart';
 import '../common/action_sheet.dart';
@@ -335,7 +336,7 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
                       ),
                   ],
                 ),
-              ),
+              ).withScrollEdges(footer: true),
             ),
             const AppDivider(height: 1),
             OperationFeedbackAnchor(

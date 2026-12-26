@@ -24,7 +24,7 @@ Beta testing requires no purchase. Android is not on Google Play yet; the App St
 
 ## Features
 
-- **Asset forecasts (3.4 beta · Pro)** — Estimate balances 3 months to 5 years ahead from existing records. Choose from ten models, compare up to five at once and [backtest](docs/forecast.md) against past balances.
+- **Asset forecasts (3.4 beta · Pro)** — Open **Analysis → Asset Forecast** to project balances 3 months to 5 years ahead from saved daily snapshots. Choose from ten models, compare up to five and [backtest](docs/forecast.md) against past balances. Each model shows how much history it needs.
 - **Track stock holdings** — Record the same stock in different trading accounts. Compare costs, dividends and closed positions by account, and review P&L charts and [corporate actions](docs/corporate-actions.md). Closed positions keep their trade, dividend and P&L history. Buying again starts a new position.
 - **Plan income** — Filter pending dividends and deposit interest by date and type in the [income calendar](docs/dividend-analysis.md). Record dividends separately for each account. Estimate cash available at maturity and see how changes in share counts, dividends per share and interest affect income year over year.
 - **View Binance balances** — Connect a read-only API to view spot, futures and lead trader assets. iOS credentials can sync through system iCloud Keychain; Android credentials are encrypted on this device. Credentials remain excluded from JSON exports. The app does not execute trades or transfers.
@@ -48,7 +48,7 @@ Beta previews with sample data. Select an image to enlarge it.
 | --- | --- | --- |
 | [<img src="docs/images/iphone-17-pro/en-light-analysis-annual.webp" width="220" alt="Compare income contributions">](docs/images/iphone-17-pro/en-light-analysis-annual.webp) | [<img src="docs/images/iphone-17-pro/en-light-analysis-forecast.webp" width="220" alt="Forecast your assets · Pro">](docs/images/iphone-17-pro/en-light-analysis-forecast.webp) | [<img src="docs/images/iphone-17-pro/en-light-crypto.webp" width="220" alt="Read-only Binance balances">](docs/images/iphone-17-pro/en-light-crypto.webp) |
 
-[iPad screenshots](docs/images/ipad-air-13/en-light-analysis-annual.webp) · [More iPhone screenshots](docs/images/iphone-17-pro)
+[iPad screenshots](docs/images/ipad-air-13/en-light-analysis-forecast.webp) · [More iPhone screenshots](docs/images/iphone-17-pro)
 
 ### Android · Beta
 
@@ -60,7 +60,7 @@ Beta previews with sample data. Select an image to enlarge it.
 | --- | --- | --- |
 | [<img src="docs/images/android-beta/phone/en-light-analysis-annual.png" width="220" alt="Compare income contributions">](docs/images/android-beta/phone/en-light-analysis-annual.png) | [<img src="docs/images/android-beta/phone/en-light-analysis-forecast.png" width="220" alt="Forecast your assets · Pro">](docs/images/android-beta/phone/en-light-analysis-forecast.png) | [<img src="docs/images/android-beta/phone/en-light-crypto.png" width="220" alt="Read-only Binance balances">](docs/images/android-beta/phone/en-light-crypto.png) |
 
-[Tablet screenshot](docs/images/android-beta/tablet/en-light-analysis-annual.png) · [More Android screenshots](docs/images/android-beta/phone)
+[Tablet screenshot](docs/images/android-beta/tablet/en-light-analysis-forecast.png) · [More Android screenshots](docs/images/android-beta/phone)
 
 ## Feedback and community
 

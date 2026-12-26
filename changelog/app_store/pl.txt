@@ -1,7 +1,7 @@
 iAssets: Twój portfel
 
 Prognoza aktywów · Pro
-Oszacuj aktywa na okres od 3 miesięcy do 5 lat na podstawie historii bez dodatkowych danych. Porównaj pięć modeli i sprawdź błędy na wcześniejszych saldach. Tylko szacunki. Wyniki historyczne nie gwarantują przyszłych.
+Oszacuj aktywa na okres od 3 miesięcy do 5 lat na podstawie historii bez dodatkowych danych. Wybierz spośród dziesięciu modeli, porównuj do pięciu naraz i sprawdź błędy na wcześniejszych saldach. Tylko szacunki. Wyniki historyczne nie gwarantują przyszłych.
 
 Ile dywidend i odsetek spodziewasz się w tym miesiącu? Sprawdź wartość akcji, funduszy, gotówki i lokat w wybranej walucie.
 

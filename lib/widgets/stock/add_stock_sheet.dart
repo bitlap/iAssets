@@ -1,3 +1,4 @@
+import '../common/scroll_edges.dart';
 import '../../models/stock_model.dart';
 import 'trading_account.dart';
 import '../../utils/custom_stock_image.dart';
@@ -359,7 +360,7 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
                   ),
                 ],
               ),
-            ),
+            ).withScrollEdges(footer: true),
           ),
           const AppDivider(height: 1),
           OperationFeedbackAnchor(

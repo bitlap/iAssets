@@ -1,3 +1,4 @@
+import 'package:assets/widgets/common/app_glass.dart';
 import 'package:assets/utils/custom_stock_image.dart';
 import 'package:assets/services/serde/replicated_document.dart';
 import 'package:flutter/services.dart';
@@ -38,12 +39,10 @@ void main() {
         final toast = find.byKey(const ValueKey('operation-feedback'));
         expect(toast, findsOneWidget);
         expect(tester.getRect(toast).top, greaterThan(400));
-        final material = tester.widget<Material>(toast);
+        final glass = tester.widget<AppGlass>(toast);
+        expect(glass.panel, isTrue);
         final text = tester.widget<Text>(find.text('Saved'));
-        expect(
-          ThemeData.estimateBrightnessForColor(material.color!),
-          brightness,
-        );
+        expect(ThemeData.estimateBrightnessForColor(glass.tint!), brightness);
         expect(
           ThemeData.estimateBrightnessForColor(text.style!.color!),
           brightness == Brightness.dark ? Brightness.light : Brightness.dark,
@@ -187,6 +186,8 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 240));
       final toast = find.byKey(const ValueKey('operation-feedback'));
+      expect(tester.getRect(toast).width, lessThanOrEqualTo(560));
+      expect(tester.getRect(toast).center.dx, closeTo(size.width / 2, .5));
       expect(
         tester.getRect(toast).bottom,
         lessThanOrEqualTo(

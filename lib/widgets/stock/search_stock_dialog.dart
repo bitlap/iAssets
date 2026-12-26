@@ -1,3 +1,4 @@
+import '../common/scroll_edges.dart';
 import '../common/empty_state_widget.dart';
 import '../common/app_borders.dart';
 import '../common/action_sheet.dart';
@@ -353,7 +354,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
               _buildResultsList(),
             ],
           ),
-        ),
+        ).withScrollEdges(),
       ),
     );
   }

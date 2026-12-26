@@ -1,3 +1,5 @@
+import 'package:assets/widgets/common/app_tap_surface.dart';
+
 import 'support/material_finders.dart';
 
 import 'package:cupertino_ui/cupertino_ui.dart'
@@ -184,6 +186,20 @@ void main() {
         );
         final filtersRect = tester.getRect(filters);
         expect(filtersRect.top - heading.bottom, 8);
+        for (final label in [
+          StockConfig.homeStockHeader,
+          StockConfig.homeHoldingHeader,
+        ]) {
+          final target = find
+              .ancestor(
+                of: find.text(label),
+                matching: find.byType(AppTapSurface),
+              )
+              .first;
+          final bounds = tester.getRect(target);
+          expect(bounds.height, greaterThanOrEqualTo(44));
+          expect(bounds.top, greaterThanOrEqualTo(filtersRect.bottom));
+        }
         expect(filtersRect.width, 288);
         expect(filtersRect.height, greaterThanOrEqualTo(44));
         expect(
@@ -296,8 +312,11 @@ void main() {
                   ),
                   isExpanded: false,
                   onExpandTap: () {},
-                  onRecordTap: () {},
-                  onMoreTap: () {},
+                  onRecordTap: (_) {},
+                  onAdd: () {},
+                  onReduce: () {},
+                  onDividend: () {},
+                  onMoreTap: (_) {},
                 ),
               ],
             ),

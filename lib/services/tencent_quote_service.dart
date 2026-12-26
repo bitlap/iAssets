@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart';
 
@@ -15,7 +17,10 @@ class TencentQuoteService {
   final CircuitBreaker _breaker = CircuitBreaker.tencent;
   static const String _baseUrl = 'https://qt.gtimg.cn/q=';
 
-  Future<StockQuote?> fetchQuote(StockSearchResult stock) async {
+  Future<StockQuote?> fetchQuote(
+    StockSearchResult stock, {
+    void Function()? onTimeout,
+  }) async {
     if (_breaker.isInCooldown) {
       debugPrint(
         '[${DateTime.now().toString().substring(11, 19)}][腾讯] ===> 冷却中，跳过: ${stock.code}',
@@ -50,6 +55,7 @@ class TencentQuoteService {
       }
       return null;
     } catch (e) {
+      if (e is TimeoutException) onTimeout?.call();
       debugPrint(
         '[${DateTime.now().toString().substring(11, 19)}][腾讯] ===> 获取失败 ${stock.code}: $e',
       );

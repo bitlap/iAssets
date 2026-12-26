@@ -1,3 +1,4 @@
+import '../common/scroll_edges.dart';
 import '../../services/platform/platform_services.dart';
 import '../../utils/center_toast.dart';
 import '../common/operation_feedback_anchor.dart';
@@ -396,7 +397,7 @@ class _ProPageState extends State<ProPage> {
             ],
           ),
         ],
-      ),
+      ).withScrollEdges(),
     ),
   );
 

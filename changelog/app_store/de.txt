@@ -1,7 +1,7 @@
 iAssets: Vermögen & Dividenden
 
 Vermögensprognose · Pro
-Schätzen Sie Ihr Vermögen für 3 Monate bis 5 Jahre anhand des Verlaufs ohne weitere Eingaben. Vergleichen Sie fünf Modelle und prüfen Sie Prognosefehler anhand früherer Kontostände. Schätzwerte. Frühere Ergebnisse garantieren keine künftigen Ergebnisse.
+Schätzen Sie Ihr Vermögen für 3 Monate bis 5 Jahre anhand des Verlaufs ohne weitere Eingaben. Wählen Sie aus zehn Modellen, vergleichen Sie bis zu fünf gleichzeitig und prüfen Sie Prognosefehler anhand früherer Kontostände. Schätzwerte. Frühere Ergebnisse garantieren keine künftigen Ergebnisse.
 
 Welche Dividenden und Zinsen stehen diesen Monat an? Sehen Sie Aktien, Fonds, Bargeld und Einlagen in Ihrer Währung.
 

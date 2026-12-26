@@ -1,3 +1,4 @@
+import '../common/scroll_edges.dart';
 import '../common/data_load_status.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -466,7 +467,7 @@ class _ReminderPageState extends State<ReminderPage>
                       ),
                     ],
                   ],
-                ),
+                ).withScrollEdges(),
               ),
       ),
     );

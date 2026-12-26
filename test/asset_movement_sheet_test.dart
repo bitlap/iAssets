@@ -137,6 +137,9 @@ void main() {
       await tester.pumpAndSettle();
       expect(haptics, ['HapticFeedbackType.selectionClick']);
       expect(destination, findsNothing);
+      await tester.tap(amount);
+      await tester.pumpAndSettle();
+      expect(tester.testTextInput.isVisible, isTrue);
       await tester.enterText(amount, '128.50');
       await tester.enterText(note, '月底调整');
       FocusManager.instance.primaryFocus?.unfocus();
@@ -165,7 +168,7 @@ void main() {
       final decreaseBody = find.byKey(const ValueKey('movement-page-decrease'));
       final start = tester.getCenter(transfer);
       final transferHeight = tester.getSize(pages).height;
-      final drag = await tester.startGesture(tester.getCenter(increase));
+      final drag = await tester.startGesture(tester.getCenter(transfer));
       await drag.moveBy(Offset(width * .6, 0));
       await tester.pump();
       expect(
@@ -215,7 +218,7 @@ void main() {
         double fraction,
         Finder selected,
       ) async {
-        await tester.drag(origin, Offset(width * fraction, 0));
+        await tester.drag(origin, Offset(-width * fraction, 0));
         await tester.pumpAndSettle();
         expectIndicatorAt(selected);
         expect(appPages.page, 1);
@@ -223,16 +226,22 @@ void main() {
         expect(tester.widget<TextField>(note).controller!.text, '月底调整');
       }
 
-      await swipe(decrease, -.25, decrease);
+      await swipe(decrease, .25, decrease);
       await tester.fling(decrease, Offset(-width * .3, 0), 1400);
       await tester.pumpAndSettle();
       expectIndicatorAt(transfer);
-      await swipe(transfer, -.8, transfer);
-      await swipe(find.byKey(const ValueKey('movement-preview')), .7, decrease);
-      await swipe(find.text(L10n.t('movementTitle')), .7, increase);
-      await swipe(increase, .8, increase);
-      await swipe(increase, -.7, decrease);
-      await swipe(decrease, -.7, transfer);
+      await swipe(transfer, .8, transfer);
+      await swipe(
+        find.byKey(const ValueKey('movement-preview')),
+        -.7,
+        decrease,
+      );
+      await swipe(find.text(L10n.t('movementTitle')), -.7, increase);
+      await swipe(increase, -.8, increase);
+      await swipe(increase, .7, decrease);
+      await swipe(amount, .7, transfer);
+      await swipe(note, -.7, decrease);
+      await swipe(decrease, .7, transfer);
       expect(destination, findsOneWidget);
       expect(haptics, isEmpty);
 

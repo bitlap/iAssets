@@ -1,50 +1,50 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../config/stock_config.dart';
-import '../../utils/currency_util.dart';
 import '../common/app_colors.dart';
 import '../common/app_ui.dart';
 import '../common/sensitive_text.dart';
 
-/// 持仓盈亏与持仓股息共用。标题与数值分行布局，长译文换行时三列数字仍对齐。
+/// 交易记录、持仓盈亏与持仓股息共用。标题与数值分行布局，长译文换行时三列数字仍对齐。
 class HoldingSummaryRow extends StatelessWidget {
   const HoldingSummaryRow({
     super.key,
-    required this.marketValue,
-    required this.currency,
-    required this.amountLabel,
-    required this.amount,
-    required this.rateLabel,
-    required this.rate,
-    required this.color,
+    required this.first,
+    required this.middle,
+    required this.last,
+    this.highlight,
+    this.firstValueColor,
+    this.middleValueColor,
+    this.lastValueColor,
   });
 
-  final double marketValue;
-  final String currency;
-  final String amountLabel;
-  final String amount;
-  final String rateLabel;
-  final String rate;
-  final Color color;
+  final (String, String) first, middle, last;
+  final Color? highlight, firstValueColor, middleValueColor, lastValueColor;
 
   @override
   Widget build(BuildContext context) {
+    final color = highlight ?? AppColors.textPrimary;
     final columns = [
       (
-        StockConfig.stockTotalValue,
-        CurrencyUtil.formatMoney(marketValue, currency, compact: true),
+        first.$1,
+        first.$2,
         TextAlign.start,
         AlignmentDirectional.centerStart,
-        AppColors.textPrimary,
+        firstValueColor ?? AppColors.textPrimary,
       ),
       (
-        amountLabel,
-        amount,
+        middle.$1,
+        middle.$2,
         TextAlign.center,
         AlignmentDirectional.center,
-        color,
+        middleValueColor ?? color,
       ),
-      (rateLabel, rate, TextAlign.end, AlignmentDirectional.centerEnd, color),
+      (
+        last.$1,
+        last.$2,
+        TextAlign.end,
+        AlignmentDirectional.centerEnd,
+        lastValueColor ?? color,
+      ),
     ];
     Widget row({required bool numbers}) => Row(
       spacing: AppLayout.sectionGap,

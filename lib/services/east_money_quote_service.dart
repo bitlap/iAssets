@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -21,8 +22,9 @@ class EastMoneyQuoteService {
 
   Future<void> fetchBatch(
     List<StockSearchResult> stocks,
-    void Function(String secid, StockQuote quote) onQuote,
-  ) async {
+    void Function(String secid, StockQuote quote) onQuote, {
+    void Function()? onTimeout,
+  }) async {
     stocks = stocks
         .where((stock) => !MarketUtil.isUKMarket(stock.market))
         .toList();
@@ -77,6 +79,7 @@ class EastMoneyQuoteService {
         _breaker.onFailure();
       }
     } catch (e) {
+      if (e is TimeoutException) onTimeout?.call();
       debugPrint(
         '[${DateTime.now().toString().substring(11, 19)}][东方财富] ===> 批量失败: $e',
       );

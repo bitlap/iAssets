@@ -1,7 +1,7 @@
 iAssets: Aset dan dividen
 
 Proyeksi aset · Pro
-Perkirakan aset untuk 3 bulan hingga 5 tahun dari riwayat tanpa input tambahan. Bandingkan lima model dan periksa galat dengan saldo terdahulu. Hanya estimasi. Hasil masa lalu tidak menjamin hasil mendatang.
+Perkirakan aset untuk 3 bulan hingga 5 tahun dari riwayat tanpa input tambahan. Pilih dari sepuluh model, bandingkan hingga lima sekaligus dan periksa galat dengan saldo terdahulu. Hanya estimasi. Hasil masa lalu tidak menjamin hasil mendatang.
 
 Berapa dividen dan bunga yang Anda nantikan bulan ini? Lihat saham, reksa dana, kas, dan deposito dalam mata uang pilihan Anda.
 

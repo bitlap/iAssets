@@ -1,3 +1,5 @@
+import '../common/scroll_edges.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../config/stock_config.dart';
@@ -31,13 +33,19 @@ Future<void> showHoldingDividendsSheet(
           : a.stock.positionKey.compareTo(b.stock.positionKey);
     });
   final summary = HoldingSummaryRow(
-    marketValue: marketValue,
-    currency: currency,
-    amountLabel: StockConfig.recordsDivLabel,
-    amount: CurrencyUtil.formatMoney(dividends.total, currency, compact: true),
-    rateLabel: L10n.t('holdingMarketYield'),
-    rate: _percent(dividends.marketYield(marketValue)),
-    color: AppColors.warningText,
+    first: (
+      StockConfig.stockTotalValue,
+      CurrencyUtil.formatMoney(marketValue, currency, compact: true),
+    ),
+    middle: (
+      StockConfig.recordsDivLabel,
+      CurrencyUtil.formatMoney(dividends.total, currency, compact: true),
+    ),
+    last: (
+      L10n.t('holdingMarketYield'),
+      _percent(dividends.marketYield(marketValue)),
+    ),
+    highlight: AppColors.warningText,
   );
   return showAppBottomSheet<void>(
     context: context,
@@ -68,7 +76,7 @@ Future<void> showHoldingDividendsSheet(
                     ),
                   ],
                 ),
-              )
+              ).withScrollEdges()
             : RecordList(
                 itemCount: items.length + 1,
                 note: StockConfig.assetTotalDividendsHelp,

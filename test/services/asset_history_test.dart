@@ -65,6 +65,14 @@ void main() {
     final today = sample(2, usdHkd: 10);
     final delta = today.dailyChange([yesterday], 'USD', includeCrypto: true)!;
     expect(delta.total, -20);
+    expect(delta.exchangeRateChange, -20);
+    final withDeposit = sample(
+      2,
+      usdHkd: 10,
+      cash: 900,
+    ).dailyChange([yesterday], 'USD', includeCrypto: true)!;
+    expect(withDeposit.total, -10);
+    expect(withDeposit.exchangeRateChange, -20);
     expect(delta.amounts[(kind: 'cash', name: 'Travel')], -20);
     expect(delta.amounts[(kind: 'stock', name: null)], 0);
     expect(delta.amounts.length, 3);
@@ -92,6 +100,7 @@ void main() {
       includeCrypto: false,
     )!;
     expect(removed.total, -111);
+    expect(removed.exchangeRateChange, isNull);
     expect(removed.amounts.length, 2);
     expect(removed.amounts[(kind: 'stock', name: null)], -11);
     expect(removed.amounts.values.reduce((a, b) => a + b), removed.total);

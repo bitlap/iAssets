@@ -33,11 +33,33 @@ class AppSlidingTabTrack extends StatelessWidget {
 
   static BoxDecoration get selectionDecoration => BoxDecoration(
     color: AppColors.primaryButton,
+    gradient: LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: [
+        Color.alphaBlend(
+          Colors.white.withValues(alpha: .09),
+          AppColors.primaryButton,
+        ),
+        AppColors.primaryButton,
+      ],
+    ),
     borderRadius: selectionRadius,
     boxShadow: const [
       BoxShadow(color: Color(0x17000000), blurRadius: 5, offset: Offset(0, 1)),
     ],
   );
+
+  static Widget slider(BuildContext context, double page, Key key) {
+    final stretch = MediaQuery.disableAnimationsOf(context)
+        ? 0.0
+        : (page - page.round()).abs() * .08;
+    return Transform.scale(
+      scaleX: 1 + stretch,
+      scaleY: 1 - stretch * .5,
+      child: DecoratedBox(key: key, decoration: selectionDecoration),
+    );
+  }
 
   static TextStyle labelStyle(BuildContext context) =>
       DefaultTextStyle.of(context).style

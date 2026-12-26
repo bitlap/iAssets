@@ -20,6 +20,7 @@ class QuoteStub implements StockQuoteService {
   Future<Map<String, StockQuote?>> getStockQuotesBatch(
     List<StockSearchResult> stocks, {
     bool force = false,
+    void Function(String secid)? onTimeout,
   }) async => {
     '105.TEST': StockQuote(
       code: 'TEST',

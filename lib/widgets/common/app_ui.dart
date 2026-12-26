@@ -1,4 +1,3 @@
-import 'app_glass.dart';
 import '../../utils/date_time_util.dart';
 
 import 'dart:math';
@@ -348,66 +347,67 @@ class FilterPill extends StatelessWidget {
         appSelectionFeedback();
         onTap();
       },
-      child: AppGlass(
-        shadow: false,
-        borderRadius: BorderRadius.circular(22),
-        child: AnimatedContainer(
-          duration: AppButtonStyle.duration(context),
-          constraints: const BoxConstraints(minHeight: 44),
-          padding: EdgeInsets.symmetric(
-            horizontal: compact ? 6 : 12,
-            vertical: 6,
-          ),
-          decoration: BoxDecoration(
+      child: AnimatedContainer(
+        duration: AppButtonStyle.duration(context),
+        constraints: const BoxConstraints(minHeight: 44),
+        padding: EdgeInsets.symmetric(
+          horizontal: compact ? 6 : 12,
+          vertical: 6,
+        ),
+        decoration: BoxDecoration(
+          color: selected && solidSelection
+              ? AppColors.primaryButton
+              : selected
+              ? selectionColor?.withValues(alpha: .12) ??
+                    AppColors.surfaceElevated
+              : Colors.transparent,
+          borderRadius: BorderRadius.circular(22),
+          border: Border.all(
             color: selected && solidSelection
                 ? AppColors.primaryButton
-                : selected
-                ? selectionColor?.withValues(alpha: .12) ??
-                      AppColors.surfaceElevated
-                : Colors.transparent,
-            borderRadius: BorderRadius.circular(22),
-            border: Border.all(
-              color: selected && solidSelection
-                  ? AppColors.primaryButton
-                  : selected && selectionColor != null
-                  ? selectionColor!.withValues(alpha: .35)
-                  : borderColor ?? AppColors.border,
-              width: AppBorders.width,
-            ),
+                : selected && selectionColor != null
+                ? selectionColor!.withValues(alpha: .35)
+                : borderColor ??
+                      (MediaQuery.highContrastOf(context)
+                          ? AppColors.textSecondary
+                          : AppColors.textPrimary.withValues(
+                              alpha: AppColors.isDark ? .14 : .09,
+                            )),
+            width: AppBorders.width,
           ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Flexible(
-                child: Text(
-                  label,
-                  textAlign: TextAlign.center,
-                  style: TextStyles.filterLabel.copyWith(
-                    color:
-                        (selected && solidSelection
-                            ? AppColors.onAccent
-                            : color) ??
-                        (selected && selectionColor != null
-                            ? selectionColor
-                            : selected
-                            ? AppColors.textPrimary
-                            : AppColors.textSecondary),
-                  ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Flexible(
+              child: Text(
+                label,
+                textAlign: TextAlign.center,
+                style: TextStyles.filterLabel.copyWith(
+                  color:
+                      (selected && solidSelection
+                          ? AppColors.onAccent
+                          : color) ??
+                      (selected && selectionColor != null
+                          ? selectionColor
+                          : selected
+                          ? AppColors.textPrimary
+                          : AppColors.textSecondary),
                 ),
               ),
-              if (trailingIcon != null) ...[
-                const SizedBox(width: 2),
-                Icon(
-                  trailingIcon,
-                  size: 12,
-                  color: selected && solidSelection
-                      ? AppColors.onAccent
-                      : color ?? AppColors.textPrimary,
-                ),
-              ],
+            ),
+            if (trailingIcon != null) ...[
+              const SizedBox(width: 2),
+              Icon(
+                trailingIcon,
+                size: 12,
+                color: selected && solidSelection
+                    ? AppColors.onAccent
+                    : color ?? AppColors.textPrimary,
+              ),
             ],
-          ),
+          ],
         ),
       ),
     );

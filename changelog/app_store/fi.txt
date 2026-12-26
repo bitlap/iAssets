@@ -1,7 +1,7 @@
 iAssets: Varojen seuranta
 
 Varallisuusennuste · Pro
-Arvioi varallisuutesi 3 kuukaudesta 5 vuoteen historian avulla ilman lisätietoja. Vertaa viittä mallia ja tarkista virheet aiemmista saldoista. Vain arvioita. Aiemmat tulokset eivät takaa tulevia tuloksia.
+Arvioi varallisuutesi 3 kuukaudesta 5 vuoteen historian avulla ilman lisätietoja. Valitse kymmenestä mallista, vertaa enintään viittä kerrallaan ja tarkista virheet aiemmista saldoista. Vain arvioita. Aiemmat tulokset eivät takaa tulevia tuloksia.
 
 Paljonko osinkoja ja korkoja on odotettavissa tässä kuussa? Näet osakkeet, rahastot, käteisen ja talletukset valitsemassasi valuutassa.
 

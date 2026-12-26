@@ -35,7 +35,7 @@ extension _ForecastData on AnalysisPageState {
           ],
         ),
       ),
-    ),
+    ).withScrollEdges(),
   );
 
   Future<_ForecastRead> _estimate(int months) async {
@@ -320,9 +320,12 @@ class _ForecastState extends State<_ForecastPage> {
                       onTap: () {
                         if (i != mode) change(() => mode = i);
                       },
-                      minimumSize: const Size(0, 38),
+                      minimumSize: const Size(
+                        0,
+                        AppSlidingTabTrack.minSelectionHeight,
+                      ),
                       child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 180),
+                        duration: AppButtonStyle.duration(context, 180),
                         alignment: Alignment.center,
                         padding: const EdgeInsets.symmetric(
                           horizontal: 3,
@@ -784,7 +787,7 @@ class _ForecastState extends State<_ForecastPage> {
             ]),
           ),
         ),
-      );
+      ).withScrollEdges();
     }
     final end = forecastDate(data.dates.first);
     final lastDay = DateTime.utc(end.year, end.month - back + 1, 0);

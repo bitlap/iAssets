@@ -1,3 +1,5 @@
+import '../common/scroll_edges.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../common/app_ui.dart';
@@ -27,7 +29,7 @@ class RecordList extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: itemBuilder(context, index),
           ),
-  );
+  ).withScrollEdges();
 }
 
 class RecordListNote extends StatelessWidget {

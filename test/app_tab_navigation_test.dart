@@ -180,11 +180,45 @@ void main() {
         expect(tabIndex(), closeTo(index, .001));
       }
       await tester.drag(inner, Offset(-width * .78, 0));
+      await tester.pump();
       await tester.pump(const Duration(seconds: 1));
       expect(bar().selectedIndex, 1);
       await select(0);
       await staysSelected(0);
+      expect(tabIndex(), 0);
+      // 已在分析页时，重复点底部分析也回到第一项。
+      await tester.drag(inner, Offset(-width * .78, 0));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(tabIndex(), 1);
+      await select(0);
+      await staysSelected(0);
+      expect(tabIndex(), 0);
+      tester.widget<PageView>(inner).controller!.jumpToPage(5);
+      await tester.pump();
       expect(tabIndex(), 5);
+      // 再从最右侧滑进股票。反向拖动一开始就显示总览，
+      // 不能先看到上一页的股息记录，再等到主导航切换后重置。
+      final appPages = find.byKey(const ValueKey('app-pages'));
+      await tester.drag(inner, Offset(-width * .78, 0));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(bar().selectedIndex, 1);
+      final returning = await tester.startGesture(tester.getCenter(appPages));
+      await returning.moveBy(const Offset(24, 0));
+      await returning.moveBy(Offset(width * .32, 0));
+      await tester.pump(const Duration(milliseconds: 16));
+      expect(
+        tester.widget<PageView>(appPages).controller!.page,
+        inExclusiveRange(.5, 1),
+      );
+      expect(tabIndex(), 0);
+      await returning.moveBy(Offset(width * .45, 0));
+      await returning.up();
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(bar().selectedIndex, 0);
+      expect(tabIndex(), 0);
       // 动画中途开始拖动后，按钮应回到手势最终停留的页面。
       await select(3);
       await tester.pump(const Duration(milliseconds: 80));

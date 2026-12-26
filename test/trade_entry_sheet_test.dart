@@ -1,3 +1,4 @@
+import 'package:assets/widgets/common/scroll_edges.dart';
 import 'package:assets/config/stock_config.dart';
 import 'package:assets/widgets/common/app_ui.dart';
 import 'package:assets/widgets/common/app_glass.dart';
@@ -503,6 +504,11 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
+        final viewport = find.descendant(
+          of: find.byType(TradeEntrySheet),
+          matching: find.byType(ScrollEdges),
+        );
+        expect(tester.widget<ScrollEdges>(viewport).footer, isTrue);
         if (mode == TradeEntryMode.dividend) {
           expect(
             find.text(L10n.t('dividendAddTitle')),

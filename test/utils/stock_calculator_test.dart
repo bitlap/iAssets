@@ -21,8 +21,8 @@ void main() {
       expect(stats.currentShares, 0);
       expect(stats.totalBuyAmount, 0);
       expect(stats.totalSellAmount, 0);
-      expect(stats.minBuyPrice, 0);
-      expect(stats.maxBuyPrice, 0);
+      expect(stats.minTradePrice, isNull);
+      expect(stats.maxTradePrice, isNull);
       expect(stats.avgBuyPrice, 0);
       expect(stats.buyCount, 0);
       expect(stats.sellCount, 0);
@@ -46,8 +46,8 @@ void main() {
       );
       expect(stats.buyCount, 2);
       expect(stats.sellCount, 1);
-      expect(stats.minBuyPrice, 10);
-      expect(stats.maxBuyPrice, 20);
+      expect(stats.minTradePrice, 10);
+      expect(stats.maxTradePrice, 30);
     });
 
     test('unrecognized operations do not change holdings or cost', () {

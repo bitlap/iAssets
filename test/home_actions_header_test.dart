@@ -1,3 +1,4 @@
+import 'package:assets/widgets/common/app_glass.dart';
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
 import 'package:assets/l10n/l10n.dart';
@@ -103,6 +104,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('最近更新 -'), findsOneWidget);
     expect(find.byWidgetPredicate((w) => w is PopupMenuItem), findsOneWidget);
+    expect(
+      find.ancestor(of: find.text('最近更新 -'), matching: find.byType(AppGlass)),
+      findsOneWidget,
+    );
     expect(tester.getRect(title), before);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();

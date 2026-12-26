@@ -128,12 +128,12 @@ void main() {
         }
         expect(
           StockConfig.recordsEmptyDivHint,
-          contains(StockConfig.stockMore),
+          contains(StockConfig.opDividend),
           reason: language,
         );
         expect(
           StockConfig.dividendOverviewEmptyHint,
-          contains(StockConfig.stockMore),
+          contains(StockConfig.opDividend),
           reason: language,
         );
         expect(StockConfig.recordsEmptyDivHint, isNot(contains('{action}')));
@@ -419,8 +419,11 @@ void main() {
                     stock: stock(),
                     isExpanded: true,
                     onExpandTap: () {},
-                    onRecordTap: () {},
-                    onMoreTap: () {},
+                    onRecordTap: (_) {},
+                    onAdd: () {},
+                    onReduce: () {},
+                    onDividend: () {},
+                    onMoreTap: (_) {},
                   ),
                   AssetCardFrame(
                     name: 'Savings',
