@@ -16,6 +16,12 @@
 
 App Store 搜索与转化文案见 [ASO 维护说明](app-store-optimization.md)，名称、副标题和推广文本源为 [metadata.json](../changelog/app_store/metadata.json)。31 种 App 语言映射到 32 个商店地区，`en-US` 与 `en-GB` 使用同一英文来源。全部关键词同时校验100字符与100个 UTF-8 字节。发布检查同时核对名称与产品描述首行一致、字段长度和注册表覆盖；本地通过不代表后台已保存或母语审校完成。
 
+## 地区化文案规则
+
+- 按目标国家或地区的用户习惯写界面文案。先确认用户在当前页面想做什么，再选用当地常见的词、语气和句式。导航、按钮、表单、空状态、错误、帮助、通知和小组件均适用。中文分别按中国大陆和香港的现有地区适配核对，共用繁体资源仍按其覆盖地区维护。
+- 同一语言有地区差异时，沿用现有地区映射和覆盖机制。共享文案用各覆盖地区都容易理解的写法。有明显用语差异时，核对当地实际表达后补充地区文案。日期、时间、数字、金额等使用对应 locale 的格式。金融等领域的常用术语以当地行业用法和字段实际含义为准，参见下节。
+- 复核实际页面里的上下文、操作后果、同义词一致性和长文案布局。发布时以本次变更和受影响流程为范围，记录核对过的地区、界面及结果。自动化验证资源覆盖、占位符和格式。语义和地区用语另行审校，未核对的地区按未验证记录。
+
 ## 金融术语依据
 
 交易记录的 `stockDetailMinPrice` 和 `stockDetailMaxPrice` 按产品约定为「最低交易价」「最高交易价」。[IBKR Status Columns](https://www.ibkrguides.com/traderworkstation/status-columns.htm) 将 Trade Price 定义为订单或其部分实际成交的价格。[IBKR 交易报表](https://ibkrguides.com/reportingreference/reportguide/tradesfq.htm) 分列买卖方向、价格、数量和佣金。这里对同一持仓买入和卖出记录的 `OperationRecord.amount` 取极值，不计手续费或持仓校正。英文为 Lowest Trade Price 和 Highest Trade Price，繁中为「最低交易價」和「最高交易價」。其余界面语言对照本地成交价字段 `editPriceHint` 翻译，未逐语种经过母语审校。

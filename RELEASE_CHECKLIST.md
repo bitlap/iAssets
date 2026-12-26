@@ -55,6 +55,8 @@ flutter build ios --simulator --debug --no-codesign --no-pub
 - [ ] 对照实际功能及限制核对 README、文档、支持、隐私和 EULA 链接。界面变化影响现有图片时按[商店优化说明](docs/app-store-optimization.md)更新对应语言和设备截图、清单及 README 引用。
 - [ ] 重要功能同步更新 `changelog/app_store/` 全语言产品描述及关键词。按[多语言规则](docs/localization.md)核对注册表、平台映射、译文、回退和缺失原因。区分本地校验、人工审校及后台回读。单改文案可用 `python3 scripts/check_release_notes.py`，已跑完整工具检查时免重复。
 
+- [ ] 按[地区化文案规则](docs/localization.md#地区化文案规则)检查新增或修改的 App 文案和受影响流程。在实际页面核对适用地区的用词、语气、操作含义、日期和金额格式、长文案显示及回退。领域术语核对当地行业用法和实际字段。发布记录注明覆盖地区、页面、验证方式及未验证项。本次无相关变化时标为不适用。
+
 ### Changelog 写作规则
 
 - `changelog/<版本>.md` 及 GitHub Release 只保留简体中文、繁体中文和英文，含义与顺序一致。只写目标版本实际包含的变化，不批量改写历史。
