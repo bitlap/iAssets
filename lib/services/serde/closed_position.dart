@@ -4,18 +4,39 @@ import '../../utils/stock_calculator.dart';
 import 'converters.dart';
 import 'replicated_document.dart';
 
+/// The ledger key survives an account correction. The opening trade separates
+/// repeated holdings of the same security, including legacy symbol-only keys.
+String profitCycleKey(StockModel stock, List<OperationRecord> rows) {
+  final opening = rows
+      .where((r) => r.type == StockConfig.opBuyType)
+      .reduceOrNullByDate();
+  return storageFingerprint([
+    stock.securityKey,
+    stock.positionKey,
+    opening?.id ?? rows.lastOrNull?.id,
+  ]);
+}
+
 /// 一次持仓独立归档。交易按新到旧保存，首条始终是最后一次卖出。
 /// 以开仓记录标识周期，同一周期在两台设备平仓会产生版本冲突而非两份收益。
 class ClosedPosition {
   final StockModel stock;
+  // Optional for pre-upgrade archives. Never participates in cycle identity.
+  final Map<String, double>? saleRates;
   final List<OperationRecord> operations;
   final List<DividendRecord> dividends;
   ClosedPosition({
     required this.stock,
+    this.saleRates,
     required List<OperationRecord> operations,
     required List<DividendRecord> dividends,
   }) : operations = List.unmodifiable(operations),
        dividends = List.unmodifiable(dividends) {
+    if (saleRates != null &&
+        (saleRates!['USD'] != 1 ||
+            saleRates!.values.any((v) => !v.isFinite || v <= 0))) {
+      throw const FormatException('Invalid settlement rates');
+    }
     if (stock.symbol.isEmpty ||
         !stock.hasValidPositionIdentity ||
         stock.shares != 0 ||
@@ -62,10 +83,15 @@ class ClosedPosition {
     opening?.id ?? operations.last.id,
   ]);
 
-  ClosedPosition withDividends(List<DividendRecord> rows) =>
-      ClosedPosition(stock: stock, operations: operations, dividends: rows);
+  ClosedPosition withDividends(List<DividendRecord> rows) => ClosedPosition(
+    stock: stock,
+    operations: operations,
+    dividends: rows,
+    saleRates: saleRates,
+  );
 
   Map<String, dynamic> toJson() => {
+    if (saleRates != null) 'saleRates': saleRates,
     'stock': stocksToJson([stock]).single,
     'operations': recordsToJson({stock.symbol: operations}).single['records'],
     'dividends': dividends.isEmpty
@@ -87,6 +113,12 @@ class ClosedPosition {
 
     return ClosedPosition(
       stock: stock,
+      saleRates: data['saleRates'] == null
+          ? null
+          : Map.unmodifiable({
+              for (final e in (data['saleRates'] as Map).entries)
+                e.key as String: (e.value as num).toDouble(),
+            }),
       operations: recordsFromJson([group('operations')])[stock.symbol]!,
       dividends:
           dividendRecordsFromJson([group('dividends')])[stock.symbol] ?? [],

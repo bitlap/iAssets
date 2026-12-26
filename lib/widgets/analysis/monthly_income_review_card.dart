@@ -1,3 +1,5 @@
+import 'analysis_amount.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
@@ -54,11 +56,9 @@ class MonthlyIncomeReviewCard extends StatelessWidget {
         children: [
           Text(label, style: TextStyles.caption),
           SensitiveText(
-            value == null
-                ? L10n.t('incomeNoComparison')
-                : '${value > 0 ? '+' : ''}${CurrencyUtil.formatDecimal(value)}%',
+            value == null ? '—' : signedPercent(value),
             style: TextStyles.body13Bold.copyWith(
-              color: value == null
+              color: value == null || value.abs() < .005
                   ? AppColors.textSecondary
                   : value >= 0
                   ? AppColors.rise
@@ -91,23 +91,31 @@ class MonthlyIncomeReviewCard extends StatelessWidget {
                       L10n.t('monthlyReviewTitle').replaceAll('{month}', month),
                       style: TextStyles.body13Bold,
                     ),
-                    if (review.current)
+                    if (review.current &&
+                        (!review.stockOnly || review.stockThrough != null))
                       Text(
                         L10n.t('incomeThrough').replaceAll(
                           '{date}',
-                          DateFormat.MMMd(L10n.intlLocale).format(review.today),
+                          DateFormat.MMMd(L10n.intlLocale)
+                              .format(review.stockThrough ?? review.today),
                         ),
                         style: TextStyles.caption,
                       ),
                     SensitiveText(
-                      review.total.missing > 0 && review.total.counted == 0
+                      (review.stockOnly || review.total.missing > 0) &&
+                              review.total.counted == 0
                           ? '—'
                           : CurrencyUtil.formatMoney(
-                              review.total.amount,
-                              review.currency,
-                            ),
+                                  visibleAmount(review.total.amount),
+                                  review.currency,
+                                ) +
+                                (review.total.missing > 0 || !review.complete
+                                    ? ' *'
+                                    : ''),
                       style: TextStyles.headline.copyWith(
-                        color: AppColors.warningText,
+                        color: review.total.amount.abs() < .005
+                            ? AppColors.textSecondary
+                            : AppColors.warningText,
                       ),
                       fitWidth: true,
                     ),
@@ -148,7 +156,11 @@ class MonthlyIncomeReviewCard extends StatelessWidget {
               detail(
                 L10n.t('incomeYoYChange'),
                 hasChange
-                    ? '${delta > 0 ? '+' : ''}${CurrencyUtil.formatMoney(delta, review.currency)}'
+                    ? CurrencyUtil.formatMoney(
+                        visibleAmount(delta),
+                        review.currency,
+                        showPositiveSign: true,
+                      )
                     : '—',
               ),
             ],
@@ -167,8 +179,6 @@ class MonthlyIncomeReviewCard extends StatelessWidget {
               ],
             ),
           ],
-          if (!review.complete || review.total.missing > 0)
-            Text(L10n.t('analysisPartialData'), style: TextStyles.caption),
         ],
       ),
     );

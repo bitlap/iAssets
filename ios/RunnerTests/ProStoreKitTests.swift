@@ -31,7 +31,8 @@ final class ProStoreKitTests: XCTestCase {
   @MainActor
   private func call(_ store: ProStore, _ method: String, _ args: [String: Any]? = nil) async throws -> Any? {
     var response: Any?
-    await store.handle(FlutterMethodCall(methodName: method, arguments: args)) { response = $0 }
+    await store.handle(FlutterMethodCall(methodName: method, arguments: args),
+                       result: { response = $0 }, background: false)
     if let error = response as? FlutterError {
       throw NSError(domain: "ProStoreKitTests", code: 1,
                     userInfo: [NSLocalizedDescriptionKey: "\(error.code): \(error.message ?? "")"])

@@ -1,5 +1,5 @@
-• Perkirakan aset untuk 3 bulan hingga 5 tahun dari riwayat tanpa input tambahan. Pilih dari sepuluh model, bandingkan hingga lima sekaligus dan periksa galat dengan saldo terdahulu. Hanya estimasi. Hasil masa lalu tidak menjamin hasil mendatang.
-• Segarkan ringkasan. Pastikan total menunggu data aset dan muncul peringatan jika harga tidak tersedia.
+• Bandingkan laba rugi posisi terbuka dengan laba rugi kumulatif. Periksa hari yang dilengkapi dengan harga penutupan.
+• Periksa dividen dan bunga di kalender serta hasil tahunan per saham dan akun.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

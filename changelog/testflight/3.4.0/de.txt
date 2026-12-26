@@ -1,5 +1,5 @@
-• Schätzen Sie Ihr Vermögen für 3 Monate bis 5 Jahre anhand des Verlaufs ohne weitere Eingaben. Wählen Sie aus zehn Modellen, vergleichen Sie bis zu fünf gleichzeitig und prüfen Sie Prognosefehler anhand früherer Kontostände. Schätzwerte. Frühere Ergebnisse garantieren keine künftigen Ergebnisse.
-• Aktualisiere die Übersicht. Prüfe, ob die Summe erst nach dem Laden der Daten erscheint und bei fehlenden Kursen ein Hinweis angezeigt wird.
+• Vergleiche offene und kumulierte Gewinne und Verluste. Prüfe die mit Schlusskursen ergänzten Tage.
+• Prüfe Dividenden und Zinsen im Kalender und die Jahresergebnisse je Aktie und Konto.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

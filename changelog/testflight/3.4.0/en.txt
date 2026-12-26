@@ -1,5 +1,5 @@
-• Open Analysis → Asset Forecast. Try the ten models, compare up to five, and check backtesting and insufficient-history messages.
-• Refresh the overview. Check that totals wait for asset data and missing quotes trigger a warning.
+• Switch between open and cumulative P&L. Check closed positions and missing days filled with closing prices.
+• Verify dividends and deposit interest in the earnings calendar. Check annual returns by stock and account.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

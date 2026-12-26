@@ -996,6 +996,10 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                                 refresh: _refreshOverview,
                               ),
                               currencyInHeader: true,
+                              stockLedger: _stockKey.currentState?.stockLedger,
+                              loadAnnualCloses:
+                                  _demo?.loadDailyProfitHistory ??
+                                  IcloudStorage.loadDailyProfitHistory,
                               stockRecordsReady:
                                   _stockKey.currentState?.portfolioReady,
                               loadTerms:
@@ -1136,7 +1140,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       AppConfig.btnAdd,
     ],
     onSelected: (index) {
-      // 仅重置底部导航入口，提醒和操作引导仍能直达收入日历。
+      // 仅重置底部导航入口，提醒和操作引导仍能直达收益日历。
       if (index == 0) _analysisKey.currentState?.showOverview();
       unawaited(_onTabChanged(index));
     },

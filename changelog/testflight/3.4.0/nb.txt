@@ -1,5 +1,5 @@
-• Anslå formuen 3 måneder til 5 år frem med historikken uten ekstra inntasting. Velg blant ti modeller, sammenlign opptil fem samtidig og sjekk feil mot tidligere saldoer. Kun anslag. Tidligere resultater garanterer ikke fremtidige resultater.
-• Oppdater oversikten. Sjekk at totalen venter på data, og at manglende kurser gir et varsel.
+• Sammenlign resultatet for åpne posisjoner med det samlede resultatet. Sjekk dager som er fylt ut med sluttkurser.
+• Sjekk utbytte og renter i kalenderen og årsresultatet per aksje og konto.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

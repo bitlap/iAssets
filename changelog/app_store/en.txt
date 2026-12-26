@@ -7,12 +7,12 @@ What’s your portfolio worth today? How much income do you expect this month?
 
 Tap or drag along the overview chart to see total asset values by date. Switch currencies using the rates saved with each snapshot.
 
-See stocks, funds, crypto, cash and deposits in your preferred currency. Open the income calendar to see which dividends and interest payments are due and which you’ve received.
+See stocks, funds, crypto, cash and deposits in your preferred currency. Open the earnings calendar to see which dividends and interest payments are due and which you’ve received.
 
 Stocks and funds
 • Find stocks, ETFs and funds across markets, including the US, Hong Kong and mainland China. Record trades and costs, track gains and losses separately from after-tax dividends, and check for dividends, splits and reverse splits. Your history stays available after you close a position. Track the same stock in different accounts and compare costs and dividends by account.
 
-Income calendar
+Earnings calendar
 • See dividends and interest on term deposits together. Check expected payments by date and record what you actually receive. See your monthly average and compare the same period across years. Annual statistics show income shares, year-over-year changes and account totals for each stock; dividend records show individual receipts. Review monthly income with month-over-month and year-over-year comparisons.
 
 Crypto with Pro

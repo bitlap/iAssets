@@ -109,8 +109,23 @@ class DemoPortfolio {
   Future<List<ProfitSnapshot>> loadDailyProfitHistory({
     String targetCurrency = 'USD',
   }) async {
-    final start = todayBaseline;
     final initial = market.snapshot;
+    // Give demo positions their own synthetic paths. The displayed portfolio
+    // is their sum; no real account or historical quote cache is consulted.
+    final paths = [
+      for (final s in initial.stocks)
+        (
+          profitCycleKey(s, initial.operations[s.positionKey]!),
+          CurrencyUtil.convertCurrency(s.profitLossAmount, s.currency, 'USD'),
+          null as DateTime?,
+        ),
+      for (final p in initial.closed)
+        (
+          profitCycleKey(p.stock, p.operations),
+          CurrencyUtil.convertCurrency(p.profit ?? 0, p.stock.currency, 'USD'),
+          p.sale.date,
+        ),
+    ];
     final payments = [
       for (final stock in initial.stocks)
         if (stock.shares > 0)
@@ -125,11 +140,17 @@ class DemoPortfolio {
         now.minute,
         now.second,
       );
-      final amount = start * (1 - i / 365) + math.sin(i / 10) * 32;
+      final parts = {
+        for (final (j, path) in paths.indexed)
+          if (path.$3 == null || time.isBefore(path.$3!))
+            path.$1: path.$2 * (1 - i / 365) + math.sin(i / (10 + j) + j) * 32,
+      };
+      final amount = parts.values.fold(0.0, (a, b) => a + b);
       return ProfitSnapshot(
         time: time,
         totalProfit: amount,
         holdingProfit: amount,
+        cycleProfits: parts,
         holdingDividends: payments
             .where((d) => !d.date.isAfter(time))
             .fold<double>(

@@ -8,7 +8,7 @@ import '../common/app_ui.dart';
 import 'stock_card_identity.dart';
 import 'trading_account.dart';
 
-/// 收入日历、持仓股息和试算共用与股票卡片一致的图标、名称和代码布局。
+/// 收益日历、持仓股息和试算共用与股票卡片一致的图标、名称和代码布局。
 class StockDetailRow extends StatelessWidget {
   final StockModel stock;
   final Widget trailing;

@@ -1,0 +1,148 @@
+import 'dart:io';
+
+import 'package:assets/services/serde/closed_position.dart';
+
+import 'support/core_fixtures.dart';
+
+import 'package:assets/models/stock_model.dart';
+import 'package:assets/services/serde/stock_snapshot.dart';
+import 'package:assets/utils/annual_income.dart';
+import 'package:assets/utils/monthly_stock_income.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late Directory dir;
+  setUpAll(() async {
+    dir = await initializeTestStorage();
+  });
+  tearDownAll(() async {
+    await dir.delete(recursive: true);
+  });
+  final now = DateTime.utc(2026, 3, 18, 19);
+  const ledger = StockSnapshot([], {}, {});
+  ProfitSnapshot point(
+    int month,
+    int day,
+    double value, {
+    bool close = true,
+    bool intraday = false,
+  }) => ProfitSnapshot(
+    time: DateTime.utc(2026, month, day, 22, 0, 0, 0, 1),
+    totalProfit: value + 42,
+    holdingProfit: value,
+    holdingDividends: 501,
+    localDaySample: intraday,
+    closingRates: close ? const {'USD': 1} : null,
+  );
+  List<StockMonth> read(List<ProfitSnapshot> points) =>
+      monthlyStockIncome(points, ledger, 'USD', now);
+
+  test('同代码按账户分拆，金额不符时保留组合收益并隐藏分拆', () {
+    final a = stock(symbol: 'AAPL').openIn('IBKR');
+    final b = stock(symbol: 'AAPL').openIn('FUTU');
+    final book = StockSnapshot([a, b], {}, {});
+    ProfitSnapshot end(int m, int d, double x, double y, {double error = 0}) =>
+        ProfitSnapshot(
+          time: DateTime.utc(2026, m, d, 22),
+          totalProfit: x + y,
+          holdingProfit: x + y,
+          holdingDividends: 0,
+          closingRates: const {'USD': 1},
+          cycleProfits: {
+            profitCycleKey(a, []): x + error,
+            profitCycleKey(b, []): y,
+          },
+        );
+    List<StockMonth> run(double error) => monthlyStockIncome(
+      [end(2, 27, 10, 30), end(3, 17, 110, 10, error: error)],
+      book,
+      'USD',
+      now,
+    );
+    final g = stockIncomeGroups(run(0)).single;
+    expect(g.total, 80);
+    expect(g.accounts, {'IBKR': 100, 'FUTU': -20});
+    expect(run(1).single.accounts, isNull);
+    expect(run(1).single.amount, 80);
+  });
+  test('跨年、周末月末、本月乱序日线，只取最新已收盘的不含息累计盈亏', () {
+    final rows = read([
+      point(3, 17, 37),
+      point(3, 11, 69),
+      point(3, 18, 1000),
+      point(3, 18, 999, intraday: true),
+      point(2, 27, 50),
+      point(0, 31, -10),
+      point(1, 30, 50),
+      point(2, 26, 110),
+    ]);
+    expect(rows.map((e) => e.amount), [60, 0, -13]);
+    expect(rows.last.through.day, 17);
+    expect(rows.first.date, DateTime(2026, 1));
+  });
+  test('缺上月末不能用更早的日线替代，不能跨月补差或用盘中样本', () {
+    final rows = read([
+      point(1, 30, 20),
+      point(2, 26, 6),
+      point(2, 27, 8, close: false),
+      point(3, 17, 38),
+    ]);
+    expect(rows, isEmpty);
+    expect(read([point(2, 27, 2), point(3, 17, 8, intraday: true)]), isEmpty);
+    expect(
+      read([point(2, 27, 2), point(3, 16, 8), point(3, 17, double.nan)]),
+      isEmpty,
+    );
+    expect(read([point(2, 27, 2), point(3, 16, 8), point(3, 16, 12)]), isEmpty);
+  });
+  test('股票月均只除以有效月份，真实零值计入，缺失不计', () {
+    final stats = AnnualIncome(
+      year: 2026,
+      today: now,
+      currency: 'USD',
+      stockOnly: true,
+    );
+    stats.addStock(DateTime(2026, 1), -48);
+    stats.addStock(DateTime(2026, 3), 0);
+    expect(stats.average.amount, -24);
+    expect(stats.monthly[1].counted, 0);
+    expect(stats.monthly[2].counted, 1);
+    expect(stats.dividends.counted, 0);
+    expect(stats.interest.counted, 0);
+  });
+  test('当月按最新收盘日截断比较，月末值仍供完整月份使用', () {
+    final points = [
+      point(-10, 28, 10),
+      point(-9, 17, 34),
+      point(-9, 31, 95),
+      point(1, 30, 20),
+      point(2, 17, 25),
+      point(2, 27, 50),
+      point(3, 17, 100),
+    ];
+    final periods = StockPeriods(read(points), points, ledger, 'USD', now);
+    final stats = AnnualIncome(year: 2026, today: now, currency: 'USD');
+    periods.apply(stats);
+    expect(stats.stockByMonth[1].amount, 30);
+    expect(stats.stockByMonth[2].amount, 50);
+    expect(stats.history[2025]!.amount, 24);
+    expect(periods.amount(DateTime(2026, 2), day: 17), 5);
+    expect(periods.amount(DateTime(2026, 2), day: 18)!.isNaN, isTrue);
+    expect(periods.amount(DateTime(2026, 2), day: 28), 30);
+  });
+  test('有持仓却缺收盘记录时现金合计标为部分数据，不计算同比', () {
+    final book = StockSnapshot([stock()], {}, {});
+    final periods = StockPeriods([], [], book, 'USD', now);
+    final stats = AnnualIncome(year: 2026, today: now, currency: 'USD');
+    for (final y in [2025, 2026]) {
+      stats.add(DateTime(y, 1), 25, 'USD', isInterest: true);
+    }
+    periods.apply(stats);
+    expect(stats.total.amount, 25);
+    expect(stats.total.missing, 1);
+    expect(stats.stock.counted, 0);
+    expect(stats.changePercent, isNull);
+    expect(periods.amount(DateTime(2026, 2)), isNull);
+  });
+}

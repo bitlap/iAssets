@@ -18,9 +18,11 @@ import 'holding_summary_row.dart';
 Future<void> showHoldingProfitSheet(
   BuildContext context, {
   required String currency,
+  double closedProfit = 0,
+  double closedWithDividends = 0,
+  VoidCallback? onClosedHistory,
   required List<HoldingProfitItem> positions,
   required HoldingProfit total,
-  required double marketValue,
   required bool included,
   required ValueChanged<bool> onChanged,
 }) {
@@ -28,9 +30,11 @@ Future<void> showHoldingProfitSheet(
     context: context,
     builder: (_) => _HoldingProfitSheet(
       currency: currency,
+      closedProfit: closedProfit,
+      closedWithDividends: closedWithDividends,
+      onClosedHistory: onClosedHistory,
       positions: positions,
       total: total,
-      marketValue: marketValue,
       included: included,
       onChanged: onChanged,
     ),
@@ -42,16 +46,19 @@ enum _Mode { included, excluded }
 class _HoldingProfitSheet extends StatefulWidget {
   const _HoldingProfitSheet({
     required this.currency,
+    required this.closedProfit,
+    required this.closedWithDividends,
+    required this.onClosedHistory,
     required this.positions,
     required this.total,
-    required this.marketValue,
     required this.included,
     required this.onChanged,
   });
   final String currency;
+  final double closedProfit, closedWithDividends;
+  final VoidCallback? onClosedHistory;
   final List<HoldingProfitItem> positions;
   final HoldingProfit total;
-  final double marketValue;
   final bool included;
   final ValueChanged<bool> onChanged;
   @override
@@ -132,6 +139,19 @@ class _HoldingProfitSheetState extends State<_HoldingProfitSheet>
     );
   }
 
+  Widget _cumulativeSummary(bool included) {
+    final cumulative =
+        widget.total.amount(included) +
+        (included ? widget.closedWithDividends : widget.closedProfit);
+    return HoldingCumulativeRow(
+      key: const ValueKey('cumulative-summary'),
+      currency: widget.currency,
+      closed: widget.closedProfit,
+      cumulative: cumulative,
+      openHistory: widget.onClosedHistory,
+    );
+  }
+
   Widget _pageFor(_Mode mode) {
     final included = mode == _Mode.included;
     final positions = widget.positions.toList()
@@ -144,21 +164,13 @@ class _HoldingProfitSheetState extends State<_HoldingProfitSheet>
             : a.stock.positionKey.compareTo(b.stock.positionKey);
       });
     return RecordList(
-      itemCount: positions.isEmpty ? 2 : positions.length + 1,
+      itemCount: positions.isEmpty ? 3 : positions.length + 2,
       note: L10n.t('holdingProfitScope'),
       itemBuilder: (context, index) {
         if (index == 0) {
           final amount = widget.total.amount(included);
           return HoldingSummaryRow(
             first: (
-              StockConfig.stockTotalValue,
-              CurrencyUtil.formatMoney(
-                widget.marketValue,
-                widget.currency,
-                compact: true,
-              ),
-            ),
-            middle: (
               StockConfig.homeProfitHeader,
               CurrencyUtil.formatMoney(
                 amount,
@@ -171,16 +183,18 @@ class _HoldingProfitSheetState extends State<_HoldingProfitSheet>
               L10n.t('holdingProfitRate'),
               ProfitUtil.percent(widget.total.percent(included)),
             ),
-            highlight: ProfitUtil.colorOf(amount),
+            firstValueColor: ProfitUtil.colorOf(amount),
+            lastValueColor: ProfitUtil.colorOf(amount),
           );
         }
+        if (index == 1) return _cumulativeSummary(included);
         if (positions.isEmpty) {
           return RecordEmptyState(
             icon: Icons.trending_up,
             title: L10n.t('homeEmptyTitle'),
           );
         }
-        final item = positions[index - 1];
+        final item = positions[index - 2];
         return HoldingStockCard(
           stock: item.stock,
           trailing: _values(item.values, included),

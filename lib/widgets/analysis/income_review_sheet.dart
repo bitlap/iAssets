@@ -56,7 +56,7 @@ class _ReviewSheetState extends State<_ReviewSheet> {
         .toList();
     return DetailListSheet(
       title: L10n.t('incomeReviewTitle'),
-      // 日期和收入菜单行已自带上下留白，与日历上方的筛选栏一致。
+      // 日期和收益菜单行已自带上下留白，与日历上方的筛选栏一致。
       headerGap: 0,
       header: IncomeRangeFilters(
         key: const ValueKey('income-review-range'),

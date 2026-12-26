@@ -1,3 +1,6 @@
+import '../closed_profit.dart';
+import 'stock_snapshot.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -134,6 +137,25 @@ class ReliableProfitStore {
       ]) {
         if (value.containsKey(key) && value[key] is! bool) {
           throw const FormatException('Invalid intraday sample metadata');
+        }
+      }
+      if (value.containsKey('cycleProfits')) {
+        final parts = value['cycleProfits'];
+        if (value['holdingProfit'] is! num ||
+            value['closingRates'] == null ||
+            parts is! Map ||
+            parts.entries.any(
+              (e) =>
+                  e.key is! String ||
+                  (e.key as String).isEmpty ||
+                  e.value is! num ||
+                  !(e.value as num).isFinite,
+            ) ||
+            (parts.values.cast<num>().fold<double>(0, (a, b) => a + b) -
+                        (value['holdingProfit'] as num))
+                    .abs() >
+                .00001) {
+          throw const FormatException('Invalid position breakdown');
         }
       }
       if (value.containsKey('closingRates')) {
@@ -423,31 +445,66 @@ class ReliableProfitStore {
 
   static TodayProfitSeries _localSeries(
     List<ProfitSnapshot> history,
-    DateTime now,
-  ) {
+    DateTime now, [
+    StockSnapshot? stocks,
+  ]) {
     final day = localPortfolioDay(now);
     final yesterday = previousLocalPortfolioDay(now);
-    double? baseline;
-    ProfitSnapshot? latest;
+    ProfitSnapshot? prior, latest;
     final points = <ProfitSnapshot>[];
+    ClosedProfitTimeline? realized;
+    bool unavailable = false;
     for (final point in history) {
       if (!point.verifiedIntraday || point.time.isAfter(now)) continue;
       final sampleDay = localPortfolioDay(point.time);
       if (sampleDay == yesterday) {
-        baseline = point.totalProfit;
+        prior = point;
       } else if (sampleDay == day) {
-        latest = point;
-        if (!point.chartHidden) points.add(point);
+        var display = point;
+        if (prior != null &&
+            stocks != null &&
+            (point.finalClose || stocks.closed.isNotEmpty)) {
+          realized ??= ClosedProfitTimeline.since(stocks, prior.time);
+          final delta = realized.amount(point.time, false);
+          // iCloud can deliver a final-close sample before its archive.
+          if (!delta.isFinite ||
+              (point.finalClose && !realized.hasCloseBy(point.time))) {
+            unavailable = true;
+          } else if (point.finalClose || delta != 0) {
+            // Projection only. Keep the stored sample and its UTC key intact.
+            display = ProfitSnapshot(
+              time: point.time,
+              totalProfit: (point.finalClose ? 0.0 : point.totalProfit) + delta,
+              holdingProfit: point.holdingProfit,
+              holdingDividends: point.holdingDividends,
+              localDaySample: point.localDaySample,
+              regularSessionSample: point.regularSessionSample,
+              chartHidden: point.chartHidden,
+              finalClose: point.finalClose,
+            );
+          }
+        }
+        latest = display;
+        if (!point.chartHidden) points.add(display);
       }
     }
+    final baseline = unavailable
+        ? null
+        : prior?.finalClose == true
+        ? 0.0
+        : prior?.totalProfit;
     return (day: day, baseline: baseline, latest: latest, points: points);
   }
 
-  Future<TodayProfitSeries> localToday({DateTime? now}) async {
+  Future<TodayProfitSeries> localToday({
+    DateTime? now,
+    StockSnapshot? stocks,
+  }) async {
     final state = await _store.read();
     return _localSeries(
       _history(state.visible, 'intraday'),
       now ?? DateTime.now(),
+      stocks,
     );
   }
 
@@ -461,6 +518,7 @@ class ReliableProfitStore {
     double? holdingProfit,
     double? holdingDividends,
     bool finalClose = false,
+    DateTime? lastCloseAt,
     ({String day, double baseline})? reset,
     void Function(SampleWriteResult)? onResult,
     bool Function()? isCurrent,
@@ -497,12 +555,14 @@ class ReliableProfitStore {
       return series;
     }
     if (finalClose) {
-      // Closing the last position ends the holding curve without turning the
-      // removal of that position into a loss on the intraday curve.
-      amount = latest?.totalProfit ?? series.baseline ?? amount;
+      // New local samples store an empty holding. The archive supplies the
+      // realized return at read time. Older session-based clients carry forward.
+      amount = localDay ? 0 : latest?.totalProfit ?? series.baseline ?? amount;
       holdingProfit = 0;
       holdingDividends = 0;
-      if (latest?.finalClose == true && latest?.chartHidden != true) {
+      if (latest?.finalClose == true &&
+          latest?.chartHidden != true &&
+          (lastCloseAt == null || !lastCloseAt.isAfter(latest!.time))) {
         onResult?.call(SampleWriteResult.deduplicated);
         return series;
       }
@@ -533,6 +593,7 @@ class ReliableProfitStore {
         reset == null &&
         last != null &&
         !last.finalClose &&
+        (lastCloseAt == null || !lastCloseAt.isAfter(last.time)) &&
         (!now.isAfter(last.time) ||
             (last.totalProfit == amount &&
                 now.difference(last.time) < const Duration(minutes: 10)));
@@ -585,10 +646,15 @@ class ReliableProfitStore {
     String day,
     double expectedBaseline, {
     DateTime? at,
+    StockSnapshot? stocks,
   }) => StorageTransaction.guard(_store.directory, () async {
     final state = await _store.read();
     final now = at ?? DateTime.now();
-    final series = _localSeries(_history(state.visible, 'intraday'), now);
+    final series = _localSeries(
+      _history(state.visible, 'intraday'),
+      now,
+      stocks,
+    );
     if (series.day != day || series.baseline != expectedBaseline) {
       throw StateError('Trading day or baseline changed');
     }
@@ -607,7 +673,7 @@ class ReliableProfitStore {
       },
       baseRevision: state.revision,
     );
-    return _localSeries(_history(saved.visible, 'intraday'), now);
+    return _localSeries(_history(saved.visible, 'intraday'), now, stocks);
   });
 
   /// A point's identity is its original UTC time, never its chart index.
@@ -616,12 +682,13 @@ class ReliableProfitStore {
     double expectedBaseline, {
     bool localDay = false,
     DateTime? at,
+    StockSnapshot? stocks,
   }) => StorageTransaction.guard(_store.directory, () async {
     final state = await _store.read();
     final now = at ?? DateTime.now();
     final day = TradingDayUtil.tradingDayKey(now);
     final series = localDay
-        ? _localSeries(_history(state.visible, 'intraday'), now)
+        ? _localSeries(_history(state.visible, 'intraday'), now, stocks)
         : _series(state.visible, day);
     if (series.baseline != expectedBaseline ||
         !series.points.any(
@@ -636,7 +703,7 @@ class ReliableProfitStore {
       baseRevision: state.revision,
     );
     return localDay
-        ? _localSeries(_history(saved.visible, 'intraday'), now)
+        ? _localSeries(_history(saved.visible, 'intraday'), now, stocks)
         : _series(saved.visible, day);
   });
 

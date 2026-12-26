@@ -58,6 +58,9 @@ Future<List<ProfitSnapshot>> convertProfitHistory(
           : s.holdingDividends! * factor,
       finalClose: s.finalClose,
       closingRates: stored,
+      cycleProfits: s.cycleProfits?.map(
+        (key, value) => MapEntry(key, value * factor),
+      ),
       regularSessionSample: s.regularSessionSample,
       localDaySample: s.localDaySample,
       chartHidden: s.chartHidden,

@@ -1,5 +1,5 @@
-• Uppskatta tillgångarna 3 månader till 5 år framåt med din historik utan extra inmatning. Välj bland tio modeller, jämför upp till fem samtidigt och kontrollera felen mot tidigare saldon. Endast uppskattningar. Tidigare resultat garanterar inte framtida utfall.
-• Uppdatera översikten. Kontrollera att summan inväntar data och att en varning visas när kurser saknas.
+• Jämför resultatet för öppna positioner med det ackumulerade resultatet. Kontrollera dagar som fyllts i med slutkurser.
+• Kontrollera utdelningar och räntor i kalendern och årsresultatet per aktie och konto.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

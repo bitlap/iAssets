@@ -634,7 +634,7 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     },
   );
-  testWidgets('收入日历的星期标题、月首和折叠周一起跟随应用语言', (tester) async {
+  testWidgets('收益日历的星期标题、月首和折叠周一起跟随应用语言', (tester) async {
     final previous = L10n.currentLang;
     addTearDown(() => L10n.applyLanguage(previous));
     for (final (language, start) in [('zh', 1), ('en', 0), ('de', 1)]) {

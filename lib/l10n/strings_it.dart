@@ -45,7 +45,9 @@ const Map<String, String> stringsIt = {
   "incomeIncludesCurrent": "mese in corso incluso",
   "incomeHistory": "Incassi nello stesso periodo per anno",
   "incomeThrough": "Fino al {date}",
-  "incomeDetails": "Incassi",
+  "stockBreakdownMissing":
+      "Per i mesi seguenti è disponibile solo il totale del portafoglio.",
+  "incomeDetails": "Dettagli dei rendimenti",
   "incomeMonthDetails": "Incassi di {month}",
   "incomeSamePeriod": "Confronta anni",
   "incomeInterestOnly":
@@ -55,6 +57,9 @@ const Map<String, String> stringsIt = {
   "incomeMonthRecorded": "Registrati a {month}",
   "incomeReview": "Da verificare",
   "incomeAll": "Tutte le entrate",
+  "overviewIncomeNote": "La variazione giornaliera include flussi di denaro e cambi. Il risultato azionario usa i prezzi di chiusura ed esclude i dividendi.",
+  "dividendLedgerNote": "Dividendi netti nella valuta del titolo. Filtra per posizioni aperte o chiuse.",
+  "annualAll": "Tutte le entrate",
   "incomeDividends": "Reddito da dividendi",
   "incomePending": "Stime non registrate",
   "incomeReceived": "Registrato questo mese",
@@ -306,11 +311,11 @@ const Map<String, String> stringsIt = {
   "dataSourceAuthorTencent": "Tencent",
   "assetTotalAssets": "Patrimonio totale",
   "assetTodayProfit": "Guadagno/perdita di oggi",
-  "assetTodayProfitHelp": "Esclude le differenze contabili cumulative dovute alle rettifiche delle posizioni.",
+  "assetTodayProfitHelp": "Include i risultati delle chiusure ed esclude le differenze contabili dovute alle rettifiche.",
   "assetTotalCost": "Valore di mercato",
   "profitWithDividends": "Con dividendi",
   "profitWithoutDividends": "Senza dividendi",
-  "holdingProfitScope": "Contano solo i dividendi netti ricevuti nel periodo di possesso attuale. La scelta si applica a tutti i periodi del grafico tranne oggi.",
+  "holdingProfitScope": "Il cumulato somma posizioni aperte e chiuse. L’opzione aggiunge i dividendi netti incassati su entrambe. Oggi e i dati precedenti non cambiano.",
   "assetTotalProfit": "Profitti/perdite delle posizioni",
   "assetTotalDividends": "Dividendi",
   "assetExchangeRate": "Tasso di cambio",
@@ -971,10 +976,27 @@ const Map<String, String> stringsIt = {
   "positionPerformanceHint":
       "Il risultato della posizione usa il costo corretto.",
 
-  // 收入日历与股票分析。
+  // 收益日历与股票分析。
   "dashboardHeat": "Mappa delle posizioni",
+  "profitCumulative": "Risultato cumulato",
+  "incomeStock": "Risultato azionario",
+  "annualTotal": "Reddito annuo",
+  "annualStockNote": "Differenza del risultato cumulato fra chiusure mensili, incluse le posizioni chiuse ed esclusi i dividendi. Per il mese in corso vale l’ultima chiusura giornaliera. Servono entrambe le chiusure, ciascuna al cambio registrato.",
+  "closedDividends": "Dividendi delle posizioni chiuse",
+  "cumulativeDividends": "Dividendi cumulati",
+  "closedCumulative": "Risultato delle posizioni chiuse",
+  "profitIncomplete": "Mancano costi o tassi di cambio. Totale incompleto.",
+  "backfillTitle": "Completa profitti e perdite",
+  "backfillYear": "1 anno",
+  "backfillStart": "Avvia",
+  "backfillHint": "Solo i giorni mancanti vengono calcolati ai prezzi di chiusura. I giorni con dati incompleti vengono saltati. Puoi chiudere questa finestra.",
+  "backfillResult":
+      "Giorni aggiunti: {added} · Saltati: {skipped} · Errori: {failed}",
+  "backfillUnavailable":
+      "Sincronizzazione in sospeso o posizioni modificate. Riprova più tardi.",
+  "todayProfitRateHelp": "La variazione di profitti e perdite è calcolata in USD e convertita nella valuta di visualizzazione all’ultimo tasso disponibile.",
   "dailyComparisonTimeHelp": "Si usa la data locale del dispositivo, che cambia a mezzanotte. L’ultimo campione completo di ieri è il riferimento. La variazione appare quando è disponibile un campione completo di ieri.",
-  "dashboardDailyHelp": "Include entrate, uscite e variazioni dei tassi di cambio. Il grafico del patrimonio totale conserva l’ultima valutazione completa di ogni giorno.",
+  "dashboardDailyHelp": "Il grafico conserva l’ultima valutazione completa del patrimonio di ogni giorno.\n\nLa variazione di oggi include entrate, uscite ed effetto del cambio. Quest’ultimo è la differenza tra i saldi di ieri convertiti ai tassi di oggi e a quelli di ieri.",
   "dashboardDaily": "Variazione giornaliera",
   "dashboardDailyPercent": "Variazione %",
   "dashboardDailyFx": "Effetto del cambio",
@@ -1085,7 +1107,7 @@ const Map<String, String> stringsIt = {
   "analysisNoEvents": "Nessun evento in questa data",
   "analysisNoStocksHint":
       "Aggiungi un titolo nella scheda Azioni per visualizzarne l'analisi.",
-  "analysisMonthly": "Entrate mensili",
+  "analysisMonthly": "Rendimenti mensili",
   "analysisContribution": "Contributo ai dividendi",
   "analysisCurrentRates": "Le valute estere utilizzano i tassi correnti disponibili, non i tassi storici relativi alla data di ricevimento.",
   "analysisConcentration": "Concentrazione delle partecipazioni",

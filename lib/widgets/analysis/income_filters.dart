@@ -13,11 +13,13 @@ import '../common/app_ui.dart';
 enum IncomeSource {
   all('incomeAll'),
   dividend('incomeDividends'),
-  interest('incomeTermInterest');
+  interest('incomeTermInterest'),
+  stock('incomeStock');
 
   const IncomeSource(this.key);
   final String key;
   String get label => L10n.t(key);
+  String get annualLabel => this == all ? L10n.t('annualAll') : label;
 }
 
 extension IncomeRangeLabel on IncomeRange {
@@ -43,7 +45,7 @@ Widget _incomeSourceMenu({
   constraints: const BoxConstraints(minWidth: 112, maxWidth: 400),
   onSelected: onSelected,
   itemBuilder: (_) => [
-    for (final e in IncomeSource.values)
+    for (final e in IncomeSource.values.where((s) => s != IncomeSource.stock))
       PopupMenuItem(
         value: e,
         padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -168,7 +170,7 @@ class IncomeRangeFilters extends StatelessWidget {
   }
 }
 
-/// 年度统计。时间和收入类型等宽并排，长译文或大字放不下时整行排列。
+/// 年度统计。时间和收益类型等宽并排，长译文或大字放不下时整行排列。
 class IncomeFilters extends StatelessWidget {
   final Widget timeField;
   final String timeLabel;
@@ -197,7 +199,7 @@ class IncomeFilters extends StatelessWidget {
         value: source,
         items: [
           for (final item in IncomeSource.values)
-            DropdownMenuItem(value: item, child: Text(item.label)),
+            DropdownMenuItem(value: item, child: Text(item.annualLabel)),
         ],
         onChanged: (value) {
           if (value != null) onSourceChanged(value);
@@ -210,7 +212,7 @@ class IncomeFilters extends StatelessWidget {
         const gap = AppLayout.sectionGap;
         final width =
             (box.maxWidth - gap * (fields.length - 1)) / fields.length;
-        final labels = [timeLabel, source.label, ?scope?.label];
+        final labels = [timeLabel, source.annualLabel, ?scope?.label];
         final style = Theme.of(context).textTheme.bodyMedium!
             .merge(TextStyles.body13);
         // 为下拉箭头及输入框左右内边距预留空间。

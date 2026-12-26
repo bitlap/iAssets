@@ -91,6 +91,15 @@ class IncomeComparison {
     return value;
   }
 
+  double stockChange = 0;
+  bool hasStock = false;
+  void addStock(DateTime date, double amount) {
+    final value = _include(date, amount, stats.currency);
+    if (value == null) return;
+    hasStock = true;
+    stockChange += date.year == stats.year ? value : -value;
+  }
+
   void addInterest(
     DateTime date,
     double amount,

@@ -13,7 +13,7 @@ import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/profit_chart.dart';
 
-import 'support/core_fixtures.dart' show waitForTestCondition;
+import 'support/core_fixtures.dart' show waitForTestCondition, drainTestStorage;
 
 class _ChartDemo extends DemoPortfolio {
   _ChartDemo() : super(DateTime(2026, 12, 22, 12), seed: 1);
@@ -56,6 +56,50 @@ void main() {
         );
   });
 
+  for (final width in [360.0, 1024.0]) {
+    testWidgets('补算入口覆盖日线，保留今天专用操作，默认一年 width=$width', (tester) async {
+      L10n.applyLanguage('zh');
+      tester.view.physicalSize = Size(width, 820);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: ProfitChartWidget(
+              wide: width > 600,
+              totalProfit: 1,
+              targetCurrency: 'USD',
+              onResetToday: () => fail('unexpected reset'),
+            ),
+          ),
+        ),
+      );
+      await drainTestStorage(tester);
+      await tester.tap(find.byIcon(Icons.expand_more));
+      await tester.pumpAndSettle();
+      await drainTestStorage(tester);
+      await tester.tap(find.text(L10n.t('marketAll')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('profit-corrections')));
+      await tester.pumpAndSettle();
+      expect(find.text(L10n.t('profitResetToday')), findsNothing);
+      expect(find.text(L10n.t('profitRemovePoint')), findsNothing);
+      await tester.tap(find.text(L10n.t('backfillTitle')));
+      await tester.pumpAndSettle();
+      expect(find.text(L10n.t('backfillStart')), findsOneWidget);
+      Color? label(String text) =>
+          tester.widget<Text>(find.text(text).last).style?.color;
+      expect(label('1年'), AppColors.onAccent);
+      await tester.tap(find.byKey(const ValueKey('backfill-halfYear')));
+      await tester.pumpAndSettle();
+      expect(label(AssetConfig.monthDuration(6)), AppColors.onAccent);
+      expect(label('1年'), isNot(AppColors.onAccent));
+      expect(tester.takeException(), isNull);
+      tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+      await tester.pumpAndSettle();
+    });
+  }
   for (final wide in [false, true]) {
     testWidgets('含息切换只更新收盘日线，实时采样不进入长周期 wide=$wide', (tester) async {
       final demo = _ChartDemo();

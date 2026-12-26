@@ -1,5 +1,5 @@
-• Anggar aset bagi 3 bulan hingga 5 tahun berdasarkan sejarah tanpa input tambahan. Pilih daripada sepuluh model, bandingkan sehingga lima serentak dan semak ralat berdasarkan baki terdahulu. Anggaran sahaja. Prestasi lalu tidak menjamin hasil masa hadapan.
-• Muat semula ringkasan. Pastikan jumlah menunggu data aset dan amaran muncul jika harga tiada.
+• Bandingkan untung rugi kedudukan terbuka dengan untung rugi terkumpul. Semak hari yang dilengkapkan dengan harga penutup.
+• Semak dividen dan faedah dalam kalendar serta hasil tahunan mengikut saham dan akaun.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

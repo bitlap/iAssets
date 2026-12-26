@@ -7,7 +7,7 @@ import '../../utils/dividend_analysis.dart';
 import '../common/app_colors.dart';
 import '../common/detail_panel.dart';
 
-/// 详情与收入日历按数据源字段提示。持仓、税率等本地估算条件不参与此判断。
+/// 详情与收益日历按数据源字段提示。持仓、税率等本地估算条件不参与此判断。
 extension DividendAnnouncementFields on DividendAnnouncement {
   List<Widget> get scheduleRows => [
     _dateRow('analysisExDate', exDate, 'analysisNoExDate'),

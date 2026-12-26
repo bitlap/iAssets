@@ -1,3 +1,5 @@
+import 'analysis_amount.dart';
+
 import 'package:intl/intl.dart' show DateFormat, NumberFormat;
 import 'package:material_ui/material_ui.dart';
 
@@ -57,9 +59,7 @@ class _AnnualDividendCardState extends State<AnnualDividendCard> {
   Widget build(BuildContext context) {
     final item = widget.contribution;
     final change = item.changePercent;
-    final yoy = change == null
-        ? '—'
-        : '${change > 0 ? '+' : ''}${CurrencyUtil.formatDecimal(change)}%';
+    final yoy = change == null ? '—' : signedPercent(change);
     final share = percent(item.share);
     final radius = BorderRadius.circular(AppLayout.cardRadius);
     final accounts = dividendReceiptAccounts(

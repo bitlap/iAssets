@@ -21,11 +21,19 @@ typedef HistoricalCloses = ({
 });
 
 class HistoricalStockCloses {
-  HistoricalStockCloses(this.client, {this.deadline});
+  HistoricalStockCloses(
+    this.client, {
+    this.deadline,
+    this.spacing = Duration.zero,
+    Map<String, DateTime>? cooldowns,
+  }) : cooldowns = {...?cooldowns};
+
+  final Duration spacing;
+  final Map<String, DateTime> cooldowns;
+  final _next = <String, DateTime>{};
 
   final http.Client client;
   final DateTime? deadline;
-  final Set<String> _rateLimitedHosts = {};
 
   static String? exchangeZone(StockModel stock) {
     if (stock.isCustom) return null;
@@ -90,7 +98,18 @@ class HistoricalStockCloses {
   }
 
   Future<dynamic> _get(Uri url) async {
-    if (_rateLimitedHosts.contains(url.host)) return null;
+    final now = DateTime.now();
+    if (cooldowns[url.host]?.isAfter(now) ?? false) return null;
+    if (spacing > Duration.zero) {
+      final next = _next[url.host];
+      final slot = next != null && next.isAfter(now) ? next : now;
+      if (deadline != null && !slot.isBefore(deadline!)) return null;
+      _next[url.host] = slot.add(spacing);
+      if (slot.isAfter(now)) {
+        await Future<void>.delayed(slot.difference(now));
+        if (cooldowns[url.host]?.isAfter(DateTime.now()) ?? false) return null;
+      }
+    }
     const limit = Duration(seconds: AppConfig.httpTimeoutSec);
     final remaining = deadline?.difference(DateTime.now()) ?? limit;
     if (remaining <= Duration.zero) return null;
@@ -98,7 +117,12 @@ class HistoricalStockCloses {
       final reply = await client
           .get(url, headers: {'User-Agent': 'Mozilla/5.0'})
           .timeout(remaining < limit ? remaining : limit);
-      if (reply.statusCode == 429) _rateLimitedHosts.add(url.host);
+      if (reply.statusCode == 429) {
+        final seconds = int.tryParse(reply.headers['retry-after'] ?? '') ?? 900;
+        cooldowns[url.host] = DateTime.now().toUtc().add(
+          Duration(seconds: seconds.clamp(900, 86400)),
+        );
+      }
       if (reply.statusCode != 200) return null;
       return jsonDecode(reply.body);
     } on Exception {
@@ -229,6 +253,10 @@ class HistoricalStockCloses {
     return null;
   }
 
+  // Fetch a range per security, never a request per day.
+  static int _limit(DateTime from, DateTime now) =>
+      (now.difference(from).inDays + 2).clamp(45, 380);
+
   Future<Map<String, HistoricalClose>> _eastMoney(
     StockModel stock,
     DateTime from,
@@ -247,7 +275,7 @@ class HistoricalStockCloses {
         'fqt': '0',
         'fields1': 'f1,f2,f3',
         'fields2': 'f51,f52,f53,f54,f55,f56',
-        'lmt': '45',
+        'lmt': _limit(from, now).toString(),
         'beg': closeCalendarDay(from).replaceAll('-', ''),
         'end': closeCalendarDay(now).replaceAll('-', ''),
       }),
@@ -274,7 +302,7 @@ class HistoricalStockCloses {
     final payload = await _get(
       Uri.https('web.ifzq.gtimg.cn', '/appstock/app/fqkline/get', {
         'param':
-            '$symbol,day,${closeCalendarDay(from)},${closeCalendarDay(now)},45,',
+            '$symbol,day,${closeCalendarDay(from)},${closeCalendarDay(now)},${_limit(from, now)},',
       }),
     );
     final data = payload is Map ? payload['data'] : null;

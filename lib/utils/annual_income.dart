@@ -24,7 +24,7 @@ ConvertedTotal convertedTotal(
   return total;
 }
 
-/// 只接收实际到账。同比按自然日截断，2 月 29 日在非闰年截至 2 月 28 日。
+/// 现金按实际到账，股票按相邻完整月末的累计盈亏差额。同比按自然日截断，2 月 29 日在非闰年截至 2 月 28 日。
 class AnnualIncome {
   final int year;
   final DateTime today;
@@ -32,11 +32,15 @@ class AnnualIncome {
   final monthly = List.filled(12, _zero);
   final dividendsByMonth = List.filled(12, _zero);
   final interestByMonth = List.filled(12, _zero);
+  final stockByMonth = List.filled(12, _zero);
+  ConvertedTotal stock = _zero;
+  final bool stockOnly;
   final history = <int, ConvertedTotal>{};
   ConvertedTotal interest = _zero;
   ConvertedTotal dividends = _zero;
 
   AnnualIncome({
+    this.stockOnly = false,
     required this.year,
     required this.today,
     required this.currency,
@@ -46,7 +50,9 @@ class AnnualIncome {
   int get months => current ? today.month : 12;
   ConvertedTotal get total => history[year] ?? _zero;
   ConvertedTotal get average => (
-    amount: total.amount / months,
+    amount:
+        total.amount /
+        (stockOnly && stock.counted > 0 ? stock.counted : months),
     missing: total.missing,
     counted: total.counted,
   );
@@ -69,6 +75,30 @@ class AnnualIncome {
       (!current ||
           date.month < today.month ||
           (date.month == today.month && date.day <= today.day));
+
+  void markIncomplete() {
+    history[year] = total.add(null);
+  }
+
+  void markStockMissing(DateTime date) {
+    if (!inRange(date)) return;
+    history[date.year] = (history[date.year] ?? _zero).add(null);
+    if (date.year != year) return;
+    final i = date.month - 1;
+    stock = stock.add(null);
+    stockByMonth[i] = stockByMonth[i].add(null);
+    monthly[i] = monthly[i].add(null);
+  }
+
+  void addStock(DateTime date, double amount) {
+    if (!amount.isFinite || !inRange(date)) return;
+    history[date.year] = (history[date.year] ?? _zero).add(amount);
+    if (date.year != year) return;
+    final index = date.month - 1;
+    stock = stock.add(amount);
+    stockByMonth[index] = stockByMonth[index].add(amount);
+    monthly[index] = monthly[index].add(amount);
+  }
 
   void add(
     DateTime date,

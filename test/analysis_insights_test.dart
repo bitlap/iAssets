@@ -70,7 +70,7 @@ void main() {
   );
   testWidgets('跨账户同股汇总，点击权重和从股息记录跳转时定位到对应持仓', (t) async {
     L10n.applyLanguage('zh');
-    // 同时检查收入日历底部按证券去重的数据源状态。
+    // 同时检查收益日历底部按证券去重的数据源状态。
     t.view.devicePixelRatio = 1;
     t.view.physicalSize = const Size(500, 1800);
     addTearDown(t.view.reset);
@@ -642,7 +642,7 @@ void main() {
         await tab('analysisAnnual');
         await tap(key('annual-filters'));
         final chart = find.byType(MonthlyAmountChart);
-        final history = find.text(L10n.t('incomeHistory'));
+        final history = find.text(L10n.t('incomeSamePeriod'));
         if (width >= 840) {
           expect(tester.widget<MonthlyAmountChart>(chart).plotHeight, 160);
           void checkHistory() {
@@ -867,7 +867,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text(L10n.t('incomeDrivers')), findsNothing);
         if (width >= 840) {
-          expect(tester.getCenter(history).dx, lessThan(width / 2));
+          expect(history, findsNothing);
           expect(
             tester.getCenter(find.byType(AnnualDividendCard).first).dx,
             greaterThan(width / 2),
@@ -875,7 +875,7 @@ void main() {
           expect(find.text('AAA company'), findsOneWidget);
           await tap(key('monthly-bar-1'));
           expect(find.text('AAA company'), findsNothing);
-          expect(history, findsOneWidget);
+          expect(history, findsNothing);
           expect(find.text(L10n.t('profitNoData')), findsOneWidget);
         }
         expect(tester.takeException(), isNull);

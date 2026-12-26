@@ -190,6 +190,16 @@ void main() {
       },
     );
     expect(requests, unorderedEquals(['ABC', 'DEF']));
+    for (final p in points) {
+      final restored = ProfitSnapshot.fromJson(
+        jsonDecode(jsonEncode(p.toJson())),
+      );
+      expect(restored.cycleProfits, p.cycleProfits);
+      expect(
+        restored.cycleProfits!.values.reduce((a, b) => a + b),
+        closeTo(p.holdingProfit!, 1e-6),
+      );
+    }
     expect(points.map((x) => x.holdingProfit), [42.5, 22.5]);
     expect(points.map((x) => x.holdingDividends), [1, 11]);
     expect(points.every((x) => x.closeBackfilled), isTrue);

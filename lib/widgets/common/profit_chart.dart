@@ -1,3 +1,7 @@
+import '../../services/closed_profit.dart';
+import '../../utils/trading_day_util.dart';
+import '../../services/serde/stock_snapshot.dart';
+import 'profit_backfill_sheet.dart';
 import 'chart_period.dart';
 import 'app_popup_menu.dart';
 
@@ -30,6 +34,7 @@ const _plotInsets = EdgeInsets.fromLTRB(44, 0, 8, 20);
 
 class ProfitChartWidget extends StatefulWidget {
   final bool wide;
+  final StockSnapshot? ledger;
 
   final TodayProfitSeries? todaySeries;
   final VoidCallback? onResetToday;
@@ -41,6 +46,7 @@ class ProfitChartWidget extends StatefulWidget {
   const ProfitChartWidget({
     super.key,
     this.wide = false,
+    this.ledger,
     this.todaySeries,
     this.onResetToday,
     this.onRemovePoint,
@@ -57,6 +63,8 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
     with WidgetsBindingObserver {
   late final _demo = DemoScope.read(context);
   bool _isExpanded = false;
+  bool _cumulative = false;
+  bool _incomplete = false;
   ChartPeriod _selectedRange = ChartPeriod.today;
   int? _selectedIndex;
   Timer? _selectionHintTimer;
@@ -120,7 +128,8 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
   void didUpdateWidget(covariant ProfitChartWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (_selectedRange != ChartPeriod.today &&
-        (widget.includeDividends != oldWidget.includeDividends)) {
+        (widget.includeDividends != oldWidget.includeDividends ||
+            widget.ledger != oldWidget.ledger)) {
       _selectedIndex = null;
       _applyRange();
     }
@@ -220,21 +229,48 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
   }
 
   void _applyRange() {
+    _incomplete = false;
     if (_selectedRange == ChartPeriod.today) {
       // The chart and stock card share yesterday's final local valuation.
       _snapshots = List.of(_intradaySnapshots);
     } else {
       final now = _demo?.now ?? DateTime.now();
       final since = _selectedRange.start(now);
+      final closed = _cumulative && widget.ledger != null
+          ? ClosedProfitTimeline(widget.ledger!, widget.targetCurrency)
+          : null;
+      double value(ProfitSnapshot point) {
+        final result =
+            closed?.dailyValue(point, widget.includeDividends) ??
+            point.holdingAmount(widget.includeDividends);
+        if (!result.isFinite) _incomplete = true;
+        return result;
+      }
+
       _snapshots = [
         for (final point in _dailySnapshots)
           if (since == null || !point.time.isBefore(since))
             ProfitSnapshot(
               time: point.time,
-              totalProfit: point.holdingAmount(widget.includeDividends),
+              totalProfit: value(point),
               closingRates: point.closingRates,
             ),
       ];
+      if (closed != null) {
+        final occupied = _snapshots
+            .map((p) => TradingDayUtil.tradingDayKey(p.time))
+            .toSet();
+        for (final at in closed.flatBoundaries(
+          since,
+          now,
+          widget.includeDividends,
+        )) {
+          if (!occupied.add(TradingDayUtil.tradingDayKey(at))) continue;
+          final extra = closed.amount(at, widget.includeDividends);
+          if (!extra.isFinite) _incomplete = true;
+          _snapshots.add(ProfitSnapshot(time: at, totalProfit: extra));
+        }
+      }
     }
     _snapshots.sort((a, b) => a.time.compareTo(b.time));
   }
@@ -281,18 +317,10 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
           ),
           if (_snapshots.any((s) => !s.totalProfit.isFinite) &&
               _snapshots.any((s) => s.totalProfit.isFinite))
-            const TrendEmpty(missingRates: true),
-          if (_snapshots.any(
-            (point) => point.closeBackfilled && point.totalProfit.isFinite,
-          ))
-            Padding(
-              padding: const EdgeInsets.only(top: 6),
-              child: Text(
-                L10n.t('profitCloseBackfilled'),
-                textAlign: TextAlign.center,
-                style: TextStyles.caption,
-              ),
-            ),
+            if (_incomplete)
+              Text(L10n.t('profitIncomplete'), style: TextStyles.caption)
+            else
+              const TrendEmpty(missingRates: true),
           const SizedBox(height: TrendLayout.periodGap),
           ChartPeriodSelector(
             includeToday: true,
@@ -309,6 +337,56 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
         const SizedBox(height: TrendLayout.toggleGap),
         _buildFooter(),
       ],
+    );
+  }
+
+  Widget _modePicker() {
+    final labels = [StockConfig.assetTotalProfit, L10n.t('profitCumulative')];
+    final style = TextStyles.caption.copyWith(color: AppColors.accent);
+    return AppPopupMenuButton<bool>(
+      key: const ValueKey('profit-mode'),
+      tooltip: StockConfig.profitChartTitle,
+      constraints: appTextMenuConstraints(
+        context,
+        labels,
+        TextStyles.bodyRegular,
+      ),
+      itemBuilder: (_) => [
+        for (final mode in [false, true])
+          PopupMenuItem(
+            value: mode,
+            child: Text(
+              labels[mode ? 1 : 0],
+              style: TextStyles.bodyRegular.copyWith(
+                color: mode == _cumulative
+                    ? AppColors.accent
+                    : AppColors.textPrimary,
+              ),
+            ),
+          ),
+      ],
+      onSelected: (mode) => setState(() {
+        _cumulative = mode;
+        _selectedIndex = null;
+        _applyRange();
+      }),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 28),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: Text(
+                labels[_cumulative ? 1 : 0],
+                style: style,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            Icon(Icons.arrow_drop_down, color: AppColors.accent, size: 18),
+          ],
+        ),
+      ),
     );
   }
 
@@ -406,48 +484,79 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
         ),
       ),
     );
-    if (!hasCorrections) {
-      return Stack(
-        children: [
-          toggle,
-          PositionedDirectional(start: 0, child: help),
-        ],
-      );
-    }
     final style = DefaultTextStyle.of(context).style
         .merge(TextStyles.bodyRegular);
     final labels = [
-      if (widget.onRemovePoint != null && _snapshots.isNotEmpty)
+      if (_demo == null) L10n.t('backfillTitle'),
+      if (hasCorrections &&
+          widget.onRemovePoint != null &&
+          _snapshots.isNotEmpty)
         L10n.t('profitRemovePoint'),
-      if (widget.onResetToday != null) L10n.t('profitResetToday'),
+      if (hasCorrections && widget.onResetToday != null)
+        L10n.t('profitResetToday'),
     ];
-    return Row(
+    return Stack(
       children: [
-        help,
-        Expanded(child: toggle),
-        SizedBox(
-          width: 48,
-          height: 28,
-          child: AppPopupMenuButton<VoidCallback>(
-            key: const ValueKey('profit-corrections'),
-            tooltip:
-                '${StockConfig.profitChartTitle} · ${L10n.t('opMoreActions')}',
-            menuPadding: const EdgeInsets.symmetric(vertical: 4),
-            constraints: appTextMenuConstraints(context, labels, style),
-            onOpened: () {
-              if (_selectionHintTimer != null) setState(_clearSelectionHint);
-            },
-            onSelected: (action) => action(),
-            itemBuilder: (_) => _correctionItems(style),
-            child: Center(
-              child: Icon(
-                Icons.more_horiz,
-                size: 22,
-                color: AppColors.textSecondary,
+        toggle,
+        PositionedDirectional(start: 0, child: help),
+        if (_selectedRange != ChartPeriod.today)
+          PositionedDirectional(
+            start: 44,
+            end: 44,
+            top: 0,
+            bottom: 0,
+            child: Row(
+              children: [
+                Expanded(
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: _modePicker(),
+                  ),
+                ),
+                const SizedBox(width: 36),
+                Expanded(
+                  child: IgnorePointer(
+                    child: Text(
+                      _snapshots.any(
+                            (s) => s.closeBackfilled && s.totalProfit.isFinite,
+                          )
+                          ? L10n.t('profitCloseBackfilled')
+                          : '',
+                      textAlign: TextAlign.end,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyles.caption,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        if (labels.isNotEmpty)
+          PositionedDirectional(
+            end: 0,
+            width: 48,
+            height: 28,
+            child: AppPopupMenuButton<VoidCallback>(
+              key: const ValueKey('profit-corrections'),
+              tooltip:
+                  '${StockConfig.profitChartTitle} · ${L10n.t('opMoreActions')}',
+              menuPadding: const EdgeInsets.symmetric(vertical: 4),
+              constraints: appTextMenuConstraints(context, labels, style),
+              onOpened: () {
+                if (_selectionHintTimer != null) setState(_clearSelectionHint);
+              },
+              onSelected: (action) => action(),
+              itemBuilder: (_) => _correctionItems(style),
+              child: Center(
+                child: Icon(
+                  Icons.more_horiz,
+                  size: 22,
+                  color: AppColors.textSecondary,
+                ),
               ),
             ),
           ),
-        ),
       ],
     );
   }
@@ -456,8 +565,9 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
     // Capture the selected USD sample when the menu opens. A refresh can
     // change the selected index while the menu is still visible.
     final point = _selectedPoint;
-    final remove = widget.onRemovePoint;
-    final reset = widget.onResetToday;
+    final today = _selectedRange == ChartPeriod.today;
+    final remove = today ? widget.onRemovePoint : null;
+    final reset = today ? widget.onResetToday : null;
     final series = widget.todaySeries;
     bool stillCurrent() =>
         mounted &&
@@ -480,6 +590,10 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
       ),
     );
     return [
+      if (_demo == null)
+        item(L10n.t('backfillTitle'), style, () {
+          if (mounted) showProfitBackfillSheet(context);
+        }),
       if (remove != null && _snapshots.isNotEmpty)
         item(
           L10n.t('profitRemovePoint'),
@@ -562,7 +676,9 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
       if (today ? _intradayLoading : _dailyLoading) {
         return SizedBox(height: chartHeight);
       }
-      final hint = (today ? _intradayFailed : _dailyFailed)
+      final hint = _incomplete
+          ? Text(L10n.t('profitIncomplete'), style: TextStyles.caption)
+          : (today ? _intradayFailed : _dailyFailed)
           ? _unavailable()
           : TrendEmpty(intraday: today, missingRates: _snapshots.isNotEmpty);
       // Keep period controls stationary when another range has a plot.
