@@ -1,23 +1,19 @@
 iAssets: Varojen seuranta
 
-Varallisuusennuste · Pro
-Arvioi varallisuutesi 3 kuukaudesta 5 vuoteen historian avulla ilman lisätietoja. Valitse kymmenestä mallista, vertaa enintään viittä kerrallaan ja tarkista virheet aiemmista saldoista. Vain arvioita. Aiemmat tulokset eivät takaa tulevia tuloksia.
-
-Paljonko osinkoja ja korkoja on odotettavissa tässä kuussa? Näet osakkeet, rahastot, käteisen ja talletukset valitsemassasi valuutassa.
-
-Näet päivän varojen kokonaisarvon napauttamalla yleiskuvan käyrää tai vetämällä sitä pitkin. Valuutan vaihto käyttää kullekin päivälle tallennettuja kursseja.
+Osakkeet, rahastot, kryptovarat ja talletukset yhdessä valuutassa. Vertaa tilejä ja seuraa osinkoja ja korkoja. Kryptovarat näkyvät Prossa vain lukutilassa.
 
 Osakkeet, rahastot ja ETF:t
 • Hae osakkeita, rahastoja ja ETF:iä eri markkinoilta. Kirjaa ostot ja myynnit, tarkastele voittoja ja tappioita erillään netto-osingoista ja seuraa osakkeiden jakamisia ja yhdistämisiä. Kaupat ja osingot näkyvät historiassa myös myynnin jälkeen. Kirjaa sama osake eri tileille ja vertaa kuluja ja osinkoja tileittäin.
 
-Tulokalenteri
-• Vertaa odotettuja osinkoja ja määräaikaistalletusten korkoja itse kirjaamiisi maksuihin. Katso kuukausikeskiarvo ja vertaa samaa jaksoa eri vuosina. Vuositilastot näyttävät kunkin osakkeen osuuden tuloista, muutokset edellisvuoteen ja tilikohtaiset summat; osinkohistoria näyttää yksittäiset maksut. Tarkastele kuukausituloja ja vertaa edelliseen kuukauteen ja vuoteen.
+Varat eri valuutoissa
+• Ryhmittele käteinen, talletukset ja sijoitukset omiin luokkiin. Aseta eräpäivämuistutuksia ja arvioi valuuttakurssien muutosten vaikutusta kokonaisarvoon. Kirjaa saldon lisäykset ja vähennykset sekä siirrot saman valuutan varallisuustilien välillä. Tarkista ne muutoshistoriasta.
+Näet päivän varojen kokonaisarvon napauttamalla yleiskuvan käyrää tai vetämällä sitä pitkin. Valuutan vaihto käyttää kullekin päivälle tallennettuja kursseja.
 
 Kryptovarat · Pro
 • Tarkastele Binancen spot-, futuuri- ja johtavan kaupankävijän varoja vain luku -oikeuksin toimivan API-yhteyden kautta.
 
-Varat eri valuutoissa
-• Ryhmittele käteinen, talletukset ja sijoitukset omiin luokkiin. Aseta eräpäivämuistutuksia ja arvioi valuuttakurssien muutosten vaikutusta kokonaisarvoon. Kirjaa saldon lisäykset ja vähennykset sekä siirrot saman valuutan varallisuustilien välillä. Tarkista ne muutoshistoriasta.
+Tulokalenteri
+• Vertaa odotettuja osinkoja ja määräaikaistalletusten korkoja itse kirjaamiisi maksuihin. Katso kuukausikeskiarvo ja vertaa samaa jaksoa eri vuosina. Vuositilastot näyttävät kunkin osakkeen osuuden tuloista, muutokset edellisvuoteen ja tilikohtaiset summat; osinkohistoria näyttää yksittäiset maksut. Tarkastele kuukausituloja ja vertaa edelliseen kuukauteen ja vuoteen.
 
 Tietosuoja ja turvallisuus
 • Rekisteröitymistä ei tarvita. Kun järjestelmän iCloud-avainnippu on käytössä, tunnistetiedot voivat synkronoitua samaa Apple-tiliä käyttävien laitteiden välillä. Niitä ei lähetetä kehittäjän palvelimille eikä sisällytetä JSON-vienteihin. Lukitse sovellus Face ID / Touch ID -tunnistuksella ja piilota summat yhdellä napautuksella.
@@ -25,6 +21,11 @@ Tietosuoja ja turvallisuus
 
 iPhone ja iPad
 • Katso omaisuuden yhteenveto Koti-valikon ja lukitusnäytön widgeteistä. Voit käyttää myös tummaa tilaa.
+
+Varallisuusennuste · Pro
+Arvioi varallisuutesi 3 kuukaudesta 5 vuoteen historian avulla ilman lisätietoja. Valitse kymmenestä mallista, vertaa enintään viittä kerrallaan ja tarkista virheet aiemmista saldoista. Vain arvioita. Aiemmat tulokset eivät takaa tulevia tuloksia.
+
+iAssets Pro
 • Käytä perustoimintoja ilmaiseksi tai avaa Pro tilauksella tai kertamaksulla pysyvään käyttöön. Pro-versiossa voit kirjata rajattomasti osakkeita ja muita varoja, lisätä omia osakkeita sekä tuoda ja viedä tietoja. Kelpoiset tilit voivat kokeilla kuukausitilausta ilmaiseksi 1 kuukauden. Sen jälkeen tilaus uusiutuu automaattisesti paikalliseen kuukausihintaan. Apple määrittää kelpoisuuden.
 
 Sovellus ei toteuta toimeksiantoja eikä anna sijoitusneuvoja. Kurssit, valuuttakurssit ja tiedot yhtiötapahtumista voivat viivästyä tai puuttua.

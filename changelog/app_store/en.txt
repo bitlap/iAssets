@@ -1,33 +1,31 @@
 iAssets: Stocks & Funds
 
-Asset forecast · Pro
-Estimate total assets 3 months to 5 years ahead using your existing history. No extra input needed. Choose from ten models, compare up to five and backtest against actual balances. Estimates only. Past performance does not predict future results.
+What are your stocks, funds, crypto and deposits worth today? See your balances across accounts in one currency. Drag along the chart to revisit a balance at the exchange rate saved for that day.
 
-What’s your portfolio worth today? How much income do you expect this month?
+Stocks and funds across accounts
+• Track costs, gains and after-tax dividends separately for each account. Find stocks, ETFs and funds across markets including the US, Hong Kong and mainland China. Check dividend and split notices, and revisit trades after closing a position.
 
-Tap or drag along the overview chart to see total asset values by date. Switch currencies using the rates saved with each snapshot.
+Deposits and maturity reminders
+• Track savings and term deposits, estimate interest and group assets by category. See how exchange rates affect your total, set maturity reminders and record balance changes or transfers between accounts in the same currency.
 
-See stocks, funds, crypto, cash and deposits in your preferred currency. Open the earnings calendar to see which dividends and interest payments are due and which you’ve received.
+Read-only crypto tracking · Pro
+• View Binance spot, futures and lead trader assets via read-only API access. No trading or transfer permissions are needed. Credentials can sync through iCloud Keychain on the same Apple Account. They are never sent to our servers or included in JSON backups.
 
-Stocks and funds
-• Find stocks, ETFs and funds across markets, including the US, Hong Kong and mainland China. Record trades and costs, track gains and losses separately from after-tax dividends, and check for dividends, splits and reverse splits. Your history stays available after you close a position. Track the same stock in different accounts and compare costs and dividends by account.
+See what’s due this month
+• Check upcoming dividends and interest in the earnings calendar, then record what you received. The annual summary separates stock gains and losses from dividends and interest. Expand a stock to see results and trade counts by account and compare with last year.
 
-Earnings calendar
-• See dividends and interest on term deposits together. Check expected payments by date and record what you actually receive. See your monthly average and compare the same period across years. Annual statistics show income shares, year-over-year changes and account totals for each stock; dividend records show individual receipts. Review monthly income with month-over-month and year-over-year comparisons.
-
-Crypto with Pro
-• View Binance spot, futures and lead trader assets through read-only API access. No trading or transfer permissions are needed. With system iCloud Keychain enabled, credentials can sync across devices using the same Apple Account. They are not sent to developer servers or included in JSON exports.
-
-Multiple currencies
-• Organize cash, deposits and investments into your own categories. Estimate interest and set maturity reminders. See your assets by category or currency and explore how a change in exchange rates could affect your total. Record balance increases and decreases, and transfers between asset accounts in the same currency. Review them in change history.
-
-Privacy and security
+Privacy and sync
 • No sign-up required. Keep records on your device, lock the app with Face ID or Touch ID and hide amounts with a tap.
-• Optionally sync stocks, P&L history, manually entered assets and settings with iCloud. With Pro, you can export and import backups.
+• Optionally sync holdings, P&L history, manual entries and settings with iCloud.
 
-Made for iPhone and iPad
+On iPhone and iPad
 • Use Dark Mode and check your totals with Home Screen and Lock Screen widgets.
-• Start for free. Pro adds unlimited stocks and manual asset entries, read-only crypto tracking and custom stocks. Choose a subscription or a one-time lifetime purchase. Eligible accounts can try the monthly plan free for 1 month, then renew automatically at the local monthly price. Apple determines eligibility.
+
+Asset forecasts · Pro
+Explore how your total assets might change over the next 3 months to 5 years using your existing records. Choose from ten models, compare up to five at once and check predictions against past balances. Estimates are for reference only. Past performance does not predict future results.
+
+Free and Pro
+• Start for free. Pro also removes limits on stocks and manual asset entries, lets you add custom stocks and supports backup imports and exports. Subscribe or make a one-time lifetime purchase. Eligible accounts can try the monthly plan free for one month. It then renews automatically at the local monthly price. Apple determines eligibility.
 
 iAssets is an open-source portfolio tracker. It doesn’t execute trades or provide investment advice. Quotes, exchange rates and corporate action notices may be delayed or unavailable.
 

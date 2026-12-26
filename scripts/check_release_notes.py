@@ -5,6 +5,8 @@ import json
 import re
 from pathlib import Path
 
+from testflight_description import descriptions
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -121,8 +123,8 @@ def validate(version):
         bullets = re.findall(r'^• (.+)$', copy, re.M)
         if len(bullets) != 8:
             raise ValueError(f'{product.relative_to(ROOT)}: expected 8 aligned product features')
-        for index, markers in {2: ('API',), 4: ('Face ID', 'Touch ID'),
-                               5: ('iCloud',), 7: ('Pro',)}.items():
+        for index, markers in {4: ('Face ID', 'Touch ID'), 5: ('iCloud',),
+                               2: ('API',), 7: ('Pro',)}.items():
             if any(marker not in bullets[index] for marker in markers):
                 raise ValueError(f'{product.relative_to(ROOT)}: missing product topic at entry {index + 1}')
         if not any(name in bullets[2] for name in ('Binance', '币安', '幣安')):
@@ -135,7 +137,13 @@ def validate(version):
             raise ValueError(f'{product.relative_to(ROOT)}: missing repository link')
         if re.search(r'\{\w+\}|ZXQ|\bTODO\b|\bTBD\b', copy):
             raise ValueError(f'{product.relative_to(ROOT)}: unresolved placeholder')
+        blocks = copy.split('\n\n')
+        if (len(blocks) < 11 or blocks[1].startswith('Pro') or
+                'Pro' not in blocks[8] or 'API' not in blocks[4] or
+                'Pro' not in blocks[4].splitlines()[0]):
+            raise ValueError(f'{code}: expected core features before Pro')
     validate_store_metadata()
+    descriptions(ROOT)
     print(f'{version}: {len(notes_languages)} changelog languages, {counts[0]} entries each; {len(expected)} product-copy languages and App Store metadata validated.')
     print('Structural validation only; translation quality and platform publishing need separate verification.')
 

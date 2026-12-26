@@ -1,23 +1,19 @@
 iAssets : Portefeuille
 
-Prévision du patrimoine · Pro
-Estimez votre patrimoine à 3 mois ou jusqu’à 5 ans à partir de votre historique, sans saisie supplémentaire. Choisissez parmi dix modèles, comparez-en jusqu’à cinq à la fois et mesurez leurs erreurs sur vos soldes passés. Estimations indicatives. Les résultats passés ne garantissent pas les résultats futurs.
-
-Quels dividendes et intérêts attendez-vous ce mois-ci ? Retrouvez actions, fonds, liquidités et dépôts dans la devise de votre choix.
-
-Touchez la courbe de synthèse ou faites glisser le doigt pour voir la valeur totale des actifs par date. Le changement de devise utilise les taux enregistrés ce jour-là.
+Actions, fonds, cryptomonnaies et dépôts dans une seule devise. Comparez vos comptes et suivez dividendes et intérêts. Crypto en lecture seule avec Pro.
 
 Actions, fonds et ETF
 • Recherchez des actions, fonds et ETF sur plusieurs marchés. Notez vos achats et ventes, distinguez les gains et pertes des dividendes nets et suivez les divisions et regroupements d’actions. Retrouvez vos opérations et dividendes même après la clôture d’une position. Suivez une même action dans plusieurs comptes et comparez les coûts et les dividendes par compte.
 
-Calendrier des revenus
-• Comparez les dividendes et intérêts des dépôts à terme prévus aux montants reçus, à saisir manuellement. Consultez votre moyenne mensuelle et comparez les mêmes périodes d’une année à l’autre. Les statistiques annuelles affichent la part de chaque action dans les revenus, les variations par rapport à l’année précédente et les totaux par compte ; l’historique des dividendes détaille chaque versement. Consultez les revenus mensuels et comparez-les au mois précédent et à l’année précédente.
+Patrimoine en plusieurs devises
+• Classez vos liquidités, dépôts et placements. Programmez des rappels d’échéance et simulez l’effet des variations de change sur la valeur de votre patrimoine. Consignez les hausses et baisses de solde et les virements entre comptes d’actifs dans la même devise. Retrouvez-les dans l’historique des modifications.
+Touchez la courbe de synthèse ou faites glisser le doigt pour voir la valeur totale des actifs par date. Le changement de devise utilise les taux enregistrés ce jour-là.
 
 Cryptomonnaies · Pro
 • Consultez vos actifs Binance au comptant, à terme et de lead trader grâce à un accès API en lecture seule.
 
-Patrimoine en plusieurs devises
-• Classez vos liquidités, dépôts et placements. Programmez des rappels d’échéance et simulez l’effet des variations de change sur la valeur de votre patrimoine. Consignez les hausses et baisses de solde et les virements entre comptes d’actifs dans la même devise. Retrouvez-les dans l’historique des modifications.
+Calendrier des revenus
+• Comparez les dividendes et intérêts des dépôts à terme prévus aux montants reçus, à saisir manuellement. Consultez votre moyenne mensuelle et comparez les mêmes périodes d’une année à l’autre. Les statistiques annuelles affichent la part de chaque action dans les revenus, les variations par rapport à l’année précédente et les totaux par compte ; l’historique des dividendes détaille chaque versement. Consultez les revenus mensuels et comparez-les au mois précédent et à l’année précédente.
 
 Confidentialité et sécurité
 • Aucune inscription. Lorsque le trousseau iCloud du système est activé, les identifiants peuvent se synchroniser entre appareils utilisant le même compte Apple. Ils ne sont ni envoyés aux serveurs du développeur ni inclus dans les exports JSON. Verrouillez l’app avec Face ID / Touch ID et masquez les montants d’un geste.
@@ -25,6 +21,11 @@ Confidentialité et sécurité
 
 Sur iPhone et iPad
 • Consultez vos actifs avec les widgets de l’écran d’accueil et de l’écran verrouillé. Le mode sombre est également disponible.
+
+Prévision du patrimoine · Pro
+Estimez votre patrimoine à 3 mois ou jusqu’à 5 ans à partir de votre historique, sans saisie supplémentaire. Choisissez parmi dix modèles, comparez-en jusqu’à cinq à la fois et mesurez leurs erreurs sur vos soldes passés. Estimations indicatives. Les résultats passés ne garantissent pas les résultats futurs.
+
+iAssets Pro
 • Utilisez les fonctions de base gratuitement ou débloquez Pro par abonnement ou achat à vie. Pro permet de suivre un nombre illimité de titres et d’actifs, d’ajouter des titres personnalisés et d’importer ou d’exporter vos données. Les comptes éligibles peuvent essayer l’abonnement mensuel gratuitement pendant 1 mois. Il se renouvelle ensuite automatiquement au tarif mensuel local. Apple détermine l’éligibilité.
 
 Aucun ordre exécuté ni conseil en investissement. Les cours, taux de change et avis d’opérations sur titres peuvent être retardés ou incomplets.
