@@ -28,7 +28,7 @@ currency	Currency mix	币种分布	幣別分布
 currency.info	See each currency’s share of your assets. Select a foreign currency to see how a 1% rise or fall would change your total.	查看各币种的资产占比。点开外币，试算汇率涨跌 1% 对总资产的影响。	查看各幣別的資產占比。點選外幣，試算匯率漲跌 1% 對總資產的影響。
 reminders	Deposit reminders	存款到期提醒	存款到期提醒
 reminders.info	Choose when to get a reminder before each term deposit matures. Notifications keep amounts private.	为每笔定期存款设置提前提醒，锁屏通知不显示金额。	為每筆定存設定提前提醒，鎖定畫面通知不顯示金額。
-crypto	Crypto balances · Pro	数字币资产 · Pro	數字幣資產 · Pro
+crypto	Crypto balances · Pro	加密货币资产 · Pro	加密貨幣資產 · Pro
 crypto.info	View Binance spot and futures balances in read-only mode. iOS credentials can sync through iCloud Keychain; Android credentials are encrypted on this device.	通过币安只读连接查看现货与合约资产。iOS 凭证可通过 iCloud 钥匙串同步；Android 凭证在本机加密保存。	透過幣安唯讀連線查看現貨與合約資產。iOS 憑證可透過 iCloud 鑰匙圈同步；Android 憑證在本機加密儲存。
 workflow.eyebrow	From accounts to insight	从记账到复盘	從記帳到回顧
 workflow.title	Separate accounts. A clearer picture.	账户分开记，收入看得清	帳戶分開記，收入看得清
