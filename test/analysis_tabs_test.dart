@@ -5,6 +5,43 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  testWidgets('六个分析页按文字宽度滚动，滑块匹配所选项，平板旋转后恢复等宽', (t) async {
+    addTearDown(() => L10n.applyLanguage('zh'));
+    t.view.devicePixelRatio = 1;
+    t.view.physicalSize = const Size(390, 850);
+    addTearDown(t.view.reset);
+    final pages = PageController(keepPage: false);
+    addTearDown(pages.dispose);
+    L10n.applyLanguage('en');
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: AnalysisPager(
+            controller: pages,
+            overview: true,
+            itemBuilder: (_, _) => const SizedBox.expand(),
+          ),
+        ),
+      ),
+    );
+    final tabs = find.byType(AnalysisTab);
+    expect(t.getSize(tabs.first).width, lessThan(t.getSize(tabs.at(2)).width));
+    for (var i = 0; i < 6; i++) {
+      pages.jumpToPage(i);
+      await t.pumpAndSettle();
+      final label = t.getRect(tabs.at(i));
+      final slider = t.getRect(
+        find.byKey(const ValueKey('analysis-selection')),
+      );
+      expect(slider.center.dx, closeTo(label.center.dx, .01));
+      expect(slider.width, closeTo(label.width, .01));
+      expect(label.left, greaterThanOrEqualTo(15.9));
+      expect(label.right, lessThanOrEqualTo(374.1));
+    }
+    t.view.physicalSize = const Size(1600, 850);
+    await t.pumpAndSettle();
+    expect(t.getSize(tabs.first), t.getSize(tabs.last));
+  });
   testWidgets('31 种语言的选中标签完整可见，小屏大字下也能滑到最后一项', (tester) async {
     addTearDown(() => L10n.applyLanguage('zh'));
     tester.view.physicalSize = const Size(320, 640);

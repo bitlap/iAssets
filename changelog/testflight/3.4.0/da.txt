@@ -1,5 +1,5 @@
-• Kontrollér dagens gevinst og tab ved handler før og efter børslukning på hvert marked. Tjek helligdage, handelsstop og tidlig lukning.
-• Udfyld et års gevinst og tab med gamle dagsdata bevaret. Tjek datoer og symboler uden lukkekurs samt slutdatoen i årsoversigten.
+• Skift beregningsperiode, og se, hvorfor dage blev sprunget over.
+• Fold en aktie ud i årsoversigten. Tjek resultat og antal handler pr. konto, og sammenlign med sidste år.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

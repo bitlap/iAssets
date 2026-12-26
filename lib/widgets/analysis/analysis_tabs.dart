@@ -133,7 +133,8 @@ class _AnalysisPagerState extends State<AnalysisPager> {
     // 测量与绘制使用相同字距和系统粗体，避免长单词在最后一个字母处换行。
     final style = AppSlidingTabTrack.labelStyle(context);
     final available = box.maxWidth - inset * 2;
-    var width = available / labels.length;
+    final equalWidth = available / labels.length;
+    final widths = <double>[];
     // 优先单行等宽排列。超出可用宽度后整条横向滚动，单个标签也放不下才换行。
     final painter = TextPainter(
       textDirection: Directionality.of(context),
@@ -143,17 +144,38 @@ class _AnalysisPagerState extends State<AnalysisPager> {
     for (final label in labels) {
       painter.text = TextSpan(text: label, style: style);
       painter.layout();
-      width = math.max(width, painter.width.ceilToDouble() + 20);
+      widths.add(
+        (painter.width.ceilToDouble() + 24).clamp(
+          math.min(64.0, available),
+          available,
+        ),
+      );
     }
-    width = math.min(width, available);
+    final maxWidth = widths.reduce(math.max);
+    // The six-page strip often contains one long translated label. Allow
+    // short neighbours to stay visible without shrinking the font.
+    if (maxWidth <= equalWidth || !widget.overview) {
+      widths.fillRange(0, widths.length, math.max(equalWidth, maxWidth));
+    } else {
+      final extra =
+          math.max(0.0, available - widths.reduce((a, b) => a + b)) /
+          labels.length;
+      for (var i = 0; i < widths.length; i++) {
+        widths[i] += extra;
+      }
+    }
+    final starts = <double>[0];
+    for (final width in widths) {
+      starts.add(starts.last + width);
+    }
     var height = AppSlidingTabTrack.minSelectionHeight;
-    for (final label in labels) {
+    for (final (index, label) in labels.indexed) {
       painter.text = TextSpan(text: label, style: style);
-      painter.layout(maxWidth: math.max(1, width - 12));
+      painter.layout(maxWidth: math.max(1, widths[index] - 12));
       height = math.max(height, painter.height.ceilToDouble() + 8);
     }
     painter.dispose();
-    final overflow = width * labels.length > available;
+    final overflow = starts.last > available + .01;
     Widget tabLabel(int i, double page) => Text(
       labels[i],
       textAlign: TextAlign.center,
@@ -176,10 +198,17 @@ class _AnalysisPagerState extends State<AnalysisPager> {
                 ? (_pages.page ?? 0.0).clamp(0.0, labels.length - 1.0)
                 : 0.0;
             // 仅在页码或尺寸变化时跟随选中项。
-            final reveal = (page, width, available);
+            final index = page.floor();
+            final fraction = page - index;
+            final start = starts[index] + fraction * widths[index];
+            final width =
+                widths[index] +
+                fraction * (widths[page.ceil()] - widths[index]);
+            final offset = start + width / 2 - available / 2;
+            final reveal = (offset, starts.last, available);
             if (overflow && _lastReveal != reveal) {
               _lastReveal = reveal;
-              final offset = (page + .5) * width - available / 2;
+
               WidgetsBinding.instance.addPostFrameCallback((_) {
                 if (!mounted || !_strip.hasClients || _lastReveal != reveal) {
                   return;
@@ -195,15 +224,18 @@ class _AnalysisPagerState extends State<AnalysisPager> {
             }
             if (!overflow) _lastReveal = null;
             return SizedBox(
-              width: width * labels.length + inset * 2,
+              width: starts.last + inset * 2,
               height: height + inset * 2,
               child: Stack(
                 children: [
                   Positioned.fill(
-                    child: AppSlidingTabDividers(count: labels.length),
+                    child: AppSlidingTabDividers(
+                      count: labels.length,
+                      starts: starts,
+                    ),
                   ),
                   PositionedDirectional(
-                    start: inset + page * width,
+                    start: inset + start,
                     top: inset,
                     bottom: inset,
                     width: width,
@@ -215,10 +247,10 @@ class _AnalysisPagerState extends State<AnalysisPager> {
                   ),
                   for (var i = 0; i < labels.length; i++)
                     PositionedDirectional(
-                      start: inset + width * i,
+                      start: inset + starts[i],
                       top: 0,
                       bottom: 0,
-                      width: width,
+                      width: widths[i],
                       child: AnalysisTab(
                         key: ValueKey(_keys[i]),
                         selected: page.round() == i,

@@ -96,6 +96,87 @@ void main() {
     expect(run(1).single.accounts, isNull);
     expect(run(1).single.amount, 80);
   });
+  test('分账户交易按实际收盘归期，同期截止日不取上年之后的记录', () {
+    final a = stock(symbol: 'GOOG').openIn('IBKR');
+    final b = stock(symbol: 'GOOG').openIn('CMB');
+    final x = stock(symbol: 'PEP');
+    final buy = trade().copyWith(date: DateTime.utc(2026, 2, 27, 21, 1));
+    final operations = {
+      a.positionKey: [
+        buy,
+        trade().copyWith(
+          date: DateTime.utc(2026, 3, 6),
+          action: TradeAction.adjust,
+        ),
+      ],
+      b.positionKey: [
+        trade().copyWith(date: DateTime.utc(2026, 3, 17, 20)),
+        trade().copyWith(date: DateTime.utc(2026, 3, 17, 20, 1)),
+      ],
+    };
+    final book = StockSnapshot([a, b, x], operations, {});
+    ProfitSnapshot pointAt(
+      int y,
+      int m,
+      int day,
+      double av,
+      double bv,
+      double xv,
+    ) => ProfitSnapshot(
+      time: DateTime.utc(y, m, day, 22),
+      totalProfit: av + bv + xv,
+      holdingProfit: av + bv + xv,
+      closingRates: const {'USD': 1},
+      marketCloseCutoff: true,
+      cycleProfits: {
+        profitCycleKey(a, operations[a.positionKey]!): av,
+        profitCycleKey(b, operations[b.positionKey]!): bv,
+        profitCycleKey(x, []): xv,
+      },
+    );
+    final result = monthlyStockIncome(
+      [
+        pointAt(2025, 2, 28, 0, 0, 0),
+        pointAt(2025, 3, 17, -30, -10, 0),
+        pointAt(2025, 3, 31, 99, 0, 0),
+        pointAt(2026, 2, 27, 0, 0, 0),
+        pointAt(2026, 3, 17, -15, -5, 15),
+      ],
+      book,
+      'USD',
+      now,
+    );
+    final groups = stockIncomeGroups(result.where((m) => m.date.year == 2026));
+    final g = groups.last;
+    expect(g.accounts, {'IBKR': -15, 'CMB': -5});
+    expect(g.trades, {'IBKR': 1, 'CMB': 1});
+    expect(g.tradeCount, 2);
+    expect(g.previous, -40);
+    expect(g.changePercent, 50);
+    expect(g.share, 4);
+    expect(groups.first.share, -3);
+    expect(groups.first.changePercent, isNull);
+  });
+
+  test('盈亏抵消不显示占比，缺同期分项不显示同比', () {
+    final a = stock(symbol: 'A'), b = stock(symbol: 'B');
+    final groups = stockIncomeGroups([
+      (
+        date: DateTime(2026, 3),
+        through: now,
+        amount: 0.0,
+        accounts: [(stock: a, amount: 10.0), (stock: b, amount: -10.0)],
+        priorAccounts: null,
+        trades: const <(String, String?), int>{},
+      ),
+    ]);
+    expect(
+      groups.every(
+        (g) => g.share == null && g.changePercent == null && g.previous == null,
+      ),
+      isTrue,
+    );
+  });
   test('跨年、周末月末、本月乱序日线，只取最新已收盘的不含息累计盈亏', () {
     final rows = read([
       point(3, 17, 37),

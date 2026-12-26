@@ -1,5 +1,5 @@
-• Check daily P&L for trades just before and after each market closes. Include holidays, suspensions and early closes.
-• Fill a year of P&L with older daily records in place. Check missing close dates, symbols and the cutoff in annual results.
+• Change the P&L date range. Check progress and why days were skipped.
+• In Annual summary, expand a stock to check P&L and trade counts by account and compare with last year.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

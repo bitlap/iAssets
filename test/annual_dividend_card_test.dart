@@ -5,6 +5,7 @@ import 'package:assets/services/privacy_service.dart';
 import 'package:assets/utils/annual_dividend_contribution.dart';
 import 'package:assets/utils/annual_income.dart';
 import 'package:assets/widgets/analysis/annual_dividend_card.dart';
+import 'package:assets/widgets/analysis/stock_income_details.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -19,6 +20,89 @@ void main() {
   tearDown(() {
     L10n.applyLanguage('zh');
     PrivacyService.instance.hideAmounts.value = false;
+  });
+  testWidgets('净盈亏很小时按最大占比缩放，正负贡献不会同时满格', (t) async {
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: StockIncomeDetails(
+            currency: 'USD',
+            months: [
+              (
+                date: DateTime(2026, 3),
+                through: DateTime(2026, 3, 20),
+                amount: 10.0,
+                accounts: [
+                  (stock: stock(symbol: 'AAA'), amount: 100.0),
+                  (stock: stock(symbol: 'BBB'), amount: -90.0),
+                ],
+                trades: {},
+                priorAccounts: null,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    final bars = t.widgetList<LinearProgressIndicator>(
+      find.byType(LinearProgressIndicator),
+    );
+    expect(bars.map((bar) => bar.value), unorderedEquals([1.0, .9]));
+  });
+  testWidgets('股票收益卡片在各语言窄屏大字下可展开，盈亏与股息共用布局', (t) async {
+    t.view.devicePixelRatio = 1;
+    t.view.physicalSize = const Size(320, 2200);
+    t.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(t.view.reset);
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    final a = stock(custom: true).openIn('IBKR');
+    final b = stock(custom: true).openIn('CMB');
+    for (final lang in L10n.languages.keys) {
+      L10n.applyLanguage(lang);
+      for (final mode in Brightness.values) {
+        AppColors.applyBrightness(mode);
+        await t.pumpWidget(
+          MaterialApp(
+            locale: L10n.currentLocale,
+            supportedLocales: L10n.supportedLocales,
+            localizationsDelegates: GlobalMaterialLocalizations.delegates,
+            theme: AppTheme.data(mode),
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: StockIncomeDetails(
+                  key: ValueKey((lang, mode)),
+                  currency: 'USD',
+                  months: [
+                    (
+                      date: DateTime(2026, 3),
+                      through: DateTime(2026, 3, 20),
+                      amount: -100.0,
+                      accounts: [
+                        (stock: a, amount: 12345.0),
+                        (stock: b, amount: -12445.0),
+                      ],
+                      trades: {
+                        (a.securityKey, 'IBKR'): 123,
+                        (b.securityKey, 'CMB'): 12,
+                      },
+                      priorAccounts: [(stock: a, amount: -40.0)],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+        await t.pumpAndSettle();
+        await t.tap(
+          find.byKey(ValueKey('stock-income-toggle-${a.securityKey}')),
+        );
+        await t.pumpAndSettle();
+        expect(find.text(L10n.t('priorPeriod')), findsOneWidget);
+        expect(t.takeException(), isNull, reason: lang);
+      }
+    }
   });
   testWidgets('31语言贡献卡片适配窄屏大字，账户汇总可展开且不重复流水', (t) async {
     t.view.devicePixelRatio = 1;

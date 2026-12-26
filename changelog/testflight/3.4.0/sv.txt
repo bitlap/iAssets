@@ -1,5 +1,5 @@
-• Kontrollera dagens vinst och förlust för affärer före och efter varje börs stängning. Kontrollera helgdagar, handelsstopp och tidig stängning.
-• Fyll i ett års vinst och förlust med äldre dagsdata kvar. Kontrollera datum och symboler utan stängningskurs samt slutdatumet i årsstatistiken.
+• Ändra beräkningsperioden och kontrollera varför dagar hoppades över.
+• Expandera en aktie i årsöversikten. Kontrollera resultat och antal affärer per konto och jämför med förra året.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 
