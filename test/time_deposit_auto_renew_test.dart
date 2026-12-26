@@ -1,5 +1,3 @@
-import 'package:assets/widgets/common/app_popup_menu.dart';
-
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
@@ -344,14 +342,14 @@ void main() {
       await settleStorage(tester);
       await tester.tap(find.byKey(const ValueKey('section_timeDeposit')));
       await tester.pumpAndSettle();
-      await tester.tap(find.byType(AppPopupMenuButton<Object>));
+      await tester.tap(find.byKey(const ValueKey('asset-actions-deposit')));
       await tester.pumpAndSettle();
       expect(find.text(L10n.t('reminderTitle')), findsOneWidget);
       expect(find.text(L10n.t('depositRollover')), findsNothing);
       await tester.tapAt(const Offset(4, 4));
       await tester.pumpAndSettle();
       for (final enabled in [true, false]) {
-        await tester.tap(find.byType(AppPopupMenuButton<Object>));
+        await tester.tap(find.byKey(const ValueKey('asset-actions-deposit')));
         await tester.pumpAndSettle();
         await tester.tap(find.text(L10n.t('assetEdit')));
         await tester.pumpAndSettle();
@@ -543,7 +541,7 @@ void main() {
       final backup = '${storage.path}/backup.json';
       file.renameSync(backup);
       final blocker = Directory(file.path)..createSync();
-      await tester.tap(find.byType(AppPopupMenuButton<Object>));
+      await tester.tap(find.byKey(const ValueKey('asset-actions-deposit')));
       await tester.pumpAndSettle();
       await tester.tap(find.text(L10n.t('assetEdit')));
       await tester.pumpAndSettle();

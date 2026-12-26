@@ -58,6 +58,8 @@ AnimationStyle appSheetAnimationStyle(BuildContext context) =>
 
 /// 操作菜单随内容展开，较小窗口下正文滚动，标题和底部操作保留。
 class AppActionSheet extends StatelessWidget {
+  static const anchoredConstraints = BoxConstraints.tightFor(width: 280);
+
   final String title;
   final String? subtitle;
   final Widget child;

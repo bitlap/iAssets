@@ -6,7 +6,6 @@ import 'package:assets/widgets/common/app_filter_dropdown.dart';
 
 import '../test/support/material_finders.dart';
 
-import 'package:assets/widgets/common/app_popup_menu.dart';
 import 'package:assets/services/crypto/crypto_store.dart';
 import 'package:assets/widgets/crypto/add_exchange_sheet.dart';
 import 'package:assets/widgets/settings_page.dart';
@@ -479,12 +478,7 @@ void main() {
         await tester.pumpAndSettle();
       }
       await capture('$theme-assets-page');
-      await tester.tap(
-        find.descendant(
-          of: find.byKey(ValueKey('asset_${cash.id}')),
-          matching: find.byType(AppPopupMenuButton<Object>),
-        ),
-      );
+      await tester.tap(find.byKey(ValueKey('asset-actions-${cash.id}')));
       await tester.pumpAndSettle();
       await tester.tap(find.text(AssetConfig.categoryMove));
       await tester.pumpAndSettle();

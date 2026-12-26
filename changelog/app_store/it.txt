@@ -1,7 +1,7 @@
 iAssets: Il tuo portafoglio
 
 Previsione patrimoniale · Pro
-Stima il patrimonio da 3 mesi a 5 anni usando lo storico, senza inserire altri dati. Confronta cinque modelli e verifica gli errori sui saldi passati. Solo stime. I risultati passati non garantiscono quelli futuri.
+Stima il patrimonio da 3 mesi a 5 anni usando lo storico, senza inserire altri dati. Scegli tra dieci modelli, confrontane fino a cinque alla volta e verifica gli errori sui saldi passati. Solo stime. I risultati passati non garantiscono quelli futuri.
 
 Quanti dividendi e interessi ti aspetti questo mese? Consulta azioni, fondi, liquidità e depositi nella valuta che preferisci.
 

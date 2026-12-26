@@ -1,5 +1,5 @@
+• Estimez votre patrimoine à 3 mois ou jusqu’à 5 ans à partir de votre historique, sans saisie supplémentaire. Choisissez parmi dix modèles, comparez-en jusqu’à cinq à la fois et mesurez leurs erreurs sur vos soldes passés. Estimations indicatives. Les résultats passés ne garantissent pas les résultats futurs.
 • Actualisez la vue d’ensemble. Vérifiez que le total attend les données et qu’un avertissement signale les cours manquants.
-• Balayez les onglets et le contenu dans l’analyse et les mouvements d’actifs. Vérifiez l’espacement des listes et le haut des fenêtres.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

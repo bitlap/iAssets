@@ -1,7 +1,7 @@
 iAssets: Dina tillgångar
 
 Tillgångsprognos · Pro
-Uppskatta tillgångarna 3 månader till 5 år framåt med din historik utan extra inmatning. Jämför fem modeller och kontrollera felen mot tidigare saldon. Endast uppskattningar. Tidigare resultat garanterar inte framtida utfall.
+Uppskatta tillgångarna 3 månader till 5 år framåt med din historik utan extra inmatning. Välj bland tio modeller, jämför upp till fem samtidigt och kontrollera felen mot tidigare saldon. Endast uppskattningar. Tidigare resultat garanterar inte framtida utfall.
 
 Hur mycket väntar du dig i utdelning och ränta den här månaden? Se aktier, fonder, kontanter och sparande i valfri valuta.
 

@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:math' as math;
 
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/asset_category.dart';
@@ -15,7 +14,6 @@ import 'package:assets/widgets/common/backup_dialog.dart';
 import 'package:assets/widgets/stock/add_stock_sheet.dart';
 import 'package:assets/widgets/stock/edit_delete_dialogs.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/core_fixtures.dart';
@@ -30,9 +28,10 @@ void main() {
     (390.0, 1.0, 'zh', Brightness.light),
     (1024.0, 1.0, 'zh', Brightness.dark),
     (320.0, 2.0, 'en', Brightness.dark),
+    (270.0, 2.0, 'en', Brightness.dark),
     (1024.0, 2.0, 'de', Brightness.light),
   ]) {
-    testWidgets('股票浮窗无标题，首尾对称并适应长文案 $width / $language', (tester) async {
+    testWidgets('股票浮窗保持 280 点且长文案可换行 $width / $language', (tester) async {
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = Size(width, 844);
       tester.platformDispatcher.textScaleFactorTestValue = scale;
@@ -61,7 +60,7 @@ void main() {
                   builder: (context) => TextButton(
                     onPressed: () => showAnchoredPanel<void>(
                       context: context,
-                      constraints: const BoxConstraints(maxWidth: 280),
+                      constraints: AppActionSheet.anchoredConstraints,
                       child: menu,
                     ),
                     child: const Text('Open'),
@@ -92,20 +91,7 @@ void main() {
           panel.bottom - tester.getRect(rows.last).bottom,
           closeTo(4, .01),
         );
-        final labels = find.descendant(
-          of: rows,
-          matching: find.byType(RichText),
-        );
-        final longestLabel = tester
-            .renderObjectList<RenderParagraph>(labels)
-            .map((label) => label.getMaxIntrinsicWidth(double.infinity))
-            .reduce(math.max);
-        // 左右内边距、图标、箭头和两侧间隔。
-        const rowDecorationWidth = 12.0 * 2 + 32 + 18 + 8 * 2;
-        expect(
-          panel.width,
-          closeTo(math.min(280, longestLabel + rowDecorationWidth), .01),
-        );
+        expect(panel.width, closeTo(width < 296 ? width - 16 : 280, .01));
         for (var i = 0; i < count; i++) {
           final rect = tester.getRect(rows.at(i));
           expect(

@@ -1,5 +1,5 @@
 import 'package:assets/widgets/common/form_sheet.dart';
-import 'package:assets/widgets/common/app_popup_menu.dart';
+import 'package:assets/widgets/common/action_sheet.dart';
 
 import 'dart:convert';
 import 'dart:io';
@@ -191,7 +191,7 @@ void main() {
       CurrentAccount(id: 'b'),
     ]);
     final card = find.byKey(const ValueKey('asset_a'));
-    expect(find.byType(AppPopupMenuButton<Object>), findsWidgets);
+    expect(find.byTooltip(L10n.t('assetActions')), findsWidgets);
     await reorder(tester, 1, 3);
     final frame = tester.widget<AssetCardFrame>(
       find.descendant(of: card, matching: find.byType(AssetCardFrame)),
@@ -318,21 +318,22 @@ void main() {
         final file = File('${storage.path}/assets.json');
         final original = file.readAsStringSync();
         Future<void> openPicker() async {
-          final card = find.byKey(const ValueKey('asset_a'));
-          await tester.tap(
-            find.descendant(
-              of: card,
-              matching: find.byType(AppPopupMenuButton<Object>),
-            ),
-          );
+          await tester.tap(find.byKey(const ValueKey('asset-actions-a')));
           await tester.pumpAndSettle();
-          final items = tester.widgetList<PopupMenuItem<Object>>(
-            find.byType(PopupMenuItem<Object>),
+          final panel = find.byType(AppActionSheet);
+          expect(tester.getSize(panel).width, closeTo(280, .01));
+          final items = tester.widgetList<AppSheetAction>(
+            find.descendant(of: panel, matching: find.byType(AppSheetAction)),
           );
-          expect(items.map((item) => (item.child as Text).data), [
+          expect(items.map((item) => item.title), [
             L10n.t('assetEdit'),
             L10n.t('assetCategoryMove'),
           ]);
+          expect(items.map((item) => item.icon), [
+            Icons.edit_outlined,
+            Icons.category_outlined,
+          ]);
+          expect(items.every((item) => item.compact), isTrue);
           await tester.tap(find.text(L10n.t('assetCategoryMove')));
           await tester.pumpAndSettle();
         }
@@ -511,7 +512,7 @@ void main() {
       WealthProduct(id: 'w'),
       TimeDeposit(id: 'future', startDate: DateTime.now()),
     ]);
-    expect(find.byType(AppPopupMenuButton<Object>), findsNWidgets(2));
+    expect(find.byTooltip(L10n.t('assetActions')), findsNWidgets(2));
     await tester.tap(find.byKey(const ValueKey('asset-actions-w')));
     await tester.pumpAndSettle();
     expect(find.text(L10n.t('assetEdit')), findsOneWidget);
@@ -522,7 +523,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.pumpWidget(const SizedBox.shrink());
     await load(tester, [TimeDeposit(id: 'matured', startDate: DateTime(2020))]);
-    expect(find.byType(AppPopupMenuButton<Object>), findsOneWidget);
+    expect(find.byTooltip(L10n.t('assetActions')), findsOneWidget);
     await tester.pump(const Duration(seconds: 4));
     await tester.pumpAndSettle();
     await tester.pumpWidget(const SizedBox.shrink());

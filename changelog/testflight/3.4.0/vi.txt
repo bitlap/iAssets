@@ -1,5 +1,5 @@
+• Ước tính tài sản từ 3 tháng đến 5 năm dựa trên lịch sử mà không cần nhập thêm. Chọn từ mười mô hình, so sánh tối đa năm mô hình cùng lúc và kiểm tra sai số với số dư trước đây. Chỉ là ước tính. Kết quả quá khứ không đảm bảo kết quả tương lai.
 • Làm mới tổng quan. Kiểm tra tổng chỉ cập nhật sau khi có dữ liệu và có cảnh báo khi thiếu giá.
-• Vuốt trên thẻ và nội dung ở phần phân tích và biến động tài sản. Kiểm tra khoảng cách trong danh sách và mép trên của trình đơn.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

@@ -63,7 +63,6 @@ void main() {
                 width: 280,
                 child: PageView(
                   controller: outer,
-                  reverse: true,
                   children: [
                     AnalysisPager(
                       controller: inner,
@@ -81,7 +80,7 @@ void main() {
       await tester.pumpAndSettle();
       final strip = find.byKey(const ValueKey('analysis-strip'));
       final scroll = tester.widget<SingleChildScrollView>(strip).controller!;
-      final forward = Offset(rtl ? -200 : 200, 0);
+      final forward = Offset(rtl ? 200 : -200, 0);
       final thumb = tester.widget<DecoratedBox>(
         find.byKey(const ValueKey('analysis-selection')),
       );
@@ -139,7 +138,6 @@ void main() {
             child: Scaffold(
               body: PageView(
                 controller: outer,
-                reverse: true,
                 children: [
                   AnalysisPager(
                     controller: inner,
@@ -160,7 +158,7 @@ void main() {
       final body = find.byKey(const ValueKey('analysis-pages'));
       final thumb = find.byKey(const ValueKey('analysis-selection'));
       final width = tester.getSize(body).width;
-      final forward = Offset(rtl ? -width : width, 0);
+      final forward = Offset(rtl ? width : -width, 0);
       await tester.drag(body, const Offset(0, -180));
       await tester.pumpAndSettle();
       expect(list.offset, greaterThan(0));
