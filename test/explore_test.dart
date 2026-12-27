@@ -347,6 +347,22 @@ void main() {
         await tester.pumpAndSettle();
         expect(hint.hitTestable(), findsOneWidget, reason: locale);
       }
+      final heading = find.text(L10n.t('researchOptions'));
+      await tester.ensureVisible(heading);
+      await tester.pumpAndSettle();
+      await tester.tap(heading);
+      await tester.pumpAndSettle();
+      for (final key in [
+        'pauseFeedsHint',
+        'feedFrequencyHint',
+        'feedAlertsHint',
+        'dailyNewsHint',
+      ]) {
+        final help = find.text(L10n.t(key));
+        await tester.ensureVisible(help);
+        await tester.pumpAndSettle();
+        expect(help.hitTestable(), findsOneWidget, reason: locale);
+      }
       expect(tester.takeException(), isNull, reason: locale);
       await tester.pageBack();
       await tester.pumpAndSettle();
@@ -609,7 +625,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('DSIT · NVIDIA'), findsOneWidget);
       expect(find.byType(Switch), findsNothing);
-      expect(find.text('暂停订阅'), findsNothing);
+      expect(find.text('暂停刷新与提醒'), findsNothing);
       await tester.ensureVisible(refresh);
       await tester.pumpAndSettle();
       await tester.tap(refresh);
@@ -631,7 +647,7 @@ void main() {
         expect(chip.side, BorderSide.none);
       }
       expect(
-        find.descendant(of: panel, matching: find.text('暂停订阅')),
+        find.descendant(of: panel, matching: find.text('暂停刷新与提醒')),
         findsOneWidget,
       );
       expect(find.descendant(of: panel, matching: branches), findsNothing);
@@ -639,6 +655,37 @@ void main() {
         find.descendant(of: panel, matching: find.byType(Switch)),
         findsNWidgets(3),
       );
+      Finder row(String label) => find.byKey(ValueKey(label));
+      Switch control(String label) => tester.widget<Switch>(
+        find.descendant(of: row(label), matching: find.byType(Switch)),
+      );
+      Future<void> change(String label) async {
+        await Scrollable.ensureVisible(
+          tester.element(row(label)),
+          alignment: .45,
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(row(label));
+        await tester.pumpAndSettle();
+      }
+
+      await change('feedAlerts');
+      await change('exploreDaily');
+      expect(find.text(L10n.t('reminderTime')), findsOneWidget);
+      await change('explorePause');
+      for (final label in ['feedAlerts', 'exploreDaily']) {
+        expect(control(label).value, isTrue);
+        expect(control(label).onChanged, isNull);
+      }
+      expect(
+        tester.widget<ChoiceChip>(find.byType(ChoiceChip).last).onSelected,
+        isNull,
+      );
+      await change('explorePause');
+      for (final label in ['feedAlerts', 'exploreDaily']) {
+        expect(control(label).value, isTrue);
+        expect(control(label).onChanged, isNotNull);
+      }
       expect(tester.takeException(), isNull);
     },
   );

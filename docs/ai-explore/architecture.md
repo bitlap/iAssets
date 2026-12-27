@@ -17,10 +17,10 @@ flowchart LR
 
 - 全局库从预置目录中选取标记为 `starter` 的 180 个来源。SQLite 用 `library-starters-v1` 标记本次补充，保留原有订阅和自定义来源，不恢复已删除的原始模板来源。后续启动不重复添加。
 - 进入探索后，每个智能体首次显示时请求其公开来源，跳过暂停状态、无来源和示例。页面内切换不重复请求，快讯详情保留手动刷新。同一智能体不会并发刷新。进度按已处理来源计数，新增数按 SQLite 首次入库的事件计数，重复和修订不计入。此流程不调用模型。
-- [ResearchDesk](../../lib/ai/research/research_desk.dart)在前台补跑到期任务。后台由 [iOS BGAppRefreshTask](../../ios/Runner/ExploreBridge.swift) 或 [Android WorkManager](../../lib/task/profit_task.dart) 调度。暂停的智能体跳过自动采集。定时提醒独立于刷新。
+- [ResearchDesk](../../lib/ai/research/research_desk.dart)在前台补跑到期任务。后台由 [iOS BGAppRefreshTask](../../ios/Runner/ExploreBridge.swift) 或 [Android WorkManager](../../lib/task/profit_task.dart) 调度。暂停后禁止自动和手动采集，调度时排除该智能体的后台刷新与每日提醒。每日提醒只发通知，不触发采集。
 - [FeedSource](../../lib/ai/feeds/feed_source.dart) 仅请求公开 HTTPS 地址，拒绝重定向。超时 8 秒，GDELT 为 20 秒。响应上限 1,500,000 字节，最多解析 200 条，支持 RSS、RDF、Atom 和 JSON Feed。
 - [归档](../../lib/ai/research/research_memory.dart)按来源 ID 和 GUID 识别事件，缺少 GUID 时用原文链接。内容变化保留修订。近期列表限 250 条，历史检索使用完整归档。
-- [更新通知](../../lib/ai/research/research_journal.dart)首次回填静默。开启后，修订或最近 24 小时的新事件可触发通知，同一智能体两次通知间隔超过 8 小时。
+- [更新通知](../../lib/ai/research/research_memory.dart)首次回填静默。开启后，修订或最近 24 小时的新事件可触发通知，同一智能体两次通知间隔超过 8 小时。
 
 ## 从快讯到报告
 

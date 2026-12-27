@@ -464,15 +464,24 @@ class _EditorState extends State<_Editor> {
     ),
   );
 
-  Widget toggle(String key, bool value, ValueChanged<bool> update) =>
-      appOptionTile(
-        title: Text(L10n.t(key), style: _ExploreText.title),
-        contentPadding: EdgeInsets.zero,
-        trailing: Switch.adaptive(
-          value: value,
-          onChanged: (v) => setState(() => update(v)),
-        ),
-      );
+  Widget _reminderSwitch(
+    String label,
+    String hint,
+    bool value,
+    ValueChanged<bool> update, {
+    bool enabled = true,
+  }) => appOptionTile(
+    key: ValueKey(label),
+    title: Text(L10n.t(label), style: _ExploreText.title),
+    subtitle: _tileDetail(_explanation(hint)),
+    contentPadding: EdgeInsets.zero,
+    enabled: enabled,
+    onTap: enabled ? () => setState(() => update(!value)) : null,
+    trailing: Switch.adaptive(
+      value: value,
+      onChanged: enabled ? (v) => setState(() => update(v)) : null,
+    ),
+  );
 
   Widget _readingLimit(
     String label,
@@ -1024,7 +1033,16 @@ class _EditorState extends State<_Editor> {
               collapsedShape: const Border(),
               tilePadding: EdgeInsets.zero,
               children: [
-                Text(L10n.t('cryptoRefresh'), style: _ExploreText.title),
+                _reminderSwitch(
+                  'explorePause',
+                  'pauseFeedsHint',
+                  paused,
+                  (v) => paused = v,
+                ),
+                const AppDivider(height: 1),
+                _gap,
+                Text(L10n.t('feedFrequency'), style: _ExploreText.title),
+                _tileDetail(_explanation('feedFrequencyHint')),
                 _gap,
                 Wrap(
                   spacing: AppLayout.sectionGap,
@@ -1034,19 +1052,30 @@ class _EditorState extends State<_Editor> {
                         embedded: true,
                         label: Text(h == 0 ? L10n.t('refreshOnOpen') : '$h h'),
                         selected: h == hours,
-                        onSelected: (_) => setState(() => hours = h),
+                        onSelected: paused
+                            ? null
+                            : (_) => setState(() => hours = h),
                       ),
                   ],
                 ),
-                toggle('explorePause', paused, (v) => paused = v),
-                toggle('exploreUpdate', alerts, (v) => alerts = v),
-                toggle(
+                const AppDivider(height: 1),
+                _reminderSwitch(
+                  'feedAlerts',
+                  'feedAlertsHint',
+                  alerts,
+                  (v) => alerts = v,
+                  enabled: !paused,
+                ),
+                _reminderSwitch(
                   'exploreDaily',
+                  'dailyNewsHint',
                   minute != null,
                   (v) => minute = v ? 480 : null,
+                  enabled: !paused,
                 ),
                 if (minute != null)
                   appOptionTile(
+                    enabled: !paused,
                     title: Text(
                       L10n.t('reminderTime'),
                       style: _ExploreText.title,
@@ -1055,21 +1084,27 @@ class _EditorState extends State<_Editor> {
                     trailing: Text(
                       AppDateTime.timeOfDay(minute!),
                       style: _ExploreText.title.copyWith(
-                        color: AppColors.accent,
+                        color: paused
+                            ? AppColors.textSecondary
+                            : AppColors.accent,
                       ),
                     ),
-                    onTap: () async {
-                      final time = await showTimePicker(
-                        context: context,
-                        initialTime: TimeOfDay(
-                          hour: minute! ~/ 60,
-                          minute: minute! % 60,
-                        ),
-                      );
-                      if (mounted && time != null) {
-                        setState(() => minute = time.hour * 60 + time.minute);
-                      }
-                    },
+                    onTap: paused
+                        ? null
+                        : () async {
+                            final time = await showTimePicker(
+                              context: context,
+                              initialTime: TimeOfDay(
+                                hour: minute! ~/ 60,
+                                minute: minute! % 60,
+                              ),
+                            );
+                            if (mounted && time != null) {
+                              setState(
+                                () => minute = time.hour * 60 + time.minute,
+                              );
+                            }
+                          },
                   ),
               ],
             ),
