@@ -14,5 +14,6 @@
   "131": { "historical": true },
   "132": { "historical": true },
   "133": { "historical": true },
-  "134": { "includeChangelog": false }
+  "134": { "historical": true },
+  "135": { "includeChangelog": false }
 }

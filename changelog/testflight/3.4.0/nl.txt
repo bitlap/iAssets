@@ -1,5 +1,5 @@
-• Eerder AI-onderzoek wordt niet overgezet. Je vermogen blijft ongewijzigd. Stel modellen, nieuwsbronnen en agents opnieuw in.
-• Wijzig een instructie, herstart de app en controleer de oorspronkelijke instructies, bronvermeldingen en beoordelingen in eerdere rapporten. Modelaanroepen kunnen geld kosten.
+• Werk bij vanaf build 134 zonder de app te verwijderen en controleer het model van elke agent. Onderzoek uit build 133 of ouder wordt niet overgenomen.
+• Open AI Explore vanuit Aandelen op de iPad. Controleer het rechterpaneel, de voortgang van het rapport en het annuleren. Modelaanroepen kunnen geld kosten.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

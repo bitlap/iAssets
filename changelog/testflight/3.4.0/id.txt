@@ -1,5 +1,5 @@
-• Riwayat riset AI lama tidak diimpor. Aset Anda tidak terpengaruh. Atur ulang model, sumber berita, dan agen.
-• Ubah perintah, mulai ulang aplikasi, lalu periksa perintah asli, kutipan, dan penilaian di laporan sebelumnya. Panggilan model mungkin dikenai biaya.
+• Perbarui dari build 134 tanpa menghapus aplikasi dan periksa model setiap agen. Riset dari build 133 atau lebih lama tidak diimpor.
+• Buka AI Explore dari Saham di iPad. Periksa panel kanan, progres pembuatan laporan, dan pembatalan. Panggilan model mungkin dikenai biaya.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

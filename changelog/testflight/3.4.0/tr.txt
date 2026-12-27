@@ -1,5 +1,5 @@
-• Önceki yapay zekâ araştırmaları aktarılmaz. Varlıklarınız etkilenmez. Modelleri, haber kaynaklarını ve ajanları yeniden ayarlayın.
-• Bir istemi değiştirip uygulamayı yeniden başlatın. Önceki raporların özgün istemlerini, alıntılarını ve değerlendirmelerini kontrol edin. Model çağrıları ücretli olabilir.
+• Uygulamayı silmeden 134 numaralı derlemeden güncelleyin ve her ajanın modelini kontrol edin. 133 ve önceki derlemelerdeki araştırmalar aktarılmaz.
+• iPad’de Hisseler’den AI Explore’u açın. Sağ paneli, rapor oluşturma sürecini ve iptali kontrol edin. Model çağrıları ücretli olabilir.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler hesap verilerini içeren biçim 4 yedeklerini içe aktaramaz. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

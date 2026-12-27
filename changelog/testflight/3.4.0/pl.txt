@@ -1,5 +1,5 @@
-• Poprzednie analizy AI nie zostaną przeniesione. Aktywa pozostaną bez zmian. Ponownie skonfiguruj modele, źródła i agentów.
-• Zmień polecenie, uruchom aplikację ponownie i sprawdź pierwotne polecenia, cytowania i oceny wcześniejszych raportów. Wywołania modelu mogą być płatne.
+• Zaktualizuj aplikację z kompilacji 134 bez jej usuwania i sprawdź modele agentów. Analizy z kompilacji 133 i starszych nie zostaną przeniesione.
+• Na iPadzie otwórz AI Explore z widoku akcji. Sprawdź prawy panel, postęp tworzenia raportu i anulowanie. Wywołania modelu mogą być płatne.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

@@ -1,5 +1,5 @@
-• Cercetările AI anterioare nu se importă. Activele nu sunt afectate. Configurați din nou modelele, sursele și agenții.
-• Editați o instrucțiune, reporniți aplicația și verificați instrucțiunile originale, citările și evaluările din rapoartele anterioare. Apelurile către model pot costa suplimentar.
+• Actualizează de la versiunea 134 fără a șterge aplicația și verifică modelul fiecărui agent. Cercetările din 133 sau mai vechi nu se transferă.
+• Pe iPad, deschide AI Explore din Acțiuni. Verifică panoul din dreapta, progresul raportului și anularea. Apelurile către model pot costa.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

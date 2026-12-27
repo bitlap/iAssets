@@ -1,5 +1,5 @@
-• O histórico de pesquisa com IA não será importado. Os seus ativos mantêm-se inalterados. Volte a configurar os modelos, as fontes e os agentes.
-• Altere uma instrução, reinicie a aplicação e verifique as instruções originais, as citações e as avaliações nos relatórios anteriores. As chamadas ao modelo podem ter custos.
+• Atualize a partir da compilação 134 sem apagar a aplicação e verifique o modelo de cada agente. As pesquisas da 133 ou anteriores não serão importadas.
+• No iPad, abra o AI Explore em Ações. Verifique o painel direito, o progresso do relatório e o cancelamento. As chamadas ao modelo podem ter custos.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

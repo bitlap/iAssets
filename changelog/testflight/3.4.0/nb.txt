@@ -1,5 +1,5 @@
-• Tidligere KI-undersøkelser overføres ikke. Eiendelene dine påvirkes ikke. Sett opp modeller, nyhetskilder og agenter på nytt.
-• Endre en instruksjon, start appen på nytt og sjekk opprinnelige instruksjoner, kildehenvisninger og vurderinger i tidligere rapporter. Modellkall kan koste ekstra.
+• Oppdater fra bygg 134 uten å slette appen, og sjekk modellen til hver agent. Analyser fra bygg 133 eller eldre overføres ikke.
+• Åpne AI Explore fra Aksjer på iPad. Sjekk høyre panel, fremdriften for rapporten og avbryting. Modellkall kan koste penger.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

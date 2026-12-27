@@ -1,5 +1,5 @@
-• Les anciennes recherches IA ne seront pas importées. Vos actifs restent inchangés. Reconfigurez les modèles, les sources et les agents.
-• Modifiez une consigne, relancez l’app et vérifiez les consignes d’origine, les citations et les avis des anciens rapports. Les appels au modèle peuvent être payants.
+• Mettez à jour depuis le build 134 sans supprimer l’app et vérifiez le modèle de chaque agent. Les recherches du build 133 ou antérieur ne seront pas importées.
+• Sur iPad, ouvrez AI Explore depuis Actions. Vérifiez le volet droit, la progression du rapport et son annulation. Les appels au modèle peuvent être facturés.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 
