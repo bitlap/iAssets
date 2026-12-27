@@ -38,6 +38,17 @@ class Journal {
       if (report.links(note)) report,
   ];
 
+  /// Count once per list build, across all revisions of each story.
+  Map<String, int> citationCounts() {
+    final counts = <String, int>{};
+    for (final report in reports) {
+      for (final id in report.citations.map((e) => e.id).toSet()) {
+        counts[id] = (counts[id] ?? 0) + 1;
+      }
+    }
+    return counts;
+  }
+
   /// A candidate in the report packet is not necessarily a cited source.
   Iterable<({ResearchReport report, PublicEvidence event, String finding})>
   citationsFor(String eventId) sync* {

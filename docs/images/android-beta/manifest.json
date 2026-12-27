@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "079fa4817932f22a980b65ec1c1418d524cbaa21e47582b5d1b09c755ca616a7",
+    "uiSha256": "4132ae720d3bcb09feedebdf08607fa9325c85348f6fdaa4c83ae3bb8df59517",
     "iosManifestSha256": "9231ff176533f808084504d3641c522cb87c8ba7bf10320ede7231c42b63ce53",
     "androidCaptureSha256": "8b41f74d56ff769a64782de1559ad25f23a9db9cd76482e58ed400ab8c97ad1a",
-    "reason": "复用已核对的三语手机和平板原图。新增关联报告仅出现在 AI 探索的证据详情，八个展示场景不涉及此页。"
+    "reason": "复用已核对的三语手机及平板展示图。本次仅更新 AI 探索内的快讯、证据时间线和详情，八个展示场景不包含这些页面。"
   }
 }

@@ -367,7 +367,7 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
 }
 
 class _NewsState extends State<_News>
-    with _ReportReader<_News>, _Reporting<_News> {
+    with _ReportReader<_News>, _Reporting<_News>, _EvidenceDetails<_News> {
   @override
   _ReportNotebook get notebook => widget.notebook;
   @override
@@ -627,6 +627,7 @@ class _NewsState extends State<_News>
     String id,
     FeedSpec feed,
     List<PublicEvidence> items,
+    Map<String, int> counts,
     bool busy,
     ResearchFailure? issue,
   ) {
@@ -720,7 +721,14 @@ class _NewsState extends State<_News>
                 ),
               _gap,
               AppOptionList(
-                children: [for (final item in items.take(limit)) _row(item)],
+                children: [
+                  for (final item in items.take(limit))
+                    _row(
+                      item,
+                      reportCount: counts[item.id] ?? 0,
+                      onTap: () => _showEvidence(item),
+                    ),
+                ],
               ),
               if (items.length > limit)
                 TextButton(
@@ -750,6 +758,7 @@ class _NewsState extends State<_News>
           .toList();
       final busy = desk.busy(agent.id);
       if (!widget.detail) return _top(events, busy);
+      final counts = journal.citationCounts();
       final issues = desk.failures(agent.id);
       final feeds = [
         for (final f in agent.plan.sources)
@@ -854,6 +863,7 @@ class _NewsState extends State<_News>
                 id,
                 feed,
                 grouped[id] ?? const [],
+                counts,
                 busy,
                 issues[id],
               ),

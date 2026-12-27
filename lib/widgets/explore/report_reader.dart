@@ -72,7 +72,13 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
     if (mounted) CenterToast.error(context, L10n.t('proLinkError'));
   }
 
-  Widget _row(PublicEvidence e, {int? number, String? translation}) {
+  Widget _row(
+    PublicEvidence e, {
+    int? number,
+    int? reportCount,
+    String? translation,
+    VoidCallback? onTap,
+  }) {
     final changed = journal.changes.contains(e.id);
     return appOptionTile(
       title: Text(
@@ -87,6 +93,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
             [
               L10n.t(e.branch.label),
               AppDateTime.timestamp(e.publishedAt),
+              if (reportCount != null) _relatedReports(reportCount),
               if (changed) L10n.t('exploreRevised'),
             ].join(' · '),
             style: TextStyles.body13Grey,
@@ -106,11 +113,15 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
         ],
       ),
       trailing: Icon(
-        preview ? Icons.article_outlined : Icons.open_in_new,
+        onTap != null
+            ? Icons.chevron_right
+            : preview
+            ? Icons.article_outlined
+            : Icons.open_in_new,
         size: 18,
         color: AppColors.accent,
       ),
-      onTap: () => _open(e),
+      onTap: onTap ?? () => _open(e),
     );
   }
 

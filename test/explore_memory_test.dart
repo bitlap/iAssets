@@ -75,12 +75,14 @@ void main() {
       await reopened.load();
       final journal = reopened.journal(agent.id);
       final links = journal.citationsFor(changed.id);
+      expect(journal.citationCounts(), {changed.id: 2, other.id: 1});
       expect(links.map((l) => l.finding), ['New', 'Specific']);
       expect(links.map((l) => l.event.version), [2, 1]);
       expect(journal.citationsFor(other.id).single.finding, 'Other');
       expect(journal.citationsFor('absent'), isEmpty);
       expect(reopened.journal('other').citationsFor(original.id), isEmpty);
       await reopened.report(agent.id, links.first.report, remove: true);
+      expect(journal.citationCounts(), {changed.id: 1, other.id: 1});
       expect(journal.citationsFor(changed.id).single.finding, 'Specific');
     },
   );

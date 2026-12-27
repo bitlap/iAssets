@@ -107,6 +107,11 @@ void main() {
       await t.pumpAndSettle();
       await tap(key('open-news'));
       await tap(find.byType(ExpansionTile).first);
+      await tap(find.text('Quarterly sales rise 8%'));
+      expect(find.textContaining(L10n.t('relatedReports')), findsOneWidget);
+      expect(find.textContaining('sample-1.invalid'), findsNothing);
+      await t.pageBack();
+      await t.pumpAndSettle();
       await tap(find.text(L10n.t('exploreReport')));
       await tap(key('rating-5'));
       await tap(key('save-feedback'));

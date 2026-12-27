@@ -10,7 +10,10 @@ class _MemoryPage extends StatefulWidget {
 }
 
 class _MemoryPageState extends State<_MemoryPage>
-    with _ReportReader<_MemoryPage>, _Reporting<_MemoryPage> {
+    with
+        _ReportReader<_MemoryPage>,
+        _Reporting<_MemoryPage>,
+        _EvidenceDetails<_MemoryPage> {
   @override
   _ReportNotebook get notebook => widget.notebook;
   @override
@@ -83,123 +86,6 @@ class _MemoryPageState extends State<_MemoryPage>
     } catch (_) {
       if (mounted) CenterToast.error(context, L10n.t('operationStorageError'));
     }
-  }
-
-  Future<void> _detail(MemoryEntry item) async {
-    try {
-      final rows = await desk.archive.versions(agent.id, item.event.id);
-      if (!mounted) return;
-      await Navigator.push(
-        context,
-        MaterialPageRoute<void>(
-          builder: (ctx) => _frame(
-            ctx,
-            L10n.t('exploreNews'),
-            ListenableBuilder(
-              listenable: desk,
-              builder: (_, _) => _evidenceDetails(item.event.id, rows),
-            ),
-          ),
-        ),
-      );
-    } catch (_) {
-      if (mounted) CenterToast.error(context, L10n.t('operationStorageError'));
-    }
-  }
-
-  Widget _evidenceDetails(String id, List<MemoryEntry> versions) {
-    final links = journal.citationsFor(id).toList();
-    final revisions = {
-      for (final (i, row) in versions.indexed) row.event: versions.length - i,
-    };
-    Widget article(MemoryEntry row) => DetailPanel(
-      children: [
-        Text(
-          [
-            if (versions.length > 1) 'v${revisions[row.event]}',
-            AppDateTime.timestamp(row.event.publishedAt),
-            L10n.t(row.event.branch.label),
-          ].join(' · '),
-          style: TextStyles.body13Grey,
-        ),
-        _sectionHeading(Icons.article_outlined, row.event.fact),
-        if (row.body.isNotEmpty)
-          SelectableText(row.body, style: TextStyles.bodyRegular),
-        TextButton.icon(
-          onPressed: () => _open(row.event),
-          icon: const Icon(Icons.open_in_new, size: 17),
-          label: Text(row.event.source.host),
-        ),
-      ],
-    );
-    return CustomScrollView(
-      slivers: [
-        SliverPadding(
-          padding: _pagePadding,
-          sliver: SliverMainAxisGroup(
-            slivers: [
-              SliverList.list(
-                children: [
-                  if (versions.isNotEmpty) ...[article(versions.first), _gap],
-                  _sectionHeading(
-                    Icons.link,
-                    '${L10n.t("relatedReports")} · ${_count(links.length)}',
-                  ),
-                  _gap,
-                  if (links.isEmpty)
-                    Text(L10n.t('profitNoData'), style: TextStyles.body13Grey),
-                ],
-              ),
-              SliverList.builder(
-                itemCount: links.length,
-                itemBuilder: (_, index) {
-                  final link = links[index];
-                  final report = link.report;
-                  final revision = revisions[link.event];
-                  return Padding(
-                    padding: const EdgeInsets.only(
-                      bottom: AppLayout.listItemGap,
-                    ),
-                    child: _options([
-                      appOptionTile(
-                        key: ValueKey('evidence-report-${report.key}'),
-                        title: Text(
-                          link.finding,
-                          maxLines: 3,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyles.bodyMedium,
-                        ),
-                        subtitle: Text(
-                          [
-                            if (report.sourceId != null) L10n.t('reportNews'),
-                            scopeName(report),
-                            AppDateTime.timestamp(report.time),
-                            if (revision == null)
-                              L10n.t('exploreRevised')
-                            else if (versions.length > 1)
-                              'v$revision',
-                          ].join(' · '),
-                          style: TextStyles.body13Grey,
-                        ),
-                        trailing: const Icon(Icons.chevron_right),
-                        onTap: () => _report(report),
-                      ),
-                    ]),
-                  );
-                },
-              ),
-              SliverList.builder(
-                itemCount: versions.skip(1).length,
-                itemBuilder: (_, i) => Padding(
-                  padding: const EdgeInsets.only(top: AppLayout.sectionGap),
-                  child: article(versions[i + 1]),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
   }
 
   String _period(int days) => days == 0
@@ -279,6 +165,7 @@ class _MemoryPageState extends State<_MemoryPage>
   }
 
   Widget _body(MemoryReview v) {
+    final counts = journal.citationCounts();
     final selected = v.tracking
         .where((w) => w.term.toLowerCase() == term.toLowerCase())
         .firstOrNull;
@@ -387,12 +274,13 @@ class _MemoryPageState extends State<_MemoryPage>
                     if (selected != null && row.sequence > selected.cursor) '●',
                     AppDateTime.date(row.event.publishedAt),
                     row.event.source.host,
+                    _relatedReports(counts[row.event.id] ?? 0),
                     if (row.corrected) L10n.t('exploreRevised'),
                   ].join(' · '),
                   style: TextStyles.body13Grey,
                 ),
                 trailing: const Icon(Icons.chevron_right, size: 18),
-                onTap: () => _detail(row),
+                onTap: () => _showEvidence(row.event),
               ),
           ]),
         if (v.current > v.entries.length)

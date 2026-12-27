@@ -55,6 +55,7 @@ part 'explore_memory.dart';
 part 'explore_history.dart';
 part 'explore_news.dart';
 part 'report_reader.dart';
+part 'evidence_details.dart';
 part 'note_details.dart';
 part 'model_picker.dart';
 part 'feed_picker.dart';

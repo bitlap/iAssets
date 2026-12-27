@@ -1,5 +1,7 @@
 import 'package:assets/ai/core/research_agent.dart';
 import 'package:assets/ai/core/research_runtime.dart';
+import 'package:assets/ai/core/research_plan.dart';
+import 'package:assets/ai/feeds/feed_source.dart';
 import 'package:assets/ai/research/research_desk.dart';
 import 'package:assets/ai/storage/research_database.dart';
 import 'package:assets/ai/storage/research_store.dart';
@@ -60,13 +62,28 @@ class _Desk extends ResearchDesk {
 }
 
 void main() {
-  testWidgets(
-    'timeline evidence opens its citing report without a general history action',
-    (t) async {
+  for (final entry in ['research-memory', 'open-news']) {
+    testWidgets('$entry opens evidence details and linked reports', (t) async {
       L10n.applyLanguage('zh');
       final store = MemoryResearchStore();
       final desk = _Desk();
-      final agent = ResearchAgent(id: 'test', name: 'Research');
+      final source = FeedSource(
+        'https://example.org/rss',
+        ResearchBranch.company,
+      );
+      final agent = ResearchAgent(
+        id: 'test',
+        name: 'Research',
+        plan: ResearchPlan(
+          subscriptions: [
+            (
+              address: source.address,
+              branch: source.branch,
+              purpose: 'Example',
+            ),
+          ],
+        ),
+      );
       await store.save([agent]);
       final report = ResearchReport(
         DateTime(2026),
@@ -75,9 +92,12 @@ void main() {
         [
           (text: 'Cited finding', evidenceIds: {'story'}),
         ],
-        sourceId: 'source',
+        sourceId: source.id,
       );
-      desk.journal(agent.id).reports.add(report);
+      final journal = desk.journal(agent.id);
+      journal.reports.add(report);
+      journal.events['story'] = desk.archive.row.event;
+      journal.origins['story'] = source.id;
       await t.pumpWidget(
         MaterialApp(
           theme: AppTheme.data(Brightness.light),
@@ -96,14 +116,16 @@ void main() {
         await t.pumpAndSettle();
       }
 
-      await tap(find.byKey(const ValueKey('research-memory')));
+      await tap(find.byKey(ValueKey(entry)));
+      if (entry == 'open-news') await tap(find.byType(ExpansionTile).first);
       expect(find.byTooltip(L10n.t('reportHistory')), findsNothing);
+      expect(find.textContaining('关联报告 · 1'), findsOneWidget);
       await tap(find.text('Story title'));
       expect(find.textContaining(L10n.t('relatedReports')), findsOneWidget);
       expect(find.text('example.org'), findsOneWidget);
       await tap(find.text('Cited finding'));
       expect(find.byKey(const ValueKey('report-evidence')), findsOneWidget);
       expect(find.byKey(const ValueKey('add-note')), findsOneWidget);
-    },
-  );
+    });
+  }
 }
