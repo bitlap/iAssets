@@ -251,15 +251,12 @@ class _MemoryPageState extends State<_MemoryPage>
             agent.profile.service != ModelService.rules)
           _ReportButton(
             action: _ReportAction.review,
-            loading: generating,
-            onPressed: generating
-                ? null
-                : () => _generate(
-                    v.packet,
-                    review: ReportReview(v),
-                    topic: term.toLowerCase(),
-                    boundary: v.days == 0 ? null : v.boundary,
-                  ),
+            onPressed: () => _generate(
+              v.packet,
+              review: ReportReview(v),
+              topic: term.toLowerCase(),
+              boundary: v.days == 0 ? null : v.boundary,
+            ),
           ),
         _gap,
         _sectionHeading(Icons.timeline_rounded, L10n.t('memoryTimeline')),

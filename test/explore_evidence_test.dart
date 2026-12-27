@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:assets/ai/core/research_agent.dart';
 import 'package:assets/ai/core/research_runtime.dart';
 import 'package:assets/ai/core/research_plan.dart';
@@ -11,6 +13,7 @@ import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/empty_state_widget.dart';
 import 'package:assets/widgets/explore/explore_page.dart';
+import 'package:assets/widgets/explore/report_progress.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -48,8 +51,10 @@ class _Archive extends ResearchArchive {
       corrected: false,
     ),
   ];
+  Completer<bool>? pending;
   @override
-  Future<bool> current(String id, List<PublicEvidence> packet) async => true;
+  Future<bool> current(String id, List<PublicEvidence> packet) =>
+      pending?.future ?? Future.value(true);
   @override
   Future<MemoryReview> review(
     ResearchAgent agent, {
@@ -87,6 +92,93 @@ class _Desk extends ResearchDesk {
 }
 
 void main() {
+  for (final entry in ['home', 'open-news', 'research-memory']) {
+    testWidgets('report progress replaces the tapped button in $entry', (
+      t,
+    ) async {
+      L10n.applyLanguage('zh');
+      final desk = _Desk();
+      final store = MemoryResearchStore();
+      final profile = ModelProfile.presets.first;
+      final feeds = [
+        for (var i = 0; i < 5; i++)
+          FeedSource('https://feed$i.example.org/rss', ResearchBranch.company),
+      ];
+      final agent = ResearchAgent(
+        id: 'progress',
+        name: 'Agent',
+        profile: profile,
+        plan: ResearchPlan(
+          subscriptions: [
+            for (final feed in feeds)
+              (
+                address: feed.address,
+                branch: feed.branch,
+                purpose: feed.address,
+              ),
+          ],
+        ),
+      );
+      await store.save([agent], models: [profile]);
+      final journal = desk.journal(agent.id);
+      journal.events['story'] = desk.archive.row.event;
+      journal.origins['story'] = feeds.last.id;
+      await t.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          home: ExplorePage(store: store, desk: desk),
+        ),
+      );
+      await t.pumpAndSettle();
+      Future<void> show(Finder target) async {
+        if (target.evaluate().isEmpty) {
+          await t.scrollUntilVisible(
+            target,
+            180,
+            scrollable: find.byType(Scrollable).first,
+          );
+        }
+        await Scrollable.ensureVisible(t.element(target), alignment: 0.3);
+        await t.pumpAndSettle();
+      }
+
+      if (entry != 'home') {
+        final link = find.byKey(ValueKey(entry));
+        await show(link);
+        await t.tap(link);
+        await t.pumpAndSettle();
+      }
+      final group = find.byKey(ValueKey('source-${feeds.last.id}'));
+      if (entry == 'open-news') {
+        await show(group);
+        await t.tap(
+          find.descendant(of: group, matching: find.byType(ExpansionTile)),
+        );
+        await t.pumpAndSettle();
+      }
+      final button = find.byKey(const ValueKey('get-report'));
+      await show(button);
+      final top = t.getTopLeft(button).dy;
+      final pending = desk.archive.pending = Completer<bool>();
+      await t.tap(button);
+      await t.pump();
+      final progress = find.byType(ReportProgress);
+      expect(progress, findsOneWidget);
+      expect(t.getTopLeft(progress).dy, closeTo(top, 2));
+      if (entry == 'open-news') {
+        expect(find.descendant(of: group, matching: progress), findsOneWidget);
+      }
+      await t.tap(
+        find.descendant(of: progress, matching: find.byType(TextButton)),
+      );
+      pending.complete(false);
+      await t.pumpAndSettle();
+      expect(progress, findsNothing);
+      expect(button, findsOneWidget);
+      expect(t.takeException(), isNull);
+    });
+  }
+
   testWidgets(
     'narrow news filters keep equal-height buttons with enlarged labels',
     (t) async {

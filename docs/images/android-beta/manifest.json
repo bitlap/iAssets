@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "5600b88d3501e27c9b8dbdf28b68a35f7aa0b751efaf463a3a5bee0c3b003e14",
+    "uiSha256": "36fb65aa3c8bc7fd67d06d3457a94f3981c41c913909389011f4ab783fb155ac",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "新增报告进度、耗时与历史报告用时，三语手机和平板展示场景不含 AI 探索报告生成或详情。"
+    "reason": "将 AI 探索的报告进度放回触发按钮原位，三语手机和平板展示场景不含报告生成页面。"
   }
 }

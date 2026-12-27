@@ -13,12 +13,11 @@ class _ReportButton extends StatelessWidget {
   const _ReportButton({
     required this.onPressed,
     this.refresh = false,
-    this.loading = false,
     required this.action,
   });
   final VoidCallback? onPressed;
   final _ReportAction action;
-  final bool refresh, loading;
+  final bool refresh;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -27,29 +26,18 @@ class _ReportButton extends StatelessWidget {
     children: [
       FilledButton(
         key: const ValueKey('get-report'),
-        style: AppButtonStyle.filled(busy: loading),
-        onPressed: loading ? null : onPressed,
-        child: loading
-            ? const SizedBox.square(
-                dimension: 20,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: AppColors.onAccent,
-                ),
-              )
-            : Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                spacing: AppLayout.sectionGap,
-                children: [
-                  Icon(refresh ? Icons.refresh : Icons.auto_awesome, size: 18),
-                  Flexible(
-                    child: Text(
-                      L10n.t(action.label),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                ],
-              ),
+        style: AppButtonStyle.filled(),
+        onPressed: onPressed,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          spacing: AppLayout.sectionGap,
+          children: [
+            Icon(refresh ? Icons.refresh : Icons.auto_awesome, size: 18),
+            Flexible(
+              child: Text(L10n.t(action.label), textAlign: TextAlign.center),
+            ),
+          ],
+        ),
       ),
       Text(
         L10n.t(action.hint),
@@ -659,9 +647,7 @@ class _NewsState extends State<_News>
         DetailPanel(
           children: [
             _sectionHeading(Icons.auto_awesome, L10n.t('combinedReport')),
-            if (generating)
-              _progress()
-            else if (latest == null)
+            if (latest == null)
               Text(
                 agent.plan.description.isEmpty
                     ? agent.name
@@ -672,7 +658,7 @@ class _NewsState extends State<_News>
               GestureDetector(
                 key: const ValueKey('latest-report'),
                 behavior: HitTestBehavior.opaque,
-                onTap: () => _report(latest),
+                onTap: generating ? null : () => _report(latest),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   spacing: AppLayout.sectionGap,
@@ -707,7 +693,9 @@ class _NewsState extends State<_News>
                 ].join(' · '),
                 style: _ExploreText.detail,
               ),
-            if (!generating && !preview)
+            if (generating)
+              _progress()
+            else if (!preview)
               _ReportButton(
                 action: _ReportAction.combined,
                 onPressed: busy ? null : () => _request(events),
@@ -882,10 +870,11 @@ class _NewsState extends State<_News>
                     if (report != null) _report(report);
                   },
                 )
+              else if (generating && requestingSource == id)
+                _progress()
               else
                 _ReportButton(
                   action: _ReportAction.source,
-                  loading: generating && requestingSource == id,
                   onPressed: busy || generating
                       ? null
                       : () {
@@ -1040,7 +1029,7 @@ class _NewsState extends State<_News>
             ),
         ],
       );
-      final list = RefreshIndicator.adaptive(
+      return RefreshIndicator.adaptive(
         onRefresh: () async {
           if (!desk.busy(agent.id) &&
               !generating &&
@@ -1070,22 +1059,6 @@ class _NewsState extends State<_News>
               ),
             );
           },
-        ),
-      );
-      return LayoutBuilder(
-        builder: (context, bounds) => Column(
-          children: [
-            if (generating)
-              ConstrainedBox(
-                constraints: BoxConstraints(maxHeight: bounds.maxHeight * 0.55),
-                child: SingleChildScrollView(
-                  primary: false,
-                  padding: _pagePadding,
-                  child: _progress(),
-                ),
-              ),
-            Expanded(child: list),
-          ],
         ),
       );
     },
