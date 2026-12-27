@@ -79,72 +79,95 @@ class ProBenefitsButton extends StatelessWidget {
 class ProGate extends StatelessWidget {
   const ProGate.crypto({super.key})
     : reason = ProReason.crypto,
-      icon = Icons.account_balance_wallet_outlined,
-      titleKey = 'proCryptoTitle',
-      descriptions = const ['proCryptoDescription'];
+      viewportHeight = null;
 
-  const ProGate.forecast({super.key})
-    : reason = ProReason.forecast,
-      icon = Icons.trending_up_rounded,
-      titleKey = 'assetForecast',
-      descriptions = const ['forecastDetail', 'forecastCompareDetail'];
+  const ProGate.forecast({super.key, required this.viewportHeight})
+    : reason = ProReason.forecast;
 
   final ProReason reason;
-  final IconData icon;
-  final String titleKey;
-  final List<String> descriptions;
+  final double? viewportHeight;
+
+  // Reserve the taller translation on both pages, including large text.
+  // Only the selected text is painted and exposed to accessibility.
+  Widget _copy({
+    required String crypto,
+    required String forecast,
+    required TextStyle style,
+  }) => IndexedStack(
+    alignment: Alignment.center,
+    index: reason == ProReason.crypto ? 0 : 1,
+    children: [
+      for (final key in [crypto, forecast])
+        Text(L10n.t(key), style: style, textAlign: TextAlign.center),
+    ],
+  );
 
   @override
-  Widget build(BuildContext context) => Center(
-    child: SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(24, 24, 24, 90),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 430),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 80,
-              height: 80,
-              decoration: BoxDecoration(
-                color: _gold.withValues(alpha: .14),
-                borderRadius: BorderRadius.circular(26),
-              ),
-              child: Icon(icon, size: 36, color: const Color(0xFFB18A49)),
-            ),
-            const SizedBox(height: 24),
-            Text(
-              L10n.t(titleKey),
-              style: TextStyle(
-                fontSize: 23,
-                fontWeight: FontWeight.w700,
-                color: AppColors.textPrimary,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 12),
-            for (final key in descriptions)
-              Text(
-                L10n.t(key),
-                style: TextStyle(
-                  fontSize: 14,
-                  height: 1.7,
-                  color: AppColors.textSecondary,
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, bounds) {
+      // Center relative to the home page, including any tabs above this pane.
+      final header = viewportHeight == null
+          ? 0.0
+          : (viewportHeight! - bounds.maxHeight).clamp(0.0, bounds.maxHeight);
+      return Center(
+        child: SingleChildScrollView(
+          primary: false,
+          padding: EdgeInsets.fromLTRB(24, 24, 24, 90 + header),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 430),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 80,
+                  height: 80,
+                  decoration: BoxDecoration(
+                    color: _gold.withValues(alpha: .14),
+                    borderRadius: BorderRadius.circular(26),
+                  ),
+                  child: const Icon(
+                    Icons.workspace_premium_outlined,
+                    size: 36,
+                    color: Color(0xFFB18A49),
+                  ),
                 ),
-                textAlign: TextAlign.center,
-              ),
-            const SizedBox(height: 28),
-            ProBenefitsButton(reason: reason),
-            const SizedBox(height: 14),
-            Text(
-              L10n.t('proLegacyHint'),
-              style: TextStyle(fontSize: 12, color: AppColors.textTertiary),
-              textAlign: TextAlign.center,
+                const SizedBox(height: 24),
+                _copy(
+                  crypto: 'proCryptoTitle',
+                  forecast: 'assetForecast',
+                  style: TextStyle(
+                    fontSize: 23,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 300),
+                  child: _copy(
+                    crypto: 'proCryptoDescription',
+                    forecast: 'forecastDetail',
+                    style: TextStyle(
+                      fontSize: 14,
+                      height: 1.7,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 28),
+                ProBenefitsButton(reason: reason),
+                const SizedBox(height: 14),
+                Text(
+                  L10n.t('proLegacyHint'),
+                  style: TextStyle(fontSize: 12, color: AppColors.textTertiary),
+                  textAlign: TextAlign.center,
+                ),
+              ],
             ),
-          ],
-        ),
-      ),
-    ).withScrollEdges(),
+          ),
+        ).withScrollEdges(),
+      );
+    },
   );
 }
 

@@ -783,6 +783,10 @@ class AnalysisPageState extends State<AnalysisPage>
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    return LayoutBuilder(builder: _buildPager);
+  }
+
+  Widget _buildPager(BuildContext context, BoxConstraints viewport) {
     return AnalysisPager(
       controller: _pages,
       overview: widget.dashboard != null,
@@ -814,7 +818,7 @@ class AnalysisPageState extends State<AnalysisPage>
             builder: (context, _) {
               final demo = widget.dashboard!.demo;
               if (!demo && !ProService.instance.isPro) {
-                return const ProGate.forecast();
+                return ProGate.forecast(viewportHeight: viewport.maxHeight);
               }
               return ValueListenableBuilder(
                 valueListenable: PrivacyService.instance.hideAmounts,

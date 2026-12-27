@@ -305,6 +305,17 @@ void main() {
       await setTestPro(enabled: false);
       await tester.pumpAndSettle();
       expect(gate, findsOneWidget);
+      List<Rect> layout() => [
+        tester.getRect(find.byIcon(Icons.workspace_premium_outlined)),
+        tester.getRect(find.byType(ProBenefitsButton)),
+        tester.getRect(find.text(L10n.t('proLegacyHint'))),
+      ];
+      final forecastLayout = layout();
+      await tester.pumpWidget(
+        const MaterialApp(home: Scaffold(body: ProGate.crypto())),
+      );
+      await tester.pumpAndSettle();
+      expect(layout(), forecastLayout);
       await tester.pumpWidget(const SizedBox());
     });
   }
