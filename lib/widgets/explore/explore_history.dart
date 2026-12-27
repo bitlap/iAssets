@@ -69,6 +69,12 @@ class _HistoryState extends State<_History> {
     final body = ListenableBuilder(
       listenable: widget.desk,
       builder: (_, _) {
+        if (!widget.journal.reports.any((report) => report.claims.isNotEmpty)) {
+          return _emptyResults(
+            icon: Icons.history,
+            title: L10n.t('profitNoData'),
+          );
+        }
         final current = widget.notebook.read();
         final matches = widget.journal.reports
             .where(

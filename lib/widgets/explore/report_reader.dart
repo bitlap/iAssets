@@ -126,14 +126,15 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
   }
 
   Future<void> _report(ResearchReport r, {bool fromNote = false}) async {
+    final owner = agent.id;
     final stale = !desk.transient
-        ? !await desk.archive.current(agent.id, r.events)
+        ? !await desk.archive.current(owner, r.events)
         : r.events.any((e) {
             final latest = journal.events[e.id];
             return latest != null &&
                 (latest.version != e.version || latest.fact != e.fact);
           });
-    if (!mounted) return;
+    if (!mounted || agent.id != owner) return;
     final target = L10n.currentLocale.toLanguageTag();
     final translations = !preview && Platform.isIOS
         ? reportTranslations(r, target)

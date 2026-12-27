@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "d594bda9fcd5688c880379e7aa06a2d10b15c74b",
+  "sourceCommit": "752ecc2ca8b337406070ce2f6f9155bc3eef6ec2",
   "demoSeed": "20261226",
   "androidFlavor": "internal",
   "files": [
@@ -7,85 +7,85 @@
       "path": "docs/images/iphone-17-pro/showcase/en-light-overview.webp",
       "width": 1206,
       "height": 2622,
-      "sourcePngSha256": "85bee01b4706ef070402bb42cb8c1e7a5c730efa8ebf3f067bff539b9caa198f",
-      "sha256": "eea69794eb8931db78bbc9e2ee796f8ed9dd3bec6621a7f429943092acf1a710"
+      "sourcePngSha256": "62d01becaece163e6eb3b815433f31d8b368a05fb00fcc7b5a3ebf499b50ea99",
+      "sha256": "362dd76f0ebe535114d21e47849636186037dadff06f5facc5def6223a762dcf"
     },
     {
       "path": "docs/images/iphone-17-pro/showcase/zh-light-overview.webp",
       "width": 1206,
       "height": 2622,
-      "sourcePngSha256": "a8e99289744c86420d718e1bf4dce3b2fb5fd71d9dd647129a10b1286be05955",
-      "sha256": "1fa97701e6c7943cdc4b949be1b174ea291e219473abefb336d7cce19b89be6a"
+      "sourcePngSha256": "e098edf24f0fed4458fa430a54242421dd222ba3228592ce55905ffaa5e37189",
+      "sha256": "1ff249c5ce18671f5baaaf5753854de671a6398a7200ec140d25e7fc2c1b00ca"
     },
     {
       "path": "docs/images/iphone-17-pro/showcase/zh-hant-light-overview.webp",
       "width": 1206,
       "height": 2622,
-      "sourcePngSha256": "35daac4550a0a87dd4df1d3640c1a55f03a49dfdfab03d37b47defae3a761126",
-      "sha256": "bf9cce107641f02a012a5b00c0be4e8b9c44de1fff731e1c349bc4eab7867cc4"
+      "sourcePngSha256": "808f9f9dc0c3c544dd335abab581dce3c403b859cbd7ca9567461494ebe07212",
+      "sha256": "ae699b61d2acac6034bebb36e5adfb50651ff70b579bb3548d49f0947671ce35"
     },
     {
       "path": "docs/images/ipad-air-13/showcase/en-light-overview.webp",
       "width": 2048,
       "height": 2732,
-      "sourcePngSha256": "b510069c879f2a6dd1036dbe8e026d92bcc38784f9b3a28e3e421e23018dcacb",
-      "sha256": "6a45fe4cdce6d9a75969d552b5f75efdebf929bfa9bbdfb704830b403734f940"
+      "sourcePngSha256": "f6d4dbd6df2646ce12ce911f524edd46153a307e2e204fd4772c7ef29723bb24",
+      "sha256": "6a06c72454099f3d7a4b51b82391499f06a757f737587033ed9fb674755e30a6"
     },
     {
       "path": "docs/images/ipad-air-13/showcase/zh-light-overview.webp",
       "width": 2048,
       "height": 2732,
-      "sourcePngSha256": "231610f90d8edd9c3b1fff453e6be13b597609d62adcc5e6b808f49484d6a9a8",
-      "sha256": "f06d618d24a3ab111872f8228973d0aa0c3547acb0d280e8fcb823117b877fef"
+      "sourcePngSha256": "1aae3fe1992e4ea15ddab52621a2064c0c2ff612f0406727b8b40565c98b2e40",
+      "sha256": "e847ccbd72a90075c5276c0a2abec2eb3633ca8a29fc3dc14d8bfb16f4df63de"
     },
     {
       "path": "docs/images/ipad-air-13/showcase/zh-hant-light-overview.webp",
       "width": 2048,
       "height": 2732,
-      "sourcePngSha256": "f799a0092632b3572914cbfb4704797963a73bc1ed60d64f6d8d8ea501611d24",
-      "sha256": "885022d6636bbf0ec1fa16436417b2e179975c4445de210046f17f1255d48fb8"
+      "sourcePngSha256": "f831426638dc9bb53767721ce13ee61330e06d464cb212c4a414b3ef5eafb968",
+      "sha256": "7d98f0ddca2634e7a045428995ad364e4bfe7b38bf75df285ba2ce633d306e18"
     },
     {
       "path": "docs/images/android-beta/phone/en-light-overview.png",
       "width": 1080,
       "height": 2424,
-      "sourcePngSha256": "4c568d2c0f96efca069f080204d3170610e783a000435d52ca5b290c6c96d7a2",
-      "sha256": "4c568d2c0f96efca069f080204d3170610e783a000435d52ca5b290c6c96d7a2"
+      "sourcePngSha256": "fd8376b4ea7028800cba1c8c938704addca1bc77d53f0abb0ea054522ff75418",
+      "sha256": "fd8376b4ea7028800cba1c8c938704addca1bc77d53f0abb0ea054522ff75418"
     },
     {
       "path": "docs/images/android-beta/phone/zh-light-overview.png",
       "width": 1080,
       "height": 2424,
-      "sourcePngSha256": "266dd3e907357a018977cc775f69e4d8ebdd0a4bbfc894619e64fadfae15f6d1",
-      "sha256": "266dd3e907357a018977cc775f69e4d8ebdd0a4bbfc894619e64fadfae15f6d1"
+      "sourcePngSha256": "a23f22f86deadeb2a88ef39b7297bbaeda64f3e3a1396565d10941fd03fd6ae5",
+      "sha256": "a23f22f86deadeb2a88ef39b7297bbaeda64f3e3a1396565d10941fd03fd6ae5"
     },
     {
       "path": "docs/images/android-beta/phone/zh-hant-light-overview.png",
       "width": 1080,
       "height": 2424,
-      "sourcePngSha256": "44661f2b0501fcd6710ebf074dd59ea474ff26023d5cec654314d5ed03928fbd",
-      "sha256": "44661f2b0501fcd6710ebf074dd59ea474ff26023d5cec654314d5ed03928fbd"
+      "sourcePngSha256": "ca15ac31d6de0a764602febcda5ecf4e8a8ead4695f8f0c01928ad21d9349c72",
+      "sha256": "ca15ac31d6de0a764602febcda5ecf4e8a8ead4695f8f0c01928ad21d9349c72"
     },
     {
       "path": "docs/images/android-beta/tablet/en-light-overview.png",
       "width": 2560,
       "height": 1600,
-      "sourcePngSha256": "28b69e37763d176e9f10ef3873497162ad2f14cb6d63cd85196eaa35811f4df3",
-      "sha256": "28b69e37763d176e9f10ef3873497162ad2f14cb6d63cd85196eaa35811f4df3"
+      "sourcePngSha256": "2b36d75c6f12988efb664aef807b867ea5fd620f1af4ddef9fb51df9bd05c230",
+      "sha256": "2b36d75c6f12988efb664aef807b867ea5fd620f1af4ddef9fb51df9bd05c230"
     },
     {
       "path": "docs/images/android-beta/tablet/zh-light-overview.png",
       "width": 2560,
       "height": 1600,
-      "sourcePngSha256": "dc404c7e9be2bcd1bb5e0f3f36a20f44f96591431a9fc339689964bb8a727c4b",
-      "sha256": "dc404c7e9be2bcd1bb5e0f3f36a20f44f96591431a9fc339689964bb8a727c4b"
+      "sourcePngSha256": "927c9f556f1e6e9e1dbe7efaa34ee05161923693fbfb8f263e8cd1b2f3c9c432",
+      "sha256": "927c9f556f1e6e9e1dbe7efaa34ee05161923693fbfb8f263e8cd1b2f3c9c432"
     },
     {
       "path": "docs/images/android-beta/tablet/zh-hant-light-overview.png",
       "width": 2560,
       "height": 1600,
-      "sourcePngSha256": "aeeab818d939154f5287639b47793c7b594312cbbfa9cd31f5f1ea404625ab2a",
-      "sha256": "aeeab818d939154f5287639b47793c7b594312cbbfa9cd31f5f1ea404625ab2a"
+      "sourcePngSha256": "3984df010713eb69d075a5f30d75cd71682cf3e4dfd2d943348c9ea2d80d3367",
+      "sha256": "3984df010713eb69d075a5f30d75cd71682cf3e4dfd2d943348c9ea2d80d3367"
     }
   ]
 }

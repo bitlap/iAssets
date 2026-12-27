@@ -649,56 +649,71 @@ class _ExplorePageState extends State<ExplorePage>
         Text(L10n.t('researchDisclaimer'), style: TextStyles.body13Grey),
       ],
     );
+    final panes = Row(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(
+          flex: 6,
+          child: ListView(
+            primary: !split,
+            key: ValueKey('researcher-${agent.id}'),
+            padding: _pagePadding,
+            children: [
+              if (widget.preview && !split) ...[
+                Text(L10n.t('guideDemo'), style: TextStyles.body13Grey),
+                _gap,
+              ],
+              _sectionHeading(
+                Icons.smart_toy_outlined,
+                L10n.t('exploreAgents'),
+              ),
+              _gap,
+              ...overview,
+              _gap,
+              if (!widget.preview)
+                privacy
+              else if (widget.canStart)
+                AppActionButton(
+                  key: const ValueKey('start-explore'),
+                  text: '${L10n.t("exploreTitle")} · Pro',
+                  onTap: () => Navigator.pop(context, true),
+                ),
+            ],
+          ),
+        ),
+        if (split)
+          Expanded(
+            flex: 5,
+            child: _History(
+              desk,
+              journal,
+              scopeName,
+              _report,
+              notebook,
+              key: ValueKey(agent.id),
+              embedded: true,
+            ),
+          ),
+      ],
+    );
     return _frame(
       context,
       L10n.t(widget.preview ? 'demoResearch' : 'exploreTitle'),
-      Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(
-            flex: 6,
-            child: ListView(
-              primary: !split,
-              key: ValueKey('researcher-${agent.id}'),
-              padding: _pagePadding,
+      widget.preview && split
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (widget.preview) ...[
-                  Text(L10n.t('guideDemo'), style: TextStyles.body13Grey),
-                  _gap,
-                ],
-                _sectionHeading(
-                  Icons.smart_toy_outlined,
-                  L10n.t('exploreAgents'),
-                ),
-                _gap,
-                ...overview,
-                _gap,
-                if (!widget.preview)
-                  privacy
-                else if (widget.canStart)
-                  AppActionButton(
-                    key: const ValueKey('start-explore'),
-                    text: '${L10n.t("exploreTitle")} · Pro',
-                    onTap: () => Navigator.pop(context, true),
+                Padding(
+                  padding: _pagePadding.copyWith(bottom: 0),
+                  child: Text(
+                    L10n.t('guideDemo'),
+                    style: TextStyles.body13Grey,
                   ),
+                ),
+                Expanded(child: panes),
               ],
-            ),
-          ),
-          if (split)
-            Expanded(
-              flex: 5,
-              child: _History(
-                desk,
-                journal,
-                scopeName,
-                _report,
-                notebook,
-                key: ValueKey(agent.id),
-                embedded: true,
-              ),
-            ),
-        ],
-      ),
+            )
+          : panes,
       maxWidth: split ? 1240 : 720,
       actions: widget.preview
           ? null

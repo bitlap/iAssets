@@ -40,6 +40,32 @@ void main() {
     expect(IcloudStorage.hasPendingStorageWork, isFalse);
   }
 
+  testWidgets(
+    '演示组合从股票卡片打开 AI 探索，返回仍在股票页',
+    (tester) async {
+      final sample = DemoPortfolio(DateTime(2026, 12, 23));
+      addTearDown(sample.crypto.dispose);
+      addTearDown(sample.dividendEstimatesRevision.dispose);
+      await tester.pumpWidget(
+        DemoScope(portfolio: sample, child: const MyApp()),
+      );
+      await tester.pumpAndSettle();
+      final entry = find.byKey(const ValueKey('stock-explore')).hitTestable();
+      expect(entry, findsOneWidget);
+      await tester.tap(entry);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('latest-report')), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('explore-back')));
+      await tester.pumpAndSettle();
+      expect(entry, findsOneWidget);
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+    variant: const TargetPlatformVariant({
+      TargetPlatform.iOS,
+      TargetPlatform.android,
+    }),
+  );
+
   testWidgets('演示首页启动加密货币查询时同步更新加载状态', (tester) async {
     final sample = DemoPortfolio(DateTime(2026, 12, 23));
     try {
