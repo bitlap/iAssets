@@ -1,5 +1,5 @@
-• Koble til nyhetskilder i KI-utforskning og sjekk filtrene for nyheter og tidligere rapporter.
-• Sjekk modellens funksjoner og forbruk. Sammenlign rapporter med og uten dybdeundersøkelser. Tilkoblingstester og rapporter kan koste penger.
+• Tidligere KI-undersøkelser overføres ikke. Eiendelene dine påvirkes ikke. Sett opp modeller, nyhetskilder og agenter på nytt.
+• Endre en instruksjon, start appen på nytt og sjekk opprinnelige instruksjoner, kildehenvisninger og vurderinger i tidligere rapporter. Modellkall kan koste ekstra.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

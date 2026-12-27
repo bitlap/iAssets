@@ -1,5 +1,5 @@
-• Tautkan sumber berita di Jelajah AI dan periksa filter berita serta laporan terdahulu.
-• Periksa kemampuan dan penggunaan model. Bandingkan laporan dengan dan tanpa riset mendalam. Uji koneksi dan pembuatan laporan dapat dikenai biaya.
+• Riwayat riset AI lama tidak diimpor. Aset Anda tidak terpengaruh. Atur ulang model, sumber berita, dan agen.
+• Ubah perintah, mulai ulang aplikasi, lalu periksa perintah asli, kutipan, dan penilaian di laporan sebelumnya. Panggilan model mungkin dikenai biaya.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

@@ -1,5 +1,5 @@
-• Koppla nyhetskällor i AI-utforskningen och kontrollera filtren för nyheter och tidigare rapporter.
-• Kontrollera modellens funktioner och förbrukning. Jämför rapporter med och utan fördjupad research. Anslutningstester och rapporter kan kosta pengar.
+• Tidigare AI-undersökningar överförs inte. Dina tillgångar påverkas inte. Ställ in modeller, nyhetskällor och agenter igen.
+• Ändra en instruktion, starta om appen och kontrollera ursprungliga instruktioner, källhänvisningar och omdömen i tidigare rapporter. Modellanrop kan kosta extra.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

@@ -1,5 +1,5 @@
-• Pautkan sumber berita dalam Teroka AI dan semak penapis berita serta laporan terdahulu.
-• Semak keupayaan dan penggunaan model. Bandingkan laporan dengan dan tanpa penyelidikan mendalam. Ujian sambungan dan penjanaan laporan mungkin dikenakan caj.
+• Rekod penyelidikan AI terdahulu tidak diimport. Aset anda tidak terjejas. Sediakan semula model, sumber berita dan ejen.
+• Ubah arahan, mulakan semula aplikasi dan semak arahan asal, petikan serta penilaian dalam laporan terdahulu. Panggilan model mungkin dikenakan bayaran.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

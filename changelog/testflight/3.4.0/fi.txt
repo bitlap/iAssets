@@ -1,5 +1,5 @@
-• Liitä uutislähteitä tekoälyosiossa ja tarkista uutisten ja aiempien raporttien suodattimet.
-• Tarkista mallin ominaisuudet ja käyttö. Vertaa raportteja syvätutkimuksen kanssa ja ilman sitä. Yhteystesti ja raportit voivat olla maksullisia.
+• Aiemmat tekoälytutkimukset eivät siirry. Varasi säilyvät ennallaan. Määritä mallit, uutislähteet ja agentit uudelleen.
+• Muokkaa kehotetta, käynnistä sovellus uudelleen ja tarkista vanhojen raporttien alkuperäiset kehotteet, lähdeviitteet ja arviot. Mallikutsut voivat olla maksullisia.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

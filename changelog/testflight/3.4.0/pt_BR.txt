@@ -1,5 +1,5 @@
-• Vincule fontes na área de IA e confira os filtros de notícias e relatórios anteriores.
-• Confira os recursos e o uso do modelo. Compare relatórios com e sem pesquisa aprofundada. O teste de conexão e a geração de relatórios podem ter custos.
+• O histórico de pesquisa com IA não será importado. Seus ativos não serão afetados. Configure novamente os modelos, as fontes e os agentes.
+• Edite uma instrução, reinicie o app e confira as instruções originais, as citações e as avaliações nos relatórios anteriores. As chamadas ao modelo podem ser cobradas.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

@@ -1,5 +1,5 @@
-• Liên kết nguồn tin trong mục khám phá AI và kiểm tra bộ lọc tin tức và báo cáo trước đây.
-• Kiểm tra tính năng và mức sử dụng mô hình. So sánh báo cáo khi bật và tắt nghiên cứu chuyên sâu. Việc thử kết nối và tạo báo cáo có thể mất phí.
+• Lịch sử nghiên cứu AI cũ sẽ không được nhập. Tài sản không bị ảnh hưởng. Hãy thiết lập lại mô hình, nguồn tin và tác nhân.
+• Sửa câu lệnh, khởi động lại ứng dụng và kiểm tra câu lệnh gốc, trích dẫn và đánh giá trong các báo cáo trước. Lệnh gọi mô hình có thể mất phí.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

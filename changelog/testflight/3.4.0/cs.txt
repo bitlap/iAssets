@@ -1,5 +1,5 @@
-• V průzkumu s AI propojte zdroje a ověřte filtry zpráv a starších přehledů.
-• Zkontrolujte možnosti a využití modelu. Porovnejte přehledy se zapnutým a vypnutým hloubkovým průzkumem. Test připojení a tvorba přehledů mohou být zpoplatněny.
+• Staré záznamy průzkumu s AI se nepřenesou. Majetek zůstane beze změn. Znovu nastavte modely, zdroje a agenty.
+• Změňte zadání, restartujte aplikaci a ve starších zprávách ověřte původní zadání, citace a hodnocení. Volání modelu může být zpoplatněno.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

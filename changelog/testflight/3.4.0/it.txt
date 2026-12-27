@@ -1,5 +1,5 @@
-• Collega le fonti nell’area IA e verifica i filtri delle notizie e dei rapporti precedenti.
-• Controlla le funzioni e l’utilizzo del modello. Confronta i rapporti con e senza ricerca approfondita. Il test di connessione e i rapporti possono comportare costi.
+• Le ricerche IA precedenti non verranno importate. Il patrimonio resta invariato. Riconfigura modelli, fonti e agenti.
+• Modifica un’istruzione, riavvia l’app e verifica le istruzioni originali, le citazioni e le valutazioni nei rapporti precedenti. Le chiamate al modello possono essere a pagamento.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

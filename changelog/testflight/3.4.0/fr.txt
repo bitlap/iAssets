@@ -1,5 +1,5 @@
-• Associez des sources dans l’espace IA et vérifiez les filtres des actualités et des rapports précédents.
-• Vérifiez les capacités et la consommation du modèle. Comparez les rapports avec et sans recherche approfondie. Le test de connexion et les rapports peuvent être facturés.
+• Les anciennes recherches IA ne seront pas importées. Vos actifs restent inchangés. Reconfigurez les modèles, les sources et les agents.
+• Modifiez une consigne, relancez l’app et vérifiez les consignes d’origine, les citations et les avis des anciens rapports. Les appels au modèle peuvent être payants.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

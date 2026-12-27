@@ -1,5 +1,5 @@
-• Verknüpfe Nachrichtenquellen im KI-Bereich und prüfe die Filter für Meldungen und frühere Berichte.
-• Prüfe Modellfunktionen und Verbrauch. Vergleiche Berichte mit und ohne vertiefte Recherche. Verbindungstests und Berichte können Kosten verursachen.
+• Bisherige KI-Recherchen werden nicht übernommen. Dein Vermögen bleibt unverändert. Richte Modelle, Nachrichtenquellen und Agenten erneut ein.
+• Ändere eine Anweisung, starte die App neu und prüfe ursprüngliche Anweisungen, Quellen und Bewertungen in älteren Berichten. Modellaufrufe können kostenpflichtig sein.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

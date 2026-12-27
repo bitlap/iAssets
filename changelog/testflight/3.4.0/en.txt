@@ -1,5 +1,5 @@
-• Link news sources in AI Explore and check the filters for news and past reports.
-• Check model capabilities and usage. Compare reports with deep research on and off. Connection tests and reports may incur charges.
+• Previous AI Explore records won’t transfer. Your assets are unaffected. Set up models, feeds and agents again.
+• Edit a prompt, restart the app and check the original prompts, citations and feedback in past reports. Model calls may cost extra.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 
