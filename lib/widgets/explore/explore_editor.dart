@@ -270,7 +270,7 @@ class _EditorState extends State<_Editor> {
       }),
       child: _sectionHeading(
         Icons.rss_feed_rounded,
-        '${L10n.t(branch.label)} · ${_count(count)}',
+        _countLabel(branch.label, count),
         trailing: Icon(
           open ? Icons.expand_less : Icons.expand_more,
           size: 20,

@@ -1,5 +1,11 @@
 part of 'explore_page.dart';
 
+String _count(int count) =>
+    NumberFormat.decimalPattern(L10n.intlLocale).format(count);
+
+String _countLabel(String key, int count) =>
+    '${L10n.t(key)} · ${_count(count)}';
+
 /// Glass belongs to navigation, never to every row of a long feed.
 Widget _navGlass(Widget child) => AppGlass(
   shadow: false,

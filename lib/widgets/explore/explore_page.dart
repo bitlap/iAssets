@@ -559,7 +559,7 @@ class _ExplorePageState extends State<ExplorePage>
                     agent.name,
                     if (agent.plan.stocks.isNotEmpty)
                       agent.plan.stocks.map((s) => s.code).join(' · '),
-                    '${L10n.t("exploreFeed")} × ${agent.plan.sources.length}',
+                    _countLabel('exploreFeed', agent.plan.sources.length),
                   ].join(' · '),
             style: _ExploreText.detail,
           ),

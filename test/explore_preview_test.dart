@@ -30,7 +30,8 @@ void main() {
       greaterThan(t.getRect(key('latest-report')).right),
     );
     expect(find.text('全部 5'), findsOneWidget);
-    await t.tap(key('history-reviewed'));
+    expect(key('history-reviewed'), findsNothing);
+    await t.enterText(key('history-search'), L10n.t('demoReview'));
     await t.pumpAndSettle();
     expect(find.text('全部 1'), findsOneWidget);
     await t.tap(find.text(L10n.t('exploreCompany')));
@@ -138,12 +139,8 @@ void main() {
       await tap(find.text('资讯 2'));
       expect(find.textContaining('★★★★'), findsNothing);
       await tap(find.text('综合 2'));
-      await tap(key('history-reviewed'));
-      expect(find.text('全部 1'), findsOneWidget);
-      expect(find.text('综合 1'), findsOneWidget);
-      expect(find.text('资讯 0'), findsOneWidget);
-      await tap(key('history-reviewed'));
-      expect(find.text('全部 5'), findsOneWidget);
+      expect(key('history-reviewed'), findsNothing);
+      expect(find.textContaining('研究笔记 · 1'), findsWidgets);
       await t.enterText(key('history-search'), L10n.t('demoReview'));
       await t.pumpAndSettle();
       expect(find.textContaining('★★★★'), findsOneWidget);

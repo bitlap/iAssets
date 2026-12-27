@@ -46,7 +46,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
       return [
         L10n.t('combinedReport'),
         if (report.feedbackCount > 0)
-          "${L10n.t('reportFeedback')} × ${report.feedbackCount}",
+          _countLabel('reportFeedback', report.feedbackCount),
       ].join(' · ');
     }
     if (indexedPlan != agent.plan) {
@@ -277,7 +277,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                           tilePadding: EdgeInsets.zero,
                           title: _sectionHeading(
                             Icons.library_books_outlined,
-                            '${L10n.t("analysisSource")} · ${_count(r.events.length)}',
+                            _countLabel('analysisSource', r.events.length),
                           ),
                           shape: const Border(),
                           collapsedShape: const Border(),
@@ -376,7 +376,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                             [
                               L10n.t('exploreReport'),
                               if (attached > 0)
-                                "${L10n.t('exploreNotes')} × $attached",
+                                _countLabel('exploreNotes', attached),
                             ].join(' + '),
                           ),
                         )) {

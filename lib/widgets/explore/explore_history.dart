@@ -62,7 +62,6 @@ class _History extends StatefulWidget {
 
 class _HistoryState extends State<_History> {
   final search = TextEditingController();
-  bool reviewed = false;
   late _ReportType filter = widget.initialFilter;
   @override
   void dispose() {
@@ -81,7 +80,6 @@ class _HistoryState extends State<_History> {
             .where(
               (r) =>
                   r.claims.isNotEmpty &&
-                  (!reviewed || r.feedback != null) &&
                   (search.text.trim().isEmpty ||
                       r.matchesHistory(search.text, widget.scope(r)) ||
                       r
@@ -102,38 +100,19 @@ class _HistoryState extends State<_History> {
               padding: _searchPadding.copyWith(
                 top: widget.embedded ? 0 : AppLayout.sectionGap,
               ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      style: TextStyles.inputText,
-                      key: const ValueKey('history-search'),
-                      controller: search,
-                      autocorrect: false,
-                      enableSuggestions: false,
-                      textInputAction: TextInputAction.search,
-                      onChanged: (_) => setState(() {}),
-                      decoration: _searchDecoration(
-                        context,
-                        L10n.t('historySearch'),
-                        search.text.isEmpty
-                            ? null
-                            : () => setState(search.clear),
-                      ),
-                    ),
-                  ),
-                  IconButton(
-                    key: const ValueKey('history-reviewed'),
-                    tooltip: L10n.t('reportFeedback'),
-                    isSelected: reviewed,
-                    selectedIcon: Icon(Icons.star, color: AppColors.accent),
-                    icon: Icon(
-                      Icons.star_outline,
-                      color: AppColors.textSecondary,
-                    ),
-                    onPressed: () => setState(() => reviewed = !reviewed),
-                  ),
-                ],
+              child: TextField(
+                style: TextStyles.inputText,
+                key: const ValueKey('history-search'),
+                controller: search,
+                autocorrect: false,
+                enableSuggestions: false,
+                textInputAction: TextInputAction.search,
+                onChanged: (_) => setState(() {}),
+                decoration: _searchDecoration(
+                  context,
+                  L10n.t('historySearch'),
+                  search.text.isEmpty ? null : () => setState(search.clear),
+                ),
               ),
             ),
             Padding(
@@ -157,7 +136,7 @@ class _HistoryState extends State<_History> {
                       keyboardDismissBehavior:
                           ScrollViewKeyboardDismissBehavior.onDrag,
                       padding: _pagePadding,
-                      key: ValueKey((filter, reviewed, search.text)),
+                      key: ValueKey((filter, search.text)),
                       itemCount: rows.length,
                       separatorBuilder: (_, _) => _gap,
                       itemBuilder: (_, index) {
@@ -183,7 +162,7 @@ class _HistoryState extends State<_History> {
                                         L10n.t('reportNews'),
                                       widget.scope(r),
                                       if (count > 0)
-                                        "${L10n.t('exploreNotes')} × $count",
+                                        _countLabel('exploreNotes', count),
                                     ].join(' · '),
                                     style: _ExploreText.detail,
                                   ),

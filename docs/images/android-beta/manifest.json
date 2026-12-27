@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "163d69fcb45614bbe49309d50130bebaf5419f02c226caa4848abe5f4720f0c9",
+    "uiSha256": "32b223de551e0ff0a475249adc71ff80f817b30343bf717d0e49347bbfef80f2",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "历史报告入口新增副标题，手机和平板的八个展示场景均未涉及此入口。"
+    "reason": "历史报告搜索与数量格式调整，未涉及手机和平板的八个展示场景。"
   }
 }

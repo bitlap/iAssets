@@ -171,6 +171,6 @@ class _NoteDetailsState extends State<_NoteDetails>
 
   Widget _heading(IconData icon, String key, int count) => Padding(
     padding: const EdgeInsets.symmetric(vertical: AppLayout.sectionGap),
-    child: _sectionHeading(icon, '${L10n.t(key)} · ${_count(count)}'),
+    child: _sectionHeading(icon, _countLabel(key, count)),
   );
 }

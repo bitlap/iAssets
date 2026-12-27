@@ -80,9 +80,6 @@ class _News extends StatefulWidget {
   State<_News> createState() => _NewsState();
 }
 
-String _count(int count) =>
-    NumberFormat.decimalPattern(L10n.intlLocale).format(count);
-
 String _summary(ResearchReport r) {
   final v = r.review;
   if (v == null) {
@@ -655,7 +652,7 @@ class _NewsState extends State<_News>
         L10n.t('aiUpdated'),
         fraction,
       ] else
-        '${L10n.t("exploreFeed")} · ${_count(agent.plan.sources.length)}',
+        _countLabel('exploreFeed', agent.plan.sources.length),
       if (!busy && progress != null)
         '${L10n.t("reportNews")} +${_count(progress.added)}',
     ].join(' · ');
@@ -724,9 +721,9 @@ class _NewsState extends State<_News>
               Text(
                 [
                   if (feedback.isNotEmpty)
-                    "${L10n.t('reportFeedback')} × ${feedback.length}",
+                    _countLabel('reportFeedback', feedback.length),
                   if (visibleNotes.isNotEmpty)
-                    "${L10n.t('noteMemory')} · ${L10n.t('exploreNotes')} × ${visibleNotes.length}",
+                    "${L10n.t('noteMemory')} · ${_countLabel('exploreNotes', visibleNotes.length)}",
                 ].join(' · '),
                 style: _ExploreText.detail,
               ),
@@ -750,7 +747,7 @@ class _NewsState extends State<_News>
               color: AppColors.accent,
             ),
             title: Text(
-              '${L10n.t("exploreNews")} · ${_count(events.length)}',
+              _countLabel('exploreNews', events.length),
               style: _ExploreText.title,
             ),
             subtitle: _tileDetail(_refreshStatus(busy)),
@@ -780,7 +777,7 @@ class _NewsState extends State<_News>
               title: Text(
                 reports.isEmpty
                     ? L10n.t('reportHistory')
-                    : '${L10n.t("reportHistory")} · ${_count(reports.length)}',
+                    : _countLabel('reportHistory', reports.length),
                 style: _ExploreText.title,
               ),
               subtitle: _tileDetail(_explanation('historySearch')),
@@ -976,7 +973,7 @@ class _NewsState extends State<_News>
         children: [
           _sectionHeading(
             Icons.dynamic_feed_outlined,
-            '${L10n.t("exploreFeed")} · ${_count(shown.length)}',
+            _countLabel('exploreFeed', shown.length),
             trailing: preview
                 ? null
                 : busy

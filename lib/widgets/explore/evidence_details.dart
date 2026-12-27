@@ -3,9 +3,8 @@ part of 'explore_page.dart';
 Widget _publishedAt(PublicEvidence event) =>
     Text(AppDateTime.timestamp(event.publishedAt), style: _ExploreText.detail);
 
-String? _relatedReports(int? count) => count != null && count > 0
-    ? '${L10n.t("relatedReports")} · ${_count(count)}'
-    : null;
+String? _relatedReports(int? count) =>
+    count != null && count > 0 ? _countLabel('relatedReports', count) : null;
 
 mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
   Future<void> _showEvidence(PublicEvidence event) async {
