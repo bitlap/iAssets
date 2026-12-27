@@ -68,6 +68,17 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
         ),
       ],
     );
+    final heading = _sectionHeading(Icons.link, _relatedReports(links.length));
+    if (links.isEmpty) {
+      return _emptyResults(
+        icon: Icons.description_outlined,
+        title: L10n.t('profitNoData'),
+        header: [
+          for (final row in versions) ...[article(row), _gap],
+          heading,
+        ],
+      );
+    }
     return CustomScrollView(
       slivers: [
         SliverPadding(
@@ -75,14 +86,7 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
           sliver: SliverMainAxisGroup(
             slivers: [
               SliverList.list(
-                children: [
-                  article(versions.first),
-                  _gap,
-                  _sectionHeading(Icons.link, _relatedReports(links.length)),
-                  _gap,
-                  if (links.isEmpty)
-                    Text(L10n.t('profitNoData'), style: TextStyles.body13Grey),
-                ],
+                children: [article(versions.first), _gap, heading, _gap],
               ),
               SliverList.builder(
                 itemCount: links.length,

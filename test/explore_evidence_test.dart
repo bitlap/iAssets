@@ -7,6 +7,7 @@ import 'package:assets/ai/storage/research_database.dart';
 import 'package:assets/ai/storage/research_store.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/widgets/common/app_theme.dart';
+import 'package:assets/widgets/common/empty_state_widget.dart';
 import 'package:assets/widgets/explore/explore_page.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -56,6 +57,11 @@ class _Archive extends ResearchArchive {
 }
 
 class _Desk extends ResearchDesk {
+  void clearReports(String id) {
+    journal(id).reports.clear();
+    notifyListeners();
+  }
+
   final _archive = _Archive();
   @override
   _Archive get archive => _archive;
@@ -126,6 +132,22 @@ void main() {
       await tap(find.text('Cited finding'));
       expect(find.byKey(const ValueKey('report-evidence')), findsOneWidget);
       expect(find.byKey(const ValueKey('add-note')), findsOneWidget);
+      await t.pageBack();
+      await t.pumpAndSettle();
+      desk.clearReports(agent.id);
+      await t.pumpAndSettle();
+      final empty = find.byType(EmptyStateWidget);
+      final group = find.descendant(of: empty, matching: find.byType(Row));
+      final bounds = t.getRect(find.byType(CustomScrollView));
+      final header = find
+          .ancestor(of: find.text('关联报告 · 0'), matching: find.byType(Row))
+          .first;
+      expect(find.text(L10n.t('profitNoData')), findsOneWidget);
+      expect(t.getCenter(group).dx, closeTo(bounds.center.dx, 1));
+      expect(
+        t.getCenter(group).dy,
+        closeTo((t.getBottomLeft(header).dy + bounds.bottom) / 2, 1),
+      );
     });
   }
 }

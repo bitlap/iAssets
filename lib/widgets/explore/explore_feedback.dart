@@ -77,10 +77,3 @@ class _SearchInputState extends State<_SearchInput> {
     },
   );
 }
-
-Widget _noMatches() => SingleChildScrollView(
-  child: EmptyStateWidget(
-    icon: Icons.search_off_outlined,
-    title: L10n.t('aiNoMatch'),
-  ),
-);

@@ -14,6 +14,7 @@ import '../../ai/feeds/protocols/feed_protocols.dart';
 import '../../ai/feeds/feed_source.dart';
 import '../../ai/core/research_failure.dart';
 import '../common/empty_state_widget.dart';
+import '../common/sliver_empty_state.dart';
 import '../../ai/feeds/feed_rights.dart';
 import '../../ai/models/model_catalog.dart';
 import '../../ai/models/model_calls.dart';
@@ -67,6 +68,26 @@ String _service(ModelService service) =>
 
 const _pagePadding = EdgeInsets.fromLTRB(16, AppLayout.sectionGap, 16, 24);
 const _gap = SizedBox(height: AppLayout.sectionGap);
+
+Widget _emptyResults({
+  required IconData icon,
+  required String title,
+  List<Widget> header = const [],
+}) => CustomScrollView(
+  slivers: [
+    if (header.isNotEmpty)
+      SliverPadding(
+        padding: _pagePadding.copyWith(bottom: 0),
+        sliver: SliverList.list(children: header),
+      ),
+    SliverEmptyState(
+      child: EmptyStateWidget(icon: icon, title: title),
+    ),
+  ],
+);
+
+Widget _noMatches() =>
+    _emptyResults(icon: Icons.search_off_outlined, title: L10n.t('aiNoMatch'));
 
 Widget _sectionHeading(IconData icon, String title, {Widget? trailing}) => Row(
   spacing: AppLayout.sectionGap,

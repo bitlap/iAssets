@@ -80,33 +80,34 @@ class _NoteDetailsState extends State<_NoteDetails>
           }
         }
         final items = sources.values.toList();
+        final panel = DetailPanel(
+          children: [
+            Text(
+              '${AppDateTime.timestamp(note.created)} · ${_revision(note.revision)}',
+              style: TextStyles.body13Grey,
+            ),
+            Text(_noteStatus(note), style: TextStyles.body13Grey),
+            SensitiveText(note.text, style: TextStyles.bodyRegular),
+          ],
+        );
+        final heading = _heading(
+          Icons.auto_awesome,
+          'exploreReport',
+          reports.length,
+        );
+        if (reports.isEmpty) {
+          return _emptyResults(
+            icon: Icons.description_outlined,
+            title: L10n.t('profitNoData'),
+            header: [panel, heading],
+          );
+        }
         return ListView.builder(
           padding: _pagePadding,
-          itemCount:
-              2 + reports.length + (items.isEmpty ? 1 : items.length + 1),
+          itemCount: 3 + reports.length + items.length,
           itemBuilder: (_, index) {
-            if (index == 0) {
-              return DetailPanel(
-                children: [
-                  Text(
-                    '${AppDateTime.timestamp(note.created)} · ${_revision(note.revision)}',
-                    style: TextStyles.body13Grey,
-                  ),
-                  Text(_noteStatus(note), style: TextStyles.body13Grey),
-                  SensitiveText(note.text, style: TextStyles.bodyRegular),
-                ],
-              );
-            }
-            if (index == 1) {
-              return _heading(
-                Icons.auto_awesome,
-                'exploreReport',
-                reports.length,
-              );
-            }
-            if (items.isEmpty && reports.isEmpty) {
-              return Text(L10n.t('profitNoData'), style: TextStyles.body13Grey);
-            }
+            if (index == 0) return panel;
+            if (index == 1) return heading;
             if (index < reports.length + 2) {
               final report = reports[index - 2];
               return Padding(
