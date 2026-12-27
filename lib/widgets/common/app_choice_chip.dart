@@ -49,14 +49,11 @@ Widget appChoiceChip({
           ),
     showCheckmark: false,
     selectedColor: AppColors.primaryButton,
-    backgroundColor: embedded ? Colors.transparent : AppColors.surfaceMuted,
+    // 透明填充会露出 ChoiceChip 自带的 Material 底色。
+    backgroundColor: AppColors.surfaceMuted,
     surfaceTintColor: Colors.transparent,
     labelStyle: TextStyles.filterLabel.copyWith(
-      color: selected
-          ? AppColors.onAccent
-          : embedded
-          ? AppColors.accent
-          : AppColors.textPrimary,
+      color: selected ? AppColors.onAccent : AppColors.textPrimary,
     ),
     side: embedded
         ? BorderSide.none

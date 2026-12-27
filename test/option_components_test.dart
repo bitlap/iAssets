@@ -55,6 +55,45 @@ void main() {
   });
 
   for (final brightness in Brightness.values) {
+    testWidgets('卡片内选项在 $brightness 使用主题底色，选中后使用主按钮颜色', (tester) async {
+      final previous = AppColors.isDark ? Brightness.dark : Brightness.light;
+      AppColors.applyBrightness(brightness);
+      addTearDown(() => AppColors.applyBrightness(previous));
+      var selected = false;
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(brightness),
+          home: Scaffold(
+            body: StatefulBuilder(
+              builder: (_, update) => appChoiceChip(
+                embedded: true,
+                label: const Text('每天'),
+                selected: selected,
+                onSelected: (value) => update(() => selected = value),
+              ),
+            ),
+          ),
+        ),
+      );
+      final chip = find.byType(ChoiceChip);
+      for (final active in [false, true, false]) {
+        if (active != selected) await tester.tap(chip);
+        await tester.pumpAndSettle();
+        final ink = tester.widget<Ink>(
+          find.descendant(of: chip, matching: find.byType(Ink)),
+        );
+        expect(
+          (ink.decoration! as ShapeDecoration).color,
+          active ? AppColors.primaryButton : AppColors.surfaceMuted,
+        );
+        expect(
+          DefaultTextStyle.of(tester.element(find.text('每天'))).style.color,
+          active ? AppColors.onAccent : AppColors.textPrimary,
+        );
+        expect(tester.widget<ChoiceChip>(chip).side, BorderSide.none);
+      }
+    });
+
     testWidgets('选项、主次按钮与标签在 $brightness 使用统一尺寸和配色', (tester) async {
       final previous = AppColors.isDark ? Brightness.dark : Brightness.light;
       AppColors.applyBrightness(brightness);
