@@ -674,14 +674,33 @@ void main() {
       await change('autoFeeds');
       expect(control('feedAlerts').value, isTrue);
       expect(row('feed-hours-1'), findsNothing);
+      double topOffset(String kind, Finder child) {
+        final tile = row('auto-$kind');
+        return tester
+                .getTopLeft(find.descendant(of: tile, matching: child))
+                .dy -
+            tester.getTopLeft(tile).dy;
+      }
+
+      final title = find.text(L10n.t('autoReport'));
+      final toggle = find.byType(Switch);
+      final titleY = topOffset('news', title);
+      final switchY = topOffset('news', toggle);
+      void checkAnchors(String kind) {
+        expect(topOffset(kind, title), closeTo(titleY, 0.01));
+        expect(topOffset(kind, toggle), closeTo(switchY, 0.01));
+      }
+
       await change('auto-news');
       await change('notify-news');
       await change('repeat-true');
       await change('report-day-1');
       await change('automation-combined');
+      checkAnchors('combined');
       expect(control('auto-combined').value, isFalse);
       await change('notify-combined');
       await change('automation-trend');
+      checkAnchors('trend');
       expect(control('notify-trend').value, isFalse);
       await change('auto-trend');
       await change('automation-news');

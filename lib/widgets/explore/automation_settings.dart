@@ -27,10 +27,33 @@ class _AutomationSettingsState extends State<_AutomationSettings> {
   }) => appOptionTile(
     key: ValueKey(id ?? label),
     contentPadding: EdgeInsets.zero,
-    title: Text(L10n.t(label), style: _ExploreText.title),
-    subtitle: _tileDetail(_explanation(hint)),
     onTap: () => update(!value),
-    trailing: Switch.adaptive(value: value, onChanged: update),
+    // Keep both anchors fixed when an explanation wraps after a tab change.
+    title: ConstrainedBox(
+      constraints: const BoxConstraints(
+        minHeight: AppOptionSpacing.height - 2 * AppOptionSpacing.vertical,
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(top: AppLayout.listItemGap),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(L10n.t(label), style: _ExploreText.title),
+                  _tileDetail(_explanation(hint)),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(width: AppOptionSpacing.gap),
+          Switch.adaptive(value: value, onChanged: update),
+        ],
+      ),
+    ),
   );
 
   Widget _schedule(ReportSchedule schedule) {

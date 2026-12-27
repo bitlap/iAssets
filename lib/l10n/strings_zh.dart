@@ -187,7 +187,7 @@ const Map<String, String> stringsZh = {
   "reportScheduleFee": "自动生成会调用模型，可能产生费用。系统调度可能延迟，打开 App 时会补跑。",
   "autoNewsHint": "各资讯源有新增或更正时，分别生成报告。",
   "autoCombinedHint": "汇总已有资讯报告，没有新报告就跳过。",
-  "autoTrendHint": "按跟踪主题分析近 90 天的资讯，未跟踪时分析全部资讯。",
+  "autoTrendHint": "按跟踪主题分析近 90 天资讯，默认全部。",
   "feedAlerts": "资讯更新提醒",
   "feedAlertsHint": "首次刷新不提醒。之后有新资讯或更正时，每 8 小时最多通知一次。",
   "exploreUpdate": "订阅有更新",

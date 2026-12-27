@@ -187,7 +187,7 @@ const Map<String, String> stringsZhHant = {
   "reportScheduleFee": "自動產生會呼叫模型，可能產生費用。系統排程可能延遲，開啟 App 時會補執行。",
   "autoNewsHint": "各資訊來源有新增或更正時，分別產生報告。",
   "autoCombinedHint": "彙整已有資訊報告，沒有新報告就略過。",
-  "autoTrendHint": "按追蹤主題分析近 90 天的資訊，未追蹤時分析全部資訊。",
+  "autoTrendHint": "按追蹤主題分析近 90 天資訊，預設全部。",
   "feedAlerts": "資訊更新提醒",
   "feedAlertsHint": "首次更新不提醒。之後有新資訊或更正時，每 8 小時最多通知一次。",
   "exploreUpdate": "訂閱有更新",
