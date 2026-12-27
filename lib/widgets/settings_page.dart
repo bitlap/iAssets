@@ -1,6 +1,4 @@
-import 'common/form_sheet.dart';
 import 'common/scroll_edges.dart';
-import 'common/app_glass.dart';
 import '../services/platform/cloud_backend.dart';
 import '../services/platform/platform_services.dart';
 import 'asset/reminder_page.dart';
@@ -30,7 +28,6 @@ import 'common/app_colors.dart';
 import 'common/app_theme.dart';
 import '../config/sort_options.dart';
 import '../widgets/common/app_ui.dart';
-import '../models/settings/open_source_lib.dart';
 import 'common/app_number_field.dart';
 import 'common/settings_expansion_card.dart';
 import 'common/exchange_rate_notice.dart';
@@ -992,13 +989,6 @@ class _SettingsPageState extends State<SettingsPage> {
             ),
             _buildGroupDivider(),
             _buildGroupItem(
-              icon: Icons.code,
-              iconColor: AppColors.lightBlue,
-              label: SettingsConfig.openSourceLabel,
-              onTap: _showOpenSourceDialog,
-            ),
-            _buildGroupDivider(),
-            _buildGroupItem(
               icon: Icons.info_outline,
               iconColor: AppColors.grey,
               label: SettingsConfig.versionLabel,
@@ -1225,130 +1215,5 @@ class _SettingsPageState extends State<SettingsPage> {
     } catch (error) {
       if (mounted) CenterToast.failure(context, error);
     }
-  }
-
-  void _showOpenSourceDialog() {
-    showDialog(
-      context: context,
-      builder: (ctx) => Dialog(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
-        child: AppGlass(
-          panel: true,
-          borderRadius: BorderRadius.circular(28),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 560),
-            child: AppSheetBody(
-              footer: confirmButton(
-                onTap: () => Navigator.pop(ctx),
-                text: AppConfig.btnClose,
-                bgColor: AppColors.primaryButton,
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    SettingsConfig.openSourceTitle,
-                    style: TextStyles.dialogTitle.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    SettingsConfig.openSourceDesc,
-                    style: TextStyles.bodySmall,
-                  ),
-                  const SizedBox(height: 16),
-                  _buildLicenseSection(
-                    SettingsConfig.licenseSectionLibs,
-                    openSourceLibs,
-                  ),
-                  const SizedBox(height: 12),
-                  _buildLicenseSection(
-                    SettingsConfig.licenseSectionData,
-                    dataSources,
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildLicenseSection(String title, List<OpenSourceLib> libs) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          title,
-          style: TextStyles.body13.copyWith(
-            color: AppColors.textSecondary,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        const SizedBox(height: 6),
-        Container(
-          decoration: BoxDecoration(
-            color: AppColors.surface,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: AppColors.border,
-              width: AppBorders.width,
-            ),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: libs.map((lib) {
-              return Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 10,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 4,
-                      alignment: WrapAlignment.spaceBetween,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        Text(lib.name, style: TextStyles.subtitle),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 6,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.accent.withValues(alpha: .10),
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: Text(
-                            lib.license,
-                            style: TextStyles.label.copyWith(
-                              color: AppColors.accent,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      '${lib.author} · ${lib.description}',
-                      style: TextStyles.caption.copyWith(
-                        color: AppColors.textSecondary,
-                      ),
-                    ),
-                  ],
-                ),
-              );
-            }).toList(),
-          ),
-        ),
-      ],
-    );
   }
 }

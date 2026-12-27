@@ -38,7 +38,6 @@ class SettingsConfig {
   // 其他设置 文案
   static String get feedbackLabel => L10n.t('feedbackLabel');
   static String get rateAppLabel => L10n.t('rateAppLabel');
-  static String get openSourceLabel => L10n.t('openSourceLabel');
   static String get versionLabel => L10n.t('versionLabel');
 
   // 反馈提示
@@ -46,12 +45,6 @@ class SettingsConfig {
   static String get feedbackHint => L10n.t('feedbackHint');
   static String get contactEmail => L10n.t('contactEmail');
   static String get contactWechat => L10n.t('contactWechat');
-
-  // 开源说明
-  static String get openSourceTitle => L10n.t('openSourceTitle');
-  static String get openSourceDesc => L10n.t('openSourceDesc');
-  static String get licenseSectionLibs => L10n.t('licenseSectionLibs');
-  static String get licenseSectionData => L10n.t('licenseSectionData');
 
   // 手续费设置 文案
   static String get sectionFee => L10n.t('sectionFee');
@@ -63,37 +56,4 @@ class SettingsConfig {
   static String get feeAmountLabel => L10n.t('feeAmountLabel');
   static String get feeAmountHint => L10n.t('feeAmountHint');
   static String get feeSummary => L10n.t('feeSummary');
-
-  // 公式
-
-  // 开源软件 / 数据来源 文案
-  static String get licenseDescFlutter => L10n.t('licenseDescFlutter');
-  static String get licenseDescDart => L10n.t('licenseDescDart');
-  static String get licenseDescCupertino => L10n.t('licenseDescCupertino');
-  static String get licenseDescIntl => L10n.t('licenseDescIntl');
-  static String get licenseDescHttp => L10n.t('licenseDescHttp');
-  static String get licenseDescSharedPrefs => L10n.t('licenseDescSharedPrefs');
-  static String get licenseDescUrlLauncher => L10n.t('licenseDescUrlLauncher');
-  static String get licenseDescPathProvider =>
-      L10n.t('licenseDescPathProvider');
-  static String get licenseDescPackageInfo => L10n.t('licenseDescPackageInfo');
-  static String get licenseDescSvg => L10n.t('licenseDescSvg');
-  static String get licenseDescWorkmanager => L10n.t('licenseDescWorkmanager');
-  static String get dataSourceDescEastMoney =>
-      L10n.t('dataSourceDescEastMoney');
-  static String get dataSourceDescTencent => L10n.t('dataSourceDescTencent');
-  static String get dataSourceDescYahoo => L10n.t('dataSourceDescYahoo');
-  static String get dataSourceDescStockLogos =>
-      L10n.t('dataSourceDescStockLogos');
-  static String get dataSourceDescExchangeRate =>
-      L10n.t('dataSourceDescExchangeRate');
-
-  // 数据来源显示名称
-  static String get dataSourceNameEastMoney =>
-      L10n.t('dataSourceNameEastMoney');
-  static String get dataSourceAuthorEastMoney =>
-      L10n.t('dataSourceAuthorEastMoney');
-  static String get dataSourceNameTencent => L10n.t('dataSourceNameTencent');
-  static String get dataSourceAuthorTencent =>
-      L10n.t('dataSourceAuthorTencent');
 }
