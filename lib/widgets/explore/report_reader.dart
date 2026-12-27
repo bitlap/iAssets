@@ -23,7 +23,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
   ResearchPlan? indexedPlan;
   Map<String, String> sourceNames = {};
   String scopeName(ResearchReport report) {
-    if (report.review != null) return L10n.t('memoryTitle');
+    if (report.review != null) return L10n.t('researchReview');
     if (report.sourceId == null) {
       return [
         L10n.t('combinedReport'),

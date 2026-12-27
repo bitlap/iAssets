@@ -87,6 +87,61 @@ void main() {
     },
   );
 
+  test('report links filter the matching archive before pagination, not the review evidence', () async {
+    final events = List.generate(
+      80,
+      (i) => item(i, title: i == 12 ? 'Other' : 'Chip update $i'),
+    );
+    await desk.archive.ingest(
+      agent,
+      feed.id,
+      events,
+      {},
+      date.millisecondsSinceEpoch,
+      0,
+    );
+    Future<MemoryReview> load(ReportLinkFilter filter) => desk.archive.review(
+      agent,
+      query: 'chip',
+      days: 60,
+      now: date,
+      limit: 3,
+      filterBy: filter,
+      citedIds: {'event-0', 'event-12', 'event-52', 'event-70'},
+    );
+    final all = await load(ReportLinkFilter.all);
+    final linked = await load(ReportLinkFilter.linked);
+    final other = await load(ReportLinkFilter.unlinked);
+    expect(all.current, 60);
+    expect(all.linked, 2);
+    expect(linked.entries.map((r) => r.event.id), ['event-0', 'event-52']);
+    expect(other.entries.map((r) => r.event.id), [
+      'event-1',
+      'event-2',
+      'event-3',
+    ]);
+    expect(linked.packet, all.packet);
+    expect(other.packet, all.packet);
+    expect(other.bins, all.bins);
+    expect(other.sources, all.sources);
+    expect(ReportLinkFilter.unlinked.count(other.current, other.linked), 58);
+    expect(
+      ResearchReport(
+        date,
+        'review',
+        [],
+        [],
+        review: ReportReview(all),
+      ).isCombined,
+      isFalse,
+    );
+    expect(
+      ResearchReport(date, 'source', [], [], sourceId: feed.id).isCombined,
+      isFalse,
+    );
+    expect(ResearchReport(date, 'combined', [], []).isCombined, isTrue);
+  });
+
   test('a worker cannot restore a removed subscription', () async {
     Future<void> commit(int n) async {
       await desk.archive.ingest(

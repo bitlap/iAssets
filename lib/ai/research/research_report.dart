@@ -111,6 +111,7 @@ class ResearchReport {
   final String locale;
   final int feedbackCount;
   final Map<String, int> noteVersions;
+  bool get isCombined => review == null && sourceId == null;
   int get noteCount => noteVersions.length;
   int get key => time.microsecondsSinceEpoch;
   bool links(ResearchNote note) =>

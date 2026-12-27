@@ -39,13 +39,16 @@ class _Archive extends ResearchArchive {
     String query = '',
     int days = 90,
     int limit = 40,
+    ReportLinkFilter filterBy = ReportLinkFilter.all,
+    Set<String> citedIds = const {},
     DateTime? now,
   }) async => MemoryReview(
-    entries: [row],
+    entries: filterBy.matches(true) ? [row] : [],
     bins: [1],
     sources: {'example.org': 1},
     sinceReport: null,
     current: 1,
+    linked: 1,
     previous: 0,
     revisions: 0,
     cursor: 1,
@@ -68,6 +71,58 @@ class _Desk extends ResearchDesk {
 }
 
 void main() {
+  testWidgets(
+    'history groups research reviews with news, not combined reports',
+    (t) async {
+      L10n.applyLanguage('zh');
+      final store = MemoryResearchStore();
+      final desk = _Desk();
+      final agent = ResearchAgent(id: 'test', name: 'Research');
+      await store.save([agent]);
+      final review = ReportReview(await desk.archive.review(agent));
+      final journal = desk.journal(agent.id);
+      for (final kind in ['source', 'review', 'combined']) {
+        journal.reports.add(
+          ResearchReport(
+            DateTime(2026, 1, journal.reports.length + 1),
+            'model',
+            [desk.archive.row.event],
+            [
+              (text: 'Finding $kind', evidenceIds: {'story'}),
+            ],
+            sourceId: kind == 'source' ? 'source' : null,
+            review: kind == 'review' ? review : null,
+          ),
+        );
+      }
+      await t.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          home: ExplorePage(store: store, desk: desk),
+        ),
+      );
+      await t.pumpAndSettle();
+      final history = find.byKey(const ValueKey('report-history'));
+      await t.scrollUntilVisible(
+        history,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await t.tap(history);
+      await t.pumpAndSettle();
+      await t.tap(find.text('资讯'));
+      await t.pumpAndSettle();
+      expect(find.text('Finding review'), findsOneWidget);
+      expect(find.textContaining('资讯 · 研究回顾'), findsOneWidget);
+      expect(find.text('Finding source'), findsOneWidget);
+      expect(find.text('Finding combined'), findsNothing);
+      await t.tap(find.text('综合'));
+      await t.pumpAndSettle();
+      expect(find.text('Finding combined'), findsOneWidget);
+      expect(find.text('Finding review'), findsNothing);
+      expect(find.text('Finding source'), findsNothing);
+    },
+  );
   for (final entry in ['research-memory', 'open-news']) {
     testWidgets('$entry opens evidence details and linked reports', (t) async {
       L10n.applyLanguage('zh');
@@ -123,6 +178,12 @@ void main() {
       }
 
       await tap(find.byKey(ValueKey(entry)));
+      await tap(find.byKey(const ValueKey('report-filter-unlinked')));
+      expect(find.text('未关联 0'), findsOneWidget);
+      expect(find.text('Story title'), findsNothing);
+      expect(find.text(L10n.t('exploreEmptyFeed')), findsOneWidget);
+      await tap(find.byKey(const ValueKey('report-filter-linked')));
+      expect(find.text('已关联 1'), findsOneWidget);
       if (entry == 'open-news') await tap(find.byType(ExpansionTile).first);
       expect(find.byTooltip(L10n.t('reportHistory')), findsNothing);
       expect(find.textContaining('关联报告 · 1'), findsOneWidget);

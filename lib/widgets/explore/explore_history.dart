@@ -15,11 +15,8 @@ class _HistoryState extends State<_History> {
   final search = TextEditingController();
   bool reviewed = false;
   String filter = 'activityAll';
-  String kind(ResearchReport r) => r.review != null
-      ? 'memoryTitle'
-      : r.sourceId == null
-      ? 'reportCombined'
-      : 'reportNews';
+  String kind(ResearchReport r) =>
+      r.isCombined ? 'reportCombined' : 'reportNews';
   @override
   void dispose() {
     search.dispose();
@@ -100,9 +97,6 @@ class _HistoryState extends State<_History> {
                     'activityAll',
                     'reportCombined',
                     'reportNews',
-                    if (filter == 'memoryTitle' ||
-                        widget.journal.reports.any((r) => r.review != null))
-                      'memoryTitle',
                   ])
                     appChoiceChip(
                       label: Text(L10n.t(label)),
@@ -139,8 +133,7 @@ class _HistoryState extends State<_History> {
                               children: [
                                 Text(
                                   [
-                                    if (r.sourceId != null)
-                                      L10n.t('reportNews'),
+                                    if (!r.isCombined) L10n.t('reportNews'),
                                     widget.scope(r),
                                     AppDateTime.timestamp(r.time),
                                     r.model,

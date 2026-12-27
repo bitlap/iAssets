@@ -26,8 +26,19 @@ class _MemoryPageState extends State<_MemoryPage>
   Timer? debounce;
   late Future<MemoryReview> result = _query();
 
-  Future<MemoryReview> _query() =>
-      desk.archive.review(agent, query: term, days: range, limit: limit);
+  ReportLinkFilter linkFilter = ReportLinkFilter.all;
+  late Map<String, int> counts;
+  Future<MemoryReview> _query() {
+    counts = journal.citationCounts();
+    return desk.archive.review(
+      agent,
+      query: term,
+      days: range,
+      limit: limit,
+      filterBy: linkFilter,
+      citedIds: counts.keys.toSet(),
+    );
+  }
 
   @override
   void initState() {
@@ -165,7 +176,6 @@ class _MemoryPageState extends State<_MemoryPage>
   }
 
   Widget _body(MemoryReview v) {
-    final counts = journal.citationCounts();
     final selected = v.tracking
         .where((w) => w.term.toLowerCase() == term.toLowerCase())
         .firstOrNull;
@@ -253,11 +263,21 @@ class _MemoryPageState extends State<_MemoryPage>
         _gap,
         _sectionHeading(Icons.timeline_rounded, L10n.t('memoryTimeline')),
         _gap,
+        _ReportLinkTabs(
+          value: linkFilter,
+          total: v.current,
+          linked: v.linked,
+          onChanged: (value) {
+            linkFilter = value;
+            limit = 30;
+            _refresh();
+          },
+        ),
+        _gap,
         if (v.entries.isEmpty)
-          DetailPanel(
-            children: [
-              Text(L10n.t('exploreEmptyFeed'), style: TextStyles.bodyRegular),
-            ],
+          EmptyStateWidget(
+            icon: Icons.article_outlined,
+            title: L10n.t('exploreEmptyFeed'),
           )
         else
           _options([
@@ -283,7 +303,7 @@ class _MemoryPageState extends State<_MemoryPage>
                 onTap: () => _showEvidence(row.event),
               ),
           ]),
-        if (v.current > v.entries.length)
+        if (linkFilter.count(v.current, v.linked) > v.entries.length)
           TextButton(
             onPressed: () {
               limit += 30;
@@ -376,13 +396,17 @@ class _MemoryPageState extends State<_MemoryPage>
                 child: Text(L10n.t('activityRetry')),
               );
             }
-            if (!snap.hasData || snap.connectionState != ConnectionState.done) {
+            if (!snap.hasData) {
               return const Padding(
                 padding: EdgeInsets.all(28),
                 child: Center(child: CircularProgressIndicator()),
               );
             }
-            return _body(snap.requireData);
+            // Keep the list in place while SQLite updates the selection.
+            return IgnorePointer(
+              ignoring: snap.connectionState != ConnectionState.done,
+              child: _body(snap.requireData),
+            );
           },
         ),
       ],

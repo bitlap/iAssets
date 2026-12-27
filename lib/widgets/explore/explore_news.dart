@@ -489,10 +489,7 @@ class _NewsState extends State<_News>
 
     final latest = reports
         .where(
-          (r) =>
-              r.review == null &&
-              r.sourceId == null &&
-              r.locale == L10n.currentLocale.toLanguageTag(),
+          (r) => r.isCombined && r.locale == L10n.currentLocale.toLanguageTag(),
         )
         .firstOrNull;
     return Column(
@@ -622,17 +619,21 @@ class _NewsState extends State<_News>
   String? requestingSource;
   final limits = <String, int>{};
   int days = 0;
+  ReportLinkFilter linkFilter = ReportLinkFilter.all;
 
   Widget _sourceGroup(
     String id,
     FeedSpec feed,
-    List<PublicEvidence> items,
+    List<PublicEvidence> sourceItems,
     Map<String, int> counts,
     bool busy,
     ResearchFailure? issue,
   ) {
     final uri = Uri.parse(feed.address);
     final stamp = journal.checked[id];
+    final items = sourceItems
+        .where((item) => linkFilter.matches(counts.containsKey(item.id)))
+        .toList();
     final limit = limits[id] ?? 6;
     final title = feed.purpose.isEmpty ? uri.host : feed.purpose;
     return DetailPanel.list(
@@ -716,7 +717,7 @@ class _NewsState extends State<_News>
                       ? null
                       : () {
                           requestingSource = id;
-                          _request(items);
+                          _request(sourceItems);
                         },
                 ),
               _gap,
@@ -769,12 +770,25 @@ class _NewsState extends State<_News>
         final id = journal.origins[event.id];
         if (id != null) (grouped[id] ??= []).add(event);
       }
+      final cited = events.where((e) => counts.containsKey(e.id)).length;
+      final shown = linkFilter == ReportLinkFilter.all
+          ? feeds
+          : feeds
+                .where(
+                  (feed) =>
+                      issues.containsKey(feed.$1) ||
+                      (grouped[feed.$1]?.any(
+                            (e) => linkFilter.matches(counts.containsKey(e.id)),
+                          ) ??
+                          false),
+                )
+                .toList();
       final header = Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _sectionHeading(
             Icons.dynamic_feed_outlined,
-            '${L10n.t("exploreFeed")} · ${_count(feeds.length)}',
+            '${L10n.t("exploreFeed")} · ${_count(shown.length)}',
             trailing: preview
                 ? null
                 : busy
@@ -819,7 +833,7 @@ class _NewsState extends State<_News>
                   label: Text(
                     d == 1
                         ? '24 h'
-                        : L10n.t(d == 0 ? 'activityAll' : 'profitRange7d'),
+                        : L10n.t(d == 0 ? 'activityAllTime' : 'profitRange7d'),
                   ),
                   selected: d == days,
                   onSelected: (_) => setState(() {
@@ -829,6 +843,23 @@ class _NewsState extends State<_News>
                 ),
             ],
           ),
+          if (feeds.isNotEmpty) ...[
+            _gap,
+            _ReportLinkTabs(
+              value: linkFilter,
+              total: events.length,
+              linked: cited,
+              onChanged: (value) => setState(() {
+                linkFilter = value;
+                limits.clear();
+              }),
+            ),
+            if (shown.isEmpty)
+              EmptyStateWidget(
+                icon: Icons.article_outlined,
+                title: L10n.t('exploreEmptyFeed'),
+              ),
+          ],
           if (feeds.isEmpty)
             TextButton.icon(
               onPressed: () {
@@ -853,12 +884,13 @@ class _NewsState extends State<_News>
         child: ListView.builder(
           physics: const AlwaysScrollableScrollPhysics(),
           padding: _pagePadding,
-          itemCount: feeds.length + 1,
+          itemCount: shown.length + 1,
           itemBuilder: (_, index) {
             if (index == 0) return header;
-            final (id, feed) = feeds[index - 1];
+            final (id, feed) = shown[index - 1];
             return Padding(
               padding: const EdgeInsets.only(top: AppLayout.sectionGap),
+              key: ValueKey(id),
               child: _sourceGroup(
                 id,
                 feed,

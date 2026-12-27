@@ -250,6 +250,8 @@ class ResearchArchive {
     String query = '',
     int days = 90,
     int limit = 40,
+    ReportLinkFilter filterBy = ReportLinkFilter.all,
+    Set<String> citedIds = const {},
     DateTime? now,
   }) => db.run((d) {
     final end = now ?? DateTime.now();
@@ -310,12 +312,13 @@ class ResearchArchive {
     final where = '$base$match';
     final span = days == 0 ? '' : ' AND published>=?';
     final active = [...params, if (days != 0) boundary.millisecondsSinceEpoch];
-    final counts = d
-        .select(
-          'SELECT count(*) n,coalesce(sum(corrected),0) c FROM evidence WHERE $where$span',
-          active,
-        )
-        .single;
+    // Bind the agent's cited IDs once per statement, before pagination.
+    const linked = 'event IN (SELECT value FROM json_each(?))';
+    final ids = jsonEncode(citedIds.toList());
+    final counts = d.select(
+      'SELECT count(*) n, coalesce(sum(corrected),0) c, count(*) FILTER (WHERE $linked) linked FROM evidence WHERE $where$span',
+      [ids, ...active],
+    ).single;
     final earlier = [
       ...params,
       start.millisecondsSinceEpoch,
@@ -331,13 +334,24 @@ class ResearchArchive {
                   )
                   .single['n']
               as int;
-    final entries = [
+    final linkClause = switch (filterBy) {
+      ReportLinkFilter.all => '',
+      ReportLinkFilter.linked => ' AND $linked',
+      ReportLinkFilter.unlinked => ' AND NOT ($linked)',
+    };
+    List<MemoryEntry> page(String clause, int size) => [
       for (final r in d.select(
-        'SELECT * FROM evidence WHERE $where$span ORDER BY published DESC,seq DESC LIMIT ?',
-        [...active, limit],
+        'SELECT * FROM evidence WHERE $where$span$clause ORDER BY published DESC,seq DESC LIMIT ?',
+        [...active, if (clause.isNotEmpty) ids, size],
       ))
         _entry(r),
     ];
+    final entries = page(linkClause, limit);
+    // Browsing filters and pagination must not alter the model's evidence.
+    final candidates =
+        linkClause.isEmpty && limit >= ResearchLimits.storiesPerSource
+        ? entries
+        : page('', ResearchLimits.storiesPerSource);
     final past = previous == 0
         ? <PublicEvidence>[]
         : [
@@ -385,10 +399,10 @@ class ResearchArchive {
     }
     final packet = <String, PublicEvidence>{};
     for (final e in [
-      ...entries.take(3).map((r) => r.event),
+      ...candidates.take(3).map((r) => r.event),
       ...past.take(2),
       ...recalled,
-      ...entries.map((r) => r.event),
+      ...candidates.map((r) => r.event),
       ...past,
     ]) {
       packet[e.id] = e;
@@ -419,6 +433,7 @@ class ResearchArchive {
       sinceReport: since,
       entries: entries,
       current: counts['n'],
+      linked: counts['linked'],
       previous: previous,
       revisions: counts['c'],
       cursor: cursor,

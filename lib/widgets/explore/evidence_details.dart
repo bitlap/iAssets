@@ -124,7 +124,7 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
                         ),
                         subtitle: Text(
                           [
-                            if (report.sourceId != null) L10n.t('reportNews'),
+                            if (!report.isCombined) L10n.t('reportNews'),
                             scopeName(report),
                             AppDateTime.timestamp(report.time),
                             if (revision == null)
