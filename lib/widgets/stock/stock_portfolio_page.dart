@@ -71,6 +71,7 @@ import '../pro/pro_page.dart';
 
 /// 股票持仓主页 - 仅负责状态管理和页面组装
 class StockPortfolioPage extends StatefulWidget {
+  final bool active;
   final VoidCallback? onGuide;
   final ValueChanged<bool>? onFirstTrade;
   final String selectedCurrency;
@@ -86,6 +87,7 @@ class StockPortfolioPage extends StatefulWidget {
   final DateTime Function()? profitClock;
 
   const StockPortfolioPage({
+    this.active = true,
     this.profitClock,
     super.key,
     this.corporateActionService,
@@ -153,7 +155,20 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     _filterMarket = null;
     _expandedPositionKey = null;
   });
-  void openExplore() => StockExploreAction(stocks).openExplore(context);
+  Widget? _explore;
+  bool _canSplitExplore = false;
+
+  void openExplore() {
+    if (_explore != null) return;
+    StockExploreAction(stocks).openExplore(
+      context,
+      present: (page) {
+        if (!_canSplitExplore) return false;
+        if (_explore == null) setState(() => _explore = page);
+        return true;
+      },
+    );
+  }
 
   List<StockModel> get stocks => _stocks;
   set stocks(List<StockModel> value) {
@@ -2052,8 +2067,47 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final wide = PortfolioPanes.fits(context, constraints);
+        // Portrait iPads can fit two compact columns even below the history breakpoint.
+        _canSplitExplore =
+            wide ||
+            (constraints.maxWidth >= 740 &&
+                constraints.maxHeight >= 540 &&
+                MediaQuery.textScalerOf(context).scale(14) <= 20);
+        final page = _explore;
+        final split = page != null && _canSplitExplore;
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            Offstage(
+              offstage: page != null && !split,
+              child: _buildStockTab(wide, split: split),
+            ),
+            if (page != null)
+              PositionedDirectional(
+                top: 0,
+                bottom: 0,
+                start: split ? (constraints.maxWidth + 1) / 2 : 0,
+                end: 0,
+                child: StockExplorePane(
+                  active: widget.active,
+                  page: page,
+                  onClose: () => setState(() => _explore = null),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+
+  /// 股票标签页内容
+  Widget _buildStockTab(bool wide, {required bool split}) {
     if (!_stocksLoaded) {
       return PortfolioPanes(
+        history: split ? const SizedBox.shrink() : null,
         onRefresh: _manualRefresh,
         slivers: [
           SliverEmptyState(
@@ -2074,15 +2128,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         ],
       );
     }
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        return _buildStockTab(PortfolioPanes.fits(context, constraints));
-      },
-    );
-  }
 
-  /// 股票标签页内容
-  Widget _buildStockTab(bool wide) {
     final sorted = _sortedStocks;
     // 与加密货币页一致，账户和市场只筛选列表，顶部始终汇总全部账户。
     final summary = _assetSummary;
@@ -2092,7 +2138,11 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       child: PortfolioPanes(
         onRefresh: _manualRefresh,
         controller: _scrollController,
-        history: wide ? _historyPage(embedded: true) : null,
+        history: wide
+            ? Offstage(offstage: split, child: _historyPage(embedded: true))
+            : split
+            ? const SizedBox.shrink()
+            : null,
         slivers: [
           SliverToBoxAdapter(
             child: Column(
@@ -2100,9 +2150,9 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
               children: [
                 StockHeaderCard(
                   trailing: StockExploreAction.supported
-                      ? StockExploreAction(stocks)
+                      ? StockExploreAction(stocks, onOpen: openExplore)
                       : null,
-                  wide: wide,
+                  wide: wide || split,
                   dataPhase: _manualRefreshing || _refreshInFlight != null
                       ? DataLoadPhase.refreshing
                       : null,
@@ -2120,6 +2170,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                       setState(() {
                         _account = null;
                         _filterMarket = null;
+                        _explore = null;
                         _historyGeneration++;
                       });
                     } else {

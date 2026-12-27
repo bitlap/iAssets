@@ -1091,6 +1091,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                                   ?.showDividendEntry(stock, initial),
                             ),
                             StockPortfolioPage(
+                              active: _currentIndex == 1,
                               key: _stockKey,
                               corporateActionService: _demo == null
                                   ? null

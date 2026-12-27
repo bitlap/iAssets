@@ -66,6 +66,58 @@ void main() {
     }),
   );
 
+  testWidgets('iPad 股票左栏保留，AI 探索在右栏打开并独立返回', (tester) async {
+    final sample = DemoPortfolio(DateTime(2026, 12, 23));
+    addTearDown(sample.crypto.dispose);
+    addTearDown(sample.dividendEstimatesRevision.dispose);
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.binding.setSurfaceSize(const Size(1024, 768));
+    await tester.pumpWidget(DemoScope(portfolio: sample, child: const MyApp()));
+    await tester.pumpAndSettle();
+    Finder key(String id) => find.byKey(ValueKey(id));
+    final entry = key('stock-explore').hitTestable();
+    final original = tester.getRect(entry);
+    await tester.tap(entry);
+    await tester.pumpAndSettle();
+    expect(tester.getRect(entry), original);
+    expect(tester.getTopLeft(key('explore-back')).dx, greaterThan(512));
+    expect(key('history-search'), findsNothing);
+    await tester.tap(entry);
+    await tester.pumpAndSettle();
+    final history = key('report-history');
+    await tester.drag(key('latest-report'), const Offset(0, -320));
+    await tester.pumpAndSettle();
+    await tester.tap(history);
+    await tester.pumpAndSettle();
+    final search = key('history-search');
+    expect(tester.getTopLeft(search).dx, greaterThan(512));
+    for (final width in [768.0, 520.0, 1024.0]) {
+      await tester.binding.setSurfaceSize(Size(width, 960));
+      await tester.pumpAndSettle();
+      expect(entry, width < 740 ? findsNothing : findsOneWidget);
+      expect(tester.getTopLeft(search).dx > width / 2, width >= 740);
+      expect(tester.takeException(), isNull);
+    }
+    await tester.tap(key('explore-back'));
+    await tester.pumpAndSettle();
+    expect(history, findsOneWidget);
+    await tester.tap(key('explore-back'));
+    await tester.pumpAndSettle();
+    expect(key('explore-back'), findsNothing);
+    expect(entry, findsOneWidget);
+    expect(key('portfolio-split'), findsOneWidget);
+    await tester.binding.setSurfaceSize(const Size(768, 1024));
+    await tester.pumpAndSettle();
+    await tester.tap(entry);
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(key('explore-back')).dx, greaterThan(384));
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(key('explore-back'), findsNothing);
+    expect(entry, findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+  }, variant: const TargetPlatformVariant({TargetPlatform.iOS}));
+
   testWidgets('演示首页启动加密货币查询时同步更新加载状态', (tester) async {
     final sample = DemoPortfolio(DateTime(2026, 12, 23));
     try {
