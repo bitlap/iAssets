@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart' show NumberFormat;
 import 'package:url_launcher/url_launcher.dart';
 
+import 'model_usage_panel.dart';
 import '../../ai/feeds/company_sources.dart';
 import '../../ai/feeds/feed_catalog.dart';
 import '../../ai/feeds/feed_discovery.dart';

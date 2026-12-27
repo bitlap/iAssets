@@ -2,55 +2,6 @@ part of 'explore_page.dart';
 
 String _limitLabel(CallLimit mode) => L10n.t('calls${mode.name}');
 
-Widget _usageTable(ModelUsage usage) {
-  String tokens(int count, int reported, int calls) {
-    if (calls == 0) return _count(0);
-    if (reported == 0) return '—';
-    return '${reported < calls ? "≥ " : ""}${_count(count)}';
-  }
-
-  TableRow row(
-    String label,
-    String today,
-    String total, {
-    bool header = false,
-  }) => TableRow(
-    children: [
-      for (final (i, text) in [label, today, total].indexed)
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4),
-          child: Text(
-            text,
-            textAlign: i == 0 ? TextAlign.start : TextAlign.end,
-            style: header || i == 0
-                ? TextStyles.body13Grey
-                : TextStyles.bodyMedium,
-          ),
-        ),
-    ],
-  );
-
-  final today = usage.todayTokens, total = usage.totalTokens;
-  return Table(
-    columnWidths: const {0: FlexColumnWidth(1.2)},
-    defaultVerticalAlignment: TableCellVerticalAlignment.middle,
-    children: [
-      row('', L10n.t('profitRangeToday'), L10n.t('callstotal'), header: true),
-      row(L10n.t('modelCalls'), _count(usage.today), _count(usage.total)),
-      row(
-        L10n.t('modelInputTokens'),
-        tokens(today.input, today.reported, usage.today),
-        tokens(total.input, total.reported, usage.total),
-      ),
-      row(
-        L10n.t('modelOutputTokens'),
-        tokens(today.output, today.reported, usage.today),
-        tokens(total.output, total.reported, usage.total),
-      ),
-    ],
-  );
-}
-
 class _ModelList extends StatefulWidget {
   const _ModelList({
     required this.models,
@@ -432,7 +383,7 @@ class _ModelKeyState extends State<_ModelKey>
             [
               _limitLabel(state.mode),
               if (state.mode != CallLimit.unlimited)
-                '${state.mode == CallLimit.daily ? state.today : state.total} / ${state.cap}',
+                '${formatModelCount(state.mode == CallLimit.daily ? state.today : state.total)} / ${formatModelCount(state.cap)}',
               if (state.exhausted) L10n.t('callsFull'),
             ].join(' · '),
             style: state.exhausted
@@ -492,8 +443,7 @@ class _ModelKeyState extends State<_ModelKey>
         spacing: AppLayout.sectionGap,
         children: [
           access,
-          if (saved || state.total > 0)
-            DetailPanel(children: [_usageTable(state)]),
+          if (saved || state.total > 0) ModelUsagePanel(state),
           quota,
         ],
       );
