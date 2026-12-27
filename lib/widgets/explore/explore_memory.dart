@@ -252,7 +252,7 @@ class _MemoryPageState extends State<_MemoryPage>
         else if (v.packet.isNotEmpty &&
             agent.profile.service != ModelService.rules)
           _ReportButton(
-            review: true,
+            action: _ReportAction.review,
             loading: generating,
             onPressed: generating
                 ? null

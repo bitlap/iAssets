@@ -1,14 +1,24 @@
 part of 'explore_page.dart';
 
+enum _ReportAction {
+  combined('getReport', 'combinedFee'),
+  source('getReport', 'sourceReportFee'),
+  review('memoryCompare', 'reviewFee');
+
+  const _ReportAction(this.label, this.hint);
+  final String label, hint;
+}
+
 class _ReportButton extends StatelessWidget {
   const _ReportButton({
     required this.onPressed,
     this.refresh = false,
     this.loading = false,
-    this.review = false,
+    required this.action,
   });
   final VoidCallback? onPressed;
-  final bool refresh, loading, review;
+  final _ReportAction action;
+  final bool refresh, loading;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -31,7 +41,7 @@ class _ReportButton extends StatelessWidget {
                   Icon(refresh ? Icons.refresh : Icons.auto_awesome, size: 18),
                   Flexible(
                     child: Text(
-                      L10n.t(review ? 'memoryCompare' : 'getReport'),
+                      L10n.t(action.label),
                       textAlign: TextAlign.center,
                     ),
                   ),
@@ -39,7 +49,7 @@ class _ReportButton extends StatelessWidget {
               ),
       ),
       Text(
-        L10n.t(review ? 'reportFee' : 'combinedFee'),
+        L10n.t(action.hint),
         textAlign: TextAlign.center,
         style: TextStyles.body13Grey,
       ),
@@ -630,6 +640,7 @@ class _NewsState extends State<_News>
               ),
             if (!generating && !preview)
               _ReportButton(
+                action: _ReportAction.combined,
                 onPressed: busy ? null : () => _request(events),
                 refresh: latest != null,
               ),
@@ -796,6 +807,7 @@ class _NewsState extends State<_News>
                 )
               else
                 _ReportButton(
+                  action: _ReportAction.source,
                   loading: generating && requestingSource == id,
                   onPressed: busy || generating
                       ? null
@@ -892,6 +904,7 @@ class _NewsState extends State<_News>
                         : () => _refresh(),
                   ),
           ),
+          if (!preview && feeds.isNotEmpty) _explanation('newsRefreshHint'),
           if (desk.alertFailures.contains(agent.id) && agent.plan.alerts)
             Text(
               '${L10n.t("exploreUpdate")} · ${L10n.t("reminderAllow")}',

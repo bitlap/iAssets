@@ -180,6 +180,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                             color: AppColors.warningText,
                           ),
                         ),
+                      if (insights.isNotEmpty) _explanation('exploreNotice'),
                       for (final (i, c) in insights.indexed) ...[
                         if (i > 0) const AppDivider(),
                         Text(
@@ -205,11 +206,6 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                           ],
                         ),
                       ],
-                      if (r.claims.isNotEmpty)
-                        Text(
-                          L10n.t('exploreNotice'),
-                          style: TextStyles.body13Grey,
-                        ),
                     ],
                   ),
                   _gap,

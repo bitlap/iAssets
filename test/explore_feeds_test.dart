@@ -510,9 +510,12 @@ void main() {
       tester.getTopLeft(find.text('获取报告')).dy,
       lessThan(tester.getTopLeft(find.text('Chip supply & demand')).dy),
     );
-    expect(find.text('大模型按来源和标题筛选，可能多次计费'), findsOneWidget);
+    expect(find.text(L10n.t('newsRefreshHint')), findsOneWidget);
+    expect(find.text(L10n.t('sourceReportFee')), findsOneWidget);
+    expect(find.text(L10n.t('combinedFee')), findsNothing);
     expect(desk.journal(agent.id).reports, isEmpty);
     await tap(find.byIcon(Icons.arrow_back_ios_new));
+    expect(find.text(L10n.t('combinedFee')), findsOneWidget);
     await tap(find.text('获取报告'));
     expect(find.byKey(const ValueKey('catalog')), findsOneWidget);
     expect(desk.journal(agent.id).reports, isEmpty);
@@ -532,6 +535,10 @@ void main() {
     await tap(find.byKey(const ValueKey('latest-report')));
     expect(find.text('[1] Chip supply & demand'), findsNothing);
     expect(find.text('供需尚待验证'), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text(L10n.t('exploreNotice'))).dy,
+      lessThan(tester.getTopLeft(find.text('供需尚待验证')).dy),
+    );
     await tap(find.byKey(const ValueKey('report-evidence')));
     expect(find.text('[1] Chip supply & demand'), findsOneWidget);
     await tap(find.byIcon(Icons.arrow_back_ios_new));
