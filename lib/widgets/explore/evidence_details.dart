@@ -101,7 +101,15 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
 
     final heading = [
       _sectionHeading(Icons.link, _relatedReports(links.length)),
-      if (all.isNotEmpty) _reportTypeFilter(filter, onChanged),
+      if (all.isNotEmpty) ...[
+        _gap,
+        _reportTypeFilter(
+          selected: filter,
+          total: all.length,
+          combined: all.where((link) => link.report.isCombined).length,
+          onChanged: onChanged,
+        ),
+      ],
     ];
     if (all.isEmpty || (links.isEmpty && versions.length == 1)) {
       return _emptyResults(

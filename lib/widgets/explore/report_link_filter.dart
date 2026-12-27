@@ -19,19 +19,46 @@ class _ReportLinkTabs extends StatelessWidget {
   });
 
   @override
+  Widget build(BuildContext context) => _CountedTabs(
+    options: ReportLinkFilter.values,
+    value: value,
+    label: label,
+    count: (option) => option.count(total, linked),
+    onChanged: onChanged,
+  );
+}
+
+class _CountedTabs<T extends Enum> extends StatelessWidget {
+  const _CountedTabs({
+    required this.options,
+    required this.value,
+    required this.label,
+    required this.count,
+    required this.onChanged,
+  });
+
+  final List<T> options;
+  final T value;
+  final String Function(T) label;
+  final int Function(T) count;
+  final ValueChanged<T> onChanged;
+
+  @override
   Widget build(BuildContext context) {
-    const options = ReportLinkFilter.values;
     const inset = AppSlidingTabTrack.inset;
     final style = AppSlidingTabTrack.labelStyle(context);
     return AppSlidingTabTrack(
       child: Stack(
         children: [
-          const Positioned.fill(child: AppSlidingTabDividers(count: 3)),
+          Positioned.fill(child: AppSlidingTabDividers(count: options.length)),
           Positioned.fill(
             child: Padding(
               padding: const EdgeInsets.all(inset),
               child: AnimatedAlign(
-                alignment: AlignmentDirectional(value.index - 1.0, 0),
+                alignment: AlignmentDirectional(
+                  2 * value.index / (options.length - 1) - 1,
+                  0,
+                ),
                 duration: AppButtonStyle.duration(
                   context,
                   AppSlidingTabTrack.animationMilliseconds,
@@ -75,7 +102,7 @@ class _ReportLinkTabs extends StatelessWidget {
                                 horizontal: 3,
                               ),
                               child: Text(
-                                '${label(option)} ${_count(option.count(total, linked))}',
+                                '${label(option)} ${_count(count(option))}',
                                 style: style.copyWith(
                                   color: AppSlidingTabTrack.labelColor(
                                     value.index.toDouble(),

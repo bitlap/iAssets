@@ -15,22 +15,21 @@ enum _ReportType {
   };
 }
 
-Widget _reportTypeFilter(
-  _ReportType selected,
-  ValueChanged<_ReportType> onChanged,
-) => SingleChildScrollView(
-  scrollDirection: Axis.horizontal,
-  child: Row(
-    spacing: 8,
-    children: [
-      for (final type in _ReportType.values)
-        appChoiceChip(
-          label: Text(L10n.t(type.label)),
-          selected: selected == type,
-          onSelected: (_) => onChanged(type),
-        ),
-    ],
-  ),
+Widget _reportTypeFilter({
+  required _ReportType selected,
+  required int total,
+  required int combined,
+  required ValueChanged<_ReportType> onChanged,
+}) => _CountedTabs(
+  options: _ReportType.values,
+  value: selected,
+  label: (type) => L10n.t(type.label),
+  count: (type) => switch (type) {
+    _ReportType.all => total,
+    _ReportType.combined => combined,
+    _ReportType.news => total - combined,
+  },
+  onChanged: onChanged,
 );
 
 class _History extends StatefulWidget {
@@ -62,11 +61,10 @@ class _HistoryState extends State<_History> {
       listenable: widget.desk,
       builder: (_, _) {
         final current = widget.notebook.read();
-        final rows = widget.journal.reports
+        final matches = widget.journal.reports
             .where(
               (r) =>
                   r.claims.isNotEmpty &&
-                  filter.matches(r) &&
                   (!reviewed || r.feedback != null) &&
                   (search.text.trim().isEmpty ||
                       r.matchesHistory(search.text, widget.scope(r)) ||
@@ -79,6 +77,9 @@ class _HistoryState extends State<_History> {
                           )),
             )
             .toList();
+        final rows = filter == _ReportType.all
+            ? matches
+            : matches.where(filter.matches).toList();
         return Column(
           children: [
             Padding(
@@ -121,8 +122,10 @@ class _HistoryState extends State<_History> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: _reportTypeFilter(
-                filter,
-                (value) => setState(() => filter = value),
+                selected: filter,
+                total: matches.length,
+                combined: matches.where((r) => r.isCombined).length,
+                onChanged: (value) => setState(() => filter = value),
               ),
             ),
             Expanded(
