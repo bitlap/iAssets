@@ -9,6 +9,7 @@ import 'package:assets/l10n/l10n.dart';
 import 'package:assets/services/privacy_service.dart';
 import 'package:assets/widgets/explore/stock_explore_action.dart';
 import 'package:assets/widgets/common/app_theme.dart';
+import 'package:assets/widgets/common/form_sheet.dart' show appInputDecoration;
 import 'package:assets/widgets/explore/explore_page.dart';
 import 'package:assets/widgets/pro/pro_page.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -463,6 +464,20 @@ void main() {
     expect(find.text('备注 · —'), findsOneWidget);
     expect(input.maxLines, 3);
     expect(input.decoration!.labelText, isNull);
+    final note = tester.widget<TextField>(
+      find.byWidgetPredicate((w) => w is TextField && w.maxLength == 48),
+    );
+    final standard = appInputDecoration();
+    for (final field in [input, note]) {
+      final decoration = field.decoration!;
+      expect(decoration.enabledBorder, standard.enabledBorder);
+      expect(decoration.focusedBorder, standard.focusedBorder);
+      expect(decoration.errorBorder, standard.errorBorder);
+      expect(decoration.focusedErrorBorder, standard.focusedErrorBorder);
+    }
+    await tester.enterText(field, 'http://example.com/feed');
+    await tester.pumpAndSettle();
+    expect(find.text(L10n.t('operationInvalidData')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

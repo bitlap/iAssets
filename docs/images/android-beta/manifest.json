@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "932757f0d814d0a066c2783245b1598e50f68f6a06226c4f0aa353bfd4c03aa4",
+    "uiSha256": "0f751e9207c4dc5bd5347bf3f8da706f16f904a78687fcd1f931de9046e32cd7",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "资讯源入口与 Gemini 详情调整仅在 AI 探索内部，已复核手机和平板三语展示场景，原展示图不变。"
+    "reason": "资讯源编辑框样式调整仅在 AI 探索内部，已复核手机和平板三语展示场景，原展示图不变。"
   }
 }

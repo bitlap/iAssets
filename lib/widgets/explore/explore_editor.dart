@@ -715,27 +715,27 @@ class _EditorState extends State<_Editor> {
                         keyboardType: TextInputType.url,
                         autocorrect: false,
                         enableSuggestions: false,
-                        decoration: _panelInput().copyWith(
-                          hintText: 'https://…',
-                          errorMaxLines: 3,
-                          errorText: f.address.text.trim().isEmpty
-                              ? null
-                              : !ResearchPlan.accepts(f.address.text.trim())
-                              ? L10n.t('operationInvalidData')
-                              : (urlCounts[f.address.text.trim()] ?? 0) > 1
-                              ? L10n.t('btnAdded')
-                              : null,
-                          suffixIcon: IconButton(
-                            tooltip: L10n.t('btnDelete'),
-                            icon: const Icon(Icons.remove_circle_outline),
-                            onPressed: () => setState(() {
-                              feeds[b]!.remove(f);
-                              WidgetsBinding.instance.addPostFrameCallback(
-                                (_) => f.address.dispose(),
-                              );
-                            }),
-                          ),
-                        ),
+                        decoration: appInputDecoration(hintText: 'https://…')
+                            .copyWith(
+                              errorMaxLines: 3,
+                              errorText: f.address.text.trim().isEmpty
+                                  ? null
+                                  : !ResearchPlan.accepts(f.address.text.trim())
+                                  ? L10n.t('operationInvalidData')
+                                  : (urlCounts[f.address.text.trim()] ?? 0) > 1
+                                  ? L10n.t('btnAdded')
+                                  : null,
+                              suffixIcon: IconButton(
+                                tooltip: L10n.t('btnDelete'),
+                                icon: const Icon(Icons.remove_circle_outline),
+                                onPressed: () => setState(() {
+                                  feeds[b]!.remove(f);
+                                  WidgetsBinding.instance.addPostFrameCallback(
+                                    (_) => f.address.dispose(),
+                                  );
+                                }),
+                              ),
+                            ),
                         onChanged: (_) => setState(() {}),
                       ),
                       if (f.address.text.isNotEmpty) ...[
@@ -750,7 +750,7 @@ class _EditorState extends State<_Editor> {
                           initialValue: f.purpose,
                           maxLength: 48,
                           style: TextStyles.bodyRegular,
-                          decoration: _panelInput(),
+                          decoration: appInputDecoration(),
                           onChanged: (s) =>
                               setState(() => f.purpose = s.trim()),
                         ),
