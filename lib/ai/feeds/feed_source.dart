@@ -24,6 +24,7 @@ Future<String> researchRequest(
   http.BaseRequest request, {
   http.Client? client,
   int limit = 1500000,
+  bool Function(Map<String, String>)? validateHeaders,
   Duration timeout = const Duration(seconds: 8),
 }) async {
   final transport = client ?? http.Client();
@@ -36,6 +37,10 @@ Future<String> researchRequest(
         response.statusCode,
         retryAfter: response.headers['retry-after'],
       );
+    }
+    if (validateHeaders != null && !validateHeaders(response.headers)) {
+      await response.stream.listen(null).cancel();
+      throw const FormatException('Unsupported article');
     }
     final bytes = <int>[];
     await for (final chunk in response.stream) {

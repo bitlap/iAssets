@@ -237,6 +237,13 @@ void main() {
       expect(t.takeException(), isNull);
     }
     await t.binding.setSurfaceSize(null);
+    await t.tap(find.text('verified'));
+    await t.pumpAndSettle();
+    final toggle = find.byKey(const ValueKey('web-research'));
+    expect(t.widget<SwitchListTile>(toggle).value, isFalse);
+    await t.tap(toggle);
+    await t.pumpAndSettle();
+    expect(t.widget<SwitchListTile>(toggle).value, isTrue);
     await open(agent.copyWith(profile: model), [model]);
     expect(first, findsNothing);
     expect(second, findsNothing);

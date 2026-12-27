@@ -168,6 +168,11 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                         ].join(' · '),
                         style: TextStyles.body13Grey,
                       ),
+                      if (r.originalCount case final n?)
+                        Text(
+                          '${L10n.t("originalsRead")} · ${_count(n)} / ${_count(r.events.length)}',
+                          style: TextStyles.body13Grey,
+                        ),
                       if (stale)
                         Text(
                           L10n.t('exploreRevised'),

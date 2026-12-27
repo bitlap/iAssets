@@ -100,6 +100,7 @@ class ResearchReport {
     this.claims, {
     this.review,
     this.feedbackCount = 0,
+    this.originalCount,
     Map<String, int> noteVersions = const {},
     this.sourceId,
     this.requestKey,
@@ -110,6 +111,7 @@ class ResearchReport {
        locale = locale ?? L10n.currentLocale.toLanguageTag();
   final String locale;
   final int feedbackCount;
+  final int? originalCount;
   final Map<String, int> noteVersions;
   bool get isCombined => review == null && sourceId == null;
   int get noteCount => noteVersions.length;
@@ -156,6 +158,7 @@ class ResearchReport {
     'review': review?.toJson(),
     'noteVersions': noteVersions,
     'feedbackCount': feedbackCount,
+    if (originalCount != null) 'originalCount': originalCount,
     'feedback': _feedback?.toJson(),
     'sourceId': sourceId,
     'requestKey': requestKey,
@@ -187,6 +190,7 @@ class ResearchReport {
           noteVersions:
               (j['noteVersions'] as Map?)?.cast<String, int>() ?? const {},
           feedbackCount: j['feedbackCount'] ?? 0,
+          originalCount: j['originalCount'],
           sourceId: j['sourceId'],
           requestKey: j['requestKey'],
           cached: j['cached'] == true,

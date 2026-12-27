@@ -221,11 +221,18 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
       ReportSynthesis? synthesis,
     }) async {
       if (!await valid(packet)) return null;
+      final online =
+          snapshot.webResearch &&
+          origin != null &&
+          synthesis == null &&
+          review == null &&
+          !desk.transient;
       final request = ModelRequest(
         config,
         packet,
         language,
         boundary,
+        webResearch: online,
         stocks: snapshot.plan.stocks,
         prompts: snapshot.prompts,
         synthesis: synthesis,
@@ -255,33 +262,76 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
       }
       final cached = remote ? await calls.cached(request) : null;
       if (!active()) return null;
+      int? originalCount = previous?.originalCount;
       List<ResearchClaim> claims;
       if (cached != null) {
         claims = cached;
       } else {
         if (!await prepare(packet)) return null;
-        final runtime = PublicResearch(
-          providers: [
-            BriefProvider(
-              service,
-              token: token ?? '',
-              onTokens: remote ? calls.recordTokens : null,
-              stocks: snapshot.plan.stocks,
-              prompts: snapshot.prompts,
-              language: language,
-              boundary: boundary,
-              synthesis: synthesis,
-            ),
-          ],
-        );
-        Future<List<ResearchClaim>> send() => runtime.summarize(
-          profile: config,
-          events: packet,
-          authorize: (_, items) => valid(items),
-        );
-        claims = remote
-            ? await calls.run(request, send, authorize: () => valid(packet))
-            : await send();
+        var articles = <int, ArticleContext>{};
+        Future<void> enrich() async {
+          final status = progress;
+          if (active()) setState(() => progress = L10n.t('webResearch'));
+          articles = await WebResearch().gather(
+            config,
+            packet,
+            active: active,
+            search: remote
+                ? (items) async {
+                    if (!await valid(packet)) return {};
+                    return await calls.lookup(
+                          () => BriefProvider(
+                            service,
+                            token: token!,
+                            onTokens: calls.recordTokens,
+                          ).search(config, items),
+                        ) ??
+                        {};
+                  }
+                : null,
+          );
+          if (!await valid(packet)) return;
+          originalCount = articles.values
+              .where((e) => e.kind != ArticleKind.citation)
+              .length;
+          setState(() => progress = status);
+        }
+
+        Future<List<ResearchClaim>> send() async {
+          final runtime = PublicResearch(
+            providers: [
+              BriefProvider(
+                service,
+                token: token ?? '',
+                onTokens: remote ? calls.recordTokens : null,
+                stocks: snapshot.plan.stocks,
+                prompts: snapshot.prompts,
+                language: language,
+                articles: articles,
+                boundary: boundary,
+                synthesis: synthesis,
+              ),
+            ],
+          );
+          return runtime.summarize(
+            profile: config,
+            events: packet,
+            authorize: (_, items) => valid(items),
+          );
+        }
+
+        if (remote) {
+          claims = await calls.run(
+            request,
+            send,
+            authorize: () => valid(packet),
+            beforeSend: online ? enrich : null,
+          );
+        } else {
+          if (online) await enrich();
+          if (!await valid(packet)) return null;
+          claims = await send();
+        }
       }
       if (!await valid(packet)) return null;
       if (claims.isEmpty || synthesis?.coversAll(claims) == false) {
@@ -305,6 +355,7 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
         feedbackCount: synthesis?.feedback.length ?? 0,
         noteVersions: versions,
         sourceId: origin,
+        originalCount: originalCount,
         requestKey: request.fingerprint,
         locale: language,
         cached: cached != null,

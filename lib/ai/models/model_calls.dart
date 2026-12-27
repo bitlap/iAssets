@@ -191,6 +191,14 @@ class ModelCalls {
         return send();
       });
 
+  /// A hosted search is a separately metered call. Keep the last call for analysis.
+  Future<T?> lookup<T>(Future<T> Function() send) async {
+    final u = await usage();
+    final used = u.mode == CallLimit.daily ? u.today : u.total;
+    if (u.mode != CallLimit.unlimited && u.cap - used < 2) return null;
+    return _dispatch(send);
+  }
+
   Future<bool> test(ModelProfile profile, BriefProvider provider) async {
     if (!profile.remote || !await provider.available(profile)) return false;
     final ok = await _dispatch(() {
@@ -258,12 +266,13 @@ class ModelCalls {
   Future<List<ResearchClaim>> run(
     ModelRequest request,
     Future<List<ResearchClaim>> Function() send, {
+    Future<void> Function()? beforeSend,
     required Future<bool> Function() authorize,
   }) {
     final key = (db.directory?.path, agent, request.fingerprint);
     return _pending.putIfAbsent(
       key,
-      () => _run(request, send, authorize).whenComplete(() {
+      () => _run(request, send, authorize, beforeSend).whenComplete(() {
         _pending.remove(key);
       }),
     );
@@ -273,10 +282,16 @@ class ModelCalls {
     ModelRequest request,
     Future<List<ResearchClaim>> Function() send,
     Future<bool> Function() authorize,
+    Future<void> Function()? beforeSend,
   ) async {
     final hit = await cached(request);
     if (hit != null) return hit;
     if (!await authorize()) return const [];
+    // Share article retrieval as well as analysis across identical requests.
+    if (beforeSend != null) {
+      await beforeSend();
+      if (!await authorize()) return const [];
+    }
     final claims = await _dispatch(send);
     if (claims.isEmpty) return claims;
     final encoded = jsonEncode([
@@ -344,11 +359,14 @@ class ModelRequest {
     String language,
     DateTime? boundary, {
     ReportSynthesis? synthesis,
+    bool webResearch = false,
     AgentPrompts prompts = const AgentPrompts(),
     List<ResearchStock> stocks = const [],
   }) : fingerprint = researchId(
          jsonEncode([
            profile.toJson(),
+           if (webResearch)
+             ['web-v1', for (final event in events) event.source.toString()],
            BriefProvider.instructions(prompts),
            BriefProvider.prompt(
              events,

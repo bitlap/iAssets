@@ -329,7 +329,15 @@ void main() {
       final profile = ModelProfile.fromJson(preset.toJson());
       expect(profile.valid, isTrue);
       final wire = profile.wire;
-      const summary = '[{"text":"Chip supply","id":1}]';
+      const rows = '[{"text":"Chip supply","ids":[1]}]';
+      final structured = {
+        ModelService.openAI,
+        ModelService.xai,
+        ModelService.anthropic,
+        ModelService.gemini,
+        ModelService.deepSeek,
+      }.contains(profile.service);
+      final summary = structured ? '{"items":$rows}' : rows;
       final client = MockClient((req) async {
         expect(req.url.host, hosts[profile.service]);
         expect(req.url.scheme, 'https');

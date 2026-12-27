@@ -55,6 +55,7 @@ class _EditorState extends State<_Editor> {
       ? const ModelProfile()
       : agent.profile;
 
+  late bool webResearch = section == _Section.agent && agent.webResearch;
   late ModelProtocol protocol = seed.protocol;
   ResearchAgent? template;
   late ModelService service = seed.service;
@@ -254,6 +255,7 @@ class _EditorState extends State<_Editor> {
           name.isNotEmpty &&
           !widget.names.contains(name.toLowerCase()) &&
           (section == _Section.create ||
+              webResearch != agent.webResearch ||
               !selectedModel.matches(agent.profile) ||
               name != agent.name ||
               !mapEquals(prompts.overrides, agent.prompts.overrides) ||
@@ -273,6 +275,7 @@ class _EditorState extends State<_Editor> {
         return ResearchAgent(
           name: name,
           profile: selectedModel,
+          webResearch: webResearch,
           prompts: prompts,
           plan: plan,
           id: DateTime.now().microsecondsSinceEpoch.toString(),
@@ -283,6 +286,7 @@ class _EditorState extends State<_Editor> {
             : agent.copyWith(
                 name: name,
                 profile: selectedModel,
+                webResearch: webResearch,
                 plan: plan,
                 prompts: prompts,
               );
@@ -669,6 +673,32 @@ class _EditorState extends State<_Editor> {
               ),
             ),
           ),
+          if (widget.ready(selectedModel) && !widget.demo)
+            DetailPanel.list(
+              child: Material(
+                type: MaterialType.transparency,
+                child: SwitchListTile.adaptive(
+                  key: const ValueKey('web-research'),
+                  contentPadding: const EdgeInsets.symmetric(
+                    vertical: AppLayout.listItemGap,
+                  ),
+                  title: _sectionHeading(Icons.language, L10n.t('webResearch')),
+                  subtitle: _tileDetail(
+                    Text(
+                      [
+                        if (selectedModel.nativeSearch) L10n.t('webToolsHint'),
+                        L10n.t('webArticleHint'),
+                      ].join(' '),
+                      style: TextStyles.body13Grey.copyWith(height: 1.4),
+                    ),
+                  ),
+                  value: webResearch,
+                  onChanged: saving
+                      ? null
+                      : (v) => setState(() => webResearch = v),
+                ),
+              ),
+            ),
           _formCard([
             if (section == _Section.create)
               _sectionHeading(

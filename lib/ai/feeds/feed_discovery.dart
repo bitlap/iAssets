@@ -17,7 +17,7 @@ import '../core/research_plan.dart';
 /// Interactive only. No portfolio data, user aliases or model calls.
 class FeedDiscovery {
   FeedDiscovery({http.Client? client, this.protocols = FeedProtocols.standard})
-    : _client = client ?? _publicClient();
+    : _client = client ?? publicClient();
   final http.Client _client;
   final FeedProtocols protocols;
   bool _closed = false;
@@ -27,7 +27,7 @@ class FeedDiscovery {
   }
 
   // Pin the public address for this connection, retaining TLS hostname checks.
-  static http.Client _publicClient() {
+  static http.Client publicClient() {
     final io = HttpClient()..findProxy = (_) => 'DIRECT';
     io.connectionFactory = (uri, _, _) async {
       if (uri.host == 'query.wikidata.org') {

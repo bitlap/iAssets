@@ -43,7 +43,7 @@ enum ModelService {
     'DeepSeek',
     base: 'https://api.deepseek.com',
     protocol: ModelProtocol.chat,
-    models: ['deepseek-v4-flash', 'deepseek-v4-pro'],
+    models: ['deepseek-flash', 'deepseek-v4-pro'],
   ),
   xai(
     'xAI',

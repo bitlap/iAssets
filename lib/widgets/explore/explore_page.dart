@@ -18,6 +18,8 @@ import '../common/empty_state_widget.dart';
 import '../common/sliver_empty_state.dart';
 import '../../ai/feeds/feed_rights.dart';
 import '../../ai/models/model_calls.dart';
+import '../../ai/models/model_capabilities.dart';
+import '../../ai/models/web_research.dart';
 import '../../ai/core/research_agent.dart';
 import '../../ai/core/research_limits.dart';
 import '../../ai/storage/research_credential.dart';

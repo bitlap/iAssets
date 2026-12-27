@@ -125,6 +125,7 @@ class ResearchAgent {
     this.plan = const ResearchPlan(),
     AgentPrompts? prompts,
     this.profile = const ModelProfile(),
+    this.webResearch = false,
     List<ResearchNote> notes = const [],
   }) : prompts =
            prompts ??
@@ -144,12 +145,14 @@ class ResearchAgent {
   final ResearchPlan plan;
   final AgentPrompts prompts;
   final ModelProfile profile;
+  final bool webResearch;
   final List<ResearchNote> notes;
   ResearchAgent copyWith({
     String? name,
     ResearchPlan? plan,
     AgentPrompts? prompts,
     ModelProfile? profile,
+    bool? webResearch,
     List<ResearchNote>? notes,
   }) => ResearchAgent(
     id: id,
@@ -157,6 +160,7 @@ class ResearchAgent {
     plan: plan ?? this.plan,
     prompts: prompts ?? this.prompts,
     profile: profile ?? this.profile,
+    webResearch: webResearch ?? this.webResearch,
     notes: profile != null && !profile.matches(this.profile)
         ? [
             for (final n in notes ?? this.notes)
@@ -171,6 +175,7 @@ class ResearchAgent {
     'plan': plan.toJson(),
     'prompts': prompts.toJson(),
     'profile': profile.toJson(),
+    'webResearch': webResearch,
     'notes': notes.map((n) => n.toJson()).toList(),
   };
   factory ResearchAgent.fromJson(Json j) => ResearchAgent(
@@ -179,6 +184,7 @@ class ResearchAgent {
     plan: ResearchPlan.fromJson(j['plan']),
     prompts: j['prompts'] is Json ? AgentPrompts.fromJson(j['prompts']) : null,
     profile: ModelProfile.fromJson(j['profile']),
+    webResearch: j['webResearch'] == true,
     notes: (j['notes'] as List)
         .cast<Json>()
         .map(ResearchNote.fromJson)

@@ -64,9 +64,8 @@ void main() {
     final screening = BriefProvider.screeningPrompt(items, const []);
     expect(screening, contains('Do not browse'));
     final report = BriefProvider.prompt(items, 'zh-CN');
-    expect(report, contains('find and read the original public article'));
-    expect(report, contains('site:<source>'));
-    expect(report, contains('quoted exact headline'));
+    expect(report, contains('Do not browse'));
+    expect(report, isNot(contains('site:<source>')));
     expect(report, contains('headline-only'));
     expect(report, contains('Simplified Chinese'));
     expect(report, contains('"source":"www.bea.gov"'));
