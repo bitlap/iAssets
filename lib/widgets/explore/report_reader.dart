@@ -85,32 +85,36 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
         '${number == null ? '' : '[$number] '}${translation ?? e.fact}',
         style: TextStyles.bodyMedium,
       ),
-      subtitle: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (translation != null) Text(e.fact, style: TextStyles.body13Grey),
-          Text(
-            [
-              L10n.t(e.branch.label),
-              AppDateTime.timestamp(e.publishedAt),
-              if (reportCount != null) _relatedReports(reportCount),
-              if (changed) L10n.t('exploreRevised'),
-            ].join(' · '),
-            style: TextStyles.body13Grey,
-          ),
-          Text(
-            preview
-                ? L10n.t('demoResearch')
-                : switch (e.source.host) {
-                    'www.rba.gov.au' =>
-                      'Source: RBA ${e.publishedAt.toUtc().year}',
-                    'www.eia.gov' => 'U.S. Energy Information Administration',
-                    'www.bis.org' => 'Bank for International Settlements (BIS)',
-                    _ => e.source.host,
-                  },
-            style: TextStyles.accentLink,
-          ),
-        ],
+      subtitle: _tileDetail(
+        Column(
+          spacing: AppLayout.listItemGap,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (translation != null) Text(e.fact, style: TextStyles.body13Grey),
+            Text(
+              [
+                L10n.t(e.branch.label),
+                AppDateTime.timestamp(e.publishedAt),
+                if (reportCount != null) _relatedReports(reportCount),
+                if (changed) L10n.t('exploreRevised'),
+              ].join(' · '),
+              style: TextStyles.body13Grey,
+            ),
+            Text(
+              preview
+                  ? L10n.t('demoResearch')
+                  : switch (e.source.host) {
+                      'www.rba.gov.au' =>
+                        'Source: RBA ${e.publishedAt.toUtc().year}',
+                      'www.eia.gov' => 'U.S. Energy Information Administration',
+                      'www.bis.org' =>
+                        'Bank for International Settlements (BIS)',
+                      _ => e.source.host,
+                    },
+              style: TextStyles.accentLink,
+            ),
+          ],
+        ),
       ),
       trailing: Icon(
         onTap != null
@@ -221,7 +225,12 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                           collapsedShape: const Border(),
                           subtitle: r.review != null
                               ? null
-                              : Text(_summary(r), style: TextStyles.body13Grey),
+                              : _tileDetail(
+                                  Text(
+                                    _summary(r),
+                                    style: TextStyles.body13Grey,
+                                  ),
+                                ),
                           children: [
                             for (final (i, e) in r.events.indexed)
                               _row(
@@ -258,6 +267,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                                 key: const ValueKey('add-note'),
                               ),
                             ),
+                            _gap,
                             if (notes.isEmpty)
                               Align(
                                 alignment: AlignmentDirectional.centerStart,

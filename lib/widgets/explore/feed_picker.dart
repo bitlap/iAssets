@@ -165,12 +165,14 @@ class _FeedPickerState extends State<_FeedPicker> {
                             horizontal: 16,
                           ),
                           title: Text(f.purpose, style: TextStyles.bodyMedium),
-                          subtitle: Text(
-                            [
-                              L10n.t(f.branch.label),
-                              Uri.parse(f.address).host,
-                            ].join(' · '),
-                            style: TextStyles.body13Grey,
+                          subtitle: _tileDetail(
+                            Text(
+                              [
+                                L10n.t(f.branch.label),
+                                Uri.parse(f.address).host,
+                              ].join(' · '),
+                              style: TextStyles.body13Grey,
+                            ),
                           ),
                           trailing: added
                               ? Text(

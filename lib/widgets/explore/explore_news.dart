@@ -573,11 +573,13 @@ class _NewsState extends State<_News>
               '${L10n.t("exploreNews")} · ${_count(events.length)}',
               style: TextStyles.bodyMedium,
             ),
-            subtitle: Text(
-              desk.failed.contains(agent.id)
-                  ? _failures()
-                  : '${L10n.t("exploreFeed")} · ${agent.plan.sources.length}',
-              style: TextStyles.body13Grey,
+            subtitle: _tileDetail(
+              Text(
+                desk.failed.contains(agent.id)
+                    ? _failures()
+                    : '${L10n.t("exploreFeed")} · ${agent.plan.sources.length}',
+                style: TextStyles.body13Grey,
+              ),
             ),
             onTap: generating ? null : _list,
             trailing: Row(
@@ -658,39 +660,42 @@ class _NewsState extends State<_News>
               style: TextStyles.body13Bold.copyWith(color: AppColors.accent),
             ),
           ),
-          subtitle: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                [
-                  L10n.t(feed.branch.label),
-                  if (!preview) feed.purpose.isEmpty ? uri.path : uri.host,
-                ].join(' · '),
-                style: TextStyles.body13Grey,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-              if (stamp != null)
+          subtitle: _tileDetail(
+            Column(
+              spacing: AppLayout.listItemGap,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
                 Text(
-                  L10n.t('homeSubtitleRefresh').replaceAll(
-                    '{time}',
-                    AppDateTime.timestamp(
-                      DateTime.fromMillisecondsSinceEpoch(stamp),
-                    ),
-                  ),
+                  [
+                    L10n.t(feed.branch.label),
+                    if (!preview) feed.purpose.isEmpty ? uri.path : uri.host,
+                  ].join(' · '),
                   style: TextStyles.body13Grey,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                 ),
-              if (issue != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: 6),
-                  child: Text(
-                    _problem(issue, persistent: true),
-                    style: TextStyles.body13.copyWith(
-                      color: AppColors.warningText,
+                if (stamp != null)
+                  Text(
+                    L10n.t('homeSubtitleRefresh').replaceAll(
+                      '{time}',
+                      AppDateTime.timestamp(
+                        DateTime.fromMillisecondsSinceEpoch(stamp),
+                      ),
+                    ),
+                    style: TextStyles.body13Grey,
+                  ),
+                if (issue != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: AppLayout.listItemGap),
+                    child: Text(
+                      _problem(issue, persistent: true),
+                      style: TextStyles.body13.copyWith(
+                        color: AppColors.warningText,
+                      ),
                     ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
           children: [
             if (issue != null && !agent.plan.paused && !desk.transient)
@@ -788,6 +793,7 @@ class _NewsState extends State<_News>
                 )
                 .toList();
       final header = Column(
+        spacing: AppLayout.sectionGap,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _sectionHeading(
@@ -829,7 +835,6 @@ class _NewsState extends State<_News>
               _failures(),
               style: TextStyles.body13.copyWith(color: AppColors.warningText),
             ),
-          _gap,
           _ExploreFilterTabs<int>(
             prefix: 'news-range',
             options: const [0, 1, 7],
@@ -843,7 +848,6 @@ class _NewsState extends State<_News>
             }),
           ),
           if (feeds.isNotEmpty) ...[
-            _gap,
             _ReportLinkTabs(
               value: linkFilter,
               total: events.length,

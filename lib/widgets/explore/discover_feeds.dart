@@ -82,7 +82,7 @@ class _DiscoverFeedsState extends State<_DiscoverFeeds> {
         DetailPanel(
           children: [
             _sectionHeading(Icons.language, L10n.t('researchStocks')),
-            Text(L10n.t('discoveryHint'), style: TextStyles.body13Grey),
+            _explanation('discoveryHint'),
             Wrap(
               spacing: 8,
               runSpacing: 6,
@@ -136,7 +136,9 @@ class _DiscoverFeedsState extends State<_DiscoverFeeds> {
             for (final feed in results)
               appOptionTile(
                 title: Text(feed.purpose, style: TextStyles.bodyMedium),
-                subtitle: Text(feed.address, style: TextStyles.body13Grey),
+                subtitle: _tileDetail(
+                  Text(feed.address, style: TextStyles.body13Grey),
+                ),
                 trailing: Icon(
                   chosen.contains(feed)
                       ? Icons.check_circle

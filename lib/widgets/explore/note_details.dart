@@ -18,15 +18,17 @@ Widget _noteTile(
     maxLines: 3,
     overflow: TextOverflow.ellipsis,
   ),
-  subtitle: Text(
-    [
-      AppDateTime.timestamp(note.created),
-      if (origin) L10n.t("noteOrigin"),
-      _noteStatus(note),
-      if (version != null && version != note.revision)
-        '${_revision(version)} → ${_revision(note.revision)}',
-    ].join('  ·  '),
-    style: TextStyles.body13Grey,
+  subtitle: _tileDetail(
+    Text(
+      [
+        AppDateTime.timestamp(note.created),
+        if (origin) L10n.t("noteOrigin"),
+        _noteStatus(note),
+        if (version != null && version != note.revision)
+          '${_revision(version)} → ${_revision(note.revision)}',
+      ].join('  ·  '),
+      style: TextStyles.body13Grey,
+    ),
   ),
   trailing: const Icon(Icons.chevron_right),
   onTap: open,
@@ -123,15 +125,18 @@ class _NoteDetailsState extends State<_NoteDetails>
                       overflow: TextOverflow.ellipsis,
                       style: TextStyles.bodyMedium,
                     ),
-                    subtitle: Text(
-                      [
-                        AppDateTime.timestamp(report.time),
-                        _modelName(report),
-                        if (report.key == note.origin) L10n.t('noteOrigin'),
-                        if (report.noteVersions[note.id] case final int version)
-                          _revision(version),
-                      ].join(' · '),
-                      style: TextStyles.body13Grey,
+                    subtitle: _tileDetail(
+                      Text(
+                        [
+                          AppDateTime.timestamp(report.time),
+                          _modelName(report),
+                          if (report.key == note.origin) L10n.t('noteOrigin'),
+                          if (report.noteVersions[note.id]
+                              case final int version)
+                            _revision(version),
+                        ].join(' · '),
+                        style: TextStyles.body13Grey,
+                      ),
                     ),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => _report(report, fromNote: true),

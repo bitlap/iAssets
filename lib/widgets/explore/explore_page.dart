@@ -508,7 +508,7 @@ class _ExplorePageState extends State<ExplorePage>
   Widget _link(IconData icon, _Section section, String detail) => appOptionTile(
     leading: Icon(icon, size: 20, color: AppColors.accent),
     title: Text(L10n.t(section.label), style: TextStyles.bodyMedium),
-    subtitle: Text(detail, style: TextStyles.body13Grey),
+    subtitle: _tileDetail(Text(detail, style: TextStyles.body13Grey)),
     trailing: Icon(Icons.chevron_right, color: AppColors.textSecondary),
     onTap: () => _edit(section),
   );
@@ -572,11 +572,13 @@ class _ExplorePageState extends State<ExplorePage>
               '1 · ${L10n.t("exploreModel")}',
               style: TextStyles.bodyMedium,
             ),
-            subtitle: Text(
-              readyModels.isEmpty
-                  ? '${L10n.t("addModelSearch")} → API Key → ${L10n.t("cryptoTest")} → ${L10n.t("btnSave")}'
-                  : readyModels.first.model,
-              style: TextStyles.body13Grey,
+            subtitle: _tileDetail(
+              Text(
+                readyModels.isEmpty
+                    ? '${L10n.t("addModelSearch")} → API Key → ${L10n.t("cryptoTest")} → ${L10n.t("btnSave")}'
+                    : readyModels.first.model,
+                style: TextStyles.body13Grey,
+              ),
             ),
             trailing: const Icon(Icons.chevron_right),
             onTap: _models,
@@ -585,8 +587,10 @@ class _ExplorePageState extends State<ExplorePage>
             key: const ValueKey('setup-agent'),
             leading: const Icon(Icons.tune),
             title: Text('2 · ${L10n.t("exploreAgent")}'),
-            subtitle: Text(
-              '${L10n.t("useModel")} · ${L10n.t("researchSources")} · ${L10n.t("btnSave")}',
+            subtitle: _tileDetail(
+              Text(
+                '${L10n.t("useModel")} · ${L10n.t("researchSources")} · ${L10n.t("btnSave")}',
+              ),
             ),
             enabled: readyModels.isNotEmpty,
             trailing: const Icon(Icons.chevron_right),
@@ -617,9 +621,8 @@ class _ExplorePageState extends State<ExplorePage>
                 color: AppColors.accent,
               ),
               title: Text(L10n.t('memoryTitle'), style: TextStyles.bodyMedium),
-              subtitle: Text(
-                L10n.t('memoryHint'),
-                style: TextStyles.body13Grey,
+              subtitle: _tileDetail(
+                Text(L10n.t('memoryHint'), style: TextStyles.body13Grey),
               ),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => Navigator.push(
@@ -646,7 +649,7 @@ class _ExplorePageState extends State<ExplorePage>
     final privacy = DetailPanel(
       children: [
         _sectionHeading(Icons.shield_outlined, L10n.t('researchPrivacy')),
-        Text(L10n.t('researchDisclaimer'), style: TextStyles.body13Grey),
+        _explanation('researchDisclaimer'),
       ],
     );
     final panes = Row(

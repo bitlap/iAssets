@@ -26,3 +26,12 @@ InputDecoration _panelInput() {
     errorMaxLines: 3,
   );
 }
+
+/// Keep title-to-detail spacing inside the row, including expandable rows.
+Widget _tileDetail(Widget child) => Padding(
+  padding: const EdgeInsets.only(top: AppLayout.listItemGap),
+  child: child,
+);
+
+Widget _explanation(String key) =>
+    Text(L10n.t(key), style: TextStyles.body13Grey.copyWith(height: 1.4));

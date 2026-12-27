@@ -159,17 +159,19 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyles.bodyMedium,
                         ),
-                        subtitle: Text(
-                          [
-                            if (!report.isCombined) L10n.t('reportNews'),
-                            scopeName(report),
-                            AppDateTime.timestamp(report.time),
-                            if (revision == null)
-                              L10n.t('exploreRevised')
-                            else if (versions.length > 1)
-                              'v$revision',
-                          ].join(' · '),
-                          style: TextStyles.body13Grey,
+                        subtitle: _tileDetail(
+                          Text(
+                            [
+                              if (!report.isCombined) L10n.t('reportNews'),
+                              scopeName(report),
+                              AppDateTime.timestamp(report.time),
+                              if (revision == null)
+                                L10n.t('exploreRevised')
+                              else if (versions.length > 1)
+                                'v$revision',
+                            ].join(' · '),
+                            style: TextStyles.body13Grey,
+                          ),
                         ),
                         trailing: const Icon(Icons.chevron_right),
                         onTap: () => _report(report),

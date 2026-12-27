@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "d0918ed22a29460719a569f084debaf7c6f9513190acd417fcaec91cc907b20b",
+    "uiSha256": "9f5c94d5bc2701f9df1a93ab83bb9cd16db88d94f02baa0142dc9b451436894b",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "核对三语手机和平板展示图，模型用量只在配置详情显示，不影响八个展示场景。"
+    "reason": "已复查三语手机与平板展示图，本次仅调整 AI 探索内部标题和说明间距，股票卡片入口和各展示场景不变。"
   }
 }

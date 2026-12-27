@@ -155,6 +155,7 @@ class _EditorState extends State<_Editor> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _sectionHeading(Icons.rss_feed_rounded, L10n.t('suggestedSources')),
+          _gap,
           for (final match in visible)
             Semantics(
               checked: selectedFeeds.contains(match.feed),
@@ -167,13 +168,15 @@ class _EditorState extends State<_Editor> {
                       : match.feed.purpose,
                   style: TextStyles.bodyMedium,
                 ),
-                subtitle: Text(
-                  [
-                    L10n.t(match.inLibrary ? 'btnAdded' : 'sourceAvailable'),
-                    L10n.t(match.publisherLabel),
-                    match.codes.join(' / '),
-                  ].join(' · '),
-                  style: TextStyles.body13Grey,
+                subtitle: _tileDetail(
+                  Text(
+                    [
+                      L10n.t(match.inLibrary ? 'btnAdded' : 'sourceAvailable'),
+                      L10n.t(match.publisherLabel),
+                      match.codes.join(' / '),
+                    ].join(' · '),
+                    style: TextStyles.body13Grey,
+                  ),
                 ),
                 trailing: Icon(
                   selectedFeeds.contains(match.feed)
@@ -189,7 +192,7 @@ class _EditorState extends State<_Editor> {
               ),
             ),
           if (visible.any((m) => m.kind == MatchKind.search))
-            Text(L10n.t('gdeltHint'), style: TextStyles.body13Grey),
+            _explanation('gdeltHint'),
           if (matches.length > 3)
             TextButton(
               key: const ValueKey('more-suggestions'),
@@ -516,7 +519,7 @@ class _EditorState extends State<_Editor> {
               ),
             ],
           ),
-          Text(L10n.t('researchGlobal'), style: TextStyles.body13Grey),
+          _explanation('researchGlobal'),
           for (final b in ResearchBranch.values)
             if (feeds[b]!.isNotEmpty) ...[
               _sectionHeading(Icons.rss_feed_rounded, L10n.t(b.label)),
@@ -544,11 +547,13 @@ class _EditorState extends State<_Editor> {
                     ),
                     subtitle: f.address.text.isEmpty
                         ? null
-                        : Text(
-                            f.address.text,
-                            style: TextStyles.body13Grey,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                        : _tileDetail(
+                            Text(
+                              f.address.text,
+                              style: TextStyles.body13Grey,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ),
                     children: [
                       TextFormField(
@@ -638,6 +643,7 @@ class _EditorState extends State<_Editor> {
                     Expanded(
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
+                        spacing: AppLayout.listItemGap,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
@@ -721,7 +727,7 @@ class _EditorState extends State<_Editor> {
           ]),
           _formCard([
             _sectionHeading(Icons.show_chart_rounded, L10n.t('researchStocks')),
-            Text(L10n.t('researchStockHint'), style: TextStyles.body13Grey),
+            _explanation('researchStockHint'),
             for (final stock in stocks)
               _StockLine(
                 stock,
@@ -755,7 +761,9 @@ class _EditorState extends State<_Editor> {
               appOptionTile(
                 contentPadding: EdgeInsets.zero,
                 title: Text(f.purpose, style: TextStyles.bodyMedium),
-                subtitle: Text(f.address, style: TextStyles.body13Grey),
+                subtitle: _tileDetail(
+                  Text(f.address, style: TextStyles.body13Grey),
+                ),
                 trailing: Icon(
                   selectedFeeds.contains(f)
                       ? Icons.check_circle
@@ -854,6 +862,7 @@ class _EditorState extends State<_Editor> {
               tilePadding: EdgeInsets.zero,
               children: [
                 Text(L10n.t('cryptoRefresh'), style: TextStyles.bodyMedium),
+                _gap,
                 Wrap(
                   spacing: AppLayout.sectionGap,
                   children: [
@@ -915,9 +924,8 @@ class _EditorState extends State<_Editor> {
             key: const ValueKey('remember-note'),
             contentPadding: EdgeInsets.zero,
             title: Text(L10n.t('noteMemory'), style: TextStyles.bodyMedium),
-            subtitle: Text(
-              L10n.t('shareReportNotes'),
-              style: TextStyles.body13Grey,
+            subtitle: _tileDetail(
+              Text(L10n.t('shareReportNotes'), style: TextStyles.body13Grey),
             ),
             value: remember,
             onChanged: saving
@@ -971,7 +979,7 @@ class _EditorState extends State<_Editor> {
             _gap,
             if (section == _Section.model && profile.remote) ...[
               if (widget.calls == null)
-                Text(L10n.t('demoHint'), style: TextStyles.body13Grey)
+                _explanation('demoHint')
               else if (profile.valid)
                 _ModelKey(
                   profile,
@@ -1067,7 +1075,7 @@ class _PromptFieldsState extends State<_PromptFields> {
     collapsedShape: const Border(),
     title: _sectionHeading(Icons.tune_rounded, L10n.t('agentPrompts')),
     children: [
-      Text(L10n.t('promptNotice'), style: TextStyles.body13Grey),
+      _explanation('promptNotice'),
       for (final kind in PromptKind.values) ...[
         Row(
           children: [

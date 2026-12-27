@@ -11,6 +11,7 @@ class _StockLine extends StatelessWidget {
     children: [
       Expanded(
         child: Column(
+          spacing: AppLayout.listItemGap,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Wrap(

@@ -77,9 +77,11 @@ class _ModelListState extends State<_ModelList> {
         key: ValueKey(ResearchCredential.forModel(model).account),
         title: Text(name, style: TextStyles.bodyMedium),
         subtitle: model.remote
-            ? Text(
-                '${model.vendorLabel} · ${BriefProvider.target(model).host}',
-                style: TextStyles.body13Grey,
+            ? _tileDetail(
+                Text(
+                  '${model.vendorLabel} · ${BriefProvider.target(model).host}',
+                  style: TextStyles.body13Grey,
+                ),
               )
             : null,
         trailing: checked
@@ -92,7 +94,7 @@ class _ModelListState extends State<_ModelList> {
       key: ValueKey(ResearchCredential.forModel(model).account),
       title: Text(name, style: TextStyles.bodyMedium),
       subtitle: model.remote
-          ? Text(model.vendorLabel, style: TextStyles.body13Grey)
+          ? _tileDetail(Text(model.vendorLabel, style: TextStyles.body13Grey))
           : null,
       onTap: model.remote ? () => run(() => widget.edit(model, model)) : null,
       trailing: Row(
@@ -160,8 +162,10 @@ class _ModelListState extends State<_ModelList> {
                 Icons.hub_outlined,
                 '${L10n.t("configuredModels")} · ${models.length}',
               ),
-              if (widget.selection != null && models.isNotEmpty)
-                Text(L10n.t('modelSharing'), style: TextStyles.body13Grey),
+              if (widget.selection != null && models.isNotEmpty) ...[
+                _gap,
+                _explanation('modelSharing'),
+              ],
               if (models.isNotEmpty) ...[
                 _gap,
                 _options([for (final m in models) row(m)]),
@@ -379,16 +383,18 @@ class _ModelKeyState extends State<_ModelKey>
             Icons.speed_outlined,
             L10n.t('modelCallLimit'),
           ),
-          subtitle: Text(
-            [
-              _limitLabel(state.mode),
-              if (state.mode != CallLimit.unlimited)
-                '${formatModelCount(state.mode == CallLimit.daily ? state.today : state.total)} / ${formatModelCount(state.cap)}',
-              if (state.exhausted) L10n.t('callsFull'),
-            ].join(' · '),
-            style: state.exhausted
-                ? TextStyles.body13.copyWith(color: AppColors.warningText)
-                : TextStyles.body13Grey,
+          subtitle: _tileDetail(
+            Text(
+              [
+                _limitLabel(state.mode),
+                if (state.mode != CallLimit.unlimited)
+                  '${formatModelCount(state.mode == CallLimit.daily ? state.today : state.total)} / ${formatModelCount(state.cap)}',
+                if (state.exhausted) L10n.t('callsFull'),
+              ].join(' · '),
+              style: state.exhausted
+                  ? TextStyles.body13.copyWith(color: AppColors.warningText)
+                  : TextStyles.body13Grey,
+            ),
           ),
           childrenPadding: const EdgeInsets.only(bottom: AppLayout.sectionGap),
           children: [
@@ -424,7 +430,7 @@ class _ModelKeyState extends State<_ModelKey>
                     ),
                     onChanged: (_) => setState(() {}),
                   ),
-                Text(L10n.t('callsInfo'), style: TextStyles.body13Grey),
+                _explanation('callsInfo'),
                 if (dirty)
                   AppActionButton(
                     text: L10n.t('btnSave'),

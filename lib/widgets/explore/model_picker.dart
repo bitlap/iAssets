@@ -47,9 +47,11 @@ class _ModelPickerState extends State<_ModelPicker> {
                           '${m.vendorLabel} · ${m.model}',
                           style: TextStyles.bodyMedium,
                         ),
-                        subtitle: Text(
-                          '${BriefProvider.target(m).host} · ${m.wire.label}',
-                          style: TextStyles.body13Grey,
+                        subtitle: _tileDetail(
+                          Text(
+                            '${BriefProvider.target(m).host} · ${m.wire.label}',
+                            style: TextStyles.body13Grey,
+                          ),
                         ),
                         trailing: Icon(
                           Icons.add_circle_outline,

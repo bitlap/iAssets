@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:assets/ai/feeds/feed_source.dart';
+import 'package:assets/widgets/common/app_ui.dart';
+import 'package:assets/widgets/common/detail_panel.dart';
 import 'package:assets/ai/feeds/feed_catalog.dart';
 import 'package:assets/ai/models/model_calls.dart';
 import 'package:assets/ai/core/research_agent.dart';
@@ -212,6 +214,29 @@ void main() {
     await t.tap(second);
     await t.pumpAndSettle();
     expect(find.text(L10n.t('useModel')), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('choose-model')));
+    await t.pumpAndSettle();
+    final heading = find.textContaining(L10n.t('configuredModels'));
+    final detail = find.text(L10n.t('modelSharing'));
+    final panel = find.ancestor(
+      of: find.text('verified'),
+      matching: find.byType(DetailPanel),
+    );
+    for (final width in [320.0, 430.0, 1024.0]) {
+      await t.binding.setSurfaceSize(Size(width, 850));
+      await t.pumpAndSettle();
+      final bounds = t.getRect(detail);
+      expect(
+        bounds.top - t.getRect(heading).bottom,
+        greaterThanOrEqualTo(AppLayout.sectionGap),
+      );
+      expect(
+        t.getRect(panel).top - bounds.bottom,
+        greaterThanOrEqualTo(AppLayout.sectionGap),
+      );
+      expect(t.takeException(), isNull);
+    }
+    await t.binding.setSurfaceSize(null);
     await open(agent.copyWith(profile: model), [model]);
     expect(first, findsNothing);
     expect(second, findsNothing);

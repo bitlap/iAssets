@@ -122,6 +122,7 @@ class _MemoryPageState extends State<_MemoryPage>
             for (final p in labels.entries)
               Expanded(
                 child: Column(
+                  spacing: AppLayout.listItemGap,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text('${p.value}', style: TextStyles.headline),
@@ -230,13 +231,15 @@ class _MemoryPageState extends State<_MemoryPage>
                 color: AppColors.accent,
               ),
               title: Text(L10n.t('memoryLast')),
-              subtitle: Text(
-                (last.locale == L10n.currentLocale.toLanguageTag()
-                        ? last.claims.firstOrNull?.text
-                        : null) ??
-                    _summary(last),
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
+              subtitle: _tileDetail(
+                Text(
+                  (last.locale == L10n.currentLocale.toLanguageTag()
+                          ? last.claims.firstOrNull?.text
+                          : null) ??
+                      _summary(last),
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => _report(last),
@@ -289,15 +292,18 @@ class _MemoryPageState extends State<_MemoryPage>
                   maxLines: 3,
                   overflow: TextOverflow.ellipsis,
                 ),
-                subtitle: Text(
-                  [
-                    if (selected != null && row.sequence > selected.cursor) '●',
-                    AppDateTime.date(row.event.publishedAt),
-                    row.event.source.host,
-                    _relatedReports(counts[row.event.id] ?? 0),
-                    if (row.corrected) L10n.t('exploreRevised'),
-                  ].join(' · '),
-                  style: TextStyles.body13Grey,
+                subtitle: _tileDetail(
+                  Text(
+                    [
+                      if (selected != null && row.sequence > selected.cursor)
+                        '●',
+                      AppDateTime.date(row.event.publishedAt),
+                      row.event.source.host,
+                      _relatedReports(counts[row.event.id] ?? 0),
+                      if (row.corrected) L10n.t('exploreRevised'),
+                    ].join(' · '),
+                    style: TextStyles.body13Grey,
+                  ),
                 ),
                 trailing: const Icon(Icons.chevron_right, size: 18),
                 onTap: () => _showEvidence(row.event),

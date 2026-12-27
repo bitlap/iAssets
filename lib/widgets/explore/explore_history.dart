@@ -166,35 +166,38 @@ class _HistoryState extends State<_History> {
                               overflow: TextOverflow.ellipsis,
                               style: TextStyles.bodyMedium,
                             ),
-                            subtitle: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  [
-                                    if (!r.isCombined) L10n.t('reportNews'),
-                                    widget.scope(r),
-                                    AppDateTime.timestamp(r.time),
-                                    r.model,
-                                    r.locale,
-                                    if (count > 0)
-                                      "${L10n.t('exploreNotes')} × $count",
-                                  ].join(' · '),
-                                  style: TextStyles.body13Grey,
-                                ),
-                                if (feedback != null)
+                            subtitle: _tileDetail(
+                              Column(
+                                spacing: AppLayout.listItemGap,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
                                   Text(
                                     [
-                                      if (feedback.rating > 0)
-                                        '★' * feedback.rating,
-                                      feedback.comment,
-                                    ].join(' ').trim(),
-                                    style: TextStyles.body13.copyWith(
-                                      color: AppColors.accent,
-                                    ),
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
+                                      if (!r.isCombined) L10n.t('reportNews'),
+                                      widget.scope(r),
+                                      AppDateTime.timestamp(r.time),
+                                      r.model,
+                                      r.locale,
+                                      if (count > 0)
+                                        "${L10n.t('exploreNotes')} × $count",
+                                    ].join(' · '),
+                                    style: TextStyles.body13Grey,
                                   ),
-                              ],
+                                  if (feedback != null)
+                                    Text(
+                                      [
+                                        if (feedback.rating > 0)
+                                          '★' * feedback.rating,
+                                        feedback.comment,
+                                      ].join(' ').trim(),
+                                      style: TextStyles.body13.copyWith(
+                                        color: AppColors.accent,
+                                      ),
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                ],
+                              ),
                             ),
                             trailing: const Icon(Icons.chevron_right),
                             onTap: () async {
