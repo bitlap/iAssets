@@ -32,6 +32,20 @@ import workmanager_apple
       CryptoStorage.handle(call, result: result)
     }
     let pro = FlutterMethodChannel(name: "org.bitlap.assets/pro", binaryMessenger: messenger)
+    #if IASSETS_SIMULATOR_PRO && targetEnvironment(simulator)
+    // Use the same session-only entitlement in foreground and background engines.
+    if ProcessInfo.processInfo.environment["IASSETS_STOREKIT"] != "1" {
+      pro.setMethodCallHandler { call, result in
+        guard call.method == "status" else { return result(FlutterMethodNotImplemented) }
+        result([
+          "kind": "simulator",
+          "appTransactionEnvironment": "simulator",
+          "products": [],
+        ] as [String: Any])
+      }
+      return
+    }
+    #endif
     pro.setMethodCallHandler { call, result in
       guard !background || call.method == "status" else {
         return result(FlutterMethodNotImplemented)

@@ -183,10 +183,9 @@ class _ProPageState extends State<ProPage> {
   late final ProService service = widget.service ?? ProService.instance;
   String? _selected;
   bool _upgradeLifetime = false;
+  bool get _testAccess => service.isInternal || service.isSimulatorPro;
   bool get _permanent =>
-      service.isInternal ||
-      service.kind == 'legacy' ||
-      service.kind == 'lifetime';
+      _testAccess || service.kind == 'legacy' || service.kind == 'lifetime';
   bool get _showPlans => !_permanent && (!service.isPro || _upgradeLifetime);
   String get _selectedId => _upgradeLifetime
       ? ProService.lifetime
@@ -300,25 +299,27 @@ class _ProPageState extends State<ProPage> {
           'iAssets Pro',
           style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
         ),
-        actions: [
-          ConstrainedBox(
-            constraints: BoxConstraints(
-              maxWidth: MediaQuery.sizeOf(context).width * .45,
-            ),
-            child: Tooltip(
-              message: L10n.t('proRestoreShort'),
-              child: TextButton(
-                onPressed: service.busy ? null : _restore,
-                child: Text(
-                  L10n.t('proRestoreShort'),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+        actions: _testAccess
+            ? null
+            : [
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: MediaQuery.sizeOf(context).width * .45,
+                  ),
+                  child: Tooltip(
+                    message: L10n.t('proRestoreShort'),
+                    child: TextButton(
+                      onPressed: service.busy ? null : _restore,
+                      child: Text(
+                        L10n.t('proRestoreShort'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ),
                 ),
-              ),
-            ),
-          ),
-          const SizedBox(width: 8),
-        ],
+                const SizedBox(width: 8),
+              ],
       ),
       bottomNavigationBar: OperationFeedbackAnchor(child: _bottomBar()),
       body: ListView(
@@ -428,12 +429,12 @@ class _ProPageState extends State<ProPage> {
           Wrap(
             alignment: WrapAlignment.center,
             children: [
-              if (!service.isInternal)
+              if (!_testAccess)
                 TextButton(
                   onPressed: service.busy ? null : _restore,
                   child: Text(L10n.t('proRestoreShort')),
                 ),
-              if (!service.isInternal)
+              if (!_testAccess)
                 TextButton(
                   onPressed: () => _open(PlatformServices.termsUrl),
                   child: Text(L10n.t('proTerms')),
@@ -753,6 +754,7 @@ class _ProPageState extends State<ProPage> {
   String _membershipStatus() {
     final title = L10n.t(switch (service.kind) {
       'internal' => 'internalPro',
+      'simulator' => 'proActive',
       'legacy' => 'proLegacy',
       'lifetime' => 'proLifetimeActive',
       _ => 'proSubscriptionActive',

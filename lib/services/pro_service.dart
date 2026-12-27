@@ -95,7 +95,13 @@ class ProService extends ChangeNotifier {
       (!_store.requiresAppleLegacyCheck ||
           DateTime.tryParse(legacyCutoffDate)?.isUtc == true);
   bool get isInternal => _store is InternalStoreBackend;
+  bool get isSimulatorPro =>
+      kDebugMode &&
+      _store is AppleStoreBackend &&
+      _kind == 'simulator' &&
+      appTransactionEnvironment == 'simulator';
   bool get isPro =>
+      isSimulatorPro ||
       (isInternal && _kind == 'internal') ||
       _kind == 'legacy' ||
       _kind == 'lifetime' ||
@@ -108,6 +114,7 @@ class ProService extends ChangeNotifier {
   ProAccess get access => ProAccess(isPro: isPro);
   bool get canPurchase =>
       !isInternal &&
+      !isSimulatorPro &&
       configured &&
       legacyVerified &&
       error == null &&
@@ -211,7 +218,7 @@ class ProService extends ChangeNotifier {
   }
 
   Future<void> restore() async {
-    if (busy) return;
+    if (busy || isSimulatorPro) return;
     busy = true;
     error = null;
     notifyListeners();

@@ -189,6 +189,8 @@ python3 scripts/test_testflight_release_notes.py
 
 首次使用新地址前，先按[官网隐私政策迁移说明](../site/README.md#隐私政策)核对线上正文与链接。
 
+iOS 模拟器的 Debug 构建默认解锁 Pro，不写入购买记录。需要测试内购时，在 Xcode 的 Run 环境变量中设置 `IASSETS_STOREKIT=1`，或运行 `SIMCTL_CHILD_IASSETS_STOREKIT=1 xcrun simctl launch --terminate-running-process booted org.bitlap.assets`。真机和发布构建始终走 StoreKit。
+
 本机调试可通过 `flutter run --dart-define=PRO_LEGACY_CUTOFF=<UTC时间> --dart-define=PRO_PRIVACY_URL=<HTTPS地址>` 传入同样配置。请勿把示例时间当成正式分界时间。
 
 StoreKit 2 交易在设备端验证，应用启动、回到前台、收到交易更新及订阅到期时刷新权益；账单宽限期按 StoreKit 返回的状态和截止时间处理。买断不会自动取消已存在的订阅，购买前和购买后均提示用户管理原订阅。权益不写入用户可导入的备份，也不使用本地布尔值永久解锁。
