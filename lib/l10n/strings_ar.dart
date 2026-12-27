@@ -168,6 +168,8 @@ const Map<String, String> stringsAr = {
   "exploreFeed": "مصادر الأخبار",
   "researchDescription": "الوصف",
   "researchSources": "مصادر الأخبار المرتبطة",
+  "researchSourcesHint":
+      "بعد الحفظ، يجلب الوكيل الأخبار من المصادر المرتبطة فقط.",
   "otherLibrarySources": "مصادر أخرى في المكتبة",
   "suggestedSources": "مصادر مقترحة",
   "issuerNews": "أخبار الشركة",

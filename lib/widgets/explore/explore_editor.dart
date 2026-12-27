@@ -994,6 +994,7 @@ class _EditorState extends State<_Editor> {
                 Icons.rss_feed_rounded,
                 L10n.t('researchSources'),
               ),
+              subtitle: _tileDetail(_explanation('researchSourcesHint')),
               children: [
                 FutureBuilder<CompanySources>(
                   future: stocks.isEmpty ? null : sourceIndex,

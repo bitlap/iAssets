@@ -168,6 +168,8 @@ const Map<String, String> stringsNb = {
   "exploreFeed": "Nyhetskilder",
   "researchDescription": "Beskrivelse",
   "researchSources": "Tilknyttede nyhetskilder",
+  "researchSourcesHint":
+      "Når du lagrer, henter agenten bare nyheter fra tilknyttede kilder.",
   "otherLibrarySources": "Andre lagrede kilder",
   "suggestedSources": "Foreslåtte kilder",
   "issuerNews": "Selskapsmeldinger",

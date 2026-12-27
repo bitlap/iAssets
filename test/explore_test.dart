@@ -328,6 +328,26 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      final settings = find.byKey(const ValueKey('agent-settings'));
+      await tester.scrollUntilVisible(
+        settings,
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(settings);
+      await tester.pumpAndSettle();
+      final hint = find.text(L10n.t('researchSourcesHint'));
+      await tester.scrollUntilVisible(
+        hint,
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      expect(hint.hitTestable(), findsOneWidget, reason: locale);
+      expect(tester.takeException(), isNull, reason: locale);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
       for (final key in ['exploreFeed', 'exploreModel']) {
         await tester.tap(find.byKey(const ValueKey('explore-settings')));
         await tester.pumpAndSettle();
@@ -563,10 +583,13 @@ void main() {
       );
       expect(find.byType(Switch), findsNothing);
       expect(find.text('Federal Reserve'), findsNothing);
+      final sourceHint = find.text(L10n.t('researchSourcesHint'));
+      expect(sourceHint, findsOneWidget);
       await tester.ensureVisible(sources);
       await tester.pumpAndSettle();
       await tester.tap(sources);
       await tester.pumpAndSettle();
+      expect(sourceHint, findsOneWidget);
       for (final title in [
         '已关联',
         'Federal Reserve',

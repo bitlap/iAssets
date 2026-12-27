@@ -169,6 +169,7 @@ const Map<String, String> stringsPl = {
   "exploreFeed": "Źródła wiadomości",
   "researchDescription": "Opis",
   "researchSources": "Powiązane źródła wiadomości",
+  "researchSourcesHint": "Po zapisaniu agent będzie pobierać wiadomości tylko z powiązanych źródeł.",
   "otherLibrarySources": "Inne zapisane źródła",
   "suggestedSources": "Polecane źródła",
   "issuerNews": "Komunikaty spółki",

@@ -172,6 +172,8 @@ const Map<String, String> stringsUk = {
   "exploreFeed": "Джерела новин",
   "researchDescription": "Опис",
   "researchSources": "Пов’язані джерела новин",
+  "researchSourcesHint":
+      "Після збереження агент отримуватиме новини лише з підключених джерел.",
   "otherLibrarySources": "Інші збережені джерела",
   "suggestedSources": "Рекомендовані джерела",
   "issuerNews": "Повідомлення компанії",

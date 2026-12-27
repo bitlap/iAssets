@@ -167,6 +167,8 @@ const Map<String, String> stringsBn = {
   "exploreFeed": "সংবাদের উৎস",
   "researchDescription": "বিবরণ",
   "researchSources": "সংযুক্ত সংবাদ উৎস",
+  "researchSourcesHint":
+      "সংরক্ষণ করার পর এজেন্ট শুধু সংযুক্ত উৎস থেকে খবর নেবে।",
   "otherLibrarySources": "লাইব্রেরির অন্যান্য উৎস",
   "suggestedSources": "প্রস্তাবিত উৎস",
   "issuerNews": "কোম্পানির ঘোষণা",

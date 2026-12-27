@@ -166,6 +166,8 @@ const Map<String, String> stringsRo = {
   "exploreFeed": "Surse de știri",
   "researchDescription": "Descriere",
   "researchSources": "Surse asociate",
+  "researchSourcesHint":
+      "După salvare, agentul va prelua știri doar din sursele asociate.",
   "otherLibrarySources": "Alte surse salvate",
   "suggestedSources": "Surse sugerate",
   "issuerNews": "Comunicate ale companiei",

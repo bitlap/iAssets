@@ -167,6 +167,7 @@ const Map<String, String> stringsKo = {
   "exploreFeed": "뉴스 출처",
   "researchDescription": "연구 설명",
   "researchSources": "연결된 뉴스 출처",
+  "researchSourcesHint": "저장하면 에이전트가 연결된 출처에서만 뉴스를 가져옵니다.",
   "otherLibrarySources": "저장된 다른 출처",
   "suggestedSources": "추천 뉴스 출처",
   "issuerNews": "기업 발표",

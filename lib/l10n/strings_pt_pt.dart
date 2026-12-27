@@ -168,6 +168,7 @@ const Map<String, String> stringsPtPt = {
   "exploreFeed": "Fontes de notícias",
   "researchDescription": "Descrição",
   "researchSources": "Fontes associadas",
+  "researchSourcesHint": "Depois de guardar, o agente só irá obter notícias das fontes associadas.",
   "otherLibrarySources": "Outras fontes guardadas",
   "suggestedSources": "Fontes sugeridas",
   "issuerNews": "Comunicados da empresa",

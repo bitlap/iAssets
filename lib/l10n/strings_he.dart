@@ -170,6 +170,7 @@ const Map<String, String> stringsHe = {
   "exploreFeed": "מקורות חדשות",
   "researchDescription": "תיאור",
   "researchSources": "מקורות חדשות מקושרים",
+  "researchSourcesHint": "לאחר השמירה, הסוכן יקבל חדשות רק מהמקורות המקושרים.",
   "otherLibrarySources": "מקורות נוספים בספרייה",
   "suggestedSources": "מקורות מומלצים",
   "issuerNews": "הודעות החברה",

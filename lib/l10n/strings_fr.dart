@@ -171,6 +171,7 @@ const Map<String, String> stringsFr = {
   "exploreFeed": "Sources d’actualité",
   "researchDescription": "Description",
   "researchSources": "Sources associées",
+  "researchSourcesHint": "Une fois les réglages enregistrés, l’agent ne consulte que les sources associées pour les actualités.",
   "otherLibrarySources": "Autres sources enregistrées",
   "suggestedSources": "Sources suggérées",
   "issuerNews": "Communiqués de société",

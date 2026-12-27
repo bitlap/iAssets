@@ -171,6 +171,7 @@ const Map<String, String> stringsRu = {
   "exploreFeed": "Источники новостей",
   "researchDescription": "Описание",
   "researchSources": "Подключённые источники",
+  "researchSourcesHint": "После сохранения агент будет получать новости только из подключённых источников.",
   "otherLibrarySources": "Другие сохранённые источники",
   "suggestedSources": "Рекомендуемые источники",
   "issuerNews": "Сообщения компании",

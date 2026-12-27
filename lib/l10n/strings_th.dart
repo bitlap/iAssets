@@ -166,6 +166,8 @@ const Map<String, String> stringsTh = {
   "exploreFeed": "แหล่งข่าว",
   "researchDescription": "คำอธิบาย",
   "researchSources": "แหล่งข่าวที่เชื่อมโยง",
+  "researchSourcesHint":
+      "หลังจากบันทึก เอเจนต์จะดึงข่าวจากแหล่งที่เชื่อมโยงไว้เท่านั้น",
   "otherLibrarySources": "แหล่งข้อมูลอื่นที่บันทึกไว้",
   "suggestedSources": "แหล่งข่าวแนะนำ",
   "issuerNews": "ประกาศบริษัท",

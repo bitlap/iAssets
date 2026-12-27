@@ -171,6 +171,7 @@ const Map<String, String> stringsEl = {
   "exploreFeed": "Πηγές ειδήσεων",
   "researchDescription": "Περιγραφή",
   "researchSources": "Συνδεδεμένες πηγές ειδήσεων",
+  "researchSourcesHint": "Μετά την αποθήκευση, ο πράκτορας αντλεί ειδήσεις μόνο από τις συνδεδεμένες πηγές.",
   "otherLibrarySources": "Άλλες πηγές στη βιβλιοθήκη",
   "suggestedSources": "Προτεινόμενες πηγές",
   "issuerNews": "Εταιρικές ανακοινώσεις",

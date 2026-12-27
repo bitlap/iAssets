@@ -168,6 +168,8 @@ const Map<String, String> stringsHi = {
   "exploreFeed": "समाचार स्रोत",
   "researchDescription": "विवरण",
   "researchSources": "जुड़े समाचार स्रोत",
+  "researchSourcesHint":
+      "सेव करने के बाद एजेंट सिर्फ़ जुड़े हुए स्रोतों से खबरें लेगा।",
   "otherLibrarySources": "लाइब्रेरी के अन्य स्रोत",
   "suggestedSources": "सुझाए गए स्रोत",
   "issuerNews": "कंपनी की घोषणाएँ",

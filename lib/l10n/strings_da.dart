@@ -169,6 +169,8 @@ const Map<String, String> stringsDa = {
   "exploreFeed": "Nyhedskilder",
   "researchDescription": "Beskrivelse",
   "researchSources": "Tilknyttede nyhedskilder",
+  "researchSourcesHint":
+      "Når du gemmer, henter agenten kun nyheder fra tilknyttede kilder.",
   "otherLibrarySources": "Andre kilder i biblioteket",
   "suggestedSources": "Foreslåede kilder",
   "issuerNews": "Virksomhedsnyheder",

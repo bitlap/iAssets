@@ -167,6 +167,8 @@ const Map<String, String> stringsEn = {
   "exploreFeed": "News sources",
   "researchDescription": "Research description",
   "researchSources": "Linked news sources",
+  "researchSourcesHint":
+      "Once you save, the agent gets news only from linked sources.",
   "otherLibrarySources": "Other saved sources",
   "suggestedSources": "Suggested for your stocks",
   "issuerNews": "Company news",

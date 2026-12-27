@@ -171,6 +171,8 @@ const Map<String, String> stringsNl = {
   "exploreFeed": "Nieuwsbronnen",
   "researchDescription": "Beschrijving",
   "researchSources": "Gekoppelde nieuwsbronnen",
+  "researchSourcesHint":
+      "Na het opslaan haalt de agent alleen nieuws op uit gekoppelde bronnen.",
   "otherLibrarySources": "Andere opgeslagen bronnen",
   "suggestedSources": "Voorgestelde bronnen",
   "issuerNews": "Bedrijfsberichten",

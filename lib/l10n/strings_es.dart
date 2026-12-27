@@ -172,6 +172,8 @@ const Map<String, String> stringsEs = {
   "exploreFeed": "Fuentes de noticias",
   "researchDescription": "Descripción",
   "researchSources": "Fuentes vinculadas",
+  "researchSourcesHint":
+      "Al guardar, el agente solo obtendrá noticias de las fuentes vinculadas.",
   "otherLibrarySources": "Otras fuentes guardadas",
   "suggestedSources": "Fuentes sugeridas",
   "issuerNews": "Anuncios de la empresa",

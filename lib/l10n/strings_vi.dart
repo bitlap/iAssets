@@ -167,6 +167,8 @@ const Map<String, String> stringsVi = {
   "exploreFeed": "Nguồn tin",
   "researchDescription": "Mô tả",
   "researchSources": "Nguồn tin liên kết",
+  "researchSourcesHint":
+      "Sau khi lưu, tác nhân chỉ lấy tin từ các nguồn đã liên kết.",
   "otherLibrarySources": "Các nguồn khác đã lưu",
   "suggestedSources": "Nguồn đề xuất",
   "issuerNews": "Thông báo của công ty",

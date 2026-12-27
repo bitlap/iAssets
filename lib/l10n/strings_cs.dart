@@ -169,6 +169,8 @@ const Map<String, String> stringsCs = {
   "exploreFeed": "Zdroje zpráv",
   "researchDescription": "Popis",
   "researchSources": "Připojené zdroje zpráv",
+  "researchSourcesHint":
+      "Po uložení bude agent načítat zprávy jen z propojených zdrojů.",
   "otherLibrarySources": "Další zdroje v knihovně",
   "suggestedSources": "Doporučené zdroje",
   "issuerNews": "Zprávy společnosti",

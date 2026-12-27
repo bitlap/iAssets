@@ -163,6 +163,7 @@ const Map<String, String> stringsZh = {
   "exploreFeed": "资讯源",
   "researchDescription": "研究说明",
   "researchSources": "关联资讯源",
+  "researchSourcesHint": "保存后，智能体只从已关联的资讯源获取快讯。",
   "otherLibrarySources": "其他已入库",
   "suggestedSources": "股票推荐",
   "issuerNews": "公司发布",

@@ -174,6 +174,8 @@ const Map<String, String> stringsTr = {
   "exploreFeed": "Haber kaynakları",
   "researchDescription": "Açıklama",
   "researchSources": "Bağlı haber kaynakları",
+  "researchSourcesHint":
+      "Kaydettikten sonra ajan yalnızca bağlı kaynaklardan haber alır.",
   "otherLibrarySources": "Diğer kayıtlı kaynaklar",
   "suggestedSources": "Önerilen kaynaklar",
   "issuerNews": "Şirket duyuruları",

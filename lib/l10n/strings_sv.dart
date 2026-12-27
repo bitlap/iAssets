@@ -171,6 +171,8 @@ const Map<String, String> stringsSv = {
   "exploreFeed": "Nyhetskällor",
   "researchDescription": "Beskrivning",
   "researchSources": "Anslutna nyhetskällor",
+  "researchSourcesHint":
+      "När du sparar hämtar agenten bara nyheter från länkade källor.",
   "otherLibrarySources": "Andra sparade källor",
   "suggestedSources": "Föreslagna källor",
   "issuerNews": "Företagsnyheter",

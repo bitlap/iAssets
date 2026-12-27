@@ -169,6 +169,7 @@ const Map<String, String> stringsDe = {
   "exploreFeed": "Nachrichtenquellen",
   "researchDescription": "Beschreibung",
   "researchSources": "Verknüpfte Nachrichtenquellen",
+  "researchSourcesHint": "Nach dem Speichern ruft der Agent Nachrichten nur aus verknüpften Quellen ab.",
   "otherLibrarySources": "Weitere gespeicherte Quellen",
   "suggestedSources": "Empfohlene Quellen",
   "issuerNews": "Unternehmensmeldungen",

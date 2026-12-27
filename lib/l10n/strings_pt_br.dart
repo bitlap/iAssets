@@ -170,6 +170,8 @@ const Map<String, String> stringsPtBr = {
   "exploreFeed": "Fontes de notícias",
   "researchDescription": "Descrição",
   "researchSources": "Fontes vinculadas",
+  "researchSourcesHint":
+      "Depois de salvar, o agente só buscará notícias nas fontes vinculadas.",
   "otherLibrarySources": "Outras fontes salvas",
   "suggestedSources": "Fontes sugeridas",
   "issuerNews": "Comunicados da empresa",

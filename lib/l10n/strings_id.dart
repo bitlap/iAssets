@@ -168,6 +168,7 @@ const Map<String, String> stringsId = {
   "exploreFeed": "Sumber berita",
   "researchDescription": "Deskripsi",
   "researchSources": "Sumber berita tertaut",
+  "researchSourcesHint": "Setelah disimpan, agen hanya mengambil berita dari sumber yang ditautkan.",
   "otherLibrarySources": "Sumber tersimpan lainnya",
   "suggestedSources": "Sumber yang disarankan",
   "issuerNews": "Pengumuman perusahaan",

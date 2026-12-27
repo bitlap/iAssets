@@ -166,6 +166,7 @@ const Map<String, String> stringsJa = {
   "exploreFeed": "ニュースソース",
   "researchDescription": "調査の説明",
   "researchSources": "連携するニュースソース",
+  "researchSourcesHint": "保存後、エージェントは連携した情報源からのみニュースを取得します。",
   "otherLibrarySources": "その他の登録済み情報源",
   "suggestedSources": "おすすめの情報源",
   "issuerNews": "企業発表",

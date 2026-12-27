@@ -163,6 +163,7 @@ const Map<String, String> stringsZhHant = {
   "exploreFeed": "資訊來源",
   "researchDescription": "研究說明",
   "researchSources": "關聯資訊來源",
+  "researchSourcesHint": "儲存後，智慧代理只會從已關聯的資訊來源取得快訊。",
   "otherLibrarySources": "其他已入庫",
   "suggestedSources": "股票推薦",
   "issuerNews": "公司發布",

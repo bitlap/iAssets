@@ -167,6 +167,7 @@ const Map<String, String> stringsFi = {
   "exploreFeed": "Uutislähteet",
   "researchDescription": "Kuvaus",
   "researchSources": "Liitetyt uutislähteet",
+  "researchSourcesHint": "Tallennuksen jälkeen agentti hakee uutisia vain linkitetyistä lähteistä.",
   "otherLibrarySources": "Muut tallennetut lähteet",
   "suggestedSources": "Ehdotetut lähteet",
   "issuerNews": "Yritystiedotteet",

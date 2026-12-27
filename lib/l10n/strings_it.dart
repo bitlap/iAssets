@@ -173,6 +173,7 @@ const Map<String, String> stringsIt = {
   "exploreFeed": "Fonti di notizie",
   "researchDescription": "Descrizione",
   "researchSources": "Fonti collegate",
+  "researchSourcesHint": "Dopo il salvataggio, l’agente riceverà notizie solo dalle fonti collegate.",
   "otherLibrarySources": "Altre fonti salvate",
   "suggestedSources": "Fonti suggerite",
   "issuerNews": "Comunicati aziendali",
