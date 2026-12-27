@@ -30,7 +30,22 @@ class _Archive extends ResearchArchive {
   @override
   Future<Map<String, Journal>> load({bool includeReports = true}) async => {};
   @override
-  Future<List<MemoryEntry>> versions(String id, String event) async => [row];
+  Future<List<MemoryEntry>> versions(String id, String event) async => [
+    row,
+    (
+      event: (
+        id: row.event.id,
+        version: 0,
+        branch: row.event.branch,
+        publishedAt: DateTime(2025),
+        source: row.event.source,
+        fact: 'Original title',
+      ),
+      body: '',
+      sequence: 0,
+      corrected: false,
+    ),
+  ];
   @override
   Future<bool> current(String id, List<PublicEvidence> packet) async => true;
   @override
@@ -121,6 +136,30 @@ void main() {
       expect(find.text('Finding combined'), findsOneWidget);
       expect(find.text('Finding review'), findsNothing);
       expect(find.text('Finding source'), findsNothing);
+
+      await t.pageBack();
+      await t.pumpAndSettle();
+      Future<void> tap(Finder finder) async {
+        await t.ensureVisible(finder);
+        await t.pumpAndSettle();
+        await t.tap(finder);
+        await t.pumpAndSettle();
+      }
+
+      await tap(find.byKey(const ValueKey('research-memory')));
+      await tap(find.text('Story title'));
+      expect(find.text('关联报告 · 3'), findsOneWidget);
+      await tap(find.text('综合'));
+      expect(find.text('关联报告 · 1'), findsOneWidget);
+      expect(find.text('Finding combined'), findsOneWidget);
+      expect(find.text('Finding source'), findsNothing);
+      await tap(find.text('资讯'));
+      expect(find.text('关联报告 · 2'), findsOneWidget);
+      expect(find.text('Finding source'), findsOneWidget);
+      expect(find.text('Finding review'), findsOneWidget);
+      expect(find.text('Finding combined'), findsNothing);
+      await tap(find.text('全部'));
+      expect(find.text('关联报告 · 3'), findsOneWidget);
     },
   );
   for (final entry in ['research-memory', 'open-news']) {
@@ -189,7 +228,14 @@ void main() {
       expect(find.textContaining('关联报告 · 1'), findsOneWidget);
       await tap(find.text('Story title'));
       expect(find.textContaining(L10n.t('relatedReports')), findsOneWidget);
-      expect(find.text('example.org'), findsOneWidget);
+      expect(find.text('example.org'), findsWidgets);
+      final top = t.getTopLeft(find.text('综合')).dy;
+      await tap(find.text('综合'));
+      expect(t.getTopLeft(find.text('综合')).dy, closeTo(top, 1));
+      expect(find.text('Original title'), findsOneWidget);
+      expect(find.text('Cited finding'), findsNothing);
+      expect(find.text(L10n.t('profitNoData')), findsOneWidget);
+      await tap(find.text('资讯'));
       await tap(find.text('Cited finding'));
       expect(find.byKey(const ValueKey('report-evidence')), findsOneWidget);
       expect(find.byKey(const ValueKey('add-note')), findsOneWidget);

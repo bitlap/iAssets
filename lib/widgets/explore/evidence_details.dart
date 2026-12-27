@@ -22,6 +22,7 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
               ),
             ];
       if (!mounted) return;
+      var filter = _ReportType.all;
       await Navigator.push(
         context,
         MaterialPageRoute<void>(
@@ -30,7 +31,14 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
             L10n.t('exploreNews'),
             ListenableBuilder(
               listenable: desk,
-              builder: (_, _) => _evidenceDetails(event.id, rows),
+              builder: (_, _) => StatefulBuilder(
+                builder: (_, rebuild) => _evidenceDetails(
+                  event.id,
+                  rows,
+                  filter,
+                  (value) => rebuild(() => filter = value),
+                ),
+              ),
             ),
           ),
         ),
@@ -40,8 +48,16 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
     }
   }
 
-  Widget _evidenceDetails(String id, List<MemoryEntry> versions) {
-    final links = journal.citationsFor(id).toList();
+  Widget _evidenceDetails(
+    String id,
+    List<MemoryEntry> versions,
+    _ReportType filter,
+    ValueChanged<_ReportType> onChanged,
+  ) {
+    final all = journal.citationsFor(id).toList();
+    final links = filter == _ReportType.all
+        ? all
+        : all.where((link) => filter.matches(link.report)).toList();
     final revisions = {
       for (final (i, row) in versions.indexed) row.event: versions.length - i,
     };
@@ -83,14 +99,17 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
       );
     }
 
-    final heading = _sectionHeading(Icons.link, _relatedReports(links.length));
-    if (links.isEmpty) {
+    final heading = [
+      _sectionHeading(Icons.link, _relatedReports(links.length)),
+      if (all.isNotEmpty) _reportTypeFilter(filter, onChanged),
+    ];
+    if (all.isEmpty || (links.isEmpty && versions.length == 1)) {
       return _emptyResults(
         icon: Icons.description_outlined,
         title: L10n.t('profitNoData'),
         header: [
           for (final row in versions) ...[article(row), _gap],
-          heading,
+          ...heading,
         ],
       );
     }
@@ -101,7 +120,17 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
           sliver: SliverMainAxisGroup(
             slivers: [
               SliverList.list(
-                children: [article(versions.first), _gap, heading, _gap],
+                children: [
+                  article(versions.first),
+                  _gap,
+                  ...heading,
+                  _gap,
+                  if (links.isEmpty)
+                    EmptyStateWidget(
+                      icon: Icons.description_outlined,
+                      title: L10n.t('profitNoData'),
+                    ),
+                ],
               ),
               SliverList.builder(
                 itemCount: links.length,

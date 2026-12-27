@@ -1,5 +1,38 @@
 part of 'explore_page.dart';
 
+enum _ReportType {
+  all('activityAll'),
+  combined('reportCombined'),
+  news('reportNews');
+
+  const _ReportType(this.label);
+  final String label;
+
+  bool matches(ResearchReport report) => switch (this) {
+    all => true,
+    combined => report.isCombined,
+    news => !report.isCombined,
+  };
+}
+
+Widget _reportTypeFilter(
+  _ReportType selected,
+  ValueChanged<_ReportType> onChanged,
+) => SingleChildScrollView(
+  scrollDirection: Axis.horizontal,
+  child: Row(
+    spacing: 8,
+    children: [
+      for (final type in _ReportType.values)
+        appChoiceChip(
+          label: Text(L10n.t(type.label)),
+          selected: selected == type,
+          onSelected: (_) => onChanged(type),
+        ),
+    ],
+  ),
+);
+
 class _History extends StatefulWidget {
   const _History(this.desk, this.journal, this.scope, this.open, this.notebook);
   final _ReportNotebook notebook;
@@ -14,9 +47,7 @@ class _History extends StatefulWidget {
 class _HistoryState extends State<_History> {
   final search = TextEditingController();
   bool reviewed = false;
-  String filter = 'activityAll';
-  String kind(ResearchReport r) =>
-      r.isCombined ? 'reportCombined' : 'reportNews';
+  _ReportType filter = _ReportType.all;
   @override
   void dispose() {
     search.dispose();
@@ -35,7 +66,7 @@ class _HistoryState extends State<_History> {
             .where(
               (r) =>
                   r.claims.isNotEmpty &&
-                  (filter == 'activityAll' || filter == kind(r)) &&
+                  filter.matches(r) &&
                   (!reviewed || r.feedback != null) &&
                   (search.text.trim().isEmpty ||
                       r.matchesHistory(search.text, widget.scope(r)) ||
@@ -87,23 +118,11 @@ class _HistoryState extends State<_History> {
                 ],
               ),
             ),
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
+            Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Row(
-                spacing: 8,
-                children: [
-                  for (final label in [
-                    'activityAll',
-                    'reportCombined',
-                    'reportNews',
-                  ])
-                    appChoiceChip(
-                      label: Text(L10n.t(label)),
-                      selected: filter == label,
-                      onSelected: (_) => setState(() => filter = label),
-                    ),
-                ],
+              child: _reportTypeFilter(
+                filter,
+                (value) => setState(() => filter = value),
               ),
             ),
             Expanded(
