@@ -30,8 +30,9 @@ Beta testing requires no purchase. Android is not on Google Play yet; the App St
 - **Stocks** — Track costs, gains and dividends separately for each [trading account](docs/trading-accounts.md). Review [corporate actions](docs/corporate-actions.md) and keep your trade history after closing a position.
 - **Crypto (Pro)** — View Binance spot, futures and lead trader balances with read-only API access. No trading or transfer permissions are needed. JSON backups exclude credentials.
 - **Assets** — Track cash, deposits, investment products and [custom assets](docs/asset-categories.md). Set [maturity reminders](docs/asset-categories.md#到期提醒) and see how exchange rates affect your [balances by currency](docs/asset-categories.md#币种分布).
+- **[AI Explore](docs/ai-explore/README.md) (Preview · Pro)** — Try the free demo in the user guide. From Analysis → Overview, follow news feeds and use your own AI service to generate reports with sources. Your provider may charge separately.
 
-Data stays on your device, with biometrics, Home Screen widgets, and light and dark themes. iOS offers optional iCloud sync; Android cloud sync is not available yet.
+Portfolio records stay on your device. The app supports biometrics, Home Screen widgets, and light and dark themes. iCloud sync is optional on iOS. Android cloud sync is not available yet.
 
 ## Screenshots
 

@@ -121,10 +121,10 @@ def validate(version):
         if code != 'en' and copy == product_path('en').read_text().strip():
             raise ValueError(f'{product.relative_to(ROOT)}: copied English product description')
         bullets = re.findall(r'^• (.+)$', copy, re.M)
-        if len(bullets) != 10:
-            raise ValueError(f'{product.relative_to(ROOT)}: expected 10 aligned product features')
-        for index, markers in {6: ('Face ID', 'Touch ID'), 7: ('iCloud',),
-                               4: ('API',), 9: ('Pro',)}.items():
+        if len(bullets) != 11:
+            raise ValueError(f'{product.relative_to(ROOT)}: expected 11 aligned product features')
+        for index, markers in {7: ('Face ID', 'Touch ID'), 8: ('iCloud',),
+                               4: ('API',), 10: ('Pro',)}.items():
             if any(marker not in bullets[index] for marker in markers):
                 raise ValueError(f'{product.relative_to(ROOT)}: missing product topic at entry {index + 1}')
         if not any(name in bullets[4] for name in ('Binance', '币安', '幣安')):
@@ -138,10 +138,10 @@ def validate(version):
         if re.search(r'\{\w+\}|ZXQ|\bTODO\b|\bTBD\b', copy):
             raise ValueError(f'{product.relative_to(ROOT)}: unresolved placeholder')
         blocks = copy.split('\n\n')
-        # Overview, forecast, calendar, stocks, crypto and assets precede privacy and plans.
-        if len(blocks) < 11 or 'Pro' in blocks[1].splitlines()[0]:
+        # Overview, forecast, calendar, stocks, crypto, assets and AI Explore precede privacy and plans.
+        if len(blocks) < 12 or 'Pro' in blocks[1].splitlines()[0]:
             raise ValueError(f'{code}: expected core features before Pro')
-        for index in (2, 5):
+        for index in (2, 5, 7):
             if 'Pro' not in blocks[index].splitlines()[0]:
                 raise ValueError(f'{code}: missing Pro label on feature {index}')
     validate_store_metadata()

@@ -19,6 +19,9 @@ Vermögen in mehreren Währungen
 • Ordnen Sie Bargeld, Einlagen und Anlagen eigenen Kategorien zu. Lassen Sie sich an Fälligkeiten erinnern und simulieren Sie, wie sich Wechselkurse auf Ihr Gesamtvermögen auswirken. Erfassen Sie Zu- und Abgänge sowie Umbuchungen zwischen Konten derselben Währung und prüfen Sie die Änderungen im Verlauf.
 Tippen oder ziehen Sie auf der Kurve, um das Gesamtvermögen an einem bestimmten Tag zu sehen. Beim Währungswechsel gelten die gespeicherten Tageskurse.
 
+KI-Analyse · Pro
+• Nachrichten abonnieren und Analysen erstellen. Für das Modell können zusätzliche Kosten anfallen.
+
 Datenschutz und Sicherheit
 • Keine Registrierung nötig. Ihre Daten werden lokal gespeichert. Bei aktiviertem iCloud-Schlüsselbund des Systems können Zugangsdaten zwischen Geräten desselben Apple Accounts synchronisiert werden. Sie werden weder an Entwicklerserver gesendet noch in JSON-Exporte aufgenommen. Sperren Sie die App mit Face ID / Touch ID und blenden Sie Beträge mit einem Tippen aus.
 • Synchronisieren Sie Aktien (einschließlich eigener Bilder), den Gewinn-/Verlustverlauf, manuell erfasste Werte und Einstellungen über iCloud.

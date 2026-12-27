@@ -20,7 +20,10 @@ def descriptions(root):
         heading, _, terms = blocks[plan].partition('\n• ')
         if 'Pro' not in heading or 'Pro' not in terms or 'Apple' not in terms:
             raise ValueError(f'{locale}: cannot isolate store purchase terms')
-        features = blocks[2:plan]
+        # Some locales reuse the promotional text for the first feature.
+        overview = blocks[1].partition('\n• ')[2].strip()
+        start = 2 if overview == fields['promotional_text'].strip() else 1
+        features = blocks[start:plan]
         legal = blocks[plan + 1:]
         text = '\n\n'.join(['iAssets · TestFlight', fields['promotional_text'],
                              *features, *legal])

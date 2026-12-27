@@ -19,6 +19,9 @@ Patrimonio in più valute
 • Organizza liquidità, depositi e investimenti in categorie personalizzate. Imposta promemoria per le scadenze e simula l’effetto dei tassi di cambio sul totale. Registra aumenti e diminuzioni di saldo e trasferimenti tra conti patrimoniali nella stessa valuta. Consultali nella cronologia delle modifiche.
 Tocca il grafico di riepilogo o trascina il dito per vedere il valore totale degli asset per data. Quando cambi valuta si applicano i tassi salvati quel giorno.
 
+Esplora con IA · Pro
+• Segui le notizie e genera rapporti di ricerca. Il modello può comportare costi aggiuntivi.
+
 Privacy e sicurezza
 • Nessuna registrazione. Con il portachiavi iCloud di sistema attivo, le credenziali possono sincronizzarsi tra dispositivi con lo stesso Apple Account. Non vengono inviate ai server dello sviluppatore né incluse nelle esportazioni JSON. Proteggi l’app con Face ID / Touch ID e nascondi gli importi con un tocco.
 • Sincronizza azioni (incluse le immagini personalizzate), storico profitti/perdite, beni manuali e impostazioni tramite iCloud.

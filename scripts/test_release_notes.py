@@ -91,7 +91,7 @@ class ReleaseNotesTests(unittest.TestCase):
     def test_incomplete_product_template_is_rejected(self):
         path = checker.product_path('ja')
         path.write_text(path.read_text().replace('• ', '', 1))
-        with self.assertRaisesRegex(ValueError, '10 aligned product features'):
+        with self.assertRaisesRegex(ValueError, '11 aligned product features'):
             checker.validate('2.2.0')
 
     def test_shared_beta_copy_keeps_features_but_omits_billing(self):
@@ -102,8 +102,14 @@ class ReleaseNotesTests(unittest.TestCase):
             self.assertLess(text.index('API'), text.index('Face ID'), locale)
             self.assertIn('https://bitlap.org/iAssets/privacy/', text)
             self.assertIn('Pro', text.split('\n\n')[1], locale)
+        for code, locale in [('zh', 'zh-Hans'), ('zh_Hant', 'zh-Hant'),
+                             ('en', 'en-US'), ('ja', 'ja')]:
+            overview = checker.product_path(code).read_text().split('\n\n')[1]
+            self.assertEqual(texts[locale].count(overview.split('• ')[1]), 1, locale)
         self.assertIn('收益日历', texts['zh-Hans'])
         self.assertIn('资产预测', texts['zh-Hans'])
+        self.assertIn('AI 探索 · Pro', texts['zh-Hans'])
+        self.assertIn('AI Explore · Pro', texts['en-US'])
         self.assertNotIn('自动续订', texts['zh-Hans'])
         self.assertNotIn('renews automatically', texts['en-US'])
 
@@ -130,7 +136,7 @@ class ReleaseNotesTests(unittest.TestCase):
     def test_store_paid_features_are_labelled(self):
         path = checker.product_path('en')
         blocks = path.read_text().split('\n\n')
-        for index in (2, 5):
+        for index in (2, 5, 7):
             changed = blocks.copy()
             changed[index] = changed[index].replace('Pro', '', 1)
             path.write_text('\n\n'.join(changed))

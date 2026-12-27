@@ -19,6 +19,9 @@ Aset dalam berbagai mata uang
 • Kelompokkan kas, deposito, dan investasi sesuai kebutuhan. Atur pengingat jatuh tempo dan simulasikan dampak perubahan kurs terhadap total aset. Catat penambahan dan pengurangan saldo serta pemindahan antar akun aset dengan mata uang yang sama. Lihat hasilnya di riwayat perubahan.
 Ketuk atau geser pada grafik ringkasan untuk melihat nilai total aset per tanggal. Saat mata uang berubah, kurs yang tersimpan untuk tiap hari digunakan.
 
+Jelajah AI · Pro
+• Ikuti berita dan buat laporan riset. Penggunaan model mungkin dikenai biaya tambahan.
+
 Privasi dan keamanan
 • Tanpa pendaftaran. Jika Rantai Kunci iCloud sistem diaktifkan, kredensial dapat disinkronkan antarperangkat dengan Akun Apple yang sama. Kredensial tidak dikirim ke server pengembang atau disertakan dalam ekspor JSON. Lindungi aplikasi dengan Face ID / Touch ID dan sembunyikan nominal dengan satu ketukan.
 • Sinkronkan saham (termasuk gambar kustom), riwayat laba/rugi, aset manual, dan pengaturan melalui iCloud.

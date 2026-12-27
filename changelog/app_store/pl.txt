@@ -19,6 +19,9 @@ Majątek w wielu walutach
 • Grupuj gotówkę, lokaty i inwestycje we własnych kategoriach. Ustaw przypomnienia o końcu lokat i sprawdź, jak zmiany kursów walut wpłynęłyby na całość majątku. Zapisuj zwiększenia i zmniejszenia salda oraz przesunięcia między rachunkami aktywów w tej samej walucie. Sprawdzaj je w historii zmian.
 Dotknij wykresu podsumowania lub przesuń po nim palcem, aby zobaczyć łączną wartość aktywów według daty. Przy zmianie waluty obowiązują kursy zapisane danego dnia.
 
+Eksploracja AI · Pro
+• Śledź wiadomości i twórz raporty. Korzystanie z modelu może wiązać się z dodatkowymi opłatami.
+
 Prywatność i bezpieczeństwo
 • Bez rejestracji. Po włączeniu systemowego Pęku kluczy iCloud dane dostępu mogą synchronizować się między urządzeniami tego samego konta Apple. Nie są wysyłane na serwery dewelopera ani umieszczane w eksportach JSON. Chroń aplikację za pomocą Face ID / Touch ID i ukrywaj kwoty jednym stuknięciem.
 • Synchronizuj akcje (z własnymi obrazami), historię zysków i strat, ręcznie dodane aktywa i ustawienia przez iCloud.

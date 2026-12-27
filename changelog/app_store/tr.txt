@@ -19,6 +19,9 @@ Farklı para birimlerinde varlıklar
 • Nakit, mevduat ve yatırımlarınızı kendi kategorilerinize ayırın. Vade hatırlatıcıları ayarlayın ve döviz kuru değişimlerinin toplam değere etkisini hesaplayın. Bakiye artışlarını, azalışlarını ve aynı para birimindeki varlık hesapları arasındaki aktarımları kaydedin. Bunları değişiklik geçmişinde inceleyin.
 Tarihe göre toplam varlık değerini görmek için genel bakış grafiğine dokunun veya parmağınızı üzerinde gezdirin. Para birimi değiştiğinde o gün kaydedilen kurlar kullanılır.
 
+YZ Keşfi · Pro
+• Haberleri takip edin ve araştırma raporları oluşturun. Model kullanımı ek ücrete tabi olabilir.
+
 Gizlilik ve güvenlik
 • Kayıt gerekmez. Sistemin iCloud Anahtar Zinciri açıkken kimlik bilgileri aynı Apple Hesabını kullanan aygıtlar arasında eşzamanlanabilir. Geliştirici sunucularına gönderilmez veya JSON dışa aktarımlarına dahil edilmez. Uygulamayı Face ID / Touch ID ile kilitleyin ve tutarları tek dokunuşla gizleyin.
 • Hisseleri (özel görseller dahil), kâr/zarar geçmişini, elle girilen varlıkları ve ayarları iCloud ile eşzamanlayın.

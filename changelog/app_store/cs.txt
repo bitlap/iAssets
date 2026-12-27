@@ -19,6 +19,9 @@ Majetek ve více měnách
 • Rozdělte hotovost, vklady a investice do vlastních kategorií. Nastavte si připomínky splatnosti a zjistěte, jak by změny měnových kurzů ovlivnily celkovou hodnotu majetku. Zaznamenávejte zvýšení a snížení zůstatků i přesuny mezi majetkovými účty ve stejné měně a kontrolujte je v historii změn.
 Klepnutím nebo tažením po grafu přehledu zobrazíte celkovou hodnotu aktiv podle data. Při změně měny se použijí uložené denní kurzy.
 
+Průzkum AI · Pro
+• Sledujte zprávy a vytvářejte analýzy. Použití modelu může být zpoplatněno.
+
 Soukromí a zabezpečení
 • Bez registrace. Při zapnuté systémové Klíčence na iCloudu lze přihlašovací údaje synchronizovat mezi zařízeními se stejným účtem Apple. Neodesílají se na servery vývojáře ani se nezahrnují do exportů JSON. Chraňte aplikaci pomocí Face ID / Touch ID a skryjte částky jedním klepnutím.
 • Synchronizujte akcie (včetně vlastních obrázků), historii zisků a ztrát, ručně zadaná aktiva a nastavení přes iCloud.

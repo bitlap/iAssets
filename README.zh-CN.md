@@ -31,8 +31,9 @@ iAssets 是支持 iPhone、iPad 和 Android 手机／平板的开源资产管理
 - **股票**　按[交易账户](docs/trading-accounts.md)分别记录同一只股票的成本、盈亏和股息，查看[公司行动](docs/corporate-actions.md)。平仓后仍可查阅交易历史。
 - **加密货币（Pro）**　通过币安只读 API 查看现货、合约和带单资产，无需交易或转账权限。API 凭证不包含在 JSON 备份中。
 - **资产**　管理现金、存款、理财和[自定义资产](docs/asset-categories.md)，设置[到期提醒](docs/asset-categories.md#到期提醒)，按[币种](docs/asset-categories.md#币种分布)查看分布并试算汇率变化对总额的影响。
+- **[AI 探索](docs/ai-explore/README.md)（预览 · Pro）**　在「使用指南」免费体验示例。从「分析 → 总览」订阅资讯，使用自己配置的模型生成附来源的研究报告。模型服务商可能另行收费。
 
-数据保存在本地，支持生物识别、桌面组件和深浅主题。iOS 可选 iCloud 同步；Android 云同步暂未开放。
+资产记录保存在本机，支持生物识别、桌面组件和深浅主题。iOS 可选 iCloud 同步，Android 暂不支持云同步。
 
 ## 界面预览
 
