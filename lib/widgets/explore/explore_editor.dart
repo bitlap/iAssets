@@ -61,7 +61,7 @@ class _EditorState extends State<_Editor> {
   late ModelService service = seed.service;
   late String name = section == _Section.create ? '' : agent.name;
   late String model = seed.model, endpoint = seed.endpoint;
-  late bool remember = widget.note?.remember ?? false;
+  late bool remember = widget.note?.remember ?? (widget.report != null);
   late String note = widget.note?.text ?? '';
   bool saving = false;
   late final feeds = {

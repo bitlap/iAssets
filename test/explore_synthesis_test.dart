@@ -92,7 +92,7 @@ void main() {
       await desk.load();
       await desk.report(agent.id, source);
       final saved = (await store.load()).single.notes.first;
-      expect(saved.remember, isFalse);
+      expect(saved.remember, isTrue);
       expect(source.noteCount, 0);
       expect(
         desk.journal(agent.id).reportsFor(saved).single.citations.single.source,
@@ -186,52 +186,59 @@ void main() {
 
     expect(key('Stable'), isNot(key('Volatile')));
   });
-  test('note sharing is opt-in per note and scoped to the model', () async {
-    final dir = await Directory.systemTemp.createTemp('report-notes-');
-    addTearDown(() => dir.delete(recursive: true));
-    final store = SqliteResearchStore(directory: dir);
-    const runtime = ResearchRuntime();
-    final agent = researchPresets((k) => k).first.copyWith(
-      notes: [
-        ResearchNote('visible', DateTime.utc(2026)),
-        ResearchNote('second', DateTime.utc(2026)),
-      ],
-      profile: const ModelProfile(service: ModelService.openAI, model: 'a'),
-    );
-    expect(runtime.reportNotes(agent), isEmpty);
-    await store.save([
-      agent.copyWith(
+  test(
+    'new report notes participate by default, with per-note and model controls',
+    () async {
+      final dir = await Directory.systemTemp.createTemp('report-notes-');
+      addTearDown(() => dir.delete(recursive: true));
+      final store = SqliteResearchStore(directory: dir);
+      const runtime = ResearchRuntime();
+      final agent = ResearchAgent(
+        id: 'test',
+        name: 'Test',
         notes: [
-          agent.notes.first.edited('visible', remember: true),
-          agent.notes.last,
+          ResearchNote('visible', DateTime.utc(2026), origin: 1),
+          ResearchNote(
+            'second',
+            DateTime.utc(2026),
+            origin: 2,
+            remember: false,
+          ),
         ],
-      ),
-    ]);
-    final saved = (await store.load()).single;
-    expect(runtime.reportNotes(saved).map((n) => n.text), ['visible']);
-    expect(
-      runtime.reportNotes(
-        saved.copyWith(
-          profile: const ModelProfile(service: ModelService.openAI, model: 'b'),
-        ),
-      ),
-      isEmpty,
-    );
-    expect(
-      runtime.reportNotes(saved.copyWith(notes: [saved.notes.last])),
-      isEmpty,
-    );
-    expect(
-      runtime
-          .reportNotes(
-            agent.copyWith(
-              profile: const ModelProfile(service: ModelService.apple),
+        profile: const ModelProfile(service: ModelService.openAI, model: 'a'),
+      );
+      expect(runtime.reportNotes(agent).single.text, 'visible');
+      expect(agent.notes.last.edited('edited').remember, isFalse);
+      await store.save([agent]);
+      final saved = (await store.load()).single;
+      expect(runtime.reportNotes(saved).map((n) => n.text), ['visible']);
+      expect(
+        runtime.reportNotes(
+          saved.copyWith(
+            profile: const ModelProfile(
+              service: ModelService.openAI,
+              model: 'b',
             ),
-          )
-          .length,
-      0,
-    );
-  });
+          ),
+        ),
+        isEmpty,
+      );
+      expect(
+        runtime.reportNotes(saved.copyWith(notes: [saved.notes.last])),
+        isEmpty,
+      );
+      expect(
+        runtime
+            .reportNotes(
+              agent.copyWith(
+                profile: const ModelProfile(service: ModelService.apple),
+              ),
+            )
+            .length,
+        0,
+      );
+    },
+  );
   test(
     'manual hypotheses affect only synthesis and cannot supply a citation',
     () {

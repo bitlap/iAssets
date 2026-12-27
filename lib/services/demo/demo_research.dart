@@ -67,7 +67,6 @@ class DemoResearchDesk extends ResearchDesk {
         L10n.t('demoMemo'),
         older,
         origin: older.microsecondsSinceEpoch,
-        remember: true,
       );
       ResearchReport report(
         DateTime time,

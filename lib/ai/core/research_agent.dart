@@ -112,8 +112,9 @@ class ResearchNote {
     String? id,
     this.revision = 1,
     this.origin,
-    this.remember = false,
-  }) : id = id ?? _newId();
+    bool? remember,
+  }) : remember = remember ?? (origin != null),
+       id = id ?? _newId();
 
   static final _random = Random.secure();
   static String _newId() => List.generate(
