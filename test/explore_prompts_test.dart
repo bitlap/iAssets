@@ -7,6 +7,7 @@ import 'package:assets/ai/research/research_desk.dart';
 import 'package:assets/ai/models/research_models.dart';
 import 'package:assets/ai/core/research_presets.dart';
 import 'package:assets/ai/core/research_runtime.dart';
+import 'package:assets/ai/storage/research_database.dart';
 import 'package:assets/ai/storage/research_store.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -36,6 +37,82 @@ void main() {
       (text: 'First finding', evidenceIds: {'e1'}),
     ], sourceId: 's'),
   ]);
+
+  test('saved report keeps resolved prompts after edits, feedback and language changes', () async {
+    L10n.applyLanguage('zh');
+    addTearDown(() => L10n.applyLanguage('zh'));
+    final dir = await Directory.systemTemp.createTemp('report-prompts-');
+    addTearDown(() => dir.delete(recursive: true));
+    final store = SqliteResearchStore(directory: dir);
+    final agent = researchPresets(L10n.t).first;
+    await store.save([agent]);
+    final archive = ResearchArchive(ResearchDatabase(dir));
+    final original = agent.prompts.resolved();
+    final role = agent.prompts[PromptKind.role];
+    final source = agent.prompts[PromptKind.source];
+    final request = ModelRequest(
+      profile,
+      events,
+      'zh',
+      null,
+      prompts: original,
+    );
+    final report = ResearchReport(
+      DateTime.utc(2026),
+      'test',
+      events,
+      [
+        (text: 'Finding', evidenceIds: {'e1'}),
+      ],
+      sourceId: 's',
+      prompts: request.promptSnapshot,
+      cached: true,
+    );
+    await archive.report(agent.id, report, false);
+    await store.save([agent.copyWith(prompts: custom)]);
+    L10n.applyLanguage('en');
+    expect(original[PromptKind.role], role);
+    expect(agent.prompts[PromptKind.role], isNot(role));
+    final previous = (await archive.load())[agent.id]!.reports.single;
+    await archive.setFeedback(
+      agent.id,
+      previous,
+      ReportFeedback(rating: 4, comment: '', updated: DateTime.utc(2026)),
+    );
+    final saved = (await archive.load())[agent.id]!.reports.single;
+    expect(saved.prompts, (role: role, task: source));
+    expect(saved.promptKind, PromptKind.source);
+    expect(saved.feedback!.rating, 4);
+    expect(
+      ResearchReport.fromJson(saved.toJson()..remove('prompts')).prompts,
+      isNull,
+    );
+    expect(
+      jsonEncode(ReportSynthesis([saved]).inputs),
+      isNot(contains(source)),
+    );
+    await archive.report(agent.id, saved, true);
+    expect((await archive.load())[agent.id]?.reports ?? [], isEmpty);
+  });
+
+  test('each model request snapshots only its own prompts', () {
+    for (final kind in [
+      PromptKind.source,
+      PromptKind.combined,
+      PromptKind.trend,
+    ]) {
+      final request = ModelRequest(
+        profile,
+        events,
+        'en',
+        null,
+        prompts: custom,
+        synthesis: kind == PromptKind.combined ? combined : null,
+        trend: kind == PromptKind.trend,
+      );
+      expect(request.promptSnapshot, (role: 'my-role', task: custom[kind]));
+    }
+  });
 
   test(
     'template defaults, overrides and resetting one or all survive SQLite',

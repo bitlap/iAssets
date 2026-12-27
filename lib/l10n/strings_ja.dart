@@ -61,6 +61,8 @@ const Map<String, String> stringsJa = {
   "exploreAgent": "エージェント設定",
   "exploreNew": "エージェントを追加",
   "agentPrompts": "エージェントのプロンプト",
+  "reportPrompts": "生成時のプロンプト",
+  "promptsNotRecorded": "このレポートのプロンプトは記録されていません。",
   "promptRole": "役割",
   "promptSource": "ニュースレポート",
   "promptCombined": "総合レポート",

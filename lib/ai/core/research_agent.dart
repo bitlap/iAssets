@@ -75,6 +75,8 @@ enum PromptKind {
   final String label, preset;
 }
 
+typedef ReportPrompts = ({String role, String task});
+
 /// Keep only overrides so restored defaults continue to follow the app language.
 class AgentPrompts {
   const AgentPrompts({this.template = '', this.overrides = const {}});
@@ -95,6 +97,18 @@ class AgentPrompts {
   }
 
   String operator [](PromptKind kind) => overrides[kind] ?? preset(kind);
+  // Resolve localized defaults once for the entire generation, including
+  // screening, cache keys and any source reports used by the final summary.
+  AgentPrompts resolved() => AgentPrompts(
+    template: template,
+    overrides: Map.unmodifiable({
+      for (final kind in PromptKind.values) kind: this[kind],
+    }),
+  );
+
+  ReportPrompts snapshot(PromptKind task) =>
+      (role: this[PromptKind.role], task: this[task]);
+
   AgentPrompts change(PromptKind kind, String value) {
     final next = {...overrides};
     if (value.trim() == preset(kind)) {

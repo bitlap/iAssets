@@ -64,6 +64,9 @@ const Map<String, String> stringsIt = {
   "exploreAgent": "Impostazioni agente",
   "exploreNew": "Nuovo agente",
   "agentPrompts": "Istruzioni dell’agente",
+  "reportPrompts": "Istruzioni utilizzate",
+  "promptsNotRecorded":
+      "Le istruzioni per questo rapporto non sono state salvate.",
   "promptRole": "Ruolo",
   "promptSource": "Rapporto sulle notizie",
   "promptCombined": "Rapporto di sintesi",

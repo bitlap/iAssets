@@ -63,6 +63,8 @@ const Map<String, String> stringsId = {
   "exploreAgent": "Pengaturan agen",
   "exploreNew": "Agen baru",
   "agentPrompts": "Instruksi agen",
+  "reportPrompts": "Instruksi yang digunakan",
+  "promptsNotRecorded": "Instruksi untuk laporan ini tidak disimpan.",
   "promptRole": "Peran",
   "promptSource": "Laporan berita",
   "promptCombined": "Laporan gabungan",

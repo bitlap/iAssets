@@ -64,6 +64,8 @@ const Map<String, String> stringsNl = {
   "exploreAgent": "Agentinstellingen",
   "exploreNew": "Nieuwe agent",
   "agentPrompts": "Agentinstructies",
+  "reportPrompts": "Gebruikte instructies",
+  "promptsNotRecorded": "Er zijn geen instructies voor dit rapport opgeslagen.",
   "promptRole": "Rol",
   "promptSource": "Nieuwsrapport",
   "promptCombined": "Gecombineerd rapport",

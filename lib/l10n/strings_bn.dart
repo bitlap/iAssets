@@ -61,6 +61,8 @@ const Map<String, String> stringsBn = {
   "exploreAgent": "এজেন্ট সেটিংস",
   "exploreNew": "নতুন এজেন্ট",
   "agentPrompts": "এজেন্টের নির্দেশনা",
+  "reportPrompts": "ব্যবহৃত নির্দেশনা",
+  "promptsNotRecorded": "এই প্রতিবেদনের নির্দেশনা সংরক্ষিত নেই।",
   "promptRole": "ভূমিকা",
   "promptSource": "সংবাদ প্রতিবেদন",
   "promptCombined": "সমন্বিত প্রতিবেদন",

@@ -62,6 +62,8 @@ const Map<String, String> stringsPtPt = {
   "exploreAgent": "Definições do agente",
   "exploreNew": "Novo agente",
   "agentPrompts": "Instruções do agente",
+  "reportPrompts": "Instruções utilizadas",
+  "promptsNotRecorded": "As instruções deste relatório não foram guardadas.",
   "promptRole": "Função",
   "promptSource": "Relatório de notícias",
   "promptCombined": "Relatório de síntese",

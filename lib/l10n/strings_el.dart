@@ -63,6 +63,8 @@ const Map<String, String> stringsEl = {
   "exploreAgent": "Ρυθμίσεις πράκτορα",
   "exploreNew": "Νέος πράκτορας",
   "agentPrompts": "Οδηγίες πράκτορα",
+  "reportPrompts": "Οδηγίες που χρησιμοποιήθηκαν",
+  "promptsNotRecorded": "Δεν αποθηκεύτηκαν οδηγίες για αυτή την αναφορά.",
   "promptRole": "Ρόλος",
   "promptSource": "Έκθεση ειδήσεων",
   "promptCombined": "Συγκεντρωτική έκθεση",

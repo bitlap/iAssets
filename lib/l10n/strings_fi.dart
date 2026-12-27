@@ -63,6 +63,8 @@ const Map<String, String> stringsFi = {
   "exploreAgent": "Agentin asetukset",
   "exploreNew": "Uusi agentti",
   "agentPrompts": "Agentin ohjeet",
+  "reportPrompts": "Käytetyt ohjeet",
+  "promptsNotRecorded": "Tämän raportin ohjeita ei tallennettu.",
   "promptRole": "Rooli",
   "promptSource": "Uutisraportti",
   "promptCombined": "Koontiraportti",

@@ -420,6 +420,7 @@ void main() {
       expect(find.text(L10n.t('profitNoData')), findsOneWidget);
       await tap(find.text('资讯 1'));
       await tap(find.text('Cited finding'));
+      expect(find.text(L10n.t('promptsNotRecorded')), findsOneWidget);
       final citation = t.widget<ActionChip>(find.byType(ActionChip).first);
       expect(citation.backgroundColor, AppColors.surfaceMuted);
       expect(citation.labelStyle!.color, AppColors.textPrimary);

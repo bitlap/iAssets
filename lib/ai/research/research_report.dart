@@ -104,6 +104,7 @@ class ResearchReport {
     Map<String, int> noteVersions = const {},
     this.sourceId,
     this.requestKey,
+    this.prompts,
     this.topic,
     this.cached = false,
     String? locale,
@@ -145,6 +146,13 @@ class ResearchReport {
     return words.every(text.contains);
   }
 
+  final ReportPrompts? prompts;
+  PromptKind get promptKind => review != null
+      ? PromptKind.trend
+      : isCombined
+      ? PromptKind.combined
+      : PromptKind.source;
+
   final String? sourceId, requestKey;
   final bool cached;
   final ReportReview? review;
@@ -162,6 +170,8 @@ class ResearchReport {
     'feedback': _feedback?.toJson(),
     'sourceId': sourceId,
     'requestKey': requestKey,
+    if (prompts case final saved?)
+      'prompts': {'role': saved.role, 'task': saved.task},
     'locale': locale,
     'cached': cached,
     'topic': topic,
@@ -187,6 +197,13 @@ class ResearchReport {
               ? ReportReview.fromJson(j['review'])
               : null,
           locale: j['locale'],
+          prompts: switch (j['prompts']) {
+            {'role': String role, 'task': String task} => (
+              role: role,
+              task: task,
+            ),
+            _ => null,
+          },
           noteVersions:
               (j['noteVersions'] as Map?)?.cast<String, int>() ?? const {},
           feedbackCount: j['feedbackCount'] ?? 0,

@@ -62,6 +62,8 @@ const Map<String, String> stringsDa = {
   "exploreAgent": "Agentindstillinger",
   "exploreNew": "Ny agent",
   "agentPrompts": "Agentinstruktioner",
+  "reportPrompts": "Anvendte instruktioner",
+  "promptsNotRecorded": "Der blev ikke gemt instruktioner til denne rapport.",
   "promptRole": "Rolle",
   "promptSource": "Nyhedsrapport",
   "promptCombined": "Samlet rapport",

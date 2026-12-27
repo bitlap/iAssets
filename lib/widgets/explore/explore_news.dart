@@ -162,6 +162,7 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
   }) async {
     if (generating || events.isEmpty) return;
     final snapshot = agent;
+    final prompts = snapshot.prompts.resolved();
     final config = snapshot.profile;
     final service = config.service;
     if (service == ModelService.rules) return;
@@ -227,7 +228,7 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
         onTokens: remote ? calls.recordTokens : null,
         onCapabilities: recordFeatures,
         stocks: snapshot.plan.stocks,
-        prompts: snapshot.prompts,
+        prompts: prompts,
       ).screen(config, batch, limit: headlineLimit);
       if (desk.transient) {
         if (!await prepare(batch)) throw StateError('Screening cancelled');
@@ -240,7 +241,7 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
         send,
         limit: headlineLimit,
         authorize: () => prepare(batch),
-        prompts: snapshot.prompts,
+        prompts: prompts,
       );
     }
 
@@ -265,7 +266,7 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
         webResearch: online,
         reading: snapshot.reading,
         stocks: snapshot.plan.stocks,
-        prompts: snapshot.prompts,
+        prompts: prompts,
         synthesis: synthesis,
       );
       final versions = ResearchNote.versions(synthesis?.notes ?? const []);
@@ -339,7 +340,7 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
                 onTokens: remote ? calls.recordTokens : null,
                 onCapabilities: recordFeatures,
                 stocks: snapshot.plan.stocks,
-                prompts: snapshot.prompts,
+                prompts: prompts,
                 language: language,
                 articles: articles,
                 boundary: boundary,
@@ -392,6 +393,7 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
         sourceId: origin,
         originalCount: originalCount,
         requestKey: request.fingerprint,
+        prompts: request.promptSnapshot,
         locale: language,
         cached: cached != null,
         review: review,

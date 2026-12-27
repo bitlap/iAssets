@@ -82,6 +82,9 @@ class DemoResearchDesk extends ResearchDesk {
             ? ResearchNote.versions([note])
             : const {},
         sourceId: source,
+        prompts: a.prompts.snapshot(
+          source == null ? PromptKind.combined : PromptKind.source,
+        ),
         topic: a.name,
       );
       final past = report(older, L10n.t(insight.first), [events.first]);

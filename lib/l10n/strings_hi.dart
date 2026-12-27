@@ -62,6 +62,8 @@ const Map<String, String> stringsHi = {
   "exploreAgent": "एजेंट सेटिंग",
   "exploreNew": "नया एजेंट",
   "agentPrompts": "एजेंट के निर्देश",
+  "reportPrompts": "इस्तेमाल किए गए निर्देश",
+  "promptsNotRecorded": "इस रिपोर्ट के निर्देश सहेजे नहीं गए थे।",
   "promptRole": "भूमिका",
   "promptSource": "समाचार रिपोर्ट",
   "promptCombined": "संयुक्त रिपोर्ट",

@@ -372,7 +372,14 @@ class ModelRequest {
     ReadingLimits reading = ResearchLimits.reading,
     AgentPrompts prompts = const AgentPrompts(),
     List<ResearchStock> stocks = const [],
-  }) : fingerprint = researchId(
+  }) : promptSnapshot = prompts.snapshot(
+         synthesis != null
+             ? PromptKind.combined
+             : trend || boundary != null
+             ? PromptKind.trend
+             : PromptKind.source,
+       ),
+       fingerprint = researchId(
          jsonEncode([
            profile.toJson(),
            if (webResearch)
@@ -396,5 +403,6 @@ class ModelRequest {
          ]),
        );
   final List<PublicEvidence> events;
+  final ReportPrompts promptSnapshot;
   final String fingerprint;
 }

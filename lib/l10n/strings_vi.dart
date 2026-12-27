@@ -61,6 +61,8 @@ const Map<String, String> stringsVi = {
   "exploreAgent": "Cài đặt tác nhân",
   "exploreNew": "Thêm tác nhân",
   "agentPrompts": "Chỉ dẫn cho tác nhân",
+  "reportPrompts": "Chỉ dẫn đã dùng",
+  "promptsNotRecorded": "Chỉ dẫn cho báo cáo này chưa được lưu.",
   "promptRole": "Vai trò",
   "promptSource": "Báo cáo tin tức",
   "promptCombined": "Báo cáo tổng hợp",

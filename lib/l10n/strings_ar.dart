@@ -62,6 +62,8 @@ const Map<String, String> stringsAr = {
   "exploreAgent": "إعدادات الوكيل",
   "exploreNew": "وكيل جديد",
   "agentPrompts": "تعليمات الوكيل",
+  "reportPrompts": "التعليمات المستخدمة",
+  "promptsNotRecorded": "لم تُسجّل التعليمات لهذا التقرير.",
   "promptRole": "الدور",
   "promptSource": "تقرير الأخبار",
   "promptCombined": "التقرير الموحد",

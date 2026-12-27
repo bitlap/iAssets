@@ -122,6 +122,12 @@ void main() {
       await tap(find.text('[1]'));
       expect(find.text('Quarterly sales rise 8%'), findsOneWidget);
       await tap(find.byType(TextButton).last);
+      await tap(key('report-prompts'));
+      expect(find.text('角色提示词'), findsOneWidget);
+      expect(find.text('综合报告提示词'), findsOneWidget);
+      expect(find.text('资讯报告提示词'), findsNothing);
+      expect(find.text(L10n.t('defaultCombined')), findsOneWidget);
+      await tap(key('report-prompts'));
       await t.pageBack();
       await t.pumpAndSettle();
       expect(key('add-note'), findsNothing);

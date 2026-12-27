@@ -63,6 +63,9 @@ const Map<String, String> stringsDe = {
   "exploreAgent": "Agenteneinstellungen",
   "exploreNew": "Neuer Agent",
   "agentPrompts": "Agentenanweisungen",
+  "reportPrompts": "Verwendete Anweisungen",
+  "promptsNotRecorded":
+      "Für diesen Bericht wurden keine Anweisungen gespeichert.",
   "promptRole": "Rolle",
   "promptSource": "Nachrichtenbericht",
   "promptCombined": "Gesamtbericht",

@@ -66,6 +66,8 @@ const Map<String, String> stringsTr = {
   "exploreAgent": "Ajan ayarları",
   "exploreNew": "Yeni ajan",
   "agentPrompts": "Ajan talimatları",
+  "reportPrompts": "Kullanılan talimatlar",
+  "promptsNotRecorded": "Bu raporun talimatları kaydedilmedi.",
   "promptRole": "Rol",
   "promptSource": "Haber raporu",
   "promptCombined": "Birleşik rapor",

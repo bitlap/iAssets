@@ -60,6 +60,8 @@ const Map<String, String> stringsEn = {
   "exploreAgent": "Agent settings",
   "exploreNew": "New agent",
   "agentPrompts": "Agent prompts",
+  "reportPrompts": "Prompts used",
+  "promptsNotRecorded": "No prompts were recorded for this report.",
   "promptRole": "Role prompt",
   "promptSource": "News report prompt",
   "promptCombined": "Combined report prompt",

@@ -63,6 +63,8 @@ const Map<String, String> stringsKo = {
   "exploreAgent": "에이전트 설정",
   "exploreNew": "새 에이전트",
   "agentPrompts": "에이전트 프롬프트",
+  "reportPrompts": "생성 시 사용한 프롬프트",
+  "promptsNotRecorded": "이 보고서에는 프롬프트가 기록되지 않았습니다.",
   "promptRole": "역할",
   "promptSource": "뉴스 보고서",
   "promptCombined": "종합 보고서",

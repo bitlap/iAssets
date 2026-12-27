@@ -59,6 +59,8 @@ const Map<String, String> stringsZh = {
   "exploreAgent": "智能体设置",
   "exploreNew": "新建智能体",
   "agentPrompts": "智能体提示词",
+  "reportPrompts": "生成时的提示词",
+  "promptsNotRecorded": "这份报告未记录提示词。",
   "promptRole": "角色提示词",
   "promptSource": "资讯报告提示词",
   "promptCombined": "综合报告提示词",

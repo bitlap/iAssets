@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "2397e7ade0d3e786539768c4bc8e8f8523a745c333ea2a5c8ba75750f603b1f4",
+    "uiSha256": "b6a566f75bedcef80a6ed9681aaa8cdd2dc88eab0bb725ab2aa17cc07258bb76",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "趋势报告提示词仅在 AI 探索的智能体设置中展开显示，手机与平板三语各八个截图场景不包含该表单。"
+    "reason": "仅报告详情增加只读提示词快照，手机和平板三语八个展示场景不包含 AI 探索报告。"
   }
 }

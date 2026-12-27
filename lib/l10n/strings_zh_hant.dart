@@ -59,6 +59,8 @@ const Map<String, String> stringsZhHant = {
   "exploreAgent": "智慧代理設定",
   "exploreNew": "新增智慧代理",
   "agentPrompts": "智慧代理提示詞",
+  "reportPrompts": "產生報告時的提示詞",
+  "promptsNotRecorded": "這份報告未記錄提示詞。",
   "promptRole": "角色提示詞",
   "promptSource": "資訊報告提示詞",
   "promptCombined": "綜合報告提示詞",

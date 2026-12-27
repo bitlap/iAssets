@@ -63,6 +63,8 @@ const Map<String, String> stringsCs = {
   "exploreAgent": "Nastavení agenta",
   "exploreNew": "Nový agent",
   "agentPrompts": "Pokyny agenta",
+  "reportPrompts": "Použité pokyny",
+  "promptsNotRecorded": "Pokyny k tomuto přehledu nebyly uloženy.",
   "promptRole": "Role",
   "promptSource": "Zpravodajský přehled",
   "promptCombined": "Souhrnná zpráva",

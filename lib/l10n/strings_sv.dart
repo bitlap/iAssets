@@ -64,6 +64,8 @@ const Map<String, String> stringsSv = {
   "exploreAgent": "Agentinställningar",
   "exploreNew": "Ny agent",
   "agentPrompts": "Agentinstruktioner",
+  "reportPrompts": "Använda instruktioner",
+  "promptsNotRecorded": "Inga instruktioner sparades för den här rapporten.",
   "promptRole": "Roll",
   "promptSource": "Nyhetsrapport",
   "promptCombined": "Samlad rapport",

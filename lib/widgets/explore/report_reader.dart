@@ -127,6 +127,35 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
     );
   }
 
+  Widget _reportPrompts(ResearchReport report) {
+    final title = _sectionHeading(Icons.tune_rounded, L10n.t('reportPrompts'));
+    final saved = report.prompts;
+    if (saved == null) {
+      return DetailPanel(children: [title, _explanation('promptsNotRecorded')]);
+    }
+    return DetailPanel.list(
+      child: ExpansionTile(
+        key: const ValueKey('report-prompts'),
+        tilePadding: EdgeInsets.zero,
+        shape: const Border(),
+        collapsedShape: const Border(),
+        expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+        childrenPadding: const EdgeInsets.only(bottom: AppFormSpacing.action),
+        title: title,
+        children: [
+          for (final (kind, text) in [
+            (PromptKind.role, saved.role),
+            (report.promptKind, saved.task),
+          ]) ...[
+            _gap,
+            Text(L10n.t(kind.label), style: _ExploreText.title),
+            _tileDetail(SelectableText(text, style: _ExploreText.body)),
+          ],
+        ],
+      ),
+    );
+  }
+
   Future<void> _report(ResearchReport r, {bool fromNote = false}) async {
     final owner = agent.id;
     final stale = !desk.transient
@@ -245,6 +274,8 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                       ),
                     ],
                   ),
+                  _gap,
+                  _reportPrompts(r),
                   _gap,
                   if (!fromNote && notebook != null)
                     StatefulBuilder(

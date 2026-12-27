@@ -63,6 +63,8 @@ const Map<String, String> stringsRu = {
   "exploreAgent": "Настройки агента",
   "exploreNew": "Новый агент",
   "agentPrompts": "Инструкции агента",
+  "reportPrompts": "Использованные инструкции",
+  "promptsNotRecorded": "Инструкции для этого отчёта не сохранены.",
   "promptRole": "Роль",
   "promptSource": "Отчёт по новостям",
   "promptCombined": "Сводный отчёт",

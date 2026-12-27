@@ -61,6 +61,8 @@ const Map<String, String> stringsTh = {
   "exploreAgent": "ตั้งค่าเอเจนต์",
   "exploreNew": "เพิ่มเอเจนต์",
   "agentPrompts": "คำสั่งของเอเจนต์",
+  "reportPrompts": "คำสั่งที่ใช้สร้างรายงาน",
+  "promptsNotRecorded": "ไม่ได้บันทึกคำสั่งสำหรับรายงานนี้",
   "promptRole": "บทบาท",
   "promptSource": "รายงานข่าว",
   "promptCombined": "รายงานสรุปรวม",
