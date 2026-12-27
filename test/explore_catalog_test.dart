@@ -31,8 +31,8 @@ void main() {
     expect(researchPresets((key) => key), hasLength(3));
     for (final category in ResearchBranch.values) {
       expect(
-        items.where((i) => i.source.branch == category),
-        isNotEmpty,
+        items.where((i) => i.source.branch == category).length,
+        greaterThanOrEqualTo(30),
         reason: category.name,
       );
     }

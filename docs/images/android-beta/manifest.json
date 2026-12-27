@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "0f751e9207c4dc5bd5347bf3f8da706f16f904a78687fcd1f931de9046e32cd7",
+    "uiSha256": "a0249e50099201ca2a127f7fc44a6329279884831b5f46f0083434e442c19960",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "资讯源编辑框样式调整仅在 AI 探索内部，已复核手机和平板三语展示场景，原展示图不变。"
+    "reason": "只扩充 AI 探索的预置资讯源目录，手机和平板三语八个展示场景均不显示该目录，沿用原图。"
   }
 }
