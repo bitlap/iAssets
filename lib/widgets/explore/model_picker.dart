@@ -64,23 +64,23 @@ class _ModelPickerState extends State<_ModelPicker> {
                 search,
               ),
             ),
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Row(
-                spacing: AppLayout.sectionGap,
-                children: [
-                  for (final entry in {
-                    '': L10n.t('activityAll'),
-                    'opencode': 'OpenCode',
-                    'opencode-go': 'OpenCode Go',
-                  }.entries)
-                    appChoiceChip(
-                      label: Text(entry.value),
-                      selected: provider == entry.key,
-                      onSelected: (_) => setState(() => provider = entry.key),
-                    ),
-                ],
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                16,
+                AppLayout.sectionGap,
+                16,
+                0,
+              ),
+              child: _ExploreFilterTabs<String>(
+                prefix: 'model-provider',
+                options: const ['', 'opencode', 'opencode-go'],
+                value: provider,
+                label: (id) => switch (id) {
+                  'opencode' => 'OpenCode',
+                  'opencode-go' => 'OpenCode Go',
+                  _ => L10n.t('activityAll'),
+                },
+                onChanged: (id) => setState(() => provider = id),
               ),
             ),
             Expanded(

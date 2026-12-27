@@ -825,23 +825,18 @@ class _NewsState extends State<_News>
               _failures(),
               style: TextStyles.body13.copyWith(color: AppColors.warningText),
             ),
-          Wrap(
-            spacing: AppLayout.sectionGap,
-            children: [
-              for (final d in [0, 1, 7])
-                appChoiceChip(
-                  label: Text(
-                    d == 1
-                        ? '24 h'
-                        : L10n.t(d == 0 ? 'activityAllTime' : 'profitRange7d'),
-                  ),
-                  selected: d == days,
-                  onSelected: (_) => setState(() {
-                    days = d;
-                    limits.clear();
-                  }),
-                ),
-            ],
+          _gap,
+          _ExploreFilterTabs<int>(
+            prefix: 'news-range',
+            options: const [0, 1, 7],
+            value: days,
+            label: (d) => d == 1
+                ? '24 h'
+                : L10n.t(d == 0 ? 'activityAllTime' : 'profitRange7d'),
+            onChanged: (d) => setState(() {
+              days = d;
+              limits.clear();
+            }),
           ),
           if (feeds.isNotEmpty) ...[
             _gap,

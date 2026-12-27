@@ -20,7 +20,8 @@ Widget _reportTypeFilter({
   required int total,
   required int combined,
   required ValueChanged<_ReportType> onChanged,
-}) => _CountedTabs(
+}) => _ExploreFilterTabs(
+  prefix: 'report-type',
   options: _ReportType.values,
   value: selected,
   label: (type) => L10n.t(type.label),

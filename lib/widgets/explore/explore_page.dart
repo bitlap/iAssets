@@ -58,7 +58,7 @@ part 'explore_history.dart';
 part 'explore_news.dart';
 part 'report_reader.dart';
 part 'evidence_details.dart';
-part 'report_link_filter.dart';
+part 'explore_filter_tabs.dart';
 part 'note_details.dart';
 part 'model_picker.dart';
 part 'feed_picker.dart';

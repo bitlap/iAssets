@@ -87,6 +87,55 @@ class _Desk extends ResearchDesk {
 
 void main() {
   testWidgets(
+    'narrow news filters keep equal-height buttons with enlarged labels',
+    (t) async {
+      t.view.physicalSize = const Size(320, 860);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.resetPhysicalSize);
+      addTearDown(t.view.resetDevicePixelRatio);
+      L10n.applyLanguage('de');
+      addTearDown(() => L10n.applyLanguage('zh'));
+      await t.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: const TextScaler.linear(1.8)),
+            child: child!,
+          ),
+          home: ExplorePage.preview(),
+        ),
+      );
+      await t.pumpAndSettle();
+      final news = find.byKey(const ValueKey('open-news'));
+      await t.scrollUntilVisible(
+        news,
+        180,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await t.pumpAndSettle();
+      await t.tap(news);
+      await t.pumpAndSettle();
+      Finder tab(String name) => find.byKey(ValueKey(name));
+      final height = t.getSize(tab('news-range-0')).height;
+      expect(height, greaterThanOrEqualTo(44));
+      for (final key in [
+        'news-range-1',
+        'news-range-7',
+        'report-filter-all',
+        'report-filter-linked',
+        'report-filter-unlinked',
+      ]) {
+        expect(t.getSize(tab(key)).height, height);
+      }
+      await t.ensureVisible(tab('report-filter-unlinked'));
+      await t.pumpAndSettle();
+      expect(tab('report-filter-unlinked').hitTestable(), findsOneWidget);
+      expect(t.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
     'history groups research reviews with news, not combined reports',
     (t) async {
       L10n.applyLanguage('zh');
@@ -220,6 +269,15 @@ void main() {
       }
 
       await tap(find.byKey(ValueKey(entry)));
+      Size tabSize(String key) => t.getSize(find.byKey(ValueKey(key)));
+      final rangePrefix = entry == 'open-news' ? 'news-range' : 'memory-range';
+      final rangeSize = tabSize('$rangePrefix-0');
+      expect(rangeSize.height, 44);
+      expect(tabSize('$rangePrefix-7'), rangeSize);
+      final statusSize = tabSize('report-filter-linked');
+      expect(statusSize.height, rangeSize.height);
+      expect(tabSize('report-filter-unlinked'), statusSize);
+      if (entry == 'open-news') expect(statusSize, rangeSize);
       await tap(find.byKey(const ValueKey('report-filter-unlinked')));
       expect(find.text('未关联 0'), findsOneWidget);
       expect(find.text('Story title'), findsNothing);
@@ -232,6 +290,8 @@ void main() {
       await tap(find.text('Story title'));
       expect(find.textContaining(L10n.t('relatedReports')), findsOneWidget);
       expect(find.text('example.org'), findsWidgets);
+      expect(tabSize('report-type-combined'), statusSize);
+      expect(tabSize('report-type-news'), statusSize);
       final top = t.getTopLeft(find.text('综合 0')).dy;
       await tap(find.text('综合 0'));
       expect(t.getTopLeft(find.text('综合 0')).dy, closeTo(top, 1));

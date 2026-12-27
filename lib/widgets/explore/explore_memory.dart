@@ -365,27 +365,21 @@ class _MemoryPageState extends State<_MemoryPage>
           },
           onSubmitted: _filter,
         ),
-        const SizedBox(height: 6),
-        Wrap(
-          spacing: AppLayout.sectionGap,
-          children: [
-            for (final n in [7, 30, 90, 365, 0])
-              appChoiceChip(
-                label: Text(
-                  n == 0
-                      ? L10n.t('activityAll')
-                      : L10n.currentLang.startsWith('zh')
-                      ? '$n天'
-                      : '${n}d',
-                ),
-                selected: range == n,
-                onSelected: (_) {
-                  range = n;
-                  limit = 30;
-                  _refresh();
-                },
-              ),
-          ],
+        _gap,
+        _ExploreFilterTabs<int>(
+          prefix: 'memory-range',
+          options: const [7, 30, 90, 365, 0],
+          value: range,
+          label: (n) => n == 0
+              ? L10n.t('activityAll')
+              : L10n.currentLang.startsWith('zh')
+              ? '${_count(n)}天'
+              : '${_count(n)}d',
+          onChanged: (n) {
+            range = n;
+            limit = 30;
+            _refresh();
+          },
         ),
         FutureBuilder<MemoryReview>(
           future: result,
