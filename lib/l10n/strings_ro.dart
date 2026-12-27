@@ -136,7 +136,8 @@ const Map<String, String> stringsRo = {
   "reportSaving": "Salvarea raportului",
   "aiGenerating": "Se generează raportul",
   "aiModelAccess": "Verifică cheia API și accesul la model",
-  "newsRetryOnly": "Actualizat în ultima oră. Se reîncearcă doar solicitările nereușite.",
+  "newsRetryOnly":
+      "Actualizat în ultima oră. Se reîncearcă doar solicitările nereușite.",
   "aiUpdated": "Actualizare finalizată",
   "sourceCatalog": "Catalog de surse",
   "originalsRead": "Articole consultate",

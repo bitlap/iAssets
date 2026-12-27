@@ -135,7 +135,8 @@ const Map<String, String> stringsAr = {
   "reportSaving": "جارٍ حفظ التقرير",
   "aiGenerating": "جارٍ إنشاء التقرير",
   "aiModelAccess": "تحقق من مفتاح API وإذن النموذج",
-  "newsRetryOnly": "تم التحديث خلال الساعة الماضية. تُعاد محاولة الطلبات التي فشلت فقط.",
+  "newsRetryOnly":
+      "تم التحديث خلال الساعة الماضية. تُعاد محاولة الطلبات التي فشلت فقط.",
   "aiUpdated": "اكتمل التحديث",
   "sourceCatalog": "دليل المصادر",
   "originalsRead": "المقالات الأصلية المقروءة",

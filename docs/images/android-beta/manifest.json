@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "7dba472b678a27353e851c44195468c08bd13858150b830774995f0c4e7acec0",
+    "uiSha256": "37baab30ff68c8baa49569d29eab3213a65e42a8c72143928ea8cef240c3a5ae",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "快讯手动刷新按来源去重并显示重试时间，不影响三语八个手机及平板展示场景。"
+    "reason": "快讯重试按钮显示进度与限流倒计时，三语四端八个展示场景保持不变。"
   }
 }

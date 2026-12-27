@@ -60,6 +60,84 @@ class _ReportButton extends StatelessWidget {
   );
 }
 
+/// Tick only the expanded retry button, never the article list.
+class _SourceRetry extends StatefulWidget {
+  const _SourceRetry({
+    required this.id,
+    required this.until,
+    required this.running,
+    required this.onPressed,
+  });
+
+  final String id;
+  final DateTime? until;
+  final bool running;
+  final VoidCallback? onPressed;
+
+  @override
+  State<_SourceRetry> createState() => _SourceRetryState();
+}
+
+class _SourceRetryState extends State<_SourceRetry> {
+  Timer? _tick;
+
+  @override
+  void initState() {
+    super.initState();
+    _schedule();
+  }
+
+  @override
+  void didUpdateWidget(_SourceRetry oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.until != oldWidget.until) _schedule();
+  }
+
+  void _schedule() {
+    _tick?.cancel();
+    final left = widget.until?.difference(DateTime.now());
+    if (left == null || left <= Duration.zero) return;
+    const second = Duration(seconds: 1);
+    _tick = Timer(left < second ? left : second, () {
+      setState(_schedule);
+    });
+  }
+
+  @override
+  void dispose() {
+    _tick?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final running = widget.running;
+    final until = widget.until;
+    final waiting = until != null && until.isAfter(DateTime.now());
+    return TextButton.icon(
+      key: ValueKey('retry-${widget.id}'),
+      onPressed: waiting || running ? null : widget.onPressed,
+      icon: running
+          ? SizedBox.square(
+              key: ValueKey('retry-progress-${widget.id}'),
+              dimension: 18,
+              child: CircularProgressIndicator(
+                strokeWidth: 2,
+                color: AppColors.accent,
+              ),
+            )
+          : Icon(waiting ? Icons.schedule : Icons.refresh, size: 18),
+      label: Text(
+        running
+            ? L10n.t('dataRefreshing')
+            : waiting
+            ? _retryLabel(until, persistent: false)
+            : L10n.t('analysisRetry'),
+      ),
+    );
+  }
+}
+
 class _News extends StatefulWidget {
   const _News({
     super.key,
@@ -547,6 +625,7 @@ class _NewsState extends State<_News>
   ) {
     final uri = Uri.parse(feed.address);
     final stamp = journal.checked[id];
+    final retrying = desk.retrying(agent.id, id);
     final items = sourceItems
         .where((item) => linkFilter.matches(counts.containsKey(item.id)))
         .toList();
@@ -610,10 +689,10 @@ class _NewsState extends State<_News>
           ),
           children: [
             if (issue != null && !desk.transient)
-              TextButton.icon(
-                key: ValueKey('retry-$id'),
-                icon: const Icon(Icons.refresh, size: 18),
-                label: Text(L10n.t('analysisRetry')),
+              _SourceRetry(
+                id: id,
+                until: issue.retryAt,
+                running: retrying,
                 onPressed: busy || generating ? null : () => _refresh(id),
               ),
             if (items.isEmpty && issue == null)

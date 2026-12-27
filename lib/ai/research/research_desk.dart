@@ -76,6 +76,8 @@ class ResearchDesk extends ChangeNotifier {
   void _reportStateChanged() => notifyListeners();
   bool automating(String id) => _automating.contains(id);
   final _busy = <String>{};
+  final _retrying = <String, String>{};
+  bool retrying(String agent, String source) => _retrying[agent] == source;
   final _progress = <String, FeedRefreshProgress>{};
   FeedRefreshProgress? refreshProgress(String id) => _progress[id];
   final alertFailures = <String>{};
@@ -276,6 +278,11 @@ class ResearchDesk extends ChangeNotifier {
             (deadline != null && DateTime.now().isAfter(deadline))) {
           break;
         }
+        final retry = issues.containsKey(feed.id);
+        if (retry) {
+          _retrying[a.id] = feed.id;
+          notifyListeners();
+        }
         j.attempts[feed.id] = DateTime.now().millisecondsSinceEpoch;
         try {
           final cached = _recent[feed.id];
@@ -331,10 +338,12 @@ class ResearchDesk extends ChangeNotifier {
         } catch (error) {
           if (!valid()) return;
           issues[feed.id] = ResearchFailure.from(error);
+        } finally {
+          if (retry) _retrying.remove(a.id);
         }
         completed++;
         if (foreground) record();
-        if (completed == 1 || updates.elapsedMilliseconds >= 200) {
+        if (retry || completed == 1 || updates.elapsedMilliseconds >= 200) {
           notifyListeners();
           updates.reset();
         }

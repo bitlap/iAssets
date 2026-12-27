@@ -218,6 +218,75 @@ void main() {
     },
   );
 
+  testWidgets(
+    'retry feedback stays on the failing source and respects cooldown',
+    (t) async {
+      L10n.applyLanguage('en');
+      addTearDown(() => L10n.applyLanguage('zh'));
+      final store = MemoryResearchStore();
+      final pending = Completer<List<PublicEvidence>>();
+      var calls = 0;
+      final desk = _Desk(
+        fetch: (f) async {
+          if (++calls == 1) throw TimeoutException('offline');
+          return pending.future;
+        },
+      );
+      final feed = FeedSource(
+        'https://example.org/news',
+        ResearchBranch.company,
+      );
+      await store.save([
+        ResearchAgent(
+          id: 'retry',
+          name: 'Agent',
+          plan: ResearchPlan(
+            subscriptions: [
+              (
+                address: feed.address,
+                branch: feed.branch,
+                purpose: 'Test news',
+              ),
+            ],
+          ),
+        ),
+      ]);
+      await t.pumpWidget(
+        MaterialApp(
+          home: ExplorePage(store: store, desk: desk),
+        ),
+      );
+      await t.pumpAndSettle();
+      for (final target in [
+        find.byKey(const ValueKey('open-news')),
+        find.text('Test news'),
+        find.byKey(ValueKey('retry-${feed.id}')),
+      ]) {
+        await t.ensureVisible(target);
+        await t.pumpAndSettle();
+        await t.tap(target);
+        await t.pump();
+        if (calls < 2) await t.pumpAndSettle();
+      }
+      await t.pump();
+      final button = find.byKey(ValueKey('retry-${feed.id}'));
+      final spinner = find.byKey(ValueKey('retry-progress-${feed.id}'));
+      expect(spinner, findsOneWidget);
+      expect(t.widget<TextButton>(button).onPressed, isNull);
+      pending.completeError(ResearchFailure.httpStatus(429, retryAfter: '60'));
+      await t.pumpAndSettle();
+      expect(spinner, findsNothing);
+      expect(
+        find.descendant(of: button, matching: find.byIcon(Icons.schedule)),
+        findsOneWidget,
+      );
+      expect(t.widget<TextButton>(button).onPressed, isNull);
+      expect(calls, 2);
+      await t.pump(const Duration(seconds: 3));
+      await t.pumpWidget(const SizedBox.shrink());
+    },
+  );
+
   testWidgets('news status shows the first retry time across blocked sites', (
     t,
   ) async {

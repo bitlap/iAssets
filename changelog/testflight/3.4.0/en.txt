@@ -1,5 +1,5 @@
-• Update from build 136 without deleting the app and check each agent’s linked model. Research from build 133 or earlier won’t transfer.
-• Test saving agents without a model, news alerts, and separate schedules and notifications for all three report types. Automatic reports are off by default and may cost money. Background runs can be delayed.
+• Update from build 137 without deleting the app and check each agent’s linked model. Research from build 133 or earlier won’t transfer.
+• Switch languages and check preset agents and templates. Refresh news manually. Within an hour, only failed feeds should retry. Check the spinner and rate limit countdown on the retry button.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

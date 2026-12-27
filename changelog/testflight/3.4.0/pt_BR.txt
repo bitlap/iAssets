@@ -1,5 +1,5 @@
-• Atualize a partir da compilação 136 sem apagar o app e confira o modelo de cada agente. Pesquisas da 133 ou anteriores não serão importadas.
-• Teste salvar agentes sem modelo, os alertas de notícias e os horários e avisos separados para os três tipos de relatório. Os relatórios automáticos vêm desativados e podem gerar custos. A execução em segundo plano pode atrasar.
+• Atualize a partir da compilação 137 sem apagar o app e confira o modelo de cada agente. Pesquisas da 133 ou anteriores não serão importadas.
+• Altere o idioma e confira os agentes e modelos predefinidos. Atualize as notícias manualmente. Durante uma hora, só as fontes com falha devem ser consultadas novamente. Verifique o progresso e a contagem regressiva no botão.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

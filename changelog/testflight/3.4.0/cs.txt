@@ -1,5 +1,5 @@
-• Aktualizujte ze sestavení 136 bez smazání aplikace a ověřte modely agentů. Výzkum ze sestavení 133 a starších se nepřenese.
-• Ověřte uložení agenta bez modelu, upozornění na zprávy a samostatné plány a oznámení pro tři typy přehledů. Automatické přehledy jsou ve výchozím stavu vypnuté a mohou být zpoplatněné. Na pozadí může dojít ke zpoždění.
+• Aktualizujte ze sestavení 137 bez smazání aplikace a ověřte modely agentů. Výzkum ze sestavení 133 a starších se nepřenese.
+• Změňte jazyk a zkontrolujte přednastavené agenty a šablony. Ručně obnovte zprávy. Do hodiny se znovu načtou jen neúspěšné zdroje. Na tlačítku ověřte průběh a odpočet čekání.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

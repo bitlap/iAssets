@@ -1,5 +1,5 @@
-• Perbarui dari build 136 tanpa menghapus aplikasi dan periksa model setiap agen. Riset dari build 133 atau lebih lama tidak diimpor.
-• Uji penyimpanan agen tanpa model, notifikasi berita, serta jadwal dan notifikasi terpisah untuk tiga jenis laporan. Laporan otomatis dinonaktifkan secara default dan mungkin berbayar. Proses latar belakang bisa tertunda.
+• Perbarui dari build 137 tanpa menghapus aplikasi dan periksa model setiap agen. Riset dari build 133 atau lebih lama tidak diimpor.
+• Ganti bahasa dan periksa agen serta templat bawaan. Perbarui berita secara manual. Dalam satu jam, hanya sumber yang gagal yang dicoba lagi. Periksa indikator proses dan hitung mundur pada tombol.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

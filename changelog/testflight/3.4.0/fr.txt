@@ -1,5 +1,5 @@
-• Mettez à jour depuis le build 136 sans supprimer l’app et vérifiez le modèle de chaque agent. Les recherches du build 133 ou antérieur ne seront pas importées.
-• Testez l’enregistrement sans modèle, les alertes d’actualité et les horaires et notifications propres à chacun des trois types de rapport. Les rapports automatiques sont désactivés par défaut et peuvent être payants. L’exécution en arrière-plan peut être retardée.
+• Mettez à jour depuis le build 137 sans supprimer l’app et vérifiez le modèle de chaque agent. Les recherches du build 133 ou antérieur ne seront pas importées.
+• Changez de langue et vérifiez les agents prédéfinis et les modèles. Actualisez les actualités manuellement. Pendant une heure, seules les sources en échec sont réessayées. Vérifiez la progression et le compte à rebours sur le bouton.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

@@ -1,5 +1,5 @@
-• Actualizează de la versiunea 136 fără a șterge aplicația și verifică modelul fiecărui agent. Cercetările din 133 sau mai vechi nu se transferă.
-• Testează salvarea agenților fără model, alertele de știri și programarea și notificările separate pentru cele trei tipuri de rapoarte. Rapoartele automate sunt dezactivate implicit și pot implica taxe. Execuția în fundal poate întârzia.
+• Actualizează de la versiunea 137 fără a șterge aplicația și verifică modelul fiecărui agent. Cercetările din 133 sau mai vechi nu se transferă.
+• Schimbă limba și verifică agenții și șabloanele predefinite. Actualizează știrile manual. În decurs de o oră se reîncearcă doar solicitările nereușite. Verifică progresul și numărătoarea inversă de pe buton.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

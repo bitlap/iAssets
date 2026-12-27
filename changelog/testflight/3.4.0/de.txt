@@ -1,5 +1,5 @@
-• Aktualisiere von Build 136, ohne die App zu löschen, und prüfe die Modelle der Agenten. Analysen aus Build 133 oder älter werden nicht übernommen.
-• Teste das Speichern von Agenten ohne Modell, Nachrichtenhinweise sowie separate Zeitpläne und Mitteilungen für alle drei Berichtsarten. Automatische Berichte sind standardmäßig aus und können Kosten verursachen. Hintergrundaufgaben können sich verzögern.
+• Aktualisiere von Build 137, ohne die App zu löschen, und prüfe die Modelle der Agenten. Analysen aus Build 133 oder älter werden nicht übernommen.
+• Wechsle die Sprache und prüfe die voreingestellten Agenten und Vorlagen. Aktualisiere Nachrichten manuell. Innerhalb einer Stunde werden nur fehlgeschlagene Abrufe wiederholt. Prüfe die Ladeanzeige und den Countdown auf der Schaltfläche.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 
