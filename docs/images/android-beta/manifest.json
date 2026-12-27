@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "7f4ab6f9a98dcca99e72e98a6ff59a0004eb76ffe1b448cfd7cc0230a2652758",
+    "uiSha256": "038ab0ad76c297effb930d0aa89a08d509100f377cb7db278781b7bfd9302c7d",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "仅去掉主题快讯同域名的重复显示，手机和平板三语八个截图场景均未展示快讯列表。"
+    "reason": "仅区分 AI 探索资讯源的入库和关联状态，手机和平板三语八个展示场景均不含相关文案。"
   }
 }

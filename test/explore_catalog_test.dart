@@ -181,8 +181,10 @@ void main() {
       expect(find.text('并购与竞争'), findsWidgets);
       expect(find.text('已关联'), findsWidgets);
       expect(find.text('CMA · open mergers'), findsOneWidget);
+      expect(find.textContaining('未入库 · 并购与竞争'), findsWidgets);
       await t.enterText(find.byKey(const ValueKey('feed-search')), 'Apple');
       await t.pumpAndSettle();
+      expect(find.textContaining('已入库 · 并购与竞争'), findsOneWidget);
       await tap(find.text('CMA · Apple'));
       await tap(find.byKey(const ValueKey('add-directory-feeds')));
       expect(
@@ -235,6 +237,7 @@ void main() {
 
       await tap(find.byKey(const ValueKey('explore-settings')));
       await tap(find.text('资讯源'));
+      expect(find.text('已入库'), findsOneWidget);
       expect(find.text('备注 · Federal Reserve'), findsOneWidget);
       expect(find.text('公司行动 · 108'), findsNothing);
       expect(find.text('预置资讯源'), findsOneWidget);
@@ -252,7 +255,7 @@ void main() {
       await tap(find.text('DBT · Samsung'));
       await t.enterText(search, 'Apple');
       await t.pumpAndSettle();
-      expect(find.text('已添加'), findsWidgets);
+      expect(find.text('已入库'), findsWidgets);
       await tap(find.byKey(const ValueKey('add-directory-feeds')));
       await t.scrollUntilVisible(
         find.text('保存'),

@@ -269,7 +269,7 @@ void main() {
       await t.pumpAndSettle();
       expect(await store.loadLibrary([a]), isEmpty);
       final name = find.text('Newsroom Toyota Europe');
-      final available = find.text('可添加 · 公司发布 · 7203');
+      final available = find.text('未入库 · 公司发布 · 7203');
       expect(available, findsOneWidget);
       await tap(name);
       expect(available, findsOneWidget);
@@ -291,7 +291,7 @@ void main() {
         agents.single.plan.sources.single,
       );
       await tap(find.text('智能体设置'));
-      final added = find.text('已添加 · 公司发布 · 7203');
+      final added = find.text('已入库 · 公司发布 · 7203');
       expect(added, findsOneWidget);
       await tap(name);
       expect(added, findsOneWidget);

@@ -175,7 +175,11 @@ class _EditorState extends State<_Editor> {
                 subtitle: _tileDetail(
                   Text(
                     [
-                      L10n.t(match.inLibrary ? 'btnAdded' : 'sourceAvailable'),
+                      L10n.t(
+                        match.inLibrary
+                            ? 'sourceInLibrary'
+                            : 'sourceNotInLibrary',
+                      ),
                       L10n.t(match.publisherLabel),
                       match.codes.join(' / '),
                     ].join(' · '),
@@ -496,6 +500,7 @@ class _EditorState extends State<_Editor> {
       MaterialPageRoute(
         builder: (_) => _FeedPicker(
           {for (final f in existing) f.address: f},
+          inLibrary: widget.library.values.map((f) => f.address).toSet(),
           initialGroup: branch,
           linked: global ? null : selectedFeeds.map((f) => f.address).toSet(),
         ),
@@ -654,7 +659,7 @@ class _EditorState extends State<_Editor> {
             alignment: WrapAlignment.spaceBetween,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Text(L10n.t('btnAdded'), style: TextStyles.bodyMedium),
+              Text(L10n.t('sourceInLibrary'), style: TextStyles.bodyMedium),
               _catalogEntry(),
               PopupMenuButton<ResearchBranch>(
                 key: const ValueKey('feed-manual'),
@@ -773,7 +778,7 @@ class _EditorState extends State<_Editor> {
                                   : !ResearchPlan.accepts(f.address.text.trim())
                                   ? L10n.t('operationInvalidData')
                                   : (urlCounts[f.address.text.trim()] ?? 0) > 1
-                                  ? L10n.t('btnAdded')
+                                  ? L10n.t('sourceDuplicateUrl')
                                   : null,
                               suffixIcon: IconButton(
                                 tooltip: L10n.t('btnDelete'),

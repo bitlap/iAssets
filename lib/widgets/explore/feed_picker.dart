@@ -1,7 +1,13 @@
 part of 'explore_page.dart';
 
 class _FeedPicker extends StatefulWidget {
-  const _FeedPicker(this.saved, {this.initialGroup, this.linked});
+  const _FeedPicker(
+    this.saved, {
+    required this.inLibrary,
+    this.initialGroup,
+    this.linked,
+  });
+  final Set<String> inLibrary;
   final ResearchBranch? initialGroup;
   final Set<String>? linked;
   final Map<String, FeedSpec> saved;
@@ -164,9 +170,9 @@ class _FeedPickerState extends State<_FeedPicker> {
                         final f = widget.linked == null
                             ? item.source
                             : saved ?? item.source;
-                        final added = saved != null;
+                        final inLibrary = widget.inLibrary.contains(f.address);
                         final disabled =
-                            widget.linked?.contains(f.address) ?? added;
+                            widget.linked?.contains(f.address) ?? saved != null;
                         return appOptionTile(
                           key: ValueKey(f.address),
                           contentPadding: const EdgeInsets.symmetric(
@@ -179,18 +185,29 @@ class _FeedPickerState extends State<_FeedPicker> {
                           subtitle: _tileDetail(
                             Text(
                               [
-                                if (added && !disabled) L10n.t('btnAdded'),
+                                if (widget.linked != null)
+                                  L10n.t(
+                                    inLibrary
+                                        ? 'sourceInLibrary'
+                                        : 'sourceNotInLibrary',
+                                  ),
                                 L10n.t(f.branch.label),
                                 Uri.parse(f.address).host,
                               ].join(' · '),
                               style: TextStyles.body13Grey,
                             ),
                           ),
-                          trailing: disabled
+                          trailing:
+                              disabled && widget.linked == null && !inLibrary
+                              ? Icon(
+                                  Icons.check_circle,
+                                  color: AppColors.textSecondary,
+                                )
+                              : disabled
                               ? Text(
                                   L10n.t(
                                     widget.linked == null
-                                        ? 'btnAdded'
+                                        ? 'sourceInLibrary'
                                         : 'reportsLinked',
                                   ),
                                   style: TextStyles.body13Grey,
