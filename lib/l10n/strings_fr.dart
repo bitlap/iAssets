@@ -115,7 +115,12 @@ const Map<String, String> stringsFr = {
   "aiAccessDenied": "Vérifiez les autorisations",
   "aiServiceError": "Service indisponible",
   "aiIncompleteResponse": "Réponse incomplète. Raccourcissez la consigne ou réduisez le nombre d’articles.",
-  "aiReportRejected": "Contenu ou citations non validés. Vérifiez la consigne.",
+  "aiReportFormat": "JSON du rapport invalide. Vérifiez items et text.",
+  "aiReportEmpty": "Le modèle n’a renvoyé aucun texte pour le rapport.",
+  "aiReportCitation":
+      "Identifiants de citation manquants, en double ou hors limites.",
+  "aiReportAnalysis":
+      "Uniquement des titres ou des paragraphes avec des liens.",
   "aiSelectionInvalid":
       "Le modèle a renvoyé des identifiants d’articles incorrects.",
   "aiInvalidResponse": "Réponse non valide",

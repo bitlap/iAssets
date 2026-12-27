@@ -112,8 +112,10 @@ const Map<String, String> stringsTh = {
   "aiAccessDenied": "ตรวจสอบสิทธิ์การเข้าถึง",
   "aiServiceError": "บริการไม่พร้อมใช้งาน",
   "aiIncompleteResponse": "คำตอบไม่ครบ โปรดย่อคำสั่งหรือลดจำนวนบทความ",
-  "aiReportRejected":
-      "เนื้อหาหรือการอ้างอิงไม่ผ่านการตรวจสอบ โปรดตรวจสอบคำสั่ง",
+  "aiReportFormat": "รูปแบบ JSON ของรายงานไม่ถูกต้อง ตรวจสอบ items และ text",
+  "aiReportEmpty": "โมเดลไม่ได้ส่งเนื้อหารายงานกลับมา",
+  "aiReportCitation": "หมายเลขอ้างอิงขาดหาย ซ้ำ หรืออยู่นอกช่วง",
+  "aiReportAnalysis": "พบเฉพาะพาดหัวข่าวหรือย่อหน้าที่มีลิงก์",
   "aiSelectionInvalid": "โมเดลส่งรหัสบทความไม่ถูกต้อง",
   "aiInvalidResponse": "การตอบกลับไม่ถูกต้อง",
   "aiRefreshFailed": "รีเฟรชไม่สำเร็จ",

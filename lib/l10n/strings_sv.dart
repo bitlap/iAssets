@@ -116,8 +116,11 @@ const Map<String, String> stringsSv = {
   "aiServiceError": "Tjänsten är inte tillgänglig",
   "aiIncompleteResponse":
       "Ofullständigt svar. Korta instruktionen eller använd färre artiklar.",
-  "aiReportRejected":
-      "Innehåll eller källor kunde inte verifieras. Kontrollera instruktionen.",
+  "aiReportFormat": "Ogiltig JSON i rapporten. Kontrollera items och text.",
+  "aiReportEmpty": "Modellen returnerade ingen rapporttext.",
+  "aiReportCitation":
+      "Käll-ID:n saknas, upprepas eller ligger utanför intervallet.",
+  "aiReportAnalysis": "Endast rubriker eller stycken med länkar.",
   "aiSelectionInvalid": "Modellen returnerade ogiltiga artikel-id:n.",
   "aiInvalidResponse": "Ogiltigt svar",
   "aiRefreshFailed": "Uppdateringen misslyckades",

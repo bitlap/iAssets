@@ -74,7 +74,6 @@ String _modelText(ModelProtocol wire, Json body, {required bool tools}) {
       }
       text = blocks(body['output']['message']['content']);
   }
-  if (!tools && text.trim().isEmpty) throw invalid;
   return text;
 }
 

@@ -112,8 +112,10 @@ const Map<String, String> stringsEn = {
   "aiServiceError": "Service unavailable",
   "aiIncompleteResponse":
       "Incomplete reply. Shorten the prompt or use fewer articles.",
-  "aiReportRejected":
-      "Report content or citations failed validation. Check the prompt.",
+  "aiReportFormat": "Invalid report JSON. Check items and text.",
+  "aiReportEmpty": "The model returned no report text.",
+  "aiReportCitation": "Missing, repeated or out-of-range citation IDs.",
+  "aiReportAnalysis": "Only headlines or paragraphs with links. Request analysis in the model’s own words.",
   "aiSelectionInvalid": "The model returned invalid article IDs.",
   "aiInvalidResponse": "Invalid response",
   "aiRefreshFailed": "Refresh failed",

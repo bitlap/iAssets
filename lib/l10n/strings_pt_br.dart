@@ -114,8 +114,11 @@ const Map<String, String> stringsPtBr = {
   "aiServiceError": "Serviço indisponível",
   "aiIncompleteResponse":
       "Resposta incompleta. Encurte a instrução ou use menos artigos.",
-  "aiReportRejected":
-      "Falha ao validar conteúdo ou citações. Confira a instrução.",
+  "aiReportFormat": "JSON do relatório inválido. Confira items e text.",
+  "aiReportEmpty": "O modelo não retornou o texto do relatório.",
+  "aiReportCitation":
+      "IDs de citações ausentes, repetidos ou fora do intervalo.",
+  "aiReportAnalysis": "Apenas títulos ou parágrafos com links.",
   "aiSelectionInvalid": "O modelo retornou IDs de artigos inválidos.",
   "aiInvalidResponse": "Resposta inválida",
   "aiRefreshFailed": "Falha ao atualizar",

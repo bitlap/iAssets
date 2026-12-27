@@ -116,8 +116,11 @@ const Map<String, String> stringsUk = {
   "aiServiceError": "Сервіс недоступний",
   "aiIncompleteResponse":
       "Відповідь неповна. Скоротіть запит або зменште кількість статей.",
-  "aiReportRejected":
-      "Зміст або посилання не пройшли перевірку. Перевірте запит.",
+  "aiReportFormat": "Некоректний JSON звіту. Перевірте items і text.",
+  "aiReportEmpty": "Модель не повернула текст звіту.",
+  "aiReportCitation":
+      "Номери посилань відсутні, повторюються або виходять за межі діапазону.",
+  "aiReportAnalysis": "Отримано лише заголовки або абзаци з посиланнями.",
   "aiSelectionInvalid": "Модель повернула недійсні номери статей.",
   "aiInvalidResponse": "Некоректна відповідь",
   "aiRefreshFailed": "Помилка оновлення",

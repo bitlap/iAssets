@@ -304,19 +304,25 @@ class ModelCalls {
     }
     final claims = await _dispatch(send);
     if (claims.isEmpty) return claims;
-    final encoded = jsonEncode([
-      for (final claim in claims)
+    final indices = {
+      for (final (i, event) in request.events.indexed) event.id: i + 1,
+    };
+    String encode(List<ResearchClaim> rows) => jsonEncode([
+      for (final claim in rows)
         {
-          'ids': [
-            for (final id in claim.evidenceIds)
-              request.events.indexWhere((e) => e.id == id) + 1,
-          ],
+          'ids': [for (final id in claim.evidenceIds) indices[id]],
           'text': claim.text,
         },
     ]);
-    if (BriefProvider.decode(encoded, request.events).isEmpty) return const [];
-    await _save(request.fingerprint, encoded);
-    return claims;
+    final encoded = encode(claims);
+    final checked = BriefProvider.decode(encoded, request.events);
+    if (checked.isNotEmpty) {
+      await _save(
+        request.fingerprint,
+        checked.length == claims.length ? encoded : encode(checked),
+      );
+    }
+    return checked;
   }
 
   Future<List<ResearchClaim>?> cached(

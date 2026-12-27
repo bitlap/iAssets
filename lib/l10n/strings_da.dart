@@ -114,8 +114,11 @@ const Map<String, String> stringsDa = {
   "aiServiceError": "Tjenesten er utilgængelig",
   "aiIncompleteResponse":
       "Ufuldstændigt svar. Forkort instruktionen eller brug færre artikler.",
-  "aiReportRejected":
-      "Indhold eller kilder kunne ikke bekræftes. Tjek instruktionen.",
+  "aiReportFormat": "Ugyldig JSON i rapporten. Tjek items og text.",
+  "aiReportEmpty": "Modellen returnerede ingen rapporttekst.",
+  "aiReportCitation":
+      "Kilde-id’er mangler, er gentaget eller ligger uden for intervallet.",
+  "aiReportAnalysis": "Kun overskrifter eller afsnit med links.",
   "aiSelectionInvalid": "Modellen returnerede ugyldige artikel-id’er.",
   "aiInvalidResponse": "Ugyldigt svar",
   "aiRefreshFailed": "Opdatering mislykkedes",

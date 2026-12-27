@@ -114,7 +114,10 @@ const Map<String, String> stringsHe = {
   "aiServiceError": "השירות אינו זמין",
   "aiIncompleteResponse":
       "תשובה חלקית. יש לקצר את ההנחיה או לצמצם את מספר הכתבות.",
-  "aiReportRejected": "בדיקת התוכן או המקורות נכשלה. יש לבדוק את ההנחיה.",
+  "aiReportFormat": "מבנה JSON של הדוח שגוי. יש לבדוק את items ואת text.",
+  "aiReportEmpty": "המודל לא החזיר טקסט לדוח.",
+  "aiReportCitation": "מזהי המקורות חסרים, כפולים או מחוץ לטווח.",
+  "aiReportAnalysis": "התקבלו רק כותרות או פסקאות עם קישורים.",
   "aiSelectionInvalid": "המודל החזיר מזהי כתבות לא תקינים.",
   "aiInvalidResponse": "תגובה לא תקינה",
   "aiRefreshFailed": "הרענון נכשל",

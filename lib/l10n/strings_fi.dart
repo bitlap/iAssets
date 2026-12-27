@@ -115,8 +115,10 @@ const Map<String, String> stringsFi = {
   "aiServiceError": "Palvelu ei ole käytettävissä",
   "aiIncompleteResponse":
       "Vastaus jäi kesken. Lyhennä kehotetta tai vähennä artikkeleita.",
-  "aiReportRejected":
-      "Sisällön tai viitteiden tarkistus epäonnistui. Tarkista kehote.",
+  "aiReportFormat": "Raportin JSON on virheellinen. Tarkista items ja text.",
+  "aiReportEmpty": "Malli ei palauttanut raportin tekstiä.",
+  "aiReportCitation": "Viitetunnukset puuttuvat, toistuvat tai ovat sallitun alueen ulkopuolella.",
+  "aiReportAnalysis": "Vain otsikoita tai linkkejä sisältäviä kappaleita.",
   "aiSelectionInvalid": "Malli palautti virheellisiä artikkelitunnuksia.",
   "aiInvalidResponse": "Virheellinen vastaus",
   "aiRefreshFailed": "Päivitys epäonnistui",

@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "fa526795fbe68e2366334cba2f79385194123ab7f25221803397544a32a0830a",
+    "uiSha256": "b3dd4afe298d2bab450d3feeef1845c87b7fc209fee4460726f544b34aa7fcb2",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "仅调整 AI 探索智能体切换与创建模板，三语手机和平板各八个展示场景不包含这些页面。"
+    "reason": "仅调整 AI 探索报告校验及失败提示，未改变官网展示场景。"
   }
 }

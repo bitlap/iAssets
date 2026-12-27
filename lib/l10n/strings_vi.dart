@@ -113,8 +113,10 @@ const Map<String, String> stringsVi = {
   "aiServiceError": "Dịch vụ không khả dụng",
   "aiIncompleteResponse":
       "Phản hồi chưa đầy đủ. Rút ngắn câu lệnh hoặc giảm số bài viết.",
-  "aiReportRejected":
-      "Nội dung hoặc trích dẫn không hợp lệ. Kiểm tra câu lệnh.",
+  "aiReportFormat": "JSON của báo cáo không hợp lệ. Kiểm tra items và text.",
+  "aiReportEmpty": "Mô hình không trả về nội dung báo cáo.",
+  "aiReportCitation": "Mã trích dẫn bị thiếu, trùng lặp hoặc ngoài phạm vi.",
+  "aiReportAnalysis": "Chỉ có tiêu đề hoặc đoạn văn chứa liên kết.",
   "aiSelectionInvalid": "Mô hình trả về mã bài viết không hợp lệ.",
   "aiInvalidResponse": "Phản hồi không hợp lệ",
   "aiRefreshFailed": "Làm mới thất bại",

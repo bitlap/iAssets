@@ -115,8 +115,10 @@ const Map<String, String> stringsCs = {
   "aiServiceError": "Služba není dostupná",
   "aiIncompleteResponse":
       "Neúplná odpověď. Zkraťte zadání nebo použijte méně článků.",
-  "aiReportRejected":
-      "Obsah nebo citace neprošly kontrolou. Zkontrolujte zadání.",
+  "aiReportFormat": "Neplatný JSON zprávy. Zkontrolujte items a text.",
+  "aiReportEmpty": "Model nevrátil text zprávy.",
+  "aiReportCitation": "ID citací chybí, opakují se nebo jsou mimo rozsah.",
+  "aiReportAnalysis": "Pouze titulky nebo odstavce s odkazy.",
   "aiSelectionInvalid": "Model vrátil neplatná ID článků.",
   "aiInvalidResponse": "Neplatná odpověď",
   "aiRefreshFailed": "Obnovení selhalo",

@@ -116,8 +116,11 @@ const Map<String, String> stringsDe = {
   "aiServiceError": "Dienst nicht verfügbar",
   "aiIncompleteResponse":
       "Antwort unvollständig. Kürze die Anweisung oder nutze weniger Artikel.",
-  "aiReportRejected":
-      "Inhalt oder Quellen nicht bestätigt. Prüfe die Anweisung.",
+  "aiReportFormat": "Ungültiges Berichts-JSON. Bitte items und text prüfen.",
+  "aiReportEmpty": "Das Modell hat keinen Berichtstext geliefert.",
+  "aiReportCitation":
+      "Quellen-IDs fehlen, sind doppelt oder außerhalb des gültigen Bereichs.",
+  "aiReportAnalysis": "Nur Überschriften oder Absätze mit Links erhalten.",
   "aiSelectionInvalid": "Das Modell hat ungültige Artikel-IDs geliefert.",
   "aiInvalidResponse": "Ungültige Antwort",
   "aiRefreshFailed": "Aktualisierung fehlgeschlagen",

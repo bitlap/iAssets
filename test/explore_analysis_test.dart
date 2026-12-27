@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:assets/ai/models/model_calls.dart';
@@ -48,11 +49,18 @@ void main() {
       '[{"text":"The reporting periods differ.","ids":[1,2]}]',
       items,
     );
-    await calls.run(request, () async => combined, authorize: () async => true);
+    final fresh = await calls.run(
+      request,
+      () async => [
+        (text: 'Invalid source', evidenceIds: {'a', 'absent'}),
+        ...combined,
+      ],
+      authorize: () async => true,
+    );
+    expect(fresh.single.evidenceIds, {'a', 'b'});
     expect((await calls.cached(request))!.single.evidenceIds, {'a', 'b'});
     for (final response in [
       '[{"text":"GDP, Third Quarter","ids":[1]}]',
-      '[{"text":"Growth was 7%.","ids":[1,2]}]',
       '[{"text":"Change","ids":[1,3]}]',
       '[{"text":"Change","ids":[1,1]}]',
       '[{"text":"Change","ids":[]}]',
@@ -78,7 +86,7 @@ void main() {
     expect(historical, contains('Do not browse'));
     expect(historical, isNot(contains('site:<source>')));
   });
-  test('model instructions and response checks exclude recommendations', () {
+  test('system instructions constrain advice without blocking descriptive language', () {
     expect(
       BriefProvider.systemInstructions,
       contains('professional financial investment'),
@@ -88,11 +96,57 @@ void main() {
       contains('Never issue buy, sell or hold'),
     );
     expect(BriefProvider.prompt(items, 'zh-CN'), contains('Synthesize'));
-    for (final value in ['建议持有', '卖出', 'Buy now', 'hold rating']) {
+    for (final value in [
+      '公司卖出资产，交易金额为 1.2 亿。',
+      'The buy-back plan covers 12% of shares.',
+      'The hold rating is unchanged.',
+    ]) {
       expect(
-        BriefProvider.decode('[{"text":"$value","ids":[1]}]', items),
-        isEmpty,
+        BriefProvider.decode(
+          '[{"text":"$value","ids":[1]}]',
+          items,
+        ).single.text,
+        value,
       );
     }
   });
+
+  test(
+    'keep long valid paragraphs in order and never salvage partial citations',
+    () {
+      final rows = [
+        null,
+        {
+          'ids': [1, 4],
+          'text': 'bad citation',
+        },
+        {
+          'ids': [1],
+          'text': ' ',
+        },
+        {
+          'ids': [2],
+          'text': 'GDP, Third Quarter',
+        },
+        for (var i = 0; i < 7; i++)
+          {
+            'ids': [1],
+            'text': 'Finding $i ${"x" * 690}',
+          },
+        {
+          'ids': [1],
+          'text': 'Conclusion',
+        },
+        {
+          'ids': [1],
+          'text': 'Conclusion',
+        },
+      ];
+      final claims = BriefProvider.decode(jsonEncode({'items': rows}), items);
+      expect(claims, hasLength(8));
+      expect(claims.first.text, startsWith('Finding 0'));
+      expect(claims.last.text, 'Conclusion');
+      expect(claims.every((c) => c.evidenceIds.single == 'a'), isTrue);
+    },
+  );
 }

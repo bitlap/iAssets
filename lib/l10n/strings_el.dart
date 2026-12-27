@@ -115,8 +115,11 @@ const Map<String, String> stringsEl = {
   "aiServiceError": "Υπηρεσία μη διαθέσιμη",
   "aiIncompleteResponse":
       "Ελλιπής απάντηση. Συντομεύστε την οδηγία ή μειώστε τα άρθρα.",
-  "aiReportRejected":
-      "Απέτυχε ο έλεγχος περιεχομένου ή παραπομπών. Ελέγξτε την οδηγία.",
+  "aiReportFormat": "Μη έγκυρο JSON αναφοράς. Ελέγξτε τα items και text.",
+  "aiReportEmpty": "Το μοντέλο δεν επέστρεψε κείμενο αναφοράς.",
+  "aiReportCitation":
+      "Λείπουν κωδικοί παραπομπών, επαναλαμβάνονται ή είναι εκτός ορίων.",
+  "aiReportAnalysis": "Μόνο τίτλοι ή παράγραφοι με συνδέσμους.",
   "aiSelectionInvalid": "Το μοντέλο επέστρεψε μη έγκυρα αναγνωριστικά άρθρων.",
   "aiInvalidResponse": "Μη έγκυρη απόκριση",
   "aiRefreshFailed": "Αποτυχία ανανέωσης",

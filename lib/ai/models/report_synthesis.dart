@@ -35,7 +35,6 @@ class ReportSynthesis {
           )) {
         throw const FormatException('Missing primary evidence');
       }
-      _sources.add(ids.keys.toSet());
       inputs.add({
         'report': inputs.length + 1,
         'findings': [
@@ -54,10 +53,4 @@ class ReportSynthesis {
   final List<ResearchNote> notes;
   final events = <PublicEvidence>[];
   final inputs = <Json>[];
-  final _sources = <Set<String>>[];
-
-  bool coversAll(List<ResearchClaim> claims) {
-    final ids = claims.expand((c) => c.evidenceIds).toSet();
-    return _sources.every((group) => group.any(ids.contains));
-  }
 }

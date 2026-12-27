@@ -118,8 +118,13 @@ const Map<String, String> stringsTr = {
   "aiServiceError": "Hizmet kullanılamıyor",
   "aiIncompleteResponse":
       "Yanıt eksik. İstemi kısaltın veya makale sayısını azaltın.",
-  "aiReportRejected":
-      "İçerik veya alıntılar doğrulanamadı. İstemi kontrol edin.",
+  "aiReportFormat":
+      "Rapor JSON biçimi geçersiz. items ve text alanlarını kontrol edin.",
+  "aiReportEmpty": "Model rapor metni döndürmedi.",
+  "aiReportCitation":
+      "Kaynak numaraları eksik, yinelenmiş veya aralık dışında.",
+  "aiReportAnalysis":
+      "Yalnızca başlıklar veya bağlantı içeren paragraflar var.",
   "aiSelectionInvalid": "Model geçersiz makale kimlikleri döndürdü.",
   "aiInvalidResponse": "Geçersiz yanıt",
   "aiRefreshFailed": "Yenileme başarısız",

@@ -113,8 +113,10 @@ const Map<String, String> stringsRo = {
   "aiAccessDenied": "Verifică permisiunile",
   "aiServiceError": "Serviciu indisponibil",
   "aiIncompleteResponse": "Răspuns incomplet. Scurtați instrucțiunea sau folosiți mai puține articole.",
-  "aiReportRejected":
-      "Conținutul sau citările nu au fost validate. Verificați instrucțiunea.",
+  "aiReportFormat": "JSON nevalid în raport. Verifică items și text.",
+  "aiReportEmpty": "Modelul nu a returnat textul raportului.",
+  "aiReportCitation": "Identificatorii citărilor lipsesc, se repetă sau sunt în afara intervalului.",
+  "aiReportAnalysis": "Doar titluri sau paragrafe cu linkuri.",
   "aiSelectionInvalid":
       "Modelul a returnat identificatori de articole nevalizi.",
   "aiInvalidResponse": "Răspuns nevalid",

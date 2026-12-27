@@ -116,8 +116,11 @@ const Map<String, String> stringsPl = {
   "aiServiceError": "Usługa niedostępna",
   "aiIncompleteResponse":
       "Niepełna odpowiedź. Skróć polecenie lub wybierz mniej artykułów.",
-  "aiReportRejected":
-      "Nie zweryfikowano treści lub cytowań. Sprawdź polecenie.",
+  "aiReportFormat": "Nieprawidłowy JSON raportu. Sprawdź items i text.",
+  "aiReportEmpty": "Model nie zwrócił treści raportu.",
+  "aiReportCitation":
+      "Brak identyfikatorów źródeł, są powtórzone lub poza zakresem.",
+  "aiReportAnalysis": "Tylko nagłówki lub akapity z linkami.",
   "aiSelectionInvalid": "Model zwrócił błędne identyfikatory artykułów.",
   "aiInvalidResponse": "Nieprawidłowa odpowiedź",
   "aiRefreshFailed": "Błąd odświeżania",

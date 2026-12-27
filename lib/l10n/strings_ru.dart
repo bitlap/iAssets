@@ -115,8 +115,10 @@ const Map<String, String> stringsRu = {
   "aiServiceError": "Сервис недоступен",
   "aiIncompleteResponse":
       "Ответ неполный. Сократите запрос или уменьшите число статей.",
-  "aiReportRejected":
-      "Текст или ссылки не прошли проверку. Проверьте инструкцию.",
+  "aiReportFormat": "Неверный JSON отчёта. Проверьте items и text.",
+  "aiReportEmpty": "Модель не вернула текст отчёта.",
+  "aiReportCitation": "Номера ссылок отсутствуют, повторяются или выходят за допустимые пределы.",
+  "aiReportAnalysis": "Получены только заголовки или абзацы со ссылками.",
   "aiSelectionInvalid": "Модель вернула неверные номера статей.",
   "aiInvalidResponse": "Некорректный ответ",
   "aiRefreshFailed": "Ошибка обновления",

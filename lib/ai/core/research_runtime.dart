@@ -111,14 +111,13 @@ class PublicResearch {
     if (!await provider.available(profile)) return const [];
     final claims = await provider.summarize(profile, packet);
     final ids = packet.map((event) => event.id).toSet();
-    if (claims.any(
-      (c) =>
-          c.text.trim().isEmpty ||
-          c.evidenceIds.isEmpty ||
-          !ids.containsAll(c.evidenceIds),
-    )) {
-      return const [];
-    }
-    return List.unmodifiable(claims);
+    return List.unmodifiable(
+      claims.where(
+        (c) =>
+            c.text.trim().isNotEmpty &&
+            c.evidenceIds.isNotEmpty &&
+            ids.containsAll(c.evidenceIds),
+      ),
+    );
   }
 }

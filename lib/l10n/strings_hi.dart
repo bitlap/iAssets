@@ -114,7 +114,11 @@ const Map<String, String> stringsHi = {
   "aiServiceError": "सेवा उपलब्ध नहीं है",
   "aiIncompleteResponse":
       "अधूरा उत्तर। निर्देश छोटा करें या लेखों की संख्या घटाएँ।",
-  "aiReportRejected": "सामग्री या संदर्भ सत्यापित नहीं हुए। निर्देश जाँचें।",
+  "aiReportFormat": "रिपोर्ट का JSON अमान्य है। items और text जाँचें।",
+  "aiReportEmpty": "मॉडल ने रिपोर्ट का पाठ नहीं दिया।",
+  "aiReportCitation":
+      "संदर्भ आईडी गायब हैं, दोहराई गई हैं या सीमा से बाहर हैं।",
+  "aiReportAnalysis": "केवल शीर्षक या लिंक वाले अनुच्छेद मिले।",
   "aiSelectionInvalid": "मॉडल ने अमान्य लेख आईडी दिए।",
   "aiInvalidResponse": "अमान्य प्रतिक्रिया",
   "aiRefreshFailed": "रीफ़्रेश विफल",

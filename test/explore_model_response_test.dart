@@ -174,27 +174,64 @@ void main() {
         }
       },
     );
-    test('$wire rejects incomplete coverage and malformed envelopes', () async {
-      final replies = [
-        response(wire, '{"items":[{"ids":[1],"text":"Missing a source"}]}'),
-        <String, dynamic>{
-          'error': {'message': 'not an assistant message'},
-        },
-      ];
-      final provider = BriefProvider(
-        custom.service,
-        token: 'test',
-        synthesis: synthesis,
-        client: MockClient(
-          (_) async => http.Response(jsonEncode(replies.removeAt(0)), 200),
+    test(
+      '$wire allows selective citations and rejects malformed envelopes',
+      () async {
+        final replies = [
+          response(
+            wire,
+            '{"items":[{"ids":[1,3],"text":"Bad reference"},{"ids":[1],"text":"Revenue rose 12%"}]}',
+          ),
+          <String, dynamic>{
+            'error': {'message': 'not an assistant message'},
+          },
+        ];
+        final provider = BriefProvider(
+          custom.service,
+          token: 'test',
+          synthesis: synthesis,
+          client: MockClient(
+            (_) async => http.Response(jsonEncode(replies.removeAt(0)), 200),
+          ),
+        );
+        expect((await provider.summarize(custom, events)).single.evidenceIds, {
+          'a',
+        });
+        await expectLater(
+          provider.summarize(custom, events),
+          throwsFormatException,
+        );
+        expect(replies, isEmpty);
+      },
+    );
+    test('$wire explains why no paragraph survived', () async {
+      for (final (output, reason) in [
+        ('not json', 'aiReportFormat'),
+        ('{"items":[null]}', 'aiReportFormat'),
+        ('{"items":[]}', 'aiReportEmpty'),
+        ('{"items":[{"text":" ","ids":[1]}]}', 'aiReportEmpty'),
+        ('{"items":[{"text":"No source","ids":[3]}]}', 'aiReportCitation'),
+        ('{"items":[{"text":"Source missing"}]}', 'aiReportCitation'),
+        (
+          '{"items":[{"text":"https://example.org","ids":[1]}]}',
+          'aiReportAnalysis',
         ),
-      );
-      expect(await provider.summarize(custom, events), isEmpty);
-      await expectLater(
-        provider.summarize(custom, events),
-        throwsFormatException,
-      );
-      expect(replies, isEmpty);
+      ]) {
+        final provider = BriefProvider(
+          custom.service,
+          token: 'test',
+          client: MockClient(
+            (_) async => http.Response(jsonEncode(response(wire, output)), 200),
+          ),
+        );
+        await expectLater(
+          provider.summarize(custom, events),
+          throwsA(
+            isA<ResearchFailure>().having((e) => e.key, 'reason', reason),
+          ),
+          reason: output,
+        );
+      }
     });
     test('$wire refuses a truncated result even if the text parses', () async {
       final provider = BriefProvider(
@@ -241,9 +278,7 @@ void main() {
         expect(() => BriefProvider.selection(bad, 2), throwsFormatException);
       }
       for (final invalid in [
-        '{"items":[{"ids":[1],"text":"Buy now"}]}',
         '{"items":[{"ids":[3],"text":"Bad reference"}]}',
-        '{"items":[{"ids":[2],"text":"Profit rose 12%"}]}',
       ]) {
         expect(BriefProvider.decode(invalid, events), isEmpty);
       }

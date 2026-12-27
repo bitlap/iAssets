@@ -219,31 +219,23 @@ void main() {
     },
   );
 
-  test(
-    'unsubstantiated numbers, recommendations, unknown references rejected',
-    () {
-      for (final value in [
-        'Buy now',
-        'Chip supply rose 88%',
-        'https://spurious.example',
-        '建议加仓',
-      ]) {
-        expect(
-          BriefProvider.decode(
-            jsonEncode([
-              {'text': value, 'id': 1},
-            ]),
-            [event],
-          ),
-          isEmpty,
-        );
-      }
+  test('inline links and unknown references rejected', () {
+    for (final value in ['https://spurious.example', 'See www.example.com']) {
       expect(
-        BriefProvider.decode('[{"id":2,"text":"Unknown"}]', [event]),
+        BriefProvider.decode(
+          jsonEncode([
+            {'text': value, 'id': 1},
+          ]),
+          [event],
+        ),
         isEmpty,
       );
-    },
-  );
+    }
+    expect(
+      BriefProvider.decode('[{"id":2,"text":"Unknown"}]', [event]),
+      isEmpty,
+    );
+  });
 
   test('independent purposes and source-scoped removal', () async {
     const second = (

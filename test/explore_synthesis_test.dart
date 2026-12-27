@@ -159,16 +159,17 @@ void main() {
       expect(prompt, isNot(contains(value)));
     }
     expect(
-      s.coversAll(
-        BriefProvider.decode('[{"ids":[1],"text":"Partial"}]', s.events),
-      ),
-      isFalse,
+      BriefProvider.decode(
+        '[{"ids":[1],"text":"Partial"}]',
+        s.events,
+      ).single.evidenceIds,
+      {'id1'},
     );
+    expect(prompt, contains('Omit irrelevant or redundant sources'));
     final claims = BriefProvider.decode(
       '[{"ids":[1,2,3,4,5,6,7,8,9],"text":"Combined findings"}]',
       s.events,
     );
-    expect(s.coversAll(claims), isTrue);
     expect(claims.single.evidenceIds, contains('id17'));
     expect(() => ReportSynthesis([first, first]), throwsFormatException);
   });

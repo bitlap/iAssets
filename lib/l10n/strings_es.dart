@@ -115,8 +115,11 @@ const Map<String, String> stringsEs = {
   "aiServiceError": "Servicio no disponible",
   "aiIncompleteResponse":
       "Respuesta incompleta. Acorta la instrucción o usa menos artículos.",
-  "aiReportRejected":
-      "No se validó el contenido o las citas. Revisa la instrucción.",
+  "aiReportFormat": "JSON del informe no válido. Revisa items y text.",
+  "aiReportEmpty": "El modelo no devolvió texto para el informe.",
+  "aiReportCitation":
+      "Faltan identificadores de citas, están repetidos o fuera de rango.",
+  "aiReportAnalysis": "Solo se recibieron titulares o párrafos con enlaces.",
   "aiSelectionInvalid":
       "El modelo devolvió identificadores de artículos no válidos.",
   "aiInvalidResponse": "Respuesta no válida",

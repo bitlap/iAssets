@@ -115,7 +115,10 @@ const Map<String, String> stringsMs = {
   "aiServiceError": "Perkhidmatan tidak tersedia",
   "aiIncompleteResponse":
       "Jawapan tidak lengkap. Pendekkan arahan atau kurangkan artikel.",
-  "aiReportRejected": "Kandungan atau petikan gagal disahkan. Semak arahan.",
+  "aiReportFormat": "JSON laporan tidak sah. Semak items dan text.",
+  "aiReportEmpty": "Model tidak memberikan teks laporan.",
+  "aiReportCitation": "ID rujukan tiada, berulang atau di luar julat.",
+  "aiReportAnalysis": "Hanya tajuk atau perenggan dengan pautan diterima.",
   "aiSelectionInvalid": "Model memberikan ID artikel yang tidak sah.",
   "aiInvalidResponse": "Respons tidak sah",
   "aiRefreshFailed": "Gagal memuat semula",

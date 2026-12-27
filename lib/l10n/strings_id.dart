@@ -115,8 +115,10 @@ const Map<String, String> stringsId = {
   "aiServiceError": "Layanan tidak tersedia",
   "aiIncompleteResponse":
       "Jawaban tidak lengkap. Persingkat perintah atau kurangi artikel.",
-  "aiReportRejected":
-      "Isi atau kutipan tidak lolos validasi. Periksa perintah.",
+  "aiReportFormat": "JSON laporan tidak valid. Periksa items dan text.",
+  "aiReportEmpty": "Model tidak memberikan teks laporan.",
+  "aiReportCitation": "ID kutipan tidak ada, berulang, atau di luar rentang.",
+  "aiReportAnalysis": "Hanya ada judul atau paragraf berisi tautan.",
   "aiSelectionInvalid": "Model memberikan ID artikel yang tidak valid.",
   "aiInvalidResponse": "Respons tidak valid",
   "aiRefreshFailed": "Gagal memuat ulang",

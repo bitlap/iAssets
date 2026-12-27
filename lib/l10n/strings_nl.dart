@@ -116,8 +116,11 @@ const Map<String, String> stringsNl = {
   "aiServiceError": "Dienst niet beschikbaar",
   "aiIncompleteResponse":
       "Onvolledig antwoord. Verkort de instructie of gebruik minder artikelen.",
-  "aiReportRejected":
-      "Inhoud of citaten niet goedgekeurd. Controleer de instructie.",
+  "aiReportFormat": "Ongeldige JSON in het rapport. Controleer items en text.",
+  "aiReportEmpty": "Het model gaf geen rapporttekst terug.",
+  "aiReportCitation":
+      "Bronnummers ontbreken, zijn dubbel of vallen buiten het bereik.",
+  "aiReportAnalysis": "Alleen koppen of alinea’s met links ontvangen.",
   "aiSelectionInvalid": "Het model gaf ongeldige artikel-ID’s terug.",
   "aiInvalidResponse": "Ongeldig antwoord",
   "aiRefreshFailed": "Vernieuwen mislukt",

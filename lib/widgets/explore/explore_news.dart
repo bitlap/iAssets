@@ -384,8 +384,8 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
         }
       }
       if (!await valid(packet)) return null;
-      if (claims.isEmpty || synthesis?.coversAll(claims) == false) {
-        throw const ResearchFailure('aiReportRejected');
+      if (claims.isEmpty) {
+        throw const ResearchFailure('aiReportEmpty');
       }
       if (cached != null &&
           previous != null &&

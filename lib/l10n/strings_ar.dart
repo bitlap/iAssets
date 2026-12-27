@@ -114,8 +114,10 @@ const Map<String, String> stringsAr = {
   "aiServiceError": "الخدمة غير متاحة",
   "aiIncompleteResponse":
       "الرد غير مكتمل. اختصر التعليمات أو قلّل عدد المقالات.",
-  "aiReportRejected":
-      "تعذّر التحقق من محتوى التقرير أو مراجعه. راجع التعليمات.",
+  "aiReportFormat": "تنسيق JSON للتقرير غير صالح. تحقّق من items وtext.",
+  "aiReportEmpty": "لم يُرجع النموذج نص التقرير.",
+  "aiReportCitation": "معرّفات المراجع مفقودة أو مكررة أو خارج النطاق.",
+  "aiReportAnalysis": "لم يتضمن التقرير سوى عناوين أو فقرات تحتوي على روابط.",
   "aiSelectionInvalid": "أعاد النموذج معرّفات مقالات غير صالحة.",
   "aiInvalidResponse": "استجابة غير صالحة",
   "aiRefreshFailed": "فشل التحديث",
