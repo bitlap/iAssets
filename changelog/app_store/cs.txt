@@ -20,7 +20,7 @@ Majetek ve více měnách
 Klepnutím nebo tažením po grafu přehledu zobrazíte celkovou hodnotu aktiv podle data. Při změně měny se použijí uložené denní kurzy.
 
 Průzkum AI · Pro
-• Sledujte zprávy a vytvářejte analýzy. Použití modelu může být zpoplatněno.
+• Sledujte zprávy a vytvářejte analýzy. Použití modelu může být zpoplatněno. Pro zprávy, souhrnné přehledy a trendy můžete nastavit samostatné plány. Automatické vytváření je ve výchozím stavu vypnuté.
 
 Soukromí a zabezpečení
 • Bez registrace. Při zapnuté systémové Klíčence na iCloudu lze přihlašovací údaje synchronizovat mezi zařízeními se stejným účtem Apple. Neodesílají se na servery vývojáře ani se nezahrnují do exportů JSON. Chraňte aplikaci pomocí Face ID / Touch ID a skryjte částky jedním klepnutím.

@@ -20,7 +20,7 @@ Varat eri valuutoissa
 Näet päivän varojen kokonaisarvon napauttamalla yleiskuvan käyrää tai vetämällä sitä pitkin. Valuutan vaihto käyttää kullekin päivälle tallennettuja kursseja.
 
 Tekoälyhaku · Pro
-• Seuraa uutisia ja luo tutkimusraportteja. Mallin käytöstä voi aiheutua lisäkuluja.
+• Seuraa uutisia ja luo tutkimusraportteja. Mallin käytöstä voi aiheutua lisäkuluja. Ajasta uutis-, kooste- ja trendiraportit erikseen. Automaattinen luonti on oletuksena pois päältä.
 
 Tietosuoja ja turvallisuus
 • Rekisteröitymistä ei tarvita. Kun järjestelmän iCloud-avainnippu on käytössä, tunnistetiedot voivat synkronoitua samaa Apple-tiliä käyttävien laitteiden välillä. Niitä ei lähetetä kehittäjän palvelimille eikä sisällytetä JSON-vienteihin. Lukitse sovellus Face ID / Touch ID -tunnistuksella ja piilota summat yhdellä napautuksella.

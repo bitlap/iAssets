@@ -1,5 +1,5 @@
-• Werk bij vanaf build 135 zonder de app te verwijderen en controleer het model van elke agent. Onderzoek uit build 133 of ouder wordt niet overgenomen.
-• Controleer of nieuws automatisch wordt vernieuwd, bronnen niet dubbel staan en de filters in de rapportgeschiedenis werken. Modelaanroepen kunnen geld kosten.
+• Werk bij vanaf build 136 zonder de app te verwijderen en controleer het model van elke agent. Onderzoek uit build 133 of ouder wordt niet overgenomen.
+• Test het opslaan van agenten zonder model, nieuwsmeldingen en aparte schema’s en meldingen voor de drie rapporttypen. Automatische rapporten staan standaard uit en kunnen kosten met zich meebrengen. Achtergrondtaken kunnen vertraging oplopen.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

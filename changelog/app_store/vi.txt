@@ -20,7 +20,7 @@ Tài sản theo loại tiền
 Chạm hoặc kéo trên biểu đồ tổng quan để xem tổng giá trị tài sản theo ngày. Khi đổi tiền tệ, ứng dụng dùng tỷ giá đã lưu của từng ngày.
 
 Khám phá AI · Pro
-• Theo dõi tin tức và tạo báo cáo nghiên cứu. Có thể phát sinh phí sử dụng mô hình.
+• Theo dõi tin tức và tạo báo cáo nghiên cứu. Có thể phát sinh phí sử dụng mô hình. Đặt lịch riêng cho báo cáo tin tức, tổng hợp và xu hướng. Tính năng tạo tự động mặc định tắt.
 
 Quyền riêng tư và bảo mật
 • Không cần đăng ký. Khi bật Chuỗi khóa iCloud của hệ thống, thông tin xác thực có thể đồng bộ giữa các thiết bị dùng cùng Tài khoản Apple. Thông tin này không được gửi đến máy chủ nhà phát triển hoặc đưa vào tệp JSON xuất ra. Khóa ứng dụng bằng Face ID / Touch ID và ẩn số tiền bằng một lần chạm.

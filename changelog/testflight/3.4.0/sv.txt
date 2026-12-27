@@ -1,5 +1,5 @@
-• Uppdatera från bygge 135 utan att radera appen och kontrollera varje agents modell. Analyser från bygge 133 eller äldre överförs inte.
-• Kontrollera automatisk nyhetsuppdatering, dubbletter bland källor och filter i rapporthistoriken. Modellanrop kan kosta pengar.
+• Uppdatera från bygge 136 utan att radera appen och kontrollera varje agents modell. Analyser från bygge 133 eller äldre överförs inte.
+• Testa att spara agenter utan modell, nyhetsnotiser och separata scheman och notiser för de tre rapporttyperna. Automatiska rapporter är avstängda som standard och kan medföra kostnader. Bakgrundskörning kan fördröjas.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

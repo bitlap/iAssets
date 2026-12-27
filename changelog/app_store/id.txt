@@ -20,7 +20,7 @@ Aset dalam berbagai mata uang
 Ketuk atau geser pada grafik ringkasan untuk melihat nilai total aset per tanggal. Saat mata uang berubah, kurs yang tersimpan untuk tiap hari digunakan.
 
 Jelajah AI · Pro
-• Ikuti berita dan buat laporan riset. Penggunaan model mungkin dikenai biaya tambahan.
+• Ikuti berita dan buat laporan riset. Penggunaan model mungkin dikenai biaya tambahan. Atur jadwal laporan berita, gabungan, dan tren secara terpisah. Pembuatan otomatis dinonaktifkan secara default.
 
 Privasi dan keamanan
 • Tanpa pendaftaran. Jika Rantai Kunci iCloud sistem diaktifkan, kredensial dapat disinkronkan antarperangkat dengan Akun Apple yang sama. Kredensial tidak dikirim ke server pengembang atau disertakan dalam ekspor JSON. Lindungi aplikasi dengan Face ID / Touch ID dan sembunyikan nominal dengan satu ketukan.

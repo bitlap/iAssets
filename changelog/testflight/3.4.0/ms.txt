@@ -1,5 +1,5 @@
-• Kemas kini daripada binaan 135 tanpa memadamkan aplikasi dan semak model setiap ejen. Penyelidikan daripada binaan 133 atau lebih awal tidak diimport.
-• Semak kemas kini berita automatik, sumber berulang dan penapis sejarah laporan. Panggilan model mungkin dikenakan caj.
+• Kemas kini daripada binaan 136 tanpa memadamkan aplikasi dan semak model setiap ejen. Penyelidikan daripada binaan 133 atau lebih awal tidak diimport.
+• Uji penyimpanan ejen tanpa model, makluman berita serta jadual dan pemberitahuan berasingan bagi tiga jenis laporan. Laporan automatik dimatikan secara lalai dan mungkin dikenakan caj. Proses latar belakang boleh tertunda.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

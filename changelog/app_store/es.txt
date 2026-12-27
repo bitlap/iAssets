@@ -20,7 +20,7 @@ Patrimonio en varias divisas
 Toca o desliza el dedo por la gráfica de resumen para ver el valor total de los activos por fecha. Al cambiar de moneda se usan los tipos de cambio guardados ese día.
 
 Explorar con IA · Pro
-• Sigue noticias y genera informes de análisis. El uso del modelo puede tener un coste adicional.
+• Sigue noticias y genera informes de análisis. El uso del modelo puede tener un coste adicional. Programa por separado los informes de noticias, los consolidados y los de tendencias. La generación automática está desactivada por defecto.
 
 Privacidad y seguridad
 • Sin registro. Con el llavero de iCloud del sistema activado, las credenciales pueden sincronizarse entre dispositivos de la misma cuenta de Apple. No se envían a servidores del desarrollador ni se incluyen en las exportaciones JSON. Protege la app con Face ID / Touch ID y oculta los importes con un toque.

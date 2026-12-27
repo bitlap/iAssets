@@ -20,7 +20,7 @@ Majątek w wielu walutach
 Dotknij wykresu podsumowania lub przesuń po nim palcem, aby zobaczyć łączną wartość aktywów według daty. Przy zmianie waluty obowiązują kursy zapisane danego dnia.
 
 Eksploracja AI · Pro
-• Śledź wiadomości i twórz raporty. Korzystanie z modelu może wiązać się z dodatkowymi opłatami.
+• Śledź wiadomości i twórz raporty. Korzystanie z modelu może wiązać się z dodatkowymi opłatami. Ustaw osobne harmonogramy raportów informacyjnych, zbiorczych i dotyczących trendów. Automatyczne generowanie jest domyślnie wyłączone.
 
 Prywatność i bezpieczeństwo
 • Bez rejestracji. Po włączeniu systemowego Pęku kluczy iCloud dane dostępu mogą synchronizować się między urządzeniami tego samego konta Apple. Nie są wysyłane na serwery dewelopera ani umieszczane w eksportach JSON. Chroń aplikację za pomocą Face ID / Touch ID i ukrywaj kwoty jednym stuknięciem.

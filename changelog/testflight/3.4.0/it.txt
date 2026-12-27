@@ -1,5 +1,5 @@
-• Aggiorna dalla build 135 senza eliminare l’app e verifica il modello di ciascun agente. Le ricerche della build 133 o precedenti non vengono importate.
-• Verifica l’aggiornamento automatico delle notizie, le fonti duplicate e i filtri della cronologia dei report. Le richieste al modello possono essere a pagamento.
+• Aggiorna dalla build 136 senza eliminare l’app e verifica il modello di ciascun agente. Le ricerche della build 133 o precedenti non vengono importate.
+• Prova il salvataggio senza modello, gli avvisi sulle notizie e le pianificazioni e notifiche separate per i tre tipi di rapporto. I rapporti automatici sono disattivati di default e possono comportare costi. Le attività in background possono subire ritardi.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

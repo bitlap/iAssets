@@ -19,7 +19,7 @@ Deposits and maturity reminders
 • Track savings and term deposits, estimate interest and group assets by category. See how exchange rates affect your total, set maturity reminders and record balance changes or transfers between accounts in the same currency.
 
 AI Explore · Pro
-• Try the free demo with sample data. With Pro, follow news feeds and use your own AI service to generate reports with sources. Your provider may charge separately. For research only.
+• Try the free demo with sample data. With Pro, follow news feeds and use your own AI service to generate reports with sources. Schedule news, combined and trend reports separately. Automatic reports are off by default. Your provider may charge separately. For research only.
 
 Privacy and sync
 • No sign-up required. Keep records on your device, lock the app with Face ID or Touch ID and hide amounts with a tap.

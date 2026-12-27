@@ -20,7 +20,7 @@ Patrimônio em várias moedas
 Toque ou deslize o dedo no gráfico da visão geral para ver o valor total dos ativos por data. Ao trocar a moeda, são usadas as taxas de câmbio salvas em cada dia.
 
 Explorar com IA · Pro
-• Acompanhe notícias e gere relatórios de pesquisa. O uso do modelo pode ter custo adicional.
+• Acompanhe notícias e gere relatórios de pesquisa. O uso do modelo pode ter custo adicional. Programe separadamente os relatórios de notícias, consolidados e de tendências. A geração automática vem desativada.
 
 Privacidade e segurança
 • Sem cadastro. Com as Chaves do iCloud do sistema ativadas, as credenciais podem ser sincronizadas entre dispositivos da mesma Conta Apple. Elas não são enviadas aos servidores do desenvolvedor nem incluídas nas exportações JSON. Proteja o app com Face ID / Touch ID e oculte os valores com um toque.

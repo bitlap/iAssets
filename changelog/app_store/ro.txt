@@ -20,7 +20,7 @@ Active în mai multe valute
 Atingeți graficul de ansamblu sau glisați pe el pentru a vedea valoarea totală a activelor pe zile. La schimbarea monedei se folosesc cursurile salvate în ziua respectivă.
 
 Explorare AI · Pro
-• Urmărește știrile și generează rapoarte de cercetare. Utilizarea modelului poate costa suplimentar.
+• Urmărește știrile și generează rapoarte de cercetare. Utilizarea modelului poate costa suplimentar. Programează separat rapoartele de știri, de sinteză și de tendințe. Generarea automată este dezactivată implicit.
 
 Confidențialitate și securitate
 • Fără înregistrare. Când Portchei iCloud al sistemului este activat, datele de acces se pot sincroniza între dispozitive cu același Cont Apple. Nu sunt trimise serverelor dezvoltatorului și nu sunt incluse în exporturile JSON. Protejează aplicația cu Face ID / Touch ID și ascunde sumele cu o atingere.

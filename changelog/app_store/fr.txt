@@ -20,7 +20,7 @@ Patrimoine en plusieurs devises
 Touchez la courbe de synthèse ou faites glisser le doigt pour voir la valeur totale des actifs par date. Le changement de devise utilise les taux enregistrés ce jour-là.
 
 Exploration IA · Pro
-• Suivez l’actualité et générez des rapports d’analyse. Le modèle peut entraîner des frais supplémentaires.
+• Suivez l’actualité et générez des rapports d’analyse. Le modèle peut entraîner des frais supplémentaires. Planifiez séparément les rapports d’actualité, de synthèse et de tendances. La génération automatique est désactivée par défaut.
 
 Confidentialité et sécurité
 • Aucune inscription. Lorsque le trousseau iCloud du système est activé, les identifiants peuvent se synchroniser entre appareils utilisant le même compte Apple. Ils ne sont ni envoyés aux serveurs du développeur ni inclus dans les exports JSON. Verrouillez l’app avec Face ID / Touch ID et masquez les montants d’un geste.

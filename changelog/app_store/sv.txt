@@ -20,7 +20,7 @@ Tillgångar i flera valutor
 Tryck eller dra på översiktsdiagrammet för att se tillgångarnas totala värde per datum. Vid valutabyte används de sparade dagskurserna.
 
 Utforska AI · Pro
-• Följ nyheter och skapa analyser. Det kan kosta extra att använda modellen.
+• Följ nyheter och skapa analyser. Det kan kosta extra att använda modellen. Schemalägg nyhetsrapporter, samlade rapporter och trendrapporter separat. Automatisk generering är avstängd som standard.
 
 Integritet och säkerhet
 • Ingen registrering krävs. När systemets iCloud-nyckelring är aktiverad kan inloggningsuppgifter synkas mellan enheter med samma Apple-konto. De skickas inte till utvecklarens servrar och ingår inte i JSON-exporter. Lås appen med Face ID / Touch ID och dölj belopp med ett tryck.

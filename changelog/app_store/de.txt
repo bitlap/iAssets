@@ -20,7 +20,7 @@ Vermögen in mehreren Währungen
 Tippen oder ziehen Sie auf der Kurve, um das Gesamtvermögen an einem bestimmten Tag zu sehen. Beim Währungswechsel gelten die gespeicherten Tageskurse.
 
 KI-Analyse · Pro
-• Nachrichten abonnieren und Analysen erstellen. Für das Modell können zusätzliche Kosten anfallen.
+• Nachrichten abonnieren und Analysen erstellen. Für das Modell können zusätzliche Kosten anfallen. Plane Nachrichten-, Gesamt- und Trendberichte unabhängig voneinander. Die automatische Erstellung ist standardmäßig deaktiviert.
 
 Datenschutz und Sicherheit
 • Keine Registrierung nötig. Ihre Daten werden lokal gespeichert. Bei aktiviertem iCloud-Schlüsselbund des Systems können Zugangsdaten zwischen Geräten desselben Apple Accounts synchronisiert werden. Sie werden weder an Entwicklerserver gesendet noch in JSON-Exporte aufgenommen. Sperren Sie die App mit Face ID / Touch ID und blenden Sie Beträge mit einem Tippen aus.

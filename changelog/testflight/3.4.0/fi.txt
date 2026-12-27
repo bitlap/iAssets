@@ -1,5 +1,5 @@
-• Päivitä koontiversiosta 135 poistamatta sovellusta ja tarkista agenttien mallit. Version 133 tai aiempien versioiden tutkimukset eivät siirry.
-• Tarkista uutisten automaattinen päivitys, päällekkäiset lähteet ja raporttihistorian suodattimet. Mallikutsut voivat olla maksullisia.
+• Päivitä koontiversiosta 136 poistamatta sovellusta ja tarkista agenttien mallit. Version 133 tai aiempien versioiden tutkimukset eivät siirry.
+• Testaa agentin tallennus ilman mallia, uutisilmoitukset sekä kolmen raporttityypin erilliset aikataulut ja ilmoitukset. Automaattiset raportit ovat oletuksena pois päältä ja voivat maksaa. Taustatehtävät voivat viivästyä.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

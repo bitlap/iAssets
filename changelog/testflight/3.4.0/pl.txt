@@ -1,5 +1,5 @@
-• Zaktualizuj aplikację z kompilacji 135 bez jej usuwania i sprawdź modele agentów. Analizy z kompilacji 133 i starszych nie zostaną przeniesione.
-• Sprawdź automatyczne odświeżanie wiadomości, duplikaty źródeł i filtry historii raportów. Wywołania modelu mogą być płatne.
+• Zaktualizuj aplikację z kompilacji 136 bez jej usuwania i sprawdź modele agentów. Analizy z kompilacji 133 i starszych nie zostaną przeniesione.
+• Sprawdź zapis agenta bez modelu, powiadomienia o wiadomościach i osobne harmonogramy i powiadomienia dla trzech typów raportów. Automatyczne raporty są domyślnie wyłączone i mogą być płatne. Zadania w tle mogą się opóźnić.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

@@ -20,7 +20,7 @@ Vermogen in meerdere valuta’s
 Tik of sleep op de overzichtsgrafiek om de totale waarde van je bezittingen per datum te zien. Bij een andere valuta gelden de opgeslagen dagkoersen.
 
 AI-verkenning · Pro
-• Volg nieuws en maak onderzoeksrapporten. Het model kan extra kosten met zich meebrengen.
+• Volg nieuws en maak onderzoeksrapporten. Het model kan extra kosten met zich meebrengen. Plan nieuwsrapporten, gecombineerde rapporten en trendrapporten afzonderlijk. Automatisch genereren staat standaard uit.
 
 Privacy en beveiliging
 • Aanmelden hoeft niet. Je gegevens worden lokaal opgeslagen. Als de iCloud-sleutelhanger van het systeem is ingeschakeld, kunnen inloggegevens synchroniseren tussen apparaten met dezelfde Apple Account. Ze worden niet naar servers van de ontwikkelaar gestuurd en niet in JSON-exports opgenomen. Beveilig de app met Face ID / Touch ID en verberg bedragen met één tik.

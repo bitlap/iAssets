@@ -20,7 +20,7 @@ Patrimonio in più valute
 Tocca il grafico di riepilogo o trascina il dito per vedere il valore totale degli asset per data. Quando cambi valuta si applicano i tassi salvati quel giorno.
 
 Esplora con IA · Pro
-• Segui le notizie e genera rapporti di ricerca. Il modello può comportare costi aggiuntivi.
+• Segui le notizie e genera rapporti di ricerca. Il modello può comportare costi aggiuntivi. Pianifica separatamente i rapporti sulle notizie, di sintesi e sulle tendenze. La generazione automatica è disattivata di default.
 
 Privacy e sicurezza
 • Nessuna registrazione. Con il portachiavi iCloud di sistema attivo, le credenziali possono sincronizzarsi tra dispositivi con lo stesso Apple Account. Non vengono inviate ai server dello sviluppatore né incluse nelle esportazioni JSON. Proteggi l’app con Face ID / Touch ID e nascondi gli importi con un tocco.
