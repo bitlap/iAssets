@@ -184,7 +184,7 @@ const Map<String, String> stringsDa = {
   "researchGlobal": "Delt af alle. Ændring eller fjernelse af en URL sletter dens arkiv for alle tilknyttede analytikere.",
   "researchMacroDesc": "Følg Fed, vækst og inflation i USA.",
   "researchChipDesc": "Følg AI-chips, GPU’er og datacentre.",
-  "feedFrequencyHint": "Nyheder opdateres ved åbning. Vælg et interval, så systemet også planlægger baggrundsopdateringer.",
+  "feedFrequencyHint": "Ved åbning genbruges som standard nyheder hentet inden for 24 timer. Vælg et interval for også at opdatere i baggrunden.",
   "researchOptions": "Automatisering og beskeder",
   "exploreAuto":
       "Nyheder opdateres uden model. Indstil hver rapporttype separat.",

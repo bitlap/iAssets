@@ -182,7 +182,7 @@ const Map<String, String> stringsId = {
   "researchGlobal": "Dipakai bersama. Mengubah atau menghapus URL menghapus arsipnya bagi semua agen terkait.",
   "researchMacroDesc": "Pantau Fed, pertumbuhan dan inflasi AS.",
   "researchChipDesc": "Pantau cip AI, GPU dan pusat data.",
-  "feedFrequencyHint": "Berita diperbarui saat dibuka. Pilih interval agar sistem juga menjadwalkan pembaruan latar belakang.",
+  "feedFrequencyHint": "Saat dibuka, aplikasi secara default menggunakan kembali berita yang diambil dalam 24 jam terakhir. Pilih interval untuk memperbarui juga di latar belakang.",
   "researchOptions": "Otomatisasi dan notifikasi",
   "exploreAuto": "Pembaruan berita tidak memakai model. Atur tiap jenis laporan secara terpisah.",
   "autoFeeds": "Perbarui berita otomatis",

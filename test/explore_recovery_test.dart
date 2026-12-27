@@ -33,10 +33,11 @@ class _GestureDesk extends ResearchDesk {
   Future<void> refresh(
     ResearchAgent a, {
     bool manual = false,
+    bool onOpen = false,
     String? sourceId,
     DateTime? deadline,
   }) async {
-    if (manual) refreshes++;
+    if (manual || onOpen) refreshes++;
   }
 }
 

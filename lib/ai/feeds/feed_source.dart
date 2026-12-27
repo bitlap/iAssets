@@ -7,6 +7,7 @@ import 'package:html/parser.dart' as html;
 
 import 'company_search.dart';
 import 'feed_catalog.dart';
+import 'feed_pacer.dart';
 import 'feed_rights.dart';
 import 'protocols/feed_protocols.dart';
 import '../core/research_agent.dart';
@@ -91,20 +92,26 @@ class FeedSource implements ResearchSource {
     if (!ResearchPlan.accepts(address)) {
       throw ArgumentError('Feed');
     }
-    feedCooldown.check(Uri.parse(address).origin);
-    if (isSearch) {
-      await CompanySearch.waitForSlot();
-      if (stillLinked?.call() == false) throw StateError('Unlinked source');
-    }
-    final timeout = Duration(seconds: isSearch ? 20 : 8);
-    final remaining = deadline?.difference(DateTime.now());
-    if (remaining != null && remaining <= Duration.zero) {
-      throw const HttpException('Refresh expired');
-    }
-    final body = await researchRequest(
-      http.Request('GET', Uri.parse(address)),
-      client: client,
-      timeout: remaining != null && remaining < timeout ? remaining : timeout,
+    final uri = Uri.parse(address);
+    feedCooldown.check(uri.origin);
+    final body = await FeedPacer.shared.run(
+      uri.host,
+      () {
+        final timeout = Duration(seconds: isSearch ? 20 : 8);
+        final remaining = deadline?.difference(DateTime.now());
+        if (remaining != null && remaining <= Duration.zero) {
+          throw const HttpException('Refresh expired');
+        }
+        return researchRequest(
+          http.Request('GET', uri),
+          client: client,
+          timeout: remaining != null && remaining < timeout
+              ? remaining
+              : timeout,
+        );
+      },
+      deadline: deadline,
+      stillLinked: stillLinked,
     );
     return (
       events: parse(body, catalog: await CatalogFeed.contains(address)),

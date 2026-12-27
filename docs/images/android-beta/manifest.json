@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "42863451cdd7269d3c541dd9616ce5657a5e7a61a49eb0d29afef446f1935f1e",
+    "uiSha256": "61b3596f3169f97edb43ee388b52771b46675f04e83d5a8bc0cf4f20b415e445",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "修复 AI 探索预置智能体和模板本地化，不影响三语八个手机及平板展示场景。"
+    "reason": "调整 AI 探索资讯缓存、刷新限速及设置说明，不影响三语八个手机及平板展示场景。"
   }
 }

@@ -187,7 +187,7 @@ const Map<String, String> stringsEs = {
   "researchMacroDesc":
       "Seguir la Fed, el crecimiento y la inflación de EE. UU.",
   "researchChipDesc": "Seguir chips de IA, GPU y centros de datos.",
-  "feedFrequencyHint": "Se actualizan al abrir. Elige un intervalo para que el sistema también programe actualizaciones en segundo plano.",
+  "feedFrequencyHint": "Al abrir, se reutilizan por defecto las noticias obtenidas en las últimas 24 h. El intervalo que elijas también permite actualizar en segundo plano.",
   "researchOptions": "Automatización y avisos",
   "exploreAuto": "La actualización de noticias no usa el modelo. Configura cada tipo de informe por separado.",
   "autoFeeds": "Actualizar noticias automáticamente",

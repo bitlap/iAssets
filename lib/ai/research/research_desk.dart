@@ -43,6 +43,12 @@ class _SubscriptionChanged implements Exception {
   const _SubscriptionChanged();
 }
 
+typedef _FeedBatch = ({
+  List<PublicEvidence> events,
+  Map<String, String> bodies,
+  int fetched,
+});
+
 typedef FeedRefreshProgress = ({int completed, int total, int added});
 
 /// Android workers have a separate engine. iOS reuses the foreground engine.
@@ -87,17 +93,17 @@ class ResearchDesk extends ChangeNotifier {
   }
 
   final _generation = <String, int>{};
-  final _requests =
-      <
-        String,
-        Future<({List<PublicEvidence> events, Map<String, String> bodies})>
-      >{};
+  final _requests = <String, Future<_FeedBatch>>{};
+  // The durable cache is each journal's SQLite checkpoint and evidence.
+  // Keep a small window of public responses for agents sharing a source.
+  final _recent = <String, _FeedBatch>{};
   Future<void>? _ready;
   int _epoch = 0;
   int _revision = 0;
   late final archive = ResearchArchive(ResearchDatabase(directory));
   Future<void> clearMemory(String id) async {
     _generation[id] = (_generation[id] ?? 0) + 1;
+    _recent.clear();
     if (!transient) await archive.clear(id);
     final j = journal(id);
     _resetErrors(id);
@@ -149,76 +155,80 @@ class ResearchDesk extends ChangeNotifier {
     final id = before.id;
     _generation[id] = (_generation[id] ?? 0) + 1;
     _resetErrors(id);
-    if (after == null) {
-      _journals.remove(id);
-    } else {
-      final j = journal(id);
-      final active = {
+    final active = {
+      if (after != null)
         for (final f in after.plan.sources) FeedSource(f.address, f.branch).id,
-      };
-      for (final f in before.plan.sources) {
-        final key = FeedSource(f.address, f.branch).id;
-        if (active.contains(key)) continue;
-        j.events.removeWhere(
-          (id, e) => e.branch == f.branch && (j.origins[id] ?? key) == key,
-        );
-        j.checked.remove(key);
-        j.attempts.remove(key);
-      }
+    };
+    final j = after == null ? _journals.remove(id) : journal(id);
+    for (final f in before.plan.sources) {
+      final key = FeedSource(f.address, f.branch).id;
+      if (active.contains(key)) continue;
+      _recent.remove(key);
+      if (after == null || j == null) continue;
+      j.events.removeWhere(
+        (id, e) => e.branch == f.branch && (j.origins[id] ?? key) == key,
+      );
+      j.checked.remove(key);
+      j.attempts.remove(key);
+    }
+    if (after != null && j != null) {
       j.excerpts.removeWhere((id, _) => !j.events.containsKey(id));
       j.origins.removeWhere((id, _) => !j.events.containsKey(id));
       j.changes.removeWhere((id) => !j.events.containsKey(id));
     }
     if (!transient) {
-      await archive.edited(id, after == null, {
-        if (after != null)
-          for (final f in after.plan.sources)
-            FeedSource(f.address, f.branch).id,
-      });
+      await archive.edited(id, after == null, active);
     }
     notifyListeners();
   }
 
-  Future<({List<PublicEvidence> events, Map<String, String> bodies})> _fetch(
+  Future<_FeedBatch> _fetch(
     FeedSource feed,
     bool Function() stillLinked,
     DateTime? deadline,
   ) async {
     if (fetcher != null) {
-      return (events: await fetcher!(feed), bodies: <String, String>{});
+      return (
+        events: await fetcher!(feed),
+        bodies: <String, String>{},
+        fetched: DateTime.now().millisecondsSinceEpoch,
+      );
     }
     final result = await feed.fetch(
       (topicId: '', cursor: null),
       stillLinked: stillLinked,
       deadline: deadline,
     );
-    return (events: result.events, bodies: feed.excerpts);
+    return (
+      events: result.events,
+      bodies: feed.excerpts,
+      fetched: DateTime.now().millisecondsSinceEpoch,
+    );
   }
 
   Future<void> refresh(
     ResearchAgent a, {
     bool manual = false,
+    bool onOpen = false,
     String? sourceId,
     DateTime? deadline,
   }) async {
     if (transient ||
-        (!manual && (a.plan.paused || a.plan.hours == 0)) ||
+        (!manual && (a.plan.paused || (!onOpen && a.plan.hours == 0))) ||
         !_busy.add(a.id)) {
       return;
     }
+    final foreground = manual || onOpen;
+    final interval = Duration(hours: a.plan.hours == 0 ? 24 : a.plan.hours)
+        .inMilliseconds;
     var completed = 0, added = 0, changedFeeds = 0, changedItems = 0;
     var sendAlert = false;
-    final total = sourceId == null ? a.plan.sources.length : 1;
+    var total = 0;
     void record() =>
         _progress[a.id] = (completed: completed, total: total, added: added);
-    if (manual) {
-      record();
-    } else {
-      _progress.remove(a.id);
-    }
+    _progress.remove(a.id);
     final generation = _generation[a.id], epoch = _epoch;
     bool valid() => generation == _generation[a.id] && epoch == _epoch;
-    notifyListeners();
     try {
       await load();
       if (!valid()) return;
@@ -228,32 +238,52 @@ class ResearchDesk extends ChangeNotifier {
         for (final e in a.plan.sources)
           FeedSource(e.address, e.branch, protocols: protocols),
       ];
+      bool fresh(int? time, int ttl) {
+        if (time == null) return false;
+        final age = DateTime.now().millisecondsSinceEpoch - time;
+        return age >= 0 && age < ttl;
+      }
+
+      feeds.removeWhere(
+        (feed) =>
+            (sourceId != null && sourceId != feed.id) ||
+            (!manual &&
+                (fresh(j.checked[feed.id], interval) ||
+                    fresh(
+                      j.attempts[feed.id],
+                      const Duration(minutes: 10).inMilliseconds,
+                    ))),
+      );
+      total = feeds.length;
+      if (total == 0) return;
+      if (foreground) record();
+      notifyListeners();
       feeds.sort((x, y) {
-        if (manual && x.isSearch != y.isSearch) return x.isSearch ? 1 : -1;
+        if (foreground && x.isSearch != y.isSearch) return x.isSearch ? 1 : -1;
         return (j.attempts[x.id] ?? 0).compareTo(j.attempts[y.id] ?? 0);
       });
       final updates = Stopwatch()..start();
       for (final feed in feeds) {
-        if (sourceId != null && sourceId != feed.id) continue;
         if (!valid() ||
             (deadline != null && DateTime.now().isAfter(deadline))) {
           break;
         }
-        final now = DateTime.now().millisecondsSinceEpoch;
-        if (!manual &&
-            (now - (j.checked[feed.id] ?? 0) <
-                    Duration(hours: a.plan.hours).inMilliseconds ||
-                now - (j.attempts[feed.id] ?? 0) < 600000)) {
-          continue;
-        }
-        j.attempts[feed.id] = now;
+        j.attempts[feed.id] = DateTime.now().millisecondsSinceEpoch;
         try {
-          final items = await _requests.putIfAbsent(
-            feed.id,
-            () => _fetch(feed, valid, deadline).whenComplete(() {
-              _requests.remove(feed.id);
-            }),
-          );
+          final cached = _recent[feed.id];
+          final items =
+              !manual &&
+                  cached != null &&
+                  fresh(cached.fetched, interval) &&
+                  cached.fetched > (j.checked[feed.id] ?? 0)
+              ? cached
+              : await _requests.putIfAbsent(
+                  feed.id,
+                  () => _fetch(feed, valid, deadline).whenComplete(() {
+                    _requests.remove(feed.id);
+                  }),
+                );
+          final now = items.fetched;
           if (!valid()) return;
           final committed = await archive.ingest(
             a,
@@ -262,9 +292,14 @@ class ResearchDesk extends ChangeNotifier {
             items.bodies,
             now,
             j.lastAlert,
-            scheduledFeed: Platform.isAndroid && !manual ? feed : null,
+            scheduledFeed: Platform.isAndroid && !foreground ? feed : null,
           );
           if (!valid()) return;
+          if ((_recent[feed.id]?.fetched ?? 0) < now) {
+            _recent.remove(feed.id);
+            _recent[feed.id] = items;
+            if (_recent.length > 16) _recent.remove(_recent.keys.first);
+          }
           j.merge(
             a,
             feed,
@@ -288,7 +323,7 @@ class ResearchDesk extends ChangeNotifier {
           issues[feed.id] = ResearchFailure.from(error);
         }
         completed++;
-        if (manual) record();
+        if (foreground) record();
         if (completed == 1 || updates.elapsedMilliseconds >= 200) {
           notifyListeners();
           updates.reset();
@@ -313,7 +348,9 @@ class ResearchDesk extends ChangeNotifier {
         }
       }
     } finally {
-      if (manual && (!valid() || completed != total)) _progress.remove(a.id);
+      if (foreground && (!valid() || completed != total)) {
+        _progress.remove(a.id);
+      }
       _busy.remove(a.id);
       notifyListeners();
     }

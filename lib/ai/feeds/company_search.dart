@@ -10,16 +10,6 @@ abstract final class CompanySearch {
     'sort': 'datedesc',
   });
 
-  static final _clock = Stopwatch()..start();
-  static Duration _next = Duration.zero;
-
-  static Future<void> waitForSlot() async {
-    while (_clock.elapsed < _next) {
-      await Future<void>.delayed(_next - _clock.elapsed);
-    }
-    _next = _clock.elapsed + const Duration(seconds: 6);
-  }
-
   // A search provider can link back to a publisher excluded from the
   // directory. Never reintroduce those titles via a search result.
   static const _excluded = {

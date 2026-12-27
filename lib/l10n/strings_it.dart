@@ -186,7 +186,7 @@ const Map<String, String> stringsIt = {
   "researchGlobal": "Feed comuni. Cambiare o rimuovere un URL elimina il suo archivio per i agenti collegati.",
   "researchMacroDesc": "Seguire Fed, crescita e inflazione USA.",
   "researchChipDesc": "Seguire chip IA, GPU e centri dati.",
-  "feedFrequencyHint": "Le notizie si aggiornano all’apertura. Scegli un intervallo per pianificare anche gli aggiornamenti in background.",
+  "feedFrequencyHint": "All’apertura si riutilizzano di norma le notizie scaricate nelle ultime 24 ore. Scegli un intervallo per aggiornare anche in background.",
   "researchOptions": "Automazione e avvisi",
   "exploreAuto": "Le notizie si aggiornano senza modello. Configura ogni tipo di report separatamente.",
   "autoFeeds": "Aggiorna le notizie automaticamente",

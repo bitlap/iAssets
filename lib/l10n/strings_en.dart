@@ -183,7 +183,7 @@ const Map<String, String> stringsEn = {
   "researchGlobal": "Shared by all agents. Changing or removing a URL clears its archive for linked agents.",
   "researchMacroDesc": "Track Federal Reserve policy, US growth and inflation.",
   "researchChipDesc": "Follow AI chips, GPUs and data centers.",
-  "feedFrequencyHint": "News refreshes on open. Choose an interval to also let the system schedule background refreshes.",
+  "feedFrequencyHint": "On open, reuse news fetched in the last 24 hours by default. Choose an interval to use it instead and allow background refresh.",
   "researchOptions": "Automation and alerts",
   "exploreAuto":
       "News refreshes without a model. Set each report type separately.",

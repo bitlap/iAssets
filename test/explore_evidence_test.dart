@@ -174,6 +174,48 @@ void main() {
     expect(t.widget<Switch>(key('remember-feedback')).value, isFalse);
   });
 
+  test(
+    'large refreshes skip cached sources and merge concurrent requests',
+    () async {
+      final requested = <String>[];
+      final desk = _Desk(
+        fetch: (feed) async {
+          requested.add(feed.address);
+          return [];
+        },
+      );
+      ResearchAgent build(String id, int count) => ResearchAgent(
+        id: id,
+        name: id,
+        plan: ResearchPlan(
+          subscriptions: [
+            for (var i = 0; i < count; i++)
+              (
+                address: 'https://example.org/rss/$i',
+                branch: ResearchBranch.company,
+                purpose: id,
+              ),
+          ],
+        ),
+      );
+      final a = build('A', 180);
+      await Future.wait([
+        desk.refresh(a, onOpen: true),
+        desk.refresh(build('B', 180), onOpen: true),
+      ]);
+      expect(requested, hasLength(180));
+      expect(requested.toSet(), hasLength(180));
+      requested.clear();
+      await desk.refresh(a, onOpen: true);
+      expect(requested, isEmpty);
+      await desk.refresh(build('A', 181), onOpen: true);
+      expect(requested, ['https://example.org/rss/180']);
+      expect(desk.refreshProgress('A')?.total, 1);
+      await desk.refresh(a, manual: true);
+      expect(requested, hasLength(181));
+    },
+  );
+
   testWidgets(
     'open refreshes each active agent once, with progress and per-source failures',
     (t) async {
@@ -237,7 +279,7 @@ void main() {
       await t.pumpWidget(const SizedBox.shrink());
       await t.pumpWidget(page());
       await t.pumpAndSettle();
-      expect(requests, 6);
+      expect(requests, 4);
       expect(desk.journal('A').reports, isEmpty);
     },
   );

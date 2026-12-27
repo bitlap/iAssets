@@ -181,7 +181,7 @@ const Map<String, String> stringsRo = {
   "researchGlobal": "Comune tuturor. Modificarea sau eliminarea unui URL șterge arhiva sa pentru agenții asociați.",
   "researchMacroDesc": "Urmărește Fed, creșterea și inflația din SUA.",
   "researchChipDesc": "Urmărește cipurile IA, GPU și centrele de date.",
-  "feedFrequencyHint": "Știrile se actualizează la deschidere. Alege un interval pentru ca sistemul să programeze și actualizări în fundal.",
+  "feedFrequencyHint": "La deschidere se reutilizează implicit știrile preluate în ultimele 24 de ore. Alege un interval pentru actualizări și în fundal.",
   "researchOptions": "Automatizare și alerte",
   "exploreAuto":
       "Actualizarea știrilor nu folosește IA. Configurează separat rapoartele.",

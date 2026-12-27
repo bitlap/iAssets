@@ -185,7 +185,7 @@ const Map<String, String> stringsCs = {
   "researchGlobal": "Sdíleno všemi. Změna nebo odebrání URL vymaže její archiv u propojených agentů.",
   "researchMacroDesc": "Sledovat Fed, růst a inflaci v USA.",
   "researchChipDesc": "Sledovat čipy AI, GPU a datová centra.",
-  "feedFrequencyHint": "Novinky se aktualizují při otevření. Po výběru intervalu systém naplánuje i aktualizace na pozadí.",
+  "feedFrequencyHint": "Při otevření se standardně použijí zprávy stažené za posledních 24 hodin. Výběrem intervalu povolíte i aktualizace na pozadí.",
   "researchOptions": "Automatizace a upozornění",
   "exploreAuto": "Aktualizace zpráv nepoužívá model. Každý typ přehledu má vlastní nastavení.",
   "autoFeeds": "Automatická aktualizace zpráv",

@@ -189,7 +189,7 @@ const Map<String, String> stringsTr = {
   "researchGlobal": "Herkes için ortaktır. URL değişikliği veya silinmesi bağlı ajanlardaki ilgili arşivi temizler.",
   "researchMacroDesc": "Fed, ABD büyümesi ve enflasyonunu izle.",
   "researchChipDesc": "Yapay zekâ çipleri, GPU ve veri merkezlerini izle.",
-  "feedFrequencyHint": "Haberler açılışta yenilenir. Aralık seçerseniz sistem arka planda yenilemeyi de planlar.",
+  "feedFrequencyHint": "Açılışta varsayılan olarak son 24 saatte alınan haberler kullanılır. Arka planda da yenilemek için bir aralık seçin.",
   "researchOptions": "Otomasyon ve bildirimler",
   "exploreAuto":
       "Haber yenileme yapay zekâ kullanmaz. Her raporu ayrı ayarlayın.",

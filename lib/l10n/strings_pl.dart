@@ -185,7 +185,7 @@ const Map<String, String> stringsPl = {
   "researchGlobal": "Wspólne dla wszystkich. Zmiana lub usunięcie adresu URL kasuje jego archiwum u powiązanych agentów.",
   "researchMacroDesc": "Śledź Fed, wzrost i inflację w USA.",
   "researchChipDesc": "Śledź układy AI, GPU i centra danych.",
-  "feedFrequencyHint": "Wiadomości odświeżają się po otwarciu. Po wybraniu odstępu system zaplanuje też odświeżanie w tle.",
+  "feedFrequencyHint": "Domyślnie po otwarciu aplikacja używa wiadomości pobranych w ciągu ostatnich 24 godzin. Wybierz odstęp, aby odświeżać je też w tle.",
   "researchOptions": "Automatyzacja i powiadomienia",
   "exploreAuto":
       "Odświeżanie wiadomości nie używa AI. Ustaw każdy typ raportu osobno.",

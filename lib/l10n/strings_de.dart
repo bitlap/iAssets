@@ -183,7 +183,7 @@ const Map<String, String> stringsDe = {
   "researchGlobal": "Für alle freigegeben. Ändern oder Entfernen der URL löscht das zugehörige Archiv bei allen verknüpften Agenten.",
   "researchMacroDesc": "Fed, US-Wachstum und Inflation verfolgen.",
   "researchChipDesc": "KI-Chips, GPUs und Rechenzentren verfolgen.",
-  "feedFrequencyHint": "Beim Öffnen automatisch. Bei Auswahl eines Intervalls plant das System zusätzlich Hintergrundaktualisierungen.",
+  "feedFrequencyHint": "Beim Öffnen werden standardmäßig Abrufe der letzten 24 Stunden verwendet. Ein gewähltes Intervall gilt auch für Hintergrundaktualisierungen.",
   "researchOptions": "Automatisierung und Hinweise",
   "exploreAuto": "Nachrichten werden ohne Modell aktualisiert. Jede Berichtsart ist separat einstellbar.",
   "autoFeeds": "Nachrichten automatisch aktualisieren",

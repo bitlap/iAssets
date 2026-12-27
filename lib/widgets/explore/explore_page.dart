@@ -262,7 +262,7 @@ class _ExplorePageState extends State<ExplorePage>
       return;
     }
     try {
-      await desk.refresh(current, manual: true);
+      await desk.refresh(current, onOpen: true);
     } catch (error) {
       _visited.remove(current.id);
       if (mounted && _agent.id == current.id) {

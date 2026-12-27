@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:assets/ai/feeds/feed_source.dart';
+import 'package:assets/ai/feeds/feed_pacer.dart';
 import 'package:assets/ai/core/research_agent.dart';
 import 'package:assets/ai/research/research_desk.dart';
 import 'package:assets/ai/models/research_models.dart';
@@ -37,6 +38,121 @@ final event = feed.parse(xml).single;
 
 void main() {
   setUpAll(() => initializeDateFormatting());
+  test(
+    'automatic checks persist per source, while manual checks bypass cache',
+    () async {
+      final dir = await Directory.systemTemp.createTemp('feed-open-');
+      addTearDown(() => dir.delete(recursive: true));
+      var calls = 0;
+      ResearchDesk open() => ResearchDesk(
+        directory: dir,
+        fetcher: (_) async {
+          calls++;
+          return [event];
+        },
+      );
+      final a = agent.copyWith(plan: ResearchPlan(subscriptions: plan.sources));
+      final desk = open();
+      await desk.refresh(a, onOpen: true);
+      await desk.refresh(a, onOpen: true);
+      final b = ResearchAgent(id: 'b', name: 'B', plan: a.plan);
+      await desk.refresh(b, onOpen: true);
+      expect(desk.journal(b.id).visible(b), [event]);
+      expect(calls, 1);
+      final restarted = open();
+      await restarted.refresh(a, onOpen: true);
+      expect(calls, 1);
+      final j = restarted.journal(a.id);
+      expect(j.visible(a), [event]);
+      void age(int hours) {
+        final time = DateTime.now()
+            .subtract(Duration(hours: hours))
+            .millisecondsSinceEpoch;
+        j.attempts[feed.id] = j.checked[feed.id] = time;
+      }
+
+      age(23);
+      await restarted.refresh(a, onOpen: true);
+      expect(calls, 1);
+      await restarted.refresh(agent, onOpen: true);
+      expect(calls, 2);
+      await restarted.refresh(a, manual: true);
+      expect(calls, 3);
+      final next = open();
+      await next.load();
+      final expired = DateTime.now()
+          .subtract(const Duration(hours: 24))
+          .millisecondsSinceEpoch;
+      next.journal(a.id).attempts[feed.id] =
+          next.journal(a.id).checked[feed.id] = expired;
+      await next.refresh(a, onOpen: true);
+      expect(calls, 4);
+    },
+  );
+
+  test(
+    'a failed or empty source does not cause repeated requests on open',
+    () async {
+      final dir = await Directory.systemTemp.createTemp('feed-empty-');
+      addTearDown(() => dir.delete(recursive: true));
+      var calls = 0;
+      final desk = ResearchDesk(
+        directory: dir,
+        fetcher: (_) async {
+          if (++calls == 1) throw TimeoutException('offline');
+          return [];
+        },
+      );
+      await desk.refresh(agent, onOpen: true);
+      await desk.refresh(agent, onOpen: true);
+      expect(calls, 1);
+      expect(desk.journal(agent.id).checked, isEmpty);
+      await desk.refresh(agent, manual: true);
+      await desk.refresh(agent, onOpen: true);
+      expect(calls, 2);
+      expect(desk.failed, isEmpty);
+      expect(desk.journal(agent.id).checked, contains(feed.id));
+    },
+  );
+
+  test(
+    'feed pacing limits concurrency, origin bursts and expired work',
+    () async {
+      final queue = FeedPacer();
+      final timer = Stopwatch()..start();
+      final starts = <String, int>{};
+      final hold = Completer<void>();
+      final second = Completer<void>();
+      Future<void> run(String key) => queue.run(key, () async {
+        starts[key] = timer.elapsedMilliseconds;
+        if (key == 'b') second.complete();
+        await hold.future;
+      });
+      final a = run('a'), b = run('b');
+      await second.future;
+      final c = run('c');
+      expect(starts.keys, ['a', 'b']);
+      expect(starts['b']! - starts['a']!, greaterThanOrEqualTo(340));
+      hold.complete();
+      await Future.wait([a, b, c]);
+      expect(starts['c']! - starts['b']!, greaterThanOrEqualTo(340));
+      await expectLater(
+        queue.run(
+          'c',
+          () async => fail('past deadline'),
+          deadline: DateTime.now().add(const Duration(milliseconds: 20)),
+        ),
+        throwsA(isA<HttpException>()),
+      );
+      await queue.run('c', () async {
+        expect(
+          timer.elapsedMilliseconds - starts['c']!,
+          greaterThanOrEqualTo(1490),
+        );
+      });
+    },
+  );
+
   test('RSS and Atom preserve link, timezone, type and stable identifiers', () {
     expect(event.fact, 'Chip supply & demand');
     for (final date in [

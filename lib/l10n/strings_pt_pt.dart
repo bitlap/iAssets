@@ -181,7 +181,7 @@ const Map<String, String> stringsPtPt = {
   "researchGlobal": "Uso partilhado. Alterar ou remover um URL apaga o respetivo histórico para os agentes associados.",
   "researchMacroDesc": "Acompanhar a Fed, o crescimento e a inflação dos EUA.",
   "researchChipDesc": "Acompanhar chips de IA, GPU e centros de dados.",
-  "feedFrequencyHint": "As notícias são atualizadas ao abrir. Escolha um intervalo para o sistema agendar também atualizações em segundo plano.",
+  "feedFrequencyHint": "Ao abrir, a app reutiliza por predefinição as notícias obtidas nas últimas 24 h. Escolha um intervalo para atualizar também em segundo plano.",
   "researchOptions": "Automatização e avisos",
   "exploreAuto":
       "Atualizar notícias não usa IA. Configure cada relatório separadamente.",

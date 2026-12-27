@@ -310,7 +310,7 @@ class _NewsState extends State<_News>
       final current = agent;
       _begin(started, 'dataRefreshing');
       try {
-        await desk.refresh(current, manual: true);
+        await desk.refresh(current, onOpen: true);
       } catch (error) {
         if (mounted && !cancelled) CenterToast.error(context, _problem(error));
         return;

@@ -178,7 +178,7 @@ const Map<String, String> stringsJa = {
   "researchGlobal": "全員で共有します。URL を変更または削除すると、関連する調査の保存記事が消去されます。",
   "researchMacroDesc": "米金融政策、成長率、インフレを追跡。",
   "researchChipDesc": "AI 半導体、GPU、データセンターを追跡。",
-  "feedFrequencyHint": "開くと自動更新します。間隔を選ぶと、システムがバックグラウンド更新も行います。",
+  "feedFrequencyHint": "開いたときは標準で過去24時間に取得したニュースを使用します。間隔を選ぶと、その間隔で更新し、バックグラウンド更新も設定します。",
   "researchOptions": "自動化と通知",
   "exploreAuto": "ニュースの更新にモデルは使いません。レポートの種類ごとに設定できます。",
   "autoFeeds": "ニュースの自動更新",
