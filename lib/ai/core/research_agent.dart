@@ -77,6 +77,18 @@ enum PromptKind {
 
 typedef ReportPrompts = ({String role, String task});
 
+enum AgentPreset {
+  macro('preset.us-macro', 'exploreUSMacro', 'researchMacroDesc'),
+  company('preset.company', 'exploreCompany', 'researchCompanyDesc'),
+  chips('preset.ai-chips', 'exploreAIChips', 'researchChipDesc');
+
+  const AgentPreset(this.id, this.nameKey, this.descriptionKey);
+  final String id, nameKey, descriptionKey;
+
+  static AgentPreset? byId(String id) =>
+      values.where((preset) => preset.id == id).firstOrNull;
+}
+
 /// Keep only overrides so restored defaults continue to follow the app language.
 class AgentPrompts {
   const AgentPrompts({this.template = '', this.overrides = const {}});
@@ -84,15 +96,10 @@ class AgentPrompts {
   final Map<PromptKind, String> overrides;
 
   String preset(PromptKind kind) {
-    final task = switch (template) {
-      'preset.us-macro' => 'researchMacroDesc',
-      'preset.company' => 'researchCompanyDesc',
-      'preset.ai-chips' => 'researchChipDesc',
-      _ => '',
-    };
+    final task = AgentPreset.byId(template)?.descriptionKey;
     return [
       L10n.t(kind.preset),
-      if (kind == PromptKind.role && task.isNotEmpty) L10n.t(task),
+      if (kind == PromptKind.role && task != null) L10n.t(task),
     ].join(' ');
   }
 
@@ -138,13 +145,16 @@ class ResearchAgent {
   ResearchAgent({
     required this.name,
     required this.id,
+    String? language,
     this.plan = const ResearchPlan(),
     AgentPrompts? prompts,
     this.profile = const ModelProfile(),
     this.webResearch = false,
     this.reading = ResearchLimits.reading,
     List<ResearchNote> notes = const [],
-  }) : prompts =
+  }) : language =
+           language ?? (AgentPreset.byId(id) == null ? L10n.currentLang : ''),
+       prompts =
            prompts ??
            AgentPrompts(template: id.startsWith("preset.") ? id : ""),
        notes = List.unmodifiable(notes) {
@@ -160,6 +170,9 @@ class ResearchAgent {
   }
 
   final String id, name;
+
+  /// App language of custom text. Empty for defaults and untagged older rows.
+  final String language;
   final ResearchPlan plan;
   final AgentPrompts prompts;
   final ModelProfile profile;
@@ -168,6 +181,7 @@ class ResearchAgent {
   final List<ResearchNote> notes;
   ResearchAgent copyWith({
     String? name,
+    String? language,
     ResearchPlan? plan,
     AgentPrompts? prompts,
     ModelProfile? profile,
@@ -177,6 +191,7 @@ class ResearchAgent {
   }) => ResearchAgent(
     id: id,
     name: name ?? this.name,
+    language: language ?? this.language,
     plan: plan ?? this.plan,
     prompts: prompts ?? this.prompts,
     profile: profile ?? this.profile,
@@ -193,6 +208,7 @@ class ResearchAgent {
   Json toJson() => {
     'id': id,
     'name': name,
+    if (language.isNotEmpty) 'language': language,
     'plan': plan.toJson(),
     'prompts': prompts.toJson(),
     'profile': profile.toJson(),
@@ -204,6 +220,7 @@ class ResearchAgent {
   factory ResearchAgent.fromJson(Json j) => ResearchAgent(
     id: j['id'],
     name: j['name'],
+    language: j['language'] ?? '',
     plan: ResearchPlan.fromJson(j['plan']),
     prompts: j['prompts'] is Json ? AgentPrompts.fromJson(j['prompts']) : null,
     profile: ModelProfile.fromJson(j['profile']),

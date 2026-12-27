@@ -82,6 +82,53 @@ void main() {
   final base = ResearchAgent(id: 'one', name: 'First');
   const runtime = ResearchRuntime();
 
+  testWidgets(
+    'changing app language updates the open editor and template choices',
+    (tester) async {
+      L10n.applyLanguage('zh');
+      final store = MemoryResearchStore();
+      await store.save([
+        ...researchPresets(L10n.t),
+        ResearchAgent(id: 'cn', name: '中文跟踪'),
+      ]);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          home: ExplorePage(store: store),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final settings = find.byKey(const ValueKey('agent-settings'));
+      await tester.scrollUntilVisible(
+        settings,
+        220,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(settings);
+      await tester.pumpAndSettle();
+      L10n.applyLanguage('en');
+      await tester.pumpAndSettle();
+      expect(find.text('US Market Macro'), findsOneWidget);
+      expect(find.text(L10n.t('researchMacroDesc')), findsOneWidget);
+      expect(find.text('美股宏观'), findsNothing);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('new-researcher')));
+      await tester.pumpAndSettle();
+      expect(find.text('US Market Macro'), findsOneWidget);
+      expect(find.text('中文跟踪'), findsNothing);
+      await tester.tap(find.text('US Market Macro'));
+      await tester.pumpAndSettle();
+      expect(find.text('US Market Macro 2'), findsOneWidget);
+      L10n.applyLanguage('zh');
+      await tester.pumpAndSettle();
+      expect(find.text('美股宏观 2'), findsOneWidget);
+      expect(find.text('中文跟踪'), findsOneWidget);
+      expect(find.text('US Market Macro'), findsNothing);
+    },
+  );
+
   test('researcher has no portfolio scope', () {
     expect(base.toJson().containsKey('scopes'), isFalse);
   });

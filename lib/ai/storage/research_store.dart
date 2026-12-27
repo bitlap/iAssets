@@ -122,33 +122,35 @@ class SqliteResearchStore implements ResearchStore {
 
   @override
   Future<List<ResearchAgent>> load({List<ResearchAgent> presets = const []}) =>
-      _db.run((db) {
-        if (db.select('SELECT 1 FROM settings WHERE key=?', [
-          'initialized',
-        ]).isEmpty) {
-          return [...presets];
-        }
-        return [
-          for (final r in db.select(
-            'SELECT * FROM researchers ORDER BY ordinal',
-          ))
-            _restore(
-              jsonDecode(r['preferences']),
-              db.select(
-                'SELECT id,code,name,alias FROM agent_stocks WHERE agent=? ORDER BY ordinal',
-                [r['agent']],
-              ),
-              db.select(
-                'SELECT branch,address,purpose FROM feeds WHERE agent=? ORDER BY ordinal',
-                [r['agent']],
-              ),
-              db.select(
-                'SELECT content,created,note_id,revision,origin,remember FROM notes WHERE agent=? ORDER BY ordinal',
-                [r['agent']],
-              ),
-            ),
-        ];
-      });
+      _db
+          .run((db) {
+            if (db.select('SELECT 1 FROM settings WHERE key=?', [
+              'initialized',
+            ]).isEmpty) {
+              return [...presets];
+            }
+            return [
+              for (final r in db.select(
+                'SELECT * FROM researchers ORDER BY ordinal',
+              ))
+                _restore(
+                  jsonDecode(r['preferences']),
+                  db.select(
+                    'SELECT id,code,name,alias FROM agent_stocks WHERE agent=? ORDER BY ordinal',
+                    [r['agent']],
+                  ),
+                  db.select(
+                    'SELECT branch,address,purpose FROM feeds WHERE agent=? ORDER BY ordinal',
+                    [r['agent']],
+                  ),
+                  db.select(
+                    'SELECT content,created,note_id,revision,origin,remember FROM notes WHERE agent=? ORDER BY ordinal',
+                    [r['agent']],
+                  ),
+                ),
+            ];
+          })
+          .then(localizedAgents);
 
   static ResearchAgent _restore(
     Json data,
@@ -275,7 +277,7 @@ class MemoryResearchStore implements ResearchStore {
   @override
   Future<List<ResearchAgent>> load({
     List<ResearchAgent> presets = const [],
-  }) async => _agents ?? presets;
+  }) async => localizedAgents(_agents ?? presets);
   @override
   Future<void> save(
     List<ResearchAgent> agents, {

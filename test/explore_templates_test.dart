@@ -14,6 +14,89 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final presets = researchPresets(L10n.t);
+  test(
+    'saved presets follow every app language without changing settings',
+    () async {
+      addTearDown(() => L10n.applyLanguage('zh'));
+      L10n.applyLanguage('zh');
+      final dir = await Directory.systemTemp.createTemp('agent-locale-');
+      addTearDown(() => dir.delete(recursive: true));
+      final store = SqliteResearchStore(directory: dir);
+      final saved = researchPresets(L10n.t, alerts: true);
+      saved[0] = saved.first.copyWith(
+        profile: const ModelProfile(
+          service: ModelService.openAI,
+          model: 'gpt-test',
+        ),
+        notes: [ResearchNote('笔记', DateTime.utc(2026))],
+      );
+      await store.save(saved);
+      for (final lang in [...L10n.languages.keys, 'zh']) {
+        L10n.applyLanguage(lang);
+        final agents = await store.load();
+        final expected = researchPresets(L10n.t);
+        expect(
+          agents.map((a) => a.name),
+          expected.map((a) => a.name),
+          reason: lang,
+        );
+        expect(
+          agents.map((a) => a.plan.description),
+          expected.map((a) => a.plan.description),
+          reason: lang,
+        );
+        expect(agents.first.notes.single.text, '笔记');
+        expect(agents.first.plan.alerts, isTrue);
+        final templates = researchTemplates(agents, L10n.t);
+        expect(templates.map((a) => a.name), expected.map((a) => a.name));
+        expect(templates.first.profile.model, 'gpt-test');
+        expect(templates.first.notes, isEmpty);
+      }
+    },
+  );
+
+  test(
+    'custom text is preserved and only offered in its own language',
+    () async {
+      addTearDown(() => L10n.applyLanguage('zh'));
+      L10n.applyLanguage('zh');
+      final store = MemoryResearchStore();
+      final agents = researchPresets(L10n.t);
+      agents[0] = agents.first.copyWith(language: 'zh', name: '我的研究');
+      agents[1] = agents[1].copyWith(
+        language: 'zh',
+        plan: agents[1].plan.copyWith(description: '我的说明'),
+      );
+      agents.add(ResearchAgent(id: 'custom', name: '芯片跟踪'));
+      agents.add(ResearchAgent(id: 'legacy', language: '', name: '美股宏观 2'));
+      L10n.applyLanguage('en');
+      agents.add(ResearchAgent(id: 'english', name: 'My equities'));
+      await store.save(
+        agents.map((a) => ResearchAgent.fromJson(a.toJson())).toList(),
+      );
+      final loaded = await store.load();
+      expect(loaded[0].name, '我的研究');
+      expect(loaded[0].plan.description, L10n.t('researchMacroDesc'));
+      expect(loaded[1].name, L10n.t('exploreCompany'));
+      expect(loaded[1].plan.description, '我的说明');
+      expect(
+        researchTemplates(loaded, L10n.t).map((a) => a.name),
+        unorderedEquals([
+          'My equities',
+          ...researchPresets(L10n.t).map((a) => a.name),
+        ]),
+      );
+      L10n.applyLanguage('zh');
+      expect(researchTemplates(loaded, L10n.t).map((a) => a.name), [
+        '我的研究',
+        '公司分析',
+        'AI 半导体',
+        '芯片跟踪',
+        '美股宏观 2',
+      ]);
+    },
+  );
+
   test('templates have independent stock contexts', () {
     expect(presets.every((p) => p.plan.description.isNotEmpty), isTrue);
     expect(presets.first.plan.stocks, isEmpty);

@@ -1,3 +1,4 @@
+import '../../l10n/l10n.dart';
 import 'research_agent.dart';
 import 'research_plan.dart';
 
@@ -8,11 +9,11 @@ List<ResearchAgent> researchPresets(
 }) => [
   ResearchAgent(
     webResearch: true,
-    id: 'preset.us-macro',
-    name: translate('exploreUSMacro'),
+    id: AgentPreset.macro.id,
+    name: translate(AgentPreset.macro.nameKey),
     plan: ResearchPlan(
       alerts: alerts,
-      description: translate('researchMacroDesc'),
+      description: translate(AgentPreset.macro.descriptionKey),
       subscriptions: [
         (
           branch: ResearchBranch.central,
@@ -29,11 +30,11 @@ List<ResearchAgent> researchPresets(
   ),
   ResearchAgent(
     webResearch: true,
-    id: 'preset.company',
-    name: translate('exploreCompany'),
+    id: AgentPreset.company.id,
+    name: translate(AgentPreset.company.nameKey),
     plan: ResearchPlan(
       alerts: alerts,
-      description: translate('researchCompanyDesc'),
+      description: translate(AgentPreset.company.descriptionKey),
       stocks: const [
         ResearchStock('105.AAPL', 'AAPL', 'Apple'),
         ResearchStock('105.MSFT', 'MSFT', 'Microsoft'),
@@ -60,11 +61,11 @@ List<ResearchAgent> researchPresets(
   ),
   ResearchAgent(
     webResearch: true,
-    id: 'preset.ai-chips',
-    name: translate('exploreAIChips'),
+    id: AgentPreset.chips.id,
+    name: translate(AgentPreset.chips.nameKey),
     plan: ResearchPlan(
       alerts: alerts,
-      description: translate('researchChipDesc'),
+      description: translate(AgentPreset.chips.descriptionKey),
       stocks: const [
         ResearchStock('105.AMD', 'AMD', 'Advanced Micro Devices'),
         ResearchStock('105.NVDA', 'NVDA', 'NVIDIA'),
@@ -127,17 +128,70 @@ List<ResearchAgent> rebindSources(
   ];
 }
 
-/// Saved settings take precedence over a same-named starter template.
+// Older rows contain rendered text. Match each field independently so editing
+// the description does not freeze the name (or vice versa).
+bool _defaultText(String key, String text) =>
+    L10n.translations.values.any((strings) => strings[key] == text);
+
+ResearchAgent _localized(ResearchAgent agent, String Function(String) t) {
+  final preset = AgentPreset.byId(agent.id);
+  if (preset == null) return agent;
+  final name = _defaultText(preset.nameKey, agent.name)
+      ? t(preset.nameKey)
+      : agent.name;
+  final plan = agent.plan;
+  final description = _defaultText(preset.descriptionKey, plan.description)
+      ? t(preset.descriptionKey)
+      : plan.description;
+  if (name == agent.name && description == plan.description) return agent;
+  return agent.copyWith(
+    name: name,
+    plan: plan.copyWith(description: description),
+  );
+}
+
+List<ResearchAgent> localizedAgents(List<ResearchAgent> agents) => [
+  for (final agent in agents) _localized(agent, L10n.t),
+];
+
+bool _matchesLanguage(ResearchAgent agent) {
+  final preset = AgentPreset.byId(agent.id);
+  if (preset != null &&
+      _defaultText(preset.nameKey, agent.name) &&
+      _defaultText(preset.descriptionKey, agent.plan.description)) {
+    return true;
+  }
+  if (agent.language.isNotEmpty) return agent.language == L10n.currentLang;
+
+  // Untagged copies may still have a generated name such as “US Macro 2”.
+  // Do not guess a language from arbitrary user text.
+  final base = agent.name.replaceFirst(RegExp(r' [0-9]+$'), '');
+  final strings = L10n.translations[L10n.currentLang]!;
+  return AgentPreset.values.any(
+    (p) =>
+        strings[p.nameKey] == base &&
+        (agent.plan.description.isEmpty ||
+            strings[p.descriptionKey] == agent.plan.description),
+  );
+}
+
+/// Prefer saved settings over a duplicate built-in template.
 List<ResearchAgent> researchTemplates(
   List<ResearchAgent> agents,
   String Function(String) translate,
 ) {
-  final names = agents.map((a) => a.name.toLowerCase()).toSet();
+  final saved = [
+    for (final agent in agents)
+      if (_matchesLanguage(agent)) _localized(agent, translate),
+  ];
+  final ids = saved.map((a) => a.id).toSet();
+  final names = saved.map((a) => a.name.toLowerCase()).toSet();
   return [
-    for (final a in agents)
+    for (final a in saved)
       ResearchAgent(
         id: 'saved.${a.id}',
         name: a.name,
+        language: a.language,
         profile: a.profile,
         plan: a.plan,
         prompts: a.prompts,
@@ -145,6 +199,8 @@ List<ResearchAgent> researchTemplates(
         webResearch: a.webResearch,
       ),
     for (final preset in researchPresets(translate))
-      if (!names.contains(preset.name.toLowerCase())) preset,
+      if (!ids.contains(preset.id) &&
+          !names.contains(preset.name.toLowerCase()))
+        preset,
   ];
 }

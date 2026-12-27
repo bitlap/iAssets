@@ -22,15 +22,19 @@ class ResearchPlan {
   final List<FeedSpec> sources;
   final String description;
   final List<ResearchStock> stocks;
-  ResearchPlan withSources(List<FeedSpec> selected) => ResearchPlan(
-    subscriptions: List.unmodifiable(selected),
-    description: description,
-    stocks: stocks,
-    hours: hours,
-    reports: reports,
-    alerts: alerts,
-    paused: paused,
-  );
+  ResearchPlan withSources(List<FeedSpec> selected) =>
+      copyWith(sources: List.unmodifiable(selected));
+
+  ResearchPlan copyWith({List<FeedSpec>? sources, String? description}) =>
+      ResearchPlan(
+        subscriptions: sources ?? this.sources,
+        description: description ?? this.description,
+        stocks: stocks,
+        hours: hours,
+        reports: reports,
+        alerts: alerts,
+        paused: paused,
+      );
 
   final int hours;
   final Map<ReportKind, ReportSchedule> reports;

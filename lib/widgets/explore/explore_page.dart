@@ -282,7 +282,18 @@ class _ExplorePageState extends State<ExplorePage>
   @override
   void initState() {
     super.initState();
+    L10n.notifier.addListener(_languageChanged);
     _load();
+  }
+
+  void _languageChanged() {
+    if (_agents != null) setState(() => _agents = localizedAgents(_agents!));
+  }
+
+  @override
+  void dispose() {
+    L10n.notifier.removeListener(_languageChanged);
+    super.dispose();
   }
 
   Future<void> _load() async {
@@ -300,7 +311,11 @@ class _ExplorePageState extends State<ExplorePage>
       };
       library = await widget.store.loadLibrary(loaded);
       if (mounted) {
-        setState(() => _agents = loaded.isEmpty ? [_defaultAgent] : loaded);
+        setState(
+          () => _agents = loaded.isEmpty
+              ? [_defaultAgent]
+              : localizedAgents(loaded),
+        );
         unawaited(_refreshOnOpen(_agent));
       }
     } catch (_) {
@@ -497,7 +512,7 @@ class _ExplorePageState extends State<ExplorePage>
       }
       if (mounted) {
         setState(() {
-          _agents = next.isEmpty ? [_defaultAgent] : next;
+          _agents = next.isEmpty ? [_defaultAgent] : localizedAgents(next);
           if (section != _Section.model) {
             _index = updated == null
                 ? position.clamp(0, _agents!.length - 1)
@@ -509,31 +524,38 @@ class _ExplorePageState extends State<ExplorePage>
 
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => _Editor(
-          initialPlan: initialPlan,
-          section: section,
-          demo: desk.transient,
-          protocols: desk.protocols,
-          calls: section == _Section.model && !desk.transient
-              ? ModelCalls(desk.archive.db, agent.id)
-              : null,
-          original: agent,
-          templates: section == _Section.create
-              ? researchTemplates(original, L10n.t)
-              : const [],
-          chooseModel: _openModels,
-          ready: _ready,
-          initialModel: initial,
-          replacing: replacing,
-          library: library,
-          isHeld: widget.isHeld,
-          note: note,
-          report: report,
-          names: original
-              .where((a) => section == _Section.create || a.id != agent.id)
-              .map((a) => a.name.toLowerCase())
-              .toSet(),
-          save: save,
+        builder: (_) => ValueListenableBuilder(
+          valueListenable: L10n.notifier,
+          builder: (_, _, _) {
+            final localized = localizedAgents(original);
+            final current = localized[position];
+            return _Editor(
+              initialPlan: creating ? initialPlan : current.plan,
+              section: section,
+              demo: desk.transient,
+              protocols: desk.protocols,
+              calls: section == _Section.model && !desk.transient
+                  ? ModelCalls(desk.archive.db, agent.id)
+                  : null,
+              original: current,
+              templates: section == _Section.create
+                  ? researchTemplates(localized, L10n.t)
+                  : const [],
+              chooseModel: _openModels,
+              ready: _ready,
+              initialModel: initial,
+              replacing: replacing,
+              library: library,
+              isHeld: widget.isHeld,
+              note: note,
+              report: report,
+              names: localized
+                  .where((a) => section == _Section.create || a.id != agent.id)
+                  .map((a) => a.name.toLowerCase())
+                  .toSet(),
+              save: save,
+            );
+          },
         ),
       ),
     );

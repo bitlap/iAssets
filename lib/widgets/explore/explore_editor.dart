@@ -52,7 +52,32 @@ class _Editor extends StatefulWidget {
 }
 
 class _EditorState extends State<_Editor> {
-  late final agent = widget.original;
+  ResearchAgent get agent => widget.original;
+
+  @override
+  void didUpdateWidget(_Editor oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (section == _Section.agent) {
+      if (name == oldWidget.original.name) name = agent.name;
+      if (description == oldWidget.original.plan.description) {
+        description = agent.plan.description;
+      }
+    } else if (section == _Section.create && template != null) {
+      final previous = template!;
+      final next = widget.templates
+          .where((a) => a.id == previous.id)
+          .firstOrNull;
+      template = next;
+      if (next == null) return;
+      if (name == _availableName(previous.name, oldWidget.names)) {
+        name = _availableName(next.name, widget.names);
+      }
+      if (description == previous.plan.description) {
+        description = next.plan.description;
+      }
+    }
+  }
+
   late final section = widget.section;
   late final seed = widget.initialModel ?? agent.profile;
   late ModelProfile selectedModel = section == _Section.create
@@ -93,13 +118,17 @@ class _EditorState extends State<_Editor> {
     selectedFeeds
       ..clear()
       ..addAll(next.sources);
-    final base = template?.name ?? '';
-    name = base;
-    for (var i = 2; widget.names.contains(name.toLowerCase()); i++) {
-      final suffix = ' $i';
-      name = base.characters.take(48 - suffix.length).toString() + suffix;
-    }
+    name = _availableName(template?.name ?? '', widget.names);
   });
+
+  String _availableName(String base, Set<String> names) {
+    var candidate = base;
+    for (var i = 2; names.contains(candidate.toLowerCase()); i++) {
+      final suffix = ' $i';
+      candidate = base.characters.take(48 - suffix.length).toString() + suffix;
+    }
+    return candidate;
+  }
 
   late ModelService service = seed.service;
   late String name = section == _Section.create ? '' : agent.name;
@@ -331,6 +360,10 @@ class _EditorState extends State<_Editor> {
             ? null
             : agent.copyWith(
                 name: name,
+                language:
+                    name != agent.name || description != agent.plan.description
+                    ? L10n.currentLang
+                    : agent.language,
                 profile: selectedModel,
                 webResearch: webResearch,
                 reading: reading,
