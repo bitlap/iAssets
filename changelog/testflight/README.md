@@ -2,6 +2,8 @@
 
 用 `python3 scripts/testflight_description.py` 生成 32 个地区的共享测试介绍。开头使用当地推广文本，正文沿用产品功能、使用限制和隐私链接，去掉商店购买方案。共享介绍会影响旧构建，更新前须核对影响范围。各构建的 What to Test 仍单独生成。
 
+[3.4.0（135）](../../docs/release-checks/3.4.0-135-testflight.md) 仅供内测。核对从 134 覆盖更新后的模型关联、iPad 股票右栏及报告生成进度和取消操作。
+
 [3.4.0（134）](../../docs/release-checks/3.4.0-134-testflight.md) 仅供内测。旧 AI 探索记录不自动导入，需重新配置模型、资讯源和智能体。资产数据不受影响。核对[历史报告、提示词、评价和引文](../../docs/ai-explore/review.md#本机数据验收)。
 
 [3.4.0（133）](../../docs/release-checks/3.4.0-133-testflight.md) 仅供内测。核对资讯源关联、快讯和报告筛选、模型用量及深度研究。
