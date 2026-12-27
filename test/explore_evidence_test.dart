@@ -448,6 +448,20 @@ void main() {
         isTrue,
       );
       if (entry == 'research-memory') {
+        final clear = find.byTooltip(L10n.t('memoryClear'));
+        expect(
+          find.descendant(of: find.byType(AppBar), matching: clear),
+          findsOneWidget,
+        );
+        expect(find.text(L10n.t('memoryClear')), findsNothing);
+        await t.tap(clear);
+        await t.pumpAndSettle();
+        expect(find.text(L10n.t('memoryClearHint')), findsOneWidget);
+        await t.tapAt(const Offset(8, 8));
+        await t.pumpAndSettle();
+        expect(find.text(L10n.t('memoryClearHint')), findsNothing);
+        expect(journal.events, contains('story'));
+
         void checkMetric(String key, TextAlign alignment) {
           final column = find
               .ancestor(

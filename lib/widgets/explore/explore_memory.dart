@@ -54,7 +54,11 @@ class _MemoryPageState extends State<_MemoryPage>
   }
 
   void _deskChanged() {
-    if (!desk.busy(agent.id)) _refresh();
+    if (desk.busy(agent.id)) {
+      setState(() {}); // Disable the toolbar action while a refresh is running.
+    } else {
+      _refresh();
+    }
   }
 
   void _refresh() {
@@ -82,7 +86,11 @@ class _MemoryPageState extends State<_MemoryPage>
     }
   }
 
+  bool _clearing = false;
+  bool get _canClear => !_clearing && !generating && !desk.busy(agent.id);
+
   Future<void> _clear() async {
+    if (!_canClear) return;
     if (!await ConfirmDeleteDialog.show(
       context,
       title: L10n.t('memoryClear'),
@@ -90,11 +98,15 @@ class _MemoryPageState extends State<_MemoryPage>
     )) {
       return;
     }
+    if (!mounted || !_canClear) return;
+    setState(() => _clearing = true);
     try {
       await desk.clearMemory(agent.id);
       if (mounted) _filter('');
     } catch (_) {
       if (mounted) CenterToast.error(context, L10n.t('operationStorageError'));
+    } finally {
+      if (mounted) setState(() => _clearing = false);
     }
   }
 
@@ -319,11 +331,6 @@ class _MemoryPageState extends State<_MemoryPage>
             },
             child: Text(L10n.t('profitExpand')),
           ),
-        _gap,
-        _deleteAction(
-          L10n.t('memoryClear'),
-          desk.busy(agent.id) ? null : _clear,
-        ),
       ],
     );
   }
@@ -404,5 +411,14 @@ class _MemoryPageState extends State<_MemoryPage>
         ),
       ],
     ),
+    actions: [
+      IconButton(
+        key: const ValueKey('clear-research-memory'),
+        tooltip: L10n.t('memoryClear'),
+        icon: const Icon(Icons.delete_outline),
+        color: AppColors.danger,
+        onPressed: _canClear ? _clear : null,
+      ),
+    ],
   );
 }

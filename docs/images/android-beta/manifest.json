@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "b3dd4afe298d2bab450d3feeef1845c87b7fc209fee4460726f544b34aa7fcb2",
+    "uiSha256": "75a24a45197a5e94e4d2e3ec5e486b4e5b8f187e5c1083c24159c95ed726d2d2",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "仅调整 AI 探索报告校验及失败提示，未改变官网展示场景。"
+    "reason": "仅将长期研究记忆清除操作移到右上角，官网展示场景不涉及该页面。"
   }
 }
