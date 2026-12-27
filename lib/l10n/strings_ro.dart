@@ -910,7 +910,7 @@ const Map<String, String> stringsRo = {
   "proLegacy": "Multumesc! Contul dvs. existent are Pro pe viață.",
   "proLifetimeActive": "Pro pe viață deblocat",
   "proSubscriptionActive": "Abonament Pro activ",
-  "proFeatures": "Pro: Active nelimitate (Acțiuni / Active) · Conturi cripto · Import și export · Acțiune personalizată · Prognoza activelor",
+  "proFeatures": "Pro: Active nelimitate (Acțiuni / Active) · Conturi cripto · Import și export · Acțiune personalizată · Prognoza activelor · Explorare AI",
   "proFreeLimits": "Gratuit: până la 3 carduri de poziții în acțiuni în toate conturile, 3 categorii cu active și 3 înregistrări pe categorie. Datele existente se păstrează la expirarea abonamentului.",
   "proMonthly": "Lunar · se reînnoiește automat în fiecare lună",
   "proYearly": "Anual · se reînnoiește automat în fiecare an",
@@ -955,6 +955,7 @@ const Map<String, String> stringsRo = {
   "proReasonCrypto":
       "Cu Pro poți conecta conturile de pe platformele de criptomonede.",
   "proReasonBackup": "Importul și exportul necesită Pro. Faceți backup și mutați cu ușurință datele dvs. despre active.",
+  "proReasonExplore": "Explorarea AI necesită Pro.",
   "proReasonCustom": "Acțiunile personalizate necesită Pro.",
   "proCryptoTitle": "Criptomonedele tale într-un singur loc",
   "proCryptoDescription": "Cu Pro poți conecta conturile de pe platformele de criptomonede.\nVezi soldurile, activele spot și pozițiile futures.\nDoar pentru consultare, fără tranzacționare.",
@@ -979,6 +980,8 @@ const Map<String, String> stringsRo = {
   "proBenefitBackupDetail":
       "Faceți backup, mutați și restaurați înregistrările dvs. de active",
   "proBenefitCustom": "Acțiune personalizată",
+  "proBenefitExploreDetail": "Urmărește știrile și generează rapoarte de cercetare. Utilizarea modelului poate costa suplimentar.",
+  "proBenefitMore": "Mai multe funcții",
   "proBenefitCustomDetail": "Adăugați propriile nume, exploatații și prețuri",
   "proChoosePlan": "Alege-ți planul",
   "proPlanAccess": "Deblocați toate funcțiile iAssets Pro",

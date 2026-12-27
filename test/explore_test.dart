@@ -10,12 +10,15 @@ import 'package:assets/services/privacy_service.dart';
 import 'package:assets/widgets/explore/analysis_explore_action.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/explore/explore_page.dart';
+import 'package:assets/widgets/pro/pro_page.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:assets/widgets/common/demo_scope.dart';
 import 'package:assets/services/demo/demo_portfolio.dart';
+
+import 'support/pro_fixtures.dart';
 
 class _TestedStore extends MemoryResearchStore {
   @override
@@ -207,8 +210,37 @@ void main() {
   });
 
   testWidgets(
+    'free users see Pro before research and can dismiss it',
+    (tester) async {
+      await setTestPro(enabled: false);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          home: const Scaffold(body: AnalysisExploreAction([])),
+        ),
+      );
+      await tester.tap(find.byKey(const ValueKey('analysis-explore')));
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<ProPage>(find.byType(ProPage)).reason,
+        ProReason.explore,
+      );
+      expect(find.byType(ExplorePage, skipOffstage: false), findsNothing);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('analysis-explore')), findsOneWidget);
+      expect(find.byType(ExplorePage), findsNothing);
+    },
+    variant: const TargetPlatformVariant({
+      TargetPlatform.iOS,
+      TargetPlatform.android,
+    }),
+  );
+
+  testWidgets(
     'analysis action opens research with local holding markers and returns',
     (tester) async {
+      await setTestPro();
       final portfolio = DemoPortfolio(DateTime(2026, 1, 1));
       final stock = (await portfolio.loadStockSnapshot()).stocks.first.copyWith(
         shares: 5,

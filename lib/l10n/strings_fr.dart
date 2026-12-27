@@ -910,7 +910,7 @@ const Map<String, String> stringsFr = {
   "proLegacy": "Merci! Votre compte existant a une durée de vie Pro.",
   "proLifetimeActive": "Pro à vie débloqué",
   "proSubscriptionActive": "Abonnement Pro actif",
-  "proFeatures": "Pro: Actifs illimités (Actions / Actifs) · Comptes crypto · Importer et exporter · Action personnalisée · Prévision du patrimoine",
+  "proFeatures": "Pro: Actifs illimités (Actions / Actifs) · Comptes crypto · Importer et exporter · Action personnalisée · Prévision du patrimoine · Exploration IA",
   "proFreeLimits": "Version gratuite : 3 cartes de positions en actions sur tous les comptes, 3 catégories contenant des actifs et 3 enregistrements par catégorie. Les données existantes sont conservées après expiration de l’abonnement.",
   "proMonthly": "Mensuel · se renouvelle automatiquement chaque mois",
   "proYearly": "Annuel · se renouvelle automatiquement chaque année",
@@ -953,6 +953,7 @@ const Map<String, String> stringsFr = {
   "proReasonCrypto":
       "Avec Pro, connectez vos comptes pour suivre vos cryptomonnaies.",
   "proReasonBackup": "L'importation et l'exportation nécessitent Pro. Sauvegardez et déplacez facilement vos données d’actifs.",
+  "proReasonExplore": "L’exploration IA nécessite Pro.",
   "proReasonCustom": "Les actions personnalisées nécessitent Pro.",
   "proCryptoTitle": "Vos cryptos en un coup d’œil",
   "proCryptoDescription": "Avec Pro, connectez vos comptes pour suivre vos cryptomonnaies.\nConsultez vos soldes, vos actifs au comptant et vos positions à terme.\nAccès en lecture seule, sans passage d’ordres.",
@@ -978,6 +979,8 @@ const Map<String, String> stringsFr = {
   "proBenefitBackupDetail":
       "Sauvegardez, déplacez et restaurez vos enregistrements d'actifs",
   "proBenefitCustom": "Action personnalisée",
+  "proBenefitExploreDetail": "Suivez l’actualité et générez des rapports d’analyse. Le modèle peut entraîner des frais supplémentaires.",
+  "proBenefitMore": "Nouvelles fonctions",
   "proBenefitCustomDetail": "Ajoutez vos propres noms, titres et prix",
   "proChoosePlan": "Choisissez votre forfait",
   "proPlanAccess": "Débloquez toutes les fonctionnalités iAssets Pro",

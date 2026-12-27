@@ -912,7 +912,7 @@ const Map<String, String> stringsVi = {
   "proLegacy": "Cảm ơn bạn! Tài khoản hiện tại của bạn có Pro trọn đời.",
   "proLifetimeActive": "Đã mở khóa Pro trọn đời",
   "proSubscriptionActive": "Đăng ký Pro đang hoạt động",
-  "proFeatures": "Pro: Tài sản không giới hạn (Cổ phiếu / Tài sản) · Tài khoản tiền mã hóa · Nhập và xuất dữ liệu · Cổ phiếu tùy chỉnh · Dự báo tài sản",
+  "proFeatures": "Pro: Tài sản không giới hạn (Cổ phiếu / Tài sản) · Tài khoản tiền mã hóa · Nhập và xuất dữ liệu · Cổ phiếu tùy chỉnh · Dự báo tài sản · Khám phá AI",
   "proFreeLimits": "Miễn phí: tối đa 3 thẻ vị thế cổ phiếu trên tất cả tài khoản, 3 danh mục có tài sản và 3 bản ghi mỗi danh mục. Dữ liệu hiện có được giữ lại khi đăng ký hết hạn.",
   "proMonthly": "Hàng tháng · tự động gia hạn hàng tháng",
   "proYearly": "Hàng năm · tự động gia hạn hàng năm",
@@ -954,6 +954,7 @@ const Map<String, String> stringsVi = {
   "proReasonCrypto":
       "Dùng Pro để kết nối tài khoản trên các sàn giao dịch tiền mã hóa.",
   "proReasonBackup": "Nhập và xuất yêu cầu Pro. Sao lưu và di chuyển dữ liệu tài sản của bạn một cách dễ dàng.",
+  "proReasonExplore": "Khám phá AI yêu cầu Pro.",
   "proReasonCustom": "Cổ phiếu tùy chỉnh yêu cầu Pro.",
   "proCryptoTitle": "Tiền mã hóa của bạn ở cùng một nơi",
   "proCryptoDescription": "Dùng Pro để kết nối tài khoản trên các sàn giao dịch tiền mã hóa.\nXem số dư, tài sản giao ngay và vị thế hợp đồng tương lai.\nChỉ xem, không thể giao dịch.",
@@ -978,6 +979,8 @@ const Map<String, String> stringsVi = {
   "proBenefitBackupDetail":
       "Sao lưu, di chuyển và khôi phục hồ sơ tài sản của bạn",
   "proBenefitCustom": "Cổ phiếu tùy chỉnh",
+  "proBenefitExploreDetail": "Theo dõi tin tức và tạo báo cáo nghiên cứu. Có thể phát sinh phí sử dụng mô hình.",
+  "proBenefitMore": "Thêm tính năng mới",
   "proBenefitCustomDetail": "Thêm tên, cổ phần và giá của riêng bạn",
   "proChoosePlan": "Chọn kế hoạch của bạn",
   "proPlanAccess": "Mở khóa mọi tính năng iAssets Pro",

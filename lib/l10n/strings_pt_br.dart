@@ -911,7 +911,7 @@ const Map<String, String> stringsPtBr = {
   "proLegacy": "Obrigado! Sua conta existente tem Pro vitalício.",
   "proLifetimeActive": "Pro vitalício desbloqueado",
   "proSubscriptionActive": "Assinatura Pro ativa",
-  "proFeatures": "Pro: Ativos ilimitados (Ações / Ativos) · Contas de criptomoedas · Importar e exportar · Ação personalizada · Projeção patrimonial",
+  "proFeatures": "Pro: Ativos ilimitados (Ações / Ativos) · Contas de criptomoedas · Importar e exportar · Ação personalizada · Projeção patrimonial · Explorar com IA",
   "proFreeLimits": "Grátis: até 3 cartões de posições em ações entre todas as contas, 3 categorias com ativos e 3 registros por categoria. Os dados existentes são mantidos após o vencimento da assinatura.",
   "proMonthly": "Mensalmente · renovação automática todos os meses",
   "proYearly": "Anual · renovação automática todos os anos",
@@ -954,6 +954,7 @@ const Map<String, String> stringsPtBr = {
   "proReasonCrypto":
       "Com o Pro, conecte suas contas nas corretoras de criptomoedas.",
   "proReasonBackup": "A importação e a exportação requerem Pro. Faça backup e mova seus dados de ativos com facilidade.",
+  "proReasonExplore": "Explorar com IA requer Pro.",
   "proReasonCustom": "Ações personalizadas exigem Pro.",
   "proCryptoTitle": "Suas criptomoedas em um só lugar",
   "proCryptoDescription": "Com o Pro, conecte suas contas nas corretoras de criptomoedas.\nConfira saldos, ativos à vista e posições em futuros.\nApenas para consulta, sem negociação.",
@@ -978,6 +979,8 @@ const Map<String, String> stringsPtBr = {
   "proBenefitBackupDetail":
       "Faça backup, mova e restaure seus registros de ativos",
   "proBenefitCustom": "Ação personalizada",
+  "proBenefitExploreDetail": "Acompanhe notícias e gere relatórios de pesquisa. O uso do modelo pode ter custo adicional.",
+  "proBenefitMore": "Mais recursos",
   "proBenefitCustomDetail":
       "Adicione seus próprios nomes, participações e preços",
   "proChoosePlan": "Escolha seu plano",

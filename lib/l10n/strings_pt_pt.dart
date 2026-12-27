@@ -916,7 +916,7 @@ const Map<String, String> stringsPtPt = {
   "proLegacy": "Obrigado! A sua conta existente tem Pro vitalício.",
   "proLifetimeActive": "Pro vitalício desbloqueado",
   "proSubscriptionActive": "Subscrição Pro ativa",
-  "proFeatures": "Pro: Ativos ilimitados (Ações / Ativos) · Contas de criptomoedas · Importar e exportar · Ação personalizada · Projeção patrimonial",
+  "proFeatures": "Pro: Ativos ilimitados (Ações / Ativos) · Contas de criptomoedas · Importar e exportar · Ação personalizada · Projeção patrimonial · Explorar com IA",
   "proFreeLimits": "Grátis: até 3 cartões de posições em ações no conjunto das contas, 3 categorias com ativos e 3 registos por categoria. Os dados existentes são mantidos após o fim da subscrição.",
   "proMonthly": "Mensalmente · renovação automática todos os meses",
   "proYearly": "Anual · renovação automática todos os anos",
@@ -960,6 +960,7 @@ const Map<String, String> stringsPtPt = {
   "proReasonCrypto":
       "Com o Pro, ligue as suas contas nas plataformas de criptomoedas.",
   "proReasonBackup": "A importação e exportação requerem Pro. Faça cópias de segurança e mova os seus dados de ativos com facilidade.",
+  "proReasonExplore": "Explorar com IA requer Pro.",
   "proReasonCustom": "As ações personalizadas requerem Pro.",
   "proCryptoTitle": "As suas criptomoedas num só lugar",
   "proCryptoDescription": "Com o Pro, ligue as suas contas nas plataformas de criptomoedas.\nConsulte saldos, ativos à vista e posições em futuros.\nApenas para consulta, sem negociação.",
@@ -982,6 +983,8 @@ const Map<String, String> stringsPtPt = {
   "proBenefitBackupDetail":
       "Faça cópias de segurança, mova e restaure os seus registos de ativos",
   "proBenefitCustom": "Ação personalizada",
+  "proBenefitExploreDetail": "Acompanhe notícias e crie relatórios de análise. A utilização do modelo pode ter custos adicionais.",
+  "proBenefitMore": "Mais funcionalidades",
   "proBenefitCustomDetail":
       "Adicione os seus próprios nomes, participações e preços",
   "proChoosePlan": "Escolha o seu plano",

@@ -9,6 +9,7 @@ import '../common/app_colors.dart';
 import '../common/app_tap_surface.dart';
 import '../common/app_ui.dart';
 import '../common/demo_scope.dart';
+import '../pro/pro_page.dart';
 import 'explore_page.dart';
 
 class AnalysisExploreAction extends StatelessWidget {
@@ -41,8 +42,10 @@ class AnalysisExploreAction extends StatelessWidget {
             ],
           ),
         );
-  void openExplore(BuildContext context) {
+  Future<void> openExplore(BuildContext context) async {
     if (!supported) return;
+    final allowed = await ensurePro(context, reason: ProReason.explore);
+    if (!allowed || !context.mounted) return;
     final store = DemoScope.read(context) != null
         ? MemoryResearchStore()
         : const SqliteResearchStore();

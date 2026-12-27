@@ -914,7 +914,7 @@ const Map<String, String> stringsTr = {
   "proLegacy": "Teşekkür ederim! Mevcut hesabınızın kullanım ömrü Pro'dir.",
   "proLifetimeActive": "Ömür boyu Pro'nin kilidi açıldı",
   "proSubscriptionActive": "Pro aboneliği aktif",
-  "proFeatures": "Pro: Sınırsız varlık (Hisseler / Varlıklar) · Kripto para hesapları · İçe ve dışa aktarma · Özel hisse · Varlık tahmini",
+  "proFeatures": "Pro: Sınırsız varlık (Hisseler / Varlıklar) · Kripto para hesapları · İçe ve dışa aktarma · Özel hisse · Varlık tahmini · YZ Keşfi",
   "proFreeLimits": "Ücretsiz: tüm hesaplarda toplam 3 hisse pozisyon kartı, varlık içeren 3 kategori ve kategori başına 3 kayıt. Abonelik sona erdiğinde mevcut veriler korunur.",
   "proMonthly": "Aylık · her ay otomatik olarak yenilenir",
   "proYearly": "Yıllık · her yıl otomatik olarak yenilenir",
@@ -958,6 +958,7 @@ const Map<String, String> stringsTr = {
   "proReasonCrypto":
       "Pro ile kripto para borsalarındaki hesaplarınızı bağlayın.",
   "proReasonBackup": "İçe ve dışa aktarma Pro gerektirir. Varlık verilerinizi kolaylıkla yedekleyin ve taşıyın.",
+  "proReasonExplore": "YZ Keşfi için Pro gerekir.",
   "proReasonCustom": "Özel hisseler Pro gerektirir.",
   "proCryptoTitle": "Kripto varlıklarınız tek yerde",
   "proCryptoDescription": "Pro ile kripto para borsalarındaki hesaplarınızı bağlayın.\nBakiyelerinizi, spot varlıklarınızı ve vadeli işlem pozisyonlarınızı görün.\nSalt okunur erişim. İşlem yapılamaz.",
@@ -982,6 +983,8 @@ const Map<String, String> stringsTr = {
   "proBenefitBackupDetail":
       "Varlık kayıtlarınızı yedekleyin, taşıyın ve geri yükleyin",
   "proBenefitCustom": "Özel hisse",
+  "proBenefitExploreDetail": "Haberleri takip edin ve araştırma raporları oluşturun. Model kullanımı ek ücrete tabi olabilir.",
+  "proBenefitMore": "Daha fazla özellik",
   "proBenefitCustomDetail":
       "Kendi adlarınızı, varlıklarınızı ve fiyatlarınızı ekleyin",
   "proChoosePlan": "Planınızı seçin",

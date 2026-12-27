@@ -953,7 +953,7 @@ const Map<String, String> stringsEn = {
   "proLegacy": "Thank you! Your existing account has lifetime Pro.",
   "proLifetimeActive": "Lifetime Pro unlocked",
   "proSubscriptionActive": "Pro subscription active",
-  "proFeatures": "Pro: Unlimited assets (Stocks / Assets) · Crypto accounts · Import & export · Custom Stock · Asset forecast",
+  "proFeatures": "Pro: Unlimited assets (Stocks / Assets) · Crypto accounts · Import & export · Custom Stock · Asset forecast · AI Explore",
   "proFreeLimits": "Free: up to 3 stock holding cards across all accounts, 3 populated asset categories and 3 records per category. Existing data is kept when a subscription expires.",
   "proMonthly": "Monthly · auto-renews every month",
   "proYearly": "Annual · auto-renews every year",
@@ -997,6 +997,7 @@ const Map<String, String> stringsEn = {
   "proReasonCrypto":
       "Connect your exchange accounts with Pro to track your crypto.",
   "proReasonBackup": "Import and export require Pro. Back up and move your asset data with ease.",
+  "proReasonExplore": "AI Explore requires Pro.",
   "proReasonCustom": "Custom stocks require Pro.",
   "proCryptoTitle": "Your crypto in one place",
   "proCryptoDescription": "Connect your exchange accounts with Pro to track your crypto.\nView balances, spot assets and futures positions.\nRead-only access. No trading.",
@@ -1019,6 +1020,9 @@ const Map<String, String> stringsEn = {
   "proBenefitBackup": "Import & export",
   "proBenefitBackupDetail": "Back up, move and restore your asset records",
   "proBenefitCustom": "Custom stock",
+  "proBenefitExploreDetail":
+      "Follow news and generate research reports. Model fees may apply.",
+  "proBenefitMore": "More features",
   "proBenefitCustomDetail": "Add your own names, holdings and prices",
   "proChoosePlan": "Choose your plan",
   "proPlanAccess": "Unlock all iAssets Pro features",

@@ -19,6 +19,7 @@ import '../common/dialog_utils.dart';
 enum ProReason {
   general,
   forecast,
+  explore,
   stockLimit,
   assetTypeLimit,
   assetRecordLimit,
@@ -34,6 +35,7 @@ String _reasonKey(ProReason reason) => switch (reason) {
   ProReason.crypto => 'proReasonCrypto',
   ProReason.backup => 'proReasonBackup',
   ProReason.customStock => 'proReasonCustom',
+  ProReason.explore => 'proReasonExplore',
   ProReason.forecast => 'forecastDetail',
   ProReason.general => 'proFeatures',
 };
@@ -628,6 +630,18 @@ class _ProPageState extends State<ProPage> {
         const Color(0xFF478E87),
         'forecastReview',
         'forecastCompareDetail',
+      ),
+      (
+        Icons.auto_awesome,
+        const Color(0xFF7961CB),
+        'exploreTitle',
+        'proBenefitExploreDetail',
+      ),
+      (
+        Icons.more_horiz,
+        const Color(0xFF637B96),
+        'proBenefitMore',
+        'assetComingSoonDesc',
       ),
     ];
     return Column(

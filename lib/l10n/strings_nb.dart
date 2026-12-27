@@ -919,7 +919,7 @@ const Map<String, String> stringsNb = {
   "proLegacy": "Takk! Din eksisterende konto har levetid Pro.",
   "proLifetimeActive": "Levetid Pro ulåst",
   "proSubscriptionActive": "Pro abonnement aktivt",
-  "proFeatures": "Pro: Ubegrensede eiendeler (Aksjer / Eiendeler) · Kryptokontoer · Import og eksport · Egendefinert aksje · Formuesprognose",
+  "proFeatures": "Pro: Ubegrensede eiendeler (Aksjer / Eiendeler) · Kryptokontoer · Import og eksport · Egendefinert aksje · Formuesprognose · Utforsk KI",
   "proFreeLimits": "Gratis: opptil 3 aksjebeholdningskort på tvers av alle kontoer, 3 kategorier med aktiva og 3 poster per kategori. Eksisterende data beholdes når abonnementet utløper.",
   "proMonthly": "Månedlig · fornyes automatisk hver måned",
   "proYearly": "Årlig · automatisk fornyes hvert år",
@@ -962,6 +962,7 @@ const Map<String, String> stringsNb = {
   "proReasonAssetRecords": "Denne ressurstypen har nådd 3 poster. Lås opp Pro for ubegrensede poster.",
   "proReasonCrypto": "Med Pro kan du koble til kontoene dine på kryptobørser.",
   "proReasonBackup": "Import og eksport krever Pro. Sikkerhetskopier og flytt ressursdataene dine med letthet.",
+  "proReasonExplore": "Utforsk KI krever Pro.",
   "proReasonCustom": "Egendefinerte aksjer krever Pro.",
   "proCryptoTitle": "All kryptoen din på ett sted",
   "proCryptoDescription": "Med Pro kan du koble til kontoene dine på kryptobørser.\nSe saldoer, spotbeholdninger og futuresposisjoner.\nKun lesetilgang. Du kan ikke handle.",
@@ -985,6 +986,9 @@ const Map<String, String> stringsNb = {
   "proBenefitBackupDetail":
       "Sikkerhetskopier, flytt og gjenopprett aktivapostene dine",
   "proBenefitCustom": "Egendefinert aksje",
+  "proBenefitExploreDetail":
+      "Følg nyheter og lag analyser. Bruk av modellen kan koste ekstra.",
+  "proBenefitMore": "Flere funksjoner",
   "proBenefitCustomDetail": "Legg til dine egne navn, beholdning og priser",
   "proChoosePlan": "Velg planen din",
   "proPlanAccess": "Lås opp alle funksjoner i iAssets Pro",

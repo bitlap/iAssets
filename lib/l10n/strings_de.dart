@@ -916,7 +916,7 @@ const Map<String, String> stringsDe = {
       "Vielen Dank! Ihr bestehendes Konto hat eine lebenslange Laufzeit Pro.",
   "proLifetimeActive": "Lebenslanges Pro freigeschaltet",
   "proSubscriptionActive": "Pro-Abonnement aktiv",
-  "proFeatures": "Pro: Unbegrenzte Vermögenswerte (Aktien / Vermögenswerte) · Krypto-Konten · Importieren und exportieren · Eigene Aktie · Vermögensprognose",
+  "proFeatures": "Pro: Unbegrenzte Vermögenswerte (Aktien / Vermögenswerte) · Krypto-Konten · Importieren und exportieren · Eigene Aktie · Vermögensprognose · KI-Analyse",
   "proFreeLimits": "Kostenlos: bis zu 3 Aktienpositionskarten über alle Konten, 3 Kategorien mit Anlagen und 3 Einträge pro Kategorie. Bestehende Daten bleiben nach Ablauf des Abonnements erhalten.",
   "proMonthly": "Monatlich · erneuert sich jeden Monat automatisch",
   "proYearly": "Jährlich · erneuert sich jedes Jahr automatisch",
@@ -959,6 +959,7 @@ const Map<String, String> stringsDe = {
   "proReasonAssetRecords": "Dieser Asset-Typ hat 3 Datensätze erreicht. Schalten Sie Pro für unbegrenzte Datensätze frei.",
   "proReasonCrypto": "Mit Pro können Sie Ihre Börsenkonten verbinden und Ihre Kryptowerte verfolgen.",
   "proReasonBackup": "Für Import und Export ist Pro erforderlich. Sichern und verschieben Sie Ihre Asset-Daten ganz einfach.",
+  "proReasonExplore": "Die KI-Analyse erfordert Pro.",
   "proReasonCustom": "Eigene Aktien erfordern Pro.",
   "proCryptoTitle": "Ihre Kryptowerte im Überblick",
   "proCryptoDescription": "Mit Pro können Sie Ihre Börsenkonten verbinden und Ihre Kryptowerte verfolgen.\nSehen Sie Guthaben, Spot-Bestände und Futures-Positionen ein.\nNur Lesezugriff. Kein Handel möglich.",
@@ -982,6 +983,8 @@ const Map<String, String> stringsDe = {
   "proBenefitBackupDetail":
       "Sichern, verschieben und wiederherstellen Sie Ihre Asset-Datensätze",
   "proBenefitCustom": "Eigene Aktie",
+  "proBenefitExploreDetail": "Nachrichten abonnieren und Analysen erstellen. Für das Modell können zusätzliche Kosten anfallen.",
+  "proBenefitMore": "Weitere Funktionen",
   "proBenefitCustomDetail":
       "Fügen Sie Ihre eigenen Namen, Bestände und Preise hinzu",
   "proChoosePlan": "Wählen Sie Ihren Plan",

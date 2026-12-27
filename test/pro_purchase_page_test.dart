@@ -167,7 +167,9 @@ void main() {
         250,
       );
       expect(find.text(L10n.t('proLegacyTestingHint')), findsOneWidget);
-      await tester.tap(find.text(L10n.t('proRestoreShort')).first);
+      final restore = find.text(L10n.t('proRestoreShort')).hitTestable().first;
+      await tester.scrollUntilVisible(restore, 120);
+      await tester.tap(restore);
       await tester.pumpAndSettle();
       expect(find.text(L10n.t('proNoPurchasesTesting')), findsOneWidget);
       expect(service.isPro, isFalse);

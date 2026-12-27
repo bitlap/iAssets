@@ -911,7 +911,7 @@ const Map<String, String> stringsDa = {
   "proLegacy": "Tak! Din eksisterende konto har levetid Pro.",
   "proLifetimeActive": "Levetid Pro oplåst",
   "proSubscriptionActive": "Pro abonnement aktivt",
-  "proFeatures": "Pro: Ubegrænsede aktiver (Aktier / Aktiver) · Kryptokonti · Import & eksport · Egen aktie · Formueprognose",
+  "proFeatures": "Pro: Ubegrænsede aktiver (Aktier / Aktiver) · Kryptokonti · Import & eksport · Egen aktie · Formueprognose · AI-oversigt",
   "proFreeLimits": "Gratis: op til 3 aktiebeholdningskort på tværs af alle konti, 3 kategorier med aktiver og 3 poster pr. kategori. Eksisterende data bevares, når abonnementet udløber.",
   "proMonthly": "Månedlig · fornyes automatisk hver måned",
   "proYearly": "Årlig · automatisk fornyes hvert år",
@@ -956,6 +956,7 @@ const Map<String, String> stringsDa = {
   "proReasonAssetRecords": "Denne aktivtype har nået 3 registreringer. Lås Pro op for ubegrænsede registreringer.",
   "proReasonCrypto": "Med Pro kan du tilknytte dine konti på kryptobørser.",
   "proReasonBackup": "Import og eksport kræver Pro. Sikkerhedskopier og flyt nemt dine aktivdata.",
+  "proReasonExplore": "AI-oversigt kræver Pro.",
   "proReasonCustom": "Egne aktier kræver Pro.",
   "proCryptoTitle": "Din krypto samlet ét sted",
   "proCryptoDescription": "Med Pro kan du tilknytte dine konti på kryptobørser.\nSe saldi, spotbeholdninger og futurespositioner.\nKun læseadgang. Du kan ikke handle.",
@@ -979,6 +980,9 @@ const Map<String, String> stringsDa = {
   "proBenefitBackupDetail":
       "Sikkerhedskopier, flyt og gendan dine aktivregistreringer",
   "proBenefitCustom": "Egen aktie",
+  "proBenefitExploreDetail":
+      "Følg nyheder og opret analyser. Brug af modellen kan koste ekstra.",
+  "proBenefitMore": "Flere funktioner",
   "proBenefitCustomDetail": "Tilføj dine egne navne, beholdninger og priser",
   "proChoosePlan": "Vælg din plan",
   "proPlanAccess": "Lås op for alle funktioner i iAssets Pro",

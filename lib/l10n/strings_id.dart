@@ -916,7 +916,7 @@ const Map<String, String> stringsId = {
   "proLegacy": "Terima kasih! Akun Anda saat ini memiliki Pro seumur hidup.",
   "proLifetimeActive": "Pro seumur hidup tidak terkunci",
   "proSubscriptionActive": "Langganan Pro aktif",
-  "proFeatures": "Pro: Aset tidak terbatas (Saham / Aset) · Akun kripto · Impor & ekspor · Saham kustom · Proyeksi aset",
+  "proFeatures": "Pro: Aset tidak terbatas (Saham / Aset) · Akun kripto · Impor & ekspor · Saham kustom · Proyeksi aset · Jelajah AI",
   "proFreeLimits": "Gratis: hingga 3 kartu posisi saham di seluruh akun, 3 kategori berisi aset, dan 3 catatan per kategori. Data yang ada tetap disimpan saat langganan berakhir.",
   "proMonthly": "Bulanan · diperbarui secara otomatis setiap bulan",
   "proYearly": "Tahunan · diperbarui secara otomatis setiap tahun",
@@ -958,6 +958,7 @@ const Map<String, String> stringsId = {
   "proReasonAssetRecords": "Jenis aset ini telah mencapai 3 catatan. Buka kunci Pro untuk rekaman tanpa batas.",
   "proReasonCrypto": "Hubungkan akun bursa kripto Anda dengan Pro.",
   "proReasonBackup": "Impor dan ekspor memerlukan Pro. Cadangkan dan pindahkan data aset Anda dengan mudah.",
+  "proReasonExplore": "Jelajah AI memerlukan Pro.",
   "proReasonCustom": "Saham kustom memerlukan Pro.",
   "proCryptoTitle": "Semua aset kripto Anda di satu tempat",
   "proCryptoDescription": "Hubungkan akun bursa kripto Anda dengan Pro.\nLihat saldo, aset spot, dan posisi futures.\nHanya untuk dilihat. Transaksi tidak tersedia.",
@@ -979,6 +980,8 @@ const Map<String, String> stringsId = {
   "proBenefitBackupDetail":
       "Cadangkan, pindahkan, dan pulihkan catatan aset Anda",
   "proBenefitCustom": "Saham kustom",
+  "proBenefitExploreDetail": "Ikuti berita dan buat laporan riset. Penggunaan model mungkin dikenai biaya tambahan.",
+  "proBenefitMore": "Fitur lainnya",
   "proBenefitCustomDetail":
       "Tambahkan nama, kepemilikan, dan harga Anda sendiri",
   "proChoosePlan": "Pilih paket Anda",

@@ -906,7 +906,7 @@ const Map<String, String> stringsJa = {
   "proLifetimeActive": "ライフタイム Pro ロック解除",
   "proSubscriptionActive": "Pro サブスクリプションがアクティブです",
   "proFeatures":
-      "Pro: 無制限の資産 (株式 / 資産) · 暗号資産口座 · インポートとエクスポート · カスタム銘柄 · 資産予測",
+      "Pro: 無制限の資産 (株式 / 資産) · 暗号資産口座 · インポートとエクスポート · カスタム銘柄 · 資産予測 · AI 探索",
   "proFreeLimits":
       "無料版：全口座合計で株式保有カード3枚、資産のあるカテゴリ3個、各カテゴリ3件まで。サブスクリプション終了後も既存データは保持されます。",
   "proMonthly": "毎月・毎月自動更新",
@@ -947,6 +947,7 @@ const Map<String, String> stringsJa = {
       "この資産タイプは 3 レコードに達しました。 Pro のロックを解除すると、無制限のレコードが得られます。",
   "proReasonCrypto": "Pro で暗号資産取引所の口座と連携できます。",
   "proReasonBackup": "インポートとエクスポートには Pro が必要です。資産データのバックアップと移動が簡単に行えます。",
+  "proReasonExplore": "AI 探索には Pro が必要です。",
   "proReasonCustom": "カスタム銘柄には Pro が必要です。",
   "proCryptoTitle": "暗号資産をまとめて確認",
   "proCryptoDescription":
@@ -968,6 +969,8 @@ const Map<String, String> stringsJa = {
   "proBenefitBackup": "インポートとエクスポート",
   "proBenefitBackupDetail": "資産レコードのバックアップ、移動、復元",
   "proBenefitCustom": "カスタム銘柄",
+  "proBenefitExploreDetail": "ニュースを購読して調査レポートを作成。モデル利用料が別途かかる場合があります。",
+  "proBenefitMore": "新機能",
   "proBenefitCustomDetail": "独自の名前、保有銘柄、価格を追加します",
   "proChoosePlan": "プランを選択してください",
   "proPlanAccess": "iAssets Pro の全機能を利用可能",

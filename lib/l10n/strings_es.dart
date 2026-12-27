@@ -915,7 +915,7 @@ const Map<String, String> stringsEs = {
   "proLegacy": "¡Gracias! Su cuenta existente tiene Pro de por vida.",
   "proLifetimeActive": "Pro de por vida desbloqueado",
   "proSubscriptionActive": "Suscripción Pro activa",
-  "proFeatures": "Pro: Activos ilimitados (Acciones / Activos) · Cuentas de criptomonedas · Importar y exportar · Acción personalizada · Proyección patrimonial",
+  "proFeatures": "Pro: Activos ilimitados (Acciones / Activos) · Cuentas de criptomonedas · Importar y exportar · Acción personalizada · Proyección patrimonial · Explorar con IA",
   "proFreeLimits": "Gratis: hasta 3 tarjetas de posiciones en acciones entre todas las cuentas, 3 categorías con activos y 3 registros por categoría. Los datos existentes se conservan al vencer la suscripción.",
   "proMonthly": "Mensual · se renueva automáticamente cada mes",
   "proYearly": "Anual · se renueva automáticamente cada año",
@@ -959,6 +959,7 @@ const Map<String, String> stringsEs = {
   "proReasonCrypto":
       "Con Pro puedes conectar tus cuentas para consultar tus criptomonedas.",
   "proReasonBackup": "La importación y exportación requieren Pro. Realice una copia de seguridad y mueva los datos de sus activos con facilidad.",
+  "proReasonExplore": "Explorar con IA requiere Pro.",
   "proReasonCustom": "Las acciones personalizadas requieren Pro.",
   "proCryptoTitle": "Tus criptomonedas en un solo lugar",
   "proCryptoDescription": "Con Pro puedes conectar tus cuentas para consultar tus criptomonedas.\nConsulta saldos, activos al contado y posiciones de futuros.\nSolo lectura. No se pueden realizar operaciones.",
@@ -983,6 +984,8 @@ const Map<String, String> stringsEs = {
   "proBenefitBackupDetail":
       "Haga una copia de seguridad, mueva y restaure sus registros de activos",
   "proBenefitCustom": "Acción personalizada",
+  "proBenefitExploreDetail": "Sigue noticias y genera informes de análisis. El uso del modelo puede tener un coste adicional.",
+  "proBenefitMore": "Más funciones",
   "proBenefitCustomDetail":
       "Añade tus propios nombres, participaciones y precios.",
   "proChoosePlan": "Elige tu plan",
