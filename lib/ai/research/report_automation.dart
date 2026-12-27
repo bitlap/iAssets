@@ -122,7 +122,7 @@ extension ReportAutomation on ResearchDesk {
         !agent.profile.remote ||
         !active() ||
         busy(id) ||
-        _manual.contains(id) ||
+        generatingReport(id) ||
         !ReportKind.values.any(
           (k) =>
               (agent.plan.schedule(k).due(time)?.millisecondsSinceEpoch ?? -1) >

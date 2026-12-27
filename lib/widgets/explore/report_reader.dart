@@ -176,6 +176,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
 
   Future<void> _report(
     ResearchReport r, {
+    bool automatic = false,
     bool fromNote = false,
     bool fromHistory = false,
   }) async {
@@ -188,6 +189,11 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                 (latest.version != e.version || latest.fact != e.fact);
           });
     if (!mounted || agent.id != owner) return;
+    if (automatic &&
+        (ModalRoute.of(context)?.isCurrent != true ||
+            !TickerMode.valuesOf(context).enabled)) {
+      return;
+    }
     final target = L10n.currentLocale.toLanguageTag();
     final translations = !preview && Platform.isIOS
         ? reportTranslations(r, target)

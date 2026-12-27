@@ -5,6 +5,7 @@ import 'package:assets/ai/core/research_failure.dart';
 import 'package:assets/ai/core/research_runtime.dart';
 import 'package:assets/ai/core/research_plan.dart';
 import 'package:assets/ai/feeds/feed_source.dart';
+import 'package:assets/ai/models/model_calls.dart';
 import 'package:assets/ai/research/research_desk.dart';
 import 'package:assets/ai/storage/research_database.dart';
 import 'package:assets/ai/storage/research_store.dart';
@@ -403,6 +404,85 @@ void main() {
     },
   );
 
+  testWidgets(
+    'a trend report finishing off screen stays available without navigation',
+    (t) async {
+      L10n.applyLanguage('en');
+      addTearDown(() => L10n.applyLanguage('zh'));
+      final desk = _Desk();
+      final store = _ReadyStore();
+      final a = ResearchAgent(
+        id: 'trend',
+        name: 'Research',
+        profile: const ModelProfile(service: ModelService.apple),
+      );
+      await store.save([a]);
+      final review = await desk.archive.review(a, days: 0);
+      final snapshot = ReportReview(review);
+      final request = ModelRequest(
+        a.profile,
+        review.packet,
+        L10n.currentLocale.toLanguageTag(),
+        null,
+        trend: true,
+      );
+      final cached = ResearchReport(
+        DateTime.now(),
+        'Local',
+        review.packet,
+        [
+          (text: 'Cached trend', evidenceIds: {'story'}),
+        ],
+        requestKey: request.fingerprint,
+        review: snapshot,
+        topic: '',
+      );
+      desk.journal(a.id).reports.add(cached);
+      final pending = desk.archive.pending = Completer<bool>();
+      await t.pumpWidget(
+        MaterialApp(
+          home: ExplorePage(store: store, desk: desk),
+        ),
+      );
+      await t.pumpAndSettle();
+      final link = find.byKey(const ValueKey('research-memory'));
+      await t.scrollUntilVisible(
+        link,
+        180,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await t.pumpAndSettle();
+      await t.tap(link);
+      await t.pumpAndSettle();
+      final button = find.byKey(const ValueKey('get-report'));
+      await t.ensureVisible(button);
+      await t.pumpAndSettle();
+      await t.tap(button);
+      await t.pump();
+      expect(desk.generatingReport(a.id), isTrue);
+      await t.pumpWidget(
+        const MaterialApp(key: ValueKey('other'), home: Text('Other page')),
+      );
+      pending.complete(true);
+      await t.pumpAndSettle();
+      expect(find.text('Other page'), findsOneWidget);
+      expect(desk.manualReport(a.id)?.result, same(cached));
+      expect(desk.generatingReport(a.id), isFalse);
+      await t.pumpWidget(
+        MaterialApp(
+          home: ExplorePage(store: store, desk: desk),
+        ),
+      );
+      await t.pumpAndSettle();
+      final open = find.byKey(const ValueKey('completed-report'));
+      await t.ensureVisible(open);
+      await t.tap(open);
+      await t.pumpAndSettle();
+      expect(find.textContaining('Cached trend'), findsWidgets);
+      expect(desk.manualReport(a.id), isNull);
+    },
+  );
+
   for (final entry in ['home', 'open-news', 'research-memory']) {
     testWidgets('report progress replaces the tapped button in $entry', (
       t,
@@ -495,9 +575,55 @@ void main() {
       if (entry == 'open-news') {
         expect(find.descendant(of: group, matching: progress), findsOneWidget);
       }
-      await t.tap(
-        find.descendant(of: progress, matching: find.byType(TextButton)),
+      final job = desk.manualReport(agent.id)!;
+      final elapsed = job.elapsed;
+      expect(job.running, isTrue);
+      expect(await desk.requestReport(agent, [desk.archive.row.event]), isNull);
+      // Drop the entire route, not just the report button.
+      await t.pumpWidget(const SizedBox.shrink());
+      await t.pump();
+      expect(job.cancelled, isFalse);
+      await store.save(
+        [ResearchAgent(id: 'other', name: 'Other'), agent],
+        models: [profile],
       );
+      await t.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          home: ExplorePage(store: store, desk: desk),
+        ),
+      );
+      await t.pump();
+      await t.pump();
+      expect(find.byKey(const ValueKey('researcher-progress')), findsOneWidget);
+      expect(progress, findsOneWidget);
+      if (entry != 'home') {
+        final link = find.byKey(ValueKey(entry));
+        await t.scrollUntilVisible(
+          link,
+          170,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await t.pump();
+        await t.tap(link);
+        await t.pump();
+        await t.pump(const Duration(milliseconds: 500));
+        await t.pump();
+        expect(progress, findsOneWidget);
+      }
+      expect(desk.manualReport(agent.id), same(job));
+      expect(job.elapsed, greaterThanOrEqualTo(elapsed));
+      if (entry == 'open-news') {
+        expect(find.descendant(of: group, matching: progress), findsOneWidget);
+      }
+      final cancel = find.descendant(
+        of: progress,
+        matching: find.byType(TextButton),
+      );
+      await t.ensureVisible(cancel);
+      await t.pump();
+      await t.tap(cancel);
+      expect(job.cancelled, isTrue);
       pending.complete(false);
       await t.pumpAndSettle();
       expect(progress, findsNothing);

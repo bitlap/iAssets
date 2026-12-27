@@ -34,6 +34,7 @@ export 'research_journal.dart';
 
 part 'research_memory.dart';
 part 'report_generation.dart';
+part 'manual_report.dart';
 part 'report_automation.dart';
 
 const exploreRefreshTask = 'explore-refresh';
@@ -67,9 +68,7 @@ class ResearchDesk extends ChangeNotifier {
   final bool transient;
   final Future<List<PublicEvidence>> Function(FeedSource)? fetcher;
   final _journals = <String, Journal>{};
-  final _manual = <String>{};
-  bool beginManual(String id) => !automating(id) && _manual.add(id);
-  void endManual(String id) => _manual.remove(id);
+  final _manual = <String, ManualReportTask>{};
   final _automating = <String>{};
   final _attempted = <(String, ReportKind), int>{};
   final automationErrors = <(String, ReportKind), ResearchFailure>{};
@@ -86,6 +85,14 @@ class ResearchDesk extends ChangeNotifier {
   Map<String, ResearchFailure> failures(String agent) =>
       Map.unmodifiable(_failures[agent] ?? const <String, ResearchFailure>{});
   void _resetErrors(String id) {
+    final task = _manual[id];
+    if (task != null) {
+      if (task.running) {
+        task.cancel();
+      } else {
+        _manual.remove(id);
+      }
+    }
     _attempted.removeWhere((k, _) => k.$1 == id);
     automationErrors.removeWhere((k, _) => k.$1 == id);
     _progress.remove(id);
@@ -146,6 +153,7 @@ class ResearchDesk extends ChangeNotifier {
     final history = journal(id).reports;
     if (remove) {
       journal(id).removeReport(report);
+      if (_manual[id]?.result == report) _manual.remove(id);
     } else {
       history.insert(0, report);
     }

@@ -43,6 +43,10 @@ class _MemoryPageState extends State<_MemoryPage>
   @override
   void initState() {
     super.initState();
+    if (task case final job? when job.kind == ReportKind.trend) {
+      search.text = term = job.topic ?? '';
+      range = job.days;
+    }
     desk.addListener(_deskChanged);
   }
 
@@ -55,8 +59,8 @@ class _MemoryPageState extends State<_MemoryPage>
   }
 
   void _deskChanged() {
-    if (desk.busy(agent.id)) {
-      setState(() {}); // Disable the toolbar action while a refresh is running.
+    if (desk.busy(agent.id) || generating) {
+      setState(() {}); // Task updates must not start another archive query.
     } else {
       _refresh();
     }
@@ -264,9 +268,10 @@ class _MemoryPageState extends State<_MemoryPage>
           ]),
           _gap,
         ],
-        if (generating)
-          _progress()
-        else if (v.packet.isNotEmpty &&
+        if (task case final job? when job.kind == ReportKind.trend)
+          _taskStatus(job),
+        if (!generating &&
+            v.packet.isNotEmpty &&
             agent.profile.service != ModelService.rules)
           _ReportButton(
             action: _ReportAction.review,
@@ -274,7 +279,7 @@ class _MemoryPageState extends State<_MemoryPage>
             onPressed: () => _generate(
               v.packet,
               review: ReportReview(v),
-              topic: term.toLowerCase(),
+              topic: term,
               boundary: v.days == 0 ? null : v.boundary,
             ),
           ),

@@ -196,116 +196,114 @@ String _modelName(ResearchReport report) =>
     [report.model, if (report.cached) L10n.t('exchangeRateCached')].join(' · ');
 
 mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
-  Stopwatch? _clock;
-  bool get generating => _clock != null;
-  bool cancelled = false;
-  String _stage = '', _detail = '';
+  ManualReportTask? get task => desk.manualReport(agent.id);
+  bool get generating => desk.generatingReport(agent.id);
 
-  void _begin(Stopwatch clock, String stage) => setState(() {
-    _clock = clock..start();
-    cancelled = false;
-    _stage = stage;
-    _detail = '';
-  });
-
-  void _finish() {
-    _clock?.stop();
-    if (mounted) setState(() => _clock = null);
+  String _failures({bool persistent = true}) {
+    final errors = desk.failures(agent.id);
+    final summary =
+        '${L10n.t("aiRefreshFailed")} · ${errors.length} / ${agent.plan.sources.length}';
+    final now = DateTime.now();
+    DateTime? first;
+    for (final issue in errors.values) {
+      final until = issue.retryAt;
+      if (until != null &&
+          until.isAfter(now) &&
+          (first == null || until.isBefore(first))) {
+        first = until;
+      }
+    }
+    if (first == null) return summary;
+    return '$summary · ${_retryLabel(first, persistent: persistent)}';
   }
 
-  void _showStage(String stage, String detail) {
-    if (!mounted || cancelled || !generating) return;
-    setState(() {
-      _stage = stage;
-      _detail = detail;
-    });
+  String _failure(ManualReportTask job) {
+    final failure = job.failure!;
+    if (failure.key == 'exploreEmptyFeed') return L10n.t(failure.key);
+    if (failure.key == 'aiRefreshFailed') return _failures();
+    return [
+      L10n.t(job.stage),
+      reportDuration(job.elapsed),
+      _problem(failure, model: true, persistent: true),
+      if (job.source.isNotEmpty) job.source,
+    ].join(' · ');
   }
 
-  Widget _progress() {
-    final clock = _clock!;
-    return ReportProgress(
-      stage: L10n.t(cancelled ? 'btnProcessing' : _stage),
-      detail: _detail,
-      elapsed: () => clock.elapsed,
-      onCancel: cancelled ? null : () => setState(() => cancelled = true),
+  Widget _taskStatus(ManualReportTask job) {
+    if (job.running) {
+      return ListenableBuilder(
+        listenable: job,
+        builder: (_, _) => ReportProgress(
+          stage: L10n.t(job.cancelled ? 'btnProcessing' : job.stage),
+          detail: job.detail,
+          elapsed: () => job.elapsed,
+          onCancel: job.cancelled ? null : job.cancel,
+        ),
+      );
+    }
+    final result = job.result;
+    if (result != null) {
+      return TextButton.icon(
+        key: const ValueKey('completed-report'),
+        icon: const Icon(Icons.description_outlined),
+        label: Text('${scopeName(result)} · ${L10n.t("exploreReport")}'),
+        onPressed: () {
+          desk.acknowledgeReport(agent.id, job);
+          _report(result);
+        },
+      );
+    }
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            _failure(job),
+            style: _ExploreText.detail.copyWith(color: AppColors.warningText),
+          ),
+        ),
+        IconButton(
+          icon: const Icon(Icons.close),
+          tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+          onPressed: () => desk.acknowledgeReport(agent.id, job),
+        ),
+      ],
     );
   }
 
   Future<void> _generate(
     List<PublicEvidence> events, {
+    String? sourceId,
     ReportReview? review,
     String? topic,
     DateTime? boundary,
-    Map<String, List<PublicEvidence>>? sources,
-    bool combine = false,
-    Stopwatch? started,
-    List<ResearchNote> notes = const [],
-    List<Json> feedback = const [],
   }) async {
-    if (generating || events.isEmpty) return;
-    if (!desk.beginManual(agent.id)) {
+    final owner = agent.id;
+    final job = await desk.requestReport(
+      agent,
+      events,
+      sourceId: sourceId,
+      review: review,
+      topic: topic,
+      boundary: boundary,
+    );
+    // Route visibility only controls navigation, never the underlying request.
+    if (!mounted ||
+        agent.id != owner ||
+        ModalRoute.of(context)?.isCurrent != true ||
+        !TickerMode.valuesOf(context).enabled) {
+      return;
+    }
+    if (job == null) {
       CenterToast.warning(context, L10n.t('aiGenerating'));
       return;
     }
-    final snapshot = agent;
-    final language = L10n.currentLocale.toLanguageTag();
-    bool active() =>
-        mounted &&
-        !cancelled &&
-        agent == snapshot &&
-        language == L10n.currentLocale.toLanguageTag() &&
-        ModalRoute.of(context)?.isCurrent == true;
-    final previous = journal.reports.firstOrNull;
-    final clock = started ?? Stopwatch();
-    var source = '';
-    _begin(clock, 'aiGenerating');
-    try {
-      final result = await desk.generateReport(
-        snapshot,
-        events,
-        isActive: active,
-        progress: _showStage,
-        onSource: (v) => source = v,
-        onEmpty: () {
-          if (active()) {
-            CenterToast.warning(context, L10n.t('exploreEmptyFeed'));
-          }
-        },
-        review: review,
-        topic: topic,
-        boundary: boundary,
-        sources: sources,
-        combine: combine,
-        started: clock,
-        notes: notes,
-        feedback: feedback,
-      );
-      if (result != null && active()) {
-        _finish();
-        if (previous != result && journal.reports.firstOrNull == result) {
-          final kind = review != null
-              ? ReportKind.trend
-              : combine
-              ? ReportKind.combined
-              : ReportKind.news;
-          await desk.reportAlert(snapshot, kind, 1);
-        }
-        if (active()) await _report(result);
-      }
-    } catch (error) {
-      if (!mounted || !active()) return;
-      CenterToast.warning(
-        context,
-        [
-          L10n.t(_stage),
-          reportDuration(clock.elapsed),
-          _problem(error, model: true),
-          if (source.isNotEmpty) source,
-        ].join(' · '),
-      );
-    } finally {
-      desk.endManual(snapshot.id);
-      if (identical(_clock, clock)) _finish();
+    if (task != job || job.cancelled) return;
+    if (job.result case final result?) {
+      await _report(result, automatic: true);
+      if (mounted) desk.acknowledgeReport(owner, job);
+    } else if (job.failure != null) {
+      CenterToast.warning(context, _failure(job));
+      desk.acknowledgeReport(owner, job);
     }
   }
 }
@@ -339,24 +337,6 @@ class _NewsState extends State<_News>
     );
   }
 
-  String _failures({bool persistent = true}) {
-    final errors = desk.failures(agent.id);
-    final summary =
-        '${L10n.t("aiRefreshFailed")} · ${errors.length} / ${agent.plan.sources.length}';
-    final now = DateTime.now();
-    DateTime? first;
-    for (final issue in errors.values) {
-      final until = issue.retryAt;
-      if (until != null &&
-          until.isAfter(now) &&
-          (first == null || until.isBefore(first))) {
-        first = until;
-      }
-    }
-    if (first == null) return summary;
-    return '$summary · ${_retryLabel(first, persistent: persistent)}';
-  }
-
   Future<void> _refresh([String? id]) async {
     if (generating || desk.busy(agent.id)) return;
     final current = agent;
@@ -387,7 +367,10 @@ class _NewsState extends State<_News>
     }
   }
 
-  Future<void> _request(List<PublicEvidence> visible) async {
+  Future<void> _request(
+    List<PublicEvidence> visible, {
+    String? sourceId,
+  }) async {
     if (generating || desk.busy(agent.id)) return;
     if (widget.needsModel ||
         agent.profile.service == ModelService.rules ||
@@ -396,54 +379,7 @@ class _NewsState extends State<_News>
       widget.edit();
       return;
     }
-    final started = Stopwatch()..start();
-    var items = visible;
-    if (items.isEmpty &&
-        !widget.detail &&
-        !agent.plan.paused &&
-        !desk.transient) {
-      final current = agent;
-      _begin(started, 'dataRefreshing');
-      try {
-        await desk.refresh(current, onOpen: true);
-      } catch (error) {
-        if (mounted && !cancelled) CenterToast.error(context, _problem(error));
-        return;
-      } finally {
-        _finish();
-      }
-      if (!mounted ||
-          cancelled ||
-          current != agent ||
-          ModalRoute.of(context)?.isCurrent != true) {
-        return;
-      }
-      items = journal.visible(current, bySource: true);
-    }
-    if (items.isEmpty) {
-      CenterToast.warning(
-        context,
-        desk.failed.contains(agent.id)
-            ? _failures(persistent: false)
-            : L10n.t('exploreEmptyFeed'),
-      );
-      return;
-    }
-    final packets = sourcePackets(agent, items, journal.origins);
-    if (packets.isEmpty) {
-      CenterToast.warning(context, L10n.t('exploreEmptyFeed'));
-      return;
-    }
-    await _generate(
-      items,
-      sources: packets,
-      combine: !widget.detail,
-      started: started,
-      feedback: widget.detail ? const [] : journal.feedbackFor(agent.profile),
-      notes: widget.detail
-          ? const []
-          : const ResearchRuntime().reportNotes(agent),
-    );
+    await _generate(visible, sourceId: sourceId);
   }
 
   Widget _refreshStatus(bool busy) {
@@ -513,7 +449,7 @@ class _NewsState extends State<_News>
               GestureDetector(
                 key: const ValueKey('latest-report'),
                 behavior: HitTestBehavior.opaque,
-                onTap: generating ? null : () => _report(latest),
+                onTap: () => _report(latest),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   spacing: AppLayout.sectionGap,
@@ -548,17 +484,33 @@ class _NewsState extends State<_News>
                 ].join(' · '),
                 style: _ExploreText.detail,
               ),
-            if (generating)
-              _progress()
-            else if (!preview)
+            if (task case final job? when job.kind == ReportKind.combined)
+              _taskStatus(job),
+            if (!preview && !(generating && task?.kind == ReportKind.combined))
               _ReportButton(
                 action: _ReportAction.combined,
-                onPressed: busy ? null : () => _request(events),
+                onPressed: busy || generating ? null : () => _request(events),
                 refresh: latest != null,
               ),
           ],
         ),
         _gap,
+        if (task case final job? when job.kind != ReportKind.combined) ...[
+          DetailPanel(
+            children: [
+              _sectionHeading(
+                Icons.description_outlined,
+                L10n.t(
+                  job.kind == ReportKind.trend
+                      ? 'researchReview'
+                      : 'reportNews',
+                ),
+              ),
+              _taskStatus(job),
+            ],
+          ),
+          _gap,
+        ],
         _options([
           appOptionTile(
             key: const ValueKey('open-news'),
@@ -572,7 +524,7 @@ class _NewsState extends State<_News>
               style: _ExploreText.title,
             ),
             subtitle: _tileDetail(_refreshStatus(busy)),
-            onTap: generating ? null : _list,
+            onTap: _list,
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -603,14 +555,15 @@ class _NewsState extends State<_News>
               ),
               subtitle: _tileDetail(_explanation('historySearch')),
               trailing: _disclosure,
-              onTap: generating ? null : _history,
+              onTap: _history,
             ),
         ]),
       ],
     );
   }
 
-  String? requestingSource;
+  // Only pin a resumed source when opening the list, never move a tapped row.
+  late final String? _resumedSource = task?.sourceId;
   final limits = <String, int>{};
   int days = 0;
   ReportLinkFilter linkFilter = ReportLinkFilter.all;
@@ -637,6 +590,7 @@ class _NewsState extends State<_News>
         type: MaterialType.transparency,
         child: ExpansionTile(
           key: PageStorageKey(id),
+          initiallyExpanded: id == _resumedSource,
           tilePadding: EdgeInsets.zero,
           childrenPadding: const EdgeInsets.only(bottom: 12),
           shape: const Border(),
@@ -695,7 +649,8 @@ class _NewsState extends State<_News>
                 running: retrying,
                 onPressed: busy || generating ? null : () => _refresh(id),
               ),
-            if (items.isEmpty && issue == null)
+            if (task case final job? when job.sourceId == id) _taskStatus(job),
+            if (items.isEmpty && issue == null && task?.sourceId != id)
               EmptyStateWidget(
                 icon: Icons.article_outlined,
                 title: L10n.t('exploreEmptyFeed'),
@@ -712,18 +667,13 @@ class _NewsState extends State<_News>
                     if (report != null) _report(report);
                   },
                 )
-              else if (generating && requestingSource == id)
-                _progress()
-              else
+              else if (!generating || task?.sourceId != id)
                 _ReportButton(
                   action: _ReportAction.source,
                   history: _historyAction(_ReportType.news),
                   onPressed: busy || generating
                       ? null
-                      : () {
-                          requestingSource = id;
-                          _request(sourceItems);
-                        },
+                      : () => _request(sourceItems, sourceId: id),
                 ),
               _gap,
               AppOptionList(
@@ -771,6 +721,8 @@ class _NewsState extends State<_News>
         for (final f in agent.plan.sources)
           (FeedSource(f.address, f.branch).id, f),
       ];
+      final resumed = feeds.indexWhere((f) => f.$1 == _resumedSource);
+      if (resumed > 0) feeds.insert(0, feeds.removeAt(resumed));
       final grouped = <String, List<PublicEvidence>>{};
       for (final event in events) {
         final id = journal.origins[event.id];
@@ -782,6 +734,7 @@ class _NewsState extends State<_News>
           : feeds
                 .where(
                   (feed) =>
+                      task?.sourceId == feed.$1 ||
                       issues.containsKey(feed.$1) ||
                       (grouped[feed.$1]?.any(
                             (e) => linkFilter.matches(counts.containsKey(e.id)),

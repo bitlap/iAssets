@@ -256,6 +256,7 @@ class _ExplorePageState extends State<ExplorePage>
 
   Future<void> _refreshOnOpen(ResearchAgent current) async {
     if (desk.transient ||
+        desk.generatingReport(current.id) ||
         current.plan.paused ||
         current.plan.sources.isEmpty ||
         !_visited.add(current.id)) {
@@ -311,11 +312,20 @@ class _ExplorePageState extends State<ExplorePage>
       };
       library = await widget.store.loadLibrary(loaded);
       if (mounted) {
-        setState(
-          () => _agents = loaded.isEmpty
-              ? [_defaultAgent]
-              : localizedAgents(loaded),
-        );
+        setState(() {
+          _agents = loaded.isEmpty ? [_defaultAgent] : localizedAgents(loaded);
+          final ongoing = _agents!.indexWhere(
+            (a) => desk.generatingReport(a.id),
+          );
+          final pending = _agents!.indexWhere(
+            (a) => desk.manualReport(a.id) != null,
+          );
+          _index = ongoing >= 0
+              ? ongoing
+              : pending >= 0
+              ? pending
+              : 0;
+        });
         unawaited(_refreshOnOpen(_agent));
       }
     } catch (_) {
