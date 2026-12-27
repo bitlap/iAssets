@@ -1,18 +1,22 @@
 iAssets: Stocks & Funds
 
-What are your stocks, funds, crypto and deposits worth today? See your balances across accounts in one currency. Drag along the chart to revisit a balance at the exchange rate saved for that day.
+Overview
+• See your stocks, funds, crypto and deposits in one currency. Check today’s change or drag along the chart to see past balances at each day’s saved exchange rates.
+
+Asset forecasts · Pro
+• Explore how your total assets might change over the next 3 months to 5 years using your existing records. Choose from ten models, compare up to five at once and check predictions against past balances. Estimates are for reference only. Past performance does not predict future results.
+
+Earnings calendar
+• Check upcoming dividends and interest in the earnings calendar, then record what you received. The annual summary separates stock gains and losses from dividends and interest. Expand a stock to see results and trade counts by account and compare with last year.
 
 Stocks and funds across accounts
 • Track costs, gains and after-tax dividends separately for each account. Find stocks, ETFs and funds across markets including the US, Hong Kong and mainland China. Check dividend and split notices, and revisit trades after closing a position.
 
-Deposits and maturity reminders
-• Track savings and term deposits, estimate interest and group assets by category. See how exchange rates affect your total, set maturity reminders and record balance changes or transfers between accounts in the same currency.
-
 Read-only crypto tracking · Pro
 • View Binance spot, futures and lead trader assets via read-only API access. No trading or transfer permissions are needed. Credentials can sync through iCloud Keychain on the same Apple Account. They are never sent to our servers or included in JSON backups.
 
-See what’s due this month
-• Check upcoming dividends and interest in the earnings calendar, then record what you received. The annual summary separates stock gains and losses from dividends and interest. Expand a stock to see results and trade counts by account and compare with last year.
+Deposits and maturity reminders
+• Track savings and term deposits, estimate interest and group assets by category. See how exchange rates affect your total, set maturity reminders and record balance changes or transfers between accounts in the same currency.
 
 Privacy and sync
 • No sign-up required. Keep records on your device, lock the app with Face ID or Touch ID and hide amounts with a tap.
@@ -20,9 +24,6 @@ Privacy and sync
 
 On iPhone and iPad
 • Use Dark Mode and check your totals with Home Screen and Lock Screen widgets.
-
-Asset forecasts · Pro
-Explore how your total assets might change over the next 3 months to 5 years using your existing records. Choose from ten models, compare up to five at once and check predictions against past balances. Estimates are for reference only. Past performance does not predict future results.
 
 Free and Pro
 • Start for free. Pro also removes limits on stocks and manual asset entries, lets you add custom stocks and supports backup imports and exports. Subscribe or make a one-time lifetime purchase. Eligible accounts can try the monthly plan free for one month. It then renews automatically at the local monthly price. Apple determines eligibility.

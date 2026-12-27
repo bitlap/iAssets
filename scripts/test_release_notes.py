@@ -91,7 +91,7 @@ class ReleaseNotesTests(unittest.TestCase):
     def test_incomplete_product_template_is_rejected(self):
         path = checker.product_path('ja')
         path.write_text(path.read_text().replace('• ', '', 1))
-        with self.assertRaisesRegex(ValueError, '8 aligned product features'):
+        with self.assertRaisesRegex(ValueError, '10 aligned product features'):
             checker.validate('2.2.0')
 
     def test_shared_beta_copy_keeps_features_but_omits_billing(self):
@@ -122,10 +122,20 @@ class ReleaseNotesTests(unittest.TestCase):
     def test_store_cannot_lead_with_pro(self):
         path = checker.product_path('en')
         blocks = path.read_text().split('\n\n')
-        blocks[1], blocks[8] = blocks[8], blocks[1]
+        blocks[1], blocks[2] = blocks[2], blocks[1]
         path.write_text('\n\n'.join(blocks))
         with self.assertRaisesRegex(ValueError, 'expected core features'):
             checker.validate('2.2.0')
+
+    def test_store_paid_features_are_labelled(self):
+        path = checker.product_path('en')
+        blocks = path.read_text().split('\n\n')
+        for index in (2, 5):
+            changed = blocks.copy()
+            changed[index] = changed[index].replace('Pro', '', 1)
+            path.write_text('\n\n'.join(changed))
+            with self.assertRaisesRegex(ValueError, 'missing Pro label'):
+                checker.validate('2.2.0')
 
     def test_missing_sync_topic_is_rejected(self):
         path = checker.product_path('ja')

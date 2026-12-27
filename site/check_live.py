@@ -7,7 +7,8 @@ from concurrent.futures import ThreadPoolExecutor
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from build import ICONS, LANGS, OUT
+from build import LANGS, OUT
+from showcase import SCENES
 
 BASE = 'https://bitlap.org/iAssets/'
 STAMP = 'site.sha256'
@@ -17,10 +18,10 @@ def inventory():
     paths = {'style.css', 'platform.mjs', 'sitemap.xml', 'media/icon.png'}
     for folder, _, prefix in LANGS.values():
         paths.update([folder + 'index.html', 'privacy/' + folder + 'index.html'])
-        paths.update(f'media/{prefix}-light-{scene}.webp' for scene in ICONS)
-        paths.update(f'media/ipad-{prefix}-light-{scene}.webp' for scene in ICONS)
-        paths.update(f'media/android-{prefix}-light-{scene}.png' for scene in ICONS)
-        paths.update(f'media/android-tablet-{prefix}-light-{scene}.png' for scene in ICONS)
+        paths.update(f'media/{prefix}-light-{scene}.webp' for scene in SCENES)
+        paths.update(f'media/ipad-{prefix}-light-{scene}.webp' for scene in SCENES)
+        paths.update(f'media/android-{prefix}-light-{scene}.png' for scene in SCENES)
+        paths.update(f'media/android-tablet-{prefix}-light-{scene}.png' for scene in SCENES)
     for path in OUT.rglob('*'):
         if path.is_symlink() or (path.is_file() and
                 path.relative_to(OUT).as_posix() not in paths | {'.nojekyll', STAMP}):

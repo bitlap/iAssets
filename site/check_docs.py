@@ -8,6 +8,8 @@ import subprocess
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+from showcase import images as showcase_images
+
 ROOT = Path(__file__).resolve().parents[1]
 LINK = re.compile(r'\]\(<?([^\s)>]+)|<(?:img|a)\s+[^>]*?\b(?:src|href)="([^"]+)"')
 
@@ -103,6 +105,9 @@ def check(*, release=False, review_android=None):
             errors.append(error)
     if errors:
         raise SystemExit('\n'.join(errors))
+    for path, _ in showcase_images():
+        if path not in tracked:
+            errors.append(f'Untracked showcase image: {path}')
     if release or review_android is not None:
         inputs = review_inputs(ROOT, tracked, android)
         if review_android is not None:

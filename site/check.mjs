@@ -96,20 +96,20 @@ async function checkPreviewPreferences() {
       await page.locator('nav a[lang="zh-Hant"]').click();
       await page.waitForFunction(() => document.querySelector('[data-platform=android]').getAttribute('aria-selected') === 'true');
       assert.equal(await page.locator('[data-platform=android]').getAttribute('aria-selected'), 'true');
-      assert.ok((await page.locator('.art img').first().getAttribute('src')).includes('android-zh-hant-light-stocks.png'));
+      assert.ok((await page.locator('.art img').first().getAttribute('src')).includes('android-zh-hant-light-overview.png'));
       await selectPreview(page, 'ios');
       await page.locator('[data-device=ios]').press('ArrowRight');
       assert.equal(await page.locator('[data-device=ipad]').getAttribute('aria-selected'), 'true');
       await page.locator('nav a[lang="en"]').click();
       await page.waitForFunction(() => document.querySelector('[data-device=ipad]').getAttribute('aria-selected') === 'true');
       assert.equal(await page.locator('[data-device=ipad]').getAttribute('aria-selected'), 'true');
-      assert.ok((await page.locator('.art img').last().getAttribute('src')).includes('ipad-en-light-analysis-annual.webp'));
+      assert.ok((await page.locator('.art img').last().getAttribute('src')).includes('ipad-en-light-stocks.webp'));
       await selectPreview(page, 'androidtablet');
       await page.locator('[data-platform=ios]').click();
       assert.equal(await page.locator('[data-device=ipad]').getAttribute('aria-selected'), 'true');
       await page.locator('[data-platform=android]').click();
       assert.equal(await page.locator('[data-device=androidtablet]').getAttribute('aria-selected'), 'true');
-      assert.ok((await page.locator('.art img').last().getAttribute('src')).includes('android-tablet-en-light-analysis-annual.png'));
+      assert.ok((await page.locator('.art img').last().getAttribute('src')).includes('android-tablet-en-light-stocks.png'));
     } else {
       await selectPreview(page, 'androidtablet');
       assert.equal(await page.locator('[data-device=androidtablet]').getAttribute('aria-selected'), 'true');
@@ -159,8 +159,9 @@ try {
     assert.equal(await page.locator('input,form').count(), 0);
     assert.equal(await page.locator('script').count(), 2);
     const sections = page.locator('summary');
-    const scenes = ['stocks','analysis-annual','analysis-calendar','assets','currency','reminders','crypto','analysis-forecast'];
+    const scenes = ['overview','analysis-forecast','analysis-calendar','stocks','crypto','assets'];
     const prefix = {en:'en','zh-Hans':'zh','zh-Hant':'zh-hant'}[code];
+    assert.ok((await page.locator('meta[property="og:image"]').getAttribute('content')).endsWith('/media/' + prefix + '-light-overview.webp'));
     const platformGroups = page.locator('.closing-platform');
     assert.equal(await platformGroups.count(), 2);
     assert.deepEqual(await platformGroups.nth(0).locator('a').evaluateAll(nodes => nodes.map(a => a.href)),
@@ -170,11 +171,11 @@ try {
     await page.locator('.ipad-feature-link').click();
     assert.equal(await page.locator('[data-device=ipad]').getAttribute('aria-selected'), 'true');
     assert.equal(await page.locator('.art img').last().getAttribute('src'),
-      `${lang ? '../' : './'}media/ipad-${prefix}-light-analysis-annual.webp`);
+      `${lang ? '../' : './'}media/ipad-${prefix}-light-stocks.webp`);
     await selectPreview(page, 'ios');
     assert.equal(await sections.count(), scenes.length);
     await selectPreview(page, 'ios');
-    assert.equal(await page.locator('.art img').last().evaluate(img => img.src), origin + 'media/' + prefix + '-light-analysis-annual.webp');
+    assert.equal(await page.locator('.art img').last().evaluate(img => img.src), origin + 'media/' + prefix + '-light-stocks.webp');
     assert.equal(await page.locator('.workflow-card').count(), 3);
     assert.ok((await page.locator('.preview-note').innerText()).trim());
     for (const [width, height, colorScheme] of layouts) {
@@ -192,12 +193,20 @@ try {
       else assert.ok(cards[1].x >= cards[0].right - 1 && cards[1].y === cards[0].y);
       for (const platform of ['ios','ipad','android','androidtablet']) {
       await selectPreview(page, platform);
+      const devicePrefix = {ios:'',ipad:'ipad-',android:'android-',androidtablet:'android-tablet-'}[platform];
+      const urlFor = scene => origin + 'media/' + devicePrefix + prefix + '-light-' + scene + (platform.startsWith('android') ? '.png' : '.webp');
+      const hero = page.locator('.art img');
+      assert.deepEqual(await hero.evaluateAll(imgs => imgs.map(img => img.src)), ['overview','stocks'].map(urlFor));
+      for (const img of await hero.all()) {
+        assert.ok(await img.isVisible());
+        await img.evaluate(el => el.decode());
+      }
       for (let step = 1; step <= scenes.length; step++) {
         const index = step % scenes.length;
         await sections.nth(index).click();
         assert.equal(await page.locator('details[open]').count(), 1);
         const preview = page.locator('details[open] a.device');
-        const expected = origin + 'media/' + (platform === 'android' ? 'android-' : platform === 'androidtablet' ? 'android-tablet-' : platform === 'ipad' ? 'ipad-' : '') + prefix + '-light-' + scenes[index] + (platform.startsWith('android') ? '.png' : '.webp');
+        const expected = urlFor(scenes[index]);
         assert.equal(await preview.evaluate(a => a.href), expected);
         await preview.locator('img').scrollIntoViewIfNeeded();
         await page.waitForFunction(image => image.complete && image.naturalWidth > 0,
@@ -252,7 +261,7 @@ try {
     assert.equal(page.url(), origin + (lang || '?lang=en'));
   }
   assert.deepEqual(errors, []);
-  console.log('6 pages, 60 layouts, responsive workflow, privacy navigation, 384 feature selections and full-size links passed');
+  console.log('6 pages, 60 layouts, responsive workflow, privacy navigation, 288 feature selections and full-size links passed');
 } finally {
   await browser.close();
 }
