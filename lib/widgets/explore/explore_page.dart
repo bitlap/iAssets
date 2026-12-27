@@ -625,30 +625,6 @@ class _ExplorePageState extends State<ExplorePage> {
       children: [
         _sectionHeading(Icons.shield_outlined, L10n.t('researchPrivacy')),
         Text(L10n.t('researchDisclaimer'), style: TextStyles.body13Grey),
-        Text(L10n.t('exploreOffline'), style: TextStyles.body13Grey),
-        Text(FeedRights.notice, style: TextStyles.body13Grey),
-        Wrap(
-          spacing: 12,
-          children: [
-            for (final publisher in FeedRights.values)
-              TextButton(
-                onPressed: () async {
-                  try {
-                    if (await launchUrl(
-                      Uri.parse(publisher.terms),
-                      mode: LaunchMode.externalApplication,
-                    )) {
-                      return;
-                    }
-                  } catch (_) {}
-                  if (context.mounted) {
-                    CenterToast.error(context, L10n.t('proLinkError'));
-                  }
-                },
-                child: Text(publisher.credit),
-              ),
-          ],
-        ),
       ],
     );
     return _frame(

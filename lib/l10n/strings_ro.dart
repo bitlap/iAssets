@@ -137,8 +137,7 @@ const Map<String, String> stringsRo = {
   "researchCompanyDesc":
       "Evaluează rezultatele, activitatea, anunțurile și riscurile.",
   "researchPrivacy": "Confidențialitate",
-  "researchDisclaimer": "Înregistrările și rapoartele rămân pe dispozitiv. Se folosesc numele și simbolurile acțiunilor asociate și surse publice. Fără alte date patrimoniale. Nu este consultanță de investiții.",
-  "exploreOffline": "Modelul extern primește direct nume, simboluri, titluri publice și date. Furnizorul poate percepe taxe și păstra date. Modelul local rulează pe dispozitiv. Pentru raportul consolidat, analizele surselor și numerele de referință sunt retrimise aceluiași serviciu IA.",
+  "researchDisclaimer": "Cercetarea se salvează pe dispozitiv. Pentru rapoarte, modelul primește numele și simbolurile acțiunilor asociate, știri publice, instrucțiuni și notițele și evaluările partajate. Serviciile externe pot percepe taxe și păstra date. Rapoartele nu sunt recomandări de investiții.",
   "exploreReport": "Raport",
   "exploreNotice": "Verifică rezumatul AI cu sursele.",
   "exploreEmptyFeed": "Fără rezultate.",

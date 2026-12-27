@@ -45,29 +45,44 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
     final revisions = {
       for (final (i, row) in versions.indexed) row.event: versions.length - i,
     };
-    Widget article(MemoryEntry row) => DetailPanel(
-      children: [
-        Text(
-          [
-            if (versions.length > 1) 'v${revisions[row.event]}',
-            AppDateTime.timestamp(row.event.publishedAt),
-            L10n.t(row.event.branch.label),
-          ].join(' · '),
-          style: TextStyles.body13Grey,
-        ),
-        _sectionHeading(Icons.article_outlined, row.event.fact),
-        if (row.body.isNotEmpty)
-          SelectableText(row.body, style: TextStyles.bodyRegular),
-        TextButton.icon(
-          onPressed: () => _open(row.event),
-          icon: Icon(
-            preview ? Icons.article_outlined : Icons.open_in_new,
-            size: 17,
+    Widget article(MemoryEntry row) {
+      final publisher = FeedRights.values
+          .where((p) => p.includes(row.event.source))
+          .firstOrNull;
+      return DetailPanel(
+        children: [
+          Text(
+            [
+              if (versions.length > 1) 'v${revisions[row.event]}',
+              AppDateTime.timestamp(row.event.publishedAt),
+              L10n.t(row.event.branch.label),
+            ].join(' · '),
+            style: TextStyles.body13Grey,
           ),
-          label: Text(preview ? L10n.t("demoResearch") : row.event.source.host),
-        ),
-      ],
-    );
+          _sectionHeading(Icons.article_outlined, row.event.fact),
+          if (row.body.isNotEmpty)
+            SelectableText(row.body, style: TextStyles.bodyRegular),
+          if (publisher != null)
+            Text(
+              publisher == FeedRights.ogl
+                  ? '${publisher.credit} · ${FeedRights.notice}'
+                  : publisher.credit,
+              style: TextStyles.body13Grey,
+            ),
+          TextButton.icon(
+            onPressed: () => _open(row.event),
+            icon: Icon(
+              preview ? Icons.article_outlined : Icons.open_in_new,
+              size: 17,
+            ),
+            label: Text(
+              preview ? L10n.t("demoResearch") : row.event.source.host,
+            ),
+          ),
+        ],
+      );
+    }
+
     final heading = _sectionHeading(Icons.link, _relatedReports(links.length));
     if (links.isEmpty) {
       return _emptyResults(

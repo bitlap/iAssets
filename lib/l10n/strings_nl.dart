@@ -140,8 +140,7 @@ const Map<String, String> stringsNl = {
   "researchCompanyDesc":
       "Beoordeel resultaten, activiteiten, berichten en risico’s.",
   "researchPrivacy": "Gegevensprivacy",
-  "researchDisclaimer": "Onderzoek en rapporten blijven op het apparaat. Namen en codes van gekoppelde aandelen en openbare feeds worden gebruikt. Geen andere vermogensgegevens. Geen beleggingsadvies.",
-  "exploreOffline": "Externe modellen ontvangen direct namen, codes, openbare koppen en data. De aanbieder kan kosten rekenen en gegevens bewaren. Lokale modellen werken op het apparaat. Voor het gecombineerde rapport gaan bronanalyses en verwijzingsnummers terug naar dezelfde AI-dienst.",
+  "researchDisclaimer": "Onderzoek wordt op dit apparaat opgeslagen. Voor rapporten ontvangt het model namen en symbolen van gekoppelde aandelen, openbaar nieuws, instructies en gedeelde notities en beoordelingen. Externe diensten kunnen kosten rekenen en gegevens bewaren. Rapporten zijn geen beleggingsadvies.",
   "exploreReport": "Onderzoeksrapport",
   "exploreNotice": "Controleer de AI-samenvatting aan de hand van de bronnen.",
   "exploreEmptyFeed": "Geen resultaat.",

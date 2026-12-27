@@ -622,5 +622,9 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.textContaining('不构成投资建议'), findsOneWidget);
+    expect(find.textContaining('Open Government Licence'), findsNothing);
+    expect(find.text('GOV.UK'), findsNothing);
+    expect(find.text('Federal Reserve Board'), findsNothing);
+    expect(find.text('U.S. Bureau of Economic Analysis'), findsNothing);
   });
 }

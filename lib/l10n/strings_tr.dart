@@ -141,8 +141,7 @@ const Map<String, String> stringsTr = {
   "researchCompanyDesc":
       "Sonuçları, gelişmeleri, duyuruları ve riskleri inceleyin.",
   "researchPrivacy": "Veri gizliliği",
-  "researchDisclaimer": "Kayıtlar ve raporlar cihazda kalır. Bağlı hisse adları, kodları ve açık kaynaklar kullanılır. Diğer varlık verileri okunmaz. Yatırım tavsiyesi değildir.",
-  "exploreOffline": "Harici model adları, kodları, açık haber başlıklarını ve tarihleri doğrudan alır. Sağlayıcı ücret alabilir ve verileri saklayabilir. Yerel model cihazda çalışır. Birleşik rapor için kaynak analizleri ve atıf numaraları aynı model hizmetine geri gönderilir.",
+  "researchDisclaimer": "Araştırmalar cihazda saklanır. Raporlar için modele bağlı hisselerin adları ve kodları, kamuya açık haberler, talimatlar ve paylaştığınız notlar ile değerlendirmeler gönderilir. Harici hizmetler ücret alabilir ve verileri saklayabilir. Raporlar yatırım tavsiyesi değildir.",
   "exploreReport": "Araştırma raporu",
   "exploreNotice": "YZ özetini kaynaklarla karşılaştırın.",
   "exploreEmptyFeed": "Eşleşme yok.",

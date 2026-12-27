@@ -138,8 +138,7 @@ const Map<String, String> stringsDe = {
   "researchCompanyDesc":
       "Ergebnisse, Geschäftsentwicklung, Meldungen und Risiken prüfen.",
   "researchPrivacy": "Datenschutz",
-  "researchDisclaimer": "Berichte und Aufzeichnungen bleiben auf dem Gerät. Namen und Kürzel verknüpfter Aktien sowie öffentliche Feeds werden genutzt. Keine anderen Vermögensdaten. Keine Anlageberatung.",
-  "exploreOffline": "Externe Modelle erhalten direkt Namen, Kürzel, öffentliche Überschriften und Zeitangaben. Anbieter können Gebühren erheben und Daten speichern. Lokale Modelle arbeiten auf dem Gerät. Für den Gesamtbericht gehen Quellenanalysen und Belegnummern an denselben Modelldienst zurück.",
+  "researchDisclaimer": "Recherchen werden auf dem Gerät gespeichert. Für Berichte erhält das Modell Namen und Kürzel verknüpfter Aktien, öffentliche Nachrichten, Anweisungen und freigegebene Notizen und Bewertungen. Externe Dienste können Gebühren erheben und Daten speichern. Keine Anlageberatung.",
   "exploreReport": "Recherchebericht",
   "exploreNotice": "KI-Zusammenfassung mit den Quellen abgleichen.",
   "exploreEmptyFeed": "Keine Treffer.",

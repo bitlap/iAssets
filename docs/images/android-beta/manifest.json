@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "04b27a8c832b99503fc7e3cfae0136b2f3ebe7dce80a9090f4fb341a5a72d263",
+    "uiSha256": "501bd9a9dd1290d76366513613defb38e32f50849b8fc10f3b56db1452244cac",
     "iosManifestSha256": "9231ff176533f808084504d3641c522cb87c8ba7bf10320ede7231c42b63ce53",
     "androidCaptureSha256": "8b41f74d56ff769a64782de1559ad25f23a9db9cd76482e58ed400ab8c97ad1a",
-    "reason": "复用已核对的手机和平板三语展示图。仅调整 AI 探索详情及搜索空状态的居中方式，八个展示场景均未涉及。"
+    "reason": "复用已核对的手机和平板三语展示图。本次仅精简 AI 探索隐私卡片和调整来源署名位置，八个展示场景未包含相关页面。"
   }
 }
