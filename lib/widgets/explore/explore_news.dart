@@ -13,31 +13,43 @@ class _ReportButton extends StatelessWidget {
   const _ReportButton({
     required this.onPressed,
     this.refresh = false,
+    this.history,
     required this.action,
   });
   final VoidCallback? onPressed;
   final _ReportAction action;
   final bool refresh;
+  final Widget? history;
 
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     spacing: AppLayout.listItemGap,
     children: [
-      FilledButton(
-        key: const ValueKey('get-report'),
-        style: AppButtonStyle.filled(),
-        onPressed: onPressed,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          spacing: AppLayout.sectionGap,
-          children: [
-            Icon(refresh ? Icons.refresh : Icons.auto_awesome, size: 18),
-            Flexible(
-              child: Text(L10n.t(action.label), textAlign: TextAlign.center),
+      Row(
+        children: [
+          Expanded(
+            child: FilledButton(
+              key: const ValueKey('get-report'),
+              style: AppButtonStyle.filled(),
+              onPressed: onPressed,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                spacing: AppLayout.sectionGap,
+                children: [
+                  Icon(refresh ? Icons.refresh : Icons.auto_awesome, size: 18),
+                  Flexible(
+                    child: Text(
+                      L10n.t(action.label),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ],
-        ),
+          ),
+          ?history,
+        ],
       ),
       Text(
         L10n.t(action.hint),
@@ -628,6 +640,34 @@ class _NewsState extends State<_News>
     );
   }
 
+  Widget _refreshStatus(bool busy) {
+    final progress = desk.refreshProgress(agent.id);
+    final error = !busy && desk.failed.contains(agent.id);
+    final fraction = progress == null
+        ? ''
+        : '${_count(progress.completed)}/${_count(progress.total)}';
+    final label = [
+      if (busy)
+        '${L10n.t("dataRefreshing")} $fraction'.trimRight()
+      else if (error)
+        _failures()
+      else if (progress != null) ...[
+        L10n.t('aiUpdated'),
+        fraction,
+      ] else
+        '${L10n.t("exploreFeed")} · ${_count(agent.plan.sources.length)}',
+      if (!busy && progress != null)
+        '${L10n.t("reportNews")} +${_count(progress.added)}',
+    ].join(' · ');
+    return Text(
+      label,
+      key: const ValueKey('news-refresh-status'),
+      style: error
+          ? _ExploreText.detail.copyWith(color: AppColors.warningText)
+          : _ExploreText.detail,
+    );
+  }
+
   Widget _top(List<PublicEvidence> events, bool busy) {
     final reports = journal.reports.where((r) => r.claims.isNotEmpty).toList();
     final visibleNotes = const ResearchRuntime().reportNotes(agent);
@@ -713,36 +753,18 @@ class _NewsState extends State<_News>
               '${L10n.t("exploreNews")} · ${_count(events.length)}',
               style: _ExploreText.title,
             ),
-            subtitle: _tileDetail(
-              Text(
-                desk.failed.contains(agent.id)
-                    ? _failures()
-                    : '${L10n.t("exploreFeed")} · ${agent.plan.sources.length}',
-                style: _ExploreText.detail,
-              ),
-            ),
+            subtitle: _tileDetail(_refreshStatus(busy)),
             onTap: generating ? null : _list,
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                if (busy)
+                if (busy) ...[
                   const SizedBox.square(
-                    dimension: 20,
+                    dimension: 18,
                     child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                else if (!preview)
-                  IconButton(
-                    color: AppColors.accent,
-                    icon: const Icon(Icons.refresh),
-                    tooltip: L10n.t('cryptoRefresh'),
-                    onPressed:
-                        agent.plan.paused ||
-                            desk.transient ||
-                            generating ||
-                            agent.plan.sources.isEmpty
-                        ? null
-                        : () => _refresh(),
                   ),
+                  const SizedBox(width: AppLayout.sectionGap),
+                ],
                 _disclosure,
               ],
             ),
@@ -875,6 +897,7 @@ class _NewsState extends State<_News>
               else
                 _ReportButton(
                   action: _ReportAction.source,
+                  history: _historyAction(_ReportType.news),
                   onPressed: busy || generating
                       ? null
                       : () {

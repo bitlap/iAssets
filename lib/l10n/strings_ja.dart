@@ -25,6 +25,8 @@ const Map<String, String> stringsJa = {
   "memoryCorrections": "訂正",
   "memorySince": "前回のレポート以降の更新",
   "reportCombined": "総合",
+  "reportTrend": "トレンド",
+  "refreshOnOpen": "開いたとき",
   "reportNews": "ニュース",
   "noteMemory": "長期記憶",
   "noteOrigin": "元のレポート",
@@ -177,7 +179,8 @@ const Map<String, String> stringsJa = {
   "explorePause": "購読を一時停止",
   "exploreUpdate": "購読に更新があります",
   "exploreDaily": "毎日の概要の通知",
-  "exploreAuto": "保存後に公開フィードを取得します。iOS が更新を見送る場合があります。通知で処理は始まりません。",
+  "exploreAuto":
+      "エージェントを開いたときと保存したときに公開フィードを取得します。iOS が更新を見送る場合があります。通知で処理は始まりません。",
   "exploreCompany": "企業分析",
   "researchCompanyDesc": "業績、事業動向、開示と経営リスクを分析します。",
   "researchPrivacy": "データとプライバシー",

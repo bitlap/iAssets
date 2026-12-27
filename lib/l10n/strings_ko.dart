@@ -26,6 +26,8 @@ const Map<String, String> stringsKo = {
   "memoryCorrections": "정정",
   "memorySince": "지난 보고서 이후 업데이트",
   "reportCombined": "종합",
+  "reportTrend": "추세",
+  "refreshOnOpen": "열 때",
   "reportNews": "뉴스",
   "noteMemory": "장기 기억",
   "noteOrigin": "원본 보고서",
@@ -178,7 +180,8 @@ const Map<String, String> stringsKo = {
   "explorePause": "구독 일시 중지",
   "exploreUpdate": "구독 소식 업데이트",
   "exploreDaily": "매일 브리핑 알림",
-  "exploreAuto": "저장하면 공개 피드를 가져옵니다. iOS가 갱신을 건너뛸 수 있으며 알림은 작업을 실행하지 않습니다.",
+  "exploreAuto":
+      "에이전트를 열거나 저장하면 공개 피드를 가져옵니다. iOS가 갱신을 건너뛸 수 있으며 알림은 작업을 실행하지 않습니다.",
   "exploreCompany": "기업 분석",
   "researchCompanyDesc": "실적, 사업 동향, 공시와 경영 위험을 분석합니다.",
   "researchPrivacy": "데이터 개인정보 보호",

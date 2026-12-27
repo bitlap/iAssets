@@ -6,7 +6,7 @@
 
 ```mermaid
 flowchart LR
-    A["手动刷新或到期任务"] --> B["合并相同来源的请求"]
+    A["进入探索、手动刷新或到期任务"] --> B["合并相同来源的请求"]
     B --> C["HTTPS 获取并解析"]
     C -->|成功| D["复核配置和任务期限"]
     D -->|仍有效| E["事务写入事件、修订与检查时间"]
@@ -15,6 +15,7 @@ flowchart LR
     E --> H["检查更新通知条件"]
 ```
 
+- 进入探索后，每个智能体首次显示时请求其公开来源，跳过暂停状态、无来源和示例。页面内切换不重复请求，快讯详情保留手动刷新。同一智能体不会并发刷新。进度按已处理来源计数，新增数按 SQLite 首次入库的事件计数，重复和修订不计入。此流程不调用模型。
 - [ResearchDesk](../../lib/ai/research/research_desk.dart)在前台补跑到期任务。后台由 [iOS BGAppRefreshTask](../../ios/Runner/ExploreBridge.swift) 或 [Android WorkManager](../../lib/task/profit_task.dart) 调度。暂停的智能体跳过自动采集。定时提醒独立于刷新。
 - [FeedSource](../../lib/ai/feeds/feed_source.dart) 仅请求公开 HTTPS 地址，拒绝重定向。超时 8 秒，GDELT 为 20 秒。响应上限 1,500,000 字节，最多解析 200 条，支持 RSS、RDF、Atom 和 JSON Feed。
 - [归档](../../lib/ai/research/research_memory.dart)按来源 ID 和 GUID 识别事件，缺少 GUID 时用原文链接。内容变化保留修订。近期列表限 250 条，历史检索使用完整归档。
@@ -119,6 +120,8 @@ flowchart TD
 **首页综合报告**由[报告入口](../../lib/widgets/explore/explore_news.dart)读取[已分享笔记](../../lib/ai/core/research_runtime.dart)和[授权评价](../../lib/ai/research/research_journal.dart)。笔记和评价用于提出待验证的问题，只有本次公开资讯可作为引文。保存笔记或评价不会触发请求。切换模型会关闭笔记分享。评价按模型配置匹配，切回原配置后仍可使用。清除研究记忆会删除归档、跟踪词、刷新记录和模型缓存，撤销评价分享，保留笔记分享设置。
 
 [笔记详情](../../lib/widgets/explore/note_details.dart)用智能体 ID 与报告创建时间定位原报告，再按笔记 ID 查找引用该笔记的综合报告。文章按链接和标题去重。SQLite 在同一事务中删除原报告及其自建笔记。综合报告记录参与分析的笔记 ID 和版本，不复制笔记正文。编辑保留 ID，删除后重建会生成新 ID。复用缓存仍核对版本关联。
+
+**报告类型**由已有记录判断。有趋势回顾数据的是趋势报告，其余带来源 ID 的是资讯报告，其余为综合报告。历史报告和关联报告共用筛选与计数。
 
 **关联筛选**按当前智能体的报告引文去重，跨修订版本匹配同一事件。证据时间线在 SQLite 分页前筛选，主题快讯按当前时间范围筛选。两者都不改变模型输入。
 

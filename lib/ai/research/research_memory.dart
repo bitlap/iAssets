@@ -80,7 +80,7 @@ class ResearchArchive {
         }
       });
 
-  Future<({bool alert, List<PublicEvidence> accepted})> ingest(
+  Future<({bool alert, int added, List<PublicEvidence> accepted})> ingest(
     ResearchAgent agent,
     String origin,
     List<PublicEvidence> batch,
@@ -122,6 +122,7 @@ class ResearchArchive {
     ).isEmpty;
     final accepted = <PublicEvidence>[];
     var alert = false;
+    var added = 0;
     for (final e in const ResearchRuntime().select(batch)) {
       final old = d.select(
         'SELECT seq,version,headline,body,link FROM evidence WHERE agent=? AND event=? AND latest=1',
@@ -145,6 +146,7 @@ class ResearchArchive {
         d.execute('UPDATE evidence SET latest=0 WHERE seq=?', [old['seq']]);
       }
       accepted.add(e);
+      if (old == null) added++;
       final published = e.publishedAt.millisecondsSinceEpoch;
       d.execute(
         '''INSERT INTO evidence(agent,origin,event,version,branch,published,observed,link,headline,body,latest,corrected)
@@ -178,7 +180,7 @@ class ResearchArchive {
       now,
       alert ? now : lastAlert,
     ]);
-    return (alert: alert, accepted: accepted);
+    return (alert: alert, added: added, accepted: accepted);
   });
 
   Future<void> follow(String id, String query, int? cursor) => db.run((d) {

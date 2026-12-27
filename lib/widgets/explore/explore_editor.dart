@@ -1064,7 +1064,7 @@ class _EditorState extends State<_Editor> {
                     for (final h in ResearchPlan.intervals)
                       appChoiceChip(
                         embedded: true,
-                        label: Text(h == 0 ? L10n.t('sortByManual') : '$h h'),
+                        label: Text(h == 0 ? L10n.t('refreshOnOpen') : '$h h'),
                         selected: h == hours,
                         onSelected: (_) => setState(() => hours = h),
                       ),

@@ -54,7 +54,7 @@ class DemoResearchDesk extends ResearchDesk {
           version: 1,
           branch: branch,
           source: Uri.parse(address),
-          publishedAt: now.subtract(Duration(hours: i == 0 ? 80 : 2)),
+          publishedAt: now.subtract(Duration(hours: i == 0 ? 180 : 2)),
           fact: headline,
         );
         events.add(event);
@@ -73,6 +73,7 @@ class DemoResearchDesk extends ResearchDesk {
         String text,
         List<PublicEvidence> items, {
         String? source,
+        ReportReview? review,
       }) => ResearchReport(
         time,
         label,
@@ -82,8 +83,13 @@ class DemoResearchDesk extends ResearchDesk {
             ? ResearchNote.versions([note])
             : const {},
         sourceId: source,
+        review: review,
         prompts: a.prompts.snapshot(
-          source == null ? PromptKind.combined : PromptKind.source,
+          review != null
+              ? PromptKind.trend
+              : source == null
+              ? PromptKind.combined
+              : PromptKind.source,
         ),
         topic: a.name,
       );
@@ -94,6 +100,28 @@ class DemoResearchDesk extends ResearchDesk {
           report(now.subtract(Duration(minutes: 10 + i)), L10n.t(insight[i]), [
             event,
           ], source: event.id),
+        report(
+          now.subtract(const Duration(minutes: 15)),
+          L10n.t(insight.last),
+          events,
+          review: ReportReview(
+            MemoryReview(
+              entries: const [],
+              bins: const [],
+              tracking: const [],
+              packet: events,
+              sources: {for (final event in events) event.source.host: 1},
+              current: 1,
+              previous: 1,
+              linked: 1,
+              revisions: 0,
+              sinceReport: null,
+              cursor: 2,
+              days: 7,
+              boundary: now.subtract(const Duration(days: 7, minutes: 15)),
+            ),
+          ),
+        ),
         past,
       ]);
       await setFeedback(

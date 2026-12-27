@@ -11,14 +11,32 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
   _ReportNotebook? get notebook => null;
   ResearchDesk get desk;
   Journal get journal => desk.journal(agent.id);
-  void _history() {
+  void _history([_ReportType type = _ReportType.all]) {
     Navigator.push(
       context,
       MaterialPageRoute<void>(
-        builder: (_) => _History(desk, journal, scopeName, _report, notebook!),
+        builder: (_) => _History(
+          desk,
+          journal,
+          scopeName,
+          _openHistorical,
+          notebook!,
+          initialFilter: type,
+        ),
       ),
     );
   }
+
+  Future<void> _openHistorical(ResearchReport report) =>
+      _report(report, fromHistory: true);
+
+  Widget _historyAction(_ReportType type) => IconButton(
+    key: ValueKey('history-${type.name}'),
+    icon: const Icon(Icons.history_rounded, size: 20),
+    color: AppColors.accent,
+    tooltip: '${L10n.t("reportHistory")} · ${L10n.t(type.label)}',
+    onPressed: () => _history(type),
+  );
 
   ResearchPlan? indexedPlan;
   Map<String, String> sourceNames = {};
@@ -156,7 +174,11 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
     );
   }
 
-  Future<void> _report(ResearchReport r, {bool fromNote = false}) async {
+  Future<void> _report(
+    ResearchReport r, {
+    bool fromNote = false,
+    bool fromHistory = false,
+  }) async {
     final owner = agent.id;
     final stale = !desk.transient
         ? !await desk.archive.current(owner, r.events)
@@ -379,6 +401,9 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
               );
             },
           ),
+          actions: !fromHistory && !r.isCombined && notebook != null
+              ? [_historyAction(_ReportType.of(r))]
+              : null,
         ),
       ),
     );

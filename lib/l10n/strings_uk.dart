@@ -26,6 +26,8 @@ const Map<String, String> stringsUk = {
   "memoryCorrections": "Виправлення",
   "memorySince": "Від останнього звіту",
   "reportCombined": "Зведені",
+  "reportTrend": "Тренд",
+  "refreshOnOpen": "Під час відкриття",
   "reportNews": "Новини",
   "noteMemory": "Довготривала пам’ять",
   "noteOrigin": "Початковий звіт",
@@ -183,7 +185,7 @@ const Map<String, String> stringsUk = {
   "explorePause": "Призупинити підписку",
   "exploreUpdate": "Оновлення підписки",
   "exploreDaily": "Щоденне нагадування",
-  "exploreAuto": "Під час збереження завантажуються публічні стрічки. iOS може пропускати оновлення. Нагадування не запускають завдань.",
+  "exploreAuto": "Під час відкриття або збереження агента оновлюються публічні стрічки. iOS може пропускати оновлення. Нагадування не запускають завдань.",
   "exploreCompany": "Аналіз компаній",
   "researchCompanyDesc":
       "Оцінюйте результати, розвиток бізнесу, заяви й ризики.",

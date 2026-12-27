@@ -111,8 +111,7 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
       _gap,
       _reportTypeFilter(
         selected: filter,
-        total: all.length,
-        combined: all.where((link) => link.report.isCombined).length,
+        reports: all.map((link) => link.report),
         onChanged: onChanged,
       ),
     ];
@@ -172,7 +171,8 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
                         subtitle: _tileDetail(
                           Text(
                             [
-                              if (!report.isCombined) L10n.t('reportNews'),
+                              if (_ReportType.of(report) == _ReportType.news)
+                                L10n.t('reportNews'),
                               scopeName(report),
                               AppDateTime.timestamp(report.time),
                               if (revision == null)

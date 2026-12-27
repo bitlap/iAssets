@@ -25,6 +25,8 @@ const Map<String, String> stringsRo = {
   "memoryCorrections": "Corecții",
   "memorySince": "De la ultimul raport",
   "reportCombined": "Combinate",
+  "reportTrend": "Tendință",
+  "refreshOnOpen": "La deschidere",
   "reportNews": "Știri",
   "noteMemory": "Memorie pe termen lung",
   "noteOrigin": "Raport inițial",
@@ -178,7 +180,7 @@ const Map<String, String> stringsRo = {
   "explorePause": "Întrerupe abonamentul",
   "exploreUpdate": "Abonament actualizat",
   "exploreDaily": "Memento zilnic",
-  "exploreAuto": "La salvare se citesc fluxuri publice. iOS poate omite actualizări. Mementourile nu pornesc sarcini.",
+  "exploreAuto": "Fluxurile publice se actualizează când deschizi sau salvezi agentul. iOS poate omite actualizări. Mementourile nu pornesc sarcini.",
   "exploreCompany": "Analiza companiilor",
   "researchCompanyDesc":
       "Evaluează rezultatele, activitatea, anunțurile și riscurile.",

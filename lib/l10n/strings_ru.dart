@@ -26,6 +26,8 @@ const Map<String, String> stringsRu = {
   "memoryCorrections": "Поправки",
   "memorySince": "С последнего отчёта",
   "reportCombined": "Сводные",
+  "reportTrend": "Тренд",
+  "refreshOnOpen": "При открытии",
   "reportNews": "Новости",
   "noteMemory": "Долговременная память",
   "noteOrigin": "Исходный отчёт",
@@ -183,7 +185,7 @@ const Map<String, String> stringsRu = {
   "explorePause": "Приостановить подписку",
   "exploreUpdate": "Обновление подписки",
   "exploreDaily": "Ежедневное напоминание",
-  "exploreAuto": "При сохранении загружаются открытые ленты. iOS может пропускать обновления. Напоминания не запускают задачи.",
+  "exploreAuto": "При открытии или сохранении агента обновляются общедоступные ленты. iOS может пропускать обновления. Напоминания не запускают задачи.",
   "exploreCompany": "Анализ компаний",
   "researchCompanyDesc":
       "Изучайте результаты, развитие бизнеса, заявления и риски.",

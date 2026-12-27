@@ -163,8 +163,10 @@ void main() {
       },
     );
     await desk.refresh(agent, manual: true);
+    expect(desk.refreshProgress(agent.id), (completed: 3, total: 3, added: 3));
     offline = true;
     await desk.refresh(agent, manual: true);
+    expect(desk.refreshProgress(agent.id), (completed: 3, total: 3, added: 0));
     expect(desk.failures(agent.id), hasLength(2));
     expect(desk.journal(agent.id).events, hasLength(3));
     offline = false;
@@ -355,6 +357,8 @@ void main() {
         ),
       );
       await t.pumpAndSettle();
+      expect(desk.refreshes, 1);
+      expect(find.byIcon(Icons.refresh), findsNothing);
       final button = find.byKey(const ValueKey('open-news'));
       await t.ensureVisible(button);
       await t.tap(button);
@@ -364,7 +368,7 @@ void main() {
       expect(find.text(feeds.last.purpose), findsNothing);
       await t.drag(find.byType(RefreshIndicator), const Offset(0, 450));
       await t.pumpAndSettle();
-      expect(desk.refreshes, 1);
+      expect(desk.refreshes, 2);
       await t.pump(const Duration(seconds: 4));
       await t.pumpAndSettle();
       expect(t.takeException(), isNull);

@@ -34,6 +34,8 @@ class _SubscriptionChanged implements Exception {
   const _SubscriptionChanged();
 }
 
+typedef FeedRefreshProgress = ({int completed, int total, int added});
+
 /// Android workers have a separate engine. iOS reuses the foreground engine.
 /// Caches are independent of private agent configuration. A generation check
 /// rejects late network responses after editing, deletion or expiration.
@@ -51,12 +53,15 @@ class ResearchDesk extends ChangeNotifier {
   final Future<List<PublicEvidence>> Function(FeedSource)? fetcher;
   final _journals = <String, Journal>{};
   final _busy = <String>{};
+  final _progress = <String, FeedRefreshProgress>{};
+  FeedRefreshProgress? refreshProgress(String id) => _progress[id];
   final alertFailures = <String>{};
   final failed = <String>{};
   final _failures = <String, Map<String, ResearchFailure>>{};
   Map<String, ResearchFailure> failures(String agent) =>
       Map.unmodifiable(_failures[agent] ?? const <String, ResearchFailure>{});
   void _resetErrors(String id) {
+    _progress.remove(id);
     alertFailures.remove(id);
     _failures.remove(id);
     failed.remove(id);
@@ -183,6 +188,15 @@ class ResearchDesk extends ChangeNotifier {
         !_busy.add(a.id)) {
       return;
     }
+    var completed = 0, added = 0;
+    final total = sourceId == null ? a.plan.sources.length : 1;
+    void record() =>
+        _progress[a.id] = (completed: completed, total: total, added: added);
+    if (manual) {
+      record();
+    } else {
+      _progress.remove(a.id);
+    }
     final generation = _generation[a.id], epoch = _epoch;
     bool valid() => generation == _generation[a.id] && epoch == _epoch;
     notifyListeners();
@@ -239,13 +253,10 @@ class ResearchDesk extends ChangeNotifier {
             DateTime.fromMillisecondsSinceEpoch(now),
             bodies: items.bodies,
           );
+          added += committed.added;
           final alert = committed.alert;
           issues.remove(feed.id);
           if (alert) j.lastAlert = now;
-          if (updates.elapsedMilliseconds >= 200) {
-            notifyListeners();
-            updates.reset();
-          }
           if (alert && valid() && _mobile) {
             try {
               await exploreChannel.invokeMethod('alert', {
@@ -263,6 +274,12 @@ class ResearchDesk extends ChangeNotifier {
           if (!valid()) return;
           issues[feed.id] = ResearchFailure.from(error);
         }
+        completed++;
+        if (manual) record();
+        if (completed == 1 || updates.elapsedMilliseconds >= 200) {
+          notifyListeners();
+          updates.reset();
+        }
       }
       if (valid()) {
         if (issues.isNotEmpty) {
@@ -272,6 +289,7 @@ class ResearchDesk extends ChangeNotifier {
         }
       }
     } finally {
+      if (manual && (!valid() || completed != total)) _progress.remove(a.id);
       _busy.remove(a.id);
       notifyListeners();
     }

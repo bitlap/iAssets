@@ -251,6 +251,25 @@ class _ExplorePageState extends State<ExplorePage>
 
   bool _error = false;
   int _index = 0;
+  final _visited = <String>{};
+
+  Future<void> _refreshOnOpen(ResearchAgent current) async {
+    if (desk.transient ||
+        current.plan.paused ||
+        current.plan.sources.isEmpty ||
+        !_visited.add(current.id)) {
+      return;
+    }
+    try {
+      await desk.refresh(current, manual: true);
+    } catch (error) {
+      _visited.remove(current.id);
+      if (mounted && _agent.id == current.id) {
+        CenterToast.error(context, _problem(error));
+      }
+    }
+  }
+
   ResearchAgent get _defaultAgent =>
       ResearchAgent(id: 'default', name: 'iAssets');
   ResearchAgent get _agent => _agents![_index];
@@ -275,7 +294,7 @@ class _ExplorePageState extends State<ExplorePage>
       library = await widget.store.loadLibrary(loaded);
       if (mounted) {
         setState(() => _agents = loaded.isEmpty ? [_defaultAgent] : loaded);
-        unawaited(desk.refresh(_agent));
+        unawaited(_refreshOnOpen(_agent));
       }
     } catch (_) {
       if (mounted) setState(() => _error = true);
@@ -453,7 +472,8 @@ class _ExplorePageState extends State<ExplorePage>
                       jsonEncode(updated.plan.toJson()))) &&
           updated.plan.sources.isNotEmpty &&
           !updated.plan.paused) {
-        unawaited(desk.refresh(updated, manual: true));
+        _visited.remove(updated.id);
+        unawaited(_refreshOnOpen(updated));
       }
       if (mounted) {
         setState(() {
@@ -578,7 +598,7 @@ class _ExplorePageState extends State<ExplorePage>
   void _selectAgent(int i) {
     if (i == _index || i < 0 || i >= _agents!.length) return;
     setState(() => _index = i);
-    unawaited(desk.refresh(_agent));
+    unawaited(_refreshOnOpen(_agent));
   }
 
   double _drag = 0;
@@ -696,7 +716,7 @@ class _ExplorePageState extends State<ExplorePage>
               desk,
               journal,
               scopeName,
-              _report,
+              _openHistorical,
               notebook,
               key: ValueKey(agent.id),
               embedded: true,

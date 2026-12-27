@@ -26,6 +26,8 @@ const Map<String, String> stringsNl = {
   "memoryCorrections": "Correcties",
   "memorySince": "Sinds vorig rapport",
   "reportCombined": "Gecombineerd",
+  "reportTrend": "Trend",
+  "refreshOnOpen": "Bij openen",
   "reportNews": "Nieuws",
   "noteMemory": "Langetermijngeheugen",
   "noteOrigin": "Oorspronkelijk rapport",
@@ -183,7 +185,7 @@ const Map<String, String> stringsNl = {
   "explorePause": "Abonnement pauzeren",
   "exploreUpdate": "Abonnement bijgewerkt",
   "exploreDaily": "Dagelijkse herinnering",
-  "exploreAuto": "Opslaan haalt openbare feeds op. iOS kan updates overslaan. Meldingen starten geen taken.",
+  "exploreAuto": "Openbare feeds worden vernieuwd als je de agent opent of opslaat. iOS kan updates overslaan. Meldingen starten geen taken.",
   "exploreCompany": "Bedrijfsanalyse",
   "researchCompanyDesc":
       "Beoordeel resultaten, activiteiten, berichten en risico’s.",

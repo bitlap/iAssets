@@ -25,6 +25,8 @@ const Map<String, String> stringsDe = {
   "memoryCorrections": "Korrekturen",
   "memorySince": "Seit dem letzten Bericht",
   "reportCombined": "Gesamtberichte",
+  "reportTrend": "Trend",
+  "refreshOnOpen": "Beim Öffnen",
   "reportNews": "Nachrichten",
   "noteMemory": "Langzeitgedächtnis",
   "noteOrigin": "Ursprünglicher Bericht",
@@ -181,7 +183,7 @@ const Map<String, String> stringsDe = {
   "explorePause": "Feed pausieren",
   "exploreUpdate": "Abo aktualisiert",
   "exploreDaily": "Tägliche Erinnerung",
-  "exploreAuto": "Speichern ruft öffentliche Feeds ab. iOS kann Updates auslassen. Erinnerungen starten keine Aufgaben.",
+  "exploreAuto": "Beim Öffnen oder Speichern des Agenten werden öffentliche Feeds abgerufen. iOS kann Updates auslassen. Erinnerungen starten keine Aufgaben.",
   "exploreCompany": "Unternehmensanalyse",
   "researchCompanyDesc":
       "Ergebnisse, Geschäftsentwicklung, Meldungen und Risiken prüfen.",

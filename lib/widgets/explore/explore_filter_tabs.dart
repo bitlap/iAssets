@@ -150,12 +150,65 @@ class _ExploreFilterTabs<T extends Object> extends StatelessWidget {
         builder: (_, box) {
           final minWidth = width * options.length + inset * 2;
           if (box.maxWidth >= minWidth) return track;
-          return SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: SizedBox(width: minWidth, child: track),
+          return _ScrollableFilterTrack(
+            selected: selected,
+            count: options.length,
+            width: minWidth,
+            viewport: box.maxWidth,
+            child: track,
           );
         },
       ),
     );
   }
+}
+
+/// A history shortcut can open directly on a tab outside the viewport.
+class _ScrollableFilterTrack extends StatefulWidget {
+  const _ScrollableFilterTrack({
+    required this.selected,
+    required this.count,
+    required this.width,
+    required this.viewport,
+    required this.child,
+  });
+  final int selected, count;
+  final double width, viewport;
+  final Widget child;
+
+  double get offset => (width * (selected + .5) / count - viewport / 2)
+      .clamp(0.0, width - viewport)
+      .toDouble();
+
+  @override
+  State<_ScrollableFilterTrack> createState() => _ScrollableFilterTrackState();
+}
+
+class _ScrollableFilterTrackState extends State<_ScrollableFilterTrack> {
+  late final controller = ScrollController(
+    initialScrollOffset: widget.offset,
+    keepScrollOffset: false,
+  );
+
+  @override
+  void didUpdateWidget(_ScrollableFilterTrack oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.offset == widget.offset) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && controller.hasClients) controller.jumpTo(widget.offset);
+    });
+  }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => SingleChildScrollView(
+    controller: controller,
+    scrollDirection: Axis.horizontal,
+    child: SizedBox(width: widget.width, child: widget.child),
+  );
 }

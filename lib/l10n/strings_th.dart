@@ -25,6 +25,8 @@ const Map<String, String> stringsTh = {
   "memoryCorrections": "การแก้ไข",
   "memorySince": "ตั้งแต่รายงานล่าสุด",
   "reportCombined": "ภาพรวม",
+  "reportTrend": "แนวโน้ม",
+  "refreshOnOpen": "เมื่อเปิด",
   "reportNews": "ข่าว",
   "noteMemory": "ความจำระยะยาว",
   "noteOrigin": "รายงานต้นฉบับ",
@@ -178,8 +180,7 @@ const Map<String, String> stringsTh = {
   "explorePause": "หยุดติดตามชั่วคราว",
   "exploreUpdate": "มีข้อมูลใหม่",
   "exploreDaily": "เตือนดูสรุปรายวัน",
-  "exploreAuto":
-      "เมื่อบันทึกจะดึงฟีดสาธารณะ iOS อาจข้ามการอัปเดต การเตือนไม่เริ่มงาน",
+  "exploreAuto": "เมื่อเปิดหรือบันทึกเอเจนต์ ระบบจะดึงฟีดสาธารณะ iOS อาจข้ามการอัปเดต การเตือนไม่เริ่มงาน",
   "exploreCompany": "วิเคราะห์บริษัท",
   "researchCompanyDesc": "วิเคราะห์ผลประกอบการ ธุรกิจ ประกาศและความเสี่ยง",
   "researchPrivacy": "ความเป็นส่วนตัว",

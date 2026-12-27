@@ -19,6 +19,17 @@ import 'package:material_ui/material_ui.dart';
 
 class _Archive extends ResearchArchive {
   _Archive() : super(const ResearchDatabase(null));
+  @override
+  Future<({bool alert, int added, List<PublicEvidence> accepted})> ingest(
+    ResearchAgent agent,
+    String origin,
+    List<PublicEvidence> batch,
+    Map<String, String> bodies,
+    int now,
+    int lastAlert, {
+    FeedSource? scheduledFeed,
+  }) async => (alert: false, added: batch.length, accepted: batch);
+
   final MemoryEntry row = (
     event: (
       id: 'story',
@@ -89,6 +100,9 @@ class _ReadyStore extends MemoryResearchStore {
 }
 
 class _Desk extends ResearchDesk {
+  _Desk({Future<List<PublicEvidence>> Function(FeedSource)? fetch})
+    : super(fetcher: fetch ?? (_) async => []);
+
   void clearReports(String id) {
     journal(id).reports.clear();
     notifyListeners();
@@ -100,6 +114,74 @@ class _Desk extends ResearchDesk {
 }
 
 void main() {
+  testWidgets(
+    'open refreshes each active agent once, with progress and per-source failures',
+    (t) async {
+      L10n.applyLanguage('zh');
+      final store = MemoryResearchStore();
+      final gate = Completer<List<PublicEvidence>>();
+      var requests = 0;
+      final desk = _Desk(
+        fetch: (feed) async {
+          requests++;
+          if (requests == 2) return gate.future;
+          if (requests == 3) throw TimeoutException('offline');
+          return [];
+        },
+      );
+      await store.save([
+        for (final id in ['A', 'B', 'C'])
+          ResearchAgent(
+            id: id,
+            name: id,
+            plan: ResearchPlan(
+              paused: id == 'C',
+              subscriptions: [
+                for (final n in [1, 2])
+                  (
+                    address: 'https://example.org/$id/$n',
+                    branch: ResearchBranch.company,
+                    purpose: id,
+                  ),
+              ],
+            ),
+          ),
+      ]);
+      Widget page() => MaterialApp(
+        home: ExplorePage(store: store, desk: desk),
+      );
+      Future<void> pick(String id) async {
+        await t.tap(find.byKey(ValueKey('agent-choice-$id')));
+        await t.pumpAndSettle();
+      }
+
+      String status() => t
+          .widget<Text>(find.byKey(const ValueKey('news-refresh-status')))
+          .data!;
+      await t.pumpWidget(page());
+      await t.pump();
+      await t.pump();
+      expect(requests, 2);
+      expect(status(), contains('1/2'));
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      gate.complete([desk.archive.row.event]);
+      await t.pumpAndSettle();
+      expect(status(), contains('2/2'));
+      expect(status(), contains('+1'));
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      await pick('B');
+      expect(status(), contains(L10n.t('aiRefreshFailed')));
+      await pick('C');
+      await pick('A');
+      expect(requests, 4);
+      await t.pumpWidget(const SizedBox.shrink());
+      await t.pumpWidget(page());
+      await t.pumpAndSettle();
+      expect(requests, 6);
+      expect(desk.journal('A').reports, isEmpty);
+    },
+  );
+
   for (final entry in ['home', 'open-news', 'research-memory']) {
     testWidgets('report progress replaces the tapped button in $entry', (
       t,
@@ -166,6 +248,22 @@ void main() {
       }
       final button = find.byKey(const ValueKey('get-report'));
       await show(button);
+      if (entry != 'home') {
+        final type = entry == 'open-news' ? 'news' : 'trend';
+        final shortcut = find.byKey(ValueKey('history-$type'));
+        await t.tap(shortcut);
+        await t.pumpAndSettle();
+        expect(find.byKey(const ValueKey('history-search')), findsOneWidget);
+        final selected = find
+            .ancestor(
+              of: find.byKey(ValueKey('report-type-$type')),
+              matching: find.byType(Semantics),
+            )
+            .first;
+        expect(t.widget<Semantics>(selected).properties.selected, isTrue);
+        await t.pageBack();
+        await t.pumpAndSettle();
+      }
       final top = t.getTopLeft(button).dy;
       final pending = desk.archive.pending = Completer<bool>();
       await t.tap(button);
@@ -237,7 +335,7 @@ void main() {
   );
 
   testWidgets(
-    'history groups research reviews with news, not combined reports',
+    'history and linked reports distinguish trend, news and combined reports',
     (t) async {
       L10n.applyLanguage('zh');
       final store = MemoryResearchStore();
@@ -277,10 +375,14 @@ void main() {
       await t.tap(history);
       await t.pumpAndSettle();
       expect(find.text('全部 3'), findsOneWidget);
-      await t.tap(find.text('资讯 2'));
+      await t.tap(find.text('趋势 1'));
       await t.pumpAndSettle();
       expect(find.text('Finding review'), findsOneWidget);
-      expect(find.textContaining('资讯 · 趋势回顾'), findsOneWidget);
+      expect(find.textContaining('资讯 · 趋势回顾'), findsNothing);
+      expect(find.text('Finding source'), findsNothing);
+      await t.tap(find.text('资讯 1'));
+      await t.pumpAndSettle();
+      expect(find.text('Finding review'), findsNothing);
       expect(find.text('Finding source'), findsOneWidget);
       expect(find.text('Finding combined'), findsNothing);
       expect(find.text('全部 3'), findsOneWidget);
@@ -306,9 +408,13 @@ void main() {
       expect(find.text('关联报告 · 1'), findsOneWidget);
       expect(find.text('Finding combined'), findsOneWidget);
       expect(find.text('Finding source'), findsNothing);
-      await tap(find.text('资讯 2'));
-      expect(find.text('关联报告 · 2'), findsOneWidget);
+      await tap(find.text('资讯 1'));
+      expect(find.text('关联报告 · 1'), findsOneWidget);
       expect(find.text('Finding source'), findsOneWidget);
+      expect(find.text('Finding review'), findsNothing);
+      await tap(find.text('趋势 1'));
+      expect(find.text('关联报告 · 1'), findsOneWidget);
+      expect(find.text('Finding source'), findsNothing);
       expect(find.text('Finding review'), findsOneWidget);
       expect(find.text('Finding combined'), findsNothing);
       expect(find.text('全部 3'), findsOneWidget);
@@ -561,8 +667,11 @@ void main() {
       );
       expect(find.textContaining(L10n.t('relatedReports')), findsOneWidget);
       expect(find.text('example.org'), findsWidgets);
-      expect(tabSize('report-type-combined'), statusSize);
-      expect(tabSize('report-type-news'), statusSize);
+      final reportTab = tabSize('report-type-all');
+      expect(reportTab.height, statusSize.height);
+      for (final type in ['combined', 'news', 'trend']) {
+        expect(tabSize('report-type-$type'), reportTab);
+      }
       final top = t.getTopLeft(find.text('综合 0')).dy;
       await tap(find.text('综合 0'));
       expect(t.getTopLeft(find.text('综合 0')).dy, closeTo(top, 1));

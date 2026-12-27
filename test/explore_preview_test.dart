@@ -29,13 +29,13 @@ void main() {
       t.getRect(key('history-search')).left,
       greaterThan(t.getRect(key('latest-report')).right),
     );
-    expect(find.text('全部 4'), findsOneWidget);
+    expect(find.text('全部 5'), findsOneWidget);
     await t.tap(key('history-reviewed'));
     await t.pumpAndSettle();
     expect(find.text('全部 1'), findsOneWidget);
     await t.tap(find.text(L10n.t('exploreCompany')));
     await t.pumpAndSettle();
-    expect(find.text('全部 4'), findsOneWidget);
+    expect(find.text('全部 5'), findsOneWidget);
     await t.binding.setSurfaceSize(const Size(390, 920));
     await t.pumpAndSettle();
     expect(key('history-search'), findsNothing);
@@ -132,7 +132,9 @@ void main() {
       await t.pumpAndSettle();
       expect(key('add-note'), findsNothing);
       await tap(key('report-history'));
-      expect(find.text('全部 4'), findsOneWidget);
+      expect(find.text('全部 5'), findsOneWidget);
+      await tap(find.text('趋势 1'));
+      expect(find.textContaining(L10n.t('researchReview')), findsOneWidget);
       await tap(find.text('资讯 2'));
       expect(find.textContaining('★★★★'), findsNothing);
       await tap(find.text('综合 2'));
@@ -141,7 +143,7 @@ void main() {
       expect(find.text('综合 1'), findsOneWidget);
       expect(find.text('资讯 0'), findsOneWidget);
       await tap(key('history-reviewed'));
-      expect(find.text('全部 4'), findsOneWidget);
+      expect(find.text('全部 5'), findsOneWidget);
       await t.enterText(key('history-search'), L10n.t('demoReview'));
       await t.pumpAndSettle();
       expect(find.textContaining('★★★★'), findsOneWidget);
@@ -158,6 +160,11 @@ void main() {
       await t.pageBack();
       await t.pumpAndSettle();
       await tap(find.text(L10n.t('exploreReport')));
+      await tap(key('history-news'));
+      expect(find.text('资讯 2'), findsOneWidget);
+      expect(find.textContaining(L10n.t('researchReview')), findsNothing);
+      await t.pageBack();
+      await t.pumpAndSettle();
       await tap(key('rating-5'));
       await tap(key('save-feedback'));
       final desk = t

@@ -3,35 +3,40 @@ part of 'explore_page.dart';
 enum _ReportType {
   all('activityAll'),
   combined('reportCombined'),
-  news('reportNews');
+  news('reportNews'),
+  trend('reportTrend');
 
   const _ReportType(this.label);
   final String label;
 
-  bool matches(ResearchReport report) => switch (this) {
-    all => true,
-    combined => report.isCombined,
-    news => !report.isCombined,
-  };
+  static _ReportType of(ResearchReport report) => report.review != null
+      ? trend
+      : report.isCombined
+      ? combined
+      : news;
+
+  bool matches(ResearchReport report) => this == all || this == of(report);
 }
 
 Widget _reportTypeFilter({
   required _ReportType selected,
-  required int total,
-  required int combined,
+  required Iterable<ResearchReport> reports,
   required ValueChanged<_ReportType> onChanged,
-}) => _ExploreFilterTabs(
-  prefix: 'report-type',
-  options: _ReportType.values,
-  value: selected,
-  label: (type) => L10n.t(type.label),
-  count: (type) => switch (type) {
-    _ReportType.all => total,
-    _ReportType.combined => combined,
-    _ReportType.news => total - combined,
-  },
-  onChanged: onChanged,
-);
+}) {
+  final counts = <_ReportType, int>{};
+  for (final report in reports) {
+    counts.update(_ReportType.of(report), (n) => n + 1, ifAbsent: () => 1);
+  }
+  counts[_ReportType.all] = counts.values.fold(0, (sum, n) => sum + n);
+  return _ExploreFilterTabs(
+    prefix: 'report-type',
+    options: _ReportType.values,
+    value: selected,
+    label: (type) => L10n.t(type.label),
+    count: (type) => counts[type] ?? 0,
+    onChanged: onChanged,
+  );
+}
 
 class _History extends StatefulWidget {
   const _History(
@@ -42,8 +47,10 @@ class _History extends StatefulWidget {
     this.notebook, {
     super.key,
     this.embedded = false,
+    this.initialFilter = _ReportType.all,
   });
   final bool embedded;
+  final _ReportType initialFilter;
   final _ReportNotebook notebook;
   final ResearchDesk desk;
   final Journal journal;
@@ -56,7 +63,7 @@ class _History extends StatefulWidget {
 class _HistoryState extends State<_History> {
   final search = TextEditingController();
   bool reviewed = false;
-  _ReportType filter = _ReportType.all;
+  late _ReportType filter = widget.initialFilter;
   @override
   void dispose() {
     search.dispose();
@@ -133,8 +140,7 @@ class _HistoryState extends State<_History> {
               padding: const EdgeInsets.symmetric(horizontal: _pageInset),
               child: _reportTypeFilter(
                 selected: filter,
-                total: matches.length,
-                combined: matches.where((r) => r.isCombined).length,
+                reports: matches,
                 onChanged: (value) => setState(() => filter = value),
               ),
             ),
@@ -173,7 +179,8 @@ class _HistoryState extends State<_History> {
                                 children: [
                                   Text(
                                     [
-                                      if (!r.isCombined) L10n.t('reportNews'),
+                                      if (_ReportType.of(r) == _ReportType.news)
+                                        L10n.t('reportNews'),
                                       widget.scope(r),
                                       if (count > 0)
                                         "${L10n.t('exploreNotes')} × $count",

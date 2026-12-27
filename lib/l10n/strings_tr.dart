@@ -27,6 +27,8 @@ const Map<String, String> stringsTr = {
   "memoryCorrections": "Düzeltmeler",
   "memorySince": "Son rapordan beri",
   "reportCombined": "Birleşik",
+  "reportTrend": "Eğilim",
+  "refreshOnOpen": "Açılışta",
   "reportNews": "Haberler",
   "noteMemory": "Uzun süreli bellek",
   "noteOrigin": "Kaynak rapor",
@@ -186,7 +188,7 @@ const Map<String, String> stringsTr = {
   "explorePause": "Aboneliği duraklat",
   "exploreUpdate": "Abonelik güncellendi",
   "exploreDaily": "Günlük özet hatırlatıcısı",
-  "exploreAuto": "Kayıtta açık akışlar alınır. iOS güncellemeleri atlayabilir. Hatırlatmalar görev başlatmaz.",
+  "exploreAuto": "Ajanı açtığınızda veya kaydettiğinizde herkese açık akışlar yenilenir. iOS güncellemeleri atlayabilir. Hatırlatmalar görev başlatmaz.",
   "exploreCompany": "Şirket analizi",
   "researchCompanyDesc":
       "Sonuçları, gelişmeleri, duyuruları ve riskleri inceleyin.",

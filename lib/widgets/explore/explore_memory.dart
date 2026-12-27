@@ -193,7 +193,12 @@ class _MemoryPageState extends State<_MemoryPage>
         .where((w) => w.term.toLowerCase() == term.toLowerCase())
         .firstOrNull;
     final last = journal.reports
-        .where((r) => r.claims.isNotEmpty && r.topic == term.toLowerCase())
+        .where(
+          (r) =>
+              r.review != null &&
+              r.claims.isNotEmpty &&
+              r.topic == term.toLowerCase(),
+        )
         .firstOrNull;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -265,6 +270,7 @@ class _MemoryPageState extends State<_MemoryPage>
             agent.profile.service != ModelService.rules)
           _ReportButton(
             action: _ReportAction.review,
+            history: _historyAction(_ReportType.trend),
             onPressed: () => _generate(
               v.packet,
               review: ReportReview(v),
