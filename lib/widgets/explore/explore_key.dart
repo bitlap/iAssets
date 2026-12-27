@@ -75,7 +75,7 @@ class _ModelListState extends State<_ModelList> {
       final checked = current.matches(model);
       return appOptionTile(
         key: ValueKey(ResearchCredential.forModel(model).account),
-        title: Text(name, style: TextStyles.bodyMedium),
+        title: Text(name, style: _ExploreText.title),
         subtitle: model.remote
             ? _modelSubtitle(
                 model,
@@ -90,7 +90,7 @@ class _ModelListState extends State<_ModelList> {
     }
     return appOptionTile(
       key: ValueKey(ResearchCredential.forModel(model).account),
-      title: Text(name, style: TextStyles.bodyMedium),
+      title: Text(name, style: _ExploreText.title),
       subtitle: model.remote ? _modelSubtitle(model, model.vendorLabel) : null,
       onTap: model.remote ? () => run(() => widget.edit(model, model)) : null,
       trailing: Row(
@@ -145,11 +145,9 @@ class _ModelListState extends State<_ModelList> {
                   ),
                   title: Text(
                     L10n.t('addModelSearch'),
-                    style: TextStyles.bodyMedium.copyWith(
-                      color: AppColors.accent,
-                    ),
+                    style: _ExploreText.title.copyWith(color: AppColors.accent),
                   ),
-                  trailing: const Icon(Icons.chevron_right),
+                  trailing: _disclosure,
                   onTap: search,
                 ),
               ]),
@@ -315,7 +313,7 @@ class _ModelKeyState extends State<_ModelKey>
     if (loadFailed) {
       content = Column(
         children: [
-          Text(L10n.t('operationStorageError'), style: TextStyles.body13Grey),
+          Text(L10n.t('operationStorageError'), style: _ExploreText.detail),
           TextButton(onPressed: _load, child: Text(L10n.t('analysisRetry'))),
         ],
       );
@@ -325,11 +323,9 @@ class _ModelKeyState extends State<_ModelKey>
       final access = DetailPanel(
         children: [
           _sectionHeading(Icons.key_outlined, 'API Key *'),
-          Text(
-            BriefProvider.target(p).toString(),
-            style: TextStyles.body13Grey,
-          ),
+          Text(BriefProvider.target(p).toString(), style: _ExploreText.detail),
           TextField(
+            style: TextStyles.inputText,
             key: const ValueKey('model-secret'),
             controller: controller,
             enabled: !pending,
@@ -337,7 +333,7 @@ class _ModelKeyState extends State<_ModelKey>
             enableSuggestions: false,
             autocorrect: false,
             enableIMEPersonalizedLearning: false,
-            decoration: _panelInput().copyWith(
+            decoration: appInputDecoration().copyWith(
               hintText: saved ? '••••••••' : 'API Key / API Secret',
             ),
             onChanged: (_) => setState(() {
@@ -353,8 +349,7 @@ class _ModelKeyState extends State<_ModelKey>
                 style: TextStyles.body13.copyWith(color: AppColors.warningText),
               ),
             ),
-          if (!tested)
-            Text(L10n.t('modelTestFee'), style: TextStyles.body13Grey),
+          if (!tested) Text(L10n.t('modelTestFee'), style: _ExploreText.detail),
           if (!tested || controller.text.trim().isEmpty)
             AppActionButton(
               text: tested ? '✓ ${L10n.t("cryptoTest")}' : L10n.t('cryptoTest'),
@@ -395,7 +390,7 @@ class _ModelKeyState extends State<_ModelKey>
               ].join(' · '),
               style: state.exhausted
                   ? TextStyles.body13.copyWith(color: AppColors.warningText)
-                  : TextStyles.body13Grey,
+                  : _ExploreText.detail,
             ),
           ),
           childrenPadding: const EdgeInsets.only(bottom: AppLayout.sectionGap),
@@ -419,18 +414,22 @@ class _ModelKeyState extends State<_ModelKey>
                   ],
                 ),
                 if (mode != CallLimit.unlimited)
-                  TextField(
-                    controller: limit,
-                    enabled: !pending,
-                    keyboardType: TextInputType.number,
-                    maxLength: 9,
-                    decoration: _panelInput().copyWith(
-                      labelText: _limitLabel(mode),
-                      errorText: limit.text.isNotEmpty && cap < 1
-                          ? L10n.t('operationInvalidData')
-                          : null,
+                  AppFormFieldGroup(
+                    label: _limitLabel(mode),
+                    child: TextField(
+                      style: TextStyles.inputText,
+                      controller: limit,
+                      enabled: !pending,
+                      keyboardType: TextInputType.number,
+                      maxLength: 9,
+                      decoration: appInputDecoration().copyWith(
+                        counterText: '',
+                        errorText: limit.text.isNotEmpty && cap < 1
+                            ? L10n.t('operationInvalidData')
+                            : null,
+                      ),
+                      onChanged: (_) => setState(() {}),
                     ),
-                    onChanged: (_) => setState(() {}),
                   ),
                 _explanation('callsInfo'),
                 if (dirty)

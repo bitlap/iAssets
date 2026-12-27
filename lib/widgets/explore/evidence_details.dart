@@ -1,9 +1,7 @@
 part of 'explore_page.dart';
 
-Widget _publishedAt(PublicEvidence event) => Text(
-  AppDateTime.timestamp(event.publishedAt),
-  style: TextStyles.body13Grey,
-);
+Widget _publishedAt(PublicEvidence event) =>
+    Text(AppDateTime.timestamp(event.publishedAt), style: _ExploreText.detail);
 
 String? _relatedReports(int? count) => count != null && count > 0
     ? '${L10n.t("relatedReports")} · ${_count(count)}'
@@ -78,17 +76,17 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
               if (versions.length > 1) 'v${revisions[row.event]}',
               L10n.t(row.event.branch.label),
             ].join(' · '),
-            style: TextStyles.body13Grey,
+            style: _ExploreText.detail,
           ),
           _sectionHeading(Icons.article_outlined, row.event.fact),
           if (row.body.isNotEmpty)
-            SelectableText(row.body, style: TextStyles.bodyRegular),
+            SelectableText(row.body, style: _ExploreText.body),
           if (publisher != null)
             Text(
               publisher == FeedRights.ogl
                   ? '${publisher.credit} · ${FeedRights.notice}'
                   : publisher.credit,
-              style: TextStyles.body13Grey,
+              style: _ExploreText.detail,
             ),
           TextButton.icon(
             onPressed: () => _open(row.event),
@@ -157,7 +155,7 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
                   final revision = revisions[link.event];
                   return Padding(
                     padding: const EdgeInsets.only(
-                      bottom: AppLayout.listItemGap,
+                      bottom: AppLayout.sectionGap,
                     ),
                     child: _options([
                       appOptionTile(
@@ -166,7 +164,7 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
                           link.finding,
                           maxLines: 3,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyles.bodyMedium,
+                          style: _ExploreText.title,
                         ),
                         subtitle: _tileDetail(
                           Text(
@@ -179,10 +177,10 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
                               else if (versions.length > 1)
                                 'v$revision',
                             ].join(' · '),
-                            style: TextStyles.body13Grey,
+                            style: _ExploreText.detail,
                           ),
                         ),
-                        trailing: const Icon(Icons.chevron_right),
+                        trailing: _disclosure,
                         onTap: () => _report(report),
                       ),
                     ]),

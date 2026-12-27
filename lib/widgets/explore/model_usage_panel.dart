@@ -78,7 +78,7 @@ class _ModelUsagePanelState extends State<ModelUsagePanel> {
     ];
     Widget cell(String text, {bool label = false, bool header = false}) =>
         Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4),
+          padding: const EdgeInsets.symmetric(vertical: AppLayout.listItemGap),
           child: Text(
             text,
             textAlign: label ? TextAlign.start : TextAlign.end,
@@ -100,7 +100,7 @@ class _ModelUsagePanelState extends State<ModelUsagePanel> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               for (final (i, title) in periods.indexed) ...[
-                if (i > 0) const Divider(),
+                if (i > 0) const AppDivider(height: 1),
                 Row(
                   children: [
                     Expanded(child: Text(title, style: TextStyles.bodyMedium)),
@@ -110,7 +110,7 @@ class _ModelUsagePanelState extends State<ModelUsagePanel> {
                 for (final row in rows)
                   Wrap(
                     alignment: WrapAlignment.spaceBetween,
-                    spacing: 8,
+                    spacing: AppLayout.sectionGap,
                     children: [cell(row.first, label: true), cell(row[i + 1])],
                   ),
               ],

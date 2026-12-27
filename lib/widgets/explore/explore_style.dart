@@ -7,25 +7,45 @@ Widget _navGlass(Widget child) => AppGlass(
   child: Material(type: MaterialType.transparency, child: child),
 );
 
-/// The surrounding DetailPanel owns the surface and the only outline.
-InputDecoration _panelInput() {
-  UnderlineInputBorder line(Color color) =>
-      UnderlineInputBorder(borderSide: BorderSide(color: color));
-  return InputDecoration(
-    filled: false,
-    hintStyle: TextStyles.hintText,
-    labelStyle: TextStyles.body13Grey,
-    floatingLabelBehavior: FloatingLabelBehavior.always,
-    contentPadding: const EdgeInsets.symmetric(vertical: 10),
-    border: InputBorder.none,
-    enabledBorder: InputBorder.none,
-    disabledBorder: InputBorder.none,
-    focusedBorder: line(AppColors.accent),
-    errorBorder: line(AppColors.danger),
-    focusedErrorBorder: line(AppColors.danger),
-    errorMaxLines: 3,
-  );
+// Share the app's type scale. Multiline analysis and captions need more
+// leading than the one-line prices and labels on portfolio cards.
+abstract final class _ExploreText {
+  static TextStyle get title => TextStyles.bodyMedium.copyWith(height: 1.3);
+  static TextStyle get body => TextStyles.bodyRegular.copyWith(height: 1.4);
+  static TextStyle get detail => TextStyles.body13Grey.copyWith(height: 1.35);
 }
+
+const _pageInset = 16.0;
+const _pagePadding = EdgeInsets.fromLTRB(
+  _pageInset,
+  AppLayout.sectionGap,
+  _pageInset,
+  _pageInset,
+);
+const _gap = SizedBox(height: AppLayout.sectionGap);
+const _searchPadding = EdgeInsets.symmetric(
+  horizontal: _pageInset,
+  vertical: AppLayout.sectionGap,
+);
+
+Widget get _disclosure =>
+    Icon(Icons.chevron_right, size: 18, color: AppColors.textSecondary);
+
+InputDecoration _searchDecoration(
+  BuildContext context,
+  String hint,
+  VoidCallback? clear,
+) => appInputDecoration(hintText: hint).copyWith(
+  hintMaxLines: 1,
+  prefixIcon: const Icon(Icons.search, size: 20),
+  suffixIcon: clear == null
+      ? null
+      : IconButton(
+          tooltip: MaterialLocalizations.of(context).clearButtonTooltip,
+          icon: const Icon(Icons.close, size: 18),
+          onPressed: clear,
+        ),
+);
 
 /// Keep title-to-detail spacing inside the row, including expandable rows.
 Widget _tileDetail(Widget child) => Padding(
@@ -34,4 +54,4 @@ Widget _tileDetail(Widget child) => Padding(
 );
 
 Widget _explanation(String key) =>
-    Text(L10n.t(key), style: TextStyles.body13Grey.copyWith(height: 1.4));
+    Text(L10n.t(key), style: _ExploreText.detail);

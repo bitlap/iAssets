@@ -148,7 +148,7 @@ class _EditorState extends State<_Editor> {
     future: sourceIndex,
     builder: (context, snapshot) {
       if (snapshot.hasError) {
-        return Text(L10n.t('exploreFailure'), style: TextStyles.body13Grey);
+        return Text(L10n.t('exploreFailure'), style: _ExploreText.detail);
       }
       final index = snapshot.data;
       if (index == null) return const SizedBox.shrink();
@@ -170,7 +170,7 @@ class _EditorState extends State<_Editor> {
                   match.feed.purpose.isEmpty
                       ? Uri.parse(match.feed.address).host
                       : match.feed.purpose,
-                  style: TextStyles.bodyMedium,
+                  style: _ExploreText.title,
                 ),
                 subtitle: _tileDetail(
                   Text(
@@ -183,7 +183,7 @@ class _EditorState extends State<_Editor> {
                       L10n.t(match.publisherLabel),
                       match.codes.join(' / '),
                     ].join(' · '),
-                    style: TextStyles.body13Grey,
+                    style: _ExploreText.detail,
                   ),
                 ),
                 trailing: Icon(
@@ -406,28 +406,33 @@ class _EditorState extends State<_Editor> {
     ValueChanged<String> change, {
     int limit = 48,
     bool multi = false,
-  }) => TextFormField(
-    key: ValueKey(label),
-    initialValue: value,
-    maxLength: limit,
-    maxLines: multi ? 6 : 1,
-    minLines: multi ? 3 : 1,
-    autocorrect: false,
-    enableSuggestions: false,
-    decoration: _panelInput().copyWith(
-      labelText: label,
-      errorText:
-          label == L10n.t('agentName') &&
-              widget.names.contains(value.toLowerCase())
-          ? L10n.t('btnAdded')
-          : null,
+  }) => AppFormFieldGroup(
+    label: label,
+    child: TextFormField(
+      style: TextStyles.inputText,
+      key: ValueKey(label),
+      initialValue: value,
+      maxLength: limit,
+      maxLines: multi ? 6 : 1,
+      minLines: multi ? 3 : 1,
+      autocorrect: false,
+      enableSuggestions: false,
+      decoration: appInputDecoration().copyWith(
+        counterText: multi ? null : '',
+        errorText:
+            label == L10n.t('agentName') &&
+                widget.names.contains(value.toLowerCase())
+            ? L10n.t('btnAdded')
+            : null,
+      ),
+      onChanged: (s) => setState(() => change(s.trim())),
     ),
-    onChanged: (s) => setState(() => change(s.trim())),
   );
 
   Widget toggle(String key, bool value, ValueChanged<bool> update) =>
       appOptionTile(
-        title: Text(L10n.t(key)),
+        title: Text(L10n.t(key), style: _ExploreText.title),
+        contentPadding: EdgeInsets.zero,
         trailing: Switch.adaptive(
           value: value,
           onChanged: (v) => setState(() => update(v)),
@@ -454,7 +459,7 @@ class _EditorState extends State<_Editor> {
           value: n,
           child: Row(
             children: [
-              Expanded(child: Text(_count(n), style: TextStyles.bodyMedium)),
+              Expanded(child: Text(_count(n), style: _ExploreText.title)),
               if (n == current)
                 Icon(Icons.check_rounded, size: 18, color: AppColors.accent),
             ],
@@ -466,10 +471,10 @@ class _EditorState extends State<_Editor> {
       child: Row(
         spacing: AppLayout.sectionGap,
         children: [
-          Expanded(child: Text(L10n.t(label), style: TextStyles.bodyMedium)),
+          Expanded(child: Text(L10n.t(label), style: _ExploreText.title)),
           Text(
             _count(current),
-            style: TextStyles.bodyMedium.copyWith(color: AppColors.accent),
+            style: _ExploreText.title.copyWith(color: AppColors.accent),
           ),
           Icon(Icons.expand_more, size: 18, color: AppColors.textSecondary),
         ],
@@ -483,7 +488,7 @@ class _EditorState extends State<_Editor> {
         type: MaterialType.transparency,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: AppLayout.sectionGap,
+          spacing: AppFormSpacing.inputField,
           children: fields,
         ),
       ),
@@ -592,24 +597,21 @@ class _EditorState extends State<_Editor> {
         alignment: WrapAlignment.spaceBetween,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          Text(L10n.t('reportsLinked'), style: TextStyles.bodyMedium),
+          Text(L10n.t('reportsLinked'), style: _ExploreText.title),
           _catalogEntry(),
         ],
       ),
       for (final linked in [true, false]) ...[
         if (!linked && selectedFeeds.length < available.length) ...[
           const AppDivider(height: 1),
-          Text(L10n.t('reportsUnlinked'), style: TextStyles.bodyMedium),
+          Text(L10n.t('reportsUnlinked'), style: _ExploreText.title),
         ],
         for (final branch in ResearchBranch.values)
           if (groups[(linked, branch)] case final items?) ...[
             Row(
               children: [
                 Expanded(
-                  child: Text(
-                    L10n.t(branch.label),
-                    style: TextStyles.body13Grey,
-                  ),
+                  child: Text(L10n.t(branch.label), style: _ExploreText.detail),
                 ),
                 if (choices.containsKey(branch) &&
                     (linked || !groups.containsKey((true, branch))))
@@ -659,7 +661,7 @@ class _EditorState extends State<_Editor> {
             alignment: WrapAlignment.spaceBetween,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Text(L10n.t('sourceInLibrary'), style: TextStyles.bodyMedium),
+              Text(L10n.t('sourceInLibrary'), style: _ExploreText.title),
               _catalogEntry(),
               PopupMenuButton<ResearchBranch>(
                 key: const ValueKey('feed-manual'),
@@ -682,16 +684,19 @@ class _EditorState extends State<_Editor> {
                   for (final category in ResearchBranch.values)
                     PopupMenuItem(
                       value: category,
-                      child: Text(L10n.t(category.label)),
+                      child: Text(
+                        L10n.t(category.label),
+                        style: TextStyles.listTileTitle,
+                      ),
                     ),
                 ],
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: AppOptionSpacing.vertical,
+                  ),
                   child: Text(
                     '＋ ${L10n.t("addNewsSource")}',
-                    style: TextStyles.bodyMedium.copyWith(
-                      color: AppColors.accent,
-                    ),
+                    style: _ExploreText.title.copyWith(color: AppColors.accent),
                   ),
                 ),
               ),
@@ -717,7 +722,7 @@ class _EditorState extends State<_Editor> {
                       f.address.text.isEmpty
                           ? L10n.t('addNewsSource')
                           : f.host ?? widget.protocols.label,
-                      style: TextStyles.bodyMedium,
+                      style: _ExploreText.title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -734,7 +739,7 @@ class _EditorState extends State<_Editor> {
                                       Icons.edit_note_rounded,
                                       size: 18,
                                       color: f.purpose.isEmpty
-                                          ? TextStyles.body13Grey.color
+                                          ? _ExploreText.detail.color
                                           : AppColors.accent,
                                     ),
                                     const SizedBox(width: 4),
@@ -742,8 +747,8 @@ class _EditorState extends State<_Editor> {
                                       child: Text(
                                         "${L10n.t('activityNote')} · ${f.purpose.isEmpty ? '—' : f.purpose}",
                                         style: f.purpose.isEmpty
-                                            ? TextStyles.body13Grey
-                                            : TextStyles.bodyRegular,
+                                            ? _ExploreText.detail
+                                            : _ExploreText.body,
                                         maxLines: 2,
                                         overflow: TextOverflow.ellipsis,
                                       ),
@@ -752,7 +757,7 @@ class _EditorState extends State<_Editor> {
                                 ),
                                 Text(
                                   f.address.text,
-                                  style: TextStyles.body13Grey,
+                                  style: _ExploreText.detail,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                 ),
@@ -763,7 +768,7 @@ class _EditorState extends State<_Editor> {
                       TextFormField(
                         key: ValueKey('feed-${b.name}'),
                         controller: f.address,
-                        style: TextStyles.bodyRegular,
+                        style: TextStyles.inputText,
                         maxLines: 3,
                         minLines: 1,
                         textInputAction: TextInputAction.done,
@@ -797,14 +802,14 @@ class _EditorState extends State<_Editor> {
                         _gap,
                         Text(
                           L10n.t('activityNote'),
-                          style: TextStyles.body13Grey,
+                          style: _ExploreText.detail,
                         ),
                         _gap,
                         TextFormField(
                           key: ValueKey('feed-note-${f.id}'),
                           initialValue: f.purpose,
                           maxLength: 48,
-                          style: TextStyles.bodyRegular,
+                          style: TextStyles.inputText,
                           decoration: appInputDecoration(),
                           onChanged: (s) =>
                               setState(() => f.purpose = s.trim()),
@@ -859,16 +864,12 @@ class _EditorState extends State<_Editor> {
                             widget.ready(selectedModel)
                                 ? '${selectedModel.vendorLabel} · ${selectedModel.model}'
                                 : L10n.t('selectTestedModel'),
-                            style: TextStyles.body13Grey,
+                            style: _ExploreText.detail,
                           ),
                         ],
                       ),
                     ),
-                    Icon(
-                      Icons.chevron_right,
-                      size: 20,
-                      color: AppColors.textSecondary,
-                    ),
+                    _disclosure,
                   ],
                 ),
               ),
@@ -900,7 +901,7 @@ class _EditorState extends State<_Editor> {
                                     L10n.t('webReadHint'),
                                   L10n.t('webArticleHint'),
                                 ].join(' '),
-                          style: TextStyles.body13Grey.copyWith(height: 1.4),
+                          style: _ExploreText.detail.copyWith(height: 1.4),
                         ),
                       ),
                       value: webResearch,
@@ -978,7 +979,6 @@ class _EditorState extends State<_Editor> {
               key: ValueKey(template?.id),
               child: field(L10n.t('agentName'), name, (s) => name = s),
             ),
-            const AppDivider(),
             KeyedSubtree(
               key: ValueKey('desc-${template?.id}'),
               child: field(
@@ -1071,7 +1071,7 @@ class _EditorState extends State<_Editor> {
               collapsedShape: const Border(),
               tilePadding: EdgeInsets.zero,
               children: [
-                Text(L10n.t('cryptoRefresh'), style: TextStyles.bodyMedium),
+                Text(L10n.t('cryptoRefresh'), style: _ExploreText.title),
                 _gap,
                 Wrap(
                   spacing: AppLayout.sectionGap,
@@ -1094,8 +1094,17 @@ class _EditorState extends State<_Editor> {
                 ),
                 if (minute != null)
                   appOptionTile(
-                    title: Text(L10n.t('reminderTime')),
-                    trailing: Text(AppDateTime.timeOfDay(minute!)),
+                    title: Text(
+                      L10n.t('reminderTime'),
+                      style: _ExploreText.title,
+                    ),
+                    contentPadding: EdgeInsets.zero,
+                    trailing: Text(
+                      AppDateTime.timeOfDay(minute!),
+                      style: _ExploreText.title.copyWith(
+                        color: AppColors.accent,
+                      ),
+                    ),
                     onTap: () async {
                       final time = await showTimePicker(
                         context: context,
@@ -1117,7 +1126,7 @@ class _EditorState extends State<_Editor> {
                   : L10n.t(
                       'exploreAuto',
                     ).replaceAll('iOS', Platform.isAndroid ? 'Android' : 'iOS'),
-              style: TextStyles.body13Grey,
+              style: _ExploreText.detail,
             ),
           ]),
         ];
@@ -1133,9 +1142,9 @@ class _EditorState extends State<_Editor> {
           SwitchListTile.adaptive(
             key: const ValueKey('remember-note'),
             contentPadding: EdgeInsets.zero,
-            title: Text(L10n.t('noteMemory'), style: TextStyles.bodyMedium),
+            title: Text(L10n.t('noteMemory'), style: _ExploreText.title),
             subtitle: _tileDetail(
-              Text(L10n.t('shareReportNotes'), style: TextStyles.body13Grey),
+              Text(L10n.t('shareReportNotes'), style: _ExploreText.detail),
             ),
             value: remember,
             onChanged: saving
@@ -1147,7 +1156,7 @@ class _EditorState extends State<_Editor> {
         return [
           _sectionHeading(Icons.hub_outlined, _service(service)),
           if (service != ModelService.custom || widget.replacing != null)
-            Text(model, style: TextStyles.bodyMedium),
+            Text(model, style: _ExploreText.title),
           if (widget.replacing == null && service == ModelService.custom) ...[
             field('Model ID', model, (s) => model = s, limit: 160),
             Wrap(
@@ -1165,7 +1174,7 @@ class _EditorState extends State<_Editor> {
             field('HTTPS', endpoint, (s) => endpoint = s, limit: 320),
           ],
           if (!profile.valid && model.isNotEmpty && endpoint.isNotEmpty)
-            Text(L10n.t('operationInvalidData'), style: TextStyles.body13Grey),
+            Text(L10n.t('operationInvalidData'), style: _ExploreText.detail),
         ];
     }
   }
@@ -1214,7 +1223,7 @@ class _EditorState extends State<_Editor> {
                 onPressed: () => submit(remove: true),
                 child: Text(
                   L10n.t('btnDelete'),
-                  style: TextStyles.bodyMedium.copyWith(
+                  style: _ExploreText.title.copyWith(
                     color: AppColors.destructiveButton,
                   ),
                 ),
@@ -1295,7 +1304,7 @@ class _PromptFieldsState extends State<_PromptFields> {
         Row(
           children: [
             Expanded(
-              child: Text(L10n.t(kind.label), style: TextStyles.bodyMedium),
+              child: Text(L10n.t(kind.label), style: _ExploreText.title),
             ),
             IconButton(
               key: ValueKey('reset-${kind.name}'),
@@ -1315,8 +1324,8 @@ class _PromptFieldsState extends State<_PromptFields> {
           minLines: 2,
           maxLines: 6,
           maxLength: 1200,
-          style: TextStyles.bodyRegular,
-          decoration: _panelInput().copyWith(
+          style: TextStyles.inputText,
+          decoration: appInputDecoration().copyWith(
             hintText: widget.prompts.preset(kind),
             errorText: fields[kind]!.text.trim().isEmpty
                 ? L10n.t('promptReset')

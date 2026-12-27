@@ -97,30 +97,32 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
     return appOptionTile(
       title: Text(
         '${number == null ? '' : '[$number] '}${translation ?? e.fact}',
-        style: TextStyles.bodyMedium,
+        style: _ExploreText.title,
       ),
       subtitle: _tileDetail(
         Column(
           spacing: AppLayout.listItemGap,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (translation != null) Text(e.fact, style: TextStyles.body13Grey),
+            if (translation != null) Text(e.fact, style: _ExploreText.detail),
             if (metadata.isNotEmpty)
-              Text(metadata.join(' · '), style: TextStyles.body13Grey),
-            if (credit != null) Text(credit, style: TextStyles.accentLink),
+              Text(metadata.join(' · '), style: _ExploreText.detail),
+            if (credit != null)
+              Text(
+                credit,
+                style: _ExploreText.detail.copyWith(color: AppColors.accent),
+              ),
             _publishedAt(e),
           ],
         ),
       ),
-      trailing: Icon(
-        onTap != null
-            ? Icons.chevron_right
-            : preview
-            ? Icons.article_outlined
-            : Icons.open_in_new,
-        size: 18,
-        color: AppColors.accent,
-      ),
+      trailing: onTap != null
+          ? _disclosure
+          : Icon(
+              preview ? Icons.article_outlined : Icons.open_in_new,
+              size: 18,
+              color: AppColors.accent,
+            ),
       onTap: onTap ?? () => _open(e),
     );
   }
@@ -162,17 +164,17 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                             r.locale,
                           AppDateTime.timestamp(r.time),
                         ].join(' · '),
-                        style: TextStyles.body13Grey,
+                        style: _ExploreText.detail,
                       ),
                       if (r.originalCount case final n?)
                         Text(
                           '${L10n.t("originalsRead")} · ${_count(n)} / ${_count(r.events.length)}',
-                          style: TextStyles.body13Grey,
+                          style: _ExploreText.detail,
                         ),
                       if (stale)
                         Text(
                           L10n.t('exploreRevised'),
-                          style: TextStyles.bodyMedium.copyWith(
+                          style: _ExploreText.title.copyWith(
                             color: AppColors.warningText,
                           ),
                         ),
@@ -182,8 +184,8 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                         Text(
                           translated[c.text] ?? c.text,
                           style: i == 0
-                              ? TextStyles.bodyMedium
-                              : TextStyles.bodyRegular,
+                              ? _ExploreText.title
+                              : _ExploreText.body,
                         ),
                         Wrap(
                           spacing: AppLayout.sectionGap,
@@ -208,7 +210,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                   DetailPanel(
                     children: [
                       if (r.review != null)
-                        Text(_summary(r), style: TextStyles.bodyRegular),
+                        Text(_summary(r), style: _ExploreText.body),
                       Material(
                         type: MaterialType.transparency,
                         child: ExpansionTile(
@@ -223,10 +225,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                           subtitle: r.review != null
                               ? null
                               : _tileDetail(
-                                  Text(
-                                    _summary(r),
-                                    style: TextStyles.body13Grey,
-                                  ),
+                                  Text(_summary(r), style: _ExploreText.detail),
                                 ),
                           children: [
                             for (final (i, e) in r.events.indexed)
@@ -270,7 +269,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                                 alignment: AlignmentDirectional.centerStart,
                                 child: Text(
                                   L10n.t('exploreEmpty'),
-                                  style: TextStyles.body13Grey,
+                                  style: _ExploreText.detail,
                                 ),
                               )
                             else

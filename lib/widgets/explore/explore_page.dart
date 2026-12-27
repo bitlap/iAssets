@@ -42,7 +42,8 @@ import '../common/app_sliding_tab_track.dart';
 import '../common/app_colors.dart';
 import '../common/app_button_style.dart';
 import '../common/app_glass.dart';
-import '../common/form_sheet.dart' show appInputDecoration;
+import '../common/form_sheet.dart'
+    show AppFormFieldGroup, AppFormSpacing, appInputDecoration;
 import '../common/app_option_tile.dart';
 import '../common/app_popup_menu.dart';
 import '../common/app_ui.dart';
@@ -70,9 +71,6 @@ part 'research_picker.dart';
 
 String _service(ModelService service) =>
     service == ModelService.rules ? L10n.t('activityDisabled') : service.label;
-
-const _pagePadding = EdgeInsets.fromLTRB(16, AppLayout.sectionGap, 16, 24);
-const _gap = SizedBox(height: AppLayout.sectionGap);
 
 Widget _emptyResults({
   required IconData icon,
@@ -134,6 +132,8 @@ Widget _frame(
   backgroundColor: AppColors.surfaceMuted,
   appBar: AppBar(
     toolbarHeight: 48,
+    centerTitle: true,
+    titleSpacing: AppLayout.sectionGap,
     backgroundColor: AppColors.surfaceMuted,
     scrolledUnderElevation: 0,
     leadingWidth: 64,
@@ -491,7 +491,7 @@ class _ExplorePageState extends State<ExplorePage>
         spacing: 12,
         children: [
           Icon(icon, size: 20, color: AppColors.accent),
-          Expanded(child: Text(L10n.t(label), style: TextStyles.bodyMedium)),
+          Expanded(child: Text(L10n.t(label), style: _ExploreText.title)),
         ],
       ),
     );
@@ -510,9 +510,9 @@ class _ExplorePageState extends State<ExplorePage>
 
   Widget _link(IconData icon, _Section section, String detail) => appOptionTile(
     leading: Icon(icon, size: 20, color: AppColors.accent),
-    title: Text(L10n.t(section.label), style: TextStyles.bodyMedium),
-    subtitle: _tileDetail(Text(detail, style: TextStyles.body13Grey)),
-    trailing: Icon(Icons.chevron_right, color: AppColors.textSecondary),
+    title: Text(L10n.t(section.label), style: _ExploreText.title),
+    subtitle: _tileDetail(Text(detail, style: _ExploreText.detail)),
+    trailing: _disclosure,
     onTap: () => _edit(section),
   );
 
@@ -548,7 +548,8 @@ class _ExplorePageState extends State<ExplorePage>
     final setup = !desk.transient && !_ready(agent.profile);
     final overview = <Widget>[
       Wrap(
-        spacing: 8,
+        spacing: AppLayout.sectionGap,
+        runSpacing: AppLayout.listItemGap,
         children: [
           for (final (i, a) in _agents!.indexed)
             appChoiceChip(
@@ -569,34 +570,47 @@ class _ExplorePageState extends State<ExplorePage>
             key: const ValueKey('setup-model'),
             leading: Icon(
               readyModels.isEmpty ? Icons.hub_outlined : Icons.check_circle,
+              size: 20,
               color: AppColors.accent,
             ),
             title: Text(
               '1 · ${L10n.t("exploreModel")}',
-              style: TextStyles.bodyMedium,
+              style: _ExploreText.title,
             ),
             subtitle: _tileDetail(
               Text(
                 readyModels.isEmpty
                     ? '${L10n.t("addModelSearch")} → API Key → ${L10n.t("cryptoTest")} → ${L10n.t("btnSave")}'
                     : readyModels.first.model,
-                style: TextStyles.body13Grey,
+                style: _ExploreText.detail,
               ),
             ),
-            trailing: const Icon(Icons.chevron_right),
+            trailing: _disclosure,
             onTap: _models,
           ),
           appOptionTile(
             key: const ValueKey('setup-agent'),
-            leading: const Icon(Icons.tune),
-            title: Text('2 · ${L10n.t("exploreAgent")}'),
+            leading: Icon(
+              Icons.tune,
+              size: 20,
+              color: readyModels.isNotEmpty
+                  ? AppColors.accent
+                  : AppColors.textSecondary,
+            ),
+            title: Text(
+              '2 · ${L10n.t("exploreAgent")}',
+              style: _ExploreText.title.copyWith(
+                color: readyModels.isEmpty ? AppColors.textSecondary : null,
+              ),
+            ),
             subtitle: _tileDetail(
               Text(
                 '${L10n.t("useModel")} · ${L10n.t("researchSources")} · ${L10n.t("btnSave")}',
+                style: _ExploreText.detail,
               ),
             ),
             enabled: readyModels.isNotEmpty,
-            trailing: const Icon(Icons.chevron_right),
+            trailing: _disclosure,
             onTap: () => _edit(_Section.agent),
           ),
         ]),
@@ -623,11 +637,11 @@ class _ExplorePageState extends State<ExplorePage>
                 size: 20,
                 color: AppColors.accent,
               ),
-              title: Text(L10n.t('memoryTitle'), style: TextStyles.bodyMedium),
+              title: Text(L10n.t('memoryTitle'), style: _ExploreText.title),
               subtitle: _tileDetail(
-                Text(L10n.t('memoryHint'), style: TextStyles.body13Grey),
+                Text(L10n.t('memoryHint'), style: _ExploreText.detail),
               ),
-              trailing: const Icon(Icons.chevron_right),
+              trailing: _disclosure,
               onTap: () => Navigator.push(
                 context,
                 MaterialPageRoute(
@@ -666,7 +680,7 @@ class _ExplorePageState extends State<ExplorePage>
             padding: _pagePadding,
             children: [
               if (widget.preview && !split) ...[
-                Text(L10n.t('guideDemo'), style: TextStyles.body13Grey),
+                Text(L10n.t('guideDemo'), style: _ExploreText.detail),
                 _gap,
               ],
               _sectionHeading(
@@ -711,10 +725,7 @@ class _ExplorePageState extends State<ExplorePage>
               children: [
                 Padding(
                   padding: _pagePadding.copyWith(bottom: 0),
-                  child: Text(
-                    L10n.t('guideDemo'),
-                    style: TextStyles.body13Grey,
-                  ),
+                  child: Text(L10n.t('guideDemo'), style: _ExploreText.detail),
                 ),
                 Expanded(child: panes),
               ],

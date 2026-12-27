@@ -36,9 +36,9 @@ Widget _modelSubtitle(ModelProfile model, String detail) => _tileDetail(
   Column(
     mainAxisSize: MainAxisSize.min,
     crossAxisAlignment: CrossAxisAlignment.start,
-    spacing: 6,
+    spacing: AppFormSpacing.label,
     children: [
-      Text(detail, style: TextStyles.body13Grey),
+      Text(detail, style: _ExploreText.detail),
       _modelBadges(model),
     ],
   ),
@@ -58,7 +58,7 @@ Widget _capabilityPanel(ModelProfile model, Set<ModelFeature> verified) {
         spacing: AppLayout.sectionGap,
         runSpacing: AppLayout.listItemGap,
         children: [
-          Text(label, style: TextStyles.bodyMedium),
+          Text(label, style: _ExploreText.title),
           Text(
             L10n.t(
               used
@@ -67,7 +67,7 @@ Widget _capabilityPanel(ModelProfile model, Set<ModelFeature> verified) {
                   ? 'capPreset'
                   : 'capUnavailable',
             ),
-            style: TextStyles.body13Grey.copyWith(
+            style: _ExploreText.detail.copyWith(
               color: used ? AppColors.accent : null,
             ),
           ),
@@ -87,7 +87,10 @@ Widget _capabilityPanel(ModelProfile model, Set<ModelFeature> verified) {
         expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
         title: _sectionHeading(Icons.extension_outlined, L10n.t('capTitle')),
         subtitle: Padding(
-          padding: const EdgeInsets.only(top: 6, bottom: 4),
+          padding: const EdgeInsets.only(
+            top: AppFormSpacing.label,
+            bottom: AppLayout.listItemGap,
+          ),
           child: _modelBadges(model),
         ),
         childrenPadding: const EdgeInsets.only(bottom: AppLayout.sectionGap),

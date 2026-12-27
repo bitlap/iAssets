@@ -110,11 +110,7 @@ class _MemoryPageState extends State<_MemoryPage>
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text('$value', textAlign: alignment, style: TextStyles.headline),
-          Text(
-            L10n.t(label),
-            textAlign: alignment,
-            style: TextStyles.body13Grey,
-          ),
+          Text(L10n.t(label), textAlign: alignment, style: _ExploreText.detail),
         ],
       ),
     );
@@ -124,7 +120,7 @@ class _MemoryPageState extends State<_MemoryPage>
         _sectionHeading(
           Icons.smart_toy_outlined,
           agent.name,
-          trailing: Text(_period(v.days), style: TextStyles.body13Grey),
+          trailing: Text(_period(v.days), style: _ExploreText.detail),
         ),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -156,7 +152,7 @@ class _MemoryPageState extends State<_MemoryPage>
                 ),
             ],
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: AppFormSpacing.label),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -164,7 +160,7 @@ class _MemoryPageState extends State<_MemoryPage>
                 v.boundary,
                 v.boundary.add(Duration(days: v.days)),
               ])
-                Text(AppDateTime.date(date), style: TextStyles.body13Grey),
+                Text(AppDateTime.date(date), style: _ExploreText.detail),
             ],
           ),
         ],
@@ -233,7 +229,7 @@ class _MemoryPageState extends State<_MemoryPage>
                 Icons.description_outlined,
                 color: AppColors.accent,
               ),
-              title: Text(L10n.t('memoryLast')),
+              title: Text(L10n.t('memoryLast'), style: _ExploreText.title),
               subtitle: _tileDetail(
                 Text(
                   (last.locale == L10n.currentLocale.toLanguageTag()
@@ -244,7 +240,7 @@ class _MemoryPageState extends State<_MemoryPage>
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
-              trailing: const Icon(Icons.chevron_right),
+              trailing: _disclosure,
               onTap: () => _report(last),
             ),
           ]),
@@ -291,7 +287,7 @@ class _MemoryPageState extends State<_MemoryPage>
               appOptionTile(
                 title: Text(
                   row.event.fact,
-                  style: TextStyles.bodyMedium,
+                  style: _ExploreText.title,
                   maxLines: 3,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -309,13 +305,13 @@ class _MemoryPageState extends State<_MemoryPage>
                           ?_relatedReports(counts[row.event.id]),
                           if (row.corrected) L10n.t('exploreRevised'),
                         ].join(' · '),
-                        style: TextStyles.body13Grey,
+                        style: _ExploreText.detail,
                       ),
                       _publishedAt(row.event),
                     ],
                   ),
                 ),
-                trailing: const Icon(Icons.chevron_right, size: 18),
+                trailing: _disclosure,
                 onTap: () => _showEvidence(row.event),
               ),
           ]),
@@ -332,7 +328,9 @@ class _MemoryPageState extends State<_MemoryPage>
           onPressed: desk.busy(agent.id) ? null : _clear,
           child: Text(
             L10n.t('memoryClear'),
-            style: TextStyle(color: AppColors.destructiveButton),
+            style: _ExploreText.title.copyWith(
+              color: AppColors.destructiveButton,
+            ),
           ),
         ),
       ],
@@ -348,21 +346,15 @@ class _MemoryPageState extends State<_MemoryPage>
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       children: [
         TextField(
+          style: TextStyles.inputText,
           controller: search,
           textInputAction: TextInputAction.search,
           enableSuggestions: false,
           autocorrect: false,
-          decoration: appInputDecoration().copyWith(
-            prefixIcon: const Icon(Icons.search),
-            hintText: L10n.t('memorySearch'),
-            suffixIcon: search.text.isEmpty
-                ? null
-                : IconButton(
-                    tooltip: MaterialLocalizations.of(context)
-                        .clearButtonTooltip,
-                    onPressed: () => _filter(''),
-                    icon: const Icon(Icons.close),
-                  ),
+          decoration: _searchDecoration(
+            context,
+            L10n.t('memorySearch'),
+            search.text.isEmpty ? null : () => _filter(''),
           ),
           maxLength: 120,
           buildCounter: (

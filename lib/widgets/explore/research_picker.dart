@@ -17,8 +17,8 @@ class _StockLine extends StatelessWidget {
             Wrap(
               spacing: AppLayout.sectionGap,
               children: [
-                Text(stock.code, style: TextStyles.bodyMedium),
-                if (market != null) Text(market!, style: TextStyles.body13Grey),
+                Text(stock.code, style: _ExploreText.title),
+                if (market != null) Text(market!, style: _ExploreText.detail),
                 if (isHeld?.call(stock) == true)
                   SensitiveText(
                     L10n.t('heldScope'),
@@ -28,7 +28,7 @@ class _StockLine extends StatelessWidget {
                   ),
               ],
             ),
-            Text(stock.name, style: TextStyles.body13Grey),
+            Text(stock.name, style: _ExploreText.detail),
           ],
         ),
       ),
@@ -117,6 +117,7 @@ class _ResearchPickerState extends State<_ResearchPicker> {
       Padding(
         padding: _pagePadding,
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _SearchInput(L10n.t('searchHint'), search, autofocus: true),
             _gap,
@@ -125,9 +126,7 @@ class _ResearchPickerState extends State<_ResearchPicker> {
             else if (errorText != null)
               Row(
                 children: [
-                  Expanded(
-                    child: Text(errorText!, style: TextStyles.body13Grey),
-                  ),
+                  Expanded(child: Text(errorText!, style: _ExploreText.detail)),
                   TextButton(
                     onPressed: () => search(last),
                     child: Text(L10n.t('analysisRetry')),
@@ -135,7 +134,7 @@ class _ResearchPickerState extends State<_ResearchPicker> {
                 ],
               )
             else if (searching && results.isEmpty)
-              Text(L10n.t('searchNotFound'), style: TextStyles.body13Grey),
+              Text(L10n.t('searchNotFound'), style: _ExploreText.detail),
             Expanded(
               child: ListView.builder(
                 keyboardDismissBehavior:
@@ -149,7 +148,9 @@ class _ResearchPickerState extends State<_ResearchPicker> {
                   return InkWell(
                     onTap: toggle,
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                        vertical: AppLayout.sectionGap,
+                      ),
                       child: _StockLine(
                         s,
                         widget.isHeld,

@@ -84,7 +84,7 @@ class _DiscoverFeedsState extends State<_DiscoverFeeds> {
             _sectionHeading(Icons.language, L10n.t('researchStocks')),
             _explanation('discoveryHint'),
             Wrap(
-              spacing: 8,
+              spacing: AppLayout.sectionGap,
               runSpacing: 6,
               children: [
                 for (final s in widget.stocks)
@@ -98,6 +98,7 @@ class _DiscoverFeedsState extends State<_DiscoverFeeds> {
               ],
             ),
             TextField(
+              style: TextStyles.inputText,
               key: const ValueKey('discovery-url'),
               controller: address,
               enabled: !busy,
@@ -106,13 +107,13 @@ class _DiscoverFeedsState extends State<_DiscoverFeeds> {
               enableSuggestions: false,
               minLines: 1,
               maxLines: 3,
-              decoration: _panelInput().copyWith(hintText: 'https://…'),
+              decoration: appInputDecoration().copyWith(hintText: 'https://…'),
               onChanged: (_) => setState(() {
                 stock = null;
                 clearResults();
               }),
             ),
-            Text(widget.protocols.label, style: TextStyles.body13Grey),
+            Text(widget.protocols.label, style: _ExploreText.detail),
             AppActionButton(
               key: const ValueKey('scan-site'),
               text: L10n.t('scanSite'),
@@ -127,7 +128,7 @@ class _DiscoverFeedsState extends State<_DiscoverFeeds> {
                 style: TextStyles.body13.copyWith(color: AppColors.warningText),
               ),
             if (message != null)
-              Text(L10n.t(message!), style: TextStyles.body13Grey),
+              Text(L10n.t(message!), style: _ExploreText.detail),
           ],
         ),
         if (results.isNotEmpty) ...[
@@ -135,9 +136,9 @@ class _DiscoverFeedsState extends State<_DiscoverFeeds> {
           _options([
             for (final feed in results)
               appOptionTile(
-                title: Text(feed.purpose, style: TextStyles.bodyMedium),
+                title: Text(feed.purpose, style: _ExploreText.title),
                 subtitle: _tileDetail(
-                  Text(feed.address, style: TextStyles.body13Grey),
+                  Text(feed.address, style: _ExploreText.detail),
                 ),
                 trailing: Icon(
                   chosen.contains(feed)

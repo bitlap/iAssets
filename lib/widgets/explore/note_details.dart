@@ -14,7 +14,7 @@ Widget _noteTile(
   key: ValueKey('note-${note.id}'),
   title: SensitiveText(
     note.text,
-    style: TextStyles.bodyMedium,
+    style: _ExploreText.title,
     maxLines: 3,
     overflow: TextOverflow.ellipsis,
   ),
@@ -27,10 +27,10 @@ Widget _noteTile(
         if (version != null && version != note.revision)
           '${_revision(version)} → ${_revision(note.revision)}',
       ].join('  ·  '),
-      style: TextStyles.body13Grey,
+      style: _ExploreText.detail,
     ),
   ),
-  trailing: const Icon(Icons.chevron_right),
+  trailing: _disclosure,
   onTap: open,
 );
 
@@ -86,10 +86,10 @@ class _NoteDetailsState extends State<_NoteDetails>
           children: [
             Text(
               '${AppDateTime.timestamp(note.created)} · ${_revision(note.revision)}',
-              style: TextStyles.body13Grey,
+              style: _ExploreText.detail,
             ),
-            Text(_noteStatus(note), style: TextStyles.body13Grey),
-            SensitiveText(note.text, style: TextStyles.bodyRegular),
+            Text(_noteStatus(note), style: _ExploreText.detail),
+            SensitiveText(note.text, style: _ExploreText.body),
           ],
         );
         final heading = _heading(
@@ -113,7 +113,7 @@ class _NoteDetailsState extends State<_NoteDetails>
             if (index < reports.length + 2) {
               final report = reports[index - 2];
               return Padding(
-                padding: const EdgeInsets.only(bottom: AppLayout.listItemGap),
+                padding: const EdgeInsets.only(bottom: AppLayout.sectionGap),
                 child: _options([
                   appOptionTile(
                     key: ValueKey(
@@ -123,7 +123,7 @@ class _NoteDetailsState extends State<_NoteDetails>
                       report.claims.firstOrNull?.text ?? scopeName(report),
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyles.bodyMedium,
+                      style: _ExploreText.title,
                     ),
                     subtitle: _tileDetail(
                       Text(
@@ -135,10 +135,10 @@ class _NoteDetailsState extends State<_NoteDetails>
                               case final int version)
                             _revision(version),
                         ].join(' · '),
-                        style: TextStyles.body13Grey,
+                        style: _ExploreText.detail,
                       ),
                     ),
-                    trailing: const Icon(Icons.chevron_right),
+                    trailing: _disclosure,
                     onTap: () => _report(report, fromNote: true),
                   ),
                 ]),
@@ -149,7 +149,7 @@ class _NoteDetailsState extends State<_NoteDetails>
               return _heading(Icons.rss_feed, 'exploreFeed', items.length);
             }
             return Padding(
-              padding: const EdgeInsets.only(bottom: AppLayout.listItemGap),
+              padding: const EdgeInsets.only(bottom: AppLayout.sectionGap),
               child: _options([_row(items[offset - 1])]),
             );
           },

@@ -98,28 +98,26 @@ class _HistoryState extends State<_History> {
         return Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
+              padding: _searchPadding.copyWith(
+                top: widget.embedded ? 0 : AppLayout.sectionGap,
+              ),
               child: Row(
                 children: [
                   Expanded(
                     child: TextField(
+                      style: TextStyles.inputText,
                       key: const ValueKey('history-search'),
                       controller: search,
                       autocorrect: false,
                       enableSuggestions: false,
                       textInputAction: TextInputAction.search,
                       onChanged: (_) => setState(() {}),
-                      decoration: appInputDecoration().copyWith(
-                        prefixIcon: const Icon(Icons.search),
-                        hintText: L10n.t('historySearch'),
-                        suffixIcon: search.text.isEmpty
+                      decoration: _searchDecoration(
+                        context,
+                        L10n.t('historySearch'),
+                        search.text.isEmpty
                             ? null
-                            : IconButton(
-                                tooltip: MaterialLocalizations.of(context)
-                                    .clearButtonTooltip,
-                                onPressed: () => setState(search.clear),
-                                icon: const Icon(Icons.close),
-                              ),
+                            : () => setState(search.clear),
                       ),
                     ),
                   ),
@@ -128,14 +126,17 @@ class _HistoryState extends State<_History> {
                     tooltip: L10n.t('reportFeedback'),
                     isSelected: reviewed,
                     selectedIcon: Icon(Icons.star, color: AppColors.accent),
-                    icon: const Icon(Icons.star_outline),
+                    icon: Icon(
+                      Icons.star_outline,
+                      color: AppColors.textSecondary,
+                    ),
                     onPressed: () => setState(() => reviewed = !reviewed),
                   ),
                 ],
               ),
             ),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.symmetric(horizontal: _pageInset),
               child: _reportTypeFilter(
                 selected: filter,
                 total: matches.length,
@@ -164,7 +165,7 @@ class _HistoryState extends State<_History> {
                               r.claims.first.text,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
-                              style: TextStyles.bodyMedium,
+                              style: _ExploreText.title,
                             ),
                             subtitle: _tileDetail(
                               Column(
@@ -175,13 +176,23 @@ class _HistoryState extends State<_History> {
                                     [
                                       if (!r.isCombined) L10n.t('reportNews'),
                                       widget.scope(r),
-                                      AppDateTime.timestamp(r.time),
-                                      r.model,
-                                      r.locale,
                                       if (count > 0)
                                         "${L10n.t('exploreNotes')} × $count",
                                     ].join(' · '),
-                                    style: TextStyles.body13Grey,
+                                    style: _ExploreText.detail,
+                                  ),
+                                  Text(
+                                    [
+                                      r.model,
+                                      if (r.locale !=
+                                          L10n.currentLocale.toLanguageTag())
+                                        r.locale,
+                                    ].join(' · '),
+                                    style: _ExploreText.detail,
+                                  ),
+                                  Text(
+                                    AppDateTime.timestamp(r.time),
+                                    style: _ExploreText.detail,
                                   ),
                                   if (feedback != null)
                                     Text(
@@ -199,7 +210,7 @@ class _HistoryState extends State<_History> {
                                 ],
                               ),
                             ),
-                            trailing: const Icon(Icons.chevron_right),
+                            trailing: _disclosure,
                             onTap: () async {
                               FocusScope.of(context).unfocus();
                               await widget.open(r);
@@ -219,7 +230,7 @@ class _HistoryState extends State<_History> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: _pagePadding.copyWith(bottom: 6),
+          padding: _searchPadding,
           child: _sectionHeading(Icons.history, title),
         ),
         Expanded(child: body),
@@ -320,6 +331,7 @@ class _FeedbackPanelState extends State<_FeedbackPanel>
           ],
         ),
         TextField(
+          style: TextStyles.inputText,
           key: const ValueKey('report-comment'),
           controller: comment,
           enabled: !busy,
@@ -328,7 +340,9 @@ class _FeedbackPanelState extends State<_FeedbackPanel>
           maxLength: 500,
           minLines: 2,
           maxLines: 5,
-          decoration: _panelInput().copyWith(hintText: L10n.t('reportComment')),
+          decoration: appInputDecoration().copyWith(
+            hintText: L10n.t('reportComment'),
+          ),
           onChanged: (_) => setState(() {}),
         ),
         if (profile.service != ModelService.rules)
@@ -337,7 +351,7 @@ class _FeedbackPanelState extends State<_FeedbackPanel>
               Expanded(
                 child: Text(
                   L10n.t('rememberFeedback'),
-                  style: TextStyles.body13Grey,
+                  style: _ExploreText.detail,
                 ),
               ),
               Switch.adaptive(

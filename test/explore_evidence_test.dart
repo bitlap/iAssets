@@ -173,6 +173,7 @@ void main() {
         200,
         scrollable: find.byType(Scrollable).first,
       );
+      await t.pumpAndSettle();
       await t.tap(history);
       await t.pumpAndSettle();
       expect(find.text('全部 3'), findsOneWidget);

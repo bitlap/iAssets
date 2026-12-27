@@ -52,9 +52,10 @@ class _FeedPickerState extends State<_FeedPicker> {
             .where((f) => group == null || f.source.branch == group)
             .toList();
         return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              padding: _searchPadding.copyWith(bottom: 0),
               child: Row(
                 children: [
                   Expanded(
@@ -81,7 +82,11 @@ class _FeedPickerState extends State<_FeedPicker> {
                         ),
                     ],
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(12, 12, 0, 12),
+                      padding: const EdgeInsetsDirectional.only(
+                        start: AppOptionSpacing.gap,
+                        top: AppOptionSpacing.vertical,
+                        bottom: AppOptionSpacing.vertical,
+                      ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -128,7 +133,7 @@ class _FeedPickerState extends State<_FeedPicker> {
                         ),
                         Text(
                           '${category == null ? matches.length : counts[category] ?? 0}',
-                          style: TextStyles.body13Grey,
+                          style: _ExploreText.detail,
                         ),
                       ],
                     ),
@@ -146,12 +151,12 @@ class _FeedPickerState extends State<_FeedPicker> {
                     Flexible(
                       child: Text(
                         L10n.t(group?.label ?? 'activityAll'),
-                        style: TextStyles.bodyMedium,
+                        style: _ExploreText.title,
                       ),
                     ),
                     const Icon(Icons.expand_more, size: 18),
                     const SizedBox(width: 8),
-                    Text('${results.length}', style: TextStyles.body13Grey),
+                    Text('${results.length}', style: _ExploreText.detail),
                   ],
                 ),
               ),
@@ -180,7 +185,7 @@ class _FeedPickerState extends State<_FeedPicker> {
                           ),
                           title: Text(
                             f.purpose.isEmpty ? item.source.purpose : f.purpose,
-                            style: TextStyles.bodyMedium,
+                            style: _ExploreText.title,
                           ),
                           subtitle: _tileDetail(
                             Text(
@@ -194,7 +199,7 @@ class _FeedPickerState extends State<_FeedPicker> {
                                 L10n.t(f.branch.label),
                                 Uri.parse(f.address).host,
                               ].join(' · '),
-                              style: TextStyles.body13Grey,
+                              style: _ExploreText.detail,
                             ),
                           ),
                           trailing:
@@ -210,7 +215,7 @@ class _FeedPickerState extends State<_FeedPicker> {
                                         ? 'sourceInLibrary'
                                         : 'reportsLinked',
                                   ),
-                                  style: TextStyles.body13Grey,
+                                  style: _ExploreText.detail,
                                 )
                               : Icon(
                                   selected.contains(f)

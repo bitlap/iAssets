@@ -37,7 +37,7 @@ class _ModelPickerState extends State<_ModelPicker> {
       Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+            padding: _searchPadding,
             child: _SearchInput(
               '${L10n.t("exploreModel")} · ${results.length}',
               (value) => setState(() => query = value.trim()),
@@ -59,7 +59,7 @@ class _ModelPickerState extends State<_ModelPicker> {
                         ),
                         title: Text(
                           '${m.vendorLabel} · ${m.model}',
-                          style: TextStyles.bodyMedium,
+                          style: _ExploreText.title,
                         ),
                         subtitle: _modelSubtitle(
                           m,

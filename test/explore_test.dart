@@ -9,7 +9,9 @@ import 'package:assets/l10n/l10n.dart';
 import 'package:assets/services/privacy_service.dart';
 import 'package:assets/widgets/explore/stock_explore_action.dart';
 import 'package:assets/widgets/common/app_theme.dart';
-import 'package:assets/widgets/common/form_sheet.dart' show appInputDecoration;
+import 'package:assets/widgets/common/app_ui.dart';
+import 'package:assets/widgets/common/form_sheet.dart'
+    show AppFormSpacing, appInputDecoration;
 import 'package:assets/widgets/explore/explore_page.dart';
 import 'package:assets/widgets/pro/pro_page.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -496,6 +498,28 @@ void main() {
       await tester.tap(settings);
       await tester.pumpAndSettle();
       final sources = find.text('关联资讯源');
+      for (final name in ['智能体名称', '研究说明']) {
+        final input = find.descendant(
+          of: find.byKey(ValueKey(name)),
+          matching: find.byType(TextField),
+        );
+        final field = tester.widget<TextField>(input);
+        expect(field.style, TextStyles.inputText);
+        expect(field.decoration!.labelText, isNull);
+        expect(
+          field.decoration!.enabledBorder,
+          appInputDecoration().enabledBorder,
+        );
+        final label = find.text(name);
+        expect(
+          tester.getTopLeft(input).dx,
+          closeTo(tester.getTopLeft(label).dx, 0.5),
+        );
+        expect(
+          tester.getTopLeft(input).dy - tester.getBottomLeft(label).dy,
+          closeTo(AppFormSpacing.label, 0.5),
+        );
+      }
       final branches = find.text('研究分支');
       final stocks = find.text('关联股票');
       final refresh = find.text('刷新与提醒');

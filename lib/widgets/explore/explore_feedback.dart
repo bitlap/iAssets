@@ -49,27 +49,22 @@ class _SearchInputState extends State<_SearchInput> {
 
   @override
   Widget build(BuildContext context) => TextField(
+    style: TextStyles.inputText,
     controller: controller,
     key: widget.fieldKey,
     autofocus: widget.autofocus,
     autocorrect: false,
     enableSuggestions: false,
     textInputAction: TextInputAction.search,
-    decoration: appInputDecoration().copyWith(
-      prefixIcon: const Icon(Icons.search),
-      hintText: widget.hint,
-      hintMaxLines: 1,
-      suffixIcon: controller.text.isEmpty
+    decoration: _searchDecoration(
+      context,
+      widget.hint,
+      controller.text.isEmpty
           ? null
-          : IconButton(
-              tooltip: MaterialLocalizations.of(context).clearButtonTooltip,
-              icon: const Icon(Icons.close, size: 18),
-              onPressed: () {
-                controller.clear();
-                setState(() {});
-                widget.changed('');
-              },
-            ),
+          : () {
+              setState(controller.clear);
+              widget.changed('');
+            },
     ),
     onChanged: (value) {
       setState(() {});

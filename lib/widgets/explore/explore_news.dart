@@ -51,7 +51,7 @@ class _ReportButton extends StatelessWidget {
       Text(
         L10n.t(action.hint),
         textAlign: TextAlign.center,
-        style: TextStyles.body13Grey,
+        style: _ExploreText.detail,
       ),
     ],
   );
@@ -132,7 +132,7 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
               liveRegion: true,
               child: Text(
                 [L10n.t('aiGenerating'), ?progress].join(' · '),
-                style: TextStyles.body13Grey,
+                style: _ExploreText.detail,
               ),
             ),
           ),
@@ -593,7 +593,7 @@ class _NewsState extends State<_News>
                 agent.plan.description.isEmpty
                     ? agent.name
                     : agent.plan.description,
-                style: TextStyles.body13Grey,
+                style: _ExploreText.detail,
               )
             else
               GestureDetector(
@@ -606,7 +606,7 @@ class _NewsState extends State<_News>
                   children: [
                     Text(
                       latest.claims.first.text,
-                      style: TextStyles.bodyRegular,
+                      style: _ExploreText.body,
                       maxLines: 5,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -614,15 +614,11 @@ class _NewsState extends State<_News>
                       children: [
                         Expanded(
                           child: Text(
-                            '${AppDateTime.timestamp(latest.time)} · ${latest.model}',
-                            style: TextStyles.body13Grey,
+                            '${latest.model}\n${AppDateTime.timestamp(latest.time)}',
+                            style: _ExploreText.detail,
                           ),
                         ),
-                        Icon(
-                          Icons.chevron_right,
-                          size: 18,
-                          color: AppColors.textSecondary,
-                        ),
+                        _disclosure,
                       ],
                     ),
                   ],
@@ -636,7 +632,7 @@ class _NewsState extends State<_News>
                   if (visibleNotes.isNotEmpty)
                     "${L10n.t('noteMemory')} · ${L10n.t('exploreNotes')} × ${visibleNotes.length}",
                 ].join(' · '),
-                style: TextStyles.body13Grey,
+                style: _ExploreText.detail,
               ),
             if (!generating && !preview)
               _ReportButton(
@@ -657,14 +653,14 @@ class _NewsState extends State<_News>
             ),
             title: Text(
               '${L10n.t("exploreNews")} · ${_count(events.length)}',
-              style: TextStyles.bodyMedium,
+              style: _ExploreText.title,
             ),
             subtitle: _tileDetail(
               Text(
                 desk.failed.contains(agent.id)
                     ? _failures()
                     : '${L10n.t("exploreFeed")} · ${agent.plan.sources.length}',
-                style: TextStyles.body13Grey,
+                style: _ExploreText.detail,
               ),
             ),
             onTap: generating ? null : _list,
@@ -688,7 +684,7 @@ class _NewsState extends State<_News>
                         ? null
                         : () => _refresh(),
                   ),
-                const Icon(Icons.chevron_right),
+                _disclosure,
               ],
             ),
           ),
@@ -698,9 +694,9 @@ class _NewsState extends State<_News>
               leading: Icon(Icons.history, size: 20, color: AppColors.accent),
               title: Text(
                 '${L10n.t("reportHistory")} · ${_count(reports.length)}',
-                style: TextStyles.bodyMedium,
+                style: _ExploreText.title,
               ),
-              trailing: const Icon(Icons.chevron_right),
+              trailing: _disclosure,
               onTap: generating || reports.isEmpty ? null : _history,
             ),
         ]),
@@ -757,7 +753,7 @@ class _NewsState extends State<_News>
                     if (!preview)
                       title.toLowerCase() == uri.host ? uri.path : uri.host,
                   ].join(' · '),
-                  style: TextStyles.body13Grey,
+                  style: _ExploreText.detail,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -779,7 +775,7 @@ class _NewsState extends State<_News>
                         DateTime.fromMillisecondsSinceEpoch(stamp),
                       ),
                     ),
-                    style: TextStyles.body13Grey,
+                    style: _ExploreText.detail,
                   ),
               ],
             ),
@@ -793,7 +789,7 @@ class _NewsState extends State<_News>
                 onPressed: busy || generating ? null : () => _refresh(id),
               ),
             if (items.isEmpty && issue == null)
-              Text(L10n.t('exploreEmptyFeed'), style: TextStyles.body13Grey),
+              Text(L10n.t('exploreEmptyFeed'), style: _ExploreText.detail),
             if (items.isNotEmpty) ...[
               if (preview)
                 TextButton.icon(
