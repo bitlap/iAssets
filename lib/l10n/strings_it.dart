@@ -30,7 +30,7 @@ const Map<String, String> stringsIt = {
   "noteOrigin": "Rapporto originale",
   "reportsLinked": "Collegate",
   "reportsUnlinked": "Non collegate",
-  "researchReview": "Riepilogo della ricerca",
+  "researchReview": "Panoramica delle tendenze",
   "relatedReports": "Rapporti correlati",
   "reportHistory": "Cronologia rapporti",
   "historySearch": "Cerca rapporti, fonti o commenti",
@@ -41,7 +41,7 @@ const Map<String, String> stringsIt = {
   "memoryTrack": "Segui",
   "memoryStop": "Non seguire più",
   "memoryRead": "Segna come letto",
-  "memoryCompare": "Rapporto di sintesi",
+  "memoryCompare": "Genera report sulle tendenze",
   "memoryTimeline": "Cronologia fonti",
   "memoryClear": "Cancella memoria",
   "memoryClearHint":

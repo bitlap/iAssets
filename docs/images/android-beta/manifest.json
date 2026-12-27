@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "3c0d1eacc3fff5669989b405b9b91f989d301a4f205bef21f17e0f26207ea0e5",
+    "uiSha256": "e429bcb8cba5032de767d4caf92a78b4e8713b06f52cb0cf023af549e52bc3df",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "只调整 AI 探索内快讯、报告和隐私说明，手机和平板三语八个截图场景均未显示这些文案。"
+    "reason": "仅更改 AI 探索内趋势回顾和报告按钮名称，手机及平板三语八个场景均不显示这两项。"
   }
 }

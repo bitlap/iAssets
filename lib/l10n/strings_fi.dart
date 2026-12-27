@@ -30,7 +30,7 @@ const Map<String, String> stringsFi = {
   "noteOrigin": "Alkuperäinen raportti",
   "reportsLinked": "Linkitetyt",
   "reportsUnlinked": "Ei linkkiä",
-  "researchReview": "Tutkimuskatsaus",
+  "researchReview": "Trendikatsaus",
   "relatedReports": "Liittyvät raportit",
   "reportHistory": "Raporttihistoria",
   "historySearch": "Hae raportteja, lähteitä tai kommentteja",
@@ -41,7 +41,7 @@ const Map<String, String> stringsFi = {
   "memoryTrack": "Seuraa",
   "memoryStop": "Lopeta seuranta",
   "memoryRead": "Merkitse luetuksi",
-  "memoryCompare": "Katsaus",
+  "memoryCompare": "Luo trendiraportti",
   "memoryTimeline": "Lähdehistoria",
   "memoryClear": "Tyhjennä muisti",
   "memoryClearHint":

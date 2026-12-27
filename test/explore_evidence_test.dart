@@ -178,7 +178,7 @@ void main() {
       await t.tap(find.text('资讯 2'));
       await t.pumpAndSettle();
       expect(find.text('Finding review'), findsOneWidget);
-      expect(find.textContaining('资讯 · 研究回顾'), findsOneWidget);
+      expect(find.textContaining('资讯 · 趋势回顾'), findsOneWidget);
       expect(find.text('Finding source'), findsOneWidget);
       expect(find.text('Finding combined'), findsNothing);
       expect(find.text('全部 3'), findsOneWidget);

@@ -31,7 +31,7 @@ const Map<String, String> stringsPl = {
   "noteOrigin": "Raport źródłowy",
   "reportsLinked": "Powiązane",
   "reportsUnlinked": "Bez powiązań",
-  "researchReview": "Przegląd badań",
+  "researchReview": "Przegląd trendów",
   "relatedReports": "Powiązane raporty",
   "reportHistory": "Historia raportów",
   "historySearch": "Szukaj raportów, źródeł lub komentarzy",
@@ -42,7 +42,7 @@ const Map<String, String> stringsPl = {
   "memoryTrack": "Śledź",
   "memoryStop": "Przestań śledzić",
   "memoryRead": "Oznacz jako przeczytane",
-  "memoryCompare": "Raport okresowy",
+  "memoryCompare": "Utwórz raport o trendach",
   "memoryTimeline": "Historia źródeł",
   "memoryClear": "Wyczyść archiwum",
   "memoryClearHint":

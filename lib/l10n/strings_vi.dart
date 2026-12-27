@@ -30,7 +30,7 @@ const Map<String, String> stringsVi = {
   "noteOrigin": "Báo cáo gốc",
   "reportsLinked": "Đã liên kết",
   "reportsUnlinked": "Chưa liên kết",
-  "researchReview": "Đánh giá nghiên cứu",
+  "researchReview": "Tổng quan xu hướng",
   "relatedReports": "Báo cáo liên quan",
   "reportHistory": "Lịch sử báo cáo",
   "historySearch": "Tìm báo cáo, nguồn hoặc nhận xét",
@@ -41,7 +41,7 @@ const Map<String, String> stringsVi = {
   "memoryTrack": "Theo dõi",
   "memoryStop": "Bỏ theo dõi",
   "memoryRead": "Đánh dấu đã đọc",
-  "memoryCompare": "Báo cáo tổng kết",
+  "memoryCompare": "Tạo báo cáo xu hướng",
   "memoryTimeline": "Lịch sử nguồn",
   "memoryClear": "Xóa bộ nhớ",
   "memoryClearHint":

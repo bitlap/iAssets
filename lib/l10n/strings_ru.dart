@@ -31,7 +31,7 @@ const Map<String, String> stringsRu = {
   "noteOrigin": "Исходный отчёт",
   "reportsLinked": "Связанные",
   "reportsUnlinked": "Без связи",
-  "researchReview": "Обзор исследования",
+  "researchReview": "Обзор тенденций",
   "relatedReports": "Связанные отчёты",
   "reportHistory": "История отчётов",
   "historySearch": "Искать отчёты, источники или отзывы",
@@ -42,7 +42,7 @@ const Map<String, String> stringsRu = {
   "memoryTrack": "Следить",
   "memoryStop": "Не следить",
   "memoryRead": "Отметить прочитанным",
-  "memoryCompare": "Обзорный отчёт",
+  "memoryCompare": "Создать отчёт о тенденциях",
   "memoryTimeline": "История источников",
   "memoryClear": "Очистить архив",
   "memoryClearHint":

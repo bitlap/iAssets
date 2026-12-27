@@ -30,7 +30,7 @@ const Map<String, String> stringsId = {
   "noteOrigin": "Laporan asal",
   "reportsLinked": "Tertaut",
   "reportsUnlinked": "Belum tertaut",
-  "researchReview": "Tinjauan riset",
+  "researchReview": "Tinjauan tren",
   "relatedReports": "Laporan terkait",
   "reportHistory": "Riwayat laporan",
   "historySearch": "Cari laporan, sumber, atau komentar",
@@ -41,7 +41,7 @@ const Map<String, String> stringsId = {
   "memoryTrack": "Pantau",
   "memoryStop": "Berhenti memantau",
   "memoryRead": "Tandai dibaca",
-  "memoryCompare": "Laporan tinjauan",
+  "memoryCompare": "Buat laporan tren",
   "memoryTimeline": "Riwayat sumber",
   "memoryClear": "Hapus memori",
   "memoryClearHint":

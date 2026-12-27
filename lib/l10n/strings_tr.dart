@@ -32,7 +32,7 @@ const Map<String, String> stringsTr = {
   "noteOrigin": "Kaynak rapor",
   "reportsLinked": "Bağlı",
   "reportsUnlinked": "Bağlı değil",
-  "researchReview": "Araştırma incelemesi",
+  "researchReview": "Eğilimlere genel bakış",
   "relatedReports": "İlgili raporlar",
   "reportHistory": "Rapor geçmişi",
   "historySearch": "Rapor, kaynak veya yorum ara",
@@ -43,7 +43,7 @@ const Map<String, String> stringsTr = {
   "memoryTrack": "Takip et",
   "memoryStop": "Takibi bırak",
   "memoryRead": "Okundu işaretle",
-  "memoryCompare": "İnceleme raporu",
+  "memoryCompare": "Eğilim raporu oluştur",
   "memoryTimeline": "Kaynak geçmişi",
   "memoryClear": "Belleği temizle",
   "memoryClearHint":

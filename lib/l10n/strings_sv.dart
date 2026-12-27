@@ -30,7 +30,7 @@ const Map<String, String> stringsSv = {
   "noteOrigin": "Ursprunglig rapport",
   "reportsLinked": "Länkade",
   "reportsUnlinked": "Ej länkade",
-  "researchReview": "Forskningsöversikt",
+  "researchReview": "Trendöversikt",
   "relatedReports": "Relaterade rapporter",
   "reportHistory": "Rapporthistorik",
   "historySearch": "Sök rapporter, källor eller kommentarer",
@@ -41,7 +41,7 @@ const Map<String, String> stringsSv = {
   "memoryTrack": "Följ",
   "memoryStop": "Sluta följa",
   "memoryRead": "Markera som läst",
-  "memoryCompare": "Översiktsrapport",
+  "memoryCompare": "Skapa trendrapport",
   "memoryTimeline": "Källhistorik",
   "memoryClear": "Rensa minne",
   "memoryClearHint":

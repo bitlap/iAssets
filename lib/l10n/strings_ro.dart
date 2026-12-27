@@ -30,7 +30,7 @@ const Map<String, String> stringsRo = {
   "noteOrigin": "Raport inițial",
   "reportsLinked": "Asociate",
   "reportsUnlinked": "Neasociate",
-  "researchReview": "Sinteza cercetării",
+  "researchReview": "Sinteza tendințelor",
   "relatedReports": "Rapoarte asociate",
   "reportHistory": "Istoricul rapoartelor",
   "historySearch": "Caută rapoarte, surse sau comentarii",
@@ -41,7 +41,7 @@ const Map<String, String> stringsRo = {
   "memoryTrack": "Urmărește",
   "memoryStop": "Oprește",
   "memoryRead": "Marchează ca citit",
-  "memoryCompare": "Raport de sinteză",
+  "memoryCompare": "Generează raportul de tendințe",
   "memoryTimeline": "Istoricul surselor",
   "memoryClear": "Șterge memoria",
   "memoryClearHint":
