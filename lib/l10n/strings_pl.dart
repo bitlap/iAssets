@@ -26,6 +26,7 @@ const Map<String, String> stringsPl = {
   "reportNews": "Wiadomości",
   "noteMemory": "Pamięć długotrwała",
   "noteOrigin": "Raport źródłowy",
+  "relatedReports": "Powiązane raporty",
   "reportHistory": "Historia raportów",
   "historySearch": "Szukaj raportów, źródeł lub komentarzy",
   "reportFeedback": "Ocena raportu",

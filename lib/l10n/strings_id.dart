@@ -25,6 +25,7 @@ const Map<String, String> stringsId = {
   "reportNews": "Berita",
   "noteMemory": "Memori jangka panjang",
   "noteOrigin": "Laporan asal",
+  "relatedReports": "Laporan terkait",
   "reportHistory": "Riwayat laporan",
   "historySearch": "Cari laporan, sumber, atau komentar",
   "reportFeedback": "Penilaian laporan",

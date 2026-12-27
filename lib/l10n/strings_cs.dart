@@ -25,6 +25,7 @@ const Map<String, String> stringsCs = {
   "reportNews": "Zprávy",
   "noteMemory": "Dlouhodobá paměť",
   "noteOrigin": "Původní zpráva",
+  "relatedReports": "Související zprávy",
   "reportHistory": "Historie zpráv",
   "historySearch": "Hledat zprávy, zdroje nebo komentáře",
   "reportFeedback": "Hodnocení zprávy",

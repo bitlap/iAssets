@@ -25,6 +25,7 @@ const Map<String, String> stringsEl = {
   "reportNews": "Ειδήσεις",
   "noteMemory": "Μακροπρόθεσμη μνήμη",
   "noteOrigin": "Αρχική αναφορά",
+  "relatedReports": "Σχετικές αναφορές",
   "reportHistory": "Ιστορικό εκθέσεων",
   "historySearch": "Αναζήτηση εκθέσεων, πηγών ή σχολίων",
   "reportFeedback": "Αξιολόγηση έκθεσης",

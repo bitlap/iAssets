@@ -95,33 +95,9 @@ class _MemoryPageState extends State<_MemoryPage>
           builder: (ctx) => _frame(
             ctx,
             L10n.t('exploreNews'),
-            ListView(
-              padding: _pagePadding,
-              children: [
-                for (final (i, r) in rows.indexed) ...[
-                  DetailPanel(
-                    children: [
-                      Text(
-                        [
-                          if (rows.length > 1) 'v${rows.length - i}',
-                          AppDateTime.timestamp(r.event.publishedAt),
-                          L10n.t(r.event.branch.label),
-                        ].join(' · '),
-                        style: TextStyles.body13Grey,
-                      ),
-                      _sectionHeading(Icons.article_outlined, r.event.fact),
-                      if (r.body.isNotEmpty)
-                        SelectableText(r.body, style: TextStyles.bodyRegular),
-                      TextButton.icon(
-                        onPressed: () => _open(r.event),
-                        icon: const Icon(Icons.open_in_new, size: 17),
-                        label: Text(r.event.source.host),
-                      ),
-                    ],
-                  ),
-                  _gap,
-                ],
-              ],
+            ListenableBuilder(
+              listenable: desk,
+              builder: (_, _) => _evidenceDetails(item.event.id, rows),
             ),
           ),
         ),
@@ -129,6 +105,101 @@ class _MemoryPageState extends State<_MemoryPage>
     } catch (_) {
       if (mounted) CenterToast.error(context, L10n.t('operationStorageError'));
     }
+  }
+
+  Widget _evidenceDetails(String id, List<MemoryEntry> versions) {
+    final links = journal.citationsFor(id).toList();
+    final revisions = {
+      for (final (i, row) in versions.indexed) row.event: versions.length - i,
+    };
+    Widget article(MemoryEntry row) => DetailPanel(
+      children: [
+        Text(
+          [
+            if (versions.length > 1) 'v${revisions[row.event]}',
+            AppDateTime.timestamp(row.event.publishedAt),
+            L10n.t(row.event.branch.label),
+          ].join(' · '),
+          style: TextStyles.body13Grey,
+        ),
+        _sectionHeading(Icons.article_outlined, row.event.fact),
+        if (row.body.isNotEmpty)
+          SelectableText(row.body, style: TextStyles.bodyRegular),
+        TextButton.icon(
+          onPressed: () => _open(row.event),
+          icon: const Icon(Icons.open_in_new, size: 17),
+          label: Text(row.event.source.host),
+        ),
+      ],
+    );
+    return CustomScrollView(
+      slivers: [
+        SliverPadding(
+          padding: _pagePadding,
+          sliver: SliverMainAxisGroup(
+            slivers: [
+              SliverList.list(
+                children: [
+                  if (versions.isNotEmpty) ...[article(versions.first), _gap],
+                  _sectionHeading(
+                    Icons.link,
+                    '${L10n.t("relatedReports")} · ${_count(links.length)}',
+                  ),
+                  _gap,
+                  if (links.isEmpty)
+                    Text(L10n.t('profitNoData'), style: TextStyles.body13Grey),
+                ],
+              ),
+              SliverList.builder(
+                itemCount: links.length,
+                itemBuilder: (_, index) {
+                  final link = links[index];
+                  final report = link.report;
+                  final revision = revisions[link.event];
+                  return Padding(
+                    padding: const EdgeInsets.only(
+                      bottom: AppLayout.listItemGap,
+                    ),
+                    child: _options([
+                      appOptionTile(
+                        key: ValueKey('evidence-report-${report.key}'),
+                        title: Text(
+                          link.finding,
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyles.bodyMedium,
+                        ),
+                        subtitle: Text(
+                          [
+                            if (report.sourceId != null) L10n.t('reportNews'),
+                            scopeName(report),
+                            AppDateTime.timestamp(report.time),
+                            if (revision == null)
+                              L10n.t('exploreRevised')
+                            else if (versions.length > 1)
+                              'v$revision',
+                          ].join(' · '),
+                          style: TextStyles.body13Grey,
+                        ),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => _report(report),
+                      ),
+                    ]),
+                  );
+                },
+              ),
+              SliverList.builder(
+                itemCount: versions.skip(1).length,
+                itemBuilder: (_, i) => Padding(
+                  padding: const EdgeInsets.only(top: AppLayout.sectionGap),
+                  child: article(versions[i + 1]),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
   }
 
   String _period(int days) => days == 0

@@ -25,6 +25,7 @@ const Map<String, String> stringsNb = {
   "reportNews": "Nyheter",
   "noteMemory": "Langtidsminne",
   "noteOrigin": "Opprinnelig rapport",
+  "relatedReports": "Relaterte rapporter",
   "reportHistory": "Rapporthistorikk",
   "historySearch": "Søk i rapporter, kilder eller kommentarer",
   "reportFeedback": "Vurder rapporten",

@@ -25,6 +25,7 @@ const Map<String, String> stringsTh = {
   "reportNews": "ข่าว",
   "noteMemory": "ความจำระยะยาว",
   "noteOrigin": "รายงานต้นฉบับ",
+  "relatedReports": "รายงานที่เกี่ยวข้อง",
   "reportHistory": "ประวัติรายงาน",
   "historySearch": "ค้นหารายงาน แหล่งข่าว หรือความคิดเห็น",
   "reportFeedback": "ประเมินรายงาน",

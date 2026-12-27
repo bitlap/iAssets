@@ -27,6 +27,7 @@ const Map<String, String> stringsTr = {
   "reportNews": "Haberler",
   "noteMemory": "Uzun süreli bellek",
   "noteOrigin": "Kaynak rapor",
+  "relatedReports": "İlgili raporlar",
   "reportHistory": "Rapor geçmişi",
   "historySearch": "Rapor, kaynak veya yorum ara",
   "reportFeedback": "Raporu değerlendir",

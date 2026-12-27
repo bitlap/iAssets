@@ -24,6 +24,7 @@ const Map<String, String> stringsZh = {
   "reportNews": "资讯",
   "noteMemory": "长期记忆",
   "noteOrigin": "原始报告",
+  "relatedReports": "关联报告",
   "reportHistory": "历史报告",
   "historySearch": "搜索报告、来源、评论或笔记",
   "reportFeedback": "报告评价",

@@ -25,6 +25,7 @@ const Map<String, String> stringsBn = {
   "reportNews": "সংবাদ",
   "noteMemory": "দীর্ঘমেয়াদি স্মৃতি",
   "noteOrigin": "মূল প্রতিবেদন",
+  "relatedReports": "সংশ্লিষ্ট প্রতিবেদন",
   "reportHistory": "প্রতিবেদনের ইতিহাস",
   "historySearch": "প্রতিবেদন, উৎস বা মন্তব্য খুঁজুন",
   "reportFeedback": "প্রতিবেদনের মূল্যায়ন",

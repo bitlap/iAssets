@@ -26,6 +26,7 @@ const Map<String, String> stringsMs = {
   "reportNews": "Berita",
   "noteMemory": "Ingatan jangka panjang",
   "noteOrigin": "Laporan asal",
+  "relatedReports": "Laporan berkaitan",
   "reportHistory": "Sejarah laporan",
   "historySearch": "Cari laporan, sumber atau komen",
   "reportFeedback": "Penilaian laporan",

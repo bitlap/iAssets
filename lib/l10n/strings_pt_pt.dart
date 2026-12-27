@@ -25,6 +25,7 @@ const Map<String, String> stringsPtPt = {
   "reportNews": "Notícias",
   "noteMemory": "Memória de longo prazo",
   "noteOrigin": "Relatório original",
+  "relatedReports": "Relatórios relacionados",
   "reportHistory": "Histórico de relatórios",
   "historySearch": "Pesquisar relatórios, fontes ou comentários",
   "reportFeedback": "Avaliar relatório",

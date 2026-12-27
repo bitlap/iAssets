@@ -25,6 +25,7 @@ const Map<String, String> stringsJa = {
   "reportNews": "ニュース",
   "noteMemory": "長期記憶",
   "noteOrigin": "元のレポート",
+  "relatedReports": "関連レポート",
   "reportHistory": "レポート履歴",
   "historySearch": "レポート、出典、コメントを検索",
   "reportFeedback": "レポートの評価",

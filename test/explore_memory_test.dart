@@ -44,6 +44,47 @@ void main() {
     await root.delete(recursive: true);
   });
 
+  test(
+    'evidence links only actual citations, across revisions and restart',
+    () async {
+      final original = item(1);
+      final changed = item(1, title: 'Revised', edition: 2);
+      final other = item(2);
+      final first = ResearchReport(
+        date,
+        'model',
+        [original, other],
+        [
+          (text: 'Other', evidenceIds: {other.id}),
+          (text: 'Specific', evidenceIds: {original.id}),
+          (text: 'Same story', evidenceIds: {original.id}),
+        ],
+        sourceId: feed.id,
+      );
+      final combined = ResearchReport(
+        date.add(const Duration(seconds: 1)),
+        'model',
+        [changed, other],
+        [
+          (text: 'New', evidenceIds: {changed.id}),
+        ],
+      );
+      await desk.report(agent.id, first);
+      await desk.report(agent.id, combined);
+      final reopened = ResearchDesk(directory: root);
+      await reopened.load();
+      final journal = reopened.journal(agent.id);
+      final links = journal.citationsFor(changed.id);
+      expect(links.map((l) => l.finding), ['New', 'Specific']);
+      expect(links.map((l) => l.event.version), [2, 1]);
+      expect(journal.citationsFor(other.id).single.finding, 'Other');
+      expect(journal.citationsFor('absent'), isEmpty);
+      expect(reopened.journal('other').citationsFor(original.id), isEmpty);
+      await reopened.report(agent.id, links.first.report, remove: true);
+      expect(journal.citationsFor(changed.id).single.finding, 'Specific');
+    },
+  );
+
   test('a worker cannot restore a removed subscription', () async {
     Future<void> commit(int n) async {
       await desk.archive.ingest(

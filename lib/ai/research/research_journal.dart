@@ -38,6 +38,21 @@ class Journal {
       if (report.links(note)) report,
   ];
 
+  /// A candidate in the report packet is not necessarily a cited source.
+  Iterable<({ResearchReport report, PublicEvidence event, String finding})>
+  citationsFor(String eventId) sync* {
+    for (final report in reports) {
+      final claim = report.claims
+          .where((claim) => claim.evidenceIds.contains(eventId))
+          .firstOrNull;
+      if (claim == null) continue;
+      final event = report.events.where((e) => e.id == eventId).firstOrNull;
+      if (event != null) {
+        yield (report: report, event: event, finding: claim.text);
+      }
+    }
+  }
+
   void updateFeedback(ResearchReport report, ReportFeedback? feedback) {
     if (!reports.contains(report)) throw StateError('Report not found');
     report._feedback = feedback;

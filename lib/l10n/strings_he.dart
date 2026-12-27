@@ -25,6 +25,7 @@ const Map<String, String> stringsHe = {
   "reportNews": "חדשות",
   "noteMemory": "זיכרון לטווח ארוך",
   "noteOrigin": "דוח מקורי",
+  "relatedReports": "דוחות קשורים",
   "reportHistory": "היסטוריית דוחות",
   "historySearch": "חיפוש בדוחות, במקורות או בתגובות",
   "reportFeedback": "משוב על הדוח",

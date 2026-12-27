@@ -24,6 +24,7 @@ const Map<String, String> stringsZhHant = {
   "reportNews": "資訊",
   "noteMemory": "長期記憶",
   "noteOrigin": "原始報告",
+  "relatedReports": "關聯報告",
   "reportHistory": "歷史報告",
   "historySearch": "搜尋報告、來源、評論或筆記",
   "reportFeedback": "報告評價",

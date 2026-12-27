@@ -26,6 +26,7 @@ const Map<String, String> stringsKo = {
   "reportNews": "뉴스",
   "noteMemory": "장기 기억",
   "noteOrigin": "원본 보고서",
+  "relatedReports": "관련 보고서",
   "reportHistory": "보고서 기록",
   "historySearch": "보고서, 출처 또는 댓글 검색",
   "reportFeedback": "보고서 평가",

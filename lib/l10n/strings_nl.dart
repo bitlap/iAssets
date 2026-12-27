@@ -26,6 +26,7 @@ const Map<String, String> stringsNl = {
   "reportNews": "Nieuws",
   "noteMemory": "Langetermijngeheugen",
   "noteOrigin": "Oorspronkelijk rapport",
+  "relatedReports": "Gerelateerde rapporten",
   "reportHistory": "Rapportgeschiedenis",
   "historySearch": "Zoek rapporten, bronnen of reacties",
   "reportFeedback": "Rapport beoordelen",

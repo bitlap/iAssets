@@ -25,6 +25,7 @@ const Map<String, String> stringsFi = {
   "reportNews": "Uutiset",
   "noteMemory": "Pitkäkestoinen muisti",
   "noteOrigin": "Alkuperäinen raportti",
+  "relatedReports": "Liittyvät raportit",
   "reportHistory": "Raporttihistoria",
   "historySearch": "Hae raportteja, lähteitä tai kommentteja",
   "reportFeedback": "Arvioi raportti",

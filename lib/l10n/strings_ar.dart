@@ -26,6 +26,7 @@ const Map<String, String> stringsAr = {
   "reportNews": "أخبار",
   "noteMemory": "الذاكرة طويلة الأمد",
   "noteOrigin": "التقرير الأصلي",
+  "relatedReports": "التقارير المرتبطة",
   "reportHistory": "سجل التقارير",
   "historySearch": "ابحث في التقارير أو المصادر أو التعليقات",
   "reportFeedback": "تقييم التقرير",

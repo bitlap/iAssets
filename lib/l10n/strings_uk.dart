@@ -26,6 +26,7 @@ const Map<String, String> stringsUk = {
   "reportNews": "Новини",
   "noteMemory": "Довготривала пам’ять",
   "noteOrigin": "Початковий звіт",
+  "relatedReports": "Пов’язані звіти",
   "reportHistory": "Історія звітів",
   "historySearch": "Пошук звітів, джерел або коментарів",
   "reportFeedback": "Оцінка звіту",

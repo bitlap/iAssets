@@ -26,6 +26,7 @@ const Map<String, String> stringsRu = {
   "reportNews": "Новости",
   "noteMemory": "Долговременная память",
   "noteOrigin": "Исходный отчёт",
+  "relatedReports": "Связанные отчёты",
   "reportHistory": "История отчётов",
   "historySearch": "Искать отчёты, источники или отзывы",
   "reportFeedback": "Оценка отчёта",

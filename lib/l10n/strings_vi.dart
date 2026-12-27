@@ -25,6 +25,7 @@ const Map<String, String> stringsVi = {
   "reportNews": "Tin tức",
   "noteMemory": "Bộ nhớ dài hạn",
   "noteOrigin": "Báo cáo gốc",
+  "relatedReports": "Báo cáo liên quan",
   "reportHistory": "Lịch sử báo cáo",
   "historySearch": "Tìm báo cáo, nguồn hoặc nhận xét",
   "reportFeedback": "Đánh giá báo cáo",

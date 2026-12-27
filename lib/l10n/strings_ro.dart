@@ -25,6 +25,7 @@ const Map<String, String> stringsRo = {
   "reportNews": "Știri",
   "noteMemory": "Memorie pe termen lung",
   "noteOrigin": "Raport inițial",
+  "relatedReports": "Rapoarte asociate",
   "reportHistory": "Istoricul rapoartelor",
   "historySearch": "Caută rapoarte, surse sau comentarii",
   "reportFeedback": "Evaluarea raportului",
