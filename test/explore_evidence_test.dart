@@ -114,6 +114,65 @@ class _Desk extends ResearchDesk {
 }
 
 void main() {
+  testWidgets('new feedback remembers by default, opt-out survives reopening', (
+    t,
+  ) async {
+    L10n.applyLanguage('zh');
+    final store = _ReadyStore();
+    final desk = ResearchDesk(transient: true);
+    final model = ModelProfile.presets.first;
+    final agent = ResearchAgent(id: 'memory', name: 'Research', profile: model);
+    await store.save([agent], models: [model]);
+    final report = ResearchReport(
+      DateTime(2026),
+      'model',
+      [_Archive().row.event],
+      [
+        (text: 'Test finding', evidenceIds: {'story'}),
+      ],
+    );
+    await desk.report(agent.id, report);
+    await t.pumpWidget(
+      MaterialApp(
+        home: ExplorePage(store: store, desk: desk),
+      ),
+    );
+    await t.pumpAndSettle();
+    Finder key(String id) => find.byKey(ValueKey(id));
+    Future<void> tap(String id) async {
+      final f = key(id);
+      if (f.evaluate().isEmpty) {
+        await t.scrollUntilVisible(
+          f,
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+      }
+      await t.ensureVisible(f);
+      await t.pumpAndSettle();
+      await t.tap(f);
+      await t.pumpAndSettle();
+    }
+
+    await tap('latest-report');
+    await tap('rating-5');
+    expect(t.widget<Switch>(key('remember-feedback')).value, isTrue);
+    await tap('save-feedback');
+    expect(report.feedback!.sharedWith(model), isTrue);
+    await tap('remember-feedback');
+    await tap('save-feedback');
+    expect(report.feedback!.sharedWith(model), isFalse);
+    await t.pageBack();
+    await t.pumpAndSettle();
+    await tap('latest-report');
+    await t.scrollUntilVisible(
+      key('remember-feedback'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(t.widget<Switch>(key('remember-feedback')).value, isFalse);
+  });
+
   testWidgets(
     'open refreshes each active agent once, with progress and per-source failures',
     (t) async {

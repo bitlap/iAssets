@@ -259,7 +259,7 @@ class _FeedbackPanelState extends State<_FeedbackPanel>
   ReportFeedback? get saved => widget.report.feedback;
   late final comment = TextEditingController(text: saved?.comment);
   late int rating = saved?.rating ?? 0;
-  late bool remember = saved?.sharedWith(widget.agent.profile) ?? false;
+  late bool remember = saved?.sharedWith(widget.agent.profile) ?? true;
   bool busy = false;
   @override
   bool get wantKeepAlive => true;
@@ -285,7 +285,7 @@ class _FeedbackPanelState extends State<_FeedbackPanel>
       await widget.desk.setFeedback(widget.agent.id, widget.report, value);
       if (mounted) {
         FocusScope.of(context).unfocus();
-        if (value == null) remember = false;
+        if (value == null) remember = true;
         CenterToast.success(context, L10n.t('operationCompleted'));
       }
     } catch (_) {
@@ -362,10 +362,8 @@ class _FeedbackPanelState extends State<_FeedbackPanel>
               ),
               Switch.adaptive(
                 key: const ValueKey('remember-feedback'),
-                value: remember && !empty,
-                onChanged: busy || empty
-                    ? null
-                    : (v) => setState(() => remember = v),
+                value: remember,
+                onChanged: busy ? null : (v) => setState(() => remember = v),
               ),
             ],
           ),

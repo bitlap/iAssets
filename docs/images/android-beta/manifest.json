@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "b79bb29d4cae64eedf8f152242d97727c1fd1cc6267450b29e85a2795446ce36",
+    "uiSha256": "c96a18e3fab289600f3c34bcc024a17d0717e2f67f5cd3da331e9ba616d6bd01",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "此次仅改 AI 探索内的快讯刷新与报告分类，三语手机及平板图库不含这些页面。"
+    "reason": "本次修改 AI 探索内的智能体、资讯源和评价，三语手机和平板截图的八个场景不涉及这些控件。"
   }
 }

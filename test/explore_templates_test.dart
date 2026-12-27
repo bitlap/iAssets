@@ -7,16 +7,73 @@ import 'package:assets/ai/core/research_plan.dart';
 import 'package:assets/ai/core/research_presets.dart';
 import 'package:assets/ai/core/research_runtime.dart';
 import 'package:assets/ai/storage/research_store.dart';
+import 'package:assets/ai/storage/research_database.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   final presets = researchPresets(L10n.t);
   test('templates have independent stock contexts', () {
     expect(presets.every((p) => p.plan.description.isNotEmpty), isTrue);
     expect(presets.first.plan.stocks, isEmpty);
     expect(presets[1].plan.stocks.map((s) => s.code), contains('KO'));
     expect(presets.last.plan.stocks.map((s) => s.code), contains('NVDA'));
+  });
+
+  test(
+    'each category starts with 12 feeds, separate from subscriptions',
+    () async {
+      final dir = await Directory.systemTemp.createTemp('feed-starters-');
+      addTearDown(() => dir.delete(recursive: true));
+      final store = SqliteResearchStore(directory: dir);
+      final library = await store.loadLibrary(presets);
+      expect(library.values.map((f) => f.address).toSet(), hasLength(180));
+      for (final b in ResearchBranch.values) {
+        expect(
+          library.values.where((f) => f.branch == b),
+          hasLength(12),
+          reason: b.name,
+        );
+      }
+      validateLibrary(presets, library);
+      expect(presets.expand((a) => a.plan.sources), hasLength(8));
+      expect(presets.every((a) => a.webResearch), isTrue);
+      final removed = library.keys.last;
+      library.remove(removed);
+      await store.save(presets, library: library);
+      expect(await store.loadLibrary(presets), library);
+      expect((await store.load()).every((agent) => agent.webResearch), isTrue);
+    },
+  );
+
+  test('upgrade extends the library once without changing agent preferences or restoring deleted starters', () async {
+    final dir = await Directory.systemTemp.createTemp('old-feeds-');
+    addTearDown(() => dir.delete(recursive: true));
+    final store = SqliteResearchStore(directory: dir);
+    final original = presets.first.copyWith(webResearch: false);
+    final previous = initialLibrary([original]);
+    final removed = previous.keys.last;
+    previous.remove(removed);
+    const user = (
+      branch: ResearchBranch.tech,
+      address: 'https://example.org/feed',
+      purpose: 'custom',
+    );
+    previous['user-1'] = user;
+    await store.save([original], library: previous);
+    await ResearchDatabase(dir).run(
+      (db) => db.execute(
+        "DELETE FROM settings WHERE key LIKE 'library-starters-%'",
+      ),
+    );
+    final agents = await store.load(presets: presets);
+    final upgraded = await store.loadLibrary(agents);
+    expect(upgraded, hasLength(180));
+    expect(upgraded[removed], isNull);
+    expect(upgraded['user-1'], user);
+    expect((await store.load()).single.toJson(), original.toJson());
+    expect(await store.loadLibrary(agents), upgraded);
   });
 
   test('global source changes reach linked researchers only and persist without any agents', () async {

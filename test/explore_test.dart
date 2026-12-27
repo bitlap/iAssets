@@ -86,30 +86,34 @@ void main() {
     expect(base.toJson().containsKey('scopes'), isFalse);
   });
 
-  test('presets are manual, independent and seeded once', () async {
-    L10n.applyLanguage('zh');
-    final presets = researchPresets(L10n.t);
-    expect(presets.map((p) => p.name), ['美股宏观', '公司分析', 'AI 半导体']);
-    for (final p in presets) {
-      expect(p.plan.hours, 0);
-      expect(p.plan.dailyMinute, isNull);
-      expect(p.plan.alerts, isFalse);
-      expect(p.plan.sources, isNotEmpty);
-      expect(p.toJson(), isNot(contains('branches')));
-    }
-    final dir = await Directory.systemTemp.createTemp('preset-');
-    addTearDown(() => dir.delete(recursive: true));
-    final store = SqliteResearchStore(directory: dir);
-    expect(
-      (await store.load(presets: presets)).map((a) => a.toJson()),
-      presets.map((a) => a.toJson()),
-    );
-    final custom = base.copyWith(name: '公司分析');
-    await store.save([custom]);
-    expect((await store.load(presets: presets)).single.id, custom.id);
-    await store.save([]);
-    expect(await store.load(presets: presets), isEmpty);
-  });
+  test(
+    'presets enable deep reports without scheduling background refreshes',
+    () async {
+      L10n.applyLanguage('zh');
+      final presets = researchPresets(L10n.t);
+      expect(presets.map((p) => p.name), ['美股宏观', '公司分析', 'AI 半导体']);
+      for (final p in presets) {
+        expect(p.webResearch, isTrue);
+        expect(p.plan.hours, 0);
+        expect(p.plan.dailyMinute, isNull);
+        expect(p.plan.alerts, isFalse);
+        expect(p.plan.sources, isNotEmpty);
+        expect(p.toJson(), isNot(contains('branches')));
+      }
+      final dir = await Directory.systemTemp.createTemp('preset-');
+      addTearDown(() => dir.delete(recursive: true));
+      final store = SqliteResearchStore(directory: dir);
+      expect(
+        (await store.load(presets: presets)).map((a) => a.toJson()),
+        presets.map((a) => a.toJson()),
+      );
+      final custom = base.copyWith(name: '公司分析');
+      await store.save([custom]);
+      expect((await store.load(presets: presets)).single.id, custom.id);
+      await store.save([]);
+      expect(await store.load(presets: presets), isEmpty);
+    },
+  );
 
   test('source corrections supersede earlier branches before matching', () {
     PublicEvidence item(int v, ResearchBranch b) => (
@@ -607,95 +611,102 @@ void main() {
     },
   );
 
-  testWidgets('swipe between agents and reuse saved settings without notes', (
-    tester,
-  ) async {
-    L10n.applyLanguage('zh');
-    await tester.binding.setSurfaceSize(const Size(375, 812));
-    addTearDown(() => tester.binding.setSurfaceSize(null));
-    final store = _TestedStore();
-    const model = ModelProfile(service: ModelService.openAI, model: 'gpt-test');
-    final plan = researchPresets(L10n.t).last.plan;
-    final source = ResearchAgent(
-      id: 'custom',
-      name: '芯片跟踪',
-      profile: model,
-      webResearch: true,
-      prompts: const AgentPrompts(overrides: {PromptKind.role: '芯片研究员'}),
-      notes: [ResearchNote('private', DateTime.utc(2026), origin: 1)],
-      plan: ResearchPlan(
-        stocks: plan.stocks,
-        subscriptions: plan.sources,
-        description: '测试说明',
-        paused: true,
-        dailyMinute: 600,
-      ),
-    );
-    await store.save(
-      [
-        for (var i = 0; i < 6; i++) ResearchAgent(id: 'a$i', name: '研究项目$i'),
-        source,
-      ],
-      models: [model],
-    );
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: AppTheme.data(Brightness.light),
-        home: ExplorePage(store: store),
-      ),
-    );
-    await tester.pumpAndSettle();
-    Future<void> swipe(int dx) async {
-      await tester.dragFrom(const Offset(180, 355), Offset(dx.toDouble(), 0));
+  testWidgets(
+    'agents wrap and require taps, templates reuse settings without notes',
+    (tester) async {
+      L10n.applyLanguage('zh');
+      await tester.binding.setSurfaceSize(const Size(375, 812));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final store = _TestedStore();
+      const model = ModelProfile(
+        service: ModelService.openAI,
+        model: 'gpt-test',
+      );
+      final plan = researchPresets(L10n.t).last.plan;
+      final source = ResearchAgent(
+        id: 'custom',
+        name: '芯片跟踪',
+        profile: model,
+        webResearch: true,
+        prompts: const AgentPrompts(overrides: {PromptKind.role: '芯片研究员'}),
+        notes: [ResearchNote('private', DateTime.utc(2026), origin: 1)],
+        plan: ResearchPlan(
+          stocks: plan.stocks,
+          subscriptions: plan.sources,
+          description: '测试说明',
+          paused: true,
+          dailyMinute: 600,
+        ),
+      );
+      await store.save(
+        [
+          for (var i = 0; i < 6; i++) ResearchAgent(id: 'a$i', name: '研究项目$i'),
+          source,
+        ],
+        models: [model],
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          home: ExplorePage(store: store),
+        ),
+      );
       await tester.pumpAndSettle();
-    }
+      Future<void> swipe(int dx) async {
+        await tester.dragFrom(const Offset(180, 355), Offset(dx.toDouble(), 0));
+        await tester.pumpAndSettle();
+      }
 
-    await swipe(-120);
-    expect(find.byKey(const ValueKey('researcher-a1')), findsOneWidget);
-    await swipe(120);
-    await swipe(120);
-    expect(find.byKey(const ValueKey('researcher-a0')), findsOneWidget);
-    await tester.drag(
-      find.byKey(const ValueKey('agent-choice-a0')),
-      const Offset(-750, 0),
-    );
-    await tester.pumpAndSettle();
-    await tester.tap(find.text(source.name));
-    await tester.pumpAndSettle();
-    await swipe(-120);
-    expect(find.byKey(const ValueKey('researcher-custom')), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('new-researcher')));
-    await tester.pumpAndSettle();
-    final chip = find.text(source.name);
-    await tester.ensureVisible(chip);
-    await tester.pumpAndSettle();
-    await tester.tap(chip);
-    await tester.pumpAndSettle();
-    expect(find.text('芯片跟踪 2'), findsOneWidget);
-    final save = find.text('保存');
-    await tester.scrollUntilVisible(
-      save,
-      250,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.pumpAndSettle();
-    await tester.tap(save);
-    await tester.pumpAndSettle();
-    final agents = await store.load();
-    expect(agents, hasLength(8));
-    final copy = agents.last;
-    expect(copy.id, isNot(source.id));
-    expect(copy.plan.toJson(), source.plan.toJson());
-    expect(copy.profile.matches(model), isTrue);
-    expect(copy.webResearch, isTrue);
-    expect(copy.prompts[PromptKind.role], '芯片研究员');
-    expect(copy.notes, isEmpty);
-    expect(agents[6].notes.single.text, 'private');
-    expect(
-      find.byKey(ValueKey('agent-choice-${copy.id}')).hitTestable(),
-      findsOneWidget,
-    );
-  });
+      await swipe(-120);
+      expect(find.byKey(const ValueKey('researcher-a0')), findsOneWidget);
+      final first = find.byKey(const ValueKey('agent-choice-a0'));
+      final last = find.byKey(const ValueKey('agent-choice-custom'));
+      expect(
+        tester.getTopLeft(last).dy,
+        greaterThan(tester.getTopLeft(first).dy),
+      );
+      final position = tester.getRect(first);
+      await tester.drag(first, const Offset(-150, 0));
+      await tester.pumpAndSettle();
+      expect(tester.getRect(first), position);
+      expect(find.byKey(const ValueKey('researcher-a0')), findsOneWidget);
+      await tester.tap(find.text(source.name));
+      await tester.pumpAndSettle();
+      await swipe(-120);
+      expect(find.byKey(const ValueKey('researcher-custom')), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('new-researcher')));
+      await tester.pumpAndSettle();
+      final chip = find.text(source.name);
+      await tester.ensureVisible(chip);
+      await tester.pumpAndSettle();
+      await tester.tap(chip);
+      await tester.pumpAndSettle();
+      expect(find.text('芯片跟踪 2'), findsOneWidget);
+      final save = find.text('保存');
+      await tester.scrollUntilVisible(
+        save,
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(save);
+      await tester.pumpAndSettle();
+      final agents = await store.load();
+      expect(agents, hasLength(8));
+      final copy = agents.last;
+      expect(copy.id, isNot(source.id));
+      expect(copy.plan.toJson(), source.plan.toJson());
+      expect(copy.profile.matches(model), isTrue);
+      expect(copy.webResearch, isTrue);
+      expect(copy.prompts[PromptKind.role], '芯片研究员');
+      expect(copy.notes, isEmpty);
+      expect(agents[6].notes.single.text, 'private');
+      expect(
+        find.byKey(ValueKey('agent-choice-${copy.id}')).hitTestable(),
+        findsOneWidget,
+      );
+    },
+  );
 
   testWidgets('local agent privacy, model preference, notes and isolation', (
     tester,

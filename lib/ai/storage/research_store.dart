@@ -6,6 +6,7 @@ import 'package:sqlite3/sqlite3.dart' show Database;
 import 'research_database.dart';
 import 'research_credential.dart';
 import '../feeds/feed_source.dart';
+import '../feeds/feed_catalog.dart';
 
 import '../core/research_agent.dart';
 import '../core/research_plan.dart';
@@ -58,20 +59,66 @@ class SqliteResearchStore implements ResearchStore {
     }
   }
 
-  @override
-  Future<FeedLibrary> loadLibrary(List<ResearchAgent> agents) => _db.run((db) {
-    if (db.select("SELECT 1 FROM settings WHERE key='library'").isEmpty) {
-      return initialLibrary(agents);
+  static const _starterVersion = 'library-starters-v1';
+
+  static void _writeLibrary(Database db, FeedLibrary library) {
+    db.execute('DELETE FROM feed_library');
+    final insert = db.prepare('INSERT INTO feed_library VALUES(?,?,?,?)');
+    try {
+      for (final e in library.entries) {
+        final f = e.value;
+        insert.execute([e.key, f.branch.name, f.address, f.purpose]);
+      }
+    } finally {
+      insert.close();
     }
-    return <String, FeedSpec>{
-      for (final r in db.select('SELECT * FROM feed_library ORDER BY rowid'))
-        r['id'] as String: (
-          branch: ResearchBranch.values.byName(r['branch']),
-          address: r['address'] as String,
-          purpose: r['purpose'] as String,
-        ),
-    };
-  });
+    db.execute("INSERT OR IGNORE INTO settings VALUES('library'),(?)", [
+      _starterVersion,
+    ]);
+  }
+
+  @override
+  Future<FeedLibrary> loadLibrary(List<ResearchAgent> agents) async {
+    final starters = [
+      for (final item in await CatalogFeed.load())
+        if (item.starter) item.source,
+    ];
+    return _db.run((db) {
+      final existing = db
+          .select("SELECT 1 FROM settings WHERE key='library'")
+          .isNotEmpty;
+      final library = existing
+          ? <String, FeedSpec>{
+              for (final r in db.select(
+                'SELECT * FROM feed_library ORDER BY rowid',
+              ))
+                r['id'] as String: (
+                  branch: ResearchBranch.values.byName(r['branch']),
+                  address: r['address'] as String,
+                  purpose: r['purpose'] as String,
+                ),
+            }
+          : initialLibrary(agents);
+      if (db.select('SELECT 1 FROM settings WHERE key=?', [
+        _starterVersion,
+      ]).isNotEmpty) {
+        return library;
+      }
+
+      // Only add new starters once. Keep custom IDs, edited URLs, and removals
+      // from the previous eight-source starter set.
+      final known = {
+        for (final f in library.values) f.address,
+        if (existing)
+          for (final f in initialLibrary([]).values) f.address,
+      };
+      for (final f in starters) {
+        if (known.add(f.address)) library.putIfAbsent(sourceKey(f), () => f);
+      }
+      _writeLibrary(db, library);
+      return library;
+    });
+  }
 
   @override
   Future<List<ResearchAgent>> load({List<ResearchAgent> presets = const []}) =>
@@ -138,17 +185,7 @@ class SqliteResearchStore implements ResearchStore {
     if (models != null) _writeModels(db, models);
     if (library != null) {
       validateLibrary(agents, library);
-      db.execute('DELETE FROM feed_library');
-      for (final e in library.entries) {
-        final f = e.value;
-        db.execute('INSERT INTO feed_library VALUES(?,?,?,?)', [
-          e.key,
-          f.branch.name,
-          f.address,
-          f.purpose,
-        ]);
-      }
-      db.execute("INSERT OR IGNORE INTO settings VALUES('library')");
+      _writeLibrary(db, library);
     }
     final ids = agents.map((a) => a.id).toSet();
     if (ids.length != agents.length) {

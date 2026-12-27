@@ -151,6 +151,44 @@ void main() {
   });
 
   testWidgets(
+    'large libraries group saved and unlinked choices without building 180 rows',
+    (t) async {
+      L10n.applyLanguage('zh');
+      final catalog = (await t.runAsync(CatalogFeed.load))!;
+      final library = {
+        for (final item in catalog.where((c) => c.starter))
+          sourceKey(item.source): item.source,
+      };
+      final store = MemoryResearchStore();
+      final agent = ResearchAgent(id: 'sample', name: 'Test');
+      await store.save([agent], library: library);
+      await t.pumpWidget(MaterialApp(home: ExplorePage(store: store)));
+      await t.pumpAndSettle();
+      Future<void> tap(Finder f) async {
+        await t.ensureVisible(f);
+        await t.pumpAndSettle();
+        await t.tap(f);
+        await t.pumpAndSettle();
+      }
+
+      final group = find.byKey(const ValueKey('library-category-company'));
+      await tap(find.byKey(const ValueKey('explore-settings')));
+      await tap(find.text('资讯源'));
+      expect(find.byType(ExpansionTile), findsNothing);
+      await tap(group);
+      expect(find.byType(ExpansionTile), findsNWidgets(12));
+      await tap(group);
+      await t.pageBack();
+      await t.pumpAndSettle();
+      await tap(find.byKey(const ValueKey('agent-settings')));
+      await tap(find.byKey(const ValueKey('agent-sources')));
+      expect(find.text('Airbus'), findsNothing);
+      await tap(group);
+      expect(find.text('Airbus'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
     'agent can select other categories without changing the library before save',
     (t) async {
       await t.runAsync(CatalogFeed.load);

@@ -116,10 +116,10 @@ class _EditorState extends State<_Editor> {
   FeedLibrary get drafts => {
     for (final entry in feeds.entries)
       for (final f in entry.value)
-        if (f.address.text.trim().isNotEmpty)
+        if (f.address.trim().isNotEmpty)
           f.id: (
             branch: entry.key,
-            address: f.address.text.trim(),
+            address: f.address.trim(),
             purpose: f.purpose,
           ),
   };
@@ -261,22 +261,38 @@ class _EditorState extends State<_Editor> {
     alerts: alerts,
     paused: paused,
   );
-  @override
-  void dispose() {
-    if (section == _Section.feed) {
-      for (final c in feeds.values.expand((l) => l)) {
-        c.address.dispose();
-      }
-    }
-    super.dispose();
-  }
-
   ModelProfile get profile => ModelProfile(
     service: service,
     model: model,
     endpoint: endpoint,
     protocol: protocol,
   );
+
+  final _expandedGroups = <ResearchBranch>{};
+  bool get _compactLibrary => widget.library.length > 24;
+
+  Widget _libraryHeading(ResearchBranch branch, int count) {
+    final open = _expandedGroups.contains(branch);
+    return AppTapSurface(
+      key: ValueKey('library-category-${branch.name}'),
+      onTap: () => setState(() {
+        if (open) {
+          _expandedGroups.remove(branch);
+        } else {
+          _expandedGroups.add(branch);
+        }
+      }),
+      child: _sectionHeading(
+        Icons.rss_feed_rounded,
+        '${L10n.t(branch.label)} · ${_count(count)}',
+        trailing: Icon(
+          open ? Icons.expand_less : Icons.expand_more,
+          size: 20,
+          color: AppColors.textSecondary,
+        ),
+      ),
+    );
+  }
 
   final groupLimits = <ResearchBranch, int>{};
   bool get _validLibrary {
@@ -570,19 +586,16 @@ class _EditorState extends State<_Editor> {
         return;
       }
       for (final source in result) {
+        _expandedGroups.add(source.branch);
         final group = feeds[source.branch]!;
         final index = group.indexWhere(
-          (f) => f.address.text.isEmpty && f.purpose.isEmpty,
+          (f) => f.address.isEmpty && f.purpose.isEmpty,
         );
         final draft = _FeedDraft(source.address, source.purpose);
         if (index < 0) {
-          group.add(draft);
+          group.insert(0, draft);
         } else {
-          final previous = group[index];
           group[index] = draft;
-          WidgetsBinding.instance.addPostFrameCallback(
-            (_) => previous.address.dispose(),
-          );
         }
       }
     });
@@ -657,38 +670,54 @@ class _EditorState extends State<_Editor> {
         ],
         for (final branch in ResearchBranch.values)
           if (groups[(linked, branch)] case final items?) ...[
-            Row(
-              children: [
-                Expanded(
-                  child: Text(L10n.t(branch.label), style: _ExploreText.detail),
+            if (!linked && _compactLibrary)
+              _libraryHeading(branch, items.length),
+            if (linked ||
+                !_compactLibrary ||
+                _expandedGroups.contains(branch)) ...[
+              if (linked ||
+                  !_compactLibrary ||
+                  !groups.containsKey((true, branch)))
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        !linked && _compactLibrary
+                            ? L10n.t('sourceCatalog')
+                            : L10n.t(branch.label),
+                        style: _ExploreText.detail,
+                      ),
+                    ),
+                    if (choices.containsKey(branch) &&
+                        (linked || !groups.containsKey((true, branch))))
+                      TextButton(
+                        key: ValueKey('more-feeds-${branch.name}'),
+                        onPressed: () => addFromCatalog(branch),
+                        child: Text(
+                          '${L10n.t("activityAll")} · ${totals[branch]}',
+                        ),
+                      ),
+                  ],
                 ),
-                if (choices.containsKey(branch) &&
-                    (linked || !groups.containsKey((true, branch))))
-                  TextButton(
-                    key: ValueKey('more-feeds-${branch.name}'),
-                    onPressed: () => addFromCatalog(branch),
-                    child: Text('${L10n.t("activityAll")} · ${totals[branch]}'),
+              Wrap(
+                spacing: AppLayout.sectionGap,
+                runSpacing: AppLayout.listItemGap,
+                children: [for (final f in items) _sourceChip(f)],
+              ),
+              // Show each category's remaining presets once, after saved sources.
+              if (!linked || !groups.containsKey((false, branch)))
+                if (choices[branch] case final remaining?)
+                  SizedBox(
+                    height: 32 + MediaQuery.textScalerOf(context).scale(16),
+                    child: ListView.builder(
+                      key: PageStorageKey('available-${branch.name}'),
+                      scrollDirection: Axis.horizontal,
+                      itemCount: remaining.length,
+                      itemBuilder: (_, i) =>
+                          _sourceChip(remaining[i], preset: true),
+                    ),
                   ),
-              ],
-            ),
-            Wrap(
-              spacing: AppLayout.sectionGap,
-              runSpacing: AppLayout.listItemGap,
-              children: [for (final f in items) _sourceChip(f)],
-            ),
-            // Show each category's remaining presets once, after saved sources.
-            if (!linked || !groups.containsKey((false, branch)))
-              if (choices[branch] case final remaining?)
-                SizedBox(
-                  height: 32 + MediaQuery.textScalerOf(context).scale(16),
-                  child: ListView.builder(
-                    key: PageStorageKey('available-${branch.name}'),
-                    scrollDirection: Axis.horizontal,
-                    itemCount: remaining.length,
-                    itemBuilder: (_, i) =>
-                        _sourceChip(remaining[i], preset: true),
-                  ),
-                ),
+            ],
           ],
       ],
     ];
@@ -700,7 +729,7 @@ class _EditorState extends State<_Editor> {
         final urlCounts = <String, int>{};
         for (final feed in feeds.values.expand((group) => group)) {
           urlCounts.update(
-            feed.address.text.trim(),
+            feed.address.trim(),
             (n) => n + 1,
             ifAbsent: () => 1,
           );
@@ -722,12 +751,13 @@ class _EditorState extends State<_Editor> {
                 ),
                 onOpened: () => FocusScope.of(context).unfocus(),
                 onSelected: (category) => setState(() {
+                  _expandedGroups.add(category);
                   final items = feeds[category]!;
-                  if (items.every((f) => f.address.text.trim().isNotEmpty)) {
+                  if (items.every((f) => f.address.trim().isNotEmpty)) {
                     items.insert(0, _FeedDraft('', ''));
                   }
                   final draft = items.firstWhere(
-                    (f) => f.address.text.trim().isEmpty,
+                    (f) => f.address.trim().isEmpty,
                   );
                   WidgetsBinding.instance.addPostFrameCallback((_) {
                     final target = draft.anchor.currentContext;
@@ -779,129 +809,131 @@ class _EditorState extends State<_Editor> {
           _explanation('researchGlobal'),
           for (final b in ResearchBranch.values)
             if (feeds[b]!.isNotEmpty) ...[
-              _sectionHeading(Icons.rss_feed_rounded, L10n.t(b.label)),
-              for (final f in feeds[b]!.take(groupLimits[b] ?? 12))
-                KeyedSubtree(
-                  key: f.anchor,
-                  child: ExpansionTile(
-                    shape: const Border(),
-                    collapsedShape: const Border(),
-                    tilePadding: EdgeInsets.zero,
-                    childrenPadding: const EdgeInsets.symmetric(
-                      vertical: AppLayout.sectionGap,
-                    ),
-                    expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
-                    initiallyExpanded: f.address.text.isEmpty,
-                    title: Text(
-                      f.address.text.isEmpty
-                          ? L10n.t('addNewsSource')
-                          : f.host ?? widget.protocols.label,
-                      style: _ExploreText.title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    subtitle: f.address.text.isEmpty
-                        ? null
-                        : _tileDetail(
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              spacing: AppLayout.listItemGap,
-                              children: [
-                                Row(
-                                  children: [
-                                    Icon(
-                                      Icons.edit_note_rounded,
-                                      size: 18,
-                                      color: f.purpose.isEmpty
-                                          ? _ExploreText.detail.color
-                                          : AppColors.accent,
-                                    ),
-                                    const SizedBox(width: 4),
-                                    Expanded(
-                                      child: Text(
-                                        "${L10n.t('activityNote')} · ${f.purpose.isEmpty ? '—' : f.purpose}",
-                                        style: f.purpose.isEmpty
-                                            ? _ExploreText.detail
-                                            : _ExploreText.body,
-                                        maxLines: 2,
-                                        overflow: TextOverflow.ellipsis,
+              if (_compactLibrary)
+                _libraryHeading(b, feeds[b]!.length)
+              else
+                _sectionHeading(Icons.rss_feed_rounded, L10n.t(b.label)),
+              if (!_compactLibrary || _expandedGroups.contains(b)) ...[
+                for (final f in feeds[b]!.take(groupLimits[b] ?? 12))
+                  KeyedSubtree(
+                    key: f.anchor,
+                    child: ExpansionTile(
+                      shape: const Border(),
+                      collapsedShape: const Border(),
+                      tilePadding: EdgeInsets.zero,
+                      childrenPadding: const EdgeInsets.symmetric(
+                        vertical: AppLayout.sectionGap,
+                      ),
+                      expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+                      initiallyExpanded: f.address.isEmpty,
+                      title: Text(
+                        f.address.isEmpty
+                            ? L10n.t('addNewsSource')
+                            : f.host ?? widget.protocols.label,
+                        style: _ExploreText.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      subtitle: f.address.isEmpty
+                          ? null
+                          : _tileDetail(
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                spacing: AppLayout.listItemGap,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Icon(
+                                        Icons.edit_note_rounded,
+                                        size: 18,
+                                        color: f.purpose.isEmpty
+                                            ? _ExploreText.detail.color
+                                            : AppColors.accent,
                                       ),
-                                    ),
-                                  ],
-                                ),
-                                Text(
-                                  f.address.text,
-                                  style: _ExploreText.detail,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ],
-                            ),
-                          ),
-                    children: [
-                      TextFormField(
-                        key: ValueKey('feed-${b.name}'),
-                        controller: f.address,
-                        style: TextStyles.inputText,
-                        maxLines: 3,
-                        minLines: 1,
-                        textInputAction: TextInputAction.done,
-                        keyboardType: TextInputType.url,
-                        autocorrect: false,
-                        enableSuggestions: false,
-                        decoration: appInputDecoration(hintText: 'https://…')
-                            .copyWith(
-                              errorMaxLines: 3,
-                              errorText: f.address.text.trim().isEmpty
-                                  ? null
-                                  : !ResearchPlan.accepts(f.address.text.trim())
-                                  ? L10n.t('operationInvalidData')
-                                  : (urlCounts[f.address.text.trim()] ?? 0) > 1
-                                  ? L10n.t('sourceDuplicateUrl')
-                                  : null,
-                              suffixIcon: IconButton(
-                                tooltip: L10n.t('btnDelete'),
-                                color: _deleteColor,
-                                icon: const Icon(Icons.remove_circle_outline),
-                                onPressed: () => setState(() {
-                                  feeds[b]!.remove(f);
-                                  WidgetsBinding.instance.addPostFrameCallback(
-                                    (_) => f.address.dispose(),
-                                  );
-                                }),
+                                      const SizedBox(width: 4),
+                                      Expanded(
+                                        child: Text(
+                                          "${L10n.t('activityNote')} · ${f.purpose.isEmpty ? '—' : f.purpose}",
+                                          style: f.purpose.isEmpty
+                                              ? _ExploreText.detail
+                                              : _ExploreText.body,
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Text(
+                                    f.address,
+                                    style: _ExploreText.detail,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ],
                               ),
                             ),
-                        onChanged: (_) => setState(() {}),
-                      ),
-                      if (f.address.text.isNotEmpty) ...[
-                        _gap,
-                        Text(
-                          L10n.t('activityNote'),
-                          style: _ExploreText.detail,
-                        ),
-                        _gap,
+                      children: [
                         TextFormField(
-                          key: ValueKey('feed-note-${f.id}'),
-                          initialValue: f.purpose,
-                          maxLength: 48,
+                          key: ValueKey('feed-${b.name}'),
+                          initialValue: f.address,
                           style: TextStyles.inputText,
-                          decoration: appInputDecoration(),
-                          onChanged: (s) =>
-                              setState(() => f.purpose = s.trim()),
+                          maxLines: 3,
+                          minLines: 1,
+                          textInputAction: TextInputAction.done,
+                          keyboardType: TextInputType.url,
+                          autocorrect: false,
+                          enableSuggestions: false,
+                          decoration: appInputDecoration(hintText: 'https://…')
+                              .copyWith(
+                                errorMaxLines: 3,
+                                errorText: f.address.trim().isEmpty
+                                    ? null
+                                    : !ResearchPlan.accepts(f.address.trim())
+                                    ? L10n.t('operationInvalidData')
+                                    : (urlCounts[f.address.trim()] ?? 0) > 1
+                                    ? L10n.t('sourceDuplicateUrl')
+                                    : null,
+                                suffixIcon: IconButton(
+                                  tooltip: L10n.t('btnDelete'),
+                                  color: _deleteColor,
+                                  icon: const Icon(Icons.remove_circle_outline),
+                                  onPressed: () => setState(() {
+                                    feeds[b]!.remove(f);
+                                  }),
+                                ),
+                              ),
+                          onChanged: (url) => setState(() => f.address = url),
                         ),
+                        if (f.address.isNotEmpty) ...[
+                          _gap,
+                          Text(
+                            L10n.t('activityNote'),
+                            style: _ExploreText.detail,
+                          ),
+                          _gap,
+                          TextFormField(
+                            key: ValueKey('feed-note-${f.id}'),
+                            initialValue: f.purpose,
+                            maxLength: 48,
+                            style: TextStyles.inputText,
+                            decoration: appInputDecoration(),
+                            onChanged: (s) =>
+                                setState(() => f.purpose = s.trim()),
+                          ),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
-                ),
-              if (feeds[b]!.length > (groupLimits[b] ?? 12))
-                TextButton(
-                  onPressed: () => setState(
-                    () => groupLimits[b] = (groupLimits[b] ?? 12) + 24,
+                if (feeds[b]!.length > (groupLimits[b] ?? 12))
+                  TextButton(
+                    onPressed: () => setState(
+                      () => groupLimits[b] = (groupLimits[b] ?? 12) + 24,
+                    ),
+                    child: Text(
+                      '${L10n.t("profitExpand")} (+${feeds[b]!.length - (groupLimits[b] ?? 12)})',
+                    ),
                   ),
-                  child: Text(
-                    '${L10n.t("profitExpand")} (+${feeds[b]!.length - (groupLimits[b] ?? 12)})',
-                  ),
-                ),
+              ],
             ],
         ];
       case _Section.create:
@@ -1287,17 +1319,16 @@ class _FeedDraft {
   final anchor = GlobalKey();
   static int _counter = 0;
   final String id;
-  _FeedDraft(String url, this.purpose, [String? key])
+  _FeedDraft(this.address, this.purpose, [String? key])
     : id =
           key ??
-          'custom-${DateTime.now().microsecondsSinceEpoch}-${_counter++}',
-      address = TextEditingController(text: url);
+          'custom-${DateTime.now().microsecondsSinceEpoch}-${_counter++}';
   String? get host {
-    final host = Uri.tryParse(address.text.trim())?.host;
+    final host = Uri.tryParse(address.trim())?.host;
     return host == null || host.isEmpty ? null : host;
   }
 
-  final TextEditingController address;
+  String address;
   String purpose;
 }
 

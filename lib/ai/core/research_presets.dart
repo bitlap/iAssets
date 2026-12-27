@@ -1,10 +1,10 @@
 import 'research_agent.dart';
 import 'research_plan.dart';
 
-/// Local templates only. Fetching a preset requires an explicit refresh or
-/// saving a researcher with selected feeds. No model, notification or portfolio grants.
+/// The three built-in agents use deep research only when generating reports.
 List<ResearchAgent> researchPresets(String Function(String) translate) => [
   ResearchAgent(
+    webResearch: true,
     id: 'preset.us-macro',
     name: translate('exploreUSMacro'),
     plan: ResearchPlan(
@@ -24,6 +24,7 @@ List<ResearchAgent> researchPresets(String Function(String) translate) => [
     ),
   ),
   ResearchAgent(
+    webResearch: true,
     id: 'preset.company',
     name: translate('exploreCompany'),
     plan: ResearchPlan(
@@ -53,6 +54,7 @@ List<ResearchAgent> researchPresets(String Function(String) translate) => [
     ),
   ),
   ResearchAgent(
+    webResearch: true,
     id: 'preset.ai-chips',
     name: translate('exploreAIChips'),
     plan: ResearchPlan(

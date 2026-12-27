@@ -7,7 +7,8 @@ import '../core/research_plan.dart';
 
 /// The bundled directory is independent of the user's library and subscriptions.
 class CatalogFeed {
-  CatalogFeed._(this.source, this.markets, this.auditGroup);
+  CatalogFeed._(this.source, this.markets, this.auditGroup, this.starter);
+  final bool starter;
   final FeedSpec source;
   // Original grouping in the source review ledger, independent of UI categories.
   final String auditGroup;
@@ -43,6 +44,7 @@ class CatalogFeed {
           ),
           List<String>.unmodifiable(r['markets']),
           r['group'],
+          r['starter'] == true,
         ),
       ),
     );
