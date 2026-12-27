@@ -50,7 +50,7 @@ def render(base, code, text, *, privacy=False):
         image = 'icon.png'
         footer = f'<a href="#top">{text["backTop"]} ↑</a>'
     else:
-        body = product(root, prefix, text)
+        body = product(root, prefix, text, folder)
         title, description = text['title'], text['intro']
         image = f'{prefix}-light-assets.webp'
         footer = f'<a href="{root}privacy/{folder or "?lang=en"}">{text["privacy"]}</a>'
@@ -87,7 +87,7 @@ def policy(prefix, text):
     </div>'''
 
 
-def product(root, prefix, text):
+def product(root, prefix, text, folder):
     def screen(scene, eager=False):
         loading = 'fetchpriority="high"' if eager else 'loading="lazy"'
         src = f'{root}media/{prefix}-light-{scene}.webp'
@@ -147,6 +147,10 @@ def product(root, prefix, text):
   </section>
   <section class="tour"><h2>{text['tour']}</h2>
     <div class="showcase">{features}</div>
+  </section>
+  <section class="explore-preview">
+    <h2>{text['explorePreview']}</h2><p>{text['exploreSummary']}</p>
+    <a href="{root}privacy/{folder or '?lang=en'}#explore">{text['privacy']} ↗</a>
   </section>
   <section class="closing"><div class="closing-platforms">
     <div class="closing-platform"><h3>iOS <span>iPhone · iPad</span></h3><div class="closing-downloads">{download}{ios_test}</div><small>{text["beta.purchase.info"]}</small></div>

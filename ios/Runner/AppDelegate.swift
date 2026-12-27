@@ -56,7 +56,11 @@ import workmanager_apple
     withCompletionHandler completionHandler: @escaping () -> Void
   ) {
     let request = response.notification.request
-    if request.identifier.hasPrefix(MaturityNotifications.prefix),
+    if request.identifier.hasPrefix(ExploreBridge.prefix) {
+      pendingWidgetDestination = "explore"
+      widgetNavigationChannel?.invokeMethod("openDestination", arguments: "explore")
+      completionHandler()
+    } else if request.identifier.hasPrefix(MaturityNotifications.prefix),
        let dates = request.content.userInfo["dates"] as? String {
       pendingWidgetDestination = "income:" + dates
       widgetNavigationChannel?.invokeMethod("openDestination", arguments: pendingWidgetDestination)
@@ -70,7 +74,8 @@ import workmanager_apple
     _ center: UNUserNotificationCenter, willPresent notification: UNNotification,
     withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
   ) {
-    if notification.request.identifier.hasPrefix(MaturityNotifications.prefix) {
+    if notification.request.identifier.hasPrefix(MaturityNotifications.prefix) ||
+       notification.request.identifier.hasPrefix(ExploreBridge.prefix) {
       completionHandler([.banner, .sound])
     } else {
       super.userNotificationCenter(center, willPresent: notification, withCompletionHandler: completionHandler)
@@ -120,6 +125,7 @@ import workmanager_apple
 
     flutterEngine = FlutterEngine(name: "assets engine")
     flutterEngine.run()
+    ExploreBridge.shared.install(flutterEngine)
     GeneratedPluginRegistrant.register(with: flutterEngine)
     materialChannel = FlutterMethodChannel(
       name: "org.bitlap.assets/material", binaryMessenger: flutterEngine.binaryMessenger)

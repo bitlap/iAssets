@@ -8,6 +8,11 @@ import '../config/app_config.dart';
 import '../models/stock_search_models.dart';
 import 'circuit_breaker.dart';
 
+class StockLookupFailure implements Exception {
+  const StockLookupFailure(this.status);
+  final int status;
+}
+
 class StockSearchService {
   static final StockSearchService _instance = StockSearchService._internal();
   factory StockSearchService() => _instance;
@@ -26,7 +31,10 @@ class StockSearchService {
 
   int get cooldownRemainingSeconds => _breaker.cooldownRemainingSeconds;
 
-  Future<List<StockSearchResult>> searchStocks(String keyword) async {
+  Future<List<StockSearchResult>> searchStocks(
+    String keyword, {
+    bool reportErrors = false,
+  }) async {
     if (keyword.trim().isEmpty) return [];
 
     final cachedTime = _searchCacheTime[keyword];
@@ -44,6 +52,9 @@ class StockSearchService {
       debugPrint(
         '[${DateTime.now().toString().substring(11, 19)}][搜索] ===> 冷却期中，跳过搜索: $keyword',
       );
+      if (reportErrors && cachedResults == null) {
+        throw const StockLookupFailure(429);
+      }
       return cachedResults ?? [];
     }
 
@@ -73,7 +84,10 @@ class StockSearchService {
         if (results.isEmpty &&
             RegExp(r'^[A-Za-z][A-Za-z0-9]*\.[A-Za-z0-9]+$')
                 .hasMatch(keyword.trim())) {
-          results = await searchStocks(keyword.trim().replaceAll('.', '_'));
+          results = await searchStocks(
+            keyword.trim().replaceAll('.', '_'),
+            reportErrors: reportErrors,
+          );
         }
         _searchCacheTime[keyword] = DateTime.now();
         _searchCacheValue[keyword] = results;
@@ -88,13 +102,17 @@ class StockSearchService {
       if (response.statusCode == 429 || response.statusCode >= 500) {
         _breaker.onFailure();
       }
+      if (reportErrors) throw StockLookupFailure(response.statusCode);
       return [];
+    } on StockLookupFailure {
+      rethrow;
     } catch (e) {
       client?.close();
       debugPrint(
         '[${DateTime.now().toString().substring(11, 19)}][搜索] ===> 搜索失败: $e',
       );
       _breaker.onFailure();
+      if (reportErrors) rethrow;
       return [];
     }
   }

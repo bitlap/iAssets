@@ -1,0 +1,508 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:assets/ai/feed_source.dart';
+import 'package:assets/ai/model_catalog.dart';
+import 'package:assets/ai/research_agent.dart';
+import 'package:assets/ai/research_desk.dart';
+import 'package:assets/ai/research_models.dart';
+import 'package:assets/ai/research_plan.dart';
+import 'package:assets/ai/research_runtime.dart';
+import 'package:assets/ai/research_store.dart';
+import 'package:assets/l10n/l10n.dart';
+import 'package:assets/widgets/common/app_theme.dart';
+import 'package:assets/widgets/explore/explore_page.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:material_ui/material_ui.dart';
+
+const xml = '''<rss version="2.0"><channel><item>
+<title><![CDATA[Chip supply & demand]]></title>
+<guid>same</guid><link>https://example.com/one</link>
+<pubDate>Mon, 10 Feb 2025 10:00:00 GMT</pubDate>
+</item></channel></rss>''';
+
+const source = 'https://example.com/rss';
+const plan = ResearchPlan(
+  subscriptions: [
+    (branch: ResearchBranch.industry, address: source, purpose: ''),
+  ],
+  hours: 3,
+);
+final agent = ResearchAgent(id: 'a', name: 'private name', plan: plan);
+final feed = FeedSource(source, ResearchBranch.industry);
+final event = feed.parse(xml).single;
+
+void main() {
+  setUpAll(() => initializeDateFormatting());
+  test('RSS and Atom preserve link, timezone, type and stable identifiers', () {
+    expect(event.fact, 'Chip supply & demand');
+    for (final date in [
+      '10 Feb 25 05:00:00 EST',
+      '10 Feb 2025 06:00:00 EDT',
+      '10 Feb 25 05:00:00 -0500',
+    ]) {
+      expect(
+        feed
+            .parse(xml.replaceFirst('10 Feb 2025 10:00:00 GMT', date))
+            .single
+            .publishedAt,
+        event.publishedAt,
+      );
+    }
+    expect(feed.parse(xml.replaceFirst('Chip', 'Energy')).single.id, event.id);
+    const atom = '''<feed xmlns="http://www.w3.org/2005/Atom">
+      <entry><title>Chip</title><link rel="self" href="https://example.com/feed"/>
+      <link href="/new"/><id>one</id><published>2025-02-10T11:00:00+01:00</published>
+      <updated>2025-02-11T12:00:00Z</updated></entry></feed>''';
+    final other = feed.parse(atom).single;
+    expect(other.publishedAt, event.publishedAt);
+    expect(other.version, greaterThan(event.version));
+    expect(other.source.toString(), 'https://example.com/new');
+    expect(
+      feed
+          .parse(xml.replaceFirst('GMT', '+0100'))
+          .single
+          .publishedAt
+          .toUtc()
+          .hour,
+      9,
+    );
+    expect(() => feed.parse('<!DOCTYPE rss>$xml'), throwsFormatException);
+    expect(
+      () => feed.parse(xml.replaceFirst('https://', 'http://')),
+      throwsFormatException,
+    );
+    expect(ResearchPlan.accepts('https://x.y/?token=private'), isFalse);
+    expect(ResearchPlan.accepts('https://user@x.y/'), isFalse);
+  });
+
+  test(
+    'alerts skip backfill and duplicates, corrected evidence marks history',
+    () {
+      final j = Journal();
+      final now = event.publishedAt.add(const Duration(minutes: 1));
+      expect(j.merge(agent, feed, [event], now), isFalse);
+      expect(j.merge(agent, feed, [event], now), isFalse);
+      final corrected = feed
+          .parse(xml.replaceFirst('Chip', 'Chip capital'))
+          .single;
+      expect(j.merge(agent, feed, [corrected], now), isTrue);
+      expect(j.merge(agent, feed, [corrected], now), isFalse);
+      expect(j.changes, contains(event.id));
+      expect(j.visible(agent).single.fact, corrected.fact);
+      expect(j.visible(agent.copyWith(plan: const ResearchPlan())), isEmpty);
+      expect(ResearchPlan.fromJson(plan.toJson()).toJson(), plan.toJson());
+    },
+  );
+
+  test(
+    'automatic checkpoints, single flight, cancellation and persistent archive',
+    () async {
+      final dir = await Directory.systemTemp.createTemp('feed-');
+      addTearDown(() => dir.delete(recursive: true));
+      var calls = 0;
+      final wait = Completer<List<PublicEvidence>>();
+      final d = ResearchDesk(
+        directory: dir,
+        fetcher: (_) async {
+          calls++;
+          return wait.future;
+        },
+      );
+      await d.load();
+      final run = d.refresh(agent);
+      await Future<void>.delayed(Duration.zero);
+      await d.refresh(agent);
+      await d.edited(agent, null);
+      wait.complete([event]);
+      await run;
+      expect(calls, 1);
+      expect(d.journal(agent.id).events, isEmpty);
+      await d.refresh(agent);
+      await d.refresh(agent);
+      expect(calls, 2);
+      final report = ResearchReport(
+        DateTime.now(),
+        'local',
+        [event],
+        [
+          (text: 'Chip', evidenceIds: {event.id}),
+        ],
+      );
+      await d.report(agent.id, report);
+      final read = ResearchDesk(directory: dir);
+      await read.load();
+      final j = read.journal(agent.id);
+      expect(j.events.values.single, event);
+      expect(j.reports.single.claims.single.evidenceIds, {event.id});
+      await read.report(agent.id, j.reports.single, remove: true);
+      await read.edited(agent, agent.copyWith(plan: const ResearchPlan()));
+      expect(j.reports, isEmpty);
+      expect(j.events, isEmpty);
+    },
+  );
+
+  test('failure keeps prior evidence, pause blocks manual fetch', () async {
+    final dir = await Directory.systemTemp.createTemp('feed-failure-');
+    addTearDown(() => dir.delete(recursive: true));
+    var calls = 0;
+    final desk = ResearchDesk(
+      directory: dir,
+      fetcher: (_) async {
+        if (++calls > 1) throw const HttpException('offline');
+        return [event];
+      },
+    );
+    await desk.refresh(agent);
+    await desk.refresh(
+      agent.copyWith(
+        plan: const ResearchPlan(
+          paused: true,
+          subscriptions: [
+            (branch: ResearchBranch.industry, address: source, purpose: ''),
+          ],
+        ),
+      ),
+      manual: true,
+    );
+    expect(calls, 1);
+    await desk.refresh(agent, manual: true);
+    expect(desk.failed, contains(agent.id));
+    expect(desk.journal(agent.id).visible(agent), [event]);
+  });
+
+  for (final service in ModelService.values.where(
+    (s) => s != ModelService.apple && s != ModelService.rules,
+  )) {
+    test('request and response contract for ${service.name}', () async {
+      final profile = ModelProfile(
+        service: service,
+        model: 'demo-v1',
+        endpoint: service == ModelService.custom
+            ? 'https://model.example.com/v1'
+            : '',
+      );
+      final claude = service == ModelService.anthropic;
+      final client = MockClient((request) async {
+        expect(request.url, BriefProvider.target(profile));
+        expect(
+          request.headers[claude ? 'x-api-key' : 'authorization'],
+          claude ? 'temp' : 'Bearer temp',
+        );
+        expect(request.followRedirects, isFalse);
+        expect(request.body, contains('Chip supply'));
+        expect(request.body, isNot(contains('private name')));
+        expect(request.body, isNot(contains('temp')));
+        expect(request.body, isNot(contains('example.com/one')));
+        const summary = '[{"text":"Chip supply","id":1}]';
+        return http.Response(
+          jsonEncode(
+            claude
+                ? {
+                    'content': [
+                      {'type': 'text', 'text': summary},
+                    ],
+                  }
+                : {
+                    'choices': [
+                      {
+                        'message': {'content': summary},
+                      },
+                    ],
+                  },
+          ),
+          200,
+        );
+      });
+      final provider = BriefProvider(service, token: 'temp', client: client);
+      final results = await PublicResearch(providers: [provider]).summarize(
+        profile: profile,
+        events: [event],
+        authorize: (_, _) async => true,
+      );
+      expect(results.single.evidenceIds, {event.id});
+    });
+  }
+
+  test(
+    'unsubstantiated numbers, recommendations, unknown references rejected',
+    () {
+      for (final value in [
+        'Buy now',
+        'Chip supply rose 88%',
+        'https://spurious.example',
+        '建议加仓',
+      ]) {
+        expect(
+          BriefProvider.decode(
+            jsonEncode([
+              {'text': value, 'id': 1},
+            ]),
+            [event],
+          ),
+          isEmpty,
+        );
+      }
+      expect(
+        BriefProvider.decode('[{"id":2,"text":"Unknown"}]', [event]),
+        isEmpty,
+      );
+    },
+  );
+
+  test('independent purposes and source-scoped removal', () async {
+    const second = (
+      branch: ResearchBranch.industry,
+      address: 'https://example.com/other',
+      purpose: 'private purpose',
+    );
+    final multi = ResearchPlan(subscriptions: [...plan.sources, second]);
+    expect(ResearchPlan.fromJson(multi.toJson()).sources, multi.sources);
+    expect(const ResearchPlan(subscriptions: [second, second]).valid, isFalse);
+    final a = agent.copyWith(plan: multi);
+    final d = ResearchDesk(transient: true);
+    final other = FeedSource(second.address, second.branch);
+    final j = d.journal(agent.id);
+    j.merge(a, feed, [event], DateTime.now());
+    j.merge(a, other, other.parse(xml), DateTime.now());
+    final restored = Journal.fromJson(jsonDecode(jsonEncode(j.toJson())));
+    expect(restored.visible(a), hasLength(1));
+    expect(restored.visible(a, bySource: true), hasLength(2));
+    expect(restored.visible(a, origin: other.id).single.id, isNot(event.id));
+    expect(
+      BriefProvider.prompt(restored.visible(a), 'en'),
+      isNot(contains(second.purpose)),
+    );
+    await d.edited(a, agent);
+    expect(j.visible(agent), [event]);
+    expect(j.checked.keys, [feed.id]);
+    expect(j.origins.keys, [event.id]);
+  });
+
+  test(
+    'bundled OpenCode catalog resolves every text profile and protocol',
+    () async {
+      final models = await CatalogModel.load();
+      expect(models.map((m) => m.provider).toSet().length, greaterThan(100));
+      expect(models.any((m) => !m.text), isTrue);
+      expect(models.any((m) => m.endpoint.isEmpty), isTrue);
+      for (final m in models.where((m) => m.text)) {
+        final profile = ModelProfile(
+          service: ModelService.custom,
+          provider: m.provider,
+          model: m.id,
+          protocol: m.protocol,
+          endpoint: m.endpoint.isEmpty
+              ? 'https://gateway.example/v1'
+              : m.endpoint,
+        );
+        if (!profile.valid || BriefProvider.target(profile).scheme != 'https') {
+          fail(m.search);
+        }
+      }
+      for (final wire in ModelProtocol.values) {
+        final bedrock = wire == ModelProtocol.converse;
+        final m = models.firstWhere(
+          (m) =>
+              m.provider == (bedrock ? 'amazon-bedrock' : 'opencode') &&
+              m.protocol == wire &&
+              m.text,
+        );
+        final profile = ModelProfile.fromJson(
+          ModelProfile(
+            service: ModelService.custom,
+            provider: m.provider,
+            model: m.id,
+            protocol: wire,
+            endpoint: bedrock
+                ? 'https://bedrock-runtime.us-west-2.amazonaws.com'
+                : m.endpoint,
+          ).toJson(),
+        );
+        const summary = '[{"text":"Chip supply","id":1}]';
+        final client = MockClient((req) async {
+          expect(
+            req.url.host,
+            bedrock ? 'bedrock-runtime.us-west-2.amazonaws.com' : 'opencode.ai',
+          );
+          expect(req.followRedirects, isFalse);
+          expect(req.body, isNot(contains('private purpose')));
+          final data = jsonDecode(req.body);
+          expect(req.body, contains('professional financial investment'));
+          expect(switch (wire) {
+            ModelProtocol.messages => data['system'],
+            ModelProtocol.converse => data['system'][0]['text'],
+            ModelProtocol.generate =>
+              data['systemInstruction']['parts'][0]['text'],
+            ModelProtocol.responses => data['instructions'],
+            ModelProtocol.chat => data['messages'][0]['content'],
+          }, BriefProvider.systemInstructions);
+          final Json result;
+          switch (wire) {
+            case ModelProtocol.converse:
+              expect(req.url.path, endsWith('/converse'));
+              expect(
+                data['messages'][0]['content'][0]['text'],
+                contains('Chip supply'),
+              );
+              expect(req.headers['authorization'], 'Bearer temp');
+              result = {
+                'output': {
+                  'message': {
+                    'content': [
+                      {'text': summary},
+                    ],
+                  },
+                },
+              };
+            case ModelProtocol.responses:
+              expect(req.url.path, endsWith('/responses'));
+              expect(data['input'], contains('Chip supply'));
+              expect(data['store'], isFalse);
+              expect(req.headers['authorization'], 'Bearer temp');
+              result = {
+                'output': [
+                  {'type': 'reasoning'},
+                  {
+                    'type': 'message',
+                    'content': [
+                      {'type': 'output_text', 'text': summary},
+                    ],
+                  },
+                ],
+              };
+            case ModelProtocol.generate:
+              expect(req.url.path, endsWith('/models/${m.id}:generateContent'));
+              expect(req.headers['x-goog-api-key'], 'temp');
+              expect(
+                data['contents'][0]['parts'][0]['text'],
+                contains('Chip supply'),
+              );
+              result = {
+                'candidates': [
+                  {
+                    'content': {
+                      'parts': [
+                        {'thought': true, 'text': 'hidden'},
+                        {'text': summary},
+                      ],
+                    },
+                  },
+                ],
+              };
+            case ModelProtocol.messages:
+              expect(req.url.path, endsWith('/messages'));
+              expect(req.headers['x-api-key'], 'temp');
+              expect(data['model'], m.id);
+              result = {
+                'content': [
+                  {'type': 'text', 'text': summary},
+                ],
+              };
+            case ModelProtocol.chat:
+              expect(req.url.path, endsWith('/chat/completions'));
+              expect(req.headers['authorization'], 'Bearer temp');
+              expect(data['model'], m.id);
+              result = {
+                'choices': [
+                  {
+                    'message': {'content': summary},
+                  },
+                ],
+              };
+          }
+          return http.Response(jsonEncode(result), 200);
+        });
+        final claims = await BriefProvider(
+          ModelService.custom,
+          client: client,
+          token: 'temp',
+        ).summarize(profile, [event]);
+        expect(claims.single.text, 'Chip supply');
+      }
+    },
+  );
+
+  testWidgets('configure sources, open and persist report in isolated store', (
+    tester,
+  ) async {
+    L10n.applyLanguage('zh');
+    final store = MemoryResearchStore();
+    final desk = ResearchDesk(transient: true);
+    await store.save([agent]);
+    desk.journal(agent.id).merge(agent, feed, [event], DateTime.now());
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.data(Brightness.light),
+        home: ExplorePage(store: store, desk: desk),
+      ),
+    );
+    await tester.pumpAndSettle();
+    Future<void> tap(Finder finder) async {
+      if (finder.evaluate().isEmpty) {
+        await tester.scrollUntilVisible(
+          finder,
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+      }
+      await Scrollable.ensureVisible(tester.element(finder), alignment: 0.4);
+      await tester.pumpAndSettle();
+      await tester.tap(finder);
+      await tester.pumpAndSettle();
+    }
+
+    expect(find.text('资讯源'), findsNothing);
+    await tap(find.byKey(const ValueKey('explore-settings')));
+    await tap(find.text('资讯源'));
+    await tap(find.byKey(const ValueKey('feed-manual')));
+    await tap(find.widgetWithText(PopupMenuItem<ResearchBranch>, '工业与建设'));
+    await tester.enterText(
+      find.byKey(const ValueKey('feed-industry')).last,
+      'https://example.com/new',
+    );
+    await tester.pumpAndSettle();
+    await tap(find.text('保存'));
+    expect((await store.load()).single.plan.sources.length, 1);
+    expect(find.text('Chip supply & demand'), findsNothing);
+    await tap(find.byKey(const ValueKey('open-news')));
+    expect(find.text('Chip supply & demand'), findsNothing);
+    expect(find.text('获取报告'), findsNothing);
+    await tap(find.text('example.com'));
+    expect(find.text('Chip supply & demand'), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text('获取报告')).dy,
+      lessThan(tester.getTopLeft(find.text('Chip supply & demand')).dy),
+    );
+    expect(find.text('大模型按来源和标题筛选，可能多次计费'), findsOneWidget);
+    expect(desk.journal(agent.id).reports, isEmpty);
+    await tap(find.byIcon(Icons.arrow_back_ios_new));
+    await tap(find.text('获取报告'));
+    expect(find.byKey(const ValueKey('catalog')), findsOneWidget);
+    expect(desk.journal(agent.id).reports, isEmpty);
+    await tap(find.byIcon(Icons.arrow_back_ios_new));
+    await desk.report(
+      agent.id,
+      ResearchReport(
+        DateTime.now(),
+        'test',
+        [event],
+        [
+          (text: '供需尚待验证', evidenceIds: {event.id}),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tap(find.byKey(const ValueKey('latest-report')));
+    expect(find.text('[1] Chip supply & demand'), findsNothing);
+    expect(find.text('供需尚待验证'), findsOneWidget);
+    await tap(find.byKey(const ValueKey('report-evidence')));
+    expect(find.text('[1] Chip supply & demand'), findsOneWidget);
+    await tap(find.byIcon(Icons.arrow_back_ios_new));
+    expect(desk.journal(agent.id).reports.single.events, [event]);
+  });
+}

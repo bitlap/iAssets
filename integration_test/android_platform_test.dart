@@ -5,6 +5,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
+import 'package:assets/ai/research_database.dart';
+import 'package:assets/ai/research_desk.dart';
+import 'package:assets/ai/feed_source.dart';
 import 'package:assets/main.dart' as app;
 import 'package:assets/services/serde/storage_file_lock.dart';
 import 'package:assets/services/platform/google_drive_backend.dart';
@@ -24,6 +27,7 @@ void main() {
       const build = MethodChannel('org.bitlap.assets/build-channel');
       expect(await build.invokeMethod<bool>('internalPro'), isFalse);
       const id = 'android-platform-test-credential';
+      final model = {'account': researchId(id)};
       final before = await privacy.invokeMapMethod<String, bool>('read');
       try {
         await privacy.invokeMethod<void>('setHideAmounts', true);
@@ -40,6 +44,33 @@ void main() {
             'secret': 'not-a-real-secret',
           }),
         });
+        await exploreChannel.invokeMethod<void>('saveKey', {
+          ...model,
+          'value': 'test-token',
+        });
+        expect(
+          await exploreChannel.invokeMethod<bool>('hasKey', model),
+          isTrue,
+        );
+        expect(
+          await exploreChannel.invokeMethod<String>('readKey', model),
+          'test-token',
+        );
+        await exploreChannel.invokeMethod<void>('saveKey', {
+          ...model,
+          'value': 'replacement',
+        });
+        expect(
+          await exploreChannel.invokeMethod<String>('readKey', model),
+          'replacement',
+        );
+        expect(
+          await exploreChannel.invokeMethod<int>('schedule', {
+            'daily': [600, 720],
+            'body': 'Test only',
+          }),
+          0,
+        );
         final values = jsonDecode(
           (await credentials.invokeMethod<String>('readConnections'))!,
         ) as List;
@@ -85,6 +116,19 @@ void main() {
           throwsA(isA<PlatformException>()),
         );
       } finally {
+        await exploreChannel.invokeMethod<void>('schedule', {
+          'daily': <int>[],
+          'body': '',
+        });
+        await exploreChannel.invokeMethod<void>('deleteKey', model);
+        expect(
+          await exploreChannel.invokeMethod<bool>('hasKey', model),
+          isFalse,
+        );
+        expect(
+          await exploreChannel.invokeMethod<String>('readKey', model),
+          isNull,
+        );
         await credentials.invokeMethod<void>('removeConnections', [id]);
         await privacy.invokeMethod<void>(
           'setHideAmounts',
@@ -93,6 +137,21 @@ void main() {
       }
       final directory = await Directory.systemTemp.createTemp('android-lock-');
       try {
+        // Opening a fresh research database exercises the bundled Android
+        // native library and the FTS5 schema on the actual device.
+        final db = ResearchDatabase(directory);
+        expect(
+          await db.run(
+            (d) => d
+                .select(
+                  "SELECT count(*) FROM search_index WHERE search_index MATCH 'test'",
+                )
+                .single
+                .values
+                .first,
+          ),
+          0,
+        );
         final path = '${directory.path}/storage.lock';
         final first = await StorageFileLock.acquire(path);
         var acquired = false;

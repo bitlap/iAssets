@@ -1,0 +1,264 @@
+part of 'explore_page.dart';
+
+class _History extends StatefulWidget {
+  const _History(this.desk, this.journal, this.scope, this.open);
+  final ResearchDesk desk;
+  final Journal journal;
+  final String Function(ResearchReport) scope;
+  final ValueChanged<ResearchReport> open;
+  @override
+  State<_History> createState() => _HistoryState();
+}
+
+class _HistoryState extends State<_History> {
+  final search = TextEditingController();
+  bool reviewed = false;
+  @override
+  void dispose() {
+    search.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => _frame(
+    context,
+    L10n.t('reportHistory'),
+    ListenableBuilder(
+      listenable: widget.desk,
+      builder: (_, _) {
+        final rows = widget.journal.reports
+            .where(
+              (r) =>
+                  r.claims.isNotEmpty &&
+                  (!reviewed || r.feedback != null) &&
+                  (search.text.trim().isEmpty ||
+                      r.matchesHistory(search.text, widget.scope(r))),
+            )
+            .toList();
+        return Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      key: const ValueKey('history-search'),
+                      controller: search,
+                      autocorrect: false,
+                      enableSuggestions: false,
+                      textInputAction: TextInputAction.search,
+                      onChanged: (_) => setState(() {}),
+                      decoration: InputDecoration(
+                        prefixIcon: const Icon(Icons.search),
+                        hintText: L10n.t('historySearch'),
+                        suffixIcon: search.text.isEmpty
+                            ? null
+                            : IconButton(
+                                tooltip: MaterialLocalizations.of(context)
+                                    .clearButtonTooltip,
+                                onPressed: () => setState(search.clear),
+                                icon: const Icon(Icons.close),
+                              ),
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    key: const ValueKey('history-reviewed'),
+                    tooltip: L10n.t('reportFeedback'),
+                    isSelected: reviewed,
+                    selectedIcon: Icon(Icons.star, color: AppColors.accent),
+                    icon: const Icon(Icons.star_outline),
+                    onPressed: () => setState(() => reviewed = !reviewed),
+                  ),
+                ],
+              ),
+            ),
+            Expanded(
+              child: rows.isEmpty
+                  ? _noMatches()
+                  : ListView.separated(
+                      keyboardDismissBehavior:
+                          ScrollViewKeyboardDismissBehavior.onDrag,
+                      padding: _pagePadding,
+                      key: ValueKey((reviewed, search.text)),
+                      itemCount: rows.length,
+                      separatorBuilder: (_, _) => _gap,
+                      itemBuilder: (_, index) {
+                        final r = rows[index];
+                        final feedback = r.feedback;
+                        return _options([
+                          appOptionTile(
+                            title: Text(
+                              r.claims.first.text,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyles.bodyMedium,
+                            ),
+                            subtitle: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  '${widget.scope(r)} · ${AppDateTime.timestamp(r.time)} · ${r.model} · ${r.locale}',
+                                  style: TextStyles.body13Grey,
+                                ),
+                                if (feedback != null)
+                                  Text(
+                                    [
+                                      if (feedback.rating > 0)
+                                        '★' * feedback.rating,
+                                      feedback.comment,
+                                    ].join(' ').trim(),
+                                    style: TextStyles.body13.copyWith(
+                                      color: AppColors.accent,
+                                    ),
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                              ],
+                            ),
+                            trailing: const Icon(Icons.chevron_right),
+                            onTap: () {
+                              FocusScope.of(context).unfocus();
+                              widget.open(r);
+                            },
+                          ),
+                        ]);
+                      },
+                    ),
+            ),
+          ],
+        );
+      },
+    ),
+  );
+}
+
+class _FeedbackPanel extends StatefulWidget {
+  const _FeedbackPanel(this.desk, this.agent, this.report);
+  final ResearchDesk desk;
+  final ResearchAgent agent;
+  final ResearchReport report;
+  @override
+  State<_FeedbackPanel> createState() => _FeedbackPanelState();
+}
+
+class _FeedbackPanelState extends State<_FeedbackPanel>
+    with AutomaticKeepAliveClientMixin {
+  ReportFeedback? get saved => widget.report.feedback;
+  late final comment = TextEditingController(text: saved?.comment);
+  late int rating = saved?.rating ?? 0;
+  late bool remember = saved?.sharedWith(widget.agent.profile) ?? false;
+  bool busy = false;
+  @override
+  bool get wantKeepAlive => true;
+  @override
+  void dispose() {
+    comment.dispose();
+    super.dispose();
+  }
+
+  Future<void> save() async {
+    if (busy) return;
+    setState(() => busy = true);
+    final text = comment.text.trim();
+    final value = rating == 0 && text.isEmpty
+        ? null
+        : ReportFeedback(
+            rating: rating,
+            comment: text,
+            updated: DateTime.now(),
+            rememberFor: remember ? widget.agent.profile : null,
+          );
+    try {
+      await widget.desk.setFeedback(widget.agent.id, widget.report, value);
+      if (mounted) {
+        FocusScope.of(context).unfocus();
+        if (value == null) remember = false;
+        CenterToast.success(context, L10n.t('operationCompleted'));
+      }
+    } catch (_) {
+      if (mounted) {
+        CenterToast.warning(context, L10n.t('operationStorageError'));
+      }
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
+    final profile = widget.agent.profile;
+    final empty = rating == 0 && comment.text.trim().isEmpty;
+    final dirty =
+        rating != (saved?.rating ?? 0) ||
+        comment.text.trim() != (saved?.comment ?? '') ||
+        (!empty && remember != (saved?.sharedWith(profile) ?? false));
+    return DetailPanel(
+      children: [
+        _sectionHeading(
+          Icons.rate_review_outlined,
+          L10n.t('reportFeedback'),
+          trailing: TextButton(
+            key: const ValueKey('save-feedback'),
+            onPressed: busy || !dirty ? null : save,
+            child: Text(
+              L10n.t(empty && saved != null ? 'clearInstitution' : 'btnSave'),
+            ),
+          ),
+        ),
+        Wrap(
+          children: [
+            for (int i = 1; i <= 5; i++)
+              IconButton(
+                key: ValueKey('rating-$i'),
+                tooltip: '$i / 5',
+                onPressed: busy
+                    ? null
+                    : () => setState(() => rating = rating == i ? 0 : i),
+                icon: Icon(
+                  i <= rating ? Icons.star_rounded : Icons.star_outline_rounded,
+                  color: i <= rating ? AppColors.warning : AppColors.accent,
+                  size: 29,
+                ),
+              ),
+          ],
+        ),
+        TextField(
+          key: const ValueKey('report-comment'),
+          controller: comment,
+          enabled: !busy,
+          enableSuggestions: false,
+          autocorrect: false,
+          maxLength: 500,
+          minLines: 2,
+          maxLines: 5,
+          decoration: InputDecoration(
+            hintText: L10n.t('reportComment'),
+            border: const OutlineInputBorder(),
+          ),
+          onChanged: (_) => setState(() {}),
+        ),
+        if (profile.service != ModelService.rules)
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  L10n.t('rememberFeedback'),
+                  style: TextStyles.body13Grey,
+                ),
+              ),
+              Switch.adaptive(
+                key: const ValueKey('remember-feedback'),
+                value: remember && !empty,
+                onChanged: busy || empty
+                    ? null
+                    : (v) => setState(() => remember = v),
+              ),
+            ],
+          ),
+      ],
+    );
+  }
+}

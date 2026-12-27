@@ -1,0 +1,390 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:assets/ai/model_calls.dart';
+import 'package:assets/ai/research_plan.dart';
+import 'package:assets/ai/research_agent.dart';
+import 'package:assets/ai/research_database.dart';
+import 'package:assets/ai/research_credential.dart';
+import 'package:assets/ai/research_desk.dart';
+import 'package:assets/ai/research_models.dart';
+import 'package:assets/ai/research_runtime.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  const profile = ModelProfile(service: ModelService.openAI, model: 'test');
+  late Directory directory;
+  late ModelCalls calls;
+  final day = DateTime(2026, 12, 31, 23, 59);
+  final tomorrow = DateTime(2027);
+  PublicEvidence event(int n, String title, {int version = 1}) => (
+    id: 'id$n',
+    version: version,
+    branch: ResearchBranch.company,
+    publishedAt: day,
+    source: Uri.parse('https://example.org/$n'),
+    fact: title,
+  );
+  final events = [event(1, 'ABC update'), event(2, 'XYZ update')];
+  final request = ModelRequest(profile, events, 'en', null);
+  Future<bool> allow() async => true;
+  Future<List<ResearchClaim>> result() async => [
+    (text: 'Update', evidenceIds: {'id1'}),
+  ];
+
+  setUp(() async {
+    directory = await Directory.systemTemp.createTemp('model-tests');
+    calls = ModelCalls(ResearchDatabase(directory), 'one');
+  });
+  tearDown(() async => directory.delete(recursive: true));
+
+  test(
+    'custom remote model needs a nonblank credential before probing',
+    () async {
+      const remote = ModelProfile(
+        service: ModelService.custom,
+        model: 'test',
+        endpoint: 'https://example.com/v1',
+      );
+      for (final key in ['', '   ']) {
+        final provider = BriefProvider(
+          ModelService.custom,
+          token: key,
+          client: MockClient((_) async => fail('unexpected network call')),
+        );
+        expect(await calls.test(remote, provider), isFalse);
+        expect(calls.verified(remote, key), isFalse);
+      }
+      expect((await calls.usage()).total, 0);
+    },
+  );
+
+  test(
+    'model budget is shared across agents without mixing their caches',
+    () async {
+      final key = ResearchCredential.forModel(profile);
+      final a = ModelCalls(calls.db, 'first', budget: key.budget);
+      final b = ModelCalls(calls.db, 'second', budget: key.budget);
+      await a.configure(CallLimit.total, 1);
+      await a.reserve();
+      expect((await b.usage()).exhausted, isTrue);
+      await expectLater(b.reserve(), throwsA(isA<LimitReached>()));
+      expect((await calls.usage()).total, 0);
+    },
+  );
+
+  test('only verified credentials can be used for reports', () async {
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    final saved = ResearchCredential(
+      ResearchAgent(id: 'one', name: 'first', profile: profile),
+    );
+    final other = ResearchCredential(
+      ResearchAgent(
+        id: 'two',
+        name: 'second',
+        profile: const ModelProfile(
+          service: ModelService.openAI,
+          model: 'different',
+        ),
+      ),
+    );
+    var reads = 0;
+    messenger.setMockMethodCallHandler(exploreChannel, (call) async {
+      if (call.method == 'saveKey') return null;
+      if (call.method == 'hasKey') {
+        return call.arguments['account'] == saved.account;
+      }
+      if (call.method == 'readKey') {
+        reads++;
+        expect(call.arguments['account'], saved.account);
+        return 'key';
+      }
+      throw StateError('Unexpected method');
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(exploreChannel, null));
+    expect(await saved.forReport(calls.db), isNull);
+    expect(reads, 0);
+    final provider = BriefProvider(
+      profile.service,
+      token: 'key',
+      client: MockClient(
+        (request) async => http.Response(
+          r'{"choices":[{"message":{"content":"[{\"id\":1,\"text\":\"OK\"}]"}}]}',
+          200,
+        ),
+      ),
+    );
+    expect(await calls.test(profile, provider), isTrue);
+    await saved.saveTested(calls, profile, 'key');
+    expect(await saved.forReport(calls.db), 'key');
+    expect(await other.forReport(calls.db), isNull);
+    await saved.clearVerification(calls.db);
+    expect(await saved.forReport(calls.db), isNull);
+    expect(reads, 1);
+  });
+
+  test('unlimited by default, limits survive restart and changes, daily rolls over', () async {
+    expect((await calls.usage()).mode, CallLimit.unlimited);
+    await calls.reserve(now: day);
+    await calls.configure(CallLimit.daily, 1);
+    await expectLater(calls.reserve(now: day), throwsA(isA<LimitReached>()));
+    final other = ModelCalls(ResearchDatabase(directory), 'one');
+    expect((await other.usage(now: tomorrow)).today, 0);
+    await other.reserve(now: tomorrow);
+    await calls.configure(CallLimit.total, 2);
+    await expectLater(
+      other.reserve(now: tomorrow.add(const Duration(days: 1))),
+      throwsA(isA<LimitReached>()),
+    );
+    expect((await ModelCalls(calls.db, 'two').usage()).total, 0);
+    await calls.configure(CallLimit.unlimited, 0);
+    await calls.reserve();
+    expect((await calls.usage()).total, 3);
+    await expectLater(calls.configure(CallLimit.daily, 0), throwsArgumentError);
+  });
+
+  test('simultaneous reservations never overdraw', () async {
+    await calls.configure(CallLimit.total, 2);
+    final accepted = await Future.wait(
+      List.generate(7, (_) async {
+        try {
+          await calls.reserve();
+          return true;
+        } on LimitReached {
+          return false;
+        }
+      }),
+    );
+    expect(accepted.where((v) => v), hasLength(2));
+    expect((await calls.usage()).total, 2);
+  });
+
+  test('probe sends only fixed test text, rejects malformed output, respects quota', () async {
+    await calls.configure(CallLimit.total, 2);
+    var count = 0;
+    final provider = BriefProvider(
+      profile.service,
+      token: 'test-key',
+      client: MockClient((req) async {
+        count++;
+        expect(req.headers['authorization'], 'Bearer test-key');
+        expect(
+          jsonDecode(req.body)['messages'].single['content'],
+          BriefProvider.probeText,
+        );
+        return http.Response(
+          jsonEncode({
+            'choices': [
+              {
+                'message': {
+                  'content': count == 1 ? '[{"id":1,"text":"OK"}]' : '[]',
+                },
+              },
+            ],
+          }),
+          200,
+        );
+      }),
+    );
+    expect(await calls.test(profile, provider), isTrue);
+    expect(ModelCalls(calls.db, 'one').verified(profile, 'test-key'), isTrue);
+    expect(calls.verified(profile, 'different'), isFalse);
+    await expectLater(
+      ResearchCredential.forModel(profile).saveTested(calls, profile, 'wrong'),
+      throwsStateError,
+    );
+    expect(ModelCalls(calls.db, 'two').verified(profile, 'test-key'), isFalse);
+    expect(await calls.test(profile, provider), isFalse);
+    expect(calls.verified(profile, 'test-key'), isFalse);
+    await expectLater(
+      calls.test(profile, provider),
+      throwsA(isA<LimitReached>()),
+    );
+    expect(count, 2);
+  });
+
+  test('one shared remote call for selected headlines', () async {
+    final batch = [event(1, 'ABC news'), event(13, 'XYZ news')];
+    final req = ModelRequest(profile, batch, 'en', null);
+    var count = 0;
+    final provider = BriefProvider(
+      profile.service,
+      token: 'test-key',
+      client: MockClient((r) async {
+        count++;
+        expect(r.body, contains('XYZ news'));
+        expect(r.body, contains('ABC news'));
+        expect(r.body, isNot(contains('Private')));
+        return http.Response(
+          jsonEncode({
+            'choices': [
+              {
+                'message': {'content': '[{"id":1,"text":"News"}]'},
+              },
+            ],
+          }),
+          200,
+        );
+      }),
+    );
+    Future<List<ResearchClaim>> send() => provider.summarize(profile, batch);
+    await calls.configure(CallLimit.total, 1);
+    await Future.wait(
+      List.generate(5, (_) => calls.run(req, send, authorize: allow)),
+    );
+    final reopened = ModelCalls(ResearchDatabase(directory), 'one');
+    expect(
+      (await reopened.run(req, send, authorize: allow)).single.text,
+      'News',
+    );
+    expect(count, 1);
+    expect((await reopened.usage()).total, 1);
+  });
+
+  test('cache keyed by researcher, period, input version, provider and language, expires and clears', () async {
+    await calls.run(request, result, authorize: allow);
+    expect(await calls.cached(request), isNotNull);
+    expect(await ModelCalls(calls.db, 'other').cached(request), isNull);
+    for (final changed in [
+      ModelRequest(profile, events, 'zh', null),
+      ModelRequest(profile, events, 'en', day),
+      ModelRequest(
+        profile,
+        [event(1, 'ABC update', version: 2), events.last],
+        'en',
+        null,
+      ),
+      ModelRequest(
+        const ModelProfile(service: ModelService.deepSeek, model: 'test'),
+        events,
+        'en',
+        null,
+      ),
+    ]) {
+      expect(await calls.cached(changed), isNull);
+    }
+    expect(
+      await calls.cached(
+        request,
+        now: DateTime.now().add(const Duration(hours: 25)),
+      ),
+      isNull,
+    );
+    await calls.run(request, result, authorize: allow);
+    await ResearchArchive(calls.db).clear('one');
+    expect(await calls.cached(request), isNull);
+    expect((await calls.usage()).total, 2);
+    await calls.db.run((d) => ResearchDatabase.remove(d, 'one'));
+    expect((await calls.usage()).total, 0);
+  });
+
+  test(
+    'cancellation is free, failures are charged once and never cached',
+    () async {
+      expect(
+        await calls.run(request, result, authorize: () async => false),
+        isEmpty,
+      );
+      expect((await calls.usage()).total, 0);
+      await expectLater(
+        calls.run(
+          request,
+          () async => throw const HttpException('failed'),
+          authorize: allow,
+        ),
+        throwsA(isA<HttpException>()),
+      );
+      expect(await calls.cached(request), isNull);
+      expect((await calls.usage()).total, 1);
+      expect(await calls.run(request, result, authorize: allow), isNotEmpty);
+      expect((await calls.usage()).total, 2);
+    },
+  );
+  test(
+    'screen every article and rank survivors only through the model',
+    () async {
+      final items = List.generate(70, (i) => event(i, 'Indirect story $i'));
+      final seen = <String>[];
+      final chosen = await screenHeadlines(items, (batch) async {
+        if (seen.length < items.length) {
+          seen.addAll(batch.map((e) => e.id));
+          return [
+            for (var i = 0; i < batch.length && i < 5; i++) batch.length - i,
+          ];
+        }
+        expect(batch, hasLength(15));
+        return [11, 1];
+      });
+      expect(seen, items.map((e) => e.id));
+      expect(chosen.map((e) => e.id), ['id69', 'id31']);
+      expect(await screenHeadlines(items, (batch) async => []), isEmpty);
+    },
+  );
+  test(
+    'screening sends public hosts and titles only and caches empty results',
+    () async {
+      const stocks = [ResearchStock('internal', 'NVDA', 'NVIDIA', 'private')];
+      var count = 0;
+      final provider = BriefProvider(
+        profile.service,
+        token: 'test',
+        stocks: stocks,
+        client: MockClient((r) async {
+          count++;
+          final text = jsonDecode(r.body)['messages'].last['content'] as String;
+          expect(text, contains('"source":"example.org"'));
+          expect(text, contains('XYZ update'));
+          expect(text, contains('NVDA'));
+          for (final v in [
+            'private',
+            'internal',
+            'example.org/',
+            '2026',
+            'summary',
+          ]) {
+            expect(text, isNot(contains(v)));
+          }
+          return http.Response(
+            jsonEncode({
+              'choices': [
+                {
+                  'message': {'content': '[]'},
+                },
+              ],
+            }),
+            200,
+          );
+        }),
+      );
+      await calls.configure(CallLimit.total, 1);
+      Future<List<int>> run() => calls.screen(
+        profile,
+        events,
+        stocks,
+        () => provider.screen(profile, events),
+        authorize: allow,
+      );
+      await Future.wait([run(), run()]);
+      expect(await run(), isEmpty);
+      expect(count, 1);
+      expect((await calls.usage()).total, 1);
+      await expectLater(
+        calls.screen(
+          profile,
+          events,
+          [],
+          () => provider.screen(profile, events),
+          authorize: allow,
+        ),
+        throwsA(isA<LimitReached>()),
+      );
+      for (final v in ['[0]', '[3]', '[1,1]', '["1"]']) {
+        expect(() => BriefProvider.selection(v, 2), throwsFormatException);
+      }
+    },
+  );
+}

@@ -241,3 +241,6 @@ button:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
 .art .device.android-tablet:first-child {display:none}
 .art .device.android-tablet + .device.android-tablet {width:94%;left:3%;top:15%;transform:rotate(2deg)}
 .example .device.android-tablet {width:min(90%,440px)}
+.explore-preview {padding:clamp(20px,4vw,40px);background:var(--soft);border-radius:24px}
+.explore-preview p {max-width:68ch;line-height:1.7;margin:12px 0}
+.explore-preview a {text-decoration:underline;text-underline-offset:3px}

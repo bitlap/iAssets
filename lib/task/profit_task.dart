@@ -2,9 +2,12 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+
 import 'package:workmanager/workmanager.dart';
 
+import '../ai/research_desk.dart';
 import '../config/app_config.dart';
+import '../l10n/l10n.dart';
 import '../models/stock_model.dart';
 import '../services/asset_data_manager.dart';
 import '../services/asset_history.dart';
@@ -25,6 +28,14 @@ import '../utils/stock_calculator.dart';
 void callbackDispatcher() {
   Workmanager().executeTask((task, inputData) async {
     try {
+      if (task == exploreRefreshTask) {
+        if (Platform.isAndroid) {
+          L10n.deviceLocale = PlatformDispatcher.instance.locale;
+          L10n.applyLanguage(await SettingsService.getPreferredLanguage());
+          await ResearchDesk.shared.catchUp(background: true);
+        }
+        return true;
+      }
       if (task == stockCloseHistoryTask) {
         // Sync or provider failures wait for the next scheduled attempt.
         await StockCloseBackfill().check(hourly: true);

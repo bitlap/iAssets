@@ -77,7 +77,7 @@ async function checkLanguages(errors) {
   await plain.waitForURL(origin + 'privacy/zh-hans/', {waitUntil: 'domcontentloaded'});
   await plain.locator('nav a[lang="zh-Hant"]').click();
   await plain.waitForURL(origin + 'privacy/zh-hant/', {waitUntil: 'domcontentloaded'});
-  assert.equal(await plain.locator('article h2').count(), 11);
+  assert.equal(await plain.locator('article h2').count(), 12);
   await plain.close();
   console.log('Language routing, manual preference, direct links and fallbacks passed');
 }
@@ -148,6 +148,7 @@ try {
       assert.equal(await page.locator(`link[hreflang="${locale}"]`).getAttribute('href'), base + folder);
     }
     const privacy = origin + 'privacy/' + (lang || '?lang=en');
+    assert.equal(await page.locator('.explore-preview a').evaluate(a => a.href), privacy + '#explore');
     assert.equal(await page.locator('footer a').last().evaluate(a => a.href), privacy);
     assert.equal(await page.locator('meta[name="apple-itunes-app"]').getAttribute('content'), 'app-id=6790114856');
     assert.deepEqual(await page.locator('nav a').evaluateAll(nodes => nodes.map(a => a.href)), paths.map(p => origin+(p || '?lang=en')));
@@ -230,7 +231,8 @@ try {
     }
     assert.equal(await page.locator('article h1').count(), 1);
     const ids = await page.locator('article h2').evaluateAll(nodes => nodes.map(n => '#' + n.id));
-    assert.equal(ids.length, 11);
+    assert.equal(ids.length, 12);
+    assert.ok(ids.includes('#explore'));
     assert.ok(ids.includes('#android'));
     assert.deepEqual(await page.locator('aside a').evaluateAll(nodes => nodes.map(n => n.hash)), ids);
     assert.equal(await page.locator('.contact a').getAttribute('href'), 'mailto:dreamylost@outlook.com');

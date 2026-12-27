@@ -1,3 +1,4 @@
+import 'ai/research_desk.dart';
 import 'widgets/common/app_system_bars.dart';
 import 'widgets/common/app_glass.dart';
 
@@ -72,6 +73,7 @@ void main() async {
     await SettingsService.getRedUpGreenDown(deviceLocale: L10n.deviceLocale),
   );
   await PrivacyService.instance.initialize();
+  await ResearchDesk.shared.install();
 
   await Workmanager().initialize(callbackDispatcher);
   await Workmanager().registerPeriodicTask(
@@ -340,6 +342,9 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       return;
     }
     _loadDefaultCurrency();
+    if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+      unawaited(ResearchDesk.shared.catchUp());
+    }
     _lastProScope = _showCrypto;
     WidgetsBinding.instance.addObserver(this);
     ProService.instance.addListener(_onProChanged);
@@ -357,7 +362,12 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     unawaited(_refreshCrypto());
     _cryptoTimer = Timer.periodic(
       const Duration(seconds: AppConfig.refreshIntervalSec),
-      (_) => _refreshCryptoIfDue(),
+      (_) {
+        _refreshCryptoIfDue();
+        if (_foreground) {
+          unawaited(ResearchDesk.shared.catchUp(reschedule: false));
+        }
+      },
     );
   }
 
@@ -502,6 +512,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     AppReview.instance.cancel();
     _foreground = state == AppLifecycleState.resumed;
     if (_foreground) {
+      if (_demo == null) unawaited(ResearchDesk.shared.catchUp());
       setState(() => _portfolioHistoryRevision++);
       _incomeChanged();
       unawaited(ProService.instance.refresh());
@@ -536,6 +547,20 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         'consumePendingDestination',
       );
       if (destination == 'assets') _openAssetsFromWidget();
+      if (destination == 'explore') {
+        _widgetDestination = true;
+        WidgetsBinding.instance.addPostFrameCallback((_) async {
+          if (!mounted ||
+              _demo != null ||
+              ModalRoute.of(context)?.isCurrent != true) {
+            return;
+          }
+          await _onTabChanged(0);
+          await WidgetsBinding.instance.endOfFrame;
+          if (mounted) _analysisKey.currentState?.openExplore();
+        });
+        WidgetsBinding.instance.scheduleFrame();
+      }
       if (destination != null && destination.startsWith('income:')) {
         _widgetDestination = true;
         final targets = destination.substring(7).split(',').toSet();

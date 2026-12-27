@@ -1,0 +1,206 @@
+import 'dart:io';
+
+import 'package:assets/ai/feed_catalog.dart';
+import 'package:assets/ai/feed_rights.dart';
+import 'package:assets/ai/feed_source.dart';
+import 'package:assets/ai/research_agent.dart';
+import 'package:assets/ai/research_plan.dart';
+import 'package:assets/ai/research_presets.dart';
+import 'package:assets/ai/research_store.dart';
+import 'package:assets/l10n/l10n.dart';
+import 'package:assets/utils/market_util.dart';
+import 'package:assets/widgets/common/app_theme.dart';
+import 'package:assets/widgets/explore/explore_page.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  test('directory covers each supported market and has 100 distinct feeds per audit group', () async {
+    final items = await CatalogFeed.load();
+    final urls = items.map((i) => i.source.address).toSet();
+    expect(urls, hasLength(items.length));
+    expect(
+      items.expand((i) => i.markets).toSet(),
+      MarketUtil.searchMarkets.toSet(),
+    );
+    expect(
+      ResearchPlan(subscriptions: items.map((i) => i.source).toList()).valid,
+      isTrue,
+    );
+    expect(researchPresets((key) => key), hasLength(3));
+    for (final category in ResearchBranch.values) {
+      expect(
+        items.where((i) => i.source.branch == category),
+        isNotEmpty,
+        reason: category.name,
+      );
+    }
+    for (final b in ['company', 'industry', 'macro']) {
+      expect(
+        items.where((i) => i.auditGroup == b).length,
+        greaterThanOrEqualTo(100),
+      );
+    }
+    for (final i in items) {
+      expect(i.source.purpose.length, inInclusiveRange(1, 48));
+    }
+    final evidence = File('docs/ai-explore/feed-check.tsv')
+        .readAsLinesSync()
+        .skip(1);
+    final remaining = {for (final i in items) i.source.address: i.auditGroup};
+    for (final row in evidence) {
+      final columns = row.split('\t');
+      expect(columns, hasLength(4));
+      expect(remaining.remove(columns[1]), columns[0], reason: columns[1]);
+      expect(int.parse(columns[2]), greaterThan(0));
+      expect(DateTime.tryParse(columns[3]), isNotNull);
+    }
+    expect(remaining, isEmpty);
+    for (final f in initialLibrary([]).values) {
+      expect(
+        items.singleWhere((i) => i.source.address == f.address).source.branch,
+        f.branch,
+      );
+    }
+  });
+  test('every preset has a review decision and explicit restrictions stay excluded', () async {
+    final items = await CatalogFeed.load();
+    final pending = {for (final i in items) i.source.address: i.auditGroup};
+    final seen = <String>{};
+    final ledger = File('docs/ai-explore/feed-rights.tsv')
+        .readAsLinesSync()
+        .skip(1);
+    for (final row in ledger) {
+      final fields = row.split('\t');
+      expect(fields, hasLength(7));
+      final url = fields[1];
+      expect(seen.add(url), isTrue, reason: url);
+      expect(DateTime.tryParse(fields[4]), isNotNull);
+      expect(fields[5], startsWith('https://'));
+      if (fields[2] == 'restricted') {
+        expect(
+          fields[3],
+          isIn([
+            'personal-or-noncommercial',
+            'commercial',
+            'ai',
+            'commercial+ai',
+            'redistribution',
+          ]),
+        );
+        expect(pending.containsKey(url), isFalse);
+        continue;
+      }
+      expect(pending.remove(url), fields[0], reason: url);
+      if (fields[2] == 'restored') {
+        expect(
+          fields[3],
+          isIn(['no-grant', 'notice-only', 'unverified', 'review']),
+        );
+        expect(fields[6], '-');
+        continue;
+      }
+      expect(fields[2], isIn(['add', 'retain']));
+      final publisher = FeedRights.forFeed(Uri.parse(url))!;
+      expect(fields[3], publisher.name);
+      expect(fields[6], publisher.terms);
+    }
+    expect(pending, isEmpty);
+  });
+
+  test('restored catalog sources store only headlines', () async {
+    const url = 'https://www.bis.org/doclist/all_pressrels.rss';
+    expect(await CatalogFeed.contains(url), isTrue);
+    expect(await CatalogFeed.contains('https://example.org/private'), isFalse);
+    final feed = FeedSource(url, ResearchBranch.macro);
+    const rss =
+        '<rss><channel><item><title>Release</title><link>https://www.bis.org/a</link>'
+        '<pubDate>Mon, 10 Feb 2025 10:00:00 GMT</pubDate><description>Body</description></item></channel></rss>';
+    expect(feed.parse(rss, catalog: true).single.fact, 'Release');
+    expect(feed.excerpts, isEmpty);
+  });
+
+  test('publisher scope excludes excerpts, third parties and rights overrides', () {
+    const url = 'https://www.gov.uk/cma-cases.atom?keywords=Apple';
+    expect(ResearchPlan.accepts(url), isTrue);
+    expect(ResearchPlan.accepts('$url&api_key=test'), isFalse);
+    expect(FeedRights.ogl.permitsHeadline('Board appoints Jane Doe'), isFalse);
+    expect(FeedRights.ogl.permitsHeadline('Investment report'), isTrue);
+    final feed = FeedSource(url, ResearchBranch.company);
+    const entry =
+        '<entry><title>Regulatory update</title><link href="/case"/>'
+        '<updated>2025-10-01T00:00:00Z</updated><summary>Detail</summary></entry>';
+    final restricted = entry.replaceFirst(
+      '<entry>',
+      '<entry><rights>Reserved</rights>',
+    );
+    final external = entry.replaceFirst('/case', 'https://example.com/case');
+    expect(feed.parse('<feed>$entry$restricted$external</feed>'), hasLength(1));
+    expect(feed.excerpts, isEmpty);
+    expect(
+      () => feed.parse('<feed><rights>Reserved</rights>$entry</feed>'),
+      throwsFormatException,
+    );
+  });
+
+  testWidgets(
+    'catalog selection stays local, does not subscribe, and is searchable',
+    (t) async {
+      await t.runAsync(CatalogFeed.load);
+      L10n.applyLanguage('zh');
+      final store = MemoryResearchStore();
+      await t.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          home: ExplorePage(store: store),
+        ),
+      );
+      await t.pumpAndSettle();
+      Future<void> tap(Finder f) async {
+        await t.ensureVisible(f);
+        await t.pumpAndSettle();
+        await t.tap(f);
+        await t.pumpAndSettle();
+      }
+
+      await tap(find.byKey(const ValueKey('explore-settings')));
+      await tap(find.text('资讯源'));
+      await tap(find.byKey(const ValueKey('feed-catalog')));
+      final search = find.byKey(const ValueKey('feed-search'));
+      final category = find.byKey(const ValueKey('feed-category'));
+      await tap(category);
+      await tap(find.widgetWithText(CheckedPopupMenuItem<String>, 'AI 与半导体'));
+      expect(find.text('Airbus'), findsNothing);
+      expect(find.text('DSIT · NVIDIA'), findsWidgets);
+      await tap(category);
+      await tap(find.widgetWithText(CheckedPopupMenuItem<String>, '全部'));
+      await t.enterText(search, 'DBT Samsung');
+      await t.pumpAndSettle();
+      await tap(find.text('DBT · Samsung'));
+      await t.enterText(search, 'Apple');
+      await t.pumpAndSettle();
+      expect(find.text('已添加'), findsWidgets);
+      await tap(find.byKey(const ValueKey('add-directory-feeds')));
+      await t.scrollUntilVisible(
+        find.text('保存'),
+        350,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tap(find.text('保存'));
+      final agents = await store.load();
+      final library = await store.loadLibrary(agents);
+      expect(
+        library.values.where((f) => f.purpose == 'DBT · Samsung'),
+        hasLength(1),
+      );
+      expect(
+        agents
+            .expand((a) => a.plan.sources)
+            .where((f) => f.purpose == 'DBT · Samsung'),
+        isEmpty,
+      );
+      expect(t.takeException(), isNull);
+    },
+  );
+}

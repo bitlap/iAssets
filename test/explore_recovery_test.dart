@@ -1,0 +1,245 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:assets/ai/feed_source.dart';
+import 'package:assets/ai/feed_catalog.dart';
+import 'package:assets/ai/model_calls.dart';
+import 'package:assets/ai/model_catalog.dart';
+import 'package:assets/ai/research_agent.dart';
+import 'package:assets/ai/research_database.dart';
+import 'package:assets/ai/research_desk.dart';
+import 'package:assets/ai/research_failure.dart';
+import 'package:assets/ai/research_models.dart';
+import 'package:assets/ai/research_plan.dart';
+import 'package:assets/ai/research_store.dart';
+import 'package:assets/l10n/l10n.dart';
+import 'package:assets/widgets/common/app_theme.dart';
+import 'package:assets/widgets/explore/explore_page.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:material_ui/material_ui.dart';
+
+class _GestureDesk extends ResearchDesk {
+  int refreshes = 0;
+  @override
+  Future<void> load() async {}
+
+  @override
+  Future<void> refresh(
+    ResearchAgent a, {
+    bool manual = false,
+    String? sourceId,
+    DateTime? deadline,
+  }) async {
+    if (manual) refreshes++;
+  }
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  test('safe actionable failures and both forms of Retry-After', () {
+    final now = DateTime.utc(2026, 1, 1);
+    expect(
+      ResearchFailure.httpStatus(429, now: now, retryAfter: '15').retryAt,
+      now.add(const Duration(seconds: 15)),
+    );
+    final later = now.add(const Duration(minutes: 2));
+    expect(
+      ResearchFailure.httpStatus(
+        503,
+        now: now,
+        retryAfter: HttpDate.format(later),
+      ).retryAt,
+      later,
+    );
+    expect(
+      ResearchFailure.httpStatus(429, now: now, retryAfter: 'invalid').retryAt,
+      now.add(const Duration(minutes: 1)),
+    );
+    expect(ResearchFailure.httpStatus(401).key, 'aiAccessDenied');
+    expect(
+      ResearchFailure.from(const SocketException('private')).key,
+      'operationNetwork',
+    );
+    expect(
+      ResearchFailure.from(TimeoutException('private')).key,
+      'operationTimeout',
+    );
+    expect(
+      ResearchFailure.from(const FormatException('private')).key,
+      'aiInvalidResponse',
+    );
+  });
+  test('feed backoff is limited to the same origin', () async {
+    var n = 0;
+    final client = MockClient((r) async {
+      n++;
+      return http.Response('private', 429, headers: {'Retry-After': '20'});
+    });
+    for (final host in [
+      'rate.example.org',
+      'rate.example.org',
+      'other.example.org',
+    ]) {
+      await expectLater(
+        researchRequest(
+          http.Request('GET', Uri.https(host, '/rss')),
+          client: client,
+        ),
+        throwsA(isA<ResearchFailure>()),
+      );
+    }
+    expect(n, 2);
+  });
+  test(
+    'blocked model probes never consume extra quota or send again',
+    () async {
+      final dir = await Directory.systemTemp.createTemp('probe-throttle');
+      addTearDown(() => dir.delete(recursive: true));
+      final db = ResearchDatabase(dir);
+      const profile = ModelProfile(service: ModelService.openAI, model: 'test');
+      var count = 0;
+      final provider = BriefProvider(
+        profile.service,
+        token: 'test',
+        client: MockClient((r) async {
+          count++;
+          return http.Response(
+            'not a public message',
+            429,
+            headers: {'Retry-After': '60'},
+          );
+        }),
+      );
+      final a = ModelCalls(db, 'a', budget: 'shared'),
+          b = ModelCalls(db, 'b', budget: 'shared');
+      for (final calls in [a, b]) {
+        await expectLater(
+          calls.test(profile, provider),
+          throwsA(isA<ResearchFailure>().having((e) => e.status, 'code', 429)),
+        );
+      }
+      expect(count, 1);
+      expect((await a.usage()).total, 1);
+      expect((await ModelCalls(db, 'unrelated').usage()).total, 0);
+    },
+  );
+  test('one successful retry preserves other failures and previously archived news', () async {
+    final dir = await Directory.systemTemp.createTemp('partial-refresh');
+    addTearDown(() => dir.delete(recursive: true));
+    var offline = false;
+    final sent = <String>[];
+    final sources = [
+      for (final name in ['a', 'b', 'c'])
+        (
+          address: 'https://example.org/$name',
+          branch: ResearchBranch.company,
+          purpose: name,
+        ),
+    ];
+    final agent = ResearchAgent(
+      id: 'agent',
+      name: 'Test',
+      plan: ResearchPlan(subscriptions: sources),
+    );
+    final desk = ResearchDesk(
+      directory: dir,
+      fetcher: (f) async {
+        sent.add(f.address);
+        if (offline && !f.address.endsWith('/c')) {
+          throw TimeoutException('offline');
+        }
+        return f.parse(
+          '<rss><channel><item><title>${f.address}</title><link>${f.address}</link><pubDate>2025-05-01</pubDate></item></channel></rss>',
+        );
+      },
+    );
+    await desk.refresh(agent, manual: true);
+    offline = true;
+    await desk.refresh(agent, manual: true);
+    expect(desk.failures(agent.id), hasLength(2));
+    expect(desk.journal(agent.id).events, hasLength(3));
+    offline = false;
+    sent.clear();
+    await desk.refresh(
+      agent,
+      manual: true,
+      sourceId: FeedSource(sources.first.address, ResearchBranch.company).id,
+    );
+    expect(sent, [sources.first.address]);
+    expect(desk.failures(agent.id), hasLength(1));
+    expect(desk.failed, contains(agent.id));
+    await desk.refresh(agent, manual: true);
+    expect(desk.failed, isEmpty);
+  });
+  setUpAll(() async {
+    await CatalogFeed.load();
+    final models = await CatalogModel.load();
+    expect(await CatalogModel.load(), same(models));
+  });
+  testWidgets(
+    'a large source list builds only visible cards for the full catalog',
+    (t) async {
+      L10n.applyLanguage('zh');
+      final feeds = (await CatalogFeed.load()).map((e) => e.source).toList();
+      final desk = _GestureDesk();
+      final store = MemoryResearchStore();
+      await store.save([
+        ResearchAgent(
+          id: 'catalog',
+          name: 'Catalog',
+          plan: ResearchPlan(subscriptions: feeds),
+        ),
+      ]);
+      await t.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          home: ExplorePage(store: store, desk: desk),
+        ),
+      );
+      await t.pumpAndSettle();
+      final button = find.byKey(const ValueKey('open-news'));
+      await t.ensureVisible(button);
+      await t.tap(button);
+      await t.pumpAndSettle();
+      final built = find.byType(ExpansionTile).evaluate().length;
+      expect(built, inInclusiveRange(1, 20));
+      expect(find.text(feeds.last.purpose), findsNothing);
+      await t.drag(find.byType(RefreshIndicator), const Offset(0, 450));
+      await t.pumpAndSettle();
+      expect(desk.refreshes, 1);
+      await t.pump(const Duration(seconds: 4));
+      await t.pumpAndSettle();
+      expect(t.takeException(), isNull);
+    },
+  );
+  testWidgets('empty model search can be cleared without leaving the picker', (
+    t,
+  ) async {
+    L10n.applyLanguage('zh');
+
+    await t.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.data(Brightness.light),
+        home: ExplorePage(store: MemoryResearchStore()),
+      ),
+    );
+    await t.pumpAndSettle();
+    for (final f in [
+      find.byKey(const ValueKey('explore-settings')),
+      find.text('AI 模型'),
+      find.byKey(const ValueKey('catalog')),
+    ]) {
+      await t.tap(f);
+      await t.pumpAndSettle();
+    }
+    await t.enterText(find.byType(TextField), 'zzzzzz-no-such-model');
+    await t.pump(const Duration(milliseconds: 200));
+    await t.pumpAndSettle();
+    expect(find.text('没有匹配结果'), findsOneWidget);
+    await t.tap(find.byIcon(Icons.close).last);
+    await t.pumpAndSettle();
+    expect(find.text('没有匹配结果'), findsNothing);
+  });
+}

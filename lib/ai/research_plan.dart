@@ -1,0 +1,110 @@
+import 'research_agent.dart';
+
+typedef FeedSpec = ({ResearchBranch branch, String address, String purpose});
+
+typedef FeedLibrary = Map<String, FeedSpec>;
+
+class ResearchStock {
+  const ResearchStock(this.id, this.code, this.name, [this.alias = '']);
+  final String id, code, name, alias;
+  Json toJson() => {'id': id, 'code': code, 'name': name, 'alias': alias};
+  factory ResearchStock.fromJson(Json j) =>
+      ResearchStock(j['id'], j['code'], j['name'], j['alias']);
+}
+
+/// Requests use the selected source URL verbatim. Search feeds may contain
+/// a published keyword, never a dynamically appended portfolio or alias.
+class ResearchPlan {
+  static const fed = 'https://www.federalreserve.gov/feeds/press_all.xml';
+  static const intervals = [0, 1, 3, 6, 12, 24];
+  final List<FeedSpec> sources;
+  final String description;
+  final List<ResearchStock> stocks;
+  ResearchPlan withSources(List<FeedSpec> selected) => ResearchPlan(
+    subscriptions: List.unmodifiable(selected),
+    description: description,
+    stocks: stocks,
+    hours: hours,
+    dailyMinute: dailyMinute,
+    alerts: alerts,
+    paused: paused,
+  );
+
+  final int hours;
+  final int? dailyMinute;
+  final bool alerts, paused;
+
+  const ResearchPlan({
+    List<FeedSpec> subscriptions = const [],
+    this.description = '',
+    this.stocks = const [],
+    this.hours = 0,
+    this.dailyMinute,
+    this.alerts = false,
+    this.paused = false,
+  }) : sources = subscriptions;
+
+  static bool accepts(String s) {
+    final uri = Uri.tryParse(s);
+    return s.length <= 512 &&
+        uri != null &&
+        uri.scheme == 'https' &&
+        uri.host.contains('.') &&
+        uri.userInfo.isEmpty &&
+        !uri.hasFragment &&
+        !s.contains(RegExp(r'[\s@\\]')) &&
+        !uri.queryParameters.keys.any(
+          (k) =>
+              !(uri.host == 'www.gov.uk' && k == 'keywords') &&
+              RegExp(
+                'token|secret|password|key|signature',
+                caseSensitive: false,
+              ).hasMatch(k),
+        );
+  }
+
+  bool get valid =>
+      sources.every((f) => accepts(f.address) && f.purpose.length <= 512) &&
+      sources.map((f) => (f.branch, f.address)).toSet().length ==
+          sources.length &&
+      intervals.contains(hours) &&
+      (dailyMinute == null || dailyMinute! >= 0 && dailyMinute! < 1440) &&
+      description.length <= 512 &&
+      stocks.every((s) => s.id.isNotEmpty && s.code.trim().isNotEmpty) &&
+      stocks.map((s) => s.id).toSet().length == stocks.length;
+
+  Json toJson() => {
+    'subscriptions': [
+      for (final f in sources)
+        {'branch': f.branch.name, 'address': f.address, 'purpose': f.purpose},
+    ],
+    'description': description,
+    'stocks': stocks.map((s) => s.toJson()).toList(),
+    'hours': hours,
+    'daily': dailyMinute,
+    'alerts': alerts,
+    'paused': paused,
+  };
+  factory ResearchPlan.fromJson(Json j) {
+    final plan = ResearchPlan(
+      subscriptions: List<FeedSpec>.unmodifiable([
+        for (final f in (j['subscriptions'] as List).cast<Json>())
+          (
+            branch: ResearchBranch.values.byName(f['branch']),
+            address: f['address'] as String,
+            purpose: f['purpose'] as String,
+          ),
+      ]),
+      description: j['description'] ?? '',
+      stocks: List.unmodifiable([
+        for (final item in j['stocks'] ?? []) ResearchStock.fromJson(item),
+      ]),
+      hours: j['hours'],
+      dailyMinute: j['daily'],
+      alerts: j['alerts'],
+      paused: j['paused'],
+    );
+    if (!plan.valid) throw const FormatException('Unknown plan');
+    return plan;
+  }
+}

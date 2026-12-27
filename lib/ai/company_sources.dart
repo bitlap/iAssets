@@ -1,0 +1,186 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
+
+import 'feed_catalog.dart';
+import 'company_search.dart';
+import 'research_agent.dart';
+import 'research_plan.dart';
+import 'research_presets.dart';
+
+enum MatchKind { issuer, topic, search, industry, market }
+
+typedef SourceMatch = ({
+  FeedSpec feed,
+  MatchKind kind,
+  bool inLibrary,
+  List<String> codes,
+});
+
+extension SourceMatchType on SourceMatch {
+  // MatchKind describes why the feed was suggested. The same publisher
+  // can appear in company, industry and market recommendations.
+  String get publisherLabel {
+    if (kind == MatchKind.search) return 'sourceNewsSearch';
+    if (kind == MatchKind.issuer) return 'issuerNews';
+    final uri = Uri.parse(feed.address);
+    if (uri.host == 'www.sec.gov' || uri.host == 'sec.gov') {
+      return 'sourceRegulator';
+    }
+    if (uri.host == 'www.gov.uk') {
+      return uri.path == '/cma-cases.atom'
+          ? 'sourceRegulator'
+          : 'sourceGovernment';
+    }
+    return switch (kind) {
+      MatchKind.industry => 'sourceIndustryMedia',
+      MatchKind.market => 'sourceMarketNews',
+      _ => feed.branch.label,
+    };
+  }
+}
+
+/// Offline mapping. Neither portfolio names nor user-entered aliases are used
+/// as query terms. A search URL is contacted only if the user subscribes.
+class CompanySources {
+  CompanySources._(this._feeds);
+  final Map<String, FeedSpec> _feeds;
+  final _byListing = <String, Json>{};
+  final _resolved = <Json, List<({FeedSpec feed, MatchKind kind})>>{};
+  static CompanySources? _cached;
+  static Future<CompanySources> load() async => _cached ??= await _read();
+
+  static Future<CompanySources> _read() async {
+    final directory = await CatalogFeed.load();
+    final feeds = {
+      for (final item in directory) item.source.purpose: item.source,
+    };
+    final rows = jsonDecode(
+      await rootBundle.loadString('assets/explore/companies.json'),
+    ) as Json;
+    final result = CompanySources._(feeds);
+    for (final entry in rows.entries) {
+      final data = entry.value as Json;
+      final region = entry.key.split(':').first;
+      for (final key in [
+        entry.key,
+        for (final alias in data['aliases'] ?? []) '$region:$alias',
+      ]) {
+        if (result._byListing.containsKey(key)) {
+          throw FormatException('Duplicate listing $key');
+        }
+        result._byListing[key] = data;
+      }
+    }
+    return result;
+  }
+
+  // Materialize URLs only for stocks opened in this session. Share the
+  // resolved choices across aliases of the same company.
+  List<({FeedSpec feed, MatchKind kind})> _resolve(Json data) {
+    final choices = <({FeedSpec feed, MatchKind kind})>[];
+    for (final kind in MatchKind.values) {
+      if (kind == MatchKind.search) {
+        final query = data['query'] as String;
+        final uri = CompanySearch.url(query);
+        choices.add((
+          kind: kind,
+          feed: (
+            branch: ResearchBranch.company,
+            address: uri.toString(),
+            purpose: 'GDELT · $query',
+          ),
+        ));
+        continue;
+      }
+      final refs = data[kind.name];
+      if (refs == null) continue;
+      for (final name in refs is List ? refs : [refs]) {
+        final feed = _feeds[name];
+        if (feed != null) choices.add((feed: feed, kind: kind));
+      }
+    }
+    return choices;
+  }
+
+  static String? listing(ResearchStock stock) {
+    final prefix = stock.id.split('.').first.toUpperCase();
+    var code = stock.code.trim().toUpperCase().replaceAll('_', '.');
+    if (code.isEmpty) return null;
+    final market = switch (prefix) {
+      '105' || '106' || '107' || 'NASDAQ' || 'NYSE' || 'AMEX' => 'US',
+      '116' || 'HK' => 'HK',
+      '1' when code.startsWith('6') => 'CN',
+      '0' when code.startsWith('0') || code.startsWith('3') => 'CN',
+      '176' || 'JPX' => 'JP',
+      '177' || 'KRX' => 'KR',
+      '155' || 'LSE' => 'UK',
+      _ => null,
+    };
+    if (market == null) return null;
+    if (market == 'HK') code = code.padLeft(5, '0');
+    if (market == 'UK' || market == 'US') {
+      code = code.replaceAll('-', '.').replaceFirst(RegExp(r'\.$'), '');
+    }
+    return '$market:$code';
+  }
+
+  List<SourceMatch> suggest(
+    Iterable<ResearchStock> stocks,
+    FeedLibrary library,
+  ) {
+    final existing = {for (final f in library.values) f.address: f};
+    final merged = <String, SourceMatch>{};
+    for (final stock in stocks) {
+      final row = _byListing[listing(stock)];
+      if (row == null) continue;
+      final picks = _resolved.putIfAbsent(row, () => _resolve(row));
+      for (final pick in picks) {
+        final url = pick.feed.address;
+        final item = merged.putIfAbsent(
+          url,
+          () => (
+            feed: existing[url] ?? pick.feed,
+            kind: pick.kind,
+            inLibrary: existing.containsKey(url),
+            codes: <String>[],
+          ),
+        );
+        if (!item.codes.contains(stock.code)) item.codes.add(stock.code);
+      }
+    }
+    // Show one best match per stock before a second source for any one
+    // stock. Keep shared sources once, with all matching tickers.
+    final ordered = [
+      for (final kind in MatchKind.values)
+        ...merged.values.where((item) => item.kind == kind),
+    ];
+    final covered = <String>{};
+    final first = <SourceMatch>[], rest = <SourceMatch>[];
+    for (final match in ordered) {
+      if (covered.containsAll(match.codes)) {
+        rest.add(match);
+      } else {
+        first.add(match);
+        covered.addAll(match.codes);
+      }
+    }
+    return [...first, ...rest];
+  }
+
+  /// Store the selected additions in the same transaction as the agent.
+  /// Preserve the library's stable IDs, including IDs of user-renamed feeds.
+  static FeedLibrary extend(FeedLibrary library, Iterable<FeedSpec> selected) {
+    final next = {...library};
+    final known = library.values.toSet();
+    for (final feed in selected) {
+      if (!known.add(feed)) continue;
+      var id = sourceKey(feed);
+      while (next.containsKey(id)) {
+        id = '+$id';
+      }
+      next[id] = feed;
+    }
+    return next;
+  }
+}

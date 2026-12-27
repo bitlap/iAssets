@@ -461,19 +461,32 @@ class _DashboardState extends State<_Dashboard>
         ? 0.0
         : display - points.first.value;
     String date(DateTime d) => DateFormat.yMd(L10n.intlLocale).format(d);
+    final heading = Row(
+      children: [
+        Flexible(child: Text(t('assetTotalAssets'), style: headingStyle)),
+        if (waiting && display != null) ...[
+          const SizedBox(width: 6),
+          Flexible(child: progress('overview-total-refreshing', compact: true)),
+        ],
+      ],
+    );
     return card(
       [
-        Row(
-          children: [
-            Flexible(child: Text(t('assetTotalAssets'), style: headingStyle)),
-            if (waiting && display != null) ...[
-              const SizedBox(width: 6),
-              Flexible(
-                child: progress('overview-total-refreshing', compact: true),
+        if (AnalysisExploreAction.supported)
+          Row(
+            children: [
+              Expanded(child: heading),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: AnalysisExploreAction(widget.stocks),
+                ),
               ),
             ],
-          ],
-        ),
+          )
+        else
+          heading,
         const SizedBox(height: 4),
         if (!hide && display == null && waiting)
           progress('overview-total-loading')

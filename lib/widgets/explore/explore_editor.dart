@@ -1,0 +1,1102 @@
+part of 'explore_page.dart';
+
+enum _Section {
+  feed('exploreFeed'),
+  create('exploreNew'),
+  agent('exploreAgent'),
+  note('exploreNotes'),
+  model('exploreModel');
+
+  const _Section(this.label);
+  final String label;
+}
+
+class _Editor extends StatefulWidget {
+  const _Editor({
+    required this.original,
+    required this.chooseModel,
+    required this.ready,
+    required this.demo,
+    required this.protocols,
+    this.calls,
+    this.initialModel,
+    this.replacing,
+    required this.section,
+    required this.save,
+    required this.names,
+    required this.library,
+    this.isHeld,
+    this.note,
+  });
+  final bool demo;
+  final FeedProtocols protocols;
+  final bool Function(ModelProfile) ready;
+  final ModelCalls? calls;
+  final ModelProfile? initialModel, replacing;
+  final ResearchAgent original;
+  final Future<ModelProfile?> Function(ModelProfile) chooseModel;
+  final _Section section;
+  final ResearchNote? note;
+  final Set<String> names;
+  final FeedLibrary library;
+  final bool Function(ResearchStock)? isHeld;
+  final Future<void> Function(ResearchAgent?, FeedLibrary?) save;
+  @override
+  State<_Editor> createState() => _EditorState();
+}
+
+class _EditorState extends State<_Editor> {
+  late final agent = widget.original;
+  late final section = widget.section;
+  late final seed = widget.initialModel ?? agent.profile;
+  late ModelProfile selectedModel = section == _Section.create
+      ? const ModelProfile()
+      : agent.profile;
+
+  late String provider = seed.provider;
+  late ModelProtocol protocol = seed.protocol;
+  ResearchAgent? template;
+  late ModelService service = seed.service;
+  late String name = section == _Section.create ? '' : agent.name;
+  late String model = seed.model, endpoint = seed.endpoint;
+  late String note = widget.note?.text ?? '';
+  bool saving = false;
+  late final feeds = {
+    for (final b in ResearchBranch.values)
+      b: [
+        for (final e in widget.library.entries.where(
+          (e) => e.value.branch == b,
+        ))
+          _FeedDraft(e.value.address, e.value.purpose, e.key),
+      ],
+  };
+  FeedLibrary get drafts => {
+    for (final entry in feeds.entries)
+      for (final f in entry.value)
+        if (f.address.text.trim().isNotEmpty)
+          f.id: (
+            branch: entry.key,
+            address: f.address.text.trim(),
+            purpose: f.purpose,
+          ),
+  };
+  late final initial = section == _Section.create
+      ? const ResearchPlan()
+      : agent.plan;
+  late AgentPrompts prompts = section == _Section.create
+      ? const AgentPrompts()
+      : agent.prompts;
+  late String description = initial.description;
+  late final stocks = [...initial.stocks];
+  late final selectedFeeds = {...initial.sources};
+  late final sourceIndex = CompanySources.load().then(
+    (value) => loadedIndex = value,
+  );
+  CompanySources? loadedIndex;
+  bool showAllSuggestions = false;
+  final discovered = <FeedSpec>{};
+
+  Future<void> discover() async {
+    final result = await Navigator.push<Set<FeedSpec>>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => _DiscoverFeeds(stocks, {
+          for (final f in [
+            ...widget.library.values,
+            ...selectedFeeds,
+            ...discovered,
+          ])
+            f.address,
+        }, widget.protocols),
+      ),
+    );
+    if (!mounted || result == null || result.isEmpty) return;
+    setState(() {
+      discovered.addAll(result);
+      selectedFeeds.addAll(result);
+    });
+  }
+
+  void replaceStocks(List<ResearchStock> next) {
+    stocks
+      ..clear()
+      ..addAll(next);
+    showAllSuggestions = false;
+    final index = loadedIndex;
+    if (index == null) return;
+    final keep = index
+        .suggest(stocks, widget.library)
+        .map((m) => m.feed)
+        .toSet();
+    // A saved subscription has its own lifecycle. Drop only uncommitted
+    // additions whose last linked ticker was just removed.
+    selectedFeeds.removeWhere(
+      (f) =>
+          !discovered.contains(f) &&
+          !widget.library.containsValue(f) &&
+          !keep.contains(f),
+    );
+  }
+
+  Widget suggestions() => FutureBuilder<CompanySources>(
+    future: sourceIndex,
+    builder: (context, snapshot) {
+      if (snapshot.hasError) {
+        return Text(L10n.t('exploreFailure'), style: TextStyles.body13Grey);
+      }
+      final index = snapshot.data;
+      if (index == null) return const SizedBox.shrink();
+      final matches = index.suggest(stocks, widget.library);
+      matches.removeWhere((m) => discovered.contains(m.feed));
+      final visible = matches.take(showAllSuggestions ? matches.length : 3);
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _sectionHeading(Icons.rss_feed_rounded, L10n.t('suggestedSources')),
+          for (final match in visible)
+            Semantics(
+              checked: selectedFeeds.contains(match.feed),
+              child: appOptionTile(
+                key: ValueKey('suggest-${match.feed.address}'),
+                contentPadding: EdgeInsets.zero,
+                title: Text(
+                  match.feed.purpose.isEmpty
+                      ? Uri.parse(match.feed.address).host
+                      : match.feed.purpose,
+                  style: TextStyles.bodyMedium,
+                ),
+                subtitle: Text(
+                  [
+                    L10n.t(match.inLibrary ? 'btnAdded' : 'sourceAvailable'),
+                    L10n.t(match.publisherLabel),
+                    match.codes.join(' / '),
+                  ].join(' · '),
+                  style: TextStyles.body13Grey,
+                ),
+                trailing: Icon(
+                  selectedFeeds.contains(match.feed)
+                      ? Icons.check_circle
+                      : Icons.radio_button_unchecked,
+                  color: AppColors.accent,
+                ),
+                onTap: () => setState(() {
+                  if (!selectedFeeds.add(match.feed)) {
+                    selectedFeeds.remove(match.feed);
+                  }
+                }),
+              ),
+            ),
+          if (visible.any((m) => m.kind == MatchKind.search))
+            Text(L10n.t('gdeltHint'), style: TextStyles.body13Grey),
+          if (matches.length > 3)
+            TextButton(
+              key: const ValueKey('more-suggestions'),
+              onPressed: () =>
+                  setState(() => showAllSuggestions = !showAllSuggestions),
+              child: Text(
+                showAllSuggestions
+                    ? L10n.t('profitCollapse')
+                    : "${L10n.t('profitExpand')} (+${matches.length - 3})",
+              ),
+            ),
+        ],
+      );
+    },
+  );
+  late int hours = initial.hours;
+  late int? minute = initial.dailyMinute;
+  late bool alerts = initial.alerts, paused = initial.paused;
+  ResearchPlan get plan => ResearchPlan(
+    subscriptions: List.unmodifiable(selectedFeeds),
+    description: description,
+    stocks: List.unmodifiable(stocks),
+    hours: hours,
+    dailyMinute: minute,
+    alerts: alerts,
+    paused: paused,
+  );
+  @override
+  void dispose() {
+    if (section == _Section.feed) {
+      for (final c in feeds.values.expand((l) => l)) {
+        c.address.dispose();
+      }
+    }
+    super.dispose();
+  }
+
+  ModelProfile get profile => ModelProfile(
+    service: service,
+    model: model,
+    endpoint: endpoint,
+    protocol: protocol,
+    provider: provider,
+  );
+
+  final groupLimits = <ResearchBranch, int>{};
+  bool get _validLibrary {
+    final next = drafts;
+    return next.values.map((f) => f.address).toSet().length == next.length &&
+        ResearchPlan(subscriptions: next.values.toList()).valid &&
+        !mapEquals(next, widget.library);
+  }
+
+  bool get valid => switch (section) {
+    _Section.feed => _validLibrary,
+    _Section.agent || _Section.create =>
+      widget.ready(selectedModel) &&
+          plan.valid &&
+          prompts.valid &&
+          name.isNotEmpty &&
+          !widget.names.contains(name.toLowerCase()) &&
+          (section == _Section.create ||
+              !selectedModel.matches(agent.profile) ||
+              name != agent.name ||
+              !mapEquals(prompts.overrides, agent.prompts.overrides) ||
+              jsonEncode(plan.toJson()) != jsonEncode(agent.plan.toJson())),
+    _Section.note => note.isNotEmpty && note != widget.note?.text,
+    _Section.model =>
+      profile.valid && !(widget.replacing?.matches(profile) ?? false),
+  };
+
+  ResearchAgent? result(bool remove) {
+    switch (section) {
+      case _Section.feed:
+        return agent;
+      case _Section.create:
+        return ResearchAgent(
+          name: name,
+          profile: selectedModel,
+          prompts: prompts,
+          plan: plan,
+          id: DateTime.now().microsecondsSinceEpoch.toString(),
+        );
+      case _Section.agent:
+        return remove
+            ? null
+            : agent.copyWith(
+                name: name,
+                profile: selectedModel,
+                plan: plan,
+                prompts: prompts,
+              );
+      case _Section.model:
+        return agent.copyWith(profile: profile);
+      case _Section.note:
+        return agent.copyWith(
+          notes: [
+            if (!remove)
+              ResearchNote(note, widget.note?.created ?? DateTime.now()),
+            ...agent.notes.where((n) => n != widget.note),
+          ],
+        );
+    }
+  }
+
+  Future<void> submit({bool remove = false}) async {
+    if (saving) return;
+    if (!remove && section == _Section.agent) {
+      final kept = plan.sources.toSet();
+      final removed = initial.sources.where((f) => !kept.contains(f));
+      if (removed.isNotEmpty) {
+        final yes = await ConfirmDeleteDialog.show(
+          context,
+          title: L10n.t('researchSources'),
+          content: L10n.t('unlinkAgentSources'),
+          details: Text(
+            removed
+                .map((f) => f.purpose.isEmpty ? f.address : f.purpose)
+                .join(' · '),
+          ),
+          confirmText: L10n.t('btnSave'),
+        );
+        if (!mounted || !yes) return;
+      }
+    }
+    if (section == _Section.feed) {
+      final next = drafts;
+      final removed = widget.library.entries
+          .where((e) => next[e.key]?.address != e.value.address)
+          .map(
+            (e) => e.value.purpose.isEmpty ? e.value.address : e.value.purpose,
+          );
+      if (removed.isNotEmpty) {
+        final yes = await ConfirmDeleteDialog.show(
+          context,
+          title: L10n.t('exploreFeed'),
+          content: L10n.t('researchGlobal'),
+          details: Text(removed.join(' · ')),
+          confirmText: L10n.t('btnSave'),
+        );
+        if (!mounted || !yes) return;
+      }
+    }
+    if (remove) {
+      final confirmed = await ConfirmDeleteDialog.show(
+        context,
+        title: L10n.t('btnDelete'),
+        content: L10n.t('deleteConfirm').replaceAll(
+          '{name}',
+          section == _Section.note ? L10n.t('exploreNotes') : agent.name,
+        ),
+      );
+      if (!mounted || !confirmed) return;
+    }
+    setState(() => saving = true);
+    try {
+      if (!remove &&
+          (section == _Section.agent || section == _Section.create) &&
+          !widget.demo &&
+          !paused &&
+          (alerts || minute != null) &&
+          (alerts != initial.alerts ||
+              minute != initial.dailyMinute ||
+              initial.paused)) {
+        final allowed = Platform.isAndroid
+            ? await DepositReminders.instance.allowed(request: true)
+            : await exploreChannel.invokeMethod<bool>('permission');
+        if (!mounted) return;
+        if (allowed != true) {
+          setState(() => saving = false);
+          CenterToast.warning(context, L10n.t('reminderAllow'));
+          return;
+        }
+      }
+      await widget.save(
+        result(remove),
+        section == _Section.feed ? drafts : null,
+      );
+      if (mounted) Navigator.pop(context);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => saving = false);
+      CenterToast.error(context, L10n.t('assetSaveFailed'));
+    }
+  }
+
+  Widget field(
+    String label,
+    String value,
+    ValueChanged<String> change, {
+    int limit = 48,
+    bool multi = false,
+  }) => TextFormField(
+    key: ValueKey(label),
+    initialValue: value,
+    maxLength: limit,
+    maxLines: multi ? 6 : 1,
+    minLines: multi ? 3 : 1,
+    autocorrect: false,
+    enableSuggestions: false,
+    decoration: InputDecoration(
+      labelText: label,
+      errorText:
+          label == L10n.t('agentName') &&
+              widget.names.contains(value.toLowerCase())
+          ? L10n.t('btnAdded')
+          : null,
+    ),
+    onChanged: (s) => setState(() => change(s.trim())),
+  );
+
+  Widget toggle(String key, bool value, ValueChanged<bool> update) =>
+      appOptionTile(
+        title: Text(L10n.t(key)),
+        trailing: Switch.adaptive(
+          value: value,
+          onChanged: (v) => setState(() => update(v)),
+        ),
+      );
+
+  Widget _formCard(List<Widget> fields) => DetailPanel(
+    children: [
+      Material(
+        type: MaterialType.transparency,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: AppLayout.sectionGap,
+          children: fields,
+        ),
+      ),
+    ],
+  );
+
+  Future<void> addFromCatalog() async {
+    final result = await Navigator.push<Set<FeedSpec>>(
+      context,
+      MaterialPageRoute(
+        builder: (_) =>
+            _FeedPicker(drafts.values.map((f) => f.address).toSet()),
+      ),
+    );
+    if (!mounted || result == null || result.isEmpty) return;
+    setState(() {
+      for (final source in result) {
+        final group = feeds[source.branch]!;
+        final index = group.indexWhere(
+          (f) => f.address.text.isEmpty && f.purpose.isEmpty,
+        );
+        final draft = _FeedDraft(source.address, source.purpose);
+        if (index < 0) {
+          group.add(draft);
+        } else {
+          final previous = group[index];
+          group[index] = draft;
+          WidgetsBinding.instance.addPostFrameCallback(
+            (_) => previous.address.dispose(),
+          );
+        }
+      }
+    });
+  }
+
+  List<Widget> fields() {
+    switch (section) {
+      case _Section.feed:
+        final urlCounts = <String, int>{};
+        for (final feed in feeds.values.expand((group) => group)) {
+          urlCounts.update(
+            feed.address.text.trim(),
+            (n) => n + 1,
+            ifAbsent: () => 1,
+          );
+        }
+        return [
+          Wrap(
+            alignment: WrapAlignment.spaceEvenly,
+            children: [
+              TextButton.icon(
+                key: const ValueKey('feed-catalog'),
+                icon: const Icon(Icons.search),
+                label: Text(L10n.t('sourceCatalog')),
+                onPressed: addFromCatalog,
+              ),
+              PopupMenuButton<ResearchBranch>(
+                key: const ValueKey('feed-manual'),
+                onSelected: (category) => setState(() {
+                  final items = feeds[category]!;
+                  if (items.every((f) => f.address.text.trim().isNotEmpty)) {
+                    items.insert(0, _FeedDraft('', ''));
+                  }
+                  final draft = items.firstWhere(
+                    (f) => f.address.text.trim().isEmpty,
+                  );
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    final target = draft.anchor.currentContext;
+                    if (target != null) {
+                      Scrollable.ensureVisible(target, alignment: 0.3);
+                    }
+                  });
+                }),
+                itemBuilder: (_) => [
+                  for (final category in ResearchBranch.values)
+                    PopupMenuItem(
+                      value: category,
+                      child: Text(L10n.t(category.label)),
+                    ),
+                ],
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  child: Text(
+                    '＋ ${L10n.t("addNewsSource")}',
+                    style: TextStyles.bodyMedium.copyWith(
+                      color: AppColors.accent,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          Text(L10n.t('researchGlobal'), style: TextStyles.body13Grey),
+          for (final b in ResearchBranch.values)
+            if (feeds[b]!.isNotEmpty) ...[
+              _sectionHeading(Icons.rss_feed_rounded, L10n.t(b.label)),
+              for (final f in feeds[b]!.take(groupLimits[b] ?? 12))
+                KeyedSubtree(
+                  key: f.anchor,
+                  child: ExpansionTile(
+                    tilePadding: EdgeInsets.zero,
+                    childrenPadding: const EdgeInsets.symmetric(
+                      vertical: AppLayout.sectionGap,
+                    ),
+                    expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+                    initiallyExpanded: f.address.text.isEmpty,
+                    title: Text(
+                      f.address.text.isEmpty
+                          ? L10n.t('addNewsSource')
+                          : f.purpose.isEmpty
+                          ? widget.protocols.label
+                          : f.purpose,
+                      style: TextStyles.bodyMedium,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    subtitle: f.address.text.isEmpty
+                        ? null
+                        : Text(
+                            f.address.text,
+                            style: TextStyles.body13Grey,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                    children: [
+                      TextFormField(
+                        key: ValueKey('feed-${b.name}'),
+                        controller: f.address,
+                        style: TextStyles.bodyRegular,
+                        maxLines: 3,
+                        minLines: 1,
+                        textInputAction: TextInputAction.done,
+                        keyboardType: TextInputType.url,
+                        autocorrect: false,
+                        enableSuggestions: false,
+                        decoration: InputDecoration(
+                          hintText: 'https://…',
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 16,
+                          ),
+                          errorMaxLines: 3,
+                          errorText: f.address.text.trim().isEmpty
+                              ? null
+                              : !ResearchPlan.accepts(f.address.text.trim())
+                              ? L10n.t('operationInvalidData')
+                              : (urlCounts[f.address.text.trim()] ?? 0) > 1
+                              ? L10n.t('btnAdded')
+                              : null,
+                          suffixIcon: IconButton(
+                            tooltip: L10n.t('btnDelete'),
+                            icon: const Icon(Icons.remove_circle_outline),
+                            onPressed: () => setState(() {
+                              feeds[b]!.remove(f);
+                              WidgetsBinding.instance.addPostFrameCallback(
+                                (_) => f.address.dispose(),
+                              );
+                            }),
+                          ),
+                        ),
+                        onChanged: (_) => setState(() {}),
+                      ),
+                      if (f.address.text.isNotEmpty) ...[
+                        _gap,
+                        Text(
+                          L10n.t('activityNote'),
+                          style: TextStyles.body13Grey,
+                        ),
+                        _gap,
+                        TextFormField(
+                          initialValue: f.purpose,
+                          maxLength: 48,
+                          style: TextStyles.bodyRegular,
+                          decoration: const InputDecoration(
+                            contentPadding: EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 16,
+                            ),
+                          ),
+                          onChanged: (s) =>
+                              setState(() => f.purpose = s.trim()),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              if (feeds[b]!.length > (groupLimits[b] ?? 12))
+                TextButton(
+                  onPressed: () => setState(
+                    () => groupLimits[b] = (groupLimits[b] ?? 12) + 24,
+                  ),
+                  child: Text(
+                    '${L10n.t("profitExpand")} (+${feeds[b]!.length - (groupLimits[b] ?? 12)})',
+                  ),
+                ),
+            ],
+        ];
+      case _Section.create:
+      case _Section.agent:
+        return [
+          DetailPanel.list(
+            child: AppTapSurface(
+              key: const ValueKey('choose-model'),
+              minimumSize: const Size(44, AppOptionSpacing.height),
+              onTap: () async {
+                final next = await widget.chooseModel(selectedModel);
+                if (mounted && next != null) {
+                  setState(() => selectedModel = next);
+                }
+              },
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  vertical: AppOptionSpacing.vertical,
+                ),
+                child: Row(
+                  spacing: AppLayout.sectionGap,
+                  children: [
+                    Icon(Icons.hub_outlined, size: 18, color: AppColors.accent),
+                    Expanded(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            L10n.t('useModel'),
+                            style: TextStyles.sectionTitle,
+                          ),
+                          Text(
+                            widget.ready(selectedModel)
+                                ? '${selectedModel.vendorLabel} · ${selectedModel.model}'
+                                : L10n.t('selectTestedModel'),
+                            style: TextStyles.body13Grey,
+                          ),
+                        ],
+                      ),
+                    ),
+                    Icon(
+                      Icons.chevron_right,
+                      size: 20,
+                      color: AppColors.textSecondary,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          _formCard([
+            if (section == _Section.create)
+              _sectionHeading(
+                Icons.dashboard_outlined,
+                L10n.t('researchTemplate'),
+              ),
+            if (section == _Section.create)
+              Wrap(
+                spacing: AppLayout.sectionGap,
+                children: [
+                  for (final preset in researchPresets(L10n.t))
+                    appChoiceChip(
+                      label: Text(preset.name, overflow: TextOverflow.ellipsis),
+                      selected: template?.id == preset.id,
+                      onSelected: (selected) => setState(() {
+                        template = selected
+                            ? resolveTemplate(preset, widget.library)
+                            : null;
+                        final next = template?.plan ?? const ResearchPlan();
+                        prompts = template?.prompts ?? const AgentPrompts();
+                        description = next.description;
+                        replaceStocks(next.stocks);
+                        selectedFeeds
+                          ..clear()
+                          ..addAll(next.sources);
+                        name = template?.name ?? '';
+                        if (widget.names.contains(name.toLowerCase())) {
+                          var i = 2;
+                          while (widget.names.contains(
+                            '$name $i'.toLowerCase(),
+                          )) {
+                            i++;
+                          }
+                          name = '$name $i';
+                        }
+                      }),
+                    ),
+                ],
+              ),
+            KeyedSubtree(
+              key: ValueKey(template?.id),
+              child: field(L10n.t('agentName'), name, (s) => name = s),
+            ),
+            KeyedSubtree(
+              key: ValueKey('desc-${template?.id}'),
+              child: field(
+                L10n.t('researchDescription'),
+                description,
+                (v) => description = v,
+                limit: 512,
+                multi: true,
+              ),
+            ),
+          ]),
+          _formCard([
+            _sectionHeading(Icons.show_chart_rounded, L10n.t('researchStocks')),
+            Text(L10n.t('researchStockHint'), style: TextStyles.body13Grey),
+            for (final stock in stocks)
+              _StockLine(
+                stock,
+                widget.isHeld,
+                IconButton(
+                  tooltip: L10n.t('btnDelete'),
+                  onPressed: () =>
+                      setState(() => replaceStocks([...stocks]..remove(stock))),
+                  icon: const Icon(Icons.remove_circle_outline),
+                ),
+              ),
+            TextButton.icon(
+              icon: const Icon(Icons.search),
+              label: Text(L10n.t('addStockBySearch')),
+              onPressed: () async {
+                final result = await Navigator.push<List<ResearchStock>>(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => _ResearchPicker(stocks, widget.isHeld),
+                  ),
+                );
+                if (mounted && result != null) {
+                  setState(() {
+                    replaceStocks(result);
+                  });
+                }
+              },
+            ),
+            if (stocks.isNotEmpty) suggestions(),
+            for (final f in discovered)
+              appOptionTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(f.purpose, style: TextStyles.bodyMedium),
+                subtitle: Text(f.address, style: TextStyles.body13Grey),
+                trailing: Icon(
+                  selectedFeeds.contains(f)
+                      ? Icons.check_circle
+                      : Icons.radio_button_unchecked,
+                  color: AppColors.accent,
+                ),
+                onTap: () => setState(() {
+                  if (!selectedFeeds.add(f)) selectedFeeds.remove(f);
+                }),
+              ),
+            if (stocks.isNotEmpty)
+              TextButton.icon(
+                key: const ValueKey('discover-feeds'),
+                icon: const Icon(Icons.travel_explore),
+                label: Text(L10n.t('discoverFeeds')),
+                onPressed: discover,
+              ),
+          ]),
+          _formCard([
+            _PromptFields(
+              key: ValueKey('prompts-${template?.id}'),
+              prompts: prompts,
+              onChanged: (value) => setState(() => prompts = value),
+            ),
+          ]),
+          _formCard([
+            ExpansionTile(
+              key: const ValueKey('agent-sources'),
+              tilePadding: EdgeInsets.zero,
+              shape: const Border(),
+              collapsedShape: const Border(),
+              title: _sectionHeading(
+                Icons.rss_feed_rounded,
+                L10n.t('researchSources'),
+              ),
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: AppLayout.sectionGap,
+                  children: [
+                    if (widget.library.isEmpty)
+                      Text(
+                        [
+                          L10n.t('exploreFeed'),
+                          L10n.t('addNewsSource'),
+                        ].join(' → '),
+                        style: TextStyles.body13Grey,
+                      ),
+                    for (final b in ResearchBranch.values)
+                      if (widget.library.values.any((f) => f.branch == b)) ...[
+                        Text(L10n.t(b.label), style: TextStyles.body13Grey),
+                        Wrap(
+                          spacing: AppLayout.sectionGap,
+                          runSpacing: AppLayout.listItemGap,
+                          children: [
+                            for (final f in widget.library.values.where(
+                              (f) => f.branch == b,
+                            ))
+                              Tooltip(
+                                message: f.address,
+                                child: appChoiceChip(
+                                  key: ValueKey(f.address + b.name),
+                                  label: Text(
+                                    f.purpose.isEmpty ? f.address : f.purpose,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                  selected: selectedFeeds.contains(f),
+                                  onSelected: (on) => setState(() {
+                                    if (on) {
+                                      selectedFeeds.add(f);
+                                    } else {
+                                      selectedFeeds.remove(f);
+                                    }
+                                  }),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ],
+                  ],
+                ),
+              ],
+            ),
+          ]),
+          _formCard([
+            ExpansionTile(
+              key: const ValueKey('refresh-reminders'),
+              expandedCrossAxisAlignment: CrossAxisAlignment.start,
+              title: _sectionHeading(
+                Icons.notifications_none_rounded,
+                L10n.t('researchOptions'),
+              ),
+              shape: const Border(),
+              collapsedShape: const Border(),
+              tilePadding: EdgeInsets.zero,
+              children: [
+                Text(L10n.t('cryptoRefresh'), style: TextStyles.bodyMedium),
+                Wrap(
+                  spacing: AppLayout.sectionGap,
+                  children: [
+                    for (final h in ResearchPlan.intervals)
+                      appChoiceChip(
+                        label: Text(h == 0 ? L10n.t('sortByManual') : '$h h'),
+                        selected: h == hours,
+                        onSelected: (_) => setState(() => hours = h),
+                      ),
+                  ],
+                ),
+                toggle('explorePause', paused, (v) => paused = v),
+                toggle('exploreUpdate', alerts, (v) => alerts = v),
+                toggle(
+                  'exploreDaily',
+                  minute != null,
+                  (v) => minute = v ? 480 : null,
+                ),
+                if (minute != null)
+                  appOptionTile(
+                    title: Text(L10n.t('reminderTime')),
+                    trailing: Text(AppDateTime.timeOfDay(minute!)),
+                    onTap: () async {
+                      final time = await showTimePicker(
+                        context: context,
+                        initialTime: TimeOfDay(
+                          hour: minute! ~/ 60,
+                          minute: minute! % 60,
+                        ),
+                      );
+                      if (mounted && time != null) {
+                        setState(() => minute = time.hour * 60 + time.minute);
+                      }
+                    },
+                  ),
+              ],
+            ),
+            Text(
+              widget.demo
+                  ? L10n.t('demoHint')
+                  : L10n.t(
+                      'exploreAuto',
+                    ).replaceAll('iOS', Platform.isAndroid ? 'Android' : 'iOS'),
+              style: TextStyles.body13Grey,
+            ),
+          ]),
+        ];
+      case _Section.note:
+        return [
+          field(
+            L10n.t('exploreNotes'),
+            note,
+            (s) => note = s,
+            limit: 1200,
+            multi: true,
+          ),
+        ];
+      case _Section.model:
+        return [
+          _sectionHeading(
+            Icons.hub_outlined,
+            provider.isEmpty ? _service(service) : provider,
+          ),
+          if (model.isNotEmpty &&
+              (service != ModelService.custom || provider.isNotEmpty))
+            Text(model, style: TextStyles.bodyMedium),
+          if (widget.replacing == null &&
+              service == ModelService.custom &&
+              (seed.endpoint.isEmpty || seed.provider.isEmpty)) ...[
+            if (seed.provider.isEmpty)
+              field('Model ID', model, (s) => model = s, limit: 160),
+            Wrap(
+              spacing: AppLayout.sectionGap,
+              children: [
+                for (final value in ModelProtocol.values)
+                  appChoiceChip(
+                    label: Text(value.label),
+                    selected: protocol == value,
+                    onSelected: (_) => setState(() => protocol = value),
+                  ),
+              ],
+            ),
+            field('HTTPS', endpoint, (s) => endpoint = s, limit: 320),
+          ],
+          if (!profile.valid && model.isNotEmpty && endpoint.isNotEmpty)
+            Text(L10n.t('operationInvalidData'), style: TextStyles.body13Grey),
+        ];
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => PopScope(
+    canPop: !saving,
+    child: _frame(
+      context,
+      L10n.t(section.label),
+      AbsorbPointer(
+        absorbing: saving,
+        child: ListView(
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          padding: _pagePadding,
+          children: [
+            if (section == _Section.create || section == _Section.agent)
+              Column(spacing: AppLayout.sectionGap, children: fields())
+            else
+              _formCard(fields()),
+            _gap,
+            if (section == _Section.model && profile.remote) ...[
+              if (widget.calls == null)
+                Text(L10n.t('demoHint'), style: TextStyles.body13Grey)
+              else if (profile.valid)
+                _ModelKey(
+                  profile,
+                  ModelCalls(
+                    widget.calls!.db,
+                    ResearchCredential.forModel(profile).budget,
+                  ),
+                  key: ValueKey(jsonEncode(profile.toJson())),
+                  onCommit: () => submit(),
+                ),
+            ] else
+              AppActionButton(
+                text: L10n.t('btnSave'),
+                loading: saving,
+                autoLoading: false,
+                onTap: valid ? () => submit() : null,
+              ),
+            if (section == _Section.agent ||
+                (section == _Section.note && widget.note != null)) ...[
+              _gap,
+              TextButton(
+                onPressed: () => submit(remove: true),
+                child: Text(
+                  L10n.t('btnDelete'),
+                  style: TextStyles.bodyMedium.copyWith(
+                    color: AppColors.destructiveButton,
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+class _FeedDraft {
+  final anchor = GlobalKey();
+  static int _counter = 0;
+  final String id;
+  _FeedDraft(String url, this.purpose, [String? key])
+    : id =
+          key ??
+          'custom-${DateTime.now().microsecondsSinceEpoch}-${_counter++}',
+      address = TextEditingController(text: url);
+  final TextEditingController address;
+  String purpose;
+}
+
+class _PromptFields extends StatefulWidget {
+  const _PromptFields({
+    super.key,
+    required this.prompts,
+    required this.onChanged,
+  });
+  final AgentPrompts prompts;
+  final ValueChanged<AgentPrompts> onChanged;
+  @override
+  State<_PromptFields> createState() => _PromptFieldsState();
+}
+
+class _PromptFieldsState extends State<_PromptFields> {
+  late final fields = {
+    for (final kind in PromptKind.values)
+      kind: TextEditingController(text: widget.prompts[kind]),
+  };
+  @override
+  void dispose() {
+    for (final controller in fields.values) {
+      controller.dispose();
+    }
+    super.dispose();
+  }
+
+  void restore([PromptKind? only]) {
+    FocusScope.of(context).unfocus();
+    var next = widget.prompts;
+    for (final kind in PromptKind.values) {
+      if (only != null && kind != only) continue;
+      final text = next.preset(kind);
+      fields[kind]!.text = text;
+      next = next.change(kind, text);
+    }
+    widget.onChanged(next);
+  }
+
+  @override
+  Widget build(BuildContext context) => ExpansionTile(
+    key: const ValueKey('agent-prompts'),
+    tilePadding: EdgeInsets.zero,
+    shape: const Border(),
+    collapsedShape: const Border(),
+    title: _sectionHeading(Icons.tune_rounded, L10n.t('agentPrompts')),
+    children: [
+      Text(L10n.t('promptNotice'), style: TextStyles.body13Grey),
+      for (final kind in PromptKind.values) ...[
+        Row(
+          children: [
+            Expanded(
+              child: Text(L10n.t(kind.label), style: TextStyles.bodyMedium),
+            ),
+            IconButton(
+              key: ValueKey('reset-${kind.name}'),
+              tooltip: L10n.t('promptReset'),
+              onPressed: widget.prompts.overrides.containsKey(kind)
+                  ? () => restore(kind)
+                  : null,
+              icon: const Icon(Icons.restore_rounded, size: 20),
+            ),
+          ],
+        ),
+        TextField(
+          key: ValueKey('prompt-${kind.name}'),
+          controller: fields[kind],
+          autocorrect: false,
+          enableSuggestions: false,
+          minLines: 2,
+          maxLines: 6,
+          maxLength: 1200,
+          style: TextStyles.bodyRegular,
+          decoration: InputDecoration(
+            border: const OutlineInputBorder(),
+            hintText: widget.prompts.preset(kind),
+            errorText: fields[kind]!.text.trim().isEmpty
+                ? L10n.t('promptReset')
+                : null,
+          ),
+          onChanged: (value) =>
+              widget.onChanged(widget.prompts.change(kind, value)),
+        ),
+      ],
+      TextButton.icon(
+        key: const ValueKey('reset-prompts'),
+        icon: const Icon(Icons.restore_rounded),
+        onPressed: widget.prompts.overrides.isEmpty ? null : () => restore(),
+        label: Text(L10n.t('promptReset')),
+      ),
+    ],
+  );
+}

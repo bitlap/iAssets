@@ -1,0 +1,63 @@
+import 'package:flutter/foundation.dart'
+    show defaultTargetPlatform, TargetPlatform;
+import 'package:material_ui/material_ui.dart';
+
+import '../../ai/research_store.dart';
+import '../../l10n/l10n.dart';
+import '../../models/stock_model.dart';
+import '../common/app_colors.dart';
+import '../common/app_tap_surface.dart';
+import '../common/app_ui.dart';
+import '../common/demo_scope.dart';
+import 'explore_page.dart';
+
+class AnalysisExploreAction extends StatelessWidget {
+  const AnalysisExploreAction(this.stocks, {super.key});
+  static bool get supported =>
+      defaultTargetPlatform == TargetPlatform.iOS ||
+      defaultTargetPlatform == TargetPlatform.android;
+  final List<StockModel> stocks;
+  @override
+  Widget build(BuildContext context) => !supported
+      ? const SizedBox.shrink()
+      : AppTapSurface(
+          key: const ValueKey('analysis-explore'),
+          minimumSize: const Size(44, 24),
+          onTap: () => openExplore(context),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.auto_awesome, size: 16, color: AppColors.accent),
+              const SizedBox(width: 5),
+              Flexible(
+                child: Text(
+                  L10n.t('exploreTitle'),
+                  style: TextStyles.body13Bold.copyWith(
+                    height: 1.1,
+                    color: AppColors.accent,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+  void openExplore(BuildContext context) {
+    if (!supported) return;
+    final store = DemoScope.read(context) != null
+        ? MemoryResearchStore()
+        : const SqliteResearchStore();
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ExplorePage(
+          store: store,
+          isHeld: (s) => stocks.any(
+            (h) =>
+                !h.isCustom &&
+                h.shares > 0 &&
+                (h.secid == s.id || (h.secid.isEmpty && h.symbol == s.code)),
+          ),
+        ),
+      ),
+    );
+  }
+}

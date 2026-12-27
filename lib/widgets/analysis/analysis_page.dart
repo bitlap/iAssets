@@ -1,3 +1,4 @@
+import '../explore/analysis_explore_action.dart';
 import '../common/ordered_notes.dart';
 import 'analysis_amount.dart';
 import '../common/app_button_style.dart';
@@ -176,6 +177,11 @@ class AnalysisPage extends StatefulWidget {
 
 class AnalysisPageState extends State<AnalysisPage>
     with AutomaticKeepAliveClientMixin {
+  void openExplore() {
+    showOverview();
+    AnalysisExploreAction(widget.stocks).openExplore(context);
+  }
+
   late final DividendAnnouncementService _service =
       widget.service ?? DividendAnnouncementService();
   final Map<String, DividendAnnouncementResult> _results = {};

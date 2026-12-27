@@ -1,0 +1,224 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:sqlite3/sqlite3.dart' show Database;
+
+import 'research_database.dart';
+import 'research_credential.dart';
+import 'feed_source.dart';
+
+import 'research_agent.dart';
+import 'research_plan.dart';
+import 'research_presets.dart';
+
+abstract interface class ResearchStore {
+  Future<List<ModelProfile>> loadModels();
+  Future<bool> isModelReady(ModelProfile model);
+  Future<FeedLibrary> loadLibrary(List<ResearchAgent> agents);
+  Future<List<ResearchAgent>> load({List<ResearchAgent> presets = const []});
+  Future<void> save(
+    List<ResearchAgent> agents, {
+    FeedLibrary? library,
+    List<ModelProfile>? models,
+  });
+}
+
+class SqliteResearchStore implements ResearchStore {
+  const SqliteResearchStore({this.directory});
+  final Directory? directory;
+  Future<bool> initialized() => _db.run(
+    (d) =>
+        d.select("SELECT 1 FROM settings WHERE key='initialized'").isNotEmpty,
+  );
+  ResearchDatabase get _db => ResearchDatabase(directory);
+
+  @override
+  Future<bool> isModelReady(ModelProfile model) async =>
+      model.remote && await ResearchCredential.forModel(model).ready(_db);
+
+  @override
+  Future<List<ModelProfile>> loadModels() => _db.run((db) {
+    return [
+      for (final r in db.select(
+        'SELECT profile FROM model_library ORDER BY rowid',
+      ))
+        ModelProfile.fromJson(jsonDecode(r['profile'])),
+    ];
+  });
+
+  static void _writeModels(Database db, List<ModelProfile> models) {
+    db.execute('DELETE FROM model_library');
+    for (final m in models) {
+      if (!m.valid || m.service == ModelService.rules) {
+        throw const FormatException('Invalid model');
+      }
+      db.execute('INSERT INTO model_library VALUES(?)', [
+        jsonEncode(m.toJson()),
+      ]);
+    }
+  }
+
+  @override
+  Future<FeedLibrary> loadLibrary(List<ResearchAgent> agents) => _db.run((db) {
+    if (db.select("SELECT 1 FROM settings WHERE key='library'").isEmpty) {
+      return initialLibrary(agents);
+    }
+    return <String, FeedSpec>{
+      for (final r in db.select('SELECT * FROM feed_library ORDER BY rowid'))
+        r['id'] as String: (
+          branch: ResearchBranch.values.byName(r['branch']),
+          address: r['address'] as String,
+          purpose: r['purpose'] as String,
+        ),
+    };
+  });
+
+  @override
+  Future<List<ResearchAgent>> load({
+    List<ResearchAgent> presets = const [],
+  }) => _db.run((db) {
+    if (db.select('SELECT 1 FROM settings WHERE key=?', [
+      'initialized',
+    ]).isEmpty) {
+      return [...presets];
+    }
+    return [
+      for (final r in db.select('SELECT * FROM researchers ORDER BY ordinal'))
+        _restore(
+          jsonDecode(r['preferences']),
+          db.select(
+            'SELECT branch,address,purpose FROM feeds WHERE agent=? ORDER BY ordinal',
+            [r['agent']],
+          ),
+          db.select(
+            'SELECT content,created FROM notes WHERE agent=? ORDER BY ordinal',
+            [r['agent']],
+          ),
+        ),
+    ];
+  });
+
+  static ResearchAgent _restore(
+    Json data,
+    Iterable<Map<String, dynamic>> feeds,
+    Iterable<Map<String, dynamic>> notes,
+  ) {
+    data['plan']['subscriptions'] = [
+      for (final f in feeds) Map<String, dynamic>.of(f),
+    ];
+    data['notes'] = [
+      for (final n in notes) {'text': n['content'], 'created': n['created']},
+    ];
+    return ResearchAgent.fromJson(data);
+  }
+
+  @override
+  Future<void> save(
+    List<ResearchAgent> agents, {
+    FeedLibrary? library,
+    List<ModelProfile>? models,
+  }) => _db.run((db) {
+    if (models != null) _writeModels(db, models);
+    if (library != null) {
+      validateLibrary(agents, library);
+      db.execute('DELETE FROM feed_library');
+      for (final e in library.entries) {
+        final f = e.value;
+        db.execute('INSERT INTO feed_library VALUES(?,?,?,?)', [
+          e.key,
+          f.branch.name,
+          f.address,
+          f.purpose,
+        ]);
+      }
+      db.execute("INSERT OR IGNORE INTO settings VALUES('library')");
+    }
+    final ids = agents.map((a) => a.id).toSet();
+    if (ids.length != agents.length) {
+      throw const FormatException('Duplicate researcher');
+    }
+    for (final r in db.select('SELECT agent FROM researchers')) {
+      if (!ids.contains(r['agent'])) {
+        ResearchDatabase.remove(db, r['agent']);
+      }
+    }
+    for (final (i, a) in agents.indexed) {
+      final data = a.toJson()..remove('notes');
+      data['plan'].remove('subscriptions');
+      final payload = jsonEncode(data);
+      db.execute(
+        'INSERT INTO researchers VALUES(?,?,?) ON CONFLICT(agent) DO UPDATE SET ordinal=excluded.ordinal, preferences=excluded.preferences WHERE ordinal<>excluded.ordinal OR preferences<>excluded.preferences',
+        [a.id, i, payload],
+      );
+      final origins = {
+        for (final f in a.plan.sources) FeedSource(f.address, f.branch).id,
+      };
+      for (final r in db.select(
+        'SELECT origin FROM checkpoints WHERE agent=?',
+        [a.id],
+      )) {
+        if (!origins.contains(r['origin'])) {
+          ResearchDatabase.forgetSource(db, a.id, r['origin']);
+        }
+      }
+      db.execute('DELETE FROM feeds WHERE agent=?', [a.id]);
+      db.execute('DELETE FROM notes WHERE agent=?', [a.id]);
+      for (final (n, f) in a.plan.sources.indexed) {
+        db.execute('INSERT INTO feeds VALUES(?,?,?,?,?)', [
+          a.id,
+          n,
+          f.branch.name,
+          f.address,
+          f.purpose,
+        ]);
+      }
+      for (final (n, note) in a.notes.indexed) {
+        db.execute(
+          'INSERT INTO notes(agent,ordinal,content,created) VALUES(?,?,?,?)',
+          [a.id, n, note.text, note.created.toUtc().toIso8601String()],
+        );
+      }
+    }
+    db.execute('INSERT OR IGNORE INTO settings VALUES(?)', ['initialized']);
+  });
+}
+
+/// Demo navigation must never load or modify the real research store.
+class MemoryResearchStore implements ResearchStore {
+  List<ResearchAgent>? _agents;
+  FeedLibrary? _library;
+  List<ModelProfile> _models = const [];
+  @override
+  Future<bool> isModelReady(ModelProfile model) async => false;
+
+  @override
+  Future<List<ModelProfile>> loadModels() async => _models;
+  @override
+  Future<FeedLibrary> loadLibrary(List<ResearchAgent> agents) async =>
+      _library ?? initialLibrary(agents);
+  @override
+  Future<List<ResearchAgent>> load({
+    List<ResearchAgent> presets = const [],
+  }) async => _agents ?? presets;
+  @override
+  Future<void> save(
+    List<ResearchAgent> agents, {
+    FeedLibrary? library,
+    List<ModelProfile>? models,
+  }) async {
+    if (library != null) {
+      validateLibrary(agents, library);
+      _library = Map.unmodifiable(library);
+    }
+    if (models != null) _models = List.unmodifiable(models);
+    _agents = List.unmodifiable(agents);
+  }
+}
+
+void validateLibrary(List<ResearchAgent> agents, FeedLibrary library) {
+  final feeds = library.values.toSet();
+  if (!ResearchPlan(subscriptions: library.values.toList()).valid ||
+      agents.any((a) => !feeds.containsAll(a.plan.sources))) {
+    throw const FormatException('Invalid source library or unbound feed');
+  }
+}

@@ -24,6 +24,7 @@
 | [公司行动：拆股、合股与派息](corporate-actions.md) | 横滑提醒、共用详情、确认换算、来源合并与回退、缓存及收益快照保护。 |
 | [持仓校正](stock-position-adjustments.md) | 最终股数、成本校正、快照、收益口径及本地验证范围。 |
 | [股票财务口径](financial-terms.md) | 金额、盈亏与股息指标的统一定义。 |
+| [AI 探索](ai-explore/README.md) | iOS 与 Android 测试版的智能体、资讯源目录、模型配置、报告、长期记忆与海外审核。 |
 | [收益日历与分析](dividend-analysis.md) | 股息与定期利息、实际到账登记、公开公告来源及统计口径。 |
 | [交易表单与资产变更记录](trade-forms-asset-activity.md) | 开仓、加减仓、派息股数、资产变更快照及深浅主题。 |
 | [平板弹窗](button-styles-and-motion.md#平板弹窗) | iPad 和 Android 平板的资产分布、定期表单和今日涨跌截图。 |

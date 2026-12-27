@@ -1,0 +1,597 @@
+import 'dart:io';
+
+import 'package:assets/ai/research_agent.dart';
+import 'package:assets/ai/research_plan.dart';
+import 'package:assets/ai/research_runtime.dart';
+import 'package:assets/ai/research_presets.dart';
+import 'package:assets/ai/research_store.dart';
+import 'package:assets/l10n/l10n.dart';
+import 'package:assets/services/privacy_service.dart';
+import 'package:assets/widgets/explore/analysis_explore_action.dart';
+import 'package:assets/widgets/common/app_theme.dart';
+import 'package:assets/widgets/explore/explore_page.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'package:assets/widgets/common/demo_scope.dart';
+import 'package:assets/services/demo/demo_portfolio.dart';
+
+class _TestedStore extends MemoryResearchStore {
+  @override
+  Future<bool> isModelReady(ModelProfile model) async =>
+      model.model == 'gpt-test';
+}
+
+class _Source implements ResearchSource {
+  @override
+  String get id => 'demo';
+  @override
+  Future<SourcePage> fetch(SourceQuery query) async {
+    final first = query.cursor == null;
+    return (
+      events: [
+        (
+          id: 'news',
+          version: first ? 1 : 2,
+          branch: ResearchBranch.company,
+          publishedAt: DateTime.utc(2026),
+          source: Uri.parse('https://example.org/news'),
+          fact: first ? 'Initial' : 'Correction',
+        ),
+      ],
+      nextCursor: first ? 'next' : null,
+    );
+  }
+}
+
+class _Provider implements ResearchProvider {
+  int calls = 0;
+  @override
+  ModelService get service => ModelService.custom;
+  @override
+  Future<bool> available(ModelProfile profile) async => true;
+  @override
+  Future<List<ResearchClaim>> summarize(
+    ModelProfile profile,
+    List<PublicEvidence> evidence,
+  ) async {
+    calls++;
+    return [
+      (
+        text: evidence.single.fact,
+        evidenceIds: {calls == 1 ? 'news' : 'invented'},
+      ),
+    ];
+  }
+}
+
+void main() {
+  setUpAll(() => initializeDateFormatting());
+  tearDown(() {
+    PrivacyService.instance.hideAmounts.value = false;
+    L10n.applyLanguage('zh');
+  });
+  final base = ResearchAgent(id: 'one', name: 'First');
+  const runtime = ResearchRuntime();
+
+  test('researcher has no portfolio scope', () {
+    expect(base.toJson().containsKey('scopes'), isFalse);
+  });
+
+  test('presets are manual, independent and seeded once', () async {
+    L10n.applyLanguage('zh');
+    final presets = researchPresets(L10n.t);
+    expect(presets.map((p) => p.name), ['美股宏观', '公司分析', 'AI 半导体']);
+    for (final p in presets) {
+      expect(p.plan.hours, 0);
+      expect(p.plan.dailyMinute, isNull);
+      expect(p.plan.alerts, isFalse);
+      expect(p.plan.sources, isNotEmpty);
+      expect(p.toJson(), isNot(contains('branches')));
+    }
+    final dir = await Directory.systemTemp.createTemp('preset-');
+    addTearDown(() => dir.delete(recursive: true));
+    final store = SqliteResearchStore(directory: dir);
+    expect(
+      (await store.load(presets: presets)).map((a) => a.toJson()),
+      presets.map((a) => a.toJson()),
+    );
+    final custom = base.copyWith(name: '公司分析');
+    await store.save([custom]);
+    expect((await store.load(presets: presets)).single.id, custom.id);
+    await store.save([]);
+    expect(await store.load(presets: presets), isEmpty);
+  });
+
+  test('source corrections supersede earlier branches before matching', () {
+    PublicEvidence item(int v, ResearchBranch b) => (
+      id: 'A',
+      version: v,
+      branch: b,
+      publishedAt: DateTime.utc(2026, 1, v),
+      source: Uri.parse('https://example.com/a'),
+      fact: 'v$v',
+    );
+    final old = item(1, ResearchBranch.company);
+    final newer = item(2, ResearchBranch.industry);
+    expect(runtime.select([newer, old, newer]), [newer]);
+    expect(runtime.select([old, newer]), [newer]);
+  });
+
+  test(
+    'invalid endpoints and credentials are not accepted as configuration',
+    () {
+      for (final url in [
+        'http://example.org',
+        'https://secret@example.org',
+        'https://example.org/?token=x',
+        'https://example.org/#secret',
+      ]) {
+        expect(
+          ModelProfile(
+            service: ModelService.custom,
+            model: 'a',
+            endpoint: url,
+          ).valid,
+          isFalse,
+        );
+      }
+      expect(
+        const ModelProfile(
+          service: ModelService.openAI,
+          model: 'sk-test',
+        ).valid,
+        isFalse,
+      );
+    },
+  );
+
+  test('SQLite configuration and notes round trip', () async {
+    final dir = await Directory.systemTemp.createTemp('research-');
+    addTearDown(() => dir.delete(recursive: true));
+    final store = SqliteResearchStore(directory: dir);
+    final agent = base.copyWith(
+      profile: const ModelProfile(
+        service: ModelService.custom,
+        model: 'test/1',
+        endpoint: 'https://example.org/v1',
+      ),
+      notes: [ResearchNote('note', DateTime.utc(2026))],
+    );
+    await store.save([agent]);
+    final saved = (await store.load()).single;
+    expect(saved.toJson(), agent.toJson());
+    expect(runtime.notes(saved).single.text, 'note');
+    expect(saved.notes.single.toJson(), isNot(contains('branch')));
+    await store.save([base]);
+    expect(await File('${dir.path}/explore/research.sqlite').exists(), isTrue);
+  });
+
+  test('public adapter pipeline authorizes each packet and rejects invented citations', () async {
+    final provider = _Provider();
+    final runtime = PublicResearch(sources: [_Source()], providers: [provider]);
+    const profile = ModelProfile(
+      service: ModelService.custom,
+      model: 'model',
+      endpoint: 'https://example.org',
+    );
+    final agent = base.copyWith(
+      profile: profile,
+      notes: [ResearchNote('private', DateTime.now())],
+    );
+    final first = await runtime.fetch(sourceId: 'demo', topicId: 'catalog');
+    final next = await runtime.fetch(
+      sourceId: 'demo',
+      topicId: 'catalog',
+      cursor: first.nextCursor,
+      previous: first.events,
+    );
+    expect(next.events.single.version, 2);
+    expect(next.nextCursor, isNull);
+    Future<List<ResearchClaim>> run(bool allow) => runtime.summarize(
+      profile: agent.profile,
+      events: next.events,
+      authorize: (p, events) async {
+        expect(events.single.fact, 'Correction');
+        expect(() => events.clear(), throwsUnsupportedError);
+        return allow;
+      },
+    );
+    expect(await run(false), isEmpty);
+    expect(provider.calls, 0);
+    expect((await run(true)).single.text, 'Correction');
+    expect(await run(false), isEmpty);
+    expect(provider.calls, 1);
+    expect(await run(true), isEmpty);
+  });
+
+  testWidgets(
+    'analysis action opens research with local holding markers and returns',
+    (tester) async {
+      final portfolio = DemoPortfolio(DateTime(2026, 1, 1));
+      final stock = (await portfolio.loadStockSnapshot()).stocks.first.copyWith(
+        shares: 5,
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          home: DemoScope(
+            portfolio: portfolio,
+            child: Scaffold(
+              body: Align(
+                alignment: Alignment.topRight,
+                child: AnalysisExploreAction([
+                  stock,
+                  stock,
+                  stock.copyWith(symbol: 'closed', shares: 0),
+                  stock.copyWith(
+                    isCustom: true,
+                    symbol: 'private-id',
+                    companyName: 'Private',
+                  ),
+                ]),
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(find.byKey(const ValueKey('analysis-explore')), findsOneWidget);
+      await tester.tap(find.text('AI 探索'));
+      await tester.pump();
+      await tester.pumpAndSettle();
+      expect(find.byType(ExplorePage), findsOneWidget);
+      final held = tester.widget<ExplorePage>(find.byType(ExplorePage)).isHeld!;
+      expect(
+        held(ResearchStock(stock.secid, stock.symbol, stock.companyName)),
+        isTrue,
+      );
+      expect(held(const ResearchStock('unknown', 'ZZZ', 'Unknown')), isFalse);
+      await tester.tap(find.byIcon(Icons.arrow_back_ios_new));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('analysis-explore')), findsOneWidget);
+      expect(find.byType(ExplorePage), findsNothing);
+    },
+    variant: const TargetPlatformVariant({
+      TargetPlatform.iOS,
+      TargetPlatform.android,
+    }),
+  );
+
+  testWidgets('all localized screens fit narrow layouts with enlarged text', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    for (final locale in L10n.languages.keys) {
+      L10n.applyLanguage(locale);
+      await tester.pumpWidget(
+        MaterialApp(
+          key: ValueKey(locale),
+          theme: AppTheme.data(Brightness.light),
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: const TextScaler.linear(1.4)),
+            child: Directionality(
+              textDirection: ['ar', 'he'].contains(locale)
+                  ? TextDirection.rtl
+                  : TextDirection.ltr,
+              child: child!,
+            ),
+          ),
+          home: ExplorePage(store: MemoryResearchStore()),
+        ),
+      );
+      await tester.pumpAndSettle();
+      for (final key in ['exploreFeed', 'exploreModel']) {
+        await tester.tap(find.byKey(const ValueKey('explore-settings')));
+        await tester.pumpAndSettle();
+        final link = find.text(L10n.t(key));
+        expect(link.hitTestable(), findsOneWidget, reason: locale);
+        await tester.tap(link);
+        await tester.pumpAndSettle();
+        expect(
+          find.byKey(const ValueKey("new-researcher")),
+          findsNothing,
+          reason: locale,
+        );
+        expect(tester.takeException(), isNull, reason: locale);
+        await tester.tap(find.byIcon(Icons.arrow_back_ios_new));
+        await tester.pumpAndSettle();
+      }
+    }
+  });
+
+  test(
+    'multiple models survive SQLite reload and independent removal',
+    () async {
+      final directory = await Directory.systemTemp.createTemp('model-list-');
+      addTearDown(() => directory.delete(recursive: true));
+      final store = SqliteResearchStore(directory: directory);
+      const first = ModelProfile(service: ModelService.openAI, model: 'first');
+      const second = ModelProfile(
+        service: ModelService.gemini,
+        model: 'second',
+      );
+      final a = ResearchAgent(
+        id: 'one',
+        name: 'one',
+        profile: first,
+        shareReportNotes: true,
+      );
+      await store.save([a], models: [first, second]);
+      expect((await store.loadModels()).map((m) => m.model), [
+        'first',
+        'second',
+      ]);
+      final restored = (await store.load()).single;
+      expect(restored.profile.model, 'first');
+      final switched = restored.copyWith(profile: second);
+      expect(switched.shareReportNotes, isFalse);
+      await store.save([switched]);
+      expect((await store.loadModels()).length, 2);
+      await store.save([], models: [second]);
+      expect((await store.loadModels()).single.model, 'second');
+    },
+  );
+
+  testWidgets(
+    'agent settings select a shared model and deletion unlinks all users',
+    (tester) async {
+      final store = _TestedStore();
+      const p = ModelProfile(service: ModelService.openAI, model: 'gpt-test');
+      await store.save(
+        [
+          ResearchAgent(id: 'a', name: 'Alpha'),
+          ResearchAgent(id: 'b', name: 'Beta', profile: p),
+        ],
+        models: [p],
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          home: ExplorePage(store: store),
+        ),
+      );
+      await tester.pumpAndSettle();
+      Future<void> tap(Finder f) async {
+        if (f.evaluate().isEmpty) {
+          await tester.scrollUntilVisible(
+            f,
+            280,
+            scrollable: find.byType(Scrollable).first,
+          );
+        }
+        await tester.ensureVisible(f);
+        await tester.pumpAndSettle();
+        await tester.tap(f);
+        await tester.pumpAndSettle();
+      }
+
+      await tap(find.text('智能体设置'));
+      await tap(find.text('使用模型'));
+      expect(find.text('AI 模型'), findsOneWidget);
+      expect(find.byIcon(Icons.delete_outline), findsNothing);
+      await tap(find.text('gpt-test'));
+      expect(find.text('OpenAI · gpt-test'), findsOneWidget);
+      expect((await store.load()).first.profile.service, ModelService.rules);
+      await tap(find.text('保存'));
+      expect((await store.load()).every((a) => a.profile.matches(p)), isTrue);
+      await tap(find.byKey(const ValueKey('explore-settings')));
+      await tap(find.text('AI 模型'));
+      expect(find.text('Alpha'), findsNothing);
+      expect(find.text('gpt-test'), findsOneWidget);
+      await tap(find.byIcon(Icons.delete_outline));
+      await tap(find.text('删除').last);
+      expect(await store.loadModels(), isEmpty);
+      expect(
+        (await store.load()).every(
+          (a) => a.profile.service == ModelService.rules,
+        ),
+        isTrue,
+      );
+    },
+  );
+
+  testWidgets('long subscription URLs wrap and notes stay outside the border', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 800);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.data(Brightness.light),
+        home: ExplorePage(store: MemoryResearchStore()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    for (final f in [
+      find.byKey(const ValueKey('explore-settings')),
+      find.text('资讯源'),
+      find.byKey(const ValueKey('feed-manual')),
+      find.text('公司行动'),
+    ]) {
+      await tester.ensureVisible(f);
+      await tester.pumpAndSettle();
+      await tester.tap(f);
+      await tester.pumpAndSettle();
+    }
+    final field = find.byKey(const ValueKey('feed-company')).last;
+    final url = 'https://example.com/${'company-research/' * 12}news.xml';
+    await tester.enterText(field, url);
+    await tester.pumpAndSettle();
+    final input = tester.widget<TextField>(
+      find.descendant(of: field, matching: find.byType(TextField)),
+    );
+    expect(input.controller!.text, url);
+    expect(input.maxLines, 3);
+    expect(input.decoration!.labelText, isNull);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'model comes first, stocks follow description, grouped sources start collapsed',
+    (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          home: ExplorePage(store: MemoryResearchStore()),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final settings = find.text('智能体设置');
+      await tester.ensureVisible(settings);
+      await tester.tap(settings);
+      await tester.pumpAndSettle();
+      final sources = find.text('关联资讯源');
+      final branches = find.text('研究分支');
+      final stocks = find.text('关联股票');
+      final refresh = find.text('刷新与提醒');
+      expect(branches, findsNothing);
+      expect(
+        tester.getTopLeft(stocks).dy,
+        lessThan(tester.getTopLeft(sources).dy),
+      );
+      expect(
+        tester.getTopLeft(find.byKey(const ValueKey('研究说明'))).dy,
+        lessThan(tester.getTopLeft(stocks).dy),
+      );
+      final model = find.byKey(const ValueKey('choose-model'));
+      final heading = find.text('使用模型');
+      expect(
+        tester.getTopLeft(heading).dx,
+        closeTo(tester.getTopLeft(stocks).dx, 0.5),
+      );
+      expect(find.text('请选择已通过测试的模型'), findsOneWidget);
+      expect(find.text('已关闭'), findsNothing);
+      expect(
+        tester.getTopLeft(model).dy,
+        lessThan(tester.getTopLeft(find.byKey(const ValueKey('智能体名称'))).dy),
+      );
+      expect(find.byType(Switch), findsNothing);
+      expect(find.text('Federal Reserve'), findsNothing);
+      await tester.ensureVisible(sources);
+      await tester.pumpAndSettle();
+      await tester.tap(sources);
+      await tester.pumpAndSettle();
+      for (final title in [
+        '并购与竞争',
+        'AI 与半导体',
+        '央行政策',
+        '宏观环境',
+        'Federal Reserve',
+        'DSIT · NVIDIA',
+      ]) {
+        expect(find.text(title), findsOneWidget);
+      }
+      expect(find.byType(Switch), findsNothing);
+      expect(find.text('暂停订阅'), findsNothing);
+      await tester.ensureVisible(refresh);
+      await tester.pumpAndSettle();
+      await tester.tap(refresh);
+      await tester.pumpAndSettle();
+      final panel = find.byKey(const ValueKey('refresh-reminders'));
+      expect(
+        find.descendant(of: panel, matching: find.text('暂停订阅')),
+        findsOneWidget,
+      );
+      expect(find.descendant(of: panel, matching: branches), findsNothing);
+      expect(
+        find.descendant(of: panel, matching: find.byType(Switch)),
+        findsNWidgets(3),
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('local agent privacy, model preference, notes and isolation', (
+    tester,
+  ) async {
+    final store = _TestedStore();
+    const model = ModelProfile(service: ModelService.openAI, model: 'gpt-test');
+    await store.save(
+      researchPresets(L10n.t),
+      models: [
+        model,
+        const ModelProfile(service: ModelService.openAI, model: 'unverified'),
+      ],
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.data(Brightness.dark),
+        home: ExplorePage(store: store),
+      ),
+    );
+    await tester.pumpAndSettle();
+    Future<void> tap(Finder f) async {
+      if (f.evaluate().isEmpty) {
+        await tester.scrollUntilVisible(
+          f,
+          250,
+          scrollable: find.byType(Scrollable).first,
+        );
+      }
+      await tester.ensureVisible(f);
+      await tester.pumpAndSettle();
+      await tester.tap(f);
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> save() => tap(find.text('保存'));
+    for (final name in ['美股宏观', '公司分析', 'AI 半导体']) {
+      expect(find.text(name), findsOneWidget);
+    }
+    expect(find.text('数据权限'), findsNothing);
+    expect(find.text('智能体'), findsOneWidget);
+    await tap(find.text('智能体设置'));
+    await tester.enterText(find.byKey(const ValueKey('智能体名称')), '美国宏观跟踪');
+    await tester.pump();
+    await save();
+    expect((await store.load()).first.name, '美股宏观');
+    await tap(find.text('使用模型'));
+    expect(find.text('已关闭'), findsNothing);
+    expect(find.text('unverified'), findsNothing);
+    await tap(find.text('gpt-test'));
+    await save();
+    expect((await store.load()).first.name, '美国宏观跟踪');
+    expect(find.text('AI 模型'), findsNothing);
+    await tap(find.byKey(const ValueKey('explore-settings')));
+    expect(find.textContaining('已配置模型'), findsNothing);
+    await tap(find.text('AI 模型'));
+    expect(find.byKey(const ValueKey('catalog')), findsOneWidget);
+    expect(find.text('搜索并添加模型'), findsOneWidget);
+    expect(find.text('智能体'), findsNothing);
+    expect(find.textContaining('已配置模型'), findsOneWidget);
+    await tap(find.byIcon(Icons.arrow_back_ios_new));
+    await tap(find.byKey(const ValueKey('add-note')));
+    await tester.enterText(find.byType(TextField), 'my note');
+    await tester.pump();
+    await save();
+    expect(find.text('my note'), findsOneWidget);
+    await tap(find.byKey(const ValueKey('new-researcher')));
+    await tap(find.text('使用模型'));
+    await tap(find.text('gpt-test'));
+    await tap(find.text('公司分析'));
+    expect(find.text('公司分析 2'), findsOneWidget);
+    await tester.enterText(find.byKey(const ValueKey('智能体名称')), 'second');
+    await tester.pump();
+    await save();
+    expect(find.text('secret'), findsNothing);
+    expect(find.text('my note'), findsNothing);
+    expect((await store.load()).last.plan.stocks.map((s) => s.code), [
+      'AAPL',
+      'MSFT',
+      'KO',
+    ]);
+    await tester.scrollUntilVisible(
+      find.text('数据隐私说明'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.textContaining('不构成投资建议'), findsOneWidget);
+  });
+}

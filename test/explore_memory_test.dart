@@ -1,0 +1,307 @@
+import 'dart:io';
+
+import 'package:assets/ai/research_credential.dart';
+import 'package:assets/ai/feed_source.dart';
+import 'package:assets/ai/research_agent.dart';
+import 'package:assets/ai/research_desk.dart';
+import 'package:assets/ai/research_models.dart';
+import 'package:assets/ai/research_plan.dart';
+import 'package:assets/ai/research_runtime.dart';
+import 'package:assets/ai/research_store.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  final date = DateTime(2026, 9, 30, 12);
+  final feed = FeedSource('https://example.org/rss', ResearchBranch.company);
+  final agent = ResearchAgent(
+    id: 'first',
+    name: 'Private',
+    plan: ResearchPlan(
+      subscriptions: [
+        (branch: feed.branch, address: feed.address, purpose: 'not public'),
+      ],
+    ),
+  );
+  PublicEvidence item(int n, {String? title, int edition = 1}) => (
+    id: 'event-$n',
+    version: edition,
+    branch: feed.branch,
+    publishedAt: date.subtract(Duration(days: n)),
+    source: Uri.parse('https://example.org/post/$n'),
+    fact: title ?? 'Chip update $n',
+  );
+  late Directory root;
+  late ResearchDesk desk;
+  late SqliteResearchStore store;
+  setUp(() async {
+    root = await Directory.systemTemp.createTemp('explore-db-');
+    store = SqliteResearchStore(directory: root);
+    desk = ResearchDesk(directory: root);
+    await store.save([agent]);
+    await desk.load();
+  });
+  tearDown(() async {
+    await root.delete(recursive: true);
+  });
+
+  test('a worker cannot restore a removed subscription', () async {
+    Future<void> commit(int n) async {
+      await desk.archive.ingest(
+        agent,
+        feed.id,
+        [item(n)],
+        {},
+        n,
+        0,
+        scheduledFeed: feed,
+      );
+    }
+
+    await commit(1);
+    expect((await desk.archive.load())[agent.id]?.events, hasLength(1));
+    await store.save([]);
+    await expectLater(commit(2), throwsA(isA<Exception>()));
+    expect(await desk.archive.load(), isEmpty);
+  });
+
+  test(
+    'archive beyond the 250-entry view, FTS and equal previous window',
+    () async {
+      final events = List.generate(360, (i) => item(i));
+      await desk.archive.ingest(
+        agent,
+        feed.id,
+        events,
+        {'event-351': '芯片产量 Advanced Packaging'},
+        date.millisecondsSinceEpoch,
+        0,
+      );
+      final reopened = ResearchDesk(directory: root);
+      await reopened.load();
+      expect(reopened.journal(agent.id).events, hasLength(250));
+      final summary = await reopened.archive.review(agent, days: 30, now: date);
+      expect(summary.current, 31);
+      expect(summary.previous, 30);
+      expect(summary.bins.reduce((a, b) => a + b), summary.current);
+      expect(summary.packet, hasLength(8));
+      final prompt = BriefProvider.prompt(
+        summary.packet,
+        'en',
+        boundary: summary.boundary,
+      );
+      expect(prompt, contains('"period":"previous"'));
+      expect(prompt, contains('"period":"current"'));
+      expect(prompt, isNot(contains('Private')));
+      for (final query in ['芯片', 'advanced pack']) {
+        final review = await reopened.archive.review(
+          agent,
+          query: query,
+          days: 0,
+        );
+        expect(review.entries.single.event.id, 'event-351');
+        expect(await reopened.archive.current(agent.id, review.packet), isTrue);
+      }
+      expect(
+        (await reopened.archive.review(
+          agent,
+          query: '" OR 1=1 --',
+          days: 0,
+        )).entries,
+        isEmpty,
+      );
+      final other = ResearchAgent(id: 'other', name: 'other');
+      expect(
+        (await reopened.archive.review(other, query: 'chip', days: 0)).current,
+        0,
+      );
+    },
+  );
+
+  test('watch survives restart, only changed evidence increments, clear keeps reports', () async {
+    final archive = desk.archive;
+    final t = date.millisecondsSinceEpoch;
+    await archive.ingest(agent, feed.id, [item(2)], {}, t, 0);
+    final initial = await archive.review(agent, query: 'chip', now: date);
+    await archive.follow(agent.id, 'chip', initial.cursor);
+    final report = ResearchReport(
+      date,
+      'rules',
+      initial.packet,
+      [],
+      review: ReportReview(initial),
+      topic: 'chip',
+    );
+    await desk.report(agent.id, report);
+    await archive.ingest(agent, feed.id, [item(2)], {}, t + 1, 0);
+    expect((await archive.review(agent, now: date)).tracking.single.unread, 0);
+    await archive.ingest(
+      agent,
+      feed.id,
+      [item(2, title: 'Chip correction', edition: 2), item(1)],
+      {},
+      t + 2,
+      0,
+    );
+    await archive.ingest(agent, feed.id, [item(2)], {}, t + 3, 0);
+    final next = ResearchDesk(directory: root);
+    await next.load();
+    final result = await next.archive.review(agent, query: 'chip', now: date);
+    expect(result.sinceReport, 2);
+    expect(result.revisions, 1);
+    expect(result.tracking.single.unread, 2);
+    expect(await archive.current(agent.id, initial.packet), isFalse);
+    expect(
+      (await archive.versions(agent.id, 'event-2')).map((r) => r.event.fact),
+      ['Chip correction', 'Chip update 2'],
+    );
+    await archive.follow(agent.id, 'chip', result.cursor);
+    expect((await archive.review(agent)).tracking.single.unread, 0);
+    await next.clearMemory(agent.id);
+    expect((await archive.review(agent, days: 0)).current, 0);
+    expect((await archive.review(agent)).tracking, isEmpty);
+    final saved = ResearchDesk(directory: root);
+    await saved.load();
+    expect(
+      saved.journal(agent.id).reports.single.review!.current,
+      initial.current,
+    );
+    await saved.report(
+      agent.id,
+      saved.journal(agent.id).reports.single,
+      remove: true,
+    );
+    expect((await archive.load())[agent.id]?.reports ?? [], isEmpty);
+  });
+
+  test(
+    'configuration removal purges archive and tracked topics transactionally',
+    () async {
+      await desk.archive.ingest(
+        agent,
+        feed.id,
+        [item(2)],
+        {},
+        date.millisecondsSinceEpoch,
+        0,
+      );
+      await desk.archive.follow(agent.id, 'test', 0);
+      await expectLater(store.save([agent, agent]), throwsFormatException);
+      expect((await store.load()).single.name, agent.name);
+      await store.save([]);
+      expect((await desk.archive.review(agent, days: 0)).tracking, isEmpty);
+      expect(await desk.archive.versions(agent.id, 'event-2'), isEmpty);
+      expect(
+        (await desk.archive.review(agent, days: 0, query: 'chip')).entries,
+        isEmpty,
+      );
+    },
+  );
+
+  test('feed extracts only bounded text, Keychain accounts share the same model but isolate endpoints', () {
+    final e = feed
+        .parse(
+          '<rss><channel><item><title>Chip</title><description><![CDATA[<b>New</b> <script>bad()</script>chip]]></description><link>https://example.org/test</link><pubDate>Mon, 10 Feb 2025 10:00:00 GMT</pubDate></item></channel></rss>',
+        )
+        .single;
+    expect(feed.excerpts[e.id], 'New chip');
+    ModelProfile config(String host) => ModelProfile(
+      service: ModelService.custom,
+      model: 'demo',
+      endpoint: 'https://$host/v1',
+    );
+    final a = agent.copyWith(profile: config('a.org'));
+    final b = ResearchAgent(id: 'b', name: 'other', profile: a.profile);
+    expect(ResearchCredential(a).account, ResearchCredential(b).account);
+    expect(
+      ResearchCredential(a).account,
+      isNot(ResearchCredential.forModel(config('b.org')).account),
+    );
+  });
+  test('report feedback and search survive restart and stay scoped to the agent and model', () async {
+    const profile = ModelProfile(
+      service: ModelService.openAI,
+      model: 'primary',
+    );
+    const other = ModelProfile(service: ModelService.openAI, model: 'other');
+    for (int i = 0; i < 5; i++) {
+      final event = item(i);
+      final r = ResearchReport(
+        date.add(Duration(minutes: i)),
+        'primary',
+        [event],
+        [
+          (text: 'Demand trend $i', evidenceIds: {event.id}),
+          (text: 'Second paragraph', evidenceIds: {event.id}),
+        ],
+        sourceId: 'feed',
+        locale: 'en',
+      );
+      await desk.report(agent.id, r);
+      await desk.setFeedback(
+        agent.id,
+        r,
+        ReportFeedback(
+          rating: i + 1,
+          comment: '核实库存 $i',
+          updated: r.time,
+          rememberFor: i == 4 ? null : profile,
+        ),
+      );
+    }
+    final reopened = ResearchDesk(directory: root);
+    await reopened.load();
+    final history = reopened.journal(agent.id);
+    expect(history.reports, hasLength(5));
+    final first = history.reports.first;
+    expect(first.feedback!.rating, 5);
+    expect(
+      first.matchesHistory('核实库存 4 DEMAND chip 2026-09-30 example.org', 'feed'),
+      isTrue,
+    );
+    expect(first.matchesHistory('核实库存 区间', 'feed'), isFalse);
+    expect(history.feedbackFor(other), isEmpty);
+    expect(reopened.journal('unrelated').feedbackFor(profile), isEmpty);
+    final memories = history.feedbackFor(profile);
+    expect(memories.map((m) => m['stars']), [4, 3, 2]);
+    final source = history.reports[1];
+    final current = ResearchReport(
+      date,
+      'primary',
+      [item(6)],
+      [
+        (text: 'Current result', evidenceIds: {item(6).id}),
+      ],
+      sourceId: 'feed',
+    );
+    final s = ReportSynthesis([current], feedback: memories);
+    final prompt = BriefProvider.prompt(s.events, 'zh', synthesis: s);
+    expect(prompt, contains('Current result'));
+    expect(prompt, contains('Demand trend 3'));
+    expect(prompt, contains('核实库存 3'));
+    expect(prompt, isNot(contains('核实库存 4')));
+    expect(prompt, isNot(contains('Second paragraph')));
+    expect(prompt, isNot(contains('example.org')));
+    expect(BriefProvider.prompt(source.events, 'zh'), isNot(contains('核实库存')));
+    await reopened.setFeedback(
+      agent.id,
+      source,
+      ReportFeedback(rating: 0, comment: 'updated', updated: date),
+    );
+    expect(history.feedbackFor(profile).map((m) => m['stars']), [3, 2, 1]);
+    await reopened.setFeedback(agent.id, first, null);
+    final restored = (await reopened.archive.load())[agent.id]!.reports;
+    expect(restored.first.feedback, isNull);
+    expect(restored[1].feedback!.comment, 'updated');
+    await reopened.report(agent.id, source, remove: true);
+    expect((await reopened.archive.load())[agent.id]!.reports, hasLength(4));
+    await reopened.clearMemory(agent.id);
+    expect(history.feedbackFor(profile), isEmpty);
+    final cleared = (await reopened.archive.load())[agent.id]!;
+    expect(cleared.feedbackFor(profile), isEmpty);
+    expect(cleared.reports.last.feedback!.rating, 1);
+    await expectLater(
+      reopened.setFeedback(agent.id, source, null),
+      throwsStateError,
+    );
+  });
+}
