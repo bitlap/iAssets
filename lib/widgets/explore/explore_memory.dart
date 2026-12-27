@@ -1,7 +1,8 @@
 part of 'explore_page.dart';
 
 class _MemoryPage extends StatefulWidget {
-  const _MemoryPage(this.agent, this.desk);
+  const _MemoryPage(this.agent, this.desk, this.notebook);
+  final _ReportNotebook notebook;
   final ResearchAgent agent;
   final ResearchDesk desk;
   @override
@@ -10,6 +11,8 @@ class _MemoryPage extends StatefulWidget {
 
 class _MemoryPageState extends State<_MemoryPage>
     with _ReportReader<_MemoryPage>, _Reporting<_MemoryPage> {
+  @override
+  _ReportNotebook get notebook => widget.notebook;
   @override
   ResearchAgent get agent => widget.agent;
   @override

@@ -37,9 +37,10 @@ class ResearchRuntime {
       agent.notes.toList()..sort((a, b) => b.created.compareTo(a.created));
 
   List<ResearchNote> reportNotes(ResearchAgent agent) =>
-      agent.profile.service == ModelService.apple ||
-          (agent.profile.remote && agent.shareReportNotes)
-      ? notes(agent).where((note) => note.text.trim().isNotEmpty).toList()
+      agent.profile.service == ModelService.apple || agent.profile.remote
+      ? notes(agent)
+            .where((note) => note.remember && note.text.trim().isNotEmpty)
+            .toList()
       : const [];
 
   /// Keep the latest version of each event per source.

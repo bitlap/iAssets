@@ -27,6 +27,7 @@ class _Editor extends StatefulWidget {
     required this.library,
     this.isHeld,
     this.note,
+    this.report,
   });
   final bool demo;
   final FeedProtocols protocols;
@@ -37,6 +38,7 @@ class _Editor extends StatefulWidget {
   final Future<ModelProfile?> Function(ModelProfile) chooseModel;
   final _Section section;
   final ResearchNote? note;
+  final ResearchReport? report;
   final Set<String> names;
   final FeedLibrary library;
   final bool Function(ResearchStock)? isHeld;
@@ -59,6 +61,7 @@ class _EditorState extends State<_Editor> {
   late ModelService service = seed.service;
   late String name = section == _Section.create ? '' : agent.name;
   late String model = seed.model, endpoint = seed.endpoint;
+  late bool remember = widget.note?.remember ?? false;
   late String note = widget.note?.text ?? '';
   bool saving = false;
   late final feeds = {
@@ -254,7 +257,9 @@ class _EditorState extends State<_Editor> {
               name != agent.name ||
               !mapEquals(prompts.overrides, agent.prompts.overrides) ||
               jsonEncode(plan.toJson()) != jsonEncode(agent.plan.toJson())),
-    _Section.note => note.isNotEmpty && note != widget.note?.text,
+    _Section.note =>
+      note.trim().isNotEmpty &&
+          (note != widget.note?.text || remember != widget.note?.remember),
     _Section.model =>
       profile.valid && !(widget.replacing?.matches(profile) ?? false),
   };
@@ -286,7 +291,13 @@ class _EditorState extends State<_Editor> {
         return agent.copyWith(
           notes: [
             if (!remove)
-              widget.note?.edited(note) ?? ResearchNote(note, DateTime.now()),
+              widget.note?.edited(note, remember: remember) ??
+                  ResearchNote(
+                    note,
+                    DateTime.now(),
+                    origin: widget.report!.key,
+                    remember: remember,
+                  ),
             ...agent.notes.where((n) => n != widget.note),
           ],
         );
@@ -901,6 +912,19 @@ class _EditorState extends State<_Editor> {
             (s) => note = s,
             limit: 1200,
             multi: true,
+          ),
+          SwitchListTile.adaptive(
+            key: const ValueKey('remember-note'),
+            contentPadding: EdgeInsets.zero,
+            title: Text(L10n.t('noteMemory'), style: TextStyles.bodyMedium),
+            subtitle: Text(
+              L10n.t('shareReportNotes'),
+              style: TextStyles.body13Grey,
+            ),
+            value: remember,
+            onChanged: saving
+                ? null
+                : (value) => setState(() => remember = value),
           ),
         ];
       case _Section.model:

@@ -54,11 +54,11 @@ class _News extends StatefulWidget {
     required this.desk,
     required this.configure,
     required this.edit,
-    this.setShareNotes,
+    required this.notebook,
     this.detail = false,
   });
   final VoidCallback configure, edit;
-  final ValueChanged<bool>? setShareNotes;
+  final _ReportNotebook notebook;
   final bool detail;
   final ResearchAgent agent;
   final ResearchDesk desk;
@@ -369,6 +369,8 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
 class _NewsState extends State<_News>
     with _ReportReader<_News>, _Reporting<_News> {
   @override
+  _ReportNotebook get notebook => widget.notebook;
+  @override
   ResearchAgent get agent => widget.agent;
   @override
   ResearchDesk get desk => widget.desk;
@@ -384,6 +386,7 @@ class _NewsState extends State<_News>
             agent: agent,
             desk: desk,
             detail: true,
+            notebook: notebook,
             configure: widget.configure,
             edit: widget.edit,
           ),
@@ -481,16 +484,13 @@ class _NewsState extends State<_News>
 
   Widget _top(List<PublicEvidence> events, bool busy) {
     final reports = journal.reports.where((r) => r.claims.isNotEmpty).toList();
-    final visibleNotes = const ResearchRuntime().notes(agent);
+    final visibleNotes = const ResearchRuntime().reportNotes(agent);
     final feedback = journal.feedbackFor(agent.profile);
-    final versions = ResearchNote.versions(
-      preview ? visibleNotes : const ResearchRuntime().reportNotes(agent),
-    );
+
     final latest = reports
         .where(
           (r) =>
               r.review == null &&
-              (preview || mapEquals(r.noteVersions, versions)) &&
               r.sourceId == null &&
               r.locale == L10n.currentLocale.toLanguageTag(),
         )
@@ -500,18 +500,7 @@ class _NewsState extends State<_News>
       children: [
         DetailPanel(
           children: [
-            _sectionHeading(
-              Icons.auto_awesome,
-              L10n.t('combinedReport'),
-              trailing: reports.isEmpty
-                  ? null
-                  : _sectionAction(
-                      Icons.history,
-                      L10n.t('reportHistory'),
-                      _history,
-                      key: const ValueKey('report-history'),
-                    ),
-            ),
+            _sectionHeading(Icons.auto_awesome, L10n.t('combinedReport')),
             if (generating)
               _progress()
             else if (latest == null)
@@ -554,32 +543,15 @@ class _NewsState extends State<_News>
                   ],
                 ),
               ),
-            if (feedback.isNotEmpty ||
-                (visibleNotes.isNotEmpty &&
-                    agent.profile.service != ModelService.rules))
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      [
-                        if (feedback.isNotEmpty)
-                          "${L10n.t('reportFeedback')} × ${feedback.length}",
-                        if (visibleNotes.isNotEmpty &&
-                            agent.profile.service != ModelService.rules)
-                          "${L10n.t(agent.profile.remote ? 'shareReportNotes' : 'exploreNotes')} × ${visibleNotes.length}",
-                      ].join(' · '),
-                      style: TextStyles.body13Grey,
-                    ),
-                  ),
-                  if (visibleNotes.isNotEmpty && agent.profile.remote)
-                    Switch.adaptive(
-                      key: const ValueKey('share-report-notes'),
-                      value: agent.shareReportNotes,
-                      onChanged: busy || generating
-                          ? null
-                          : widget.setShareNotes,
-                    ),
-                ],
+            if (feedback.isNotEmpty || visibleNotes.isNotEmpty)
+              Text(
+                [
+                  if (feedback.isNotEmpty)
+                    "${L10n.t('reportFeedback')} × ${feedback.length}",
+                  if (visibleNotes.isNotEmpty)
+                    "${L10n.t('noteMemory')} · ${L10n.t('exploreNotes')} × ${visibleNotes.length}",
+                ].join(' · '),
+                style: TextStyles.body13Grey,
               ),
             if (!generating && !preview)
               _ReportButton(
@@ -631,6 +603,16 @@ class _NewsState extends State<_News>
                 const Icon(Icons.chevron_right),
               ],
             ),
+          ),
+          appOptionTile(
+            key: const ValueKey('report-history'),
+            leading: Icon(Icons.history, size: 20, color: AppColors.accent),
+            title: Text(
+              '${L10n.t("reportHistory")} · ${_count(reports.length)}',
+              style: TextStyles.bodyMedium,
+            ),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: generating || reports.isEmpty ? null : _history,
           ),
         ]),
       ],

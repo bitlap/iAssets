@@ -351,7 +351,7 @@ void main() {
         id: 'one',
         name: 'one',
         profile: first,
-        shareReportNotes: true,
+        notes: [ResearchNote('memo', DateTime.now(), remember: true)],
       );
       await store.save([a], models: [first, second]);
       expect((await store.loadModels()).map((m) => m.model), [
@@ -361,7 +361,7 @@ void main() {
       final restored = (await store.load()).single;
       expect(restored.profile.model, 'first');
       final switched = restored.copyWith(profile: second);
-      expect(switched.shareReportNotes, isFalse);
+      expect(switched.notes.single.remember, isFalse);
       await store.save([switched]);
       expect((await store.loadModels()).length, 2);
       await store.save([], models: [second]);
@@ -599,11 +599,8 @@ void main() {
     expect(find.text('智能体'), findsNothing);
     expect(find.textContaining('已配置模型'), findsOneWidget);
     await tap(find.byIcon(Icons.arrow_back_ios_new));
-    await tap(find.byKey(const ValueKey('add-note')));
-    await tester.enterText(find.byType(TextField), 'my note');
-    await tester.pump();
-    await save();
-    expect(find.text('my note'), findsOneWidget);
+    expect(find.byKey(const ValueKey('add-note')), findsNothing);
+    expect(find.byKey(const ValueKey('report-history')), findsOneWidget);
     await tap(find.byKey(const ValueKey('new-researcher')));
     await tap(find.text('使用模型'));
     await tap(find.text('gpt-test'));

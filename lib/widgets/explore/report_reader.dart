@@ -1,14 +1,21 @@
 part of 'explore_page.dart';
 
+typedef _ReportNotebook = ({
+  ResearchAgent Function() read,
+  Future<void> Function(ResearchReport, ResearchNote?) edit,
+  ValueChanged<ResearchReport> removed,
+});
+
 mixin _ReportReader<T extends StatefulWidget> on State<T> {
   ResearchAgent get agent;
+  _ReportNotebook? get notebook => null;
   ResearchDesk get desk;
   Journal get journal => desk.journal(agent.id);
   void _history() {
     Navigator.push(
       context,
       MaterialPageRoute<void>(
-        builder: (_) => _History(desk, journal, scopeName, _report),
+        builder: (_) => _History(desk, journal, scopeName, _report, notebook!),
       ),
     );
   }
@@ -22,8 +29,6 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
         L10n.t('combinedReport'),
         if (report.feedbackCount > 0)
           "${L10n.t('reportFeedback')} × ${report.feedbackCount}",
-        if (report.noteCount > 0)
-          "${L10n.t('exploreNotes')} × ${report.noteCount}",
       ].join(' · ');
     }
     if (indexedPlan != agent.plan) {
@@ -110,9 +115,6 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
   }
 
   Future<void> _report(ResearchReport r, {bool fromNote = false}) async {
-    final notes = agent.notes
-        .where((note) => r.noteVersions.containsKey(note.id))
-        .toList();
     final stale = !desk.transient
         ? !await desk.archive.current(agent.id, r.events)
         : r.events.any((e) {
@@ -221,40 +223,93 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                     ],
                   ),
                   _gap,
-                  if (!fromNote && notes.isNotEmpty) ...[
-                    _sectionHeading(
-                      Icons.edit_note_rounded,
-                      L10n.t('exploreNotes'),
+                  if (!fromNote && notebook != null)
+                    StatefulBuilder(
+                      builder: (context, rebuild) {
+                        final book = notebook!;
+                        final current = book.read();
+                        final notes = r.linkedNotes(current);
+                        Future<void> edit(ResearchNote? note) async {
+                          await book.edit(r, note);
+                          if (context.mounted) rebuild(() {});
+                        }
+
+                        return Column(
+                          children: [
+                            _sectionHeading(
+                              Icons.edit_note_rounded,
+                              L10n.t('exploreNotes'),
+                              trailing: _sectionAction(
+                                Icons.add_circle_outline,
+                                L10n.t('btnAdd'),
+                                () => edit(null),
+                                key: const ValueKey('add-note'),
+                              ),
+                            ),
+                            if (notes.isEmpty)
+                              Align(
+                                alignment: AlignmentDirectional.centerStart,
+                                child: Text(
+                                  L10n.t('exploreEmpty'),
+                                  style: TextStyles.body13Grey,
+                                ),
+                              )
+                            else
+                              _options([
+                                for (final n in notes)
+                                  _noteTile(
+                                    n,
+                                    () async {
+                                      final change = await _openNote(
+                                        ctx,
+                                        current,
+                                        desk,
+                                        n,
+                                        editable: true,
+                                      );
+                                      if (change && context.mounted) {
+                                        await edit(n);
+                                      }
+                                    },
+                                    origin: n.origin == r.key,
+                                    version: r.noteVersions[n.id],
+                                  ),
+                              ]),
+                            _gap,
+                          ],
+                        );
+                      },
                     ),
-                    _gap,
-                    _options([
-                      for (final n in notes)
-                        _noteTile(
-                          n,
-                          () => _openNote(ctx, agent, desk, n),
-                          version: r.noteVersions[n.id],
-                        ),
-                    ]),
-                    _gap,
-                  ],
                   _FeedbackPanel(desk, agent, r),
                   if (!preview) _gap,
-                  if (!preview)
+                  if (!preview && !fromNote)
                     AppActionButton(
                       text: L10n.t('btnDelete'),
                       background: AppColors.destructiveButton,
                       onTap: () async {
+                        final attached = notebook!
+                            .read()
+                            .notes
+                            .where((n) => n.origin == r.key)
+                            .length;
                         if (!await ConfirmDeleteDialog.show(
                           ctx,
                           title: L10n.t('btnDelete'),
-                          content: L10n.t('deleteConfirm')
-                              .replaceAll('{name}', L10n.t('exploreReport')),
+                          content: L10n.t('deleteConfirm').replaceAll(
+                            '{name}',
+                            [
+                              L10n.t('exploreReport'),
+                              if (attached > 0)
+                                "${L10n.t('exploreNotes')} × $attached",
+                            ].join(' + '),
+                          ),
                         )) {
                           return;
                         }
                         if (!ctx.mounted) return;
                         try {
                           await desk.report(agent.id, r, remove: true);
+                          notebook!.removed(r);
                           if (ctx.mounted) Navigator.pop(ctx);
                         } catch (_) {
                           if (ctx.mounted) {

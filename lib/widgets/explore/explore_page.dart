@@ -235,21 +235,20 @@ class _ExplorePageState extends State<ExplorePage> {
     }
   }
 
-  Future<void> _shareNotes(ResearchAgent agent, bool enabled) async {
-    final previous = _agents!;
-    final index = previous.indexOf(agent);
-    if (index < 0) return;
-    final next = [...previous]
-      ..[index] = agent.copyWith(shareReportNotes: enabled);
-    setState(() => _agents = next);
-    try {
-      await widget.store.save(next, library: library);
-    } catch (_) {
+  _ReportNotebook get _notebook => (
+    read: () => _agent,
+    edit: (report, note) => _edit(_Section.note, note: note, report: report),
+    removed: (report) {
       if (!mounted) return;
-      if (identical(_agents, next)) setState(() => _agents = previous);
-      CenterToast.warning(context, L10n.t('operationStorageError'));
-    }
-  }
+      final kept = _agent.notes.where((n) => n.origin != report.key).toList();
+      if (kept.length != _agent.notes.length) {
+        setState(
+          () =>
+              _agents = [..._agents!]..[_index] = _agent.copyWith(notes: kept),
+        );
+      }
+    },
+  );
 
   Future<void> _models() async {
     await _openModels(null);
@@ -334,6 +333,7 @@ class _ExplorePageState extends State<ExplorePage> {
   Future<void> _edit(
     _Section section, {
     ResearchNote? note,
+    ResearchReport? report,
     ModelProfile? initial,
     ModelProfile? replacing,
   }) async {
@@ -435,6 +435,7 @@ class _ExplorePageState extends State<ExplorePage> {
           library: library,
           isHeld: widget.isHeld,
           note: note,
+          report: report,
           names: original
               .where((a) => section == _Section.create || a.id != agent.id)
               .map((a) => a.name.toLowerCase())
@@ -498,7 +499,6 @@ class _ExplorePageState extends State<ExplorePage> {
       );
     }
     final agent = _agent;
-    final notes = const ResearchRuntime().notes(agent);
     final setup = !desk.transient && !_ready(agent.profile);
     final overview = <Widget>[
       Wrap(
@@ -556,7 +556,7 @@ class _ExplorePageState extends State<ExplorePage> {
         key: ValueKey(agent.id),
         agent: agent,
         desk: desk,
-        setShareNotes: (value) => _shareNotes(agent, value),
+        notebook: _notebook,
         configure: () =>
             readyModels.isEmpty ? _models() : _edit(_Section.agent),
         edit: () => _edit(_Section.agent),
@@ -580,7 +580,9 @@ class _ExplorePageState extends State<ExplorePage> {
               trailing: const Icon(Icons.chevron_right),
               onTap: () => Navigator.push(
                 context,
-                MaterialPageRoute(builder: (_) => _MemoryPage(agent, desk)),
+                MaterialPageRoute(
+                  builder: (_) => _MemoryPage(agent, desk, _notebook),
+                ),
               ),
             ),
           if (!setup)
@@ -596,52 +598,6 @@ class _ExplorePageState extends State<ExplorePage> {
             ),
         ]),
       ],
-    ];
-    final notebook = <Widget>[
-      _sectionHeading(
-        Icons.edit_note_rounded,
-        L10n.t('exploreNotes'),
-        trailing: _sectionAction(
-          Icons.add_circle_outline,
-          L10n.t('btnAdd'),
-          () => _edit(_Section.note),
-          key: const ValueKey('add-note'),
-        ),
-      ),
-      if (notes.isEmpty)
-        DetailPanel(
-          children: [
-            Text(L10n.t('exploreEmpty'), style: TextStyles.bodyRegular),
-          ],
-        )
-      else
-        ListenableBuilder(
-          listenable: desk,
-          builder: (_, _) {
-            final reports = desk.journal(agent.id).reports;
-            final counts = <String, int>{};
-            for (final r in reports) {
-              for (final id in r.noteVersions.keys) {
-                counts[id] = (counts[id] ?? 0) + 1;
-              }
-            }
-            return _options([
-              for (final n in notes)
-                _noteTile(n, () async {
-                  final edit = await _openNote(
-                    context,
-                    agent,
-                    desk,
-                    n,
-                    editable: true,
-                  );
-                  if (edit && mounted && agent == _agent) {
-                    await _edit(_Section.note, note: n);
-                  }
-                }, count: counts[n.id] ?? 0),
-            ]);
-          },
-        ),
     ];
     final privacy = DetailPanel(
       children: [
@@ -687,8 +643,6 @@ class _ExplorePageState extends State<ExplorePage> {
           _sectionHeading(Icons.smart_toy_outlined, L10n.t('exploreAgents')),
           _gap,
           ...overview,
-          _gap,
-          ...notebook,
           _gap,
           if (!widget.preview)
             privacy

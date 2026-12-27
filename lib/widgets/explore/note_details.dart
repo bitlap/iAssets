@@ -2,10 +2,13 @@ part of 'explore_page.dart';
 
 String _revision(int version) => '${L10n.t("versionLabel")} ${_count(version)}';
 
+String _noteStatus(ResearchNote note) =>
+    "${L10n.t('noteMemory')} · ${L10n.t(note.remember ? 'activityEnabled' : 'activityDisabled')}";
+
 Widget _noteTile(
   ResearchNote note,
   VoidCallback open, {
-  int? count,
+  required bool origin,
   int? version,
 }) => appOptionTile(
   key: ValueKey('note-${note.id}'),
@@ -18,7 +21,8 @@ Widget _noteTile(
   subtitle: Text(
     [
       AppDateTime.timestamp(note.created),
-      if (count != null) '${L10n.t("exploreReport")} · ${_count(count)}',
+      if (origin) L10n.t("noteOrigin"),
+      _noteStatus(note),
       if (version != null && version != note.revision)
         '${_revision(version)} → ${_revision(note.revision)}',
     ].join('  ·  '),
@@ -88,6 +92,7 @@ class _NoteDetailsState extends State<_NoteDetails>
                     '${AppDateTime.timestamp(note.created)} · ${_revision(note.revision)}',
                     style: TextStyles.body13Grey,
                   ),
+                  Text(_noteStatus(note), style: TextStyles.body13Grey),
                   SensitiveText(note.text, style: TextStyles.bodyRegular),
                 ],
               );
@@ -121,7 +126,9 @@ class _NoteDetailsState extends State<_NoteDetails>
                       [
                         AppDateTime.timestamp(report.time),
                         _modelName(report),
-                        _revision(report.noteVersions[note.id]!),
+                        if (report.key == note.origin) L10n.t('noteOrigin'),
+                        if (report.noteVersions[note.id] case final int version)
+                          _revision(version),
                       ].join(' · '),
                       style: TextStyles.body13Grey,
                     ),

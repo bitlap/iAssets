@@ -35,7 +35,7 @@ class Journal {
 
   List<ResearchReport> reportsFor(ResearchNote note) => [
     for (final report in reports)
-      if (report.noteVersions.containsKey(note.id)) report,
+      if (report.links(note)) report,
   ];
 
   void updateFeedback(ResearchReport report, ReportFeedback? feedback) {

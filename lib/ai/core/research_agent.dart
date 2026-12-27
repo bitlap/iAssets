@@ -106,8 +106,14 @@ class ModelProfile {
 
 /// IDs remain local. Two notes can have the same content and timestamp.
 class ResearchNote {
-  ResearchNote(this.text, this.created, {String? id, this.revision = 1})
-    : id = id ?? _newId();
+  ResearchNote(
+    this.text,
+    this.created, {
+    String? id,
+    this.revision = 1,
+    this.origin,
+    this.remember = false,
+  }) : id = id ?? _newId();
 
   static final _random = Random.secure();
   static String _newId() => List.generate(
@@ -118,8 +124,18 @@ class ResearchNote {
   final int revision;
   final DateTime created;
 
-  ResearchNote edited(String value) =>
-      ResearchNote(value, created, id: id, revision: revision + 1);
+  /// Creation time of the originating report, scoped to this agent.
+  final int? origin;
+  final bool remember;
+
+  ResearchNote edited(String value, {bool? remember}) => ResearchNote(
+    value,
+    created,
+    id: id,
+    origin: origin,
+    revision: revision + (value == text ? 0 : 1),
+    remember: remember ?? this.remember,
+  );
 
   static Map<String, int> versions(Iterable<ResearchNote> notes) => {
     for (final note in notes) note.id: note.revision,
@@ -130,12 +146,16 @@ class ResearchNote {
     'created': created.toUtc().toIso8601String(),
     'id': id,
     'revision': revision,
+    'origin': origin,
+    'remember': remember,
   };
   factory ResearchNote.fromJson(Json j) => ResearchNote(
     j['text'],
     DateTime.parse(j['created']).toLocal(),
     id: j['id'],
     revision: j['revision'] ?? 1,
+    origin: j['origin'],
+    remember: j['remember'] == true,
   );
 }
 
@@ -200,7 +220,6 @@ class ResearchAgent {
     this.plan = const ResearchPlan(),
     AgentPrompts? prompts,
     this.profile = const ModelProfile(),
-    this.shareReportNotes = false,
     List<ResearchNote> notes = const [],
   }) : prompts =
            prompts ??
@@ -221,24 +240,24 @@ class ResearchAgent {
   final AgentPrompts prompts;
   final ModelProfile profile;
   final List<ResearchNote> notes;
-  final bool shareReportNotes;
   ResearchAgent copyWith({
     String? name,
     ResearchPlan? plan,
     AgentPrompts? prompts,
     ModelProfile? profile,
     List<ResearchNote>? notes,
-    bool? shareReportNotes,
   }) => ResearchAgent(
     id: id,
     name: name ?? this.name,
     plan: plan ?? this.plan,
     prompts: prompts ?? this.prompts,
     profile: profile ?? this.profile,
-    notes: notes ?? this.notes,
-    shareReportNotes: profile != null && !profile.matches(this.profile)
-        ? false
-        : shareReportNotes ?? this.shareReportNotes,
+    notes: profile != null && !profile.matches(this.profile)
+        ? [
+            for (final n in notes ?? this.notes)
+              n.remember ? n.edited(n.text, remember: false) : n,
+          ]
+        : notes ?? this.notes,
   );
 
   Json toJson() => {
@@ -247,7 +266,6 @@ class ResearchAgent {
     'plan': plan.toJson(),
     'prompts': prompts.toJson(),
     'profile': profile.toJson(),
-    'shareReportNotes': shareReportNotes,
     'notes': notes.map((n) => n.toJson()).toList(),
   };
   factory ResearchAgent.fromJson(Json j) => ResearchAgent(
@@ -256,7 +274,6 @@ class ResearchAgent {
     plan: ResearchPlan.fromJson(j['plan']),
     prompts: j['prompts'] is Json ? AgentPrompts.fromJson(j['prompts']) : null,
     profile: ModelProfile.fromJson(j['profile']),
-    shareReportNotes: j['shareReportNotes'] == true,
     notes: (j['notes'] as List)
         .cast<Json>()
         .map(ResearchNote.fromJson)

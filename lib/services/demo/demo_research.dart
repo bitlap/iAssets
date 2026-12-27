@@ -63,7 +63,12 @@ class DemoResearchDesk extends ResearchDesk {
         j.checked[id] = now.millisecondsSinceEpoch;
       }
       final older = now.subtract(const Duration(days: 3));
-      final note = ResearchNote(L10n.t('demoMemo'), older);
+      final note = ResearchNote(
+        L10n.t('demoMemo'),
+        older,
+        origin: older.microsecondsSinceEpoch,
+        remember: true,
+      );
       ResearchReport report(
         DateTime time,
         String text,

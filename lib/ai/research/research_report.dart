@@ -112,6 +112,11 @@ class ResearchReport {
   final int feedbackCount;
   final Map<String, int> noteVersions;
   int get noteCount => noteVersions.length;
+  int get key => time.microsecondsSinceEpoch;
+  bool links(ResearchNote note) =>
+      note.origin == key || noteVersions.containsKey(note.id);
+  Iterable<ResearchNote> linkedNotes(ResearchAgent agent) =>
+      agent.notes.where(links);
 
   Iterable<PublicEvidence> get citations {
     final used = claims.expand((c) => c.evidenceIds).toSet();

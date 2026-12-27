@@ -92,7 +92,7 @@ class SqliteResearchStore implements ResearchStore {
                 [r['agent']],
               ),
               db.select(
-                'SELECT content,created,note_id,revision FROM notes WHERE agent=? ORDER BY ordinal',
+                'SELECT content,created,note_id,revision,origin,remember FROM notes WHERE agent=? ORDER BY ordinal',
                 [r['agent']],
               ),
             ),
@@ -114,6 +114,8 @@ class SqliteResearchStore implements ResearchStore {
           'created': n['created'],
           'id': n['note_id'],
           'revision': n['revision'],
+          'origin': n['origin'],
+          'remember': n['remember'] == 1,
         },
     ];
     return ResearchAgent.fromJson(data);
@@ -181,7 +183,7 @@ class SqliteResearchStore implements ResearchStore {
       }
       for (final (n, note) in a.notes.indexed) {
         db.execute(
-          'INSERT INTO notes(agent,ordinal,content,created,note_id,revision) VALUES(?,?,?,?,?,?)',
+          'INSERT INTO notes(agent,ordinal,content,created,note_id,revision,origin,remember) VALUES(?,?,?,?,?,?,?,?)',
           [
             a.id,
             n,
@@ -189,6 +191,8 @@ class SqliteResearchStore implements ResearchStore {
             note.created.toUtc().toIso8601String(),
             note.id,
             note.revision,
+            note.origin,
+            note.remember ? 1 : 0,
           ],
         );
       }

@@ -61,15 +61,16 @@ class ResearchArchive {
     d.execute('UPDATE reports SET snapshot=? WHERE agent=? AND created=?', [
       jsonEncode(snapshot),
       id,
-      report.time.microsecondsSinceEpoch,
+      report.key,
     ]);
     if (d.updatedRows != 1) throw StateError('Report not found');
   });
 
   Future<void> report(String id, ResearchReport report, bool remove) =>
       db.run((d) {
-        final key = [id, report.time.microsecondsSinceEpoch];
+        final key = [id, report.key];
         if (remove) {
+          d.execute('DELETE FROM notes WHERE agent=? AND origin=?', key);
           d.execute('DELETE FROM reports WHERE agent=? AND created=?', key);
         } else {
           d.execute('INSERT INTO reports VALUES(?,?,?,?)', [

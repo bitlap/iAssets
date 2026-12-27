@@ -1,11 +1,12 @@
 part of 'explore_page.dart';
 
 class _History extends StatefulWidget {
-  const _History(this.desk, this.journal, this.scope, this.open);
+  const _History(this.desk, this.journal, this.scope, this.open, this.notebook);
+  final _ReportNotebook notebook;
   final ResearchDesk desk;
   final Journal journal;
   final String Function(ResearchReport) scope;
-  final ValueChanged<ResearchReport> open;
+  final Future<void> Function(ResearchReport) open;
   @override
   State<_History> createState() => _HistoryState();
 }
@@ -13,6 +14,12 @@ class _History extends StatefulWidget {
 class _HistoryState extends State<_History> {
   final search = TextEditingController();
   bool reviewed = false;
+  String filter = 'activityAll';
+  String kind(ResearchReport r) => r.review != null
+      ? 'memoryTitle'
+      : r.sourceId == null
+      ? 'reportCombined'
+      : 'reportNews';
   @override
   void dispose() {
     search.dispose();
@@ -26,13 +33,22 @@ class _HistoryState extends State<_History> {
     ListenableBuilder(
       listenable: widget.desk,
       builder: (_, _) {
+        final current = widget.notebook.read();
         final rows = widget.journal.reports
             .where(
               (r) =>
                   r.claims.isNotEmpty &&
+                  (filter == 'activityAll' || filter == kind(r)) &&
                   (!reviewed || r.feedback != null) &&
                   (search.text.trim().isEmpty ||
-                      r.matchesHistory(search.text, widget.scope(r))),
+                      r.matchesHistory(search.text, widget.scope(r)) ||
+                      r
+                          .linkedNotes(current)
+                          .any(
+                            (n) => n.text.toLowerCase().contains(
+                              search.text.trim().toLowerCase(),
+                            ),
+                          )),
             )
             .toList();
         return Column(
@@ -74,6 +90,28 @@ class _HistoryState extends State<_History> {
                 ],
               ),
             ),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Row(
+                spacing: 8,
+                children: [
+                  for (final label in [
+                    'activityAll',
+                    'reportCombined',
+                    'reportNews',
+                    if (filter == 'memoryTitle' ||
+                        widget.journal.reports.any((r) => r.review != null))
+                      'memoryTitle',
+                  ])
+                    appChoiceChip(
+                      label: Text(L10n.t(label)),
+                      selected: filter == label,
+                      onSelected: (_) => setState(() => filter = label),
+                    ),
+                ],
+              ),
+            ),
             Expanded(
               child: rows.isEmpty
                   ? _noMatches()
@@ -81,12 +119,13 @@ class _HistoryState extends State<_History> {
                       keyboardDismissBehavior:
                           ScrollViewKeyboardDismissBehavior.onDrag,
                       padding: _pagePadding,
-                      key: ValueKey((reviewed, search.text)),
+                      key: ValueKey((filter, reviewed, search.text)),
                       itemCount: rows.length,
                       separatorBuilder: (_, _) => _gap,
                       itemBuilder: (_, index) {
                         final r = rows[index];
                         final feedback = r.feedback;
+                        final count = r.linkedNotes(current).length;
                         return _options([
                           appOptionTile(
                             title: Text(
@@ -99,7 +138,16 @@ class _HistoryState extends State<_History> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  '${widget.scope(r)} · ${AppDateTime.timestamp(r.time)} · ${r.model} · ${r.locale}',
+                                  [
+                                    if (r.sourceId != null)
+                                      L10n.t('reportNews'),
+                                    widget.scope(r),
+                                    AppDateTime.timestamp(r.time),
+                                    r.model,
+                                    r.locale,
+                                    if (count > 0)
+                                      "${L10n.t('exploreNotes')} × $count",
+                                  ].join(' · '),
                                   style: TextStyles.body13Grey,
                                 ),
                                 if (feedback != null)
@@ -118,9 +166,10 @@ class _HistoryState extends State<_History> {
                               ],
                             ),
                             trailing: const Icon(Icons.chevron_right),
-                            onTap: () {
+                            onTap: () async {
                               FocusScope.of(context).unfocus();
-                              widget.open(r);
+                              await widget.open(r);
+                              if (mounted) setState(() {});
                             },
                           ),
                         ]);
