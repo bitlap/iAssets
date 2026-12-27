@@ -433,19 +433,15 @@ class _PickerState extends State<InstitutionPicker> {
                   ),
                   if (_results.isEmpty)
                     SliverEmptyState(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          EmptyStateWidget(
-                            icon: Icons.search_off_outlined,
-                            title: L10n.t('institutionEmpty'),
-                          ),
-                          if (_market != null)
-                            TextButton(
+                      footer: _market == null
+                          ? null
+                          : TextButton(
                               onPressed: () => _filter(null),
                               child: Text(L10n.t('institutionSearchAll')),
                             ),
-                        ],
+                      child: EmptyStateWidget(
+                        icon: Icons.search_off_outlined,
+                        title: L10n.t('institutionEmpty'),
                       ),
                     )
                   else

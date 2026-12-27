@@ -224,8 +224,10 @@ class CryptoPageState extends State<CryptoPage>
                 ..._connectionDetails(c, last: c == selected.last),
               ],
             ];
-            final trailingEmpty =
-                content.isNotEmpty && content.last is _CryptoEmptyResults;
+            final trailingEmpty = switch (content.lastOrNull) {
+              final _CryptoEmptyResults empty => empty,
+              _ => null,
+            };
             final overview = <Widget>[
               SliverPadding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -340,15 +342,7 @@ class CryptoPageState extends State<CryptoPage>
               ],
             ];
             final details = <Widget>[
-              if (connections.isEmpty && store.storageError == null)
-                SliverEmptyState(
-                  bottomInset: FloatingBottomBar.contentInset(context),
-                  child: EmptyStateWidget(
-                    icon: Icons.currency_bitcoin_outlined,
-                    title: L10n.t('cryptoEmpty'),
-                  ),
-                )
-              else if (connections.isNotEmpty) ...[
+              if (connections.isNotEmpty || store.storageError == null) ...[
                 SliverPadding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   sliver: SliverList.list(
@@ -458,14 +452,25 @@ class CryptoPageState extends State<CryptoPage>
                             ),
                           ),
                         ),
-                      ...content.take(content.length - (trailingEmpty ? 1 : 0)),
+                      ...content.take(
+                        content.length - (trailingEmpty == null ? 0 : 1),
+                      ),
                     ],
                   ),
                 ),
-                if (trailingEmpty)
+                if (connections.isEmpty)
                   SliverEmptyState(
                     bottomInset: FloatingBottomBar.contentInset(context),
-                    child: content.last,
+                    child: EmptyStateWidget(
+                      icon: Icons.currency_bitcoin_outlined,
+                      title: L10n.t('cryptoEmpty'),
+                    ),
+                  )
+                else if (trailingEmpty != null)
+                  SliverEmptyState(
+                    bottomInset: FloatingBottomBar.contentInset(context),
+                    footer: trailingEmpty.reset,
+                    child: trailingEmpty.prompt,
                   )
                 else
                   SliverToBoxAdapter(
@@ -966,13 +971,12 @@ class _CryptoEmptyResults extends StatelessWidget {
     this.onClear,
   });
 
+  Widget get prompt => EmptyStateWidget(icon: icon, title: title);
+  Widget? get reset => onClear == null
+      ? null
+      : TextButton(onPressed: onClear, child: Text(L10n.t('activityAll')));
+
   @override
-  Widget build(BuildContext context) => Column(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      EmptyStateWidget(icon: icon, title: title),
-      if (onClear != null)
-        TextButton(onPressed: onClear, child: Text(L10n.t('activityAll'))),
-    ],
-  );
+  Widget build(BuildContext context) =>
+      Column(mainAxisSize: MainAxisSize.min, children: [prompt, ?reset]);
 }

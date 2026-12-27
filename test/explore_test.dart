@@ -776,6 +776,9 @@ void main() {
     expect(history, findsOneWidget);
     expect(find.text('历史报告 · 0'), findsNothing);
     await tap(history);
+    expect(find.byKey(const ValueKey('history-search')), findsOneWidget);
+    expect(find.byKey(const ValueKey('history-reviewed')), findsOneWidget);
+    await tap(find.byKey(const ValueKey('report-type-combined')));
     expect(find.text(L10n.t('profitNoData')), findsOneWidget);
     await tester.pageBack();
     await tester.pumpAndSettle();

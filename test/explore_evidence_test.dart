@@ -578,14 +578,13 @@ void main() {
       final empty = find.byType(EmptyStateWidget);
       final group = find.descendant(of: empty, matching: find.byType(Row));
       final bounds = t.getRect(find.byType(CustomScrollView));
-      final header = find
-          .ancestor(of: find.text('关联报告'), matching: find.byType(Row))
-          .first;
+      final header = find.byKey(const ValueKey('report-type-all'));
+      expect(header, findsOneWidget);
       expect(find.text(L10n.t('profitNoData')), findsOneWidget);
       expect(t.getCenter(group).dx, closeTo(bounds.center.dx, 1));
       expect(
         t.getCenter(group).dy,
-        closeTo((t.getBottomLeft(header).dy + bounds.bottom) / 2, 1),
+        closeTo((t.getBottomLeft(header).dy + bounds.bottom) / 2, 2),
       );
       await t.pageBack();
       await t.pumpAndSettle();

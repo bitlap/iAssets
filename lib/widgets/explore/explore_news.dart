@@ -1002,17 +1002,15 @@ class _NewsState extends State<_News>
               limits.clear();
             }),
           ),
-          if (feeds.isNotEmpty) ...[
-            _ReportLinkTabs(
-              value: linkFilter,
-              total: events.length,
-              linked: cited,
-              onChanged: (value) => setState(() {
-                linkFilter = value;
-                limits.clear();
-              }),
-            ),
-          ],
+          _ReportLinkTabs(
+            value: linkFilter,
+            total: events.length,
+            linked: cited,
+            onChanged: (value) => setState(() {
+              linkFilter = value;
+              limits.clear();
+            }),
+          ),
           if (feeds.isEmpty)
             TextButton.icon(
               onPressed: () {

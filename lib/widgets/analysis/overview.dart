@@ -450,6 +450,14 @@ class _DashboardState extends State<_Dashboard>
         days.any((day) => _hasValuation(day, input.includeCrypto));
   }
 
+  Widget _periodFilter() => ChartPeriodSelector(
+    selected: period,
+    onChanged: (range) => setState(() {
+      period = range;
+      selectedDay = null;
+    }),
+  );
+
   Widget trend(bool hide, bool wide) {
     final now = widget.stats.today;
     final since = period.start(now);
@@ -634,13 +642,7 @@ class _DashboardState extends State<_Dashboard>
         ],
         if (showPeriods) ...[
           const SizedBox(height: TrendLayout.periodGap),
-          ChartPeriodSelector(
-            selected: period,
-            onChanged: (range) => setState(() {
-              period = range;
-              selectedDay = null;
-            }),
-          ),
+          _periodFilter(),
         ],
       ],
       key: const ValueKey('overview-trend'),
@@ -1369,7 +1371,15 @@ class _DashboardState extends State<_Dashboard>
           ),
         );
       }
-      return _emptyAnalysis(context, widget.refresh, Icons.insights_outlined);
+      return ValueListenableBuilder(
+        valueListenable: PrivacyService.instance.hideAmounts,
+        builder: (context, hidden, _) => _emptyAnalysis(
+          context,
+          widget.refresh,
+          Icons.insights_outlined,
+          filters: hidden ? null : _periodFilter(),
+        ),
+      );
     }
     return LayoutBuilder(
       builder: (context, box) {

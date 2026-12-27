@@ -517,7 +517,11 @@ void main() {
       scroll.left,
       tester.getBottomLeft(filters.last).dy + 12,
       scroll.right,
-      scroll.bottom,
+      tester.getTopLeft(find.byWidget(area.footer!)).dy,
+    );
+    expect(
+      tester.getBottomLeft(find.byWidget(area.footer!)).dy,
+      closeTo(scroll.bottom, .01),
     );
     expect(group.center.dx, closeTo(results.center.dx, .01));
     expect(group.center.dy, closeTo(results.center.dy, .01));

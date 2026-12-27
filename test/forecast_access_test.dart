@@ -1,5 +1,8 @@
 import 'dart:async';
 
+import 'package:flutter/rendering.dart' show RenderSliver;
+import 'package:assets/widgets/common/sliver_empty_state.dart';
+
 import 'package:assets/services/asset_history.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/widgets/analysis/analysis_page.dart';
@@ -273,7 +276,6 @@ void main() {
       await tester.pumpAndSettle();
       expect(gate, findsNothing);
       expect(find.text(L10n.t('forecastMin')), findsNothing);
-      Offset? center;
       for (final key in [
         'assetForecast',
         'analysisCalendar',
@@ -290,13 +292,42 @@ void main() {
         final empty = find.byType(EmptyStateWidget).hitTestable();
         expect(empty, findsOneWidget, reason: key);
         final row = find.descendant(of: empty, matching: find.byType(Row));
-        center ??= tester.getCenter(row);
+        final viewport = tester.getRect(
+          find
+              .ancestor(of: empty, matching: find.byType(CustomScrollView))
+              .first,
+        );
+        final sliver = find.ancestor(
+          of: empty,
+          matching: find.byType(SliverEmptyState),
+        );
+        final top =
+            viewport.top +
+            tester
+                .renderObject<RenderSliver>(sliver)
+                .constraints
+                .precedingScrollExtent;
+        final bottom =
+            viewport.bottom -
+            tester.widget<SliverEmptyState>(sliver).bottomInset;
         expect(tester.getCenter(row).dx, closeTo(width / 2, .1), reason: key);
-        expect(tester.getCenter(row).dy, closeTo(center.dy, .1), reason: key);
+        expect(
+          tester.getCenter(row).dy,
+          closeTo((top + bottom) / 2, .1),
+          reason: key,
+        );
         final pane = tester.widget<PortfolioPanes>(
           find.ancestor(of: empty, matching: find.byType(PortfolioPanes)),
         );
-        expect(pane.slivers, hasLength(1), reason: key);
+        expect(
+          pane.slivers,
+          hasLength(key == 'analysisHoldings' ? 1 : 2),
+          reason: key,
+        );
+        if (key == 'analysisCalendar') {
+          expect(find.byKey(const ValueKey('income-filter')), findsOneWidget);
+          expect(find.byKey(const ValueKey('calendar-summary')), findsNothing);
+        }
         expect(pane.details, isNull);
         expect(find.byKey(const ValueKey('stock-explore')), findsNothing);
       }

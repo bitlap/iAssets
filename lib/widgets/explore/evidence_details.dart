@@ -108,15 +108,13 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
         Icons.link,
         _relatedReports(links.length) ?? L10n.t('relatedReports'),
       ),
-      if (all.isNotEmpty) ...[
-        _gap,
-        _reportTypeFilter(
-          selected: filter,
-          total: all.length,
-          combined: all.where((link) => link.report.isCombined).length,
-          onChanged: onChanged,
-        ),
-      ],
+      _gap,
+      _reportTypeFilter(
+        selected: filter,
+        total: all.length,
+        combined: all.where((link) => link.report.isCombined).length,
+        onChanged: onChanged,
+      ),
     ];
     if (links.isEmpty) {
       final keepRevisionsBelow = all.isNotEmpty && versions.length > 1;

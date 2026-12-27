@@ -401,7 +401,7 @@ void main() {
     expect(find.text('AAA company'), findsNothing);
   });
 
-  testWidgets('空账户隐藏筛选，有股息后即使筛到空结果也可切回持仓', (tester) async {
+  testWidgets('空账户可调整筛选，有股息后筛到空结果也可切回持仓', (tester) async {
     L10n.applyLanguage('zh');
     final today = DateUtils.dateOnly(DateTime.now());
     Future<void> showPortfolio({required bool held}) async {
@@ -433,8 +433,22 @@ void main() {
       await tester.tap(tab);
       await tester.pumpAndSettle();
       expect(menu, findsNothing);
-      expect(find.byKey(const ValueKey('annual-filters')), findsNothing);
-      expect(find.byKey(const ValueKey('dividend-filters')), findsNothing);
+      final filters = find.byKey(
+        ValueKey(
+          key == 'analysisAnnual' ? 'annual-filters' : 'dividend-filters',
+        ),
+      );
+      expect(filters, findsOneWidget);
+      await tester.tap(filters);
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(
+          ValueKey(key == 'analysisAnnual' ? 'annual-year' : 'dividend-year'),
+        ),
+        findsOneWidget,
+      );
+      await tester.tap(filters);
+      await tester.pumpAndSettle();
       await showPortfolio(held: true);
       if (key == 'analysisAnnual') {
         await selectDividends(tester);

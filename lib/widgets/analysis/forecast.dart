@@ -759,6 +759,7 @@ class _ForecastState extends State<_ForecastPage> {
         context,
         owner._refreshDashboard,
         Icons.trending_up,
+        filters: column([controls(), ranges()]),
       );
     }
     if (data == null) {
