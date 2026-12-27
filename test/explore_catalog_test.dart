@@ -10,9 +10,15 @@ import 'package:assets/ai/storage/research_store.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/utils/market_util.dart';
 import 'package:assets/widgets/common/app_theme.dart';
+import 'package:assets/widgets/common/app_menu_selection.dart';
 import 'package:assets/widgets/explore/explore_page.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+
+Finder _categoryOption(String label) => find.ancestor(
+  of: find.textContaining('$label · '),
+  matching: find.byType(PopupMenuItem<int>),
+);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -178,7 +184,13 @@ void main() {
       await tap(merger);
       expect(t.widget<ChoiceChip>(merger).selected, isTrue);
       await tap(more);
-      expect(find.text('并购与竞争'), findsWidgets);
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('feed-category')),
+          matching: find.textContaining('并购与竞争 · '),
+        ),
+        findsOneWidget,
+      );
       expect(find.text('已关联'), findsWidgets);
       expect(find.text('CMA · open mergers'), findsOneWidget);
       expect(find.textContaining('未入库 · 并购与竞争'), findsWidgets);
@@ -200,7 +212,7 @@ void main() {
       );
       await tap(find.byKey(const ValueKey('feed-catalog')));
       await tap(find.byKey(const ValueKey('feed-category')));
-      await tap(find.widgetWithText(CheckedPopupMenuItem<String>, '公司行动'));
+      await tap(_categoryOption('公司行动'));
       await tap(find.text('Airbus'));
       await tap(find.byKey(const ValueKey('add-directory-feeds')));
       final chip = find.widgetWithText(ChoiceChip, 'Airbus');
@@ -244,15 +256,41 @@ void main() {
       await tap(find.byKey(const ValueKey('feed-catalog')));
       final search = find.byKey(const ValueKey('feed-search'));
       final category = find.byKey(const ValueKey('feed-category'));
+      await t.binding.setSurfaceSize(const Size(320, 800));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      await t.pumpAndSettle();
       await tap(category);
-      await tap(find.widgetWithText(CheckedPopupMenuItem<String>, 'AI 与半导体'));
+      final field = t.getRect(category);
+      final menu = t.getRect(_categoryOption('全部'));
+      expect(menu.left, closeTo(field.left, 1));
+      expect(menu.width, closeTo(field.width, 1));
+      await tap(_categoryOption('AI 与半导体'));
       expect(find.text('Airbus'), findsNothing);
       expect(find.text('DSIT · NVIDIA'), findsWidgets);
       await tap(category);
-      await tap(find.widgetWithText(CheckedPopupMenuItem<String>, '全部'));
+      await tap(_categoryOption('全部'));
       await t.enterText(search, 'DBT Samsung');
       await t.pumpAndSettle();
       await tap(find.text('DBT · Samsung'));
+      final market = find.byKey(const ValueKey('feed-market'));
+      expect(t.getRect(market).top, closeTo(t.getRect(category).top, .5));
+      expect(t.getRect(search).bottom, lessThan(t.getRect(market).top));
+      await tap(market);
+      final nasdaq = MarketUtil.marketLabel(MarketUtil.exchangeNASDAQ);
+      await tap(find.widgetWithText(PopupMenuItem<int>, nasdaq));
+      expect(t.widget<TextField>(search).controller!.text, 'DBT Samsung');
+      await tap(market);
+      expect(
+        t
+            .widget<AppMenuSelection>(
+              find.widgetWithText(AppMenuSelection, nasdaq),
+            )
+            .selected,
+        isTrue,
+      );
+      await tap(
+        find.widgetWithText(PopupMenuItem<int>, L10n.t('dividendAllMarkets')),
+      );
       await t.enterText(search, 'Apple');
       await t.pumpAndSettle();
       expect(find.text('已入库'), findsWidgets);

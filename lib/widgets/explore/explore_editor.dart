@@ -465,9 +465,10 @@ class _EditorState extends State<_Editor> {
           PopupMenuItem<int>(
             key: n == current ? currentItem : null,
             value: n,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             child: AppMenuSelection(
               selected: n == current,
-              child: Text(_count(n), style: _ExploreText.title),
+              child: Text(_count(n), style: TextStyles.body13),
             ),
           ),
       ],
@@ -481,7 +482,11 @@ class _EditorState extends State<_Editor> {
               _count(current),
               style: _ExploreText.title.copyWith(color: AppColors.accent),
             ),
-            Icon(Icons.expand_more, size: 18, color: AppColors.textSecondary),
+            Icon(
+              Icons.arrow_drop_down,
+              size: 20,
+              color: AppColors.textSecondary,
+            ),
           ],
         ),
       ),
@@ -669,8 +674,15 @@ class _EditorState extends State<_Editor> {
             children: [
               Text(L10n.t('sourceInLibrary'), style: _ExploreText.title),
               _catalogEntry(),
-              PopupMenuButton<ResearchBranch>(
+              AppPopupMenuButton<ResearchBranch>(
                 key: const ValueKey('feed-manual'),
+                tooltip: L10n.t('addNewsSource'),
+                constraints: const BoxConstraints(
+                  minWidth: 164,
+                  maxWidth: 280,
+                  maxHeight: 360,
+                ),
+                onOpened: () => FocusScope.of(context).unfocus(),
                 onSelected: (category) => setState(() {
                   final items = feeds[category]!;
                   if (items.every((f) => f.address.text.trim().isNotEmpty)) {
@@ -690,19 +702,37 @@ class _EditorState extends State<_Editor> {
                   for (final category in ResearchBranch.values)
                     PopupMenuItem(
                       value: category,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 10,
+                      ),
                       child: Text(
                         L10n.t(category.label),
-                        style: TextStyles.listTileTitle,
+                        style: TextStyles.body13,
                       ),
                     ),
                 ],
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: AppOptionSpacing.vertical,
-                  ),
-                  child: Text(
-                    '＋ ${L10n.t("addNewsSource")}',
-                    style: _ExploreText.title.copyWith(color: AppColors.accent),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 44),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: AppLayout.listItemGap,
+                    children: [
+                      Icon(Icons.add, size: 18, color: AppColors.accent),
+                      Flexible(
+                        child: Text(
+                          L10n.t('addNewsSource'),
+                          style: TextStyles.body13Bold.copyWith(
+                            color: AppColors.accent,
+                          ),
+                        ),
+                      ),
+                      Icon(
+                        Icons.arrow_drop_down,
+                        size: 18,
+                        color: AppColors.accent,
+                      ),
+                    ],
                   ),
                 ),
               ),

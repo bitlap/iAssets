@@ -55,110 +55,58 @@ class _FeedPickerState extends State<_FeedPicker> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: _searchPadding.copyWith(bottom: 0),
-              child: Row(
+              padding: _searchPadding,
+              child: Column(
+                spacing: AppLayout.sectionGap,
                 children: [
-                  Expanded(
-                    child: _SearchInput(
-                      MaterialLocalizations.of(context).searchFieldLabel,
-                      (s) => setState(() => query = s.trim()),
-                      fieldKey: const ValueKey('feed-search'),
-                    ),
+                  _SearchInput(
+                    MaterialLocalizations.of(context).searchFieldLabel,
+                    (s) => setState(() => query = s.trim()),
+                    fieldKey: const ValueKey('feed-search'),
                   ),
-                  PopupMenuButton<String>(
-                    key: const ValueKey('feed-market'),
-                    initialValue: market,
-                    onSelected: (s) => setState(() => market = s),
-                    itemBuilder: (_) => [
-                      for (final m in ['', ...MarketUtil.searchMarkets])
-                        CheckedPopupMenuItem(
-                          value: m,
-                          checked: m == market,
-                          child: Text(
-                            m.isEmpty
-                                ? L10n.t('dividendAllMarkets')
-                                : MarketUtil.marketLabel(m),
-                          ),
+                  Row(
+                    spacing: AppLayout.sectionGap,
+                    children: [
+                      Expanded(
+                        child: AppFilterDropdown<String>(
+                          key: const ValueKey('feed-market'),
+                          value: market,
+                          items: [
+                            for (final m in ['', ...MarketUtil.searchMarkets])
+                              DropdownMenuItem(
+                                value: m,
+                                child: Text(
+                                  m.isEmpty
+                                      ? L10n.t('dividendAllMarkets')
+                                      : MarketUtil.marketLabel(m),
+                                ),
+                              ),
+                          ],
+                          onChanged: (m) => setState(() => market = m ?? ''),
                         ),
+                      ),
+                      Expanded(
+                        child: AppFilterDropdown<ResearchBranch>(
+                          key: const ValueKey('feed-category'),
+                          value: group,
+                          items: [
+                            for (final category in <ResearchBranch?>[
+                              null,
+                              ...ResearchBranch.values,
+                            ])
+                              DropdownMenuItem<ResearchBranch>(
+                                value: category,
+                                child: Text(
+                                  '${L10n.t(category?.label ?? "activityAll")} · ${_count(category == null ? matches.length : counts[category] ?? 0)}',
+                                ),
+                              ),
+                          ],
+                          onChanged: (value) => setState(() => group = value),
+                        ),
+                      ),
                     ],
-                    child: Padding(
-                      padding: const EdgeInsetsDirectional.only(
-                        start: AppOptionSpacing.gap,
-                        top: AppOptionSpacing.vertical,
-                        bottom: AppOptionSpacing.vertical,
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(Icons.public, size: 18),
-                          const SizedBox(width: 4),
-                          ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 95),
-                            child: Text(
-                              market.isEmpty
-                                  ? L10n.t('dividendAllMarkets')
-                                  : MarketUtil.marketLabel(market),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                          const Icon(Icons.expand_more, size: 16),
-                        ],
-                      ),
-                    ),
                   ),
                 ],
-              ),
-            ),
-            PopupMenuButton<String>(
-              key: const ValueKey('feed-category'),
-              initialValue: group?.name ?? '',
-              onSelected: (name) => setState(
-                () => group = name.isEmpty
-                    ? null
-                    : ResearchBranch.values.byName(name),
-              ),
-              itemBuilder: (_) => [
-                for (final category in <ResearchBranch?>[
-                  null,
-                  ...ResearchBranch.values,
-                ])
-                  CheckedPopupMenuItem(
-                    value: category?.name ?? '',
-                    checked: category == group,
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Text(L10n.t(category?.label ?? 'activityAll')),
-                        ),
-                        Text(
-                          '${category == null ? matches.length : counts[category] ?? 0}',
-                          style: _ExploreText.detail,
-                        ),
-                      ],
-                    ),
-                  ),
-              ],
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 13,
-                ),
-                child: Row(
-                  children: [
-                    const Icon(Icons.filter_list_rounded, size: 20),
-                    const SizedBox(width: 8),
-                    Flexible(
-                      child: Text(
-                        L10n.t(group?.label ?? 'activityAll'),
-                        style: _ExploreText.title,
-                      ),
-                    ),
-                    const Icon(Icons.expand_more, size: 18),
-                    const SizedBox(width: 8),
-                    Text('${results.length}', style: _ExploreText.detail),
-                  ],
-                ),
               ),
             ),
             Expanded(
