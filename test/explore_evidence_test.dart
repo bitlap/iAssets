@@ -497,6 +497,17 @@ void main() {
       expect(find.text('未关联 0'), findsOneWidget);
       expect(find.text('Story title'), findsNothing);
       expect(find.text(L10n.t('exploreEmptyFeed')), findsOneWidget);
+      final prompt = find.descendant(
+        of: find.byType(EmptyStateWidget),
+        matching: find.byType(Row),
+      );
+      final viewport = t.getRect(find.byType(CustomScrollView));
+      final filters = find.byKey(const ValueKey('report-filter-unlinked'));
+      expect(t.getCenter(prompt).dx, closeTo(viewport.center.dx, 1));
+      expect(
+        t.getCenter(prompt).dy,
+        closeTo((t.getBottomLeft(filters).dy + viewport.bottom) / 2, 2),
+      );
       await tap(find.byKey(const ValueKey('report-filter-linked')));
       expect(find.text('已关联 1'), findsOneWidget);
       if (entry == 'open-news') await tap(find.byType(ExpansionTile).first);

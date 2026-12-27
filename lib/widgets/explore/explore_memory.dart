@@ -283,13 +283,8 @@ class _MemoryPageState extends State<_MemoryPage>
             _refresh();
           },
         ),
-        _gap,
-        if (v.entries.isEmpty)
-          EmptyStateWidget(
-            icon: Icons.article_outlined,
-            title: L10n.t('exploreEmptyFeed'),
-          )
-        else
+        if (v.entries.isNotEmpty) ...[
+          _gap,
           _options([
             for (final row in v.entries)
               appOptionTile(
@@ -323,6 +318,7 @@ class _MemoryPageState extends State<_MemoryPage>
                 onTap: () => _showEvidence(row.event),
               ),
           ]),
+        ],
         if (linkFilter.count(v.current, v.linked) > v.entries.length)
           TextButton(
             onPressed: () {
@@ -339,77 +335,90 @@ class _MemoryPageState extends State<_MemoryPage>
   Widget build(BuildContext context) => _frame(
     context,
     L10n.t('memoryTitle'),
-    ListView(
-      padding: _pagePadding,
-      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      children: [
-        TextField(
-          style: TextStyles.inputText,
-          controller: search,
-          textInputAction: TextInputAction.search,
-          enableSuggestions: false,
-          autocorrect: false,
-          decoration: _searchDecoration(
-            context,
-            L10n.t('memorySearch'),
-            search.text.isEmpty ? null : () => _filter(''),
-          ),
-          maxLength: 120,
-          buildCounter: (
-            context, {
-            required currentLength,
-            required isFocused,
-            required maxLength,
-          }) => null,
-          onChanged: (s) {
-            debounce?.cancel();
-            debounce = Timer(
-              const Duration(milliseconds: 280),
-              () => _filter(s),
-            );
-            setState(() {});
-          },
-          onSubmitted: _filter,
-        ),
-        _gap,
-        _ExploreFilterTabs<int>(
-          prefix: 'memory-range',
-          options: const [0, 7, 30, 90, 365],
-          value: range,
-          label: (n) => n == 0
-              ? L10n.t('activityAll')
-              : L10n.currentLang.startsWith('zh')
-              ? '${_count(n)}天'
-              : '${_count(n)}d',
-          onChanged: (n) {
-            range = n;
-            limit = 30;
-            _refresh();
-          },
-        ),
-        FutureBuilder<MemoryReview>(
-          future: result,
-          builder: (_, snap) {
-            if (snap.hasError) {
-              return TextButton(
-                onPressed: _refresh,
-                child: Text(L10n.t('activityRetry')),
-              );
-            }
-            if (!snap.hasData) {
-              return const Padding(
-                padding: EdgeInsets.all(28),
-                child: Center(child: CircularProgressIndicator()),
-              );
-            }
-            // Keep the list in place while SQLite updates the selection.
-            return IgnorePointer(
-              ignoring: snap.connectionState != ConnectionState.done,
-              child: _body(snap.requireData),
-            );
-          },
-        ),
-      ],
+    FutureBuilder<MemoryReview>(
+      future: result,
+      builder: (_, snap) {
+        final empty = snap.data?.entries.isEmpty ?? false;
+        return CustomScrollView(
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          slivers: [
+            SliverPadding(
+              padding: empty ? _pagePadding.copyWith(bottom: 0) : _pagePadding,
+              sliver: SliverList.list(
+                children: [
+                  TextField(
+                    style: TextStyles.inputText,
+                    controller: search,
+                    textInputAction: TextInputAction.search,
+                    enableSuggestions: false,
+                    autocorrect: false,
+                    decoration: _searchDecoration(
+                      context,
+                      L10n.t('memorySearch'),
+                      search.text.isEmpty ? null : () => _filter(''),
+                    ),
+                    maxLength: 120,
+                    buildCounter: (
+                      context, {
+                      required currentLength,
+                      required isFocused,
+                      required maxLength,
+                    }) => null,
+                    onChanged: (s) {
+                      debounce?.cancel();
+                      debounce = Timer(
+                        const Duration(milliseconds: 280),
+                        () => _filter(s),
+                      );
+                      setState(() {});
+                    },
+                    onSubmitted: _filter,
+                  ),
+                  _gap,
+                  _ExploreFilterTabs<int>(
+                    prefix: 'memory-range',
+                    options: const [0, 7, 30, 90, 365],
+                    value: range,
+                    label: (n) => n == 0
+                        ? L10n.t('activityAll')
+                        : L10n.currentLang.startsWith('zh')
+                        ? '${_count(n)}天'
+                        : '${_count(n)}d',
+                    onChanged: (n) {
+                      range = n;
+                      limit = 30;
+                      _refresh();
+                    },
+                  ),
+                  if (snap.hasError)
+                    TextButton(
+                      onPressed: _refresh,
+                      child: Text(L10n.t('activityRetry')),
+                    )
+                  else if (!snap.hasData)
+                    const Padding(
+                      padding: EdgeInsets.all(28),
+                      child: Center(child: CircularProgressIndicator()),
+                    )
+                  else
+                    // Keep the list in place while SQLite updates the selection.
+                    IgnorePointer(
+                      ignoring: snap.connectionState != ConnectionState.done,
+                      child: _body(snap.requireData),
+                    ),
+                ],
+              ),
+            ),
+            if (empty)
+              SliverEmptyState(
+                child: EmptyStateWidget(
+                  icon: Icons.article_outlined,
+                  title: L10n.t('exploreEmptyFeed'),
+                ),
+              ),
+          ],
+        );
+      },
     ),
     actions: [
       IconButton(

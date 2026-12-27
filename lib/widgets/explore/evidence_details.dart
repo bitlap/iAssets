@@ -118,14 +118,29 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
         ),
       ],
     ];
-    if (all.isEmpty || (links.isEmpty && versions.length == 1)) {
+    if (links.isEmpty) {
+      final keepRevisionsBelow = all.isNotEmpty && versions.length > 1;
       return _emptyResults(
         icon: Icons.description_outlined,
         title: L10n.t('profitNoData'),
         header: [
-          for (final row in versions) ...[article(row), _gap],
+          for (final row
+              in keepRevisionsBelow ? versions.take(1) : versions) ...[
+            article(row),
+            _gap,
+          ],
           ...heading,
         ],
+        footer: keepRevisionsBelow
+            ? Padding(
+                padding: _pagePadding.copyWith(top: 0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: AppLayout.sectionGap,
+                  children: [for (final row in versions.skip(1)) article(row)],
+                ),
+              )
+            : null,
       );
     }
     return CustomScrollView(
@@ -135,17 +150,7 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
           sliver: SliverMainAxisGroup(
             slivers: [
               SliverList.list(
-                children: [
-                  article(versions.first),
-                  _gap,
-                  ...heading,
-                  _gap,
-                  if (links.isEmpty)
-                    EmptyStateWidget(
-                      icon: Icons.description_outlined,
-                      title: L10n.t('profitNoData'),
-                    ),
-                ],
+                children: [article(versions.first), _gap, ...heading, _gap],
               ),
               SliverList.builder(
                 itemCount: links.length,

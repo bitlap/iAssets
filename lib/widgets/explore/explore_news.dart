@@ -1009,11 +1009,6 @@ class _NewsState extends State<_News>
                 limits.clear();
               }),
             ),
-            if (shown.isEmpty)
-              EmptyStateWidget(
-                icon: Icons.article_outlined,
-                title: L10n.t('exploreEmptyFeed'),
-              ),
           ],
           if (feeds.isEmpty)
             TextButton.icon(
@@ -1036,27 +1031,34 @@ class _NewsState extends State<_News>
             await _refresh();
           }
         },
-        child: ListView.builder(
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: _pagePadding,
-          itemCount: shown.length + 1,
-          itemBuilder: (_, index) {
-            if (index == 0) return header;
-            final (id, feed) = shown[index - 1];
-            return Padding(
-              padding: const EdgeInsets.only(top: AppLayout.sectionGap),
-              key: ValueKey(id),
-              child: _sourceGroup(
-                id,
-                feed,
-                grouped[id] ?? const [],
-                counts,
-                busy,
-                issues[id],
+        child: feeds.isNotEmpty && shown.isEmpty
+            ? _emptyResults(
+                icon: Icons.article_outlined,
+                title: L10n.t('exploreEmptyFeed'),
+                header: [header],
+                physics: const AlwaysScrollableScrollPhysics(),
+              )
+            : ListView.builder(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: _pagePadding,
+                itemCount: shown.length + 1,
+                itemBuilder: (_, index) {
+                  if (index == 0) return header;
+                  final (id, feed) = shown[index - 1];
+                  return Padding(
+                    padding: const EdgeInsets.only(top: AppLayout.sectionGap),
+                    key: ValueKey(id),
+                    child: _sourceGroup(
+                      id,
+                      feed,
+                      grouped[id] ?? const [],
+                      counts,
+                      busy,
+                      issues[id],
+                    ),
+                  );
+                },
               ),
-            );
-          },
-        ),
       );
     },
   );

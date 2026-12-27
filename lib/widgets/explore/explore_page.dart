@@ -79,7 +79,10 @@ Widget _emptyResults({
   required IconData icon,
   required String title,
   List<Widget> header = const [],
+  Widget? footer,
+  ScrollPhysics? physics,
 }) => CustomScrollView(
+  physics: physics,
   slivers: [
     if (header.isNotEmpty)
       SliverPadding(
@@ -87,6 +90,7 @@ Widget _emptyResults({
         sliver: SliverList.list(children: header),
       ),
     SliverEmptyState(
+      footer: footer,
       child: EmptyStateWidget(icon: icon, title: title),
     ),
   ],
