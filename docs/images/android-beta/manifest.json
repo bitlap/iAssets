@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "f603e471a3bcc0252efceb8d00c8fede520fd4bd190c06b5a836ca7ecee96ffe",
+    "uiSha256": "59a0aeffea95a12de250f5fd1f3b78cdd4bedbfc7978ce27870dba9921e7676e",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "核对手机和平板三语八个场景，展示图未包含模型选择页，股票卡片入口不变。"
+    "reason": "复核三语手机与平板八个场景，Token 用量表仅在模型详情展示，现有展示图内容不变。"
   }
 }

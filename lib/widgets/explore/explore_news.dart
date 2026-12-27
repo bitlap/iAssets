@@ -197,6 +197,7 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
       Future<List<int>> send() => BriefProvider(
         service,
         token: token ?? '',
+        onTokens: remote ? calls.recordTokens : null,
         stocks: snapshot.plan.stocks,
         prompts: snapshot.prompts,
       ).screen(config, batch);
@@ -264,6 +265,7 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
             BriefProvider(
               service,
               token: token ?? '',
+              onTokens: remote ? calls.recordTokens : null,
               stocks: snapshot.plan.stocks,
               prompts: snapshot.prompts,
               language: language,

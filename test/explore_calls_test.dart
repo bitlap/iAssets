@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:assets/ai/models/model_calls.dart';
+import 'package:assets/ai/models/model_tokens.dart';
 import 'package:assets/ai/core/research_plan.dart';
 import 'package:assets/ai/core/research_agent.dart';
 import 'package:assets/ai/storage/research_database.dart';
@@ -163,6 +164,80 @@ void main() {
     expect((await calls.usage()).total, 2);
   });
 
+  test('provider usage counts cache and reasoning only when separate', () {
+    for (final wire in ModelProtocol.values) {
+      final fields = switch (wire) {
+        ModelProtocol.chat => {'prompt_tokens': 12, 'completion_tokens': 7},
+        ModelProtocol.responses => {
+          'input_tokens': 12,
+          'output_tokens': 7,
+          'output_tokens_details': {'reasoning_tokens': 5},
+        },
+        ModelProtocol.messages => {
+          'input_tokens': 2,
+          'cache_creation_input_tokens': 6,
+          'cache_read_input_tokens': 4,
+          'output_tokens': 7,
+        },
+        ModelProtocol.generate => {
+          'promptTokenCount': 12,
+          'cachedContentTokenCount': 4,
+          'candidatesTokenCount': 2,
+          'thoughtsTokenCount': 5,
+        },
+        ModelProtocol.converse => {
+          'inputTokens': 2,
+          'cacheReadInputTokens': 6,
+          'cacheWriteInputTokens': 4,
+          'outputTokens': 7,
+        },
+      };
+      final key = wire == ModelProtocol.generate ? 'usageMetadata' : 'usage';
+      expect(readModelTokens(wire, {key: fields}), (input: 12, output: 7));
+      expect(readModelTokens(wire, {}), isNull);
+      expect(readModelTokens(wire, {key: 'unknown'}), isNull);
+    }
+    expect(
+      readModelTokens(ModelProtocol.chat, {
+        'usage': {'prompt_tokens': -1, 'completion_tokens': 4},
+      }),
+      isNull,
+    );
+  });
+
+  test(
+    'token counters share a model budget, reset daily and persist totals',
+    () async {
+      final other = ModelCalls(calls.db, 'another', budget: calls.budget);
+      await calls.reserve(now: day);
+      await calls.recordTokens((input: 11, output: 2));
+      expect((await other.usage(now: day)).todayTokens, (
+        input: 11,
+        output: 2,
+        reported: 1,
+      ));
+      expect((await other.usage(now: tomorrow)).todayTokens.reported, 0);
+      await calls.reserve(now: day);
+      await other.reserve(now: tomorrow);
+      await other.reserve(now: tomorrow);
+      await Future.wait([
+        other.recordTokens((input: 13, output: 5)),
+        calls.recordTokens((input: 20, output: 3), startedAt: day),
+        calls.recordTokens((input: 1, output: 1)),
+      ]);
+      await calls.configure(CallLimit.daily, 10);
+      final state = await calls.usage(now: tomorrow);
+      expect(state.totalTokens, (input: 45, output: 11, reported: 4));
+      expect(state.todayTokens, (input: 14, output: 6, reported: 2));
+      expect(
+        (await ModelCalls(calls.db, 'unrelated').usage()).totalTokens.reported,
+        0,
+      );
+      await calls.db.run((db) => ResearchDatabase.remove(db, 'one'));
+      expect((await calls.usage()).totalTokens.reported, 0);
+    },
+  );
+
   test('probe sends only fixed test text, rejects malformed output, respects quota', () async {
     await calls.configure(CallLimit.total, 2);
     var count = 0;
@@ -178,6 +253,7 @@ void main() {
         );
         return http.Response(
           jsonEncode({
+            'usage': {'prompt_tokens': 5, 'completion_tokens': 3},
             'choices': [
               {
                 'message': {
@@ -205,6 +281,11 @@ void main() {
       throwsA(isA<LimitReached>()),
     );
     expect(count, 2);
+    expect((await calls.usage()).totalTokens, (
+      input: 10,
+      output: 6,
+      reported: 2,
+    ));
   });
 
   test('one shared remote call for selected headlines', () async {
@@ -214,6 +295,7 @@ void main() {
     final provider = BriefProvider(
       profile.service,
       token: 'test-key',
+      onTokens: calls.recordTokens,
       client: MockClient((r) async {
         count++;
         expect(r.body, contains('XYZ news'));
@@ -221,6 +303,7 @@ void main() {
         expect(r.body, isNot(contains('Private')));
         return http.Response(
           jsonEncode({
+            'usage': {'prompt_tokens': 33, 'completion_tokens': 9},
             'choices': [
               {
                 'message': {'content': '[{"id":1,"text":"News"}]'},
@@ -243,6 +326,11 @@ void main() {
     );
     expect(count, 1);
     expect((await reopened.usage()).total, 1);
+    expect((await reopened.usage()).totalTokens, (
+      input: 33,
+      output: 9,
+      reported: 1,
+    ));
   });
 
   test('cache keyed by researcher, period, input version, provider and language, expires and clears', () async {

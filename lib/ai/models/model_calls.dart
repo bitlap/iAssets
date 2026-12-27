@@ -8,6 +8,7 @@ import '../core/research_agent.dart';
 import '../core/research_failure.dart';
 import '../storage/research_database.dart';
 import 'research_models.dart';
+import 'model_tokens.dart';
 import '../core/research_plan.dart';
 import '../core/research_runtime.dart';
 
@@ -17,7 +18,15 @@ class LimitReached implements Exception {
   const LimitReached();
 }
 
-typedef ModelUsage = ({CallLimit mode, int cap, int today, int total});
+typedef TokenTotals = ({int input, int output, int reported});
+typedef ModelUsage = ({
+  CallLimit mode,
+  int cap,
+  int today,
+  int total,
+  TokenTotals todayTokens,
+  TokenTotals totalTokens,
+});
 
 extension UsageStatus on ModelUsage {
   bool get exhausted => switch (mode) {
@@ -90,7 +99,19 @@ class ModelCalls {
     final r = d.select('SELECT * FROM model_usage WHERE agent=?', [
       budget,
     ]).firstOrNull;
+    final rows = d.select('SELECT * FROM model_tokens WHERE agent=?', [budget]);
+    TokenTotals tokens(int period) {
+      final row = rows.where((r) => r['day'] == period).firstOrNull;
+      return (
+        input: row?['input'] as int? ?? 0,
+        output: row?['output'] as int? ?? 0,
+        reported: row?['reported'] as int? ?? 0,
+      );
+    }
+
     return (
+      todayTokens: tokens(day),
+      totalTokens: tokens(0),
       mode: r == null
           ? CallLimit.unlimited
           : CallLimit.values.byName(r['mode']),
@@ -102,6 +123,37 @@ class ModelCalls {
 
   Future<ModelUsage> usage({DateTime? now}) =>
       db.run((d) => _read(d, _day(now ?? DateTime.now())));
+
+  // Keep two aggregate rows per configuration. Day zero is the lifetime total.
+  Future<void> recordTokens(ModelTokens tokens, {DateTime? startedAt}) =>
+      db.run((d) {
+        // Use the reserved day even if the response arrives after midnight.
+        final day =
+            d.select('SELECT day FROM model_usage WHERE agent=?', [
+                  budget,
+                ]).firstOrNull?['day']
+                as int?;
+        if (day == null || day == 0) return;
+        // A newer request can already have reserved the next day.
+        d.execute(
+          'DELETE FROM model_tokens WHERE agent=? AND day NOT IN (0,?)',
+          [budget, day],
+        );
+        for (final period in [
+          0,
+          if (startedAt == null || _day(startedAt) == day) day,
+        ]) {
+          d.execute(
+            """
+        INSERT INTO model_tokens(agent,day,input,output,reported)
+        VALUES (?,?,?,?,1)
+        ON CONFLICT(agent,day) DO UPDATE SET
+          input=input+excluded.input, output=output+excluded.output, reported=reported+1
+      """,
+            [budget, period, tokens.input, tokens.output],
+          );
+        }
+      });
 
   Future<void> configure(CallLimit mode, int cap) => db.run((d) {
     if (mode != CallLimit.unlimited && (cap < 1 || cap > 999999999)) {
@@ -143,7 +195,7 @@ class ModelCalls {
     if (!profile.remote || !await provider.available(profile)) return false;
     final ok = await _dispatch(() {
       _verified.remove(_scope);
-      return provider.probe(profile);
+      return provider.probe(profile, record: recordTokens);
     });
     if (!ok) return false;
     _verified[_scope] = _proof(profile, provider.token);

@@ -13,6 +13,8 @@ import '../core/research_limits.dart';
 import '../core/research_runtime.dart';
 import '../core/research_plan.dart';
 
+import 'model_tokens.dart';
+
 part 'report_synthesis.dart';
 part 'report_translation.dart';
 
@@ -23,6 +25,7 @@ class BriefProvider implements ResearchProvider {
     this.service, {
     this.token = '',
     this.client,
+    this.onTokens,
     String? language,
     this.boundary,
     this.synthesis,
@@ -37,6 +40,7 @@ class BriefProvider implements ResearchProvider {
   final List<ResearchStock> stocks;
   final AgentPrompts prompts;
   final http.Client? client;
+  final TokenRecorder? onTokens;
 
   static Uri target(ModelProfile profile) {
     if (!profile.remote || !profile.valid) {
@@ -243,16 +247,20 @@ class BriefProvider implements ResearchProvider {
 
   static const probeText = 'Reply only with [{"id":1,"text":"OK"}]';
 
-  Future<bool> probe(ModelProfile profile) async {
+  Future<bool> probe(ModelProfile profile, {TokenRecorder? record}) async {
     if (!profile.remote || !await available(profile)) return false;
-    final output = await _complete(profile, probeText);
+    final output = await _complete(profile, probeText, record: record);
     final rows = _parse(output);
     return rows.length == 1 &&
         rows.first['id'] == 1 &&
         rows.first['text'] == 'OK';
   }
 
-  Future<String> _complete(ModelProfile profile, String text) async {
+  Future<String> _complete(
+    ModelProfile profile,
+    String text, {
+    TokenRecorder? record,
+  }) async {
     final String output;
     final research = text != probeText;
     final system = research ? instructions(prompts) : "";
@@ -325,6 +333,7 @@ class BriefProvider implements ResearchProvider {
             {'role': 'user', 'content': text},
           ],
       });
+      final startedAt = DateTime.now();
       try {
         final body = jsonDecode(
           await researchRequest(
@@ -334,6 +343,11 @@ class BriefProvider implements ResearchProvider {
             timeout: ResearchLimits.modelTimeout,
           ),
         ) as Json;
+        // Even a response that fails report validation can incur usage.
+        final tokens = readModelTokens(wire, body);
+        if (tokens != null) {
+          await (record ?? onTokens)?.call(tokens, startedAt: startedAt);
+        }
         output = switch (wire) {
           ModelProtocol.messages => (body['content'] as List).firstWhere(
             (c) => c['type'] == 'text',

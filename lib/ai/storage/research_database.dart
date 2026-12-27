@@ -57,6 +57,12 @@ class ResearchDatabase {
       db.execute(
         'CREATE TABLE IF NOT EXISTS model_library (profile TEXT PRIMARY KEY)',
       );
+      db.execute('''
+        CREATE TABLE IF NOT EXISTS model_tokens (
+          agent TEXT NOT NULL REFERENCES model_usage(agent) ON DELETE CASCADE,
+          day INTEGER NOT NULL, input INTEGER NOT NULL, output INTEGER NOT NULL,
+          reported INTEGER NOT NULL, PRIMARY KEY(agent,day))
+      ''');
       final result = action(db);
       db.execute('COMMIT');
       return result;
