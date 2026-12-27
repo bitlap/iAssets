@@ -128,6 +128,7 @@ const Map<String, String> stringsFi = {
   "webExcerptLimit": "Merkkejä enintään otetta kohti",
   "webResearch": "Syvätutkimus",
   "webResearchOff": "Analysoi otsikot ja lähteet ilman verkkohakua tai artikkelien lukemista.",
+  "webReadHint": "Malli lukee vain valittujen artikkelien linkit.",
   "webToolsHint": "Malli voi hakea julkisia otsikoita ja linkkejä.",
   "webArticleHint": "iAssets voi lähettää julkisten artikkelien otteita mallille. Lisämaksut ovat mahdollisia.",
   "modelSharing": "Kun valitset ja tallennat mallin, sallit osakkeiden nimien ja tunnusten, julkisten otsikoiden, lähteiden, päivämäärien ja ohjeiden lähettämisen sille raporttia pyydettäessä.",

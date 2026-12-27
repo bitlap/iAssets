@@ -126,6 +126,7 @@ const Map<String, String> stringsVi = {
   "webExcerptLimit": "Số ký tự tối đa mỗi đoạn trích",
   "webResearch": "Nghiên cứu chuyên sâu",
   "webResearchOff": "Phân tích tiêu đề và nguồn tin mà không tìm kiếm trên web hoặc đọc bài gốc.",
+  "webReadHint": "Mô hình chỉ đọc liên kết của các bài viết đã chọn.",
   "webToolsHint": "Mô hình có thể tìm tiêu đề và liên kết công khai.",
   "webArticleHint": "iAssets có thể gửi trích đoạn bài viết công khai cho mô hình. Có thể phát sinh phí.",
   "modelSharing": "Khi chọn và lưu mô hình, bạn cho phép gửi tên và mã cổ phiếu liên kết, tiêu đề công khai, nguồn, ngày và chỉ dẫn đến mô hình khi yêu cầu báo cáo.",

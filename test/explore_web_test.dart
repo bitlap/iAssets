@@ -395,10 +395,155 @@ void main() {
       }
     },
   );
+  for (final service in [
+    ModelService.gemini,
+    ModelService.zai,
+    ModelService.bigmodel,
+    ModelService.moonshot,
+    ModelService.alibaba,
+  ]) {
+    test(
+      '${service.name} checks exact article URLs and separates search from reading',
+      () async {
+        final model = ModelProfile.presets.firstWhere(
+          (m) => m.service == service,
+        );
+        final gemini = service == ModelService.gemini;
+        expect(model.nativeSearch, !gemini);
+        expect(model.nativeRead, gemini);
+        final verified = <ModelFeature>{};
+        final url = item.source.toString();
+        final other = event('other');
+        final second = other.source.toString();
+        const text = '1|Factory output rose.\n2|Unsupported.';
+        final provider = BriefProvider(
+          service,
+          token: 'key',
+          language: 'en',
+          stocks: [ResearchStock('private', 'SECRET', 'private name')],
+          onCapabilities: (features) async => verified.addAll(features),
+          client: MockClient((req) async {
+            final data = jsonDecode(req.body);
+            expect(req.body, isNot(contains('SECRET')));
+            expect(req.body, contains(url));
+            expect(data['response_format'], isNull);
+            expect(data['text'], isNull);
+            final tool = data['tools'].single;
+            final Map<String, dynamic> response;
+            if (gemini) {
+              expect(tool, {'urlContext': {}});
+              expect(data['generationConfig'], isNull);
+              expect(req.headers['x-goog-api-key'], 'key');
+              response = {
+                'candidates': [
+                  {
+                    'content': {
+                      'parts': [
+                        {'thought': true, 'text': 'not visible'},
+                        {'text': '1|'},
+                        {'text': text.substring(2)},
+                      ],
+                    },
+                    'urlContextMetadata': {
+                      'urlMetadata': [
+                        {
+                          'retrievedUrl': url,
+                          'urlRetrievalStatus': 'URL_RETRIEVAL_STATUS_SUCCESS',
+                        },
+                        {
+                          'retrievedUrl': second,
+                          'urlRetrievalStatus': 'URL_RETRIEVAL_STATUS_PAYWALL',
+                        },
+                      ],
+                    },
+                  },
+                  {
+                    'urlContextMetadata': {
+                      'urlMetadata': [
+                        {
+                          'retrievedUrl': second,
+                          'urlRetrievalStatus': 'URL_RETRIEVAL_STATUS_SUCCESS',
+                        },
+                      ],
+                    },
+                  },
+                ],
+              };
+            } else if (service == ModelService.zai ||
+                service == ModelService.bigmodel) {
+              expect(tool['type'], 'web_search');
+              expect(
+                tool['web_search']['search_engine'],
+                service == ModelService.zai ? 'search-prime' : 'search_pro',
+              );
+              expect(tool['web_search']['search_result'], true);
+              expect(
+                tool['web_search']['search_domain_filter'],
+                item.source.host,
+              );
+              response = {
+                'choices': [
+                  {
+                    'message': {'content': text},
+                  },
+                ],
+                'web_search': [
+                  {'link': url},
+                  {'link': '$second/other'},
+                ],
+              };
+            } else {
+              expect(req.url.path, endsWith('/responses'));
+              expect(tool, {'type': 'web_search'});
+              expect(
+                data['include'],
+                service == ModelService.moonshot
+                    ? ['web_search_call.action.sources']
+                    : null,
+              );
+              response = {
+                'output': [
+                  for (final path in [url, second])
+                    {
+                      'type': 'web_search_call',
+                      'status': path == url ? 'completed' : 'failed',
+                      'action': {
+                        'type': 'search',
+                        'sources': [
+                          {'type': 'url', 'url': path},
+                        ],
+                      },
+                    },
+                  {
+                    'type': 'message',
+                    'content': [
+                      {'type': 'output_text', 'text': text},
+                    ],
+                  },
+                ],
+              };
+            }
+            return http.Response(jsonEncode(response), 200);
+          }),
+        );
+        final result = await provider.search(model, {1: item, 2: other});
+        expect(result, {
+          1: (
+            kind: gemini ? ArticleKind.page : ArticleKind.citation,
+            text: 'Factory output rose.',
+          ),
+        });
+        expect(verified, {
+          ModelFeature.tools,
+          gemini ? ModelFeature.read : ModelFeature.search,
+        });
+      },
+    );
+  }
   test('schema and tool options are model scoped, with independent report validation', () async {
     for (final m in ModelProfile.presets) {
       final schema = m.outputOptions(screening: false);
-      if (m.nativeSearch) {
+      if (m.webTools) {
         expect(m.searchOptions(['news.example.org'])['tools'], isNotEmpty);
       }
       if ([

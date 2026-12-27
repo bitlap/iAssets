@@ -275,7 +275,7 @@ class BriefProvider implements ResearchProvider {
     Map<int, PublicEvidence> selected,
   ) async {
     if (service != profile.service ||
-        !profile.nativeSearch ||
+        !profile.webTools ||
         !await available(profile)) {
       throw StateError('Search unavailable');
     }
@@ -293,6 +293,7 @@ class BriefProvider implements ResearchProvider {
       metadata!,
       output,
       selected,
+      service: service,
       verified: features,
     );
     if (features.isNotEmpty) await onCapabilities?.call(features);
@@ -321,7 +322,7 @@ class BriefProvider implements ResearchProvider {
     final String output;
     final research = text != probeText;
     final system = tools != null
-        ? WebResearch.instructions
+        ? WebResearch.toolInstructions(profile)
         : research
         ? instructions(prompts)
         : "";
@@ -432,9 +433,10 @@ class BriefProvider implements ResearchProvider {
                 .expand((o) => o['content'] as List)
                 .firstWhere((c) => c['type'] == 'output_text')['text'],
           ModelProtocol.generate =>
-            (body['candidates'][0]['content']['parts'] as List).firstWhere(
-              (c) => c['thought'] != true && c['text'] is String,
-            )['text'],
+            (body['candidates'][0]['content']['parts'] as List)
+                .where((c) => c['thought'] != true && c['text'] is String)
+                .map((c) => c['text'] as String)
+                .join(''),
           ModelProtocol.converse =>
             (body['output']['message']['content'] as List).firstWhere(
               (c) => c['text'] is String,

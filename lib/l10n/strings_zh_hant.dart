@@ -124,6 +124,7 @@ const Map<String, String> stringsZhHant = {
   "webExcerptLimit": "節錄字數上限（每篇）",
   "webResearch": "深度研究",
   "webResearchOff": "根據資訊標題和來源分析，不連網搜尋或讀取原文。",
+  "webReadHint": "模型僅連線讀取入選文章，不搜尋其他網頁。",
   "webToolsHint": "模型可連網搜尋。",
   "webArticleHint": "iAssets 可向模型傳送原文節錄，可能額外收費。",
   "modelSharing": "選擇並儲存模型，即允許在取得報告時向該服務傳送關聯股票名稱和代碼、公開標題、來源、日期和提示詞。",

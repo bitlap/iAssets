@@ -351,14 +351,23 @@ void main() {
     await t.tap(find.byIcon(Icons.close).last);
     await t.pumpAndSettle();
     expect(find.text('没有匹配结果'), findsNothing);
-    await t.enterText(find.byType(TextField), 'google flash-lite');
+    for (final (query, name) in [
+      ('智谱 联网搜索', 'glm-5.4'),
+      ('kimi 联网搜索', 'kimi-k3.1-pro'),
+      ('通义千问 联网搜索', 'qwen3.7-plus'),
+    ]) {
+      await t.enterText(find.byType(TextField), query);
+      await t.pumpAndSettle();
+      expect(find.textContaining(name), findsWidgets);
+    }
+    await t.enterText(find.byType(TextField), '谷歌 flash-lite');
     await t.pumpAndSettle();
     expect(
       find.text('generativelanguage.googleapis.com · generateContent'),
       findsOneWidget,
     );
     expect(find.textContaining('api.openai.com'), findsNothing);
-    expect(find.text('App 读取原文'), findsOneWidget);
+    expect(find.text('原文读取'), findsOneWidget);
     expect(find.text('结构化输出'), findsOneWidget);
     await t.tap(find.textContaining('gemini-3.5-flash-lite'));
     await t.pumpAndSettle();

@@ -129,6 +129,7 @@ const Map<String, String> stringsJa = {
   "webExcerptLimit": "記事ごとの最大抜粋文字数",
   "webResearch": "ディープリサーチ",
   "webResearchOff": "見出しと情報源を分析します。ウェブ検索や原文の取得は行いません。",
+  "webReadHint": "モデルは選択した記事のリンク先のみを読み取ります。",
   "webToolsHint": "モデルが公開見出しとリンクを検索できます。",
   "webArticleHint": "iAssets は公開記事の抜粋をモデルに送信できます。追加料金が発生する場合があります。",
   "modelSharing": "モデルを選んで保存すると、レポートの依頼時に関連銘柄の名称とコード、公開見出し、配信元、日付、指示文をそのモデルに送信することに同意したものとみなされます。",

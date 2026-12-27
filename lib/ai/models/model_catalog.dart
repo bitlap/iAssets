@@ -65,19 +65,31 @@ enum ModelService {
     'Alibaba Cloud',
     base: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1',
     protocol: ModelProtocol.chat,
-    models: ['qwen-plus', 'qwen-flash', 'qwen-max'],
+    models: [
+      'qwen3.7-plus',
+      'qwen3.7-flash',
+      'qwen3.7-max',
+      'qwen-plus',
+      'qwen-flash',
+      'qwen-max',
+    ],
   ),
   moonshot(
-    'Moonshot AI',
+    'Kimi · Moonshot AI',
     base: 'https://api.moonshot.ai/v1',
-    protocol: ModelProtocol.chat,
-    models: ['kimi-k2.5'],
+    protocol: ModelProtocol.responses,
+    models: ['kimi-k3.1-pro', 'kimi-k3.1-pro-highspeed', 'kimi-k3'],
   ),
   zai(
     'Z.ai',
     base: 'https://api.z.ai/api/paas/v4',
     protocol: ModelProtocol.chat,
-    models: ['glm-5.1', 'glm-4.7'],
+    models: ['glm-5.4', 'glm-5.3', 'glm-5.3-flash', 'glm-5.1', 'glm-4.7'],
+  ),
+  bigmodel(
+    'Zhipu AI · BigModel',
+    base: 'https://open.bigmodel.cn/api/paas/v4',
+    models: ['glm-5.4', 'glm-5.3', 'glm-5.3-flash'],
   ),
   minimax(
     'MiniMax',
@@ -135,8 +147,12 @@ class ModelProfile {
         ModelProfile(service: service, model: model),
   ]);
 
-  ModelProtocol get wire =>
-      service == ModelService.custom ? protocol : service.protocol;
+  ModelProtocol get wire => switch (service) {
+    ModelService.custom => protocol,
+    ModelService.alibaba when model.startsWith('qwen3.7-') =>
+      ModelProtocol.responses,
+    _ => service.protocol,
+  };
   String get baseUrl =>
       service == ModelService.custom ? endpoint : service.base;
 

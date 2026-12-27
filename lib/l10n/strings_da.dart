@@ -127,6 +127,7 @@ const Map<String, String> stringsDa = {
   "webExcerptLimit": "Maks. tegn pr. uddrag",
   "webResearch": "Dybdegående analyse",
   "webResearchOff": "Analyserer overskrifter og kilder uden at søge på nettet eller læse artikler.",
+  "webReadHint": "Modellen læser kun de valgte artiklers links.",
   "webToolsHint": "Modellen kan søge efter offentlige overskrifter og links.",
   "webArticleHint": "iAssets kan sende uddrag af offentlige artikler til modellen. Ekstra gebyrer kan forekomme.",
   "modelSharing": "Når du vælger og gemmer en model, tillader du, at aktienavne, symboler, offentlige overskrifter, kilder, datoer og instruktioner sendes til den ved bestilling af en rapport.",

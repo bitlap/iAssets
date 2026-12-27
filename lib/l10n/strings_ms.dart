@@ -128,6 +128,7 @@ const Map<String, String> stringsMs = {
   "webExcerptLimit": "Maks. aksara setiap petikan",
   "webResearch": "Kajian mendalam",
   "webResearchOff": "Menganalisis tajuk dan sumber tanpa carian web atau membaca artikel.",
+  "webReadHint": "Model hanya membaca pautan artikel yang dipilih.",
   "webToolsHint": "Model boleh mencari tajuk dan pautan awam.",
   "webArticleHint": "iAssets boleh menghantar petikan artikel awam kepada model. Caj tambahan mungkin dikenakan.",
   "modelSharing": "Memilih dan menyimpan model membenarkan nama dan kod saham berkaitan, tajuk umum, sumber, tarikh serta arahan dihantar kepadanya apabila laporan diminta.",

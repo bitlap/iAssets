@@ -743,7 +743,9 @@ class _EditorState extends State<_Editor> {
                               ? L10n.t('webResearchOff')
                               : [
                                   if (selectedModel.nativeSearch)
-                                    L10n.t('webToolsHint'),
+                                    L10n.t('webToolsHint')
+                                  else if (selectedModel.nativeRead)
+                                    L10n.t('webReadHint'),
                                   L10n.t('webArticleHint'),
                                 ].join(' '),
                           style: TextStyles.body13Grey.copyWith(height: 1.4),

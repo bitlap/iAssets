@@ -5,7 +5,7 @@ List<String> _modelLabels(ModelProfile model) => [
   if (model.nativeSearch) L10n.t('capSearch'),
   L10n.t(model.supports(ModelFeature.read) ? 'capRead' : 'capAppRead'),
   if (model.supports(ModelFeature.structured))
-    model.service == ModelService.deepSeek ? 'JSON' : L10n.t('capStructured'),
+    model.jsonObject ? 'JSON' : L10n.t('capStructured'),
 ];
 
 Widget _modelBadges(ModelProfile model) => Wrap(
@@ -49,7 +49,7 @@ Widget _capabilityPanel(ModelProfile model, Set<ModelFeature> verified) {
     final used = verified.contains(feature);
     final supported = model.supports(feature);
     final label = feature == ModelFeature.structured && supported
-        ? '${L10n.t(feature.label)} · ${model.service == ModelService.deepSeek ? 'JSON' : 'JSON Schema'}'
+        ? '${L10n.t(feature.label)} · ${model.jsonObject ? 'JSON' : 'JSON Schema'}'
         : L10n.t(feature.label);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppLayout.sectionGap),

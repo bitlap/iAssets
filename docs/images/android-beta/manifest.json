@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "0b0877df4428f2467a36b4eab84155ed52d564b6c6e95c247009135f2a79b95c",
+    "uiSha256": "7682da16cb25b2ee1c3edbf0f54d4005ddfe353c0642842140fe2d308f860d9a",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "已复核手机和平板三语八个展示场景，深度研究上限仅在智能体设置中调整，原展示图不变。"
+    "reason": "已复核手机和平板三语八个展示场景，联网工具、模型目录和深度研究说明不涉及原展示图。"
   }
 }

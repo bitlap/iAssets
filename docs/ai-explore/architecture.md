@@ -52,11 +52,16 @@ flowchart TD
 
 [模型能力](../../lib/ai/models/model_capabilities.dart)按原厂、型号和已实现的协议选项判定，区分 JSON 对象和 JSON Schema。有效结构化结果、匹配原文地址的工具返回和摘要才会触发对应验证。连接测试、缓存和设备补读不计入。SQLite 按模型配置保存已验证的能力标记，更换密钥或删除配置时清除。
 
-- [能力表](../../lib/ai/models/model_capabilities.dart)按厂商和型号匹配。预置 OpenAI、xAI、Claude 和 [DeepSeek Flash](https://api-docs.deepseek.com/guides/web_tools/) 可由模型调用搜索工具。Claude 和 DeepSeek Flash 还可调用原文读取工具。其他配置直接走设备读取。
+- [能力表](../../lib/ai/models/model_capabilities.dart)按厂商、型号和协议选择工具。
+  - OpenAI、xAI、Claude、[DeepSeek Flash](https://api-docs.deepseek.com/guides/web_tools/) 支持搜索，其中 OpenAI、Claude 和 DeepSeek Flash 也可读取原文。
+  - [智谱 BigModel](https://docs.bigmodel.cn/cn/guide/tools/web-search) 和 [Z.ai](https://docs.z.ai/guides/tools/web-search) 使用各自的搜索引擎，按 `web_search[].link` 核对来源。两站密钥独立。
+  - [Kimi K3](https://platform.kimi.ai/docs/api/responses) 和 [Qwen 3.7](https://www.alibabacloud.com/help/en/model-studio/web-search) 使用 Responses，核对已完成搜索的 `action.sources`。
+  - [Gemini URL Context](https://ai.google.dev/api/generate-content) 仅读取入选链接，要求首个候选的 `urlRetrievalStatus` 为成功。依据 [Google 搜索使用条款](https://ai.google.dev/gemini-api/terms#grounding-with-google-search)，报告流程不调用 Google Search。
+  - 其他配置由设备读取原文。
 - [检索](../../lib/ai/models/web_research.dart)只使用编号、公开标题、域名、日期和文章链接。工具返回的网址须与入选链接相同。仅搜索引用不计入原文篇数。笔记、评价、关联股票和用户提示词不进入搜索。筛选、综合、研究回顾及后台刷新不调用搜索。
 - [读取上限](../../lib/ai/core/research_limits.dart)由智能体保存。按模型排序取每源前 1–20 篇合规链接，保留原引用编号。原厂搜索和设备补读共用这批链接。每篇传给分析模型的节选上限可选 200–12,000 个字符，默认每源 8 篇、每篇 1,200 字。两项设置参与深度研究的缓存键。标题筛选缓存按实际筛选上限区分。原厂工具返回简短摘要，节选字数上限不要求模型扩写。
 - [设备读取](../../lib/ai/feeds/article_reader.dart)只请求入选的公开 HTTPS 文章，不带查询参数、密钥或 Cookie，不跟随重定向。并发 2，每篇限 750 KB、5 秒。标题匹配后按智能体的字数上限提取正文，跳过受限页面。节选仅供本轮分析，报告保存原文篇数。缺少正文时要求模型区分标题推断与检索引用。
-- 预置 OpenAI、xAI、Claude、Gemini 使用 JSON Schema，DeepSeek 使用 JSON 对象模式。其他配置使用提示词指定格式。所有结果在本机校验编号、引用、数字与交易建议。
+- 预置 OpenAI、xAI、Claude、Gemini、Kimi K3 使用 JSON Schema，DeepSeek、GLM-5.4、GLM-5.3 和 GLM-5.3-Flash 使用 JSON 对象模式。其他配置使用提示词指定格式。所有结果在本机校验编号、引用、数字与交易建议。
 
 ## 调用与费用
 

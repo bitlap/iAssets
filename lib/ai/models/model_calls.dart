@@ -376,7 +376,7 @@ class ModelRequest {
            profile.toJson(),
            if (webResearch)
              [
-               'web-v2',
+               'web-v3',
                reading.articles,
                reading.characters,
                for (final event in events) event.source.toString(),

@@ -128,6 +128,7 @@ const Map<String, String> stringsDe = {
   "webExcerptLimit": "Max. Zeichen pro Auszug",
   "webResearch": "Tiefenrecherche",
   "webResearchOff": "Analyse anhand von Schlagzeilen und Quellen ohne Websuche oder Artikelabruf.",
+  "webReadHint": "Das Modell liest nur die verlinkten Artikel der Auswahl.",
   "webToolsHint": "Das Modell kann öffentliche Titel und Links suchen.",
   "webArticleHint": "iAssets kann Auszüge öffentlicher Artikel an das Modell senden. Zusatzkosten sind möglich.",
   "modelSharing": "Mit Auswahl und Speichern erlaubst du, bei Berichtsanforderungen Aktiennamen und Kürzel, öffentliche Titel, Quellen, Daten und Anweisungen an das Modell zu senden.",

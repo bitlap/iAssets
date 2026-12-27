@@ -16,6 +16,10 @@ extension ModelCapabilities on ModelProfile {
   bool get nativeSearch =>
       service.models.contains(model) &&
       switch (service) {
+        ModelService.alibaba => wire == ModelProtocol.responses,
+        ModelService.zai ||
+        ModelService.bigmodel ||
+        ModelService.moonshot ||
         ModelService.openAI ||
         ModelService.xai ||
         ModelService.anthropic => true,
@@ -23,21 +27,42 @@ extension ModelCapabilities on ModelProfile {
         _ => false,
       };
 
+  bool get nativeRead =>
+      service.models.contains(model) &&
+      switch (service) {
+        ModelService.gemini ||
+        ModelService.anthropic ||
+        ModelService.openAI => true,
+        ModelService.deepSeek => nativeSearch,
+        _ => false,
+      };
+  bool get webTools => nativeSearch || nativeRead;
+  bool get jsonObject =>
+      service.models.contains(model) &&
+      switch (service) {
+        ModelService.deepSeek => true,
+        ModelService.zai || ModelService.bigmodel => const {
+          'glm-5.4',
+          'glm-5.3',
+          'glm-5.3-flash',
+        }.contains(model),
+        _ => false,
+      };
+
   bool supports(ModelFeature feature) => switch (feature) {
-    ModelFeature.search || ModelFeature.tools => nativeSearch,
-    ModelFeature.read =>
-      nativeSearch &&
-          switch (service) {
-            ModelService.deepSeek ||
-            ModelService.anthropic ||
-            ModelService.openAI => true,
-            _ => false,
-          },
+    ModelFeature.search => nativeSearch,
+    ModelFeature.tools => webTools,
+    ModelFeature.read => nativeRead,
     ModelFeature.structured => outputOptions(screening: false).isNotEmpty,
   };
 
   Json outputOptions({required bool screening}) {
     if (!service.models.contains(model)) return {};
+    if (jsonObject) {
+      return {
+        'response_format': {'type': 'json_object'},
+      };
+    }
     final item = screening
         ? {'type': 'integer'}
         : {
@@ -61,7 +86,7 @@ extension ModelCapabilities on ModelProfile {
       'additionalProperties': false,
     };
     return switch (service) {
-      ModelService.openAI || ModelService.xai => {
+      ModelService.moonshot || ModelService.openAI || ModelService.xai => {
         'text': {
           'format': {
             'type': 'json_schema',
@@ -82,19 +107,45 @@ extension ModelCapabilities on ModelProfile {
           'responseJsonSchema': schema,
         },
       },
-      ModelService.deepSeek => {
-        'response_format': {'type': 'json_object'},
-      },
       _ => {},
     };
   }
 
   Json searchOptions(List<String> hosts) {
-    if (!nativeSearch || hosts.isEmpty) {
+    if (!webTools || hosts.isEmpty) {
       throw ArgumentError('Search not available');
     }
     final domains = hosts.toSet().take(5).toList();
     return switch (service) {
+      // URL Context reads only supplied articles. Google Search grounding
+      // results cannot enter the report cache or subsequent analysis.
+      ModelService.gemini => {
+        'tools': [
+          {'urlContext': <String, dynamic>{}},
+        ],
+      },
+      ModelService.zai || ModelService.bigmodel => {
+        'tools': [
+          {
+            'type': 'web_search',
+            'web_search': {
+              'enable': true,
+              'search_engine': service == ModelService.zai
+                  ? 'search-prime'
+                  : 'search_pro',
+              'search_result': true,
+              if (domains.length == 1) 'search_domain_filter': domains.single,
+            },
+          },
+        ],
+      },
+      ModelService.moonshot || ModelService.alibaba => {
+        'tools': [
+          {'type': 'web_search'},
+        ],
+        if (service == ModelService.moonshot)
+          'include': ['web_search_call.action.sources'],
+      },
       ModelService.deepSeek => {
         'tools': [
           {'type': 'deepseek_web_search'},

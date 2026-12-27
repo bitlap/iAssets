@@ -313,6 +313,7 @@ void main() {
       ModelService.alibaba: 'dashscope-intl.aliyuncs.com',
       ModelService.moonshot: 'api.moonshot.ai',
       ModelService.zai: 'api.z.ai',
+      ModelService.bigmodel: 'open.bigmodel.cn',
       ModelService.minimax: 'api.minimax.io',
       ModelService.cohere: 'api.cohere.ai',
       ModelService.amazon: 'bedrock-runtime.us-east-1.amazonaws.com',
@@ -330,13 +331,19 @@ void main() {
       expect(profile.valid, isTrue);
       final wire = profile.wire;
       const rows = '[{"text":"Chip supply","ids":[1]}]';
-      final structured = {
-        ModelService.openAI,
-        ModelService.xai,
-        ModelService.anthropic,
-        ModelService.gemini,
-        ModelService.deepSeek,
-      }.contains(profile.service);
+      final structured =
+          {
+            ModelService.openAI,
+            ModelService.xai,
+            ModelService.anthropic,
+            ModelService.gemini,
+            ModelService.deepSeek,
+            ModelService.moonshot,
+            ModelService.bigmodel,
+          }.contains(profile.service) ||
+          (profile.service == ModelService.zai &&
+              profile.model.startsWith('glm-5.') &&
+              profile.model != 'glm-5.1');
       final summary = structured ? '{"items":$rows}' : rows;
       final client = MockClient((req) async {
         expect(req.url.host, hosts[profile.service]);

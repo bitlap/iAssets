@@ -128,6 +128,7 @@ const Map<String, String> stringsCs = {
   "webExcerptLimit": "Max. znaků v úryvku",
   "webResearch": "Hloubkový průzkum",
   "webResearchOff": "Analýza titulků a zdrojů bez vyhledávání na webu a čtení článků.",
+  "webReadHint": "Model čte pouze odkazy na vybrané články.",
   "webToolsHint": "Model může hledat veřejné titulky a odkazy.",
   "webArticleHint": "iAssets může modelu posílat úryvky veřejných článků. Mohou být účtovány další poplatky.",
   "modelSharing": "Výběrem a uložením modelu povolíte při žádosti o zprávu odeslat modelu názvy a symboly akcií, veřejné titulky, zdroje, data a pokyny.",

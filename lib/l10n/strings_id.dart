@@ -128,6 +128,7 @@ const Map<String, String> stringsId = {
   "webExcerptLimit": "Maks. karakter per kutipan",
   "webResearch": "Riset mendalam",
   "webResearchOff": "Menganalisis judul dan sumber tanpa menelusuri web atau membaca artikel.",
+  "webReadHint": "Model hanya membaca tautan artikel yang dipilih.",
   "webToolsHint": "Model dapat mencari judul dan tautan publik.",
   "webArticleHint": "iAssets dapat mengirim kutipan artikel publik ke model. Biaya tambahan mungkin berlaku.",
   "modelSharing": "Memilih dan menyimpan model mengizinkan pengiriman nama dan kode saham terkait, judul publik, sumber, tanggal dan instruksi ke model itu saat meminta laporan.",

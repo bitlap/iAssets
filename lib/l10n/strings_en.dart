@@ -125,6 +125,7 @@ const Map<String, String> stringsEn = {
   "webExcerptLimit": "Max characters per excerpt",
   "webResearch": "Deep research",
   "webResearchOff": "Analyze headlines and sources without searching the web or reading articles.",
+  "webReadHint": "The model reads only the selected article links.",
   "webToolsHint": "The model can search public headlines and links.",
   "webArticleHint": "iAssets may send public article excerpts to the model. Extra fees may apply.",
   "modelSharing": "Selecting a model and saving allows linked stock names and tickers, public headlines, sources, dates and prompts to be sent to it when you request a report.",

@@ -15,6 +15,13 @@ class _ModelPickerState extends State<_ModelPicker> {
     final results = ModelProfile.presets.where((m) {
       final text = [
         m.vendorLabel,
+        switch (m.service) {
+          ModelService.gemini => '谷歌',
+          ModelService.zai || ModelService.bigmodel => '智谱 智譜 zhipu',
+          ModelService.moonshot => '月之暗面',
+          ModelService.alibaba => '阿里 通义千问 通義千問',
+          _ => '',
+        },
         m.model,
         m.baseUrl,
         m.wire.label,
