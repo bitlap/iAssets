@@ -428,7 +428,7 @@ void main() {
       final group = find.descendant(of: empty, matching: find.byType(Row));
       final bounds = t.getRect(find.byType(CustomScrollView));
       final header = find
-          .ancestor(of: find.text('关联报告 · 0'), matching: find.byType(Row))
+          .ancestor(of: find.text('关联报告'), matching: find.byType(Row))
           .first;
       expect(find.text(L10n.t('profitNoData')), findsOneWidget);
       expect(t.getCenter(group).dx, closeTo(bounds.center.dx, 1));
@@ -436,6 +436,15 @@ void main() {
         t.getCenter(group).dy,
         closeTo((t.getBottomLeft(header).dy + bounds.bottom) / 2, 1),
       );
+      await t.pageBack();
+      await t.pumpAndSettle();
+      await tap(find.byKey(const ValueKey('report-filter-all')));
+      if (entry == 'open-news' && find.text('Story title').evaluate().isEmpty) {
+        await tap(find.byType(ExpansionTile).first);
+      }
+      expect(find.text('Story title'), findsOneWidget);
+      expect(find.textContaining('关联报告'), findsNothing);
+      expect(published, findsOneWidget);
     });
   }
 }

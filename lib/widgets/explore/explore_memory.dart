@@ -306,7 +306,7 @@ class _MemoryPageState extends State<_MemoryPage>
                               row.sequence > selected.cursor)
                             '●',
                           row.event.source.host,
-                          _relatedReports(counts[row.event.id] ?? 0),
+                          ?_relatedReports(counts[row.event.id]),
                           if (row.corrected) L10n.t('exploreRevised'),
                         ].join(' · '),
                         style: TextStyles.body13Grey,

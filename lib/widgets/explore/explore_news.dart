@@ -824,7 +824,7 @@ class _NewsState extends State<_News>
                     _row(
                       item,
                       group: (host: uri.host, branch: feed.branch),
-                      reportCount: counts[item.id] ?? 0,
+                      reportCount: counts[item.id],
                       onTap: () => _showEvidence(item),
                     ),
                 ],

@@ -80,7 +80,11 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
     String? translation,
     VoidCallback? onTap,
   }) {
-    final changed = journal.changes.contains(e.id);
+    final metadata = [
+      if (e.branch != group?.branch) L10n.t(e.branch.label),
+      ?_relatedReports(reportCount),
+      if (journal.changes.contains(e.id)) L10n.t('exploreRevised'),
+    ];
     // Publisher credits remain visible even when the feed host matches.
     final credit = preview
         ? L10n.t('demoResearch')
@@ -101,14 +105,8 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (translation != null) Text(e.fact, style: TextStyles.body13Grey),
-            Text(
-              [
-                if (e.branch != group?.branch) L10n.t(e.branch.label),
-                if (reportCount != null) _relatedReports(reportCount),
-                if (changed) L10n.t('exploreRevised'),
-              ].join(' · '),
-              style: TextStyles.body13Grey,
-            ),
+            if (metadata.isNotEmpty)
+              Text(metadata.join(' · '), style: TextStyles.body13Grey),
             if (credit != null) Text(credit, style: TextStyles.accentLink),
             _publishedAt(e),
           ],

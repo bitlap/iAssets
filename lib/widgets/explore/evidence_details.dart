@@ -5,8 +5,9 @@ Widget _publishedAt(PublicEvidence event) => Text(
   style: TextStyles.body13Grey,
 );
 
-String _relatedReports(int count) =>
-    '${L10n.t("relatedReports")} · ${_count(count)}';
+String? _relatedReports(int? count) => count != null && count > 0
+    ? '${L10n.t("relatedReports")} · ${_count(count)}'
+    : null;
 
 mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
   Future<void> _showEvidence(PublicEvidence event) async {
@@ -105,7 +106,10 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
     }
 
     final heading = [
-      _sectionHeading(Icons.link, _relatedReports(links.length)),
+      _sectionHeading(
+        Icons.link,
+        _relatedReports(links.length) ?? L10n.t('relatedReports'),
+      ),
       if (all.isNotEmpty) ...[
         _gap,
         _reportTypeFilter(
