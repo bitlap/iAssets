@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "152fb5840b45d5da6ad3b148b5c29044c127f490f220938a0e66f2d29a0916cf",
+    "uiSha256": "3ea98be00f599ee0347fdb4c5c07d6145d3e4885e3af551098fd0c37fea3de85",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "仅改 AI 探索卡片内未选中选项的底色和文字色。设置和加密货币使用非嵌入选项，手机和平板三语各八个展示场景不变。"
+    "reason": "AI 探索内部的选择、删除、引用和加载状态配色调整，通用主按钮保留原有加载配色。手机和平板三语八个截图场景未展示这些状态。"
   }
 }

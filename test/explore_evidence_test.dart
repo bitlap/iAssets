@@ -7,6 +7,7 @@ import 'package:assets/ai/storage/research_database.dart';
 import 'package:assets/ai/storage/research_store.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/utils/date_time_util.dart';
+import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/empty_state_widget.dart';
 import 'package:assets/widgets/explore/explore_page.dart';
@@ -419,6 +420,10 @@ void main() {
       expect(find.text(L10n.t('profitNoData')), findsOneWidget);
       await tap(find.text('资讯 1'));
       await tap(find.text('Cited finding'));
+      final citation = t.widget<ActionChip>(find.byType(ActionChip).first);
+      expect(citation.backgroundColor, AppColors.surfaceMuted);
+      expect(citation.labelStyle!.color, AppColors.textPrimary);
+      expect(citation.side, BorderSide.none);
       expect(find.byKey(const ValueKey('report-evidence')), findsOneWidget);
       expect(find.byKey(const ValueKey('add-note')), findsOneWidget);
       await t.pageBack();

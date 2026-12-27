@@ -50,9 +50,20 @@ class AppButtonStyle {
     tapTargetSize: MaterialTapTargetSize.padded,
   );
 
-  static ButtonStyle filled({Color? background, bool? dark}) {
+  static ButtonStyle filled({
+    Color? background,
+    bool? dark,
+    bool busy = false,
+  }) {
     final isDark = dark ?? AppColors.isDark;
     final color = background ?? AppColors.primaryButton;
+    // While processing, taps are disabled but the action remains active.
+    if (busy) {
+      return base().copyWith(
+        backgroundColor: WidgetStatePropertyAll(color),
+        foregroundColor: const WidgetStatePropertyAll(AppColors.onAccent),
+      );
+    }
     return base().copyWith(
       backgroundColor: WidgetStateProperty.resolveWith((states) {
         if (states.contains(WidgetState.disabled)) {

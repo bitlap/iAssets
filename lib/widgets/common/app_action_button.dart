@@ -81,7 +81,8 @@ class _AppActionButtonState extends State<AppActionButton> {
     final enabled = widget.onTap != null && !busy;
     final style =
         AppButtonStyle.filled(
-          background: widget.gradient == null
+          busy: busy,
+          background: busy || widget.gradient == null
               ? widget.background
               : Colors.transparent,
         ).copyWith(
@@ -92,15 +93,7 @@ class _AppActionButtonState extends State<AppActionButton> {
       key: widget.buttonKey,
       statesController: _states,
       onPressed: enabled ? _run : null,
-      // 处理中仍保留主操作颜色，用进度及无障碍状态说明不可重复提交。
-      style: busy
-          ? style.copyWith(
-              backgroundColor: WidgetStatePropertyAll(
-                widget.background ?? const Color(0xFF0066DD),
-              ),
-              foregroundColor: const WidgetStatePropertyAll(Colors.white),
-            )
-          : style,
+      style: style,
       child: AppButtonLabel(text: widget.text, loading: busy),
     );
     return ValueListenableBuilder<bool>(

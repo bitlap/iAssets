@@ -161,6 +161,7 @@ class _NoteDetailsState extends State<_NoteDetails>
             IconButton(
               key: const ValueKey('edit-note'),
               tooltip: L10n.t('activityEdit'),
+              color: AppColors.accent,
               icon: const Icon(Icons.edit_outlined),
               onPressed: () => Navigator.pop(context, true),
             ),

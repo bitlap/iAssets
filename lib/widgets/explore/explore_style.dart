@@ -28,6 +28,25 @@ const _searchPadding = EdgeInsets.symmetric(
   vertical: AppLayout.sectionGap,
 );
 
+Widget _sourceSelection(bool selected) => Icon(
+  selected ? Icons.check_circle : Icons.radio_button_unchecked,
+  color: selected ? AppColors.accent : AppColors.textSecondary,
+);
+
+// The dark red used for solid buttons needs a lighter foreground on dark cards.
+Color get _deleteColor =>
+    AppColors.isDark ? AppColors.danger : AppColors.destructiveButton;
+
+Widget _deleteAction(String label, VoidCallback? onPressed) => TextButton(
+  style: TextButton.styleFrom(
+    foregroundColor: _deleteColor,
+    disabledForegroundColor: AppColors.textSecondary,
+    textStyle: _ExploreText.title,
+  ),
+  onPressed: onPressed,
+  child: Text(label),
+);
+
 Widget get _disclosure =>
     Icon(Icons.chevron_right, size: 18, color: AppColors.textSecondary);
 

@@ -8,6 +8,7 @@ import 'package:assets/ai/storage/research_store.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/services/privacy_service.dart';
 import 'package:assets/widgets/explore/stock_explore_action.dart';
+import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/app_ui.dart';
 import 'package:assets/widgets/common/form_sheet.dart'
@@ -567,6 +568,20 @@ void main() {
       await tester.tap(refresh);
       await tester.pumpAndSettle();
       final panel = find.byKey(const ValueKey('refresh-reminders'));
+      final intervals = tester.widgetList<ChoiceChip>(
+        find.descendant(of: panel, matching: find.byType(ChoiceChip)),
+      );
+      expect(intervals.where((chip) => chip.selected), hasLength(1));
+      expect(intervals.where((chip) => !chip.selected), isNotEmpty);
+      for (final chip in intervals) {
+        expect(chip.backgroundColor, AppColors.surfaceMuted);
+        expect(chip.selectedColor, AppColors.primaryButton);
+        expect(
+          chip.labelStyle!.color,
+          chip.selected ? AppColors.onAccent : AppColors.textPrimary,
+        );
+        expect(chip.side, BorderSide.none);
+      }
       expect(
         find.descendant(of: panel, matching: find.text('暂停订阅')),
         findsOneWidget,

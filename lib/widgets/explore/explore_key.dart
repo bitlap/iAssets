@@ -108,11 +108,7 @@ class _ModelListState extends State<_ModelList> {
             ),
           IconButton(
             tooltip: L10n.t('btnDelete'),
-            icon: Icon(
-              Icons.delete_outline,
-              color: AppColors.destructiveButton,
-              size: 20,
-            ),
+            icon: Icon(Icons.delete_outline, color: _deleteColor, size: 20),
             onPressed: () => remove(model),
           ),
         ],

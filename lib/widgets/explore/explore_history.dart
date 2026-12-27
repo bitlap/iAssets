@@ -322,9 +322,9 @@ class _FeedbackPanelState extends State<_FeedbackPanel>
                 onPressed: busy
                     ? null
                     : () => setState(() => rating = rating == i ? 0 : i),
+                color: i <= rating ? AppColors.warningText : AppColors.accent,
                 icon: Icon(
                   i <= rating ? Icons.star_rounded : Icons.star_outline_rounded,
-                  color: i <= rating ? AppColors.warning : AppColors.accent,
                   size: 29,
                 ),
               ),

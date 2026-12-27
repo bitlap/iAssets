@@ -156,6 +156,8 @@ class _ResearchPickerState extends State<_ResearchPicker> {
                         widget.isHeld,
                         market: markets[s.id],
                         Checkbox(
+                          activeColor: AppColors.primaryButton,
+                          checkColor: AppColors.onAccent,
                           value: chosen.containsKey(s.id),
                           onChanged: (_) => toggle(),
                         ),

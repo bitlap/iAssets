@@ -193,6 +193,12 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                             for (final (index, event) in r.events.indexed)
                               if (c.evidenceIds.contains(event.id))
                                 ActionChip(
+                                  backgroundColor: AppColors.surfaceMuted,
+                                  surfaceTintColor: Colors.transparent,
+                                  side: BorderSide.none,
+                                  labelStyle: TextStyles.filterLabel.copyWith(
+                                    color: AppColors.textPrimary,
+                                  ),
                                   label: Text(
                                     '[${index + 1}]',
                                     overflow: TextOverflow.ellipsis,

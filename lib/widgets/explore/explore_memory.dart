@@ -324,14 +324,9 @@ class _MemoryPageState extends State<_MemoryPage>
             child: Text(L10n.t('profitExpand')),
           ),
         _gap,
-        TextButton(
-          onPressed: desk.busy(agent.id) ? null : _clear,
-          child: Text(
-            L10n.t('memoryClear'),
-            style: _ExploreText.title.copyWith(
-              color: AppColors.destructiveButton,
-            ),
-          ),
+        _deleteAction(
+          L10n.t('memoryClear'),
+          desk.busy(agent.id) ? null : _clear,
         ),
       ],
     );

@@ -140,12 +140,7 @@ class _DiscoverFeedsState extends State<_DiscoverFeeds> {
                 subtitle: _tileDetail(
                   Text(feed.address, style: _ExploreText.detail),
                 ),
-                trailing: Icon(
-                  chosen.contains(feed)
-                      ? Icons.check_circle
-                      : Icons.radio_button_unchecked,
-                  color: AppColors.accent,
-                ),
+                trailing: _sourceSelection(chosen.contains(feed)),
                 onTap: () => setState(() {
                   if (!chosen.add(feed)) chosen.remove(feed);
                 }),

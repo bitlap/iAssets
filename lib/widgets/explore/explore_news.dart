@@ -27,12 +27,15 @@ class _ReportButton extends StatelessWidget {
     children: [
       FilledButton(
         key: const ValueKey('get-report'),
-        style: AppButtonStyle.filled(),
+        style: AppButtonStyle.filled(busy: loading),
         onPressed: loading ? null : onPressed,
         child: loading
             ? const SizedBox.square(
                 dimension: 20,
-                child: CircularProgressIndicator(strokeWidth: 2),
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: AppColors.onAccent,
+                ),
               )
             : Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -674,7 +677,8 @@ class _NewsState extends State<_News>
                   )
                 else if (!preview)
                   IconButton(
-                    icon: Icon(Icons.refresh, color: AppColors.accent),
+                    color: AppColors.accent,
+                    icon: const Icon(Icons.refresh),
                     tooltip: L10n.t('cryptoRefresh'),
                     onPressed:
                         agent.plan.paused ||

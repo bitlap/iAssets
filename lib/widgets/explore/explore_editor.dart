@@ -186,12 +186,7 @@ class _EditorState extends State<_Editor> {
                     style: _ExploreText.detail,
                   ),
                 ),
-                trailing: Icon(
-                  selectedFeeds.contains(match.feed)
-                      ? Icons.check_circle
-                      : Icons.radio_button_unchecked,
-                  color: AppColors.accent,
-                ),
+                trailing: _sourceSelection(selectedFeeds.contains(match.feed)),
                 onTap: () => setState(() {
                   if (!selectedFeeds.add(match.feed)) {
                     selectedFeeds.remove(match.feed);
@@ -787,6 +782,7 @@ class _EditorState extends State<_Editor> {
                                   : null,
                               suffixIcon: IconButton(
                                 tooltip: L10n.t('btnDelete'),
+                                color: _deleteColor,
                                 icon: const Icon(Icons.remove_circle_outline),
                                 onPressed: () => setState(() {
                                   feeds[b]!.remove(f);
@@ -1001,6 +997,7 @@ class _EditorState extends State<_Editor> {
                   tooltip: L10n.t('btnDelete'),
                   onPressed: () =>
                       setState(() => replaceStocks([...stocks]..remove(stock))),
+                  color: _deleteColor,
                   icon: const Icon(Icons.remove_circle_outline),
                 ),
               ),
@@ -1219,14 +1216,9 @@ class _EditorState extends State<_Editor> {
             if (section == _Section.agent ||
                 (section == _Section.note && widget.note != null)) ...[
               _gap,
-              TextButton(
-                onPressed: () => submit(remove: true),
-                child: Text(
-                  L10n.t('btnDelete'),
-                  style: _ExploreText.title.copyWith(
-                    color: AppColors.destructiveButton,
-                  ),
-                ),
+              _deleteAction(
+                L10n.t('btnDelete'),
+                saving ? null : () => submit(remove: true),
               ),
             ],
           ],
@@ -1312,6 +1304,7 @@ class _PromptFieldsState extends State<_PromptFields> {
               onPressed: widget.prompts.overrides.containsKey(kind)
                   ? () => restore(kind)
                   : null,
+              color: AppColors.accent,
               icon: const Icon(Icons.restore_rounded, size: 20),
             ),
           ],
