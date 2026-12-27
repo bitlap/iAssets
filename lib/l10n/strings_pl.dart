@@ -116,6 +116,8 @@ const Map<String, String> stringsPl = {
   "aiUpdated": "Odświeżono",
   "sourceCatalog": "Katalog źródeł",
   "originalsRead": "Pobrane oryginały",
+  "webArticleLimit": "Maks. artykułów na źródło",
+  "webExcerptLimit": "Maks. znaków we fragmencie",
   "webResearch": "Pogłębiona analiza",
   "webResearchOff": "Analiza nagłówków i źródeł bez wyszukiwania w sieci i czytania artykułów.",
   "webToolsHint": "Model może wyszukiwać publiczne nagłówki i linki.",

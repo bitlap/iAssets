@@ -115,6 +115,8 @@ const Map<String, String> stringsCs = {
   "aiUpdated": "Obnoveno",
   "sourceCatalog": "Katalog zdrojů",
   "originalsRead": "Načtené originály",
+  "webArticleLimit": "Max. článků na zdroj",
+  "webExcerptLimit": "Max. znaků v úryvku",
   "webResearch": "Hloubkový průzkum",
   "webResearchOff": "Analýza titulků a zdrojů bez vyhledávání na webu a čtení článků.",
   "webToolsHint": "Model může hledat veřejné titulky a odkazy.",

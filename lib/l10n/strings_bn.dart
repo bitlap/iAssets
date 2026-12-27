@@ -113,6 +113,8 @@ const Map<String, String> stringsBn = {
   "aiUpdated": "রিফ্রেশ সম্পন্ন",
   "sourceCatalog": "উৎসের তালিকা",
   "originalsRead": "প্রাপ্ত মূল নিবন্ধ",
+  "webArticleLimit": "প্রতি উৎসে সর্বোচ্চ নিবন্ধ",
+  "webExcerptLimit": "প্রতি অংশে সর্বোচ্চ অক্ষর",
   "webResearch": "গভীর গবেষণা",
   "webResearchOff": "ওয়েবে অনুসন্ধান বা মূল নিবন্ধ না পড়ে শিরোনাম ও উৎস বিশ্লেষণ করা হয়।",
   "webToolsHint": "মডেলটি প্রকাশ্য শিরোনাম ও লিঙ্ক খুঁজতে পারে।",

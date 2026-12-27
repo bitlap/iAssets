@@ -233,6 +233,7 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
         language,
         boundary,
         webResearch: online,
+        reading: snapshot.reading,
         stocks: snapshot.plan.stocks,
         prompts: snapshot.prompts,
         synthesis: synthesis,
@@ -276,6 +277,7 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
             config,
             packet,
             active: active,
+            reading: snapshot.reading,
             search: remote
                 ? (items) async {
                     if (!await valid(packet)) return {};

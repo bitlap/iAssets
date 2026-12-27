@@ -249,9 +249,29 @@ void main() {
     expect(t.widget<SwitchListTile>(toggle).value, isTrue);
     expect(find.text(L10n.t('webResearchOff')), findsNothing);
     expect(find.text(L10n.t('webArticleHint')), findsOneWidget);
+    final articles = find.byKey(const ValueKey('webArticleLimit'));
+    final excerpt = find.byKey(const ValueKey('webExcerptLimit'));
+    for (final (control, option) in [(articles, '3'), (excerpt, '600')]) {
+      await t.tap(control);
+      await t.pumpAndSettle();
+      await t.tap(find.text(option).last);
+      await t.pumpAndSettle();
+      expect(
+        find.descendant(of: control, matching: find.text(option)),
+        findsOneWidget,
+      );
+    }
     await t.tap(toggle);
     await t.pumpAndSettle();
     expect(find.text(L10n.t('webResearchOff')), findsOneWidget);
+    expect(articles, findsNothing);
+    expect(excerpt, findsNothing);
+    await t.tap(toggle);
+    await t.pumpAndSettle();
+    expect(
+      find.descendant(of: excerpt, matching: find.text('600')),
+      findsOneWidget,
+    );
     await open(agent.copyWith(profile: model), [model]);
     expect(first, findsNothing);
     expect(second, findsNothing);

@@ -118,6 +118,8 @@ const Map<String, String> stringsTr = {
   "aiUpdated": "Yenilendi",
   "sourceCatalog": "Kaynak dizini",
   "originalsRead": "Alınan orijinal metinler",
+  "webArticleLimit": "Kaynak başına en fazla makale",
+  "webExcerptLimit": "Alıntı başına en fazla karakter",
   "webResearch": "Derin araştırma",
   "webResearchOff": "Başlıklar ve kaynaklar, web araması yapılmadan veya makaleler okunmadan analiz edilir.",
   "webToolsHint": "Model herkese açık başlık ve bağlantıları arayabilir.",

@@ -114,6 +114,8 @@ const Map<String, String> stringsDa = {
   "aiUpdated": "Opdateret",
   "sourceCatalog": "Kildekatalog",
   "originalsRead": "Hentede originaler",
+  "webArticleLimit": "Maks. artikler pr. kilde",
+  "webExcerptLimit": "Maks. tegn pr. uddrag",
   "webResearch": "Dybdegående analyse",
   "webResearchOff": "Analyserer overskrifter og kilder uden at søge på nettet eller læse artikler.",
   "webToolsHint": "Modellen kan søge efter offentlige overskrifter og links.",

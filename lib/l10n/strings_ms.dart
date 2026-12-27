@@ -115,6 +115,8 @@ const Map<String, String> stringsMs = {
   "aiUpdated": "Selesai dimuat semula",
   "sourceCatalog": "Direktori sumber",
   "originalsRead": "Artikel asal diakses",
+  "webArticleLimit": "Maks. artikel setiap sumber",
+  "webExcerptLimit": "Maks. aksara setiap petikan",
   "webResearch": "Kajian mendalam",
   "webResearchOff": "Menganalisis tajuk dan sumber tanpa carian web atau membaca artikel.",
   "webToolsHint": "Model boleh mencari tajuk dan pautan awam.",

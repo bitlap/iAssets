@@ -117,6 +117,8 @@ const Map<String, String> stringsIt = {
   "aiUpdated": "Aggiornamento completato",
   "sourceCatalog": "Catalogo delle fonti",
   "originalsRead": "Originali consultati",
+  "webArticleLimit": "Articoli max per fonte",
+  "webExcerptLimit": "Caratteri max per estratto",
   "webResearch": "Ricerca approfondita",
   "webResearchOff": "Analisi di titoli e fonti senza ricerche web né lettura degli articoli.",
   "webToolsHint": "Il modello può cercare titoli e link pubblici.",

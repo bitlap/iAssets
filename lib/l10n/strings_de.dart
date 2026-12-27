@@ -115,6 +115,8 @@ const Map<String, String> stringsDe = {
   "aiUpdated": "Aktualisiert",
   "sourceCatalog": "Quellenverzeichnis",
   "originalsRead": "Abgerufene Originale",
+  "webArticleLimit": "Max. Artikel pro Quelle",
+  "webExcerptLimit": "Max. Zeichen pro Auszug",
   "webResearch": "Tiefenrecherche",
   "webResearchOff": "Analyse anhand von Schlagzeilen und Quellen ohne Websuche oder Artikelabruf.",
   "webToolsHint": "Das Modell kann öffentliche Titel und Links suchen.",

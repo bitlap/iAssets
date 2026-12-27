@@ -114,6 +114,8 @@ const Map<String, String> stringsAr = {
   "aiUpdated": "اكتمل التحديث",
   "sourceCatalog": "دليل المصادر",
   "originalsRead": "المقالات الأصلية المقروءة",
+  "webArticleLimit": "أقصى عدد للمقالات لكل مصدر",
+  "webExcerptLimit": "أقصى عدد للأحرف لكل مقتطف",
   "webResearch": "بحث معمّق",
   "webResearchOff": "تحليل العناوين والمصادر دون البحث على الويب أو قراءة المقالات.",
   "webToolsHint": "يمكن للنموذج البحث عن العناوين والروابط العامة.",

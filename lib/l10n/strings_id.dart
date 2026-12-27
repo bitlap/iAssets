@@ -115,6 +115,8 @@ const Map<String, String> stringsId = {
   "aiUpdated": "Pembaruan selesai",
   "sourceCatalog": "Direktori sumber",
   "originalsRead": "Artikel asli diakses",
+  "webArticleLimit": "Maks. artikel per sumber",
+  "webExcerptLimit": "Maks. karakter per kutipan",
   "webResearch": "Riset mendalam",
   "webResearchOff": "Menganalisis judul dan sumber tanpa menelusuri web atau membaca artikel.",
   "webToolsHint": "Model dapat mencari judul dan tautan publik.",

@@ -115,6 +115,8 @@ const Map<String, String> stringsRu = {
   "aiUpdated": "Обновлено",
   "sourceCatalog": "Каталог источников",
   "originalsRead": "Получено оригиналов",
+  "webArticleLimit": "Макс. статей на источник",
+  "webExcerptLimit": "Макс. символов в отрывке",
   "webResearch": "Глубокое исследование",
   "webResearchOff": "Анализ заголовков и источников без поиска в интернете и чтения статей.",
   "webToolsHint": "Модель может искать общедоступные заголовки и ссылки.",

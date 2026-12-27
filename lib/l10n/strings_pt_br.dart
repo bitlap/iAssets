@@ -114,6 +114,8 @@ const Map<String, String> stringsPtBr = {
   "aiUpdated": "Atualização concluída",
   "sourceCatalog": "Catálogo de fontes",
   "originalsRead": "Originais acessados",
+  "webArticleLimit": "Máx. de artigos por fonte",
+  "webExcerptLimit": "Máx. de caracteres por trecho",
   "webResearch": "Pesquisa aprofundada",
   "webResearchOff": "Analisa manchetes e fontes sem pesquisar na web nem ler os artigos.",
   "webToolsHint": "O modelo pode pesquisar títulos e links públicos.",

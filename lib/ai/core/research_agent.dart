@@ -3,6 +3,7 @@ import 'dart:math';
 import '../../l10n/l10n.dart';
 import '../models/model_catalog.dart';
 import 'research_plan.dart';
+import 'research_limits.dart';
 import 'research_types.dart';
 
 export '../models/model_catalog.dart';
@@ -126,6 +127,7 @@ class ResearchAgent {
     AgentPrompts? prompts,
     this.profile = const ModelProfile(),
     this.webResearch = false,
+    this.reading = ResearchLimits.reading,
     List<ResearchNote> notes = const [],
   }) : prompts =
            prompts ??
@@ -134,6 +136,7 @@ class ResearchAgent {
     if (id.isEmpty ||
         name.trim().isEmpty ||
         notes.map((n) => n.id).toSet().length != notes.length ||
+        !reading.valid ||
         !this.prompts.valid ||
         !plan.valid ||
         !profile.valid) {
@@ -146,6 +149,7 @@ class ResearchAgent {
   final AgentPrompts prompts;
   final ModelProfile profile;
   final bool webResearch;
+  final ReadingLimits reading;
   final List<ResearchNote> notes;
   ResearchAgent copyWith({
     String? name,
@@ -153,6 +157,7 @@ class ResearchAgent {
     AgentPrompts? prompts,
     ModelProfile? profile,
     bool? webResearch,
+    ReadingLimits? reading,
     List<ResearchNote>? notes,
   }) => ResearchAgent(
     id: id,
@@ -161,6 +166,7 @@ class ResearchAgent {
     prompts: prompts ?? this.prompts,
     profile: profile ?? this.profile,
     webResearch: webResearch ?? this.webResearch,
+    reading: reading ?? this.reading,
     notes: profile != null && !profile.matches(this.profile)
         ? [
             for (final n in notes ?? this.notes)
@@ -176,6 +182,8 @@ class ResearchAgent {
     'prompts': prompts.toJson(),
     'profile': profile.toJson(),
     'webResearch': webResearch,
+    'articleLimit': reading.articles,
+    'excerptLimit': reading.characters,
     'notes': notes.map((n) => n.toJson()).toList(),
   };
   factory ResearchAgent.fromJson(Json j) => ResearchAgent(
@@ -185,6 +193,11 @@ class ResearchAgent {
     prompts: j['prompts'] is Json ? AgentPrompts.fromJson(j['prompts']) : null,
     profile: ModelProfile.fromJson(j['profile']),
     webResearch: j['webResearch'] == true,
+    reading: (
+      articles: j['articleLimit'] as int? ?? ResearchLimits.reading.articles,
+      characters:
+          j['excerptLimit'] as int? ?? ResearchLimits.reading.characters,
+    ),
     notes: (j['notes'] as List)
         .cast<Json>()
         .map(ResearchNote.fromJson)

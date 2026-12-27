@@ -114,6 +114,8 @@ const Map<String, String> stringsHe = {
   "aiUpdated": "הרענון הושלם",
   "sourceCatalog": "מדריך מקורות",
   "originalsRead": "מקורות שנקראו",
+  "webArticleLimit": "מספר כתבות מרבי למקור",
+  "webExcerptLimit": "מספר תווים מרבי לקטע",
   "webResearch": "מחקר מעמיק",
   "webResearchOff": "ניתוח כותרות ומקורות ללא חיפוש באינטרנט או קריאת כתבות.",
   "webToolsHint": "המודל יכול לחפש כותרות וקישורים ציבוריים.",

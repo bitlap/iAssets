@@ -114,6 +114,8 @@ const Map<String, String> stringsNb = {
   "aiUpdated": "Oppdatert",
   "sourceCatalog": "Kildeoversikt",
   "originalsRead": "Hentede originaler",
+  "webArticleLimit": "Maks artikler per kilde",
+  "webExcerptLimit": "Maks tegn per utdrag",
   "webResearch": "Dybdeanalyse",
   "webResearchOff": "Analyserer overskrifter og kilder uten nettsøk eller lesing av artikler.",
   "webToolsHint": "Modellen kan søke etter offentlige overskrifter og lenker.",

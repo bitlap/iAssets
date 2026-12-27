@@ -113,6 +113,8 @@ const Map<String, String> stringsVi = {
   "aiUpdated": "Đã làm mới",
   "sourceCatalog": "Danh mục nguồn tin",
   "originalsRead": "Bài gốc đã đọc",
+  "webArticleLimit": "Số bài tối đa mỗi nguồn",
+  "webExcerptLimit": "Số ký tự tối đa mỗi đoạn trích",
   "webResearch": "Nghiên cứu chuyên sâu",
   "webResearchOff": "Phân tích tiêu đề và nguồn tin mà không tìm kiếm trên web hoặc đọc bài gốc.",
   "webToolsHint": "Mô hình có thể tìm tiêu đề và liên kết công khai.",

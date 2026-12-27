@@ -113,6 +113,8 @@ const Map<String, String> stringsTh = {
   "aiUpdated": "รีเฟรชแล้ว",
   "sourceCatalog": "รายการแหล่งข่าว",
   "originalsRead": "ต้นฉบับที่เข้าถึง",
+  "webArticleLimit": "จำนวนบทความสูงสุดต่อแหล่งข่าว",
+  "webExcerptLimit": "จำนวนอักขระสูงสุดต่อข้อความที่ตัดตอน",
   "webResearch": "การวิจัยเชิงลึก",
   "webResearchOff": "วิเคราะห์พาดหัวและแหล่งข่าวโดยไม่ค้นเว็บหรืออ่านบทความต้นฉบับ",
   "webToolsHint": "โมเดลสามารถค้นหาหัวข้อและลิงก์สาธารณะ",

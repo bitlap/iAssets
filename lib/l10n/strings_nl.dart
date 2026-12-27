@@ -116,6 +116,8 @@ const Map<String, String> stringsNl = {
   "aiUpdated": "Vernieuwd",
   "sourceCatalog": "Bronnengids",
   "originalsRead": "Opgehaalde artikelen",
+  "webArticleLimit": "Max. artikelen per bron",
+  "webExcerptLimit": "Max. tekens per fragment",
   "webResearch": "Diepgaand onderzoek",
   "webResearchOff": "Analyse van koppen en bronnen zonder op internet te zoeken of artikelen te lezen.",
   "webToolsHint": "Het model kan openbare koppen en links zoeken.",

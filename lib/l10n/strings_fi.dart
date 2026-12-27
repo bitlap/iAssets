@@ -115,6 +115,8 @@ const Map<String, String> stringsFi = {
   "aiUpdated": "Päivitetty",
   "sourceCatalog": "Lähdehakemisto",
   "originalsRead": "Haetut alkuperäisartikkelit",
+  "webArticleLimit": "Artikkeleita enintään lähdettä kohti",
+  "webExcerptLimit": "Merkkejä enintään otetta kohti",
   "webResearch": "Syvätutkimus",
   "webResearchOff": "Analysoi otsikot ja lähteet ilman verkkohakua tai artikkelien lukemista.",
   "webToolsHint": "Malli voi hakea julkisia otsikoita ja linkkejä.",

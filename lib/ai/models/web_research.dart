@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import '../core/research_agent.dart';
+import '../core/research_limits.dart';
 import '../core/research_runtime.dart';
 import '../core/research_failure.dart';
 import '../feeds/article_reader.dart';
@@ -123,16 +124,32 @@ class WebResearch {
     List<PublicEvidence> items, {
     required bool Function() active,
     SearchArticles? search,
+    ReadingLimits reading = ResearchLimits.reading,
   }) async {
     final result = <int, ArticleContext>{};
-    final eligible = {
-      for (final (i, item) in items.indexed)
-        if (ArticleReader.eligible(item)) i + 1: item,
-    };
+    if (!reading.valid) throw ArgumentError.value(reading);
+    // Preserve the model's ranking and original citation numbers, including
+    // gaps caused by restricted URLs. Both paths share one per-source limit.
+    final eligible = <int, PublicEvidence>{};
+    for (final (i, item) in items.indexed) {
+      if (!ArticleReader.eligible(item)) continue;
+      eligible[i + 1] = item;
+      if (eligible.length == reading.articles) break;
+    }
     if (eligible.isEmpty || !active()) return result;
     if (profile.nativeSearch && search != null) {
       try {
-        result.addAll(await search(eligible));
+        final found = await search(Map.unmodifiable(eligible));
+        for (final e in found.entries) {
+          if (eligible.containsKey(e.key)) {
+            result[e.key] = (
+              kind: e.value.kind,
+              text: String.fromCharCodes(
+                e.value.text.runes.take(reading.characters),
+              ),
+            );
+          }
+        }
       } on ResearchFailure catch (e) {
         if (!const {400, 404, 422}.contains(e.status)) rethrow;
       } on FormatException {
@@ -140,13 +157,12 @@ class WebResearch {
       }
     }
     if (!active()) return {};
+    eligible.removeWhere((id, _) => result[id]?.kind == ArticleKind.page);
+    if (eligible.isEmpty) return result;
     final local = await reader.read(
-      items,
+      eligible,
       active: active,
-      skip: {
-        for (final e in result.entries)
-          if (e.value.kind == ArticleKind.page) e.key,
-      },
+      characters: reading.characters,
     );
     for (final e in local.entries) {
       result[e.key] = (text: e.value, kind: ArticleKind.excerpt);

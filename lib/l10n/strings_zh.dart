@@ -111,6 +111,8 @@ const Map<String, String> stringsZh = {
   "aiUpdated": "刷新完成",
   "sourceCatalog": "预置资讯源",
   "originalsRead": "已获取原文",
+  "webArticleLimit": "原文篇数上限（每个来源）",
+  "webExcerptLimit": "节选字数上限（每篇）",
   "webResearch": "深度研究",
   "webResearchOff": "根据资讯标题和来源分析，不联网搜索或读取原文。",
   "webToolsHint": "模型可联网搜索。",

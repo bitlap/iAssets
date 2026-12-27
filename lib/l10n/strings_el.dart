@@ -115,6 +115,8 @@ const Map<String, String> stringsEl = {
   "aiUpdated": "Η ανανέωση ολοκληρώθηκε",
   "sourceCatalog": "Κατάλογος πηγών",
   "originalsRead": "Πρωτότυπα που ανακτήθηκαν",
+  "webArticleLimit": "Μέγ. άρθρα ανά πηγή",
+  "webExcerptLimit": "Μέγ. χαρακτήρες ανά απόσπασμα",
   "webResearch": "Έρευνα σε βάθος",
   "webResearchOff": "Ανάλυση τίτλων και πηγών χωρίς αναζήτηση στον ιστό ή ανάγνωση των άρθρων.",
   "webToolsHint": "Το μοντέλο μπορεί να αναζητά δημόσιους τίτλους και συνδέσμους.",

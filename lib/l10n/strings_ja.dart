@@ -116,6 +116,8 @@ const Map<String, String> stringsJa = {
   "aiUpdated": "更新完了",
   "sourceCatalog": "配信元一覧",
   "originalsRead": "取得した原文",
+  "webArticleLimit": "配信元ごとの最大記事数",
+  "webExcerptLimit": "記事ごとの最大抜粋文字数",
   "webResearch": "ディープリサーチ",
   "webResearchOff": "見出しと情報源を分析します。ウェブ検索や原文の取得は行いません。",
   "webToolsHint": "モデルが公開見出しとリンクを検索できます。",

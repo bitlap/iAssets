@@ -38,6 +38,87 @@ void main() {
   final pro = ModelProfile.presets.firstWhere(
     (m) => m.model == 'deepseek-v4-pro',
   );
+  test('per-agent limits persist, reject invalid values and separate online caches', () {
+    final a = ResearchAgent(name: 'agent', id: 'agent', profile: flash);
+    expect(a.reading, (articles: 8, characters: 1200));
+    final limited = a.copyWith(
+      webResearch: true,
+      reading: (articles: 2, characters: 400),
+    );
+    final restored = ResearchAgent.fromJson(
+      jsonDecode(jsonEncode(limited.toJson())),
+    );
+    expect(restored.copyWith(webResearch: false).reading, limited.reading);
+    expect(
+      () => a.copyWith(reading: (articles: 0, characters: 400)),
+      throwsFormatException,
+    );
+    expect(
+      () => a.copyWith(reading: (articles: 9, characters: 400)),
+      throwsFormatException,
+    );
+    expect(
+      () => a.copyWith(reading: (articles: 4, characters: 99999)),
+      throwsFormatException,
+    );
+    String key(int count, int size, {bool online = true}) => ModelRequest(
+      flash,
+      [item],
+      'en',
+      null,
+      webResearch: online,
+      reading: (articles: count, characters: size),
+    ).fingerprint;
+    expect(key(2, 400), isNot(key(3, 400)));
+    expect(key(2, 400), isNot(key(2, 600)));
+    expect(key(2, 400, online: false), key(3, 600, online: false));
+  });
+
+  test(
+    'one shared cap preserves original ids and limits native and fallback text',
+    () async {
+      final items = [event('login'), item, event('other'), event('unused')];
+      final fetched = <Uri>[];
+      final reader = ArticleReader(
+        client: MockClient((req) async {
+          fetched.add(req.url);
+          return http.Response.bytes(
+            utf8.encode(
+              '<article><h1>$title</h1><p>${"股📈" * 900}</p></article>',
+            ),
+            200,
+            headers: {'content-type': 'text/html'},
+          );
+        }),
+      );
+      final results = await WebResearch(reader: reader).gather(
+        flash,
+        items,
+        active: () => true,
+        reading: (articles: 2, characters: 200),
+        search: (selected) async {
+          expect(selected.keys, [2, 3]);
+          return {
+            2: (kind: ArticleKind.page, text: 'a' * 400),
+            4: (kind: ArticleKind.page, text: 'unexpected'),
+          };
+        },
+      );
+      expect(fetched, [items[2].source]);
+      expect(results.keys, unorderedEquals([2, 3]));
+      expect(results[2]!.text, 'a' * 200);
+      expect(results[3]!.text, '股📈' * 100);
+      final more = await WebResearch(reader: reader).gather(
+        pro,
+        items,
+        active: () => true,
+        reading: (articles: 1, characters: 1600),
+      );
+      expect(more.keys, [2]);
+      expect(more[2]!.text.runes.length, 1600);
+    },
+  );
+
   test(
     'research setting is per agent and cache is scoped to mode and article URL',
     () {
@@ -248,7 +329,10 @@ void main() {
         ),
       ]) {
         final reader = ArticleReader(client: MockClient((r) async => response));
-        expect(await reader.read([item], active: () => true), isEmpty);
+        expect(
+          await reader.read({1: item}, active: () => true, characters: 1200),
+          isEmpty,
+        );
       }
     },
   );

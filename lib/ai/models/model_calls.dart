@@ -360,13 +360,19 @@ class ModelRequest {
     DateTime? boundary, {
     ReportSynthesis? synthesis,
     bool webResearch = false,
+    ReadingLimits reading = ResearchLimits.reading,
     AgentPrompts prompts = const AgentPrompts(),
     List<ResearchStock> stocks = const [],
   }) : fingerprint = researchId(
          jsonEncode([
            profile.toJson(),
            if (webResearch)
-             ['web-v1', for (final event in events) event.source.toString()],
+             [
+               'web-v2',
+               reading.articles,
+               reading.characters,
+               for (final event in events) event.source.toString(),
+             ],
            BriefProvider.instructions(prompts),
            BriefProvider.prompt(
              events,

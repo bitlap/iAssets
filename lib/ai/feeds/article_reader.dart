@@ -6,6 +6,7 @@ import 'package:html/parser.dart' as html;
 import 'package:http/http.dart' as http;
 
 import '../core/research_runtime.dart';
+import '../core/research_limits.dart';
 import '../core/research_failure.dart';
 import 'feed_discovery.dart';
 import 'feed_source.dart';
@@ -35,10 +36,10 @@ class ArticleReader {
     caseSensitive: false,
   );
   // Keep the isolate closure independent of the HTTP client and widget state.
-  static Future<String?> _parse(String body, String headline) =>
-      Isolate.run(() => extract(body, headline));
+  static Future<String?> _parse(String body, String headline, int limit) =>
+      Isolate.run(() => extract(body, headline, limit: limit));
 
-  static String? extract(String body, String headline) {
+  static String? extract(String body, String headline, {int? limit}) {
     final doc = html.parse(body);
     for (final meta in doc.querySelectorAll('meta[name]')) {
       if ([
@@ -94,22 +95,20 @@ class ArticleReader {
         ).hasMatch(text)) {
       return null;
     }
-    return String.fromCharCodes(text.runes.take(1200));
+    return String.fromCharCodes(
+      text.runes.take(limit ?? ResearchLimits.reading.characters),
+    );
   }
 
   Future<Map<int, String>> read(
-    List<PublicEvidence> items, {
+    Map<int, PublicEvidence> items, {
+    required int characters,
     required bool Function() active,
-    Set<int> skip = const {},
   }) async {
     final output = <int, String>{};
     final transport = client ?? FeedDiscovery.publicClient();
     final clock = Stopwatch()..start();
-    final jobs = items
-        .asMap()
-        .entries
-        .where((e) => !skip.contains(e.key + 1) && eligible(e.value))
-        .iterator;
+    final jobs = items.entries.where((e) => eligible(e.value)).iterator;
     Future<void> worker() async {
       while (active() &&
           clock.elapsed < const Duration(seconds: 10) &&
@@ -139,8 +138,8 @@ class ArticleReader {
           );
           if (!active()) return;
           final headline = item.value.fact;
-          final value = await _parse(body, headline);
-          if (value != null) output[item.key + 1] = value;
+          final value = await _parse(body, headline, characters);
+          if (value != null) output[item.key] = value;
         } on ResearchFailure {
           continue;
         } on IOException {

@@ -114,6 +114,8 @@ const Map<String, String> stringsRo = {
   "aiUpdated": "Actualizare finalizată",
   "sourceCatalog": "Catalog de surse",
   "originalsRead": "Articole consultate",
+  "webArticleLimit": "Max. articole pe sursă",
+  "webExcerptLimit": "Max. caractere pe fragment",
   "webResearch": "Cercetare aprofundată",
   "webResearchOff": "Analizează titluri și surse fără căutări pe web sau citirea articolelor.",
   "webToolsHint": "Modelul poate căuta titluri și linkuri publice.",

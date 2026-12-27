@@ -116,6 +116,8 @@ const Map<String, String> stringsUk = {
   "aiUpdated": "Оновлено",
   "sourceCatalog": "Каталог джерел",
   "originalsRead": "Отримано оригіналів",
+  "webArticleLimit": "Макс. статей на джерело",
+  "webExcerptLimit": "Макс. символів в уривку",
   "webResearch": "Поглиблене дослідження",
   "webResearchOff": "Аналіз заголовків і джерел без пошуку в інтернеті та читання статей.",
   "webToolsHint": "Модель може шукати загальнодоступні заголовки й посилання.",

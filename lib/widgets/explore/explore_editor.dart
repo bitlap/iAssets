@@ -55,6 +55,9 @@ class _EditorState extends State<_Editor> {
       ? const ModelProfile()
       : agent.profile;
 
+  late ReadingLimits reading = section == _Section.agent
+      ? agent.reading
+      : ResearchLimits.reading;
   late bool webResearch = section == _Section.agent && agent.webResearch;
   late ModelProtocol protocol = seed.protocol;
   ResearchAgent? template;
@@ -256,6 +259,7 @@ class _EditorState extends State<_Editor> {
           !widget.names.contains(name.toLowerCase()) &&
           (section == _Section.create ||
               webResearch != agent.webResearch ||
+              reading != agent.reading ||
               !selectedModel.matches(agent.profile) ||
               name != agent.name ||
               !mapEquals(prompts.overrides, agent.prompts.overrides) ||
@@ -276,6 +280,7 @@ class _EditorState extends State<_Editor> {
           name: name,
           profile: selectedModel,
           webResearch: webResearch,
+          reading: reading,
           prompts: prompts,
           plan: plan,
           id: DateTime.now().microsecondsSinceEpoch.toString(),
@@ -287,6 +292,7 @@ class _EditorState extends State<_Editor> {
                 name: name,
                 profile: selectedModel,
                 webResearch: webResearch,
+                reading: reading,
                 plan: plan,
                 prompts: prompts,
               );
@@ -423,6 +429,49 @@ class _EditorState extends State<_Editor> {
           onChanged: (v) => setState(() => update(v)),
         ),
       );
+
+  Widget _readingLimit(
+    String label,
+    int current,
+    List<int> options,
+    ValueChanged<int> change,
+  ) => AppPopupMenuButton<int>(
+    key: ValueKey(label),
+    tooltip: L10n.t(label),
+    constraints: const BoxConstraints(
+      minWidth: 136,
+      maxWidth: 210,
+      maxHeight: 360,
+    ),
+    onSelected: (value) => setState(() => change(value)),
+    itemBuilder: (_) => [
+      for (final n in options)
+        PopupMenuItem<int>(
+          value: n,
+          child: Row(
+            children: [
+              Expanded(child: Text(_count(n), style: TextStyles.bodyMedium)),
+              if (n == current)
+                Icon(Icons.check_rounded, size: 18, color: AppColors.accent),
+            ],
+          ),
+        ),
+    ],
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 48),
+      child: Row(
+        spacing: AppLayout.sectionGap,
+        children: [
+          Expanded(child: Text(L10n.t(label), style: TextStyles.bodyMedium)),
+          Text(
+            _count(current),
+            style: TextStyles.bodyMedium.copyWith(color: AppColors.accent),
+          ),
+          Icon(Icons.expand_more, size: 18, color: AppColors.textSecondary),
+        ],
+      ),
+    ),
+  );
 
   Widget _formCard(List<Widget> fields) => DetailPanel(
     children: [
@@ -677,28 +726,60 @@ class _EditorState extends State<_Editor> {
             DetailPanel.list(
               child: Material(
                 type: MaterialType.transparency,
-                child: SwitchListTile.adaptive(
-                  key: const ValueKey('web-research'),
-                  contentPadding: const EdgeInsets.symmetric(
-                    vertical: AppLayout.listItemGap,
-                  ),
-                  title: _sectionHeading(Icons.language, L10n.t('webResearch')),
-                  subtitle: _tileDetail(
-                    Text(
-                      !webResearch
-                          ? L10n.t('webResearchOff')
-                          : [
-                              if (selectedModel.nativeSearch)
-                                L10n.t('webToolsHint'),
-                              L10n.t('webArticleHint'),
-                            ].join(' '),
-                      style: TextStyles.body13Grey.copyWith(height: 1.4),
+                child: Column(
+                  children: [
+                    SwitchListTile.adaptive(
+                      key: const ValueKey('web-research'),
+                      contentPadding: const EdgeInsets.symmetric(
+                        vertical: AppLayout.listItemGap,
+                      ),
+                      title: _sectionHeading(
+                        Icons.language,
+                        L10n.t('webResearch'),
+                      ),
+                      subtitle: _tileDetail(
+                        Text(
+                          !webResearch
+                              ? L10n.t('webResearchOff')
+                              : [
+                                  if (selectedModel.nativeSearch)
+                                    L10n.t('webToolsHint'),
+                                  L10n.t('webArticleHint'),
+                                ].join(' '),
+                          style: TextStyles.body13Grey.copyWith(height: 1.4),
+                        ),
+                      ),
+                      value: webResearch,
+                      onChanged: saving
+                          ? null
+                          : (v) => setState(() => webResearch = v),
                     ),
-                  ),
-                  value: webResearch,
-                  onChanged: saving
-                      ? null
-                      : (v) => setState(() => webResearch = v),
+                    if (webResearch) ...[
+                      const AppDivider(height: 1),
+                      _readingLimit(
+                        'webArticleLimit',
+                        reading.articles,
+                        List.generate(
+                          ResearchLimits.storiesPerSource,
+                          (i) => i + 1,
+                        ),
+                        (value) => reading = (
+                          articles: value,
+                          characters: reading.characters,
+                        ),
+                      ),
+                      const AppDivider(height: 1),
+                      _readingLimit(
+                        'webExcerptLimit',
+                        reading.characters,
+                        ResearchLimits.excerptSizes,
+                        (value) => reading = (
+                          articles: reading.articles,
+                          characters: value,
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
               ),
             ),

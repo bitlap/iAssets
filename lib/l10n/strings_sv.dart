@@ -116,6 +116,8 @@ const Map<String, String> stringsSv = {
   "aiUpdated": "Uppdaterat",
   "sourceCatalog": "Källkatalog",
   "originalsRead": "Hämtade original",
+  "webArticleLimit": "Max artiklar per källa",
+  "webExcerptLimit": "Max tecken per utdrag",
   "webResearch": "Fördjupad analys",
   "webResearchOff": "Analyserar rubriker och källor utan att söka på webben eller läsa artiklar.",
   "webToolsHint": "Modellen kan söka efter offentliga rubriker och länkar.",

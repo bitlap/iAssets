@@ -116,6 +116,8 @@ const Map<String, String> stringsKo = {
   "aiUpdated": "새로고침 완료",
   "sourceCatalog": "출처 목록",
   "originalsRead": "가져온 원문",
+  "webArticleLimit": "출처별 최대 기사 수",
+  "webExcerptLimit": "기사별 최대 발췌 글자 수",
   "webResearch": "심층 리서치",
   "webResearchOff": "제목과 출처를 분석하며 웹 검색이나 원문 조회는 하지 않습니다.",
   "webToolsHint": "모델이 공개 제목과 링크를 검색할 수 있습니다.",

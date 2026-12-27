@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "213ebb14ea627916d674c21f6b65c2813a5746ad96eb19dc85ba2d23248fe23b",
+    "uiSha256": "d7e75b66dd09d3aa7af0c2c6b56fcf74b17fe7d1264c6853f22510afab6ae199",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "复核手机和平板三语展示图，智能体设置的深度研究开关不在八个展示场景内。"
+    "reason": "已核对三语手机和平板的八个场景，新增篇数与节选上限仅在智能体设置内显示，不影响原有截图。"
   }
 }

@@ -114,6 +114,8 @@ const Map<String, String> stringsHi = {
   "aiUpdated": "रीफ़्रेश पूरा हुआ",
   "sourceCatalog": "स्रोत सूची",
   "originalsRead": "प्राप्त मूल लेख",
+  "webArticleLimit": "प्रति स्रोत अधिकतम लेख",
+  "webExcerptLimit": "प्रति अंश अधिकतम अक्षर",
   "webResearch": "गहन शोध",
   "webResearchOff": "वेब पर खोजे या लेख पढ़े बिना शीर्षकों और स्रोतों का विश्लेषण किया जाता है।",
   "webToolsHint": "मॉडल सार्वजनिक शीर्षक और लिंक खोज सकता है।",
