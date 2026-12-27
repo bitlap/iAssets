@@ -170,6 +170,14 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
         agent == snapshot &&
         language == L10n.currentLocale.toLanguageTag() &&
         ModalRoute.of(context)?.isCurrent == true;
+    final observed = <ModelFeature>{};
+    Future<void> recordFeatures(Set<ModelFeature> features) async {
+      final added = features.difference(observed);
+      if (added.isEmpty || !remote || !active()) return;
+      await ResearchCredential(snapshot).recordCapabilities(calls.db, added);
+      observed.addAll(added);
+    }
+
     Future<bool> valid(List<PublicEvidence> packet) async {
       if (!active()) return false;
       final current = desk.transient
@@ -198,6 +206,7 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
         service,
         token: token ?? '',
         onTokens: remote ? calls.recordTokens : null,
+        onCapabilities: recordFeatures,
         stocks: snapshot.plan.stocks,
         prompts: snapshot.prompts,
       ).screen(config, batch);
@@ -286,6 +295,7 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
                             service,
                             token: token!,
                             onTokens: calls.recordTokens,
+                            onCapabilities: recordFeatures,
                           ).search(config, items),
                         ) ??
                         {};
@@ -306,6 +316,7 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
                 service,
                 token: token ?? '',
                 onTokens: remote ? calls.recordTokens : null,
+                onCapabilities: recordFeatures,
                 stocks: snapshot.plan.stocks,
                 prompts: snapshot.prompts,
                 language: language,

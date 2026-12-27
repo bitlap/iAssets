@@ -77,11 +77,9 @@ class _ModelListState extends State<_ModelList> {
         key: ValueKey(ResearchCredential.forModel(model).account),
         title: Text(name, style: TextStyles.bodyMedium),
         subtitle: model.remote
-            ? _tileDetail(
-                Text(
-                  '${model.vendorLabel} · ${BriefProvider.target(model).host}',
-                  style: TextStyles.body13Grey,
-                ),
+            ? _modelSubtitle(
+                model,
+                '${model.vendorLabel} · ${BriefProvider.target(model).host}',
               )
             : null,
         trailing: checked
@@ -93,9 +91,7 @@ class _ModelListState extends State<_ModelList> {
     return appOptionTile(
       key: ValueKey(ResearchCredential.forModel(model).account),
       title: Text(name, style: TextStyles.bodyMedium),
-      subtitle: model.remote
-          ? _tileDetail(Text(model.vendorLabel, style: TextStyles.body13Grey))
-          : null,
+      subtitle: model.remote ? _modelSubtitle(model, model.vendorLabel) : null,
       onTap: model.remote ? () => run(() => widget.edit(model, model)) : null,
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
@@ -205,6 +201,7 @@ class _ModelKeyState extends State<_ModelKey>
   late final credential = ResearchCredential.forModel(widget.profile);
   final controller = TextEditingController(), limit = TextEditingController();
   ModelUsage? usage;
+  Set<ModelFeature> verified = const {};
   CallLimit mode = CallLimit.unlimited;
   Object? failure;
   bool pending = false, saved = false, tested = false, loadFailed = false;
@@ -222,12 +219,16 @@ class _ModelKeyState extends State<_ModelKey>
     try {
       final state = await widget.calls.usage();
       final exists = await credential.exists();
+      final capabilities = exists
+          ? await credential.capabilities(widget.calls.db)
+          : const <ModelFeature>{};
       if (!mounted) return;
       setState(() {
         usage = state;
         mode = state.mode;
         if (state.cap > 0) limit.text = state.cap.toString();
         saved = exists;
+        verified = capabilities;
       });
     } catch (_) {
       if (mounted) setState(() => loadFailed = true);
@@ -281,6 +282,7 @@ class _ModelKeyState extends State<_ModelKey>
     } on ResearchFailure catch (error) {
       if (typed.isEmpty && saved && error.status == 401) {
         await credential.clearVerification(widget.calls.db);
+        verified = const {};
       }
       rethrow;
     }
@@ -449,6 +451,10 @@ class _ModelKeyState extends State<_ModelKey>
         spacing: AppLayout.sectionGap,
         children: [
           access,
+          _capabilityPanel(
+            p,
+            controller.text.trim().isEmpty ? verified : const {},
+          ),
           if (saved || state.total > 0) ModelUsagePanel(state),
           quota,
         ],

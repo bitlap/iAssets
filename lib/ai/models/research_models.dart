@@ -28,6 +28,7 @@ class BriefProvider implements ResearchProvider {
     this.token = '',
     this.client,
     this.onTokens,
+    this.onCapabilities,
     this.articles = const {},
     String? language,
     this.boundary,
@@ -44,6 +45,7 @@ class BriefProvider implements ResearchProvider {
   final AgentPrompts prompts;
   final http.Client? client;
   final TokenRecorder? onTokens;
+  final Future<void> Function(Set<ModelFeature>)? onCapabilities;
   final Map<int, ArticleContext> articles;
 
   static Uri target(ModelProfile profile) {
@@ -123,10 +125,14 @@ class BriefProvider implements ResearchProvider {
     if (items.isEmpty || !await available(profile)) {
       throw StateError('Model unavailable');
     }
-    return selection(
+    final ids = selection(
       await _complete(profile, screeningPrompt(items, stocks), screening: true),
       items.length,
     );
+    if (profile.supports(ModelFeature.structured)) {
+      await onCapabilities?.call({ModelFeature.structured});
+    }
+    return ids;
   }
 
   static String prompt(
@@ -248,6 +254,9 @@ class BriefProvider implements ResearchProvider {
     );
     final claims = decode(await _complete(profile, text), evidence);
     if (synthesis?.coversAll(claims) == false) return [];
+    if (claims.isNotEmpty && profile.supports(ModelFeature.structured)) {
+      await onCapabilities?.call({ModelFeature.structured});
+    }
     return claims;
   }
 
@@ -269,7 +278,15 @@ class BriefProvider implements ResearchProvider {
       ),
       capture: (body) => metadata = body,
     );
-    return WebResearch.parse(metadata!, output, selected);
+    final features = <ModelFeature>{};
+    final result = WebResearch.parse(
+      metadata!,
+      output,
+      selected,
+      verified: features,
+    );
+    if (features.isNotEmpty) await onCapabilities?.call(features);
+    return result;
   }
 
   static const probeText = 'Reply only with [{"id":1,"text":"OK"}]';

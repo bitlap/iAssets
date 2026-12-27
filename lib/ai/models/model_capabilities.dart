@@ -1,6 +1,16 @@
 import '../core/research_types.dart';
 import 'model_catalog.dart';
 
+enum ModelFeature {
+  search('capSearch'),
+  read('capRead'),
+  tools('capTools'),
+  structured('capStructured');
+
+  const ModelFeature(this.label);
+  final String label;
+}
+
 /// Protocol compatibility alone does not imply access to hosted tools.
 extension ModelCapabilities on ModelProfile {
   bool get nativeSearch =>
@@ -12,6 +22,19 @@ extension ModelCapabilities on ModelProfile {
         ModelService.deepSeek => model == 'deepseek-flash',
         _ => false,
       };
+
+  bool supports(ModelFeature feature) => switch (feature) {
+    ModelFeature.search || ModelFeature.tools => nativeSearch,
+    ModelFeature.read =>
+      nativeSearch &&
+          switch (service) {
+            ModelService.deepSeek ||
+            ModelService.anthropic ||
+            ModelService.openAI => true,
+            _ => false,
+          },
+    ModelFeature.structured => outputOptions(screening: false).isNotEmpty,
+  };
 
   Json outputOptions({required bool screening}) {
     if (!service.models.contains(model)) return {};

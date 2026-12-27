@@ -49,9 +49,11 @@ class WebResearch {
   static Map<int, ArticleContext> parse(
     Json body,
     String text,
-    Map<int, PublicEvidence> articles,
-  ) {
+    Map<int, PublicEvidence> articles, {
+    Set<ModelFeature>? verified,
+  }) {
     final citations = <String>{}, opened = <String>{};
+    var searched = false;
     void collect(dynamic value) {
       if (value is List) {
         for (final item in value) {
@@ -70,6 +72,11 @@ class WebResearch {
         final page = value['page'];
         if (page is Json && page['url'] is String) opened.add(page['url']);
         final action = value['action'];
+        if (value['kind'] == 'search' ||
+            value['kind'] == 'deep_search' ||
+            (action is Json && action['type'] == 'search')) {
+          searched = true;
+        }
         if (action is Json &&
             action['type'] == 'open_page' &&
             action['url'] is String) {
@@ -110,6 +117,12 @@ class WebResearch {
         continue;
       }
       if (opened.contains(url) || citations.contains(url)) {
+        verified?.add(ModelFeature.tools);
+        if (opened.contains(url)) verified?.add(ModelFeature.read);
+        // A direct page read can also produce a citation.
+        if (citations.contains(url) && (searched || !opened.contains(url))) {
+          verified?.add(ModelFeature.search);
+        }
         result[id] = (
           text: summary,
           kind: opened.contains(url) ? ArticleKind.page : ArticleKind.citation,

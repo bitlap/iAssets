@@ -50,6 +50,8 @@ flowchart TD
 
 ## 联网与输出约束
 
+[模型能力](../../lib/ai/models/model_capabilities.dart)按原厂、型号和已实现的协议选项判定，区分 JSON 对象和 JSON Schema。有效结构化结果、匹配原文地址的工具返回和摘要才会触发对应验证。连接测试、缓存和设备补读不计入。SQLite 按模型配置保存已验证的能力标记，更换密钥或删除配置时清除。
+
 - [能力表](../../lib/ai/models/model_capabilities.dart)按厂商和型号匹配。预置 OpenAI、xAI、Claude 和 [DeepSeek Flash](https://api-docs.deepseek.com/guides/web_tools/) 可由模型调用搜索工具。Claude 和 DeepSeek Flash 还可调用原文读取工具。其他配置直接走设备读取。
 - [检索](../../lib/ai/models/web_research.dart)只使用编号、公开标题、域名、日期和文章链接。工具返回的网址须与入选链接相同。仅搜索引用不计入原文篇数。笔记、评价、关联股票和用户提示词不进入搜索。筛选、综合、研究回顾及后台刷新不调用搜索。
 - [读取上限](../../lib/ai/core/research_limits.dart)由智能体保存。按模型排序取每源前 1–8 篇合规链接，保留原引用编号。原厂搜索和设备补读共用这批链接。每篇传给分析模型的节选上限可选 200–4,000 个字符，默认每源 8 篇、每篇 1,200 字。两项设置参与深度研究的缓存键，不影响标题筛选。

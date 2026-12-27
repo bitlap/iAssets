@@ -13,8 +13,15 @@ class _ModelPickerState extends State<_ModelPicker> {
   Widget build(BuildContext context) {
     final terms = query.toLowerCase().split(RegExp(r'\s+'));
     final results = ModelProfile.presets.where((m) {
-      final text = '${m.vendorLabel} ${m.model} ${m.baseUrl} ${m.wire.label}'
-          .toLowerCase();
+      final text = [
+        m.vendorLabel,
+        m.model,
+        m.baseUrl,
+        m.wire.label,
+        ..._modelLabels(m),
+        for (final feature in ModelFeature.values)
+          if (m.supports(feature)) L10n.t(feature.label),
+      ].join(' ').toLowerCase();
       return terms.every(text.contains);
     }).toList();
     return _frame(
@@ -47,11 +54,9 @@ class _ModelPickerState extends State<_ModelPicker> {
                           '${m.vendorLabel} · ${m.model}',
                           style: TextStyles.bodyMedium,
                         ),
-                        subtitle: _tileDetail(
-                          Text(
-                            '${BriefProvider.target(m).host} · ${m.wire.label}',
-                            style: TextStyles.body13Grey,
-                          ),
+                        subtitle: _modelSubtitle(
+                          m,
+                          '${BriefProvider.target(m).host} · ${m.wire.label}',
                         ),
                         trailing: Icon(
                           Icons.add_circle_outline,

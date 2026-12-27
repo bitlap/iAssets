@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:assets/ai/models/model_calls.dart';
+import 'package:assets/ai/models/model_capabilities.dart';
 import 'package:assets/ai/models/model_tokens.dart';
 import 'package:assets/ai/core/research_plan.dart';
 import 'package:assets/ai/core/research_agent.dart';
@@ -123,9 +124,28 @@ void main() {
     await saved.saveTested(calls, profile, 'key');
     expect(await saved.forReport(calls.db), 'key');
     expect(await other.forReport(calls.db), isNull);
+    expect(await saved.capabilities(calls.db), isEmpty);
+    await saved.recordCapabilities(calls.db, {ModelFeature.search});
+    expect(await other.capabilities(calls.db), isEmpty);
+    expect(await saved.capabilities(ResearchDatabase(directory)), {
+      ModelFeature.search,
+    });
     await saved.clearVerification(calls.db);
     expect(await saved.forReport(calls.db), isNull);
     expect(reads, 1);
+    expect(await saved.capabilities(calls.db), isEmpty);
+    await saved.saveTested(calls, profile, 'key');
+    await saved.recordCapabilities(calls.db, {ModelFeature.structured});
+    await saved.saveTested(calls, profile, 'key');
+    expect(await saved.capabilities(calls.db), {ModelFeature.structured});
+    final replacement = BriefProvider(
+      profile.service,
+      token: 'another',
+      client: provider.client,
+    );
+    expect(await calls.test(profile, replacement), isTrue);
+    await saved.saveTested(calls, profile, 'another');
+    expect(await saved.capabilities(calls.db), isEmpty);
   });
 
   test('unlimited by default, limits survive restart and changes, daily rolls over', () async {

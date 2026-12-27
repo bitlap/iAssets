@@ -63,6 +63,7 @@ part 'evidence_details.dart';
 part 'explore_filter_tabs.dart';
 part 'note_details.dart';
 part 'model_picker.dart';
+part 'model_badges.dart';
 part 'feed_picker.dart';
 part 'discover_feeds.dart';
 part 'research_picker.dart';

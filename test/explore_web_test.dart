@@ -140,8 +140,10 @@ void main() {
   );
   test('hosted tool pass has only public context, records usage and checks actual tool metadata', () async {
     var recorded = 0;
+    final verified = <ModelFeature>{};
     final provider = BriefProvider(
       flash.service,
+      onCapabilities: (observed) async => verified.addAll(observed),
       token: 'key',
       language: 'en',
       stocks: [ResearchStock('private', 'SECRET', 'private name')],
@@ -181,6 +183,9 @@ void main() {
                       ],
                     },
                   ],
+                  'annotations': [
+                    {'type': 'url_citation', 'url': item.source.toString()},
+                  ],
                   'content': '1|Production increased.\n2|Unverified.',
                 },
               },
@@ -198,6 +203,8 @@ void main() {
       1: (kind: ArticleKind.page, text: 'Production increased.'),
     });
     expect(recorded, 70);
+    expect(verified, {ModelFeature.tools, ModelFeature.read});
+    expect(verified, isNot(contains(ModelFeature.search)));
     expect(
       WebResearch.parse(
         {
@@ -352,8 +359,10 @@ void main() {
         expect(jsonEncode(schema), contains('"ids"'));
       }
     }
+    final verified = <ModelFeature>{};
     final provider = BriefProvider(
       pro.service,
+      onCapabilities: (observed) async => verified.addAll(observed),
       language: 'en',
       token: 'key',
       articles: {1: (text: paragraph, kind: ArticleKind.excerpt)},
@@ -377,6 +386,7 @@ void main() {
       }),
     );
     final claims = await provider.summarize(pro, [item]);
+    expect(verified, {ModelFeature.structured});
     expect(claims.single.evidenceIds, {'news'});
     final report = ResearchReport(
       DateTime.now(),

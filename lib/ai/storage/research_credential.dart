@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import '../feeds/feed_source.dart';
 import '../models/model_calls.dart';
+import '../models/model_capabilities.dart';
 import 'research_database.dart';
 import '../core/research_agent.dart';
 import '../platform/research_channel.dart';
@@ -52,8 +53,36 @@ class ResearchCredential {
       ) &&
       await exists();
 
-  Future<void> clearVerification(ResearchDatabase db) =>
-      db.run((d) => d.execute('DELETE FROM settings WHERE key=?', [_marker]));
+  String get _features => 'capability:$account:';
+
+  Future<Set<ModelFeature>> capabilities(ResearchDatabase db) => db.run((d) {
+    final keys = d
+        .select('SELECT key FROM settings WHERE key GLOB ?', ['$_features*'])
+        .map((row) => row['key'])
+        .toSet();
+    return {
+      for (final feature in ModelFeature.values)
+        if (keys.contains('$_features${feature.name}')) feature,
+    };
+  });
+
+  Future<void> recordCapabilities(
+    ResearchDatabase db,
+    Set<ModelFeature> features,
+  ) => db.run((d) {
+    for (final f in features) {
+      d.execute('INSERT OR IGNORE INTO settings VALUES(?)', [
+        '$_features${f.name}',
+      ]);
+    }
+  });
+
+  Future<void> clearVerification(ResearchDatabase db) => db.run(
+    (d) => d.execute('DELETE FROM settings WHERE key=? OR key GLOB ?', [
+      _marker,
+      '$_features*',
+    ]),
+  );
 
   Future<void> saveTested(
     ModelCalls calls,
@@ -65,6 +94,9 @@ class ResearchCredential {
         ResearchCredential.forModel(profile).account != account ||
         !calls.verified(profile, value)) {
       throw StateError('Test required');
+    }
+    if (!await ready(calls.db) || await read() != value) {
+      await clearVerification(calls.db);
     }
     await exploreChannel.invokeMethod<void>('saveKey', {
       'account': account,

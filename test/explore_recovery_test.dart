@@ -333,6 +333,15 @@ void main() {
       await t.tap(f);
       await t.pumpAndSettle();
     }
+    await t.binding.setSurfaceSize(const Size(320, 800));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    await t.pumpAndSettle();
+    await t.enterText(find.byType(TextField), 'DeepSeek 联网搜索 结构化输出 工具调用');
+    await t.pumpAndSettle();
+    expect(find.text('联网搜索'), findsOneWidget);
+    expect(find.text('原文读取'), findsOneWidget);
+    expect(find.textContaining('deepseek-flash'), findsOneWidget);
+    expect(find.textContaining('deepseek-v4-pro'), findsNothing);
     await t.enterText(find.byType(TextField), 'zzzzzz-no-such-model');
     await t.pump(const Duration(milliseconds: 200));
     await t.pumpAndSettle();
@@ -347,6 +356,8 @@ void main() {
       findsOneWidget,
     );
     expect(find.textContaining('api.openai.com'), findsNothing);
+    expect(find.text('App 读取原文'), findsOneWidget);
+    expect(find.text('结构化输出'), findsOneWidget);
     await t.tap(find.textContaining('gemini-3.5-flash-lite'));
     await t.pumpAndSettle();
     expect(find.text('gemini-3.5-flash-lite'), findsOneWidget);
