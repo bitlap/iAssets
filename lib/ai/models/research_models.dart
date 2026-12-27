@@ -92,9 +92,10 @@ class BriefProvider implements ResearchProvider {
   /// can contain user-specific paths and query parameters.
   static String screeningPrompt(
     List<PublicEvidence> items,
-    List<ResearchStock> stocks,
-  ) {
-    return '${_credit(items)}Screen every headline for investment research. Select up to ${ResearchLimits.storiesPerSource} most relevant distinct stories, strongest first. '
+    List<ResearchStock> stocks, {
+    int limit = ResearchLimits.storiesPerSource,
+  }) {
+    return '${_credit(items)}Screen every headline for investment research. Select up to $limit most relevant distinct stories, strongest first. '
         'Consider direct and indirect effects including customers, suppliers, peers, regulation and macro policy. '
         'Do not require a ticker or company name in the headline. Avoid speculative links. '
         'When no companies are linked use the public source context. '
@@ -108,9 +109,13 @@ class BriefProvider implements ResearchProvider {
         ])}';
   }
 
-  static List<int> selection(String text, int count) {
+  static List<int> selection(
+    String text,
+    int count, {
+    int limit = ResearchLimits.storiesPerSource,
+  }) {
     final rows = _parse(text);
-    if (rows.length > ResearchLimits.storiesPerSource ||
+    if (rows.length > limit ||
         rows.toSet().length != rows.length ||
         rows.any((v) => v is! int || v < 1 || v > count)) {
       throw const FormatException('Invalid headline selection');
@@ -120,14 +125,20 @@ class BriefProvider implements ResearchProvider {
 
   Future<List<int>> screen(
     ModelProfile profile,
-    List<PublicEvidence> items,
-  ) async {
+    List<PublicEvidence> items, {
+    int limit = ResearchLimits.storiesPerSource,
+  }) async {
     if (items.isEmpty || !await available(profile)) {
       throw StateError('Model unavailable');
     }
     final ids = selection(
-      await _complete(profile, screeningPrompt(items, stocks), screening: true),
+      await _complete(
+        profile,
+        screeningPrompt(items, stocks, limit: limit),
+        screening: true,
+      ),
       items.length,
+      limit: limit,
     );
     if (profile.supports(ModelFeature.structured)) {
       await onCapabilities?.call({ModelFeature.structured});
@@ -239,8 +250,7 @@ class BriefProvider implements ResearchProvider {
     if (service != profile.service ||
         !profile.valid ||
         evidence.isEmpty ||
-        (synthesis == null &&
-            evidence.length > ResearchLimits.storiesPerSource)) {
+        (synthesis == null && evidence.length > ResearchLimits.maxArticles)) {
       throw ArgumentError('Invalid request');
     }
     final text = prompt(

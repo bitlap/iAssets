@@ -251,8 +251,10 @@ void main() {
     expect(find.text(L10n.t('webArticleHint')), findsOneWidget);
     final articles = find.byKey(const ValueKey('webArticleLimit'));
     final excerpt = find.byKey(const ValueKey('webExcerptLimit'));
-    for (final (control, option) in [(articles, '3'), (excerpt, '600')]) {
+    for (final (control, option) in [(articles, '20'), (excerpt, '12,000')]) {
       await t.tap(control);
+      await t.pumpAndSettle();
+      await t.ensureVisible(find.text(option).last);
       await t.pumpAndSettle();
       await t.tap(find.text(option).last);
       await t.pumpAndSettle();
@@ -269,7 +271,7 @@ void main() {
     await t.tap(toggle);
     await t.pumpAndSettle();
     expect(
-      find.descendant(of: excerpt, matching: find.text('600')),
+      find.descendant(of: excerpt, matching: find.text('12,000')),
       findsOneWidget,
     );
     await open(agent.copyWith(profile: model), [model]);

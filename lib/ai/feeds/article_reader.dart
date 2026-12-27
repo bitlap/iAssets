@@ -86,7 +86,6 @@ class ArticleReader {
         .querySelectorAll('p')
         .map((e) => clean(e.text))
         .where((p) => p.length >= 20)
-        .take(12)
         .join(' ');
     if (text.length < 80 ||
         RegExp(

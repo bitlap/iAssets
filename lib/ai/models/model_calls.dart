@@ -61,8 +61,12 @@ Map<String, List<PublicEvidence>> sourcePackets(
 /// the source limit, let the model rank the survivors again across batches.
 Future<List<PublicEvidence>> screenHeadlines(
   List<PublicEvidence> items,
-  Future<List<int>> Function(List<PublicEvidence>) choose,
-) async {
+  Future<List<int>> Function(List<PublicEvidence>) choose, {
+  int limit = ResearchLimits.storiesPerSource,
+}) async {
+  if (limit < 1 || limit > ResearchLimits.maxArticles) {
+    throw ArgumentError.value(limit);
+  }
   var remaining = items;
   while (remaining.isNotEmpty) {
     final selected = <PublicEvidence>[];
@@ -76,9 +80,10 @@ Future<List<PublicEvidence>> screenHeadlines(
           .take(ResearchLimits.screeningBatch)
           .toList();
       final ids = await choose(batch);
+      if (ids.length > limit) throw const FormatException("Too many headlines");
       selected.addAll(ids.map((id) => batch[id - 1]));
     }
-    if (selected.length <= ResearchLimits.storiesPerSource) return selected;
+    if (selected.length <= limit) return selected;
     remaining = selected;
   }
   return const [];
@@ -229,6 +234,7 @@ class ModelCalls {
     List<ResearchStock> stocks,
     Future<List<int>> Function() send, {
     AgentPrompts prompts = const AgentPrompts(),
+    int limit = ResearchLimits.storiesPerSource,
     required Future<bool> Function() authorize,
   }) {
     final key = researchId(
@@ -236,18 +242,20 @@ class ModelCalls {
         'screen',
         profile.toJson(),
         BriefProvider.instructions(prompts),
-        BriefProvider.screeningPrompt(batch, stocks),
+        BriefProvider.screeningPrompt(batch, stocks, limit: limit),
       ]),
     );
     final pending = (db.directory?.path, agent, key);
     Future<List<int>> run() async {
       final cached = await _lookup(key, DateTime.now().millisecondsSinceEpoch);
-      if (cached != null) return BriefProvider.selection(cached, batch.length);
+      if (cached != null) {
+        return BriefProvider.selection(cached, batch.length, limit: limit);
+      }
       if (!await authorize()) throw StateError('Screening cancelled');
       final encoded = jsonEncode(
         await (profile.remote ? _dispatch(send) : send()),
       );
-      final ids = BriefProvider.selection(encoded, batch.length);
+      final ids = BriefProvider.selection(encoded, batch.length, limit: limit);
       await _save(key, encoded);
       return ids;
     }

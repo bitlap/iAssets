@@ -54,7 +54,7 @@ void main() {
       throwsFormatException,
     );
     expect(
-      () => a.copyWith(reading: (articles: 9, characters: 400)),
+      () => a.copyWith(reading: (articles: 21, characters: 400)),
       throwsFormatException,
     );
     expect(
@@ -72,6 +72,58 @@ void main() {
     expect(key(2, 400), isNot(key(3, 400)));
     expect(key(2, 400), isNot(key(2, 600)));
     expect(key(2, 400, online: false), key(3, 600, online: false));
+  });
+
+  test('expanded limits survive ranking, extraction and storage', () async {
+    const high = (articles: 20, characters: 12000);
+    final agent = ResearchAgent(
+      name: 'agent',
+      id: 'agent',
+      profile: flash,
+      reading: high,
+    );
+    expect(ResearchAgent.fromJson(agent.toJson()).reading, high);
+    final items = List.generate(33, (i) => event('story$i'));
+    final ids = List.generate(20, (i) => i + 1);
+    expect(
+      () => BriefProvider.selection(jsonEncode(ids), 32),
+      throwsFormatException,
+    );
+    final selected = await screenHeadlines(items, (batch) async {
+      expect(
+        BriefProvider.screeningPrompt(batch, [], limit: high.articles),
+        contains('up to 20 '),
+      );
+      return BriefProvider.selection(
+        jsonEncode(ids.take(batch.length).toList()),
+        batch.length,
+        limit: high.articles,
+      );
+    }, limit: high.articles);
+    expect(selected, items.take(20));
+    final reader = ArticleReader(
+      client: MockClient(
+        (req) async => http.Response.bytes(
+          utf8.encode(
+            '<article><h1>$title</h1>${'<p>${'股📈' * 250}</p>' * 25}</article>',
+          ),
+          200,
+          headers: {'content-type': 'text/html'},
+        ),
+      ),
+    );
+    final result = await WebResearch(reader: reader).gather(
+      flash,
+      selected,
+      active: () => true,
+      reading: high,
+      search: (batch) async => {
+        for (final id in batch.keys.where((id) => id < 20))
+          id: (kind: ArticleKind.page, text: paragraph),
+      },
+    );
+    expect(result.length, 20);
+    expect(result[20]!.text.runes.length, 12000);
   });
 
   test(

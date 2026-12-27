@@ -201,6 +201,12 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
       return active();
     }
 
+    final headlineLimit =
+        snapshot.webResearch &&
+            !desk.transient &&
+            snapshot.reading.articles > ResearchLimits.storiesPerSource
+        ? snapshot.reading.articles
+        : ResearchLimits.storiesPerSource;
     Future<List<int>> screen(List<PublicEvidence> batch) async {
       Future<List<int>> send() => BriefProvider(
         service,
@@ -209,7 +215,7 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
         onCapabilities: recordFeatures,
         stocks: snapshot.plan.stocks,
         prompts: snapshot.prompts,
-      ).screen(config, batch);
+      ).screen(config, batch, limit: headlineLimit);
       if (desk.transient) {
         if (!await prepare(batch)) throw StateError('Screening cancelled');
         return send();
@@ -219,6 +225,7 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
         batch,
         snapshot.plan.stocks,
         send,
+        limit: headlineLimit,
         authorize: () => prepare(batch),
         prompts: snapshot.prompts,
       );
@@ -396,7 +403,11 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
           if (!active()) return;
           setState(() => progress = '${i + 1} / ${sources.length}');
           if (!await valid(entry.value)) return;
-          final selected = await screenHeadlines(entry.value, screen);
+          final selected = await screenHeadlines(
+            entry.value,
+            screen,
+            limit: headlineLimit,
+          );
           if (!await valid(entry.value)) return;
           if (selected.isEmpty) continue;
           final report = await analyze(selected, origin: entry.key);

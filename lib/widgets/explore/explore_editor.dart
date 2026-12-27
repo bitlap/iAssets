@@ -759,10 +759,7 @@ class _EditorState extends State<_Editor> {
                       _readingLimit(
                         'webArticleLimit',
                         reading.articles,
-                        List.generate(
-                          ResearchLimits.storiesPerSource,
-                          (i) => i + 1,
-                        ),
+                        List.generate(ResearchLimits.maxArticles, (i) => i + 1),
                         (value) => reading = (
                           articles: value,
                           characters: reading.characters,
