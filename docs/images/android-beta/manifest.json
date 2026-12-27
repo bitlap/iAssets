@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "b6a566f75bedcef80a6ed9681aaa8cdd2dc88eab0bb725ab2aa17cc07258bb76",
+    "uiSha256": "0ccd4caa38a2cf84ed1824cd9fe7b81f366ebdc47a89241e064da7a2c945e622",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "仅报告详情增加只读提示词快照，手机和平板三语八个展示场景不包含 AI 探索报告。"
+    "reason": "仅重排 AI 探索智能体编辑表单，手机与平板三语八个展示场景均无此表单。"
   }
 }

@@ -527,11 +527,11 @@ void main() {
       final prompts = find.byKey(const ValueKey('agent-prompts'));
       expect(
         tester.getTopLeft(sources).dy,
-        lessThan(tester.getTopLeft(prompts).dy),
+        lessThan(tester.getTopLeft(refresh).dy),
       );
       expect(
-        tester.getTopLeft(prompts).dy,
-        lessThan(tester.getTopLeft(refresh).dy),
+        tester.getTopLeft(refresh).dy,
+        lessThan(tester.getTopLeft(prompts).dy),
       );
       expect(branches, findsNothing);
       expect(
@@ -687,9 +687,13 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
     await tap(find.byKey(const ValueKey('new-researcher')));
-    await tap(find.text('使用模型'));
+    final template = find.text('公司分析');
+    final before = tester.getRect(template);
+    await tester.tap(find.text('使用模型'));
+    await tester.pumpAndSettle();
     await tap(find.text('gpt-test'));
-    await tap(find.text('公司分析'));
+    expect(tester.getRect(template), before);
+    await tap(template);
     expect(find.text('公司分析 2'), findsOneWidget);
     await tester.enterText(find.byKey(const ValueKey('智能体名称')), 'second');
     await tester.pump();

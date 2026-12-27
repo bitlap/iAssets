@@ -240,6 +240,18 @@ void main() {
     await t.tap(find.text('verified'));
     await t.pumpAndSettle();
     final toggle = find.byKey(const ValueKey('web-research'));
+    final sources = find.byKey(const ValueKey('agent-sources'));
+    final reminders = find.byKey(const ValueKey('refresh-reminders'));
+    final prompts = find.byKey(const ValueKey('agent-prompts'));
+    expect(t.getRect(sources).bottom, lessThan(t.getRect(reminders).top));
+    expect(t.getRect(reminders).bottom, lessThan(t.getRect(toggle).top));
+    expect(t.getRect(toggle).bottom, lessThan(t.getRect(prompts).top));
+    Future<void> reveal(Finder item) async {
+      await Scrollable.ensureVisible(t.element(item), alignment: .4);
+      await t.pumpAndSettle();
+    }
+
+    await reveal(toggle);
     expect(t.widget<SwitchListTile>(toggle).value, isFalse);
     expect(find.text('深度研究'), findsOneWidget);
     expect(find.text(L10n.t('webResearchOff')), findsOneWidget);
@@ -252,6 +264,7 @@ void main() {
     final articles = find.byKey(const ValueKey('webArticleLimit'));
     final excerpt = find.byKey(const ValueKey('webExcerptLimit'));
     for (final (control, option) in [(articles, '20'), (excerpt, '12,000')]) {
+      await reveal(control);
       await t.tap(control);
       await t.pumpAndSettle();
       await t.ensureVisible(find.text(option).last);
@@ -265,6 +278,7 @@ void main() {
       for (final width in [320.0, 430.0, 1024.0]) {
         await t.binding.setSurfaceSize(Size(width, 850));
         await t.pumpAndSettle();
+        await reveal(control);
         final row = t.getRect(control);
         await t.tapAt(row.centerLeft + const Offset(8, 0));
         await t.pumpAndSettle();
@@ -283,6 +297,7 @@ void main() {
     }
     await t.binding.setSurfaceSize(null);
     await t.pumpAndSettle();
+    await reveal(toggle);
     await t.tap(toggle);
     await t.pumpAndSettle();
     expect(find.text(L10n.t('webResearchOff')), findsOneWidget);

@@ -912,66 +912,6 @@ class _EditorState extends State<_Editor> {
               ),
             ),
           ),
-          if (widget.ready(selectedModel) && !widget.demo)
-            DetailPanel.list(
-              child: Material(
-                type: MaterialType.transparency,
-                child: Column(
-                  children: [
-                    SwitchListTile.adaptive(
-                      key: const ValueKey('web-research'),
-                      contentPadding: const EdgeInsets.symmetric(
-                        vertical: AppLayout.listItemGap,
-                      ),
-                      title: _sectionHeading(
-                        Icons.language,
-                        L10n.t('webResearch'),
-                      ),
-                      subtitle: _tileDetail(
-                        Text(
-                          !webResearch
-                              ? L10n.t('webResearchOff')
-                              : [
-                                  if (selectedModel.nativeSearch)
-                                    L10n.t('webToolsHint')
-                                  else if (selectedModel.nativeRead)
-                                    L10n.t('webReadHint'),
-                                  L10n.t('webArticleHint'),
-                                ].join(' '),
-                          style: _ExploreText.detail.copyWith(height: 1.4),
-                        ),
-                      ),
-                      value: webResearch,
-                      onChanged: saving
-                          ? null
-                          : (v) => setState(() => webResearch = v),
-                    ),
-                    if (webResearch) ...[
-                      const AppDivider(height: 1),
-                      _readingLimit(
-                        'webArticleLimit',
-                        reading.articles,
-                        List.generate(ResearchLimits.maxArticles, (i) => i + 1),
-                        (value) => reading = (
-                          articles: value,
-                          characters: reading.characters,
-                        ),
-                      ),
-                      const AppDivider(height: 1),
-                      _readingLimit(
-                        'webExcerptLimit',
-                        reading.characters,
-                        ResearchLimits.excerptSizes,
-                        (value) => reading = (
-                          articles: reading.articles,
-                          characters: value,
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-            ),
           _formCard([
             if (section == _Section.create)
               _sectionHeading(
@@ -1091,13 +1031,6 @@ class _EditorState extends State<_Editor> {
             ),
           ]),
           _formCard([
-            _PromptFields(
-              key: ValueKey('prompts-${template?.id}'),
-              prompts: prompts,
-              onChanged: (value) => setState(() => prompts = value),
-            ),
-          ]),
-          _formCard([
             ExpansionTile(
               key: const ValueKey('refresh-reminders'),
               expandedCrossAxisAlignment: CrossAxisAlignment.start,
@@ -1165,6 +1098,73 @@ class _EditorState extends State<_Editor> {
                       'exploreAuto',
                     ).replaceAll('iOS', Platform.isAndroid ? 'Android' : 'iOS'),
               style: _ExploreText.detail,
+            ),
+          ]),
+          if (widget.ready(selectedModel) && !widget.demo)
+            DetailPanel.list(
+              child: Material(
+                type: MaterialType.transparency,
+                child: Column(
+                  children: [
+                    SwitchListTile.adaptive(
+                      key: const ValueKey('web-research'),
+                      contentPadding: const EdgeInsets.symmetric(
+                        vertical: AppLayout.listItemGap,
+                      ),
+                      title: _sectionHeading(
+                        Icons.language,
+                        L10n.t('webResearch'),
+                      ),
+                      subtitle: _tileDetail(
+                        Text(
+                          !webResearch
+                              ? L10n.t('webResearchOff')
+                              : [
+                                  if (selectedModel.nativeSearch)
+                                    L10n.t('webToolsHint')
+                                  else if (selectedModel.nativeRead)
+                                    L10n.t('webReadHint'),
+                                  L10n.t('webArticleHint'),
+                                ].join(' '),
+                          style: _ExploreText.detail.copyWith(height: 1.4),
+                        ),
+                      ),
+                      value: webResearch,
+                      onChanged: saving
+                          ? null
+                          : (v) => setState(() => webResearch = v),
+                    ),
+                    if (webResearch) ...[
+                      const AppDivider(height: 1),
+                      _readingLimit(
+                        'webArticleLimit',
+                        reading.articles,
+                        List.generate(ResearchLimits.maxArticles, (i) => i + 1),
+                        (value) => reading = (
+                          articles: value,
+                          characters: reading.characters,
+                        ),
+                      ),
+                      const AppDivider(height: 1),
+                      _readingLimit(
+                        'webExcerptLimit',
+                        reading.characters,
+                        ResearchLimits.excerptSizes,
+                        (value) => reading = (
+                          articles: reading.articles,
+                          characters: value,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          _formCard([
+            _PromptFields(
+              key: ValueKey('prompts-${template?.id}'),
+              prompts: prompts,
+              onChanged: (value) => setState(() => prompts = value),
             ),
           ]),
         ];
