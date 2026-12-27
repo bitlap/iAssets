@@ -127,6 +127,35 @@ typedef DashboardInput = ({
   Future<bool> Function() refresh,
 });
 
+Widget _analysisPlaceholder(
+  BuildContext context,
+  RefreshCallback refresh,
+  Widget child,
+) => PortfolioPanes(
+  onRefresh: refresh,
+  slivers: [
+    SliverEmptyState(
+      bottomInset: FloatingBottomBar.contentInset(context),
+      child: child,
+    ),
+  ],
+);
+
+Widget _emptyAnalysis(
+  BuildContext context,
+  RefreshCallback refresh,
+  IconData icon, [
+  String title = 'profitNoData',
+]) => _analysisPlaceholder(
+  context,
+  refresh,
+  EmptyStateWidget(icon: icon, title: L10n.t(title)),
+);
+
+bool _hasValuation(PortfolioDay day, bool includeCrypto) =>
+    day.legacy?.isNotEmpty == true ||
+    day.amounts.keys.any((key) => includeCrypto || key.kind != 'crypto');
+
 /// 资产总览、收益日历、实际到账统计和持仓分析。公告从不写入资产或实际股息记录。
 class AnalysisPage extends StatefulWidget {
   final DashboardInput? dashboard;
@@ -784,7 +813,9 @@ class AnalysisPageState extends State<AnalysisPage>
             listenable: ProService.instance,
             builder: (context, _) {
               final demo = widget.dashboard!.demo;
-              if (!demo && !ProService.instance.isPro) return _forecastGate();
+              if (!demo && !ProService.instance.isPro) {
+                return const ProGate.forecast();
+              }
               return ValueListenableBuilder(
                 valueListenable: PrivacyService.instance.hideAmounts,
                 builder: (context, hidden, _) {
@@ -832,44 +863,51 @@ class AnalysisPageState extends State<AnalysisPage>
             },
           );
         }
-        final stockOnly = index == 1 || index == 3;
-        final hasStockData = index == 1
-            ? widget.stocks.any((stock) => stock.shares > 0)
-            : index == 3
-            ? _records.isNotEmpty
-            : widget.stocks.isNotEmpty ||
-                  widget.closed.isNotEmpty ||
-                  _records.isNotEmpty;
-        final source = index == 0 ? _source : _annualSource;
-        final needsStock = stockOnly || source != IncomeSource.interest;
-        final needsTerms =
-            !stockOnly &&
-            (source == IncomeSource.all || source == IncomeSource.interest);
-        final hasData =
-            (needsStock && hasStockData) || (needsTerms && _terms.isNotEmpty);
-        final loading =
-            (needsStock && _stockRecordsLoading) ||
-            (needsTerms && _termsLoading);
-        final failed =
-            (needsStock && _stockRecordsFailed) || (needsTerms && _termError);
-        if (!hasData && (loading || failed)) {
-          return PortfolioPanes(
-            onRefresh: _refreshAll,
-            slivers: [
-              SliverEmptyState(
-                bottomInset: FloatingBottomBar.contentInset(context),
-                child: loading
-                    ? _loadingContent()
-                    : TextButton(
-                        onPressed: () async {
-                          await widget.onRefreshRecords?.call();
-                          await _refreshAll();
-                        },
-                        child: Text(L10n.t('activityRetry')),
-                      ),
-              ),
-            ],
-          );
+        // Only remove controls when the underlying collection is empty.
+        // A date or source filter with no matches must remain reversible.
+        final income = index == 0 || index == 2;
+        final hasData = switch (index) {
+          1 => widget.stocks.any((stock) => stock.shares > 0),
+          3 => _records.isNotEmpty,
+          _ =>
+            widget.stocks.isNotEmpty ||
+                widget.closed.isNotEmpty ||
+                _terms.isNotEmpty ||
+                (index == 2 && _stockMonths.isNotEmpty),
+        };
+        if (!hasData) {
+          final loading =
+              _stockRecordsLoading ||
+              (income && _termsLoading) ||
+              (index == 2 && _annualLoading);
+          final failed =
+              _stockRecordsFailed ||
+              (income && _termError) ||
+              (index == 2 && _annualFailed);
+          Future<void> refreshEmpty() async {
+            await widget.onRefreshRecords?.call();
+            if (mounted) await _refreshAll();
+          }
+
+          if (loading || failed) {
+            return _analysisPlaceholder(
+              context,
+              refreshEmpty,
+              loading
+                  ? _loadingContent()
+                  : TextButton(
+                      onPressed: refreshEmpty,
+                      child: Text(L10n.t('activityRetry')),
+                    ),
+            );
+          }
+          final (icon, title) = switch (index) {
+            0 => (Icons.event_note_outlined, 'profitNoData'),
+            1 => (Icons.candlestick_chart_outlined, 'homeEmptyTitle'),
+            2 => (Icons.bar_chart_outlined, 'profitNoData'),
+            _ => (Icons.payments_outlined, 'dividendOverviewEmpty'),
+          };
+          return _emptyAnalysis(context, refreshEmpty, icon, title);
         }
         if (index == 3) {
           return GlobalDividendPage(
@@ -888,34 +926,6 @@ class AnalysisPageState extends State<AnalysisPage>
         return LayoutBuilder(
           builder: (context, box) {
             final wide = PortfolioPanes.fits(context, box);
-            if ((index == 1 &&
-                    !widget.stocks.any((stock) => stock.shares > 0)) ||
-                (index == 0 &&
-                    widget.stocks.isEmpty &&
-                    widget.closed.isEmpty &&
-                    _terms.isEmpty &&
-                    !_termError)) {
-              final noIncome = index == 0 && widget.loadTerms != null;
-              return PortfolioPanes(
-                onRefresh: _refreshAll,
-                showRefreshStatus: _analysisRefreshes > 0,
-                slivers: [
-                  SliverEmptyState(
-                    bottomInset: FloatingBottomBar.contentInset(context),
-                    child: EmptyStateWidget(
-                      icon: noIncome
-                          ? Icons.event_note_outlined
-                          : index == 1
-                          ? Icons.candlestick_chart_outlined
-                          : Icons.insights_outlined,
-                      title: L10n.t(
-                        noIncome ? 'profitNoData' : 'homeEmptyTitle',
-                      ),
-                    ),
-                  ),
-                ],
-              );
-            }
             return switch (index) {
               0 => _calendar(wide),
               1 => _holdings(wide),

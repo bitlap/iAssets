@@ -8,36 +8,6 @@ typedef _ForecastRead = ({
 });
 
 extension _ForecastData on AnalysisPageState {
-  Widget _forecastGate() => Center(
-    child: SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 430),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          spacing: 12,
-          children: [
-            Icon(Icons.lock_outline, size: 34, color: AppColors.accent),
-            Text(
-              '${L10n.t('assetForecast')} · Pro',
-              style: TextStyles.headline,
-            ),
-            for (final k in ['forecastDetail', 'forecastCompareDetail'])
-              Text(
-                L10n.t(k),
-                textAlign: TextAlign.center,
-                style: TextStyles.body13Grey,
-              ),
-            FilledButton(
-              onPressed: () => showProPage(context, reason: ProReason.forecast),
-              child: Text(L10n.t('proView')),
-            ),
-          ],
-        ),
-      ),
-    ).withScrollEdges(),
-  );
-
   Future<_ForecastRead> _estimate(int months) async {
     final input = widget.dashboard!;
     final currency = widget.currency;
@@ -84,9 +54,13 @@ extension _ForecastData on AnalysisPageState {
     final totals = <int, double>{};
     final recorded = <int>{};
     final rates = <int, Map<String, double>>{};
+    // An empty snapshot is a real zero after a portfolio is liquidated.
+    // Ignore the series only when it never contained a visible valuation.
+    var hasValuation = false;
     for (final d in days) {
       final day = forecastDay(d.date);
       if (day > today) continue;
+      hasValuation = hasValuation || _hasValuation(d, input.includeCrypto);
       recorded.add(day);
       final value = d.total(currency, includeCrypto: input.includeCrypto);
       if (value != null && value.isFinite) {
@@ -94,6 +68,7 @@ extension _ForecastData on AnalysisPageState {
         rates[day] = d.rates;
       }
     }
+    if (!hasValuation) return (data: null, count: 0, span: 0, skipped: 0);
     final count = totals.length;
     final latest = count == 0 ? today : totals.keys.reduce(math.max);
     final span = count == 0 ? 0 : latest - totals.keys.reduce(math.min);
@@ -779,6 +754,13 @@ class _ForecastState extends State<_ForecastPage> {
       );
     }
     if (read == null) return owner._loadingContent();
+    if (read.count == 0 && read.skipped == 0) {
+      return _emptyAnalysis(
+        context,
+        owner._refreshDashboard,
+        Icons.trending_up,
+      );
+    }
     if (data == null) {
       return SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(16, 20, 16, 110),

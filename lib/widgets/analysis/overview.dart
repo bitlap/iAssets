@@ -447,13 +447,7 @@ class _DashboardState extends State<_Dashboard>
         (input.includeCrypto &&
             input.cryptoUsd.isFinite &&
             input.cryptoUsd != 0) ||
-        days.any(
-          (day) =>
-              day.legacy?.isNotEmpty == true ||
-              day.amounts.keys.any(
-                (key) => input.includeCrypto || key.kind != 'crypto',
-              ),
-        );
+        days.any((day) => _hasValuation(day, input.includeCrypto));
   }
 
   Widget trend(bool hide, bool wide) {
@@ -1363,6 +1357,34 @@ class _DashboardState extends State<_Dashboard>
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    final showTrend = _showTrend;
+    if (!showTrend &&
+        widget.rows.isEmpty &&
+        widget.stats.history.isEmpty &&
+        !widget.incomeError &&
+        !widget.scheduleError) {
+      if (sampling ||
+          historyLoading ||
+          widget.incomeLoading ||
+          widget.scheduleLoading) {
+        return _analysisPlaceholder(
+          context,
+          widget.refresh,
+          const DataLoadStatus(phase: DataLoadPhase.reading),
+        );
+      }
+      if (widget.failed || historyError) {
+        return _analysisPlaceholder(
+          context,
+          widget.refresh,
+          TextButton(
+            onPressed: widget.refresh,
+            child: Text(t('activityRetry')),
+          ),
+        );
+      }
+      return _emptyAnalysis(context, widget.refresh, Icons.insights_outlined);
+    }
     return LayoutBuilder(
       builder: (context, box) {
         final wide = PortfolioPanes.fits(context, box);
@@ -1383,7 +1405,7 @@ class _DashboardState extends State<_Dashboard>
           builder: (context, hide, _) => PortfolioPanes(
             onRefresh: widget.refresh,
             slivers: pane([
-              if (_showTrend)
+              if (showTrend)
                 trend(hide, wide)
               else if (historyError || widget.failed)
                 TextButton(

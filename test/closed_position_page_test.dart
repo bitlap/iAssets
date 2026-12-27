@@ -401,7 +401,7 @@ void main() {
     expect(find.text('AAA company'), findsNothing);
   });
 
-  testWidgets('没有平仓记录时，年度股息视图和股息记录仍可筛选持仓状态', (tester) async {
+  testWidgets('空账户隐藏筛选，有股息后即使筛到空结果也可切回持仓', (tester) async {
     L10n.applyLanguage('zh');
     final today = DateUtils.dateOnly(DateTime.now());
     Future<void> showPortfolio({required bool held}) async {
@@ -432,6 +432,10 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(tab);
       await tester.pumpAndSettle();
+      expect(menu, findsNothing);
+      expect(find.byKey(const ValueKey('annual-filters')), findsNothing);
+      expect(find.byKey(const ValueKey('dividend-filters')), findsNothing);
+      await showPortfolio(held: true);
       if (key == 'analysisAnnual') {
         await selectDividends(tester);
       } else {
@@ -439,7 +443,6 @@ void main() {
         await tester.pumpAndSettle();
       }
       expect(menu, findsOneWidget);
-      await showPortfolio(held: true);
       final receipt = key == 'analysisAnnual'
           ? find.text(r'$9.00')
           : find.text('TEST company');

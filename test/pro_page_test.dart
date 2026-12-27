@@ -85,6 +85,14 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.byType(ProGate), findsOneWidget);
+    expect(
+      find.widgetWithIcon(ProBenefitsButton, Icons.auto_awesome),
+      findsOneWidget,
+    );
+    expect(
+      find.widgetWithText(ProBenefitsButton, L10n.t('proView')),
+      findsOneWidget,
+    );
     expect(store.initialized, isFalse);
     await tester.pumpWidget(const SizedBox());
     store.dispose();

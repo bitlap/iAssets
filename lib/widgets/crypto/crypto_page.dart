@@ -184,7 +184,7 @@ class CryptoPageState extends State<CryptoPage>
             ],
           );
         }
-        if (needsPro) return const ProGate();
+        if (needsPro) return const ProGate.crypto();
         return LayoutBuilder(
           builder: (context, box) {
             final connections = widget.store.connections;

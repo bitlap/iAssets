@@ -59,68 +59,92 @@ Future<bool> ensurePro(
 const _gold = Color(0xFFE5C286);
 const _navy = Color(0xFF142B43);
 
+class ProBenefitsButton extends StatelessWidget {
+  const ProBenefitsButton({super.key, required this.reason});
+  final ProReason reason;
+
+  @override
+  Widget build(BuildContext context) => FilledButton.icon(
+    style: FilledButton.styleFrom(
+      backgroundColor: AppColors.primaryButton,
+      foregroundColor: Colors.white,
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 15),
+    ),
+    onPressed: () => showProPage(context, reason: reason),
+    icon: const Icon(Icons.auto_awesome, size: 18),
+    label: Text(L10n.t('proView')),
+  );
+}
+
 class ProGate extends StatelessWidget {
-  const ProGate({super.key});
+  const ProGate.crypto({super.key})
+    : reason = ProReason.crypto,
+      icon = Icons.account_balance_wallet_outlined,
+      titleKey = 'proCryptoTitle',
+      descriptions = const ['proCryptoDescription'];
+
+  const ProGate.forecast({super.key})
+    : reason = ProReason.forecast,
+      icon = Icons.trending_up_rounded,
+      titleKey = 'assetForecast',
+      descriptions = const ['forecastDetail', 'forecastCompareDetail'];
+
+  final ProReason reason;
+  final IconData icon;
+  final String titleKey;
+  final List<String> descriptions;
+
   @override
   Widget build(BuildContext context) => Center(
     child: SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(24, 24, 24, 90),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 80,
-            height: 80,
-            decoration: BoxDecoration(
-              color: _gold.withValues(alpha: .14),
-              borderRadius: BorderRadius.circular(26),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 430),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 80,
+              height: 80,
+              decoration: BoxDecoration(
+                color: _gold.withValues(alpha: .14),
+                borderRadius: BorderRadius.circular(26),
+              ),
+              child: Icon(icon, size: 36, color: const Color(0xFFB18A49)),
             ),
-            child: const Icon(
-              Icons.account_balance_wallet_outlined,
-              size: 36,
-              color: Color(0xFFB18A49),
+            const SizedBox(height: 24),
+            Text(
+              L10n.t(titleKey),
+              style: TextStyle(
+                fontSize: 23,
+                fontWeight: FontWeight.w700,
+                color: AppColors.textPrimary,
+              ),
+              textAlign: TextAlign.center,
             ),
-          ),
-          const SizedBox(height: 24),
-          Text(
-            L10n.t('proCryptoTitle'),
-            style: TextStyle(
-              fontSize: 23,
-              fontWeight: FontWeight.w700,
-              color: AppColors.textPrimary,
+            const SizedBox(height: 12),
+            for (final key in descriptions)
+              Text(
+                L10n.t(key),
+                style: TextStyle(
+                  fontSize: 14,
+                  height: 1.7,
+                  color: AppColors.textSecondary,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            const SizedBox(height: 28),
+            ProBenefitsButton(reason: reason),
+            const SizedBox(height: 14),
+            Text(
+              L10n.t('proLegacyHint'),
+              style: TextStyle(fontSize: 12, color: AppColors.textTertiary),
+              textAlign: TextAlign.center,
             ),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 12),
-          Text(
-            L10n.t('proCryptoDescription'),
-            style: TextStyle(
-              fontSize: 14,
-              height: 1.7,
-              color: AppColors.textSecondary,
-            ),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 28),
-          FilledButton.icon(
-            style: FilledButton.styleFrom(
-              backgroundColor: AppColors.primaryButton,
-              foregroundColor: Colors.white,
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 15),
-            ),
-            onPressed: () => showProPage(context, reason: ProReason.crypto),
-            icon: const Icon(Icons.auto_awesome, size: 18),
-            label: Text(L10n.t('proView')),
-          ),
-          const SizedBox(height: 14),
-          Text(
-            L10n.t('proLegacyHint'),
-            style: TextStyle(fontSize: 12, color: AppColors.textTertiary),
-            textAlign: TextAlign.center,
-          ),
-        ],
+          ],
+        ),
       ),
-    ),
+    ).withScrollEdges(),
   );
 }
 
