@@ -139,6 +139,7 @@ const Map<String, String> stringsSv = {
   "reportSaving": "Sparar rapporten",
   "aiGenerating": "Skapar rapport",
   "aiModelAccess": "Kontrollera API-nyckel och modellåtkomst",
+  "newsRetryOnly": "Redan uppdaterat den senaste timmen. Endast misslyckade hämtningar görs om.",
   "aiUpdated": "Uppdaterat",
   "sourceCatalog": "Källkatalog",
   "originalsRead": "Hämtade original",

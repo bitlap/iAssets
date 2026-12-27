@@ -138,6 +138,7 @@ const Map<String, String> stringsFi = {
   "reportSaving": "Tallennetaan raporttia",
   "aiGenerating": "Luodaan raporttia",
   "aiModelAccess": "Tarkista API-avain ja mallin käyttöoikeus",
+  "newsRetryOnly": "Päivitetty viimeisen tunnin aikana. Vain epäonnistuneita hakuja yritetään uudelleen.",
   "aiUpdated": "Päivitetty",
   "sourceCatalog": "Lähdehakemisto",
   "originalsRead": "Haetut alkuperäisartikkelit",

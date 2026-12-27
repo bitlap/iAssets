@@ -137,6 +137,7 @@ const Map<String, String> stringsId = {
   "reportSaving": "Menyimpan laporan",
   "aiGenerating": "Membuat laporan",
   "aiModelAccess": "Periksa kunci API dan akses model",
+  "newsRetryOnly": "Sudah diperbarui dalam satu jam terakhir. Hanya sumber yang gagal yang dicoba lagi.",
   "aiUpdated": "Pembaruan selesai",
   "sourceCatalog": "Direktori sumber",
   "originalsRead": "Artikel asli diakses",

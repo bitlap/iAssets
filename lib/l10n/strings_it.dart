@@ -140,6 +140,7 @@ const Map<String, String> stringsIt = {
   "reportSaving": "Salvataggio del rapporto",
   "aiGenerating": "Creazione del report",
   "aiModelAccess": "Verifica la chiave API e l’accesso al modello",
+  "newsRetryOnly": "Aggiornamento già effettuato nell’ultima ora. Si riprova solo per le fonti non aggiornate.",
   "aiUpdated": "Aggiornamento completato",
   "sourceCatalog": "Catalogo delle fonti",
   "originalsRead": "Originali consultati",

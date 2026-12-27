@@ -169,6 +169,7 @@ class ResearchDesk extends ChangeNotifier {
         (id, e) => e.branch == f.branch && (j.origins[id] ?? key) == key,
       );
       j.checked.remove(key);
+      j.manualAt.remove(key);
       j.attempts.remove(key);
     }
     if (after != null && j != null) {
@@ -244,16 +245,23 @@ class ResearchDesk extends ChangeNotifier {
         return age >= 0 && age < ttl;
       }
 
-      feeds.removeWhere(
-        (feed) =>
-            (sourceId != null && sourceId != feed.id) ||
-            (!manual &&
-                (fresh(j.checked[feed.id], interval) ||
-                    fresh(
-                      j.attempts[feed.id],
-                      const Duration(minutes: 10).inMilliseconds,
-                    ))),
-      );
+      feeds.removeWhere((feed) {
+        if (sourceId != null && sourceId != feed.id) return true;
+        final issue = issues[feed.id];
+        if (issue?.retryAt?.isAfter(DateTime.now()) == true) return true;
+        if (manual) {
+          return issue == null &&
+              fresh(
+                j.manualAt[feed.id],
+                const Duration(hours: 1).inMilliseconds,
+              );
+        }
+        return fresh(j.checked[feed.id], interval) ||
+            fresh(
+              j.attempts[feed.id],
+              const Duration(minutes: 10).inMilliseconds,
+            );
+      });
       total = feeds.length;
       if (total == 0) return;
       if (foreground) record();
@@ -292,6 +300,7 @@ class ResearchDesk extends ChangeNotifier {
             items.bodies,
             now,
             j.lastAlert,
+            manual: manual,
             scheduledFeed: Platform.isAndroid && !foreground ? feed : null,
           );
           if (!valid()) return;
@@ -307,6 +316,7 @@ class ResearchDesk extends ChangeNotifier {
             DateTime.fromMillisecondsSinceEpoch(now),
             bodies: items.bodies,
           );
+          if (manual) j.manualAt[feed.id] = now;
           added += committed.added;
           final alert = committed.alert;
           issues.remove(feed.id);

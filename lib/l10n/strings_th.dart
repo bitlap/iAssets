@@ -134,6 +134,7 @@ const Map<String, String> stringsTh = {
   "reportSaving": "กำลังบันทึกรายงาน",
   "aiGenerating": "กำลังสร้างรายงาน",
   "aiModelAccess": "ตรวจสอบคีย์ API และสิทธิ์ใช้โมเดล",
+  "newsRetryOnly": "อัปเดตแล้วในชั่วโมงที่ผ่านมา ระบบจะลองใหม่เฉพาะแหล่งข่าวที่อัปเดตไม่สำเร็จ",
   "aiUpdated": "รีเฟรชแล้ว",
   "sourceCatalog": "รายการแหล่งข่าว",
   "originalsRead": "ต้นฉบับที่เข้าถึง",

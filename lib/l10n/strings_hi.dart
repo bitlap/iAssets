@@ -138,6 +138,7 @@ const Map<String, String> stringsHi = {
   "reportSaving": "रिपोर्ट सहेजी जा रही है",
   "aiGenerating": "रिपोर्ट बन रही है",
   "aiModelAccess": "API कुंजी और मॉडल की अनुमति जाँचें",
+  "newsRetryOnly": "पिछले एक घंटे में अपडेट हो चुका है। सिर्फ़ असफल अनुरोध दोबारा भेजे जाएंगे।",
   "aiUpdated": "रीफ़्रेश पूरा हुआ",
   "sourceCatalog": "स्रोत सूची",
   "originalsRead": "प्राप्त मूल लेख",

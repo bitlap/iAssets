@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:assets/ai/core/research_agent.dart';
+import 'package:assets/ai/core/research_failure.dart';
 import 'package:assets/ai/core/research_runtime.dart';
 import 'package:assets/ai/core/research_plan.dart';
 import 'package:assets/ai/feeds/feed_source.dart';
@@ -29,6 +30,7 @@ class _Archive extends ResearchArchive {
     int now,
     int lastAlert, {
     FeedSource? scheduledFeed,
+    bool manual = false,
   }) async => (alert: false, updates: 0, added: batch.length, accepted: batch);
 
   final MemoryEntry row = (
@@ -215,6 +217,54 @@ void main() {
       expect(requested, hasLength(181));
     },
   );
+
+  testWidgets('news status shows the first retry time across blocked sites', (
+    t,
+  ) async {
+    L10n.applyLanguage('en');
+    addTearDown(() => L10n.applyLanguage('zh'));
+    final store = MemoryResearchStore();
+    final retry = DateTime.now().add(const Duration(minutes: 2));
+    final desk = _Desk(
+      fetch: (f) async {
+        if (f.address.contains('a.example')) {
+          throw ResearchFailure(
+            'searchRateLimitShort',
+            status: 429,
+            retryAt: retry,
+          );
+        }
+        throw ResearchFailure.httpStatus(503, retryAfter: '600');
+      },
+    );
+    await store.save([
+      ResearchAgent(
+        id: 'blocked',
+        name: 'Blocked',
+        plan: ResearchPlan(
+          subscriptions: [
+            for (final host in ['a', 'b'])
+              (
+                address: 'https://$host.example.org/news',
+                branch: ResearchBranch.company,
+                purpose: host,
+              ),
+          ],
+        ),
+      ),
+    ]);
+    await t.pumpWidget(
+      MaterialApp(
+        home: ExplorePage(store: store, desk: desk),
+      ),
+    );
+    await t.pumpAndSettle();
+    final label = t
+        .widget<Text>(find.byKey(const ValueKey('news-refresh-status')))
+        .data!;
+    expect(label, contains('2 / 2'));
+    expect(label, contains(AppDateTime.timestamp(retry, seconds: true)));
+  });
 
   testWidgets(
     'open refreshes each active agent once, with progress and per-source failures',

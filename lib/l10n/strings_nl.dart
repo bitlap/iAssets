@@ -138,6 +138,7 @@ const Map<String, String> stringsNl = {
   "reportSaving": "Rapport opslaan",
   "aiGenerating": "Rapport maken",
   "aiModelAccess": "Controleer de API-sleutel en modeltoegang",
+  "newsRetryOnly": "Al vernieuwd in het afgelopen uur. Alleen mislukte verzoeken worden opnieuw geprobeerd.",
   "aiUpdated": "Vernieuwd",
   "sourceCatalog": "Bronnengids",
   "originalsRead": "Opgehaalde artikelen",

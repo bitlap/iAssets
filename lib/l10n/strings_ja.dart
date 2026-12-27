@@ -135,6 +135,7 @@ const Map<String, String> stringsJa = {
   "reportSaving": "レポートを保存中",
   "aiGenerating": "レポートを作成中",
   "aiModelAccess": "API キーとモデルの権限を確認してください",
+  "newsRetryOnly": "過去1時間以内に更新済みです。失敗した配信元のみ再試行します。",
   "aiUpdated": "更新完了",
   "sourceCatalog": "配信元一覧",
   "originalsRead": "取得した原文",

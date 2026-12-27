@@ -34,6 +34,13 @@ class ResearchDatabase {
           } else if (db.userVersion != 4) {
             throw const FormatException('Unsupported research database');
           }
+          if (db
+              .select(
+                "SELECT 1 FROM pragma_table_info('checkpoints') WHERE name='manual_at'",
+              )
+              .isEmpty) {
+            db.execute('ALTER TABLE checkpoints ADD COLUMN manual_at INTEGER');
+          }
           // Additive to v4. Keep all local history and keychain identities.
           db.execute('''CREATE TABLE IF NOT EXISTS report_jobs(
             agent TEXT REFERENCES researchers(agent) ON DELETE CASCADE,

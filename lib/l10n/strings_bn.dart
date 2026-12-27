@@ -134,6 +134,7 @@ const Map<String, String> stringsBn = {
   "reportSaving": "প্রতিবেদন সংরক্ষণ করা হচ্ছে",
   "aiGenerating": "রিপোর্ট তৈরি হচ্ছে",
   "aiModelAccess": "API কী ও মডেলের অনুমতি যাচাই করুন",
+  "newsRetryOnly": "গত এক ঘণ্টার মধ্যে আপডেট হয়েছে। শুধু ব্যর্থ অনুরোধগুলো আবার পাঠানো হবে।",
   "aiUpdated": "রিফ্রেশ সম্পন্ন",
   "sourceCatalog": "উৎসের তালিকা",
   "originalsRead": "প্রাপ্ত মূল নিবন্ধ",

@@ -135,6 +135,7 @@ const Map<String, String> stringsHe = {
   "reportSaving": "שמירת הדוח",
   "aiGenerating": "הדוח נוצר כעת",
   "aiModelAccess": "יש לבדוק מפתח API וגישה למודל",
+  "newsRetryOnly": "כבר עודכן בשעה האחרונה. רק בקשות שנכשלו יישלחו שוב.",
   "aiUpdated": "הרענון הושלם",
   "sourceCatalog": "מדריך מקורות",
   "originalsRead": "מקורות שנקראו",

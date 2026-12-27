@@ -137,6 +137,7 @@ const Map<String, String> stringsDa = {
   "reportSaving": "Gemmer rapport",
   "aiGenerating": "Opretter rapport",
   "aiModelAccess": "Tjek API-nøgle og modeladgang",
+  "newsRetryOnly": "Allerede opdateret inden for den seneste time. Kun mislykkede hentninger forsøges igen.",
   "aiUpdated": "Opdateret",
   "sourceCatalog": "Kildekatalog",
   "originalsRead": "Hentede originaler",

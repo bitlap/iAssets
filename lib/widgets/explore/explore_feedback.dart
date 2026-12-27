@@ -1,20 +1,26 @@
 part of 'explore_page.dart';
 
+String _retryLabel(DateTime until, {required bool persistent}) {
+  final remaining = (until.difference(DateTime.now()).inMilliseconds / 1000)
+      .ceil();
+  final time = persistent
+      ? AppDateTime.timestamp(until, seconds: true)
+      : reportDuration(Duration(seconds: remaining < 1 ? 1 : remaining));
+  return '${L10n.t("analysisRetry")} · $time';
+}
+
 String _problem(Object error, {bool model = false, bool persistent = false}) {
   if (error is LimitReached) return L10n.t('callsFull');
   final failure = ResearchFailure.from(error);
   final until = failure.retryAt;
   if (until != null && until.isAfter(DateTime.now())) {
-    if (persistent) {
-      final retry = AppDateTime.timestamp(until.toLocal(), seconds: true);
-      return '${L10n.t(failure.key)}\n${L10n.t("analysisRetry")} · $retry';
+    if (!persistent && failure.status == 429) {
+      final seconds = (until.difference(DateTime.now()).inMilliseconds / 1000)
+          .ceil();
+      return L10n.t('searchRateLimit')
+          .replaceAll('{secs}', _count(seconds < 1 ? 1 : seconds));
     }
-    final seconds = (until.difference(DateTime.now()).inMilliseconds / 1000)
-        .ceil()
-        .clamp(1, 86400);
-    if (failure.status == 429) {
-      return L10n.t('searchRateLimit').replaceAll('{secs}', _count(seconds));
-    }
+    return '${L10n.t(failure.key)}\n${_retryLabel(until, persistent: persistent)}';
   }
   return [
     L10n.t(

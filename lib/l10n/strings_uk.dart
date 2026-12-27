@@ -140,6 +140,7 @@ const Map<String, String> stringsUk = {
   "reportSaving": "Збереження звіту",
   "aiGenerating": "Створення звіту",
   "aiModelAccess": "Перевірте ключ API і доступ до моделі",
+  "newsRetryOnly": "Уже оновлено протягом останньої години. Повторний запит лише для джерел із помилками.",
   "aiUpdated": "Оновлено",
   "sourceCatalog": "Каталог джерел",
   "originalsRead": "Отримано оригіналів",

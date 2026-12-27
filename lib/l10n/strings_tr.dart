@@ -143,6 +143,7 @@ const Map<String, String> stringsTr = {
   "reportSaving": "Rapor kaydediliyor",
   "aiGenerating": "Rapor oluşturuluyor",
   "aiModelAccess": "API anahtarını ve model erişimini kontrol edin",
+  "newsRetryOnly": "Son bir saat içinde yenilendi. Yalnızca başarısız istekler yeniden denenir.",
   "aiUpdated": "Yenilendi",
   "sourceCatalog": "Kaynak dizini",
   "originalsRead": "Alınan orijinal metinler",

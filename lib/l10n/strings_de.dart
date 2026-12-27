@@ -139,6 +139,7 @@ const Map<String, String> stringsDe = {
   "reportSaving": "Bericht wird gespeichert",
   "aiGenerating": "Bericht wird erstellt",
   "aiModelAccess": "API-Schlüssel und Modellzugriff prüfen",
+  "newsRetryOnly": "In der letzten Stunde bereits aktualisiert. Nur fehlgeschlagene Abrufe werden wiederholt.",
   "aiUpdated": "Aktualisiert",
   "sourceCatalog": "Quellenverzeichnis",
   "originalsRead": "Abgerufene Originale",

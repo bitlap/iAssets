@@ -136,6 +136,7 @@ const Map<String, String> stringsVi = {
   "reportSaving": "Đang lưu báo cáo",
   "aiGenerating": "Đang tạo báo cáo",
   "aiModelAccess": "Kiểm tra khóa API và quyền dùng mô hình",
+  "newsRetryOnly": "Đã cập nhật trong giờ qua. Chỉ thử lại các nguồn bị lỗi.",
   "aiUpdated": "Đã làm mới",
   "sourceCatalog": "Danh mục nguồn tin",
   "originalsRead": "Bài gốc đã đọc",

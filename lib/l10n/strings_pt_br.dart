@@ -137,6 +137,7 @@ const Map<String, String> stringsPtBr = {
   "reportSaving": "Salvando relatório",
   "aiGenerating": "Gerando relatório",
   "aiModelAccess": "Verifique a chave de API e o acesso ao modelo",
+  "newsRetryOnly": "Atualizado na última hora. Só as fontes com falha serão consultadas novamente.",
   "aiUpdated": "Atualização concluída",
   "sourceCatalog": "Catálogo de fontes",
   "originalsRead": "Originais acessados",

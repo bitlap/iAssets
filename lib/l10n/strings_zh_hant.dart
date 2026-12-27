@@ -132,6 +132,7 @@ const Map<String, String> stringsZhHant = {
   "reportSaving": "正在儲存報告",
   "aiGenerating": "正在產生報告",
   "aiModelAccess": "請檢查 API Key 和模型權限",
+  "newsRetryOnly": "這些資訊源已在 1 小時內更新成功，僅重試失敗項目。",
   "aiUpdated": "重新整理完成",
   "sourceCatalog": "預設資訊來源",
   "originalsRead": "已取得原文",

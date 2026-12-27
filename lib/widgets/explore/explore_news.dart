@@ -261,9 +261,22 @@ class _NewsState extends State<_News>
     );
   }
 
-  String _failures() {
-    final count = desk.failures(agent.id).length;
-    return '${L10n.t("aiRefreshFailed")} · $count / ${agent.plan.sources.length}';
+  String _failures({bool persistent = true}) {
+    final errors = desk.failures(agent.id);
+    final summary =
+        '${L10n.t("aiRefreshFailed")} · ${errors.length} / ${agent.plan.sources.length}';
+    final now = DateTime.now();
+    DateTime? first;
+    for (final issue in errors.values) {
+      final until = issue.retryAt;
+      if (until != null &&
+          until.isAfter(now) &&
+          (first == null || until.isBefore(first))) {
+        first = until;
+      }
+    }
+    if (first == null) return summary;
+    return '$summary · ${_retryLabel(first, persistent: persistent)}';
   }
 
   Future<void> _refresh([String? id]) async {
@@ -282,8 +295,12 @@ class _NewsState extends State<_News>
       } else if (id == null && errors.isNotEmpty) {
         CenterToast.warning(
           context,
-          errors.length == 1 ? _problem(errors.values.first) : _failures(),
+          errors.length == 1
+              ? _problem(errors.values.first)
+              : _failures(persistent: false),
         );
+      } else if (desk.refreshProgress(agent.id) == null) {
+        CenterToast.info(context, L10n.t('newsRetryOnly'));
       } else {
         CenterToast.success(context, L10n.t('aiUpdated'));
       }
@@ -329,7 +346,7 @@ class _NewsState extends State<_News>
       CenterToast.warning(
         context,
         desk.failed.contains(agent.id)
-            ? _failures()
+            ? _failures(persistent: false)
             : L10n.t('exploreEmptyFeed'),
       );
       return;

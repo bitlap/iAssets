@@ -29,6 +29,7 @@ class Journal {
     excerpts.clear();
     attempts.clear();
     checked.clear();
+    manualAt.clear();
     changes.clear();
     lastAlert = 0;
   }
@@ -70,6 +71,7 @@ class Journal {
   }
 
   final events = <String, PublicEvidence>{};
+  final manualAt = <String, int>{};
   final checked = <String, int>{};
   final attempts = <String, int>{};
   final reports = <ResearchReport>[];
@@ -142,6 +144,7 @@ class Journal {
     'excerpts': excerpts,
     'origins': origins,
     'checked': checked,
+    'manualAt': manualAt,
     'attempts': attempts,
     'changes': changes.toList(),
     'reports': reports.map((e) => e.toJson()).toList(),
@@ -155,6 +158,7 @@ class Journal {
     return journal
       ..excerpts.addAll((j['excerpts'] as Json?)?.cast<String, String>() ?? {})
       ..origins.addAll((j['origins'] as Json?)?.cast<String, String>() ?? {})
+      ..manualAt.addAll((j['manualAt'] as Json?)?.cast<String, int>() ?? {})
       ..checked.addAll((j['checked'] as Json).cast<String, int>())
       ..attempts.addAll((j['attempts'] as Json).cast<String, int>())
       ..reports.addAll(

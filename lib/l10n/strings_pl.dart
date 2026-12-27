@@ -140,6 +140,7 @@ const Map<String, String> stringsPl = {
   "reportSaving": "Zapisywanie raportu",
   "aiGenerating": "Tworzenie raportu",
   "aiModelAccess": "Sprawdź klucz API i dostęp do modelu",
+  "newsRetryOnly": "Już odświeżono w ciągu ostatniej godziny. Ponawiane są tylko nieudane próby.",
   "aiUpdated": "Odświeżono",
   "sourceCatalog": "Katalog źródeł",
   "originalsRead": "Pobrane oryginały",

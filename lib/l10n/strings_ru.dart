@@ -137,6 +137,7 @@ const Map<String, String> stringsRu = {
   "reportSaving": "Сохранение отчёта",
   "aiGenerating": "Создаётся отчёт",
   "aiModelAccess": "Проверьте ключ API и доступ к модели",
+  "newsRetryOnly": "Уже обновлено за последний час. Повторный запрос только для источников с ошибками.",
   "aiUpdated": "Обновлено",
   "sourceCatalog": "Каталог источников",
   "originalsRead": "Получено оригиналов",

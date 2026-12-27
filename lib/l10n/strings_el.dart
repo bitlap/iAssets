@@ -137,6 +137,7 @@ const Map<String, String> stringsEl = {
   "reportSaving": "Αποθήκευση αναφοράς",
   "aiGenerating": "Δημιουργία αναφοράς",
   "aiModelAccess": "Ελέγξτε το κλειδί API και την πρόσβαση στο μοντέλο",
+  "newsRetryOnly": "Έγινε ενημέρωση την τελευταία ώρα. Επαναλαμβάνονται μόνο τα αιτήματα που απέτυχαν.",
   "aiUpdated": "Η ανανέωση ολοκληρώθηκε",
   "sourceCatalog": "Κατάλογος πηγών",
   "originalsRead": "Πρωτότυπα που ανακτήθηκαν",

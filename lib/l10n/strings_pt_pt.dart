@@ -136,6 +136,7 @@ const Map<String, String> stringsPtPt = {
   "reportSaving": "A guardar o relatório",
   "aiGenerating": "A gerar relatório",
   "aiModelAccess": "Verifique a chave API e o acesso ao modelo",
+  "newsRetryOnly": "Atualizado na última hora. Só serão consultadas novamente as fontes que falharam.",
   "aiUpdated": "Atualização concluída",
   "sourceCatalog": "Catálogo de fontes",
   "originalsRead": "Originais consultados",

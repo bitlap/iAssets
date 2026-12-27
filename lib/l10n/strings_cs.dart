@@ -138,6 +138,7 @@ const Map<String, String> stringsCs = {
   "reportSaving": "Ukládání zprávy",
   "aiGenerating": "Vytváření zprávy",
   "aiModelAccess": "Ověřte klíč API a přístup k modelu",
+  "newsRetryOnly": "Aktualizováno během poslední hodiny. Opakují se jen neúspěšné požadavky.",
   "aiUpdated": "Obnoveno",
   "sourceCatalog": "Katalog zdrojů",
   "originalsRead": "Načtené originály",

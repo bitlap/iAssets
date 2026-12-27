@@ -26,6 +26,7 @@ class ResearchArchive {
     for (final r in d.select('SELECT * FROM checkpoints')) {
       final j = journals.putIfAbsent(r['agent'], Journal.new);
       j.checked[r['origin']] = r['checked'];
+      if (r['manual_at'] case final int time) j.manualAt[r['origin']] = time;
       j.attempts[r['origin']] = r['attempted'];
       if (j.lastAlert < r['alert']) j.lastAlert = r['alert'];
     }
@@ -89,6 +90,7 @@ class ResearchArchive {
     int now,
     int lastAlert, {
     FeedSource? scheduledFeed,
+    bool manual = false,
   }) => db.run((d) {
     final id = agent.id;
     if (scheduledFeed != null) {
@@ -176,13 +178,13 @@ class ResearchArchive {
         updates > 0 &&
         agent.plan.alerts &&
         now - lastAlert > const Duration(hours: 8).inMilliseconds;
-    d.execute('INSERT OR REPLACE INTO checkpoints VALUES(?,?,?,?,?)', [
-      id,
-      origin,
-      now,
-      now,
-      alert ? now : lastAlert,
-    ]);
+    d.execute(
+      '''INSERT INTO checkpoints(agent,origin,checked,attempted,alert,manual_at)
+      VALUES(?,?,?,?,?,?) ON CONFLICT(agent,origin) DO UPDATE SET
+      checked=excluded.checked, attempted=excluded.attempted, alert=excluded.alert,
+      manual_at=COALESCE(excluded.manual_at,checkpoints.manual_at)''',
+      [id, origin, now, now, alert ? now : lastAlert, manual ? now : null],
+    );
     return (alert: alert, updates: updates, added: added, accepted: accepted);
   });
 

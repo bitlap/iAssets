@@ -171,7 +171,7 @@ void main() {
         );
       },
     );
-    await desk.refresh(agent, manual: true);
+    await desk.refresh(agent, onOpen: true);
     expect(desk.refreshProgress(agent.id), (completed: 3, total: 3, added: 3));
     offline = true;
     await desk.refresh(agent, manual: true);
@@ -188,9 +188,67 @@ void main() {
     expect(sent, [sources.first.address]);
     expect(desk.failures(agent.id), hasLength(1));
     expect(desk.failed, contains(agent.id));
+    sent.clear();
     await desk.refresh(agent, manual: true);
+    expect(sent, [sources[1].address]);
+    expect(desk.refreshProgress(agent.id)?.total, 1);
     expect(desk.failed, isEmpty);
+    sent.clear();
+    await desk.refresh(agent, manual: true);
+    expect(sent, isEmpty);
+    expect(desk.refreshProgress(agent.id), isNull);
   });
+  test('manual success survives restart, expires per source and respects Retry-After', () async {
+    final dir = await Directory.systemTemp.createTemp('manual-refresh-');
+    addTearDown(() => dir.delete(recursive: true));
+    final sent = <String>[];
+    var throttled = true;
+    ResearchDesk open() => ResearchDesk(
+      directory: dir,
+      fetcher: (f) async {
+        sent.add(f.address);
+        if (throttled && f.address.endsWith('/b')) {
+          throw ResearchFailure.httpStatus(429, retryAfter: '120');
+        }
+        return [];
+      },
+    );
+    final sources = [
+      for (final name in ['a', 'b', 'c'])
+        (
+          address: 'https://$name.example.org/$name',
+          branch: ResearchBranch.company,
+          purpose: name,
+        ),
+    ];
+    final agent = ResearchAgent(
+      id: 'retry',
+      name: 'Test',
+      plan: ResearchPlan(subscriptions: sources.take(2).toList()),
+    );
+    final desk = open();
+    await desk.refresh(agent, manual: true);
+    expect(sent, hasLength(2));
+    sent.clear();
+    await desk.refresh(agent, manual: true);
+    expect(sent, isEmpty);
+    expect(desk.failures(agent.id).values.single.retryAt, isNotNull);
+    final id = FeedSource(sources.first.address, ResearchBranch.company).id;
+    await desk.refresh(agent, manual: true, sourceId: id);
+    expect(sent, isEmpty);
+    throttled = false;
+    final next = open();
+    final expanded = agent.copyWith(plan: ResearchPlan(subscriptions: sources));
+    await next.refresh(expanded, manual: true);
+    expect(sent, unorderedEquals([sources[1].address, sources.last.address]));
+    sent.clear();
+    next.journal(agent.id).manualAt[id] = DateTime.now()
+        .subtract(const Duration(hours: 1))
+        .millisecondsSinceEpoch;
+    await next.refresh(expanded, manual: true);
+    expect(sent, [sources.first.address]);
+  });
+
   setUpAll(() async {
     await CatalogFeed.load();
   });

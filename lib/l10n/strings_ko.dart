@@ -136,6 +136,7 @@ const Map<String, String> stringsKo = {
   "reportSaving": "보고서 저장 중",
   "aiGenerating": "보고서 생성 중",
   "aiModelAccess": "API 키와 모델 권한을 확인하세요",
+  "newsRetryOnly": "지난 1시간 내에 업데이트했습니다. 실패한 출처만 다시 시도합니다.",
   "aiUpdated": "새로고침 완료",
   "sourceCatalog": "출처 목록",
   "originalsRead": "가져온 원문",

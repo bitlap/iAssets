@@ -139,6 +139,7 @@ const Map<String, String> stringsFr = {
   "reportSaving": "Enregistrement du rapport",
   "aiGenerating": "Création du rapport",
   "aiModelAccess": "Vérifiez la clé API et l’accès au modèle",
+  "newsRetryOnly": "Déjà actualisé il y a moins d’une heure. Seules les sources en échec sont réessayées.",
   "aiUpdated": "Actualisation terminée",
   "sourceCatalog": "Catalogue de sources",
   "originalsRead": "Articles consultés",
