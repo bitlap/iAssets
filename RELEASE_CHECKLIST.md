@@ -68,6 +68,7 @@ flutter build ios --simulator --debug --no-codesign --no-pub
 
 ## 4. TestFlight
 
+- [ ] 首次分发采用独立研究库的 3.4 内测构建时，在[测试说明](changelog/testflight/README.md)提示旧研究数据不迁移，并按[本机数据验收](docs/ai-explore/review.md#本机数据验收)核对资产与研究记录。
 - [ ] 确认内部或外部组、分发资格及有效期。用实际构建号生成[测试说明](changelog/testflight/README.md)，逐个支持的 locale 保存并回读，核对共享 Beta 描述、反馈、营销与隐私信息对旧包的影响。
 - [ ] 外测另核对 Beta 审核。确认目标组实际可获取更新，真机安装结果独立记录，未测场景列入测试重点。
 
