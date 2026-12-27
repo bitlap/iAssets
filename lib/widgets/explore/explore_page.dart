@@ -467,6 +467,9 @@ class _ExplorePageState extends State<ExplorePage>
               ? ModelCalls(desk.archive.db, agent.id)
               : null,
           original: agent,
+          templates: section == _Section.create
+              ? researchTemplates(original, L10n.t)
+              : const [],
           chooseModel: _openModels,
           ready: _ready,
           initialModel: initial,
@@ -562,6 +565,22 @@ class _ExplorePageState extends State<ExplorePage>
     );
   }
 
+  void _selectAgent(int i) {
+    if (i == _index || i < 0 || i >= _agents!.length) return;
+    setState(() => _index = i);
+    unawaited(desk.refresh(_agent));
+  }
+
+  double _drag = 0;
+
+  void _finishSwipe(DragEndDetails details) {
+    final velocity = details.primaryVelocity ?? 0;
+    final distance = velocity.abs() >= 350 ? velocity : _drag;
+    if (distance.abs() < 48) return;
+    final direction = Directionality.of(context) == TextDirection.rtl ? 1 : -1;
+    _selectAgent(_index + direction * distance.sign.toInt());
+  }
+
   Widget _workspace(BuildContext context, bool split) {
     final agent = _agent;
     final setup = !desk.transient && !_ready(agent.profile);
@@ -569,27 +588,10 @@ class _ExplorePageState extends State<ExplorePage>
       DetailPanel(
         children: [
           _sectionHeading(Icons.smart_toy_outlined, L10n.t('exploreAgents')),
-          Wrap(
-            spacing: AppLayout.sectionGap,
-            runSpacing: AppLayout.listItemGap,
-            children: [
-              for (final (i, a) in _agents!.indexed)
-                appChoiceChip(
-                  embedded: true,
-                  key: ValueKey('agent-choice-${a.id}'),
-                  label: Text(
-                    a.name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  selected: i == _index,
-                  onSelected: (_) {
-                    if (i == _index) return;
-                    setState(() => _index = i);
-                    unawaited(desk.refresh(_agent));
-                  },
-                ),
-            ],
+          _AgentStrip(
+            agents: _agents!,
+            selectedId: agent.id,
+            onPick: _selectAgent,
           ),
         ],
       ),
@@ -645,26 +647,36 @@ class _ExplorePageState extends State<ExplorePage>
       children: [
         Expanded(
           flex: 6,
-          child: ListView(
-            primary: !split,
-            key: ValueKey('researcher-${agent.id}'),
-            padding: _pagePadding,
-            children: [
-              if (widget.preview && !split) ...[
-                Text(L10n.t('guideDemo'), style: _ExploreText.detail),
+          child: GestureDetector(
+            excludeFromSemantics: true,
+            onHorizontalDragStart: _agents!.length > 1
+                ? (_) => _drag = 0
+                : null,
+            onHorizontalDragUpdate: _agents!.length > 1
+                ? (d) => _drag += d.delta.dx
+                : null,
+            onHorizontalDragEnd: _agents!.length > 1 ? _finishSwipe : null,
+            child: ListView(
+              primary: !split,
+              key: ValueKey('researcher-${agent.id}'),
+              padding: _pagePadding,
+              children: [
+                if (widget.preview && !split) ...[
+                  Text(L10n.t('guideDemo'), style: _ExploreText.detail),
+                  _gap,
+                ],
+                ...overview,
                 _gap,
+                if (!widget.preview)
+                  privacy
+                else if (widget.canStart)
+                  AppActionButton(
+                    key: const ValueKey('start-explore'),
+                    text: '${L10n.t("exploreTitle")} · Pro',
+                    onTap: () => Navigator.pop(context, true),
+                  ),
               ],
-              ...overview,
-              _gap,
-              if (!widget.preview)
-                privacy
-              else if (widget.canStart)
-                AppActionButton(
-                  key: const ValueKey('start-explore'),
-                  text: '${L10n.t("exploreTitle")} · Pro',
-                  onTap: () => Navigator.pop(context, true),
-                ),
-            ],
+            ),
           ),
         ),
         if (split)
@@ -711,4 +723,79 @@ class _ExplorePageState extends State<ExplorePage>
             ],
     );
   }
+}
+
+class _AgentStrip extends StatefulWidget {
+  const _AgentStrip({
+    required this.agents,
+    required this.selectedId,
+    required this.onPick,
+    this.templates = false,
+  });
+  final List<ResearchAgent> agents;
+  final String? selectedId;
+  final ValueChanged<int> onPick;
+  final bool templates;
+
+  @override
+  State<_AgentStrip> createState() => _AgentStripState();
+}
+
+class _AgentStripState extends State<_AgentStrip> {
+  final _active = GlobalKey();
+
+  @override
+  void initState() {
+    super.initState();
+    _revealSelection();
+  }
+
+  @override
+  void didUpdateWidget(_AgentStrip oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.selectedId != widget.selectedId) _revealSelection();
+  }
+
+  void _revealSelection() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final target = _active.currentContext;
+      if (target == null) return;
+      // Only scroll the strip, never move the surrounding form.
+      Scrollable.of(
+        target,
+        axis: Axis.horizontal,
+      ).position.ensureVisible(target.findRenderObject()!, alignment: .5);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, bounds) => SingleChildScrollView(
+      primary: false,
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        spacing: AppLayout.sectionGap,
+        children: [
+          for (final (i, a) in widget.agents.indexed)
+            ConstrainedBox(
+              key: a.id == widget.selectedId ? _active : null,
+              constraints: BoxConstraints(maxWidth: bounds.maxWidth),
+              child: appChoiceChip(
+                embedded: true,
+                key: ValueKey(
+                  '${widget.templates ? "agent-template" : "agent-choice"}-${a.id}',
+                ),
+                label: Text(
+                  a.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                selected: a.id == widget.selectedId,
+                onSelected: (_) => widget.onPick(i),
+              ),
+            ),
+        ],
+      ),
+    ),
+  );
 }

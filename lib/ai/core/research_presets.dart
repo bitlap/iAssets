@@ -118,3 +118,25 @@ List<ResearchAgent> rebindSources(
       ),
   ];
 }
+
+/// Saved settings take precedence over a same-named starter template.
+List<ResearchAgent> researchTemplates(
+  List<ResearchAgent> agents,
+  String Function(String) translate,
+) {
+  final names = agents.map((a) => a.name.toLowerCase()).toSet();
+  return [
+    for (final a in agents)
+      ResearchAgent(
+        id: 'saved.${a.id}',
+        name: a.name,
+        profile: a.profile,
+        plan: a.plan,
+        prompts: a.prompts,
+        reading: a.reading,
+        webResearch: a.webResearch,
+      ),
+    for (final preset in researchPresets(translate))
+      if (!names.contains(preset.name.toLowerCase())) preset,
+  ];
+}

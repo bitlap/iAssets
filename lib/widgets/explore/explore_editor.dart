@@ -14,6 +14,7 @@ enum _Section {
 class _Editor extends StatefulWidget {
   const _Editor({
     required this.original,
+    required this.templates,
     required this.chooseModel,
     required this.ready,
     required this.demo,
@@ -35,6 +36,7 @@ class _Editor extends StatefulWidget {
   final ModelCalls? calls;
   final ModelProfile? initialModel, replacing;
   final ResearchAgent original;
+  final List<ResearchAgent> templates;
   final Future<ModelProfile?> Function(ModelProfile) chooseModel;
   final _Section section;
   final ResearchNote? note;
@@ -61,6 +63,41 @@ class _EditorState extends State<_Editor> {
   late bool webResearch = section == _Section.agent && agent.webResearch;
   late ModelProtocol protocol = seed.protocol;
   ResearchAgent? template;
+  ModelProfile? manualModel;
+
+  void _pickTemplate(int index) => setState(() {
+    final source = widget.templates[index];
+    template = source.id == template?.id
+        ? null
+        : resolveTemplate(source, widget.library);
+    final next = template?.plan ?? const ResearchPlan();
+    final profile = template?.profile;
+    selectedModel =
+        manualModel ??
+        (profile != null && widget.ready(profile)
+            ? profile
+            : const ModelProfile());
+    webResearch = template?.webResearch ?? false;
+    reading = template?.reading ?? ResearchLimits.reading;
+    prompts = template?.prompts ?? const AgentPrompts();
+    description = next.description;
+    hours = next.hours;
+    minute = next.dailyMinute;
+    alerts = next.alerts;
+    paused = next.paused;
+    discovered.clear();
+    replaceStocks(next.stocks);
+    selectedFeeds
+      ..clear()
+      ..addAll(next.sources);
+    final base = template?.name ?? '';
+    name = base;
+    for (var i = 2; widget.names.contains(name.toLowerCase()); i++) {
+      final suffix = ' $i';
+      name = base.characters.take(48 - suffix.length).toString() + suffix;
+    }
+  });
+
   late ModelService service = seed.service;
   late String name = section == _Section.create ? '' : agent.name;
   late String model = seed.model, endpoint = seed.endpoint;
@@ -876,7 +913,10 @@ class _EditorState extends State<_Editor> {
               onTap: () async {
                 final next = await widget.chooseModel(selectedModel);
                 if (mounted && next != null) {
-                  setState(() => selectedModel = next);
+                  setState(() {
+                    selectedModel = next;
+                    manualModel = next;
+                  });
                 }
               },
               child: Padding(
@@ -919,38 +959,11 @@ class _EditorState extends State<_Editor> {
                 L10n.t('researchTemplate'),
               ),
             if (section == _Section.create)
-              Wrap(
-                spacing: AppLayout.sectionGap,
-                children: [
-                  for (final preset in researchPresets(L10n.t))
-                    appChoiceChip(
-                      embedded: true,
-                      label: Text(preset.name, overflow: TextOverflow.ellipsis),
-                      selected: template?.id == preset.id,
-                      onSelected: (selected) => setState(() {
-                        template = selected
-                            ? resolveTemplate(preset, widget.library)
-                            : null;
-                        final next = template?.plan ?? const ResearchPlan();
-                        prompts = template?.prompts ?? const AgentPrompts();
-                        description = next.description;
-                        replaceStocks(next.stocks);
-                        selectedFeeds
-                          ..clear()
-                          ..addAll(next.sources);
-                        name = template?.name ?? '';
-                        if (widget.names.contains(name.toLowerCase())) {
-                          var i = 2;
-                          while (widget.names.contains(
-                            '$name $i'.toLowerCase(),
-                          )) {
-                            i++;
-                          }
-                          name = '$name $i';
-                        }
-                      }),
-                    ),
-                ],
+              _AgentStrip(
+                agents: widget.templates,
+                selectedId: template?.id,
+                onPick: _pickTemplate,
+                templates: true,
               ),
             KeyedSubtree(
               key: ValueKey(template?.id),

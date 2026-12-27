@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "09bbdaa3d33508951f4218f1455c4b8c83f91c68ed7872fd7bd88a2b530d06b3",
+    "uiSha256": "fa526795fbe68e2366334cba2f79385194123ab7f25221803397544a32a0830a",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "AI 探索首页移除重复的模型引导，手机和平板三语各八个展示场景不含该页。"
+    "reason": "仅调整 AI 探索智能体切换与创建模板，三语手机和平板各八个展示场景不包含这些页面。"
   }
 }
