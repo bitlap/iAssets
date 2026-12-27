@@ -38,6 +38,7 @@ import 'package:assets/utils/logo_cacher.dart';
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
+  const overviewOnly = bool.fromEnvironment('IASSETS_OVERVIEW_ONLY');
   const stockPages = bool.fromEnvironment('IASSETS_STOCK_PAGES');
   const review = bool.fromEnvironment('IASSETS_DEMO_REVIEW');
   testWidgets(stockPages ? '采集未选中股票的持仓和平仓列表' : '采集演示组合与展示页面', (tester) async {
@@ -198,6 +199,37 @@ void main() {
               ),
             );
             await tester.pumpAndSettle();
+            if (overviewOnly) {
+              tester
+                  .widget<FloatingBottomBar>(find.byType(FloatingBottomBar))
+                  .onSelected(0);
+              await tester.pumpAndSettle();
+              final tab = find.widgetWithText(
+                AnalysisTab,
+                L10n.t('cryptoOverview'),
+              );
+              await tester.tap(tab);
+              await tester.pumpAndSettle();
+              expect(tester.widget<AnalysisTab>(tab).selected, isTrue);
+              final loading = find.byWidgetPredicate(
+                (w) => const [
+                  ValueKey('overview-total-loading'),
+                  ValueKey('overview-trend-loading'),
+                  ValueKey('overview-daily-loading'),
+                  ValueKey('overview-allocation-loading'),
+                ].contains(w.key),
+              );
+              for (var i = 0; i < 100 && loading.evaluate().isNotEmpty; i++) {
+                await tester.pump(const Duration(milliseconds: 100));
+              }
+              expect(loading, findsNothing);
+              expect(
+                find.byKey(const ValueKey('overview-trend')),
+                findsOneWidget,
+              );
+              await capture('$prefix-light-overview');
+              continue;
+            }
             final stockState = tester.state<StockPortfolioPageState>(
               find.byType(StockPortfolioPage),
             );

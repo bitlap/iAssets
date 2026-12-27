@@ -21,6 +21,7 @@ def main():
     mode.add_argument('--review', action='store_true', help='额外采集余额、仓位、股息记录及窄屏的平仓和资产操作记录')
     mode.add_argument('--stock-pages', action='store_true', help='仅截取股票列表和平仓记录，不选择股票')
     parser.add_argument('--seed', type=int, help='复用一组演示数据，默认每次随机生成')
+    mode.add_argument('--overview-only', action='store_true', help='仅采集 README 和官网使用的分析总览')
     args = parser.parse_args()
     seed = secrets.randbelow(1 << 31) if args.seed is None else args.seed
     if not 0 <= seed < 1 << 31:
@@ -39,6 +40,8 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     command = ['flutter', 'drive', '--no-pub', '--dart-define=IASSETS_README_CAPTURE=true', '--dart-define=IASSETS_README_REVISION=8', '--driver=test_driver/ui_capture_driver.dart', '--target=integration_test/readme_capture_test.dart', '-d', args.device]
     command.append(f'--dart-define=IASSETS_DEMO_SEED={seed}')
+    if args.overview_only:
+        command.append('--dart-define=IASSETS_OVERVIEW_ONLY=true')
     if args.stock_pages:
         command.append('--dart-define=IASSETS_STOCK_PAGES=true')
     if args.review:
@@ -55,6 +58,8 @@ def main():
     if code:
         raise SystemExit(code)
     scenes = json.loads((root / 'scripts/app_store/screenshots.json').read_text())['order']
+    if args.overview_only:
+        scenes = ['overview']
     if args.stock_pages:
         scenes = ['stocks'] if inline_history else ['stocks', 'closed-positions']
     if args.review:
