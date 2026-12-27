@@ -1,5 +1,5 @@
-• Trong phần phân bổ tài sản, chạm vào “Khác” để kiểm tra số tiền dưới biểu đồ. Chạm lần nữa để thu gọn.
-• Hiện rồi ẩn thời gian cập nhật gần nhất. Kiểm tra thuật ngữ trên màn hình tiền mã hóa.
+• Mở khám phá AI ở đầu trang cổ phiếu và kiểm tra xem nút quay lại có đưa bạn về trang đó không. Dùng thử bản demo miễn phí trong hướng dẫn.
+• Đổi tác nhân, tìm và lọc báo cáo cũ. Kiểm tra số lượng và bố cục hai cột trên iPad. Nhà cung cấp mô hình có thể tính phí kiểm tra kết nối và tạo báo cáo.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

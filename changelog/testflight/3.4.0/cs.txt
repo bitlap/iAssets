@@ -1,5 +1,5 @@
-• V rozložení majetku klepněte na „Jiné“ a zkontrolujte částky pod grafem. Dalším klepnutím je skryjete.
-• Zobrazte a skryjte čas poslední aktualizace. Zkontrolujte názvosloví v části s kryptoměnami.
+• Otevřete průzkum s AI nahoře na stránce akcií a ověřte návrat na stejnou stránku. V příručce je bezplatná ukázka.
+• Přepněte agenta, vyhledejte a filtrujte starší zprávy. Zkontrolujte počty a dva sloupce na iPadu. Poskytovatel modelu může účtovat testy připojení i zprávy.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

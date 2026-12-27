@@ -1,5 +1,5 @@
-• Varlık dağılımında “Diğer” seçeneğine dokunup grafiğin altındaki tutarları kontrol edin. Kapatmak için tekrar dokunun.
-• Son güncelleme saatini gösterip gizleyin. Kripto ekranındaki terimleri kontrol edin.
+• Hisseler sayfasının üst kısmından yapay zekâ keşfini açın ve geri döndüğünüzde aynı sayfayı gördüğünüzü doğrulayın. Kılavuzdaki ücretsiz demoyu deneyin.
+• Aracıyı değiştirin, geçmiş raporları arayın ve filtreleyin. Rapor sayılarını ve iPad’deki iki sütunu kontrol edin. Model sağlayıcısı bağlantı testleri ve raporlar için ücret alabilir.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler hesap verilerini içeren biçim 4 yedeklerini içe aktaramaz. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 
