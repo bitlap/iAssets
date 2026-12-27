@@ -486,7 +486,7 @@ class _EditorState extends State<_Editor> {
     ],
   );
 
-  Future<void> addFromCatalog() async {
+  Future<void> addFromCatalog([ResearchBranch? branch]) async {
     final global = section == _Section.feed;
     final existing = global
         ? drafts.values
@@ -494,13 +494,19 @@ class _EditorState extends State<_Editor> {
     final result = await Navigator.push<Set<FeedSpec>>(
       context,
       MaterialPageRoute(
-        builder: (_) => _FeedPicker(existing.map((f) => f.address).toSet()),
+        builder: (_) => _FeedPicker(
+          {for (final f in existing) f.address: f},
+          initialGroup: branch,
+          linked: global ? null : selectedFeeds.map((f) => f.address).toSet(),
+        ),
       ),
     );
     if (!mounted || result == null || result.isEmpty) return;
     setState(() {
       if (!global) {
-        discovered.addAll(result);
+        discovered.addAll(
+          result.where((f) => !widget.library.containsValue(f)),
+        );
         selectedFeeds.addAll(result);
         return;
       }
@@ -530,15 +536,51 @@ class _EditorState extends State<_Editor> {
     onPressed: addFromCatalog,
   );
 
-  List<Widget> _linkedSources() {
+  late final directory = CatalogFeed.load();
+
+  Widget _sourceChip(FeedSpec feed, {bool preset = false}) => Tooltip(
+    message: feed.address,
+    child: appChoiceChip(
+      embedded: true,
+      key: ValueKey(feed.address + feed.branch.name),
+      avatar: preset ? const Icon(Icons.add, size: 16) : null,
+      label: Text(
+        feed.purpose.isEmpty ? feed.address : feed.purpose,
+        overflow: TextOverflow.ellipsis,
+      ),
+      selected: selectedFeeds.contains(feed),
+      onSelected: (on) => setState(() {
+        if (on) {
+          if (preset) discovered.add(feed);
+          selectedFeeds.add(feed);
+        } else {
+          selectedFeeds.remove(feed);
+        }
+      }),
+    ),
+  );
+
+  List<Widget> _linkedSources(List<CatalogFeed> catalog) {
     final available = {
       ...widget.library.values,
       ...discovered,
       ...selectedFeeds,
     };
+    final addresses = available.map((f) => f.address).toSet();
     final groups = <(bool, ResearchBranch), List<FeedSpec>>{};
     for (final feed in available) {
       (groups[(selectedFeeds.contains(feed), feed.branch)] ??= []).add(feed);
+    }
+    final choices = <ResearchBranch, List<FeedSpec>>{};
+    final totals = <ResearchBranch, int>{};
+    final branches = available.map((f) => f.branch).toSet();
+    for (final item in catalog) {
+      final f = item.source;
+      if (!branches.contains(f.branch)) continue;
+      totals[f.branch] = (totals[f.branch] ?? 0) + 1;
+      if (!addresses.contains(f.address)) {
+        (choices[f.branch] ??= []).add(f);
+      }
     }
     return [
       Wrap(
@@ -556,33 +598,41 @@ class _EditorState extends State<_Editor> {
         ],
         for (final branch in ResearchBranch.values)
           if (groups[(linked, branch)] case final items?) ...[
-            Text(L10n.t(branch.label), style: TextStyles.body13Grey),
-            Wrap(
-              spacing: AppLayout.sectionGap,
-              runSpacing: AppLayout.listItemGap,
+            Row(
               children: [
-                for (final f in items)
-                  Tooltip(
-                    message: f.address,
-                    child: appChoiceChip(
-                      embedded: true,
-                      key: ValueKey(f.address + branch.name),
-                      label: Text(
-                        f.purpose.isEmpty ? f.address : f.purpose,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      selected: linked,
-                      onSelected: (on) => setState(() {
-                        if (on) {
-                          selectedFeeds.add(f);
-                        } else {
-                          selectedFeeds.remove(f);
-                        }
-                      }),
-                    ),
+                Expanded(
+                  child: Text(
+                    L10n.t(branch.label),
+                    style: TextStyles.body13Grey,
+                  ),
+                ),
+                if (choices.containsKey(branch) &&
+                    (linked || !groups.containsKey((true, branch))))
+                  TextButton(
+                    key: ValueKey('more-feeds-${branch.name}'),
+                    onPressed: () => addFromCatalog(branch),
+                    child: Text('${L10n.t("activityAll")} · ${totals[branch]}'),
                   ),
               ],
             ),
+            Wrap(
+              spacing: AppLayout.sectionGap,
+              runSpacing: AppLayout.listItemGap,
+              children: [for (final f in items) _sourceChip(f)],
+            ),
+            // Show each category's remaining presets once, after saved sources.
+            if (!linked || !groups.containsKey((false, branch)))
+              if (choices[branch] case final remaining?)
+                SizedBox(
+                  height: 32 + MediaQuery.textScalerOf(context).scale(16),
+                  child: ListView.builder(
+                    key: PageStorageKey('available-${branch.name}'),
+                    scrollDirection: Axis.horizontal,
+                    itemCount: remaining.length,
+                    itemBuilder: (_, i) =>
+                        _sourceChip(remaining[i], preset: true),
+                  ),
+                ),
           ],
       ],
     ];
@@ -993,10 +1043,13 @@ class _EditorState extends State<_Editor> {
                 L10n.t('researchSources'),
               ),
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: AppLayout.sectionGap,
-                  children: _linkedSources(),
+                FutureBuilder<List<CatalogFeed>>(
+                  future: directory,
+                  builder: (_, snapshot) => Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: AppLayout.sectionGap,
+                    children: _linkedSources(snapshot.data ?? const []),
+                  ),
                 ),
               ],
             ),

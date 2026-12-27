@@ -1,8 +1,10 @@
 part of 'explore_page.dart';
 
 class _FeedPicker extends StatefulWidget {
-  const _FeedPicker(this.existing);
-  final Set<String> existing;
+  const _FeedPicker(this.saved, {this.initialGroup, this.linked});
+  final ResearchBranch? initialGroup;
+  final Set<String>? linked;
+  final Map<String, FeedSpec> saved;
   @override
   State<_FeedPicker> createState() => _FeedPickerState();
 }
@@ -11,7 +13,7 @@ class _FeedPickerState extends State<_FeedPicker> {
   final catalog = CatalogFeed.load();
   final selected = <FeedSpec>{};
   String query = '', market = '';
-  ResearchBranch? group;
+  late ResearchBranch? group = widget.initialGroup;
   (String, String)? filter;
   List<CatalogFeed> matches = const [];
   final counts = <ResearchBranch, int>{};
@@ -157,26 +159,40 @@ class _FeedPickerState extends State<_FeedPicker> {
                       keyboardDismissBehavior:
                           ScrollViewKeyboardDismissBehavior.onDrag,
                       itemBuilder: (_, i) {
-                        final item = results[i], f = item.source;
-                        final added = widget.existing.contains(f.address);
+                        final item = results[i];
+                        final saved = widget.saved[item.source.address];
+                        final f = widget.linked == null
+                            ? item.source
+                            : saved ?? item.source;
+                        final added = saved != null;
+                        final disabled =
+                            widget.linked?.contains(f.address) ?? added;
                         return appOptionTile(
                           key: ValueKey(f.address),
                           contentPadding: const EdgeInsets.symmetric(
                             horizontal: 16,
                           ),
-                          title: Text(f.purpose, style: TextStyles.bodyMedium),
+                          title: Text(
+                            f.purpose.isEmpty ? item.source.purpose : f.purpose,
+                            style: TextStyles.bodyMedium,
+                          ),
                           subtitle: _tileDetail(
                             Text(
                               [
+                                if (added && !disabled) L10n.t('btnAdded'),
                                 L10n.t(f.branch.label),
                                 Uri.parse(f.address).host,
                               ].join(' · '),
                               style: TextStyles.body13Grey,
                             ),
                           ),
-                          trailing: added
+                          trailing: disabled
                               ? Text(
-                                  L10n.t('btnAdded'),
+                                  L10n.t(
+                                    widget.linked == null
+                                        ? 'btnAdded'
+                                        : 'reportsLinked',
+                                  ),
                                   style: TextStyles.body13Grey,
                                 )
                               : Icon(
@@ -185,7 +201,7 @@ class _FeedPickerState extends State<_FeedPicker> {
                                       : Icons.add_circle_outline,
                                   color: AppColors.accent,
                                 ),
-                          onTap: added
+                          onTap: disabled
                               ? null
                               : () => setState(() {
                                   if (!selected.add(f)) selected.remove(f);

@@ -171,6 +171,31 @@ void main() {
         t.getTopLeft(find.text('Federal Reserve')).dy,
         lessThan(t.getTopLeft(find.text('CMA · Apple')).dy),
       );
+      final more = find.byKey(const ValueKey('more-feeds-competition'));
+      await t.ensureVisible(more);
+      await t.pumpAndSettle();
+      final merger = find.widgetWithText(ChoiceChip, 'CMA · mergers');
+      await tap(merger);
+      expect(t.widget<ChoiceChip>(merger).selected, isTrue);
+      await tap(more);
+      expect(find.text('并购与竞争'), findsWidgets);
+      expect(find.text('已关联'), findsWidgets);
+      expect(find.text('CMA · open mergers'), findsOneWidget);
+      await t.enterText(find.byKey(const ValueKey('feed-search')), 'Apple');
+      await t.pumpAndSettle();
+      await tap(find.text('CMA · Apple'));
+      await tap(find.byKey(const ValueKey('add-directory-feeds')));
+      expect(
+        t
+            .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'CMA · Apple'))
+            .selected,
+        isTrue,
+      );
+      expect(
+        (await store.loadLibrary(await store.load())).values
+            .any((f) => f.purpose == 'CMA · mergers'),
+        isFalse,
+      );
       await tap(find.byKey(const ValueKey('feed-catalog')));
       await tap(find.byKey(const ValueKey('feed-category')));
       await tap(find.widgetWithText(CheckedPopupMenuItem<String>, '公司行动'));
