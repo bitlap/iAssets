@@ -783,6 +783,7 @@ class _NewsState extends State<_News>
                     : '${L10n.t("reportHistory")} · ${_count(reports.length)}',
                 style: _ExploreText.title,
               ),
+              subtitle: _tileDetail(_explanation('historySearch')),
               trailing: _disclosure,
               onTap: generating ? null : _history,
             ),

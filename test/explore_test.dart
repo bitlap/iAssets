@@ -818,6 +818,13 @@ void main() {
     expect(find.byKey(const ValueKey('add-note')), findsNothing);
     final history = find.byKey(const ValueKey('report-history'));
     expect(history, findsOneWidget);
+    expect(
+      find.descendant(
+        of: history,
+        matching: find.text(L10n.t('historySearch')),
+      ),
+      findsOneWidget,
+    );
     expect(find.text('历史报告 · 0'), findsNothing);
     await tap(history);
     expect(find.byKey(const ValueKey('history-search')), findsOneWidget);
