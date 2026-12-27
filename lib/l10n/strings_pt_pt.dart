@@ -112,6 +112,10 @@ const Map<String, String> stringsPtPt = {
   "discoveryUnavailable": "Experimente outra página pública.",
   "aiAccessDenied": "Verifique as permissões",
   "aiServiceError": "Serviço indisponível",
+  "aiIncompleteResponse":
+      "Resposta incompleta. Encurte a instrução ou use menos artigos.",
+  "aiReportRejected": "Não foi possível validar o conteúdo ou as citações. Verifique a instrução.",
+  "aiSelectionInvalid": "O modelo devolveu IDs de artigos inválidos.",
   "aiInvalidResponse": "Resposta inválida",
   "aiRefreshFailed": "Falha ao atualizar",
   "aiNoMatch": "Sem resultados",

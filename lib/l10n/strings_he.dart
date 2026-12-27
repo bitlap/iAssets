@@ -112,6 +112,10 @@ const Map<String, String> stringsHe = {
   "discoveryUnavailable": "נסו דף ציבורי אחר.",
   "aiAccessDenied": "יש לבדוק הרשאות",
   "aiServiceError": "השירות אינו זמין",
+  "aiIncompleteResponse":
+      "תשובה חלקית. יש לקצר את ההנחיה או לצמצם את מספר הכתבות.",
+  "aiReportRejected": "בדיקת התוכן או המקורות נכשלה. יש לבדוק את ההנחיה.",
+  "aiSelectionInvalid": "המודל החזיר מזהי כתבות לא תקינים.",
   "aiInvalidResponse": "תגובה לא תקינה",
   "aiRefreshFailed": "הרענון נכשל",
   "aiNoMatch": "אין תוצאות",

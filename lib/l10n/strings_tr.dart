@@ -116,6 +116,11 @@ const Map<String, String> stringsTr = {
   "discoveryUnavailable": "Başka bir herkese açık sayfa deneyin.",
   "aiAccessDenied": "Erişim izinlerini kontrol edin",
   "aiServiceError": "Hizmet kullanılamıyor",
+  "aiIncompleteResponse":
+      "Yanıt eksik. İstemi kısaltın veya makale sayısını azaltın.",
+  "aiReportRejected":
+      "İçerik veya alıntılar doğrulanamadı. İstemi kontrol edin.",
+  "aiSelectionInvalid": "Model geçersiz makale kimlikleri döndürdü.",
   "aiInvalidResponse": "Geçersiz yanıt",
   "aiRefreshFailed": "Yenileme başarısız",
   "aiNoMatch": "Eşleşme yok",

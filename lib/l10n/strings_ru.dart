@@ -113,6 +113,11 @@ const Map<String, String> stringsRu = {
   "discoveryUnavailable": "Попробуйте другую публичную страницу.",
   "aiAccessDenied": "Проверьте права доступа",
   "aiServiceError": "Сервис недоступен",
+  "aiIncompleteResponse":
+      "Ответ неполный. Сократите запрос или уменьшите число статей.",
+  "aiReportRejected":
+      "Текст или ссылки не прошли проверку. Проверьте инструкцию.",
+  "aiSelectionInvalid": "Модель вернула неверные номера статей.",
   "aiInvalidResponse": "Некорректный ответ",
   "aiRefreshFailed": "Ошибка обновления",
   "aiNoMatch": "Нет совпадений",

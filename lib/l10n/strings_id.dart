@@ -113,6 +113,11 @@ const Map<String, String> stringsId = {
   "discoveryUnavailable": "Coba halaman publik lain.",
   "aiAccessDenied": "Periksa izin akses",
   "aiServiceError": "Layanan tidak tersedia",
+  "aiIncompleteResponse":
+      "Jawaban tidak lengkap. Persingkat perintah atau kurangi artikel.",
+  "aiReportRejected":
+      "Isi atau kutipan tidak lolos validasi. Periksa perintah.",
+  "aiSelectionInvalid": "Model memberikan ID artikel yang tidak valid.",
   "aiInvalidResponse": "Respons tidak valid",
   "aiRefreshFailed": "Gagal memuat ulang",
   "aiNoMatch": "Tidak ada hasil",

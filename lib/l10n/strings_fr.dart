@@ -114,6 +114,10 @@ const Map<String, String> stringsFr = {
   "discoveryUnavailable": "Essayez une autre page publique.",
   "aiAccessDenied": "Vérifiez les autorisations",
   "aiServiceError": "Service indisponible",
+  "aiIncompleteResponse": "Réponse incomplète. Raccourcissez la consigne ou réduisez le nombre d’articles.",
+  "aiReportRejected": "Contenu ou citations non validés. Vérifiez la consigne.",
+  "aiSelectionInvalid":
+      "Le modèle a renvoyé des identifiants d’articles incorrects.",
   "aiInvalidResponse": "Réponse non valide",
   "aiRefreshFailed": "Échec de l’actualisation",
   "aiNoMatch": "Aucun résultat",

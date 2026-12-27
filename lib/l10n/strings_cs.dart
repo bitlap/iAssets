@@ -113,6 +113,11 @@ const Map<String, String> stringsCs = {
   "discoveryUnavailable": "Zkuste jinou veřejnou stránku.",
   "aiAccessDenied": "Zkontrolujte oprávnění",
   "aiServiceError": "Služba není dostupná",
+  "aiIncompleteResponse":
+      "Neúplná odpověď. Zkraťte zadání nebo použijte méně článků.",
+  "aiReportRejected":
+      "Obsah nebo citace neprošly kontrolou. Zkontrolujte zadání.",
+  "aiSelectionInvalid": "Model vrátil neplatná ID článků.",
   "aiInvalidResponse": "Neplatná odpověď",
   "aiRefreshFailed": "Obnovení selhalo",
   "aiNoMatch": "Žádné shody",

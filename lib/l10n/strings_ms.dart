@@ -113,6 +113,10 @@ const Map<String, String> stringsMs = {
   "discoveryUnavailable": "Cuba halaman awam lain.",
   "aiAccessDenied": "Semak kebenaran akses",
   "aiServiceError": "Perkhidmatan tidak tersedia",
+  "aiIncompleteResponse":
+      "Jawapan tidak lengkap. Pendekkan arahan atau kurangkan artikel.",
+  "aiReportRejected": "Kandungan atau petikan gagal disahkan. Semak arahan.",
+  "aiSelectionInvalid": "Model memberikan ID artikel yang tidak sah.",
   "aiInvalidResponse": "Respons tidak sah",
   "aiRefreshFailed": "Gagal memuat semula",
   "aiNoMatch": "Tiada padanan",

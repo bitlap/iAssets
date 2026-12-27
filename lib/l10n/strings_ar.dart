@@ -112,6 +112,11 @@ const Map<String, String> stringsAr = {
   "discoveryUnavailable": "جرّب صفحة عامة أخرى.",
   "aiAccessDenied": "تحقق من أذونات الوصول",
   "aiServiceError": "الخدمة غير متاحة",
+  "aiIncompleteResponse":
+      "الرد غير مكتمل. اختصر التعليمات أو قلّل عدد المقالات.",
+  "aiReportRejected":
+      "تعذّر التحقق من محتوى التقرير أو مراجعه. راجع التعليمات.",
+  "aiSelectionInvalid": "أعاد النموذج معرّفات مقالات غير صالحة.",
   "aiInvalidResponse": "استجابة غير صالحة",
   "aiRefreshFailed": "فشل التحديث",
   "aiNoMatch": "لا توجد نتائج مطابقة",

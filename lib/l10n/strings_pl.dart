@@ -114,6 +114,11 @@ const Map<String, String> stringsPl = {
   "discoveryUnavailable": "Spróbuj innej publicznej strony.",
   "aiAccessDenied": "Sprawdź uprawnienia",
   "aiServiceError": "Usługa niedostępna",
+  "aiIncompleteResponse":
+      "Niepełna odpowiedź. Skróć polecenie lub wybierz mniej artykułów.",
+  "aiReportRejected":
+      "Nie zweryfikowano treści lub cytowań. Sprawdź polecenie.",
+  "aiSelectionInvalid": "Model zwrócił błędne identyfikatory artykułów.",
   "aiInvalidResponse": "Nieprawidłowa odpowiedź",
   "aiRefreshFailed": "Błąd odświeżania",
   "aiNoMatch": "Brak wyników",

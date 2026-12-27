@@ -113,6 +113,11 @@ const Map<String, String> stringsEl = {
   "discoveryUnavailable": "Δοκιμάστε άλλη δημόσια σελίδα.",
   "aiAccessDenied": "Ελέγξτε τα δικαιώματα",
   "aiServiceError": "Υπηρεσία μη διαθέσιμη",
+  "aiIncompleteResponse":
+      "Ελλιπής απάντηση. Συντομεύστε την οδηγία ή μειώστε τα άρθρα.",
+  "aiReportRejected":
+      "Απέτυχε ο έλεγχος περιεχομένου ή παραπομπών. Ελέγξτε την οδηγία.",
+  "aiSelectionInvalid": "Το μοντέλο επέστρεψε μη έγκυρα αναγνωριστικά άρθρων.",
   "aiInvalidResponse": "Μη έγκυρη απόκριση",
   "aiRefreshFailed": "Αποτυχία ανανέωσης",
   "aiNoMatch": "Δεν βρέθηκαν αποτελέσματα",

@@ -114,6 +114,11 @@ const Map<String, String> stringsNl = {
   "discoveryUnavailable": "Probeer een andere openbare pagina.",
   "aiAccessDenied": "Controleer de toegangsrechten",
   "aiServiceError": "Dienst niet beschikbaar",
+  "aiIncompleteResponse":
+      "Onvolledig antwoord. Verkort de instructie of gebruik minder artikelen.",
+  "aiReportRejected":
+      "Inhoud of citaten niet goedgekeurd. Controleer de instructie.",
+  "aiSelectionInvalid": "Het model gaf ongeldige artikel-ID’s terug.",
   "aiInvalidResponse": "Ongeldig antwoord",
   "aiRefreshFailed": "Vernieuwen mislukt",
   "aiNoMatch": "Geen resultaten",

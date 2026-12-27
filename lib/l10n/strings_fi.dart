@@ -113,6 +113,11 @@ const Map<String, String> stringsFi = {
   "discoveryUnavailable": "Kokeile toista julkista sivua.",
   "aiAccessDenied": "Tarkista käyttöoikeudet",
   "aiServiceError": "Palvelu ei ole käytettävissä",
+  "aiIncompleteResponse":
+      "Vastaus jäi kesken. Lyhennä kehotetta tai vähennä artikkeleita.",
+  "aiReportRejected":
+      "Sisällön tai viitteiden tarkistus epäonnistui. Tarkista kehote.",
+  "aiSelectionInvalid": "Malli palautti virheellisiä artikkelitunnuksia.",
   "aiInvalidResponse": "Virheellinen vastaus",
   "aiRefreshFailed": "Päivitys epäonnistui",
   "aiNoMatch": "Ei osumia",

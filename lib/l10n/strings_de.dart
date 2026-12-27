@@ -114,6 +114,11 @@ const Map<String, String> stringsDe = {
   "discoveryUnavailable": "Andere öffentliche Seite versuchen.",
   "aiAccessDenied": "Zugriffsrechte prüfen",
   "aiServiceError": "Dienst nicht verfügbar",
+  "aiIncompleteResponse":
+      "Antwort unvollständig. Kürze die Anweisung oder nutze weniger Artikel.",
+  "aiReportRejected":
+      "Inhalt oder Quellen nicht bestätigt. Prüfe die Anweisung.",
+  "aiSelectionInvalid": "Das Modell hat ungültige Artikel-IDs geliefert.",
   "aiInvalidResponse": "Ungültige Antwort",
   "aiRefreshFailed": "Aktualisierung fehlgeschlagen",
   "aiNoMatch": "Keine Treffer",

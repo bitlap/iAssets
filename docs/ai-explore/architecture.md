@@ -63,6 +63,8 @@ flowchart TD
 | Z.ai 的 GLM-5.1、4.7 和 [Qwen 3.7](https://www.alibabacloud.com/help/en/model-studio/web-search) | 搜索 | 提示词 |
 | 其他预置型号和自定义 HTTPS | 无 | 提示词 |
 
+[响应解析](../../lib/ai/models/model_response.dart)按协议合并同一回答的正文片段，排除思考过程和工具数据。筛选与报告统一请求包含 `items` 的 JSON 对象。也接受完整数组和 Markdown 代码块，兼容返回的数组不计入结构化能力验证。模型明确标记截断时拒绝保存。没有有效引文、数字缺少依据或综合报告漏引来源时，整份报告不写入缓存，不自动重试。
+
 连接测试只验证文本请求。结构化结果通过解析、工具返回有效摘要且网址匹配时，分别记录对应能力。缓存和设备补读不计入验证。SQLite 按配置保存标记，更换密钥或删除配置后清除。
 
 - **来源校验**　智谱与 Z.ai 核对 `web_search[].link`，Kimi 和 Qwen 核对已完成搜索的 `action.sources`。Gemini 只采纳首个候选中读取成功的链接。依据 [Google 搜索使用条款](https://ai.google.dev/gemini-api/terms#grounding-with-google-search)，报告不使用 Google Search 结果。

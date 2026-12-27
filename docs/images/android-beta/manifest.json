@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "0d3f36b2389febb0bae681843f698eda9d0a841a901924175f928b1fae681bd0",
+    "uiSha256": "79b51d30f6a4b7e70095bbe3ed18369558627f68c3772930450d2ef8857546e0",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "仅重构 AI 探索 SQLite 存储及关联查询，手机和平板三语八个展示场景未变化。"
+    "reason": "仅调整 AI 探索模型返回解析与失败提示，三语手机和平板展示场景均不涉及报告生成失败。"
   }
 }

@@ -373,7 +373,7 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
       }
       if (!await valid(packet)) return null;
       if (claims.isEmpty || synthesis?.coversAll(claims) == false) {
-        throw const FormatException('Incomplete report');
+        throw const ResearchFailure('aiReportRejected');
       }
       if (cached != null &&
           previous != null &&
@@ -424,11 +424,16 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
           if (!active()) return;
           setState(() => progress = '${i + 1} / ${sources.length}');
           if (!await valid(entry.value)) return;
-          final selected = await screenHeadlines(
-            entry.value,
-            screen,
-            limit: headlineLimit,
-          );
+          final List<PublicEvidence> selected;
+          try {
+            selected = await screenHeadlines(
+              entry.value,
+              screen,
+              limit: headlineLimit,
+            );
+          } on FormatException {
+            throw const ResearchFailure('aiSelectionInvalid');
+          }
           if (!await valid(entry.value)) return;
           if (selected.isEmpty) continue;
           final report = await analyze(selected, origin: entry.key);

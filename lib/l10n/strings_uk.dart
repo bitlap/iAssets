@@ -114,6 +114,11 @@ const Map<String, String> stringsUk = {
   "discoveryUnavailable": "Спробуйте іншу публічну сторінку.",
   "aiAccessDenied": "Перевірте права доступу",
   "aiServiceError": "Сервіс недоступний",
+  "aiIncompleteResponse":
+      "Відповідь неповна. Скоротіть запит або зменште кількість статей.",
+  "aiReportRejected":
+      "Зміст або посилання не пройшли перевірку. Перевірте запит.",
+  "aiSelectionInvalid": "Модель повернула недійсні номери статей.",
   "aiInvalidResponse": "Некоректна відповідь",
   "aiRefreshFailed": "Помилка оновлення",
   "aiNoMatch": "Немає збігів",

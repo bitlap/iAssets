@@ -111,6 +111,10 @@ const Map<String, String> stringsTh = {
   "discoveryUnavailable": "ลองหน้าเว็บสาธารณะอื่น",
   "aiAccessDenied": "ตรวจสอบสิทธิ์การเข้าถึง",
   "aiServiceError": "บริการไม่พร้อมใช้งาน",
+  "aiIncompleteResponse": "คำตอบไม่ครบ โปรดย่อคำสั่งหรือลดจำนวนบทความ",
+  "aiReportRejected":
+      "เนื้อหาหรือการอ้างอิงไม่ผ่านการตรวจสอบ โปรดตรวจสอบคำสั่ง",
+  "aiSelectionInvalid": "โมเดลส่งรหัสบทความไม่ถูกต้อง",
   "aiInvalidResponse": "การตอบกลับไม่ถูกต้อง",
   "aiRefreshFailed": "รีเฟรชไม่สำเร็จ",
   "aiNoMatch": "ไม่พบผลลัพธ์",

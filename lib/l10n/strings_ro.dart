@@ -112,6 +112,11 @@ const Map<String, String> stringsRo = {
   "discoveryUnavailable": "Încearcă altă pagină publică.",
   "aiAccessDenied": "Verifică permisiunile",
   "aiServiceError": "Serviciu indisponibil",
+  "aiIncompleteResponse": "Răspuns incomplet. Scurtați instrucțiunea sau folosiți mai puține articole.",
+  "aiReportRejected":
+      "Conținutul sau citările nu au fost validate. Verificați instrucțiunea.",
+  "aiSelectionInvalid":
+      "Modelul a returnat identificatori de articole nevalizi.",
   "aiInvalidResponse": "Răspuns nevalid",
   "aiRefreshFailed": "Actualizare eșuată",
   "aiNoMatch": "Niciun rezultat",

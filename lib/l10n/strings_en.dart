@@ -110,6 +110,11 @@ const Map<String, String> stringsEn = {
   "discoveryUnavailable": "Site unavailable. Try another public page.",
   "aiAccessDenied": "Access denied. Check permissions.",
   "aiServiceError": "Service unavailable",
+  "aiIncompleteResponse":
+      "Incomplete reply. Shorten the prompt or use fewer articles.",
+  "aiReportRejected":
+      "Report content or citations failed validation. Check the prompt.",
+  "aiSelectionInvalid": "The model returned invalid article IDs.",
   "aiInvalidResponse": "Invalid response",
   "aiRefreshFailed": "Refresh failed",
   "aiNoMatch": "No matches",

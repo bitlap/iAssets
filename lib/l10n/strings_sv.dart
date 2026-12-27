@@ -114,6 +114,11 @@ const Map<String, String> stringsSv = {
   "discoveryUnavailable": "Prova en annan offentlig sida.",
   "aiAccessDenied": "Kontrollera behörigheter",
   "aiServiceError": "Tjänsten är inte tillgänglig",
+  "aiIncompleteResponse":
+      "Ofullständigt svar. Korta instruktionen eller använd färre artiklar.",
+  "aiReportRejected":
+      "Innehåll eller källor kunde inte verifieras. Kontrollera instruktionen.",
+  "aiSelectionInvalid": "Modellen returnerade ogiltiga artikel-id:n.",
   "aiInvalidResponse": "Ogiltigt svar",
   "aiRefreshFailed": "Uppdateringen misslyckades",
   "aiNoMatch": "Inga träffar",

@@ -112,6 +112,10 @@ const Map<String, String> stringsHi = {
   "discoveryUnavailable": "कोई अन्य सार्वजनिक पेज आज़माएँ।",
   "aiAccessDenied": "पहुँच अनुमतियाँ जाँचें",
   "aiServiceError": "सेवा उपलब्ध नहीं है",
+  "aiIncompleteResponse":
+      "अधूरा उत्तर। निर्देश छोटा करें या लेखों की संख्या घटाएँ।",
+  "aiReportRejected": "सामग्री या संदर्भ सत्यापित नहीं हुए। निर्देश जाँचें।",
+  "aiSelectionInvalid": "मॉडल ने अमान्य लेख आईडी दिए।",
   "aiInvalidResponse": "अमान्य प्रतिक्रिया",
   "aiRefreshFailed": "रीफ़्रेश विफल",
   "aiNoMatch": "कोई मिलान नहीं",

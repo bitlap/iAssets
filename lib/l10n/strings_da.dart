@@ -112,6 +112,11 @@ const Map<String, String> stringsDa = {
   "discoveryUnavailable": "Prøv en anden offentlig side.",
   "aiAccessDenied": "Tjek adgangsrettigheder",
   "aiServiceError": "Tjenesten er utilgængelig",
+  "aiIncompleteResponse":
+      "Ufuldstændigt svar. Forkort instruktionen eller brug færre artikler.",
+  "aiReportRejected":
+      "Indhold eller kilder kunne ikke bekræftes. Tjek instruktionen.",
+  "aiSelectionInvalid": "Modellen returnerede ugyldige artikel-id’er.",
   "aiInvalidResponse": "Ugyldigt svar",
   "aiRefreshFailed": "Opdatering mislykkedes",
   "aiNoMatch": "Ingen resultater",

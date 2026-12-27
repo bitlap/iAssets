@@ -111,6 +111,11 @@ const Map<String, String> stringsVi = {
   "discoveryUnavailable": "Hãy thử trang công khai khác.",
   "aiAccessDenied": "Kiểm tra quyền truy cập",
   "aiServiceError": "Dịch vụ không khả dụng",
+  "aiIncompleteResponse":
+      "Phản hồi chưa đầy đủ. Rút ngắn câu lệnh hoặc giảm số bài viết.",
+  "aiReportRejected":
+      "Nội dung hoặc trích dẫn không hợp lệ. Kiểm tra câu lệnh.",
+  "aiSelectionInvalid": "Mô hình trả về mã bài viết không hợp lệ.",
   "aiInvalidResponse": "Phản hồi không hợp lệ",
   "aiRefreshFailed": "Làm mới thất bại",
   "aiNoMatch": "Không có kết quả",
