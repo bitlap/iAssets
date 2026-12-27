@@ -513,13 +513,27 @@ class _ExplorePageState extends State<ExplorePage>
     );
   }
 
-  Widget _link(IconData icon, _Section section, String detail) => appOptionTile(
-    leading: Icon(icon, size: 20, color: AppColors.accent),
-    title: Text(L10n.t(section.label), style: _ExploreText.title),
-    subtitle: _tileDetail(Text(detail, style: _ExploreText.detail)),
-    trailing: _disclosure,
-    onTap: () => _edit(section),
-  );
+  Widget _agentSettings(ResearchAgent agent, {required bool setup}) =>
+      appOptionTile(
+        key: const ValueKey('agent-settings'),
+        leading: Icon(Icons.tune, size: 20, color: AppColors.accent),
+        title: Text(L10n.t(_Section.agent.label), style: _ExploreText.title),
+        subtitle: _tileDetail(
+          Text(
+            setup
+                ? L10n.t('selectTestedModel')
+                : [
+                    agent.name,
+                    if (agent.plan.stocks.isNotEmpty)
+                      agent.plan.stocks.map((s) => s.code).join(' · '),
+                    '${L10n.t("exploreFeed")} × ${agent.plan.sources.length}',
+                  ].join(' · '),
+            style: _ExploreText.detail,
+          ),
+        ),
+        trailing: _disclosure,
+        onTap: () => _edit(_Section.agent),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -581,55 +595,7 @@ class _ExplorePageState extends State<ExplorePage>
       ),
       _gap,
       if (setup) ...[
-        _options([
-          appOptionTile(
-            key: const ValueKey('setup-model'),
-            leading: Icon(
-              readyModels.isEmpty ? Icons.hub_outlined : Icons.check_circle,
-              size: 20,
-              color: AppColors.accent,
-            ),
-            title: Text(
-              '1 · ${L10n.t("exploreModel")}',
-              style: _ExploreText.title,
-            ),
-            subtitle: _tileDetail(
-              Text(
-                readyModels.isEmpty
-                    ? '${L10n.t("addModelSearch")} → API Key → ${L10n.t("cryptoTest")} → ${L10n.t("btnSave")}'
-                    : readyModels.first.model,
-                style: _ExploreText.detail,
-              ),
-            ),
-            trailing: _disclosure,
-            onTap: _models,
-          ),
-          appOptionTile(
-            key: const ValueKey('setup-agent'),
-            leading: Icon(
-              Icons.tune,
-              size: 20,
-              color: readyModels.isNotEmpty
-                  ? AppColors.accent
-                  : AppColors.textSecondary,
-            ),
-            title: Text(
-              '2 · ${L10n.t("exploreAgent")}',
-              style: _ExploreText.title.copyWith(
-                color: readyModels.isEmpty ? AppColors.textSecondary : null,
-              ),
-            ),
-            subtitle: _tileDetail(
-              Text(
-                '${L10n.t("useModel")} · ${L10n.t("researchSources")} · ${L10n.t("btnSave")}',
-                style: _ExploreText.detail,
-              ),
-            ),
-            enabled: readyModels.isNotEmpty,
-            trailing: _disclosure,
-            onTap: () => _edit(_Section.agent),
-          ),
-        ]),
+        _options([_agentSettings(agent, setup: true)]),
         _gap,
       ],
       _News(
@@ -638,8 +604,7 @@ class _ExplorePageState extends State<ExplorePage>
         agent: agent,
         desk: desk,
         notebook: _notebook,
-        configure: () =>
-            readyModels.isEmpty ? _models() : _edit(_Section.agent),
+        needsModel: setup,
         edit: () => _edit(_Section.agent),
       ),
       if (!widget.preview) ...[
@@ -665,17 +630,7 @@ class _ExplorePageState extends State<ExplorePage>
                 ),
               ),
             ),
-          if (!setup)
-            _link(
-              Icons.tune,
-              _Section.agent,
-              [
-                agent.name,
-                if (agent.plan.stocks.isNotEmpty)
-                  agent.plan.stocks.map((s) => s.code).join(' · '),
-                '${L10n.t("exploreFeed")} × ${agent.plan.sources.length}',
-              ].join(' · '),
-            ),
+          if (!setup) _agentSettings(agent, setup: false),
         ]),
       ],
     ];

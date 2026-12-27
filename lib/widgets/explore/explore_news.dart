@@ -53,15 +53,15 @@ class _News extends StatefulWidget {
     super.key,
     required this.agent,
     required this.desk,
-    required this.configure,
+    required this.needsModel,
     required this.edit,
     required this.notebook,
     this.detail = false,
     this.showHistory = true,
   });
-  final VoidCallback configure, edit;
+  final VoidCallback edit;
   final _ReportNotebook notebook;
-  final bool detail, showHistory;
+  final bool detail, showHistory, needsModel;
   final ResearchAgent agent;
   final ResearchDesk desk;
   @override
@@ -530,7 +530,7 @@ class _NewsState extends State<_News>
             desk: desk,
             detail: true,
             notebook: notebook,
-            configure: widget.configure,
+            needsModel: widget.needsModel,
             edit: widget.edit,
           ),
         ),
@@ -571,14 +571,11 @@ class _NewsState extends State<_News>
 
   Future<void> _request(List<PublicEvidence> visible) async {
     if (generating || desk.busy(agent.id)) return;
-    if (agent.profile.service == ModelService.rules ||
+    if (widget.needsModel ||
+        agent.profile.service == ModelService.rules ||
         agent.plan.sources.isEmpty) {
       if (widget.detail) Navigator.pop(context);
-      if (agent.profile.service == ModelService.rules) {
-        widget.configure();
-      } else {
-        widget.edit();
-      }
+      widget.edit();
       return;
     }
     final started = Stopwatch()..start();

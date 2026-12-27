@@ -183,15 +183,14 @@ void main() {
   setUpAll(() async {
     await CatalogFeed.load();
   });
-  testWidgets('setup follows model verification and agent selection', (
+  testWidgets('only agent settings selects a model, including first setup', (
     t,
   ) async {
     L10n.applyLanguage('zh');
     final store = _VerifiedStore();
     const model = ModelProfile(service: ModelService.openAI, model: 'verified');
     final agent = ResearchAgent(id: 'test', name: 'Test');
-    final first = find.byKey(const ValueKey('setup-model'));
-    final second = find.byKey(const ValueKey('setup-agent'));
+    final settings = find.byKey(const ValueKey('agent-settings'));
     Future<void> open(ResearchAgent a, List<ModelProfile> models) async {
       await store.save([a], models: models);
       await t.pumpWidget(
@@ -205,13 +204,28 @@ void main() {
     }
 
     await open(agent, []);
-    expect(t.widget<ListTile>(second).enabled, isFalse);
-    await t.tap(first);
+    expect(find.text(L10n.t('exploreModel')), findsNothing);
+    expect(settings, findsOneWidget);
+    await t.tap(settings);
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('choose-model')));
     await t.pumpAndSettle();
     expect(find.byKey(const ValueKey('catalog')), findsOneWidget);
+    const expired = ModelProfile(
+      service: ModelService.openAI,
+      model: 'expired',
+    );
+    await open(agent.copyWith(profile: expired), [expired, model]);
+    expect(find.text('verified'), findsNothing);
+    await t.tap(find.byKey(const ValueKey('get-report')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('choose-model')), findsOneWidget);
+    expect(find.byKey(const ValueKey('catalog')), findsNothing);
     await open(agent, [model]);
-    expect(t.widget<ListTile>(second).enabled, isTrue);
-    await t.tap(second);
+    expect(find.text('verified'), findsNothing);
+    expect(find.text(L10n.t('selectTestedModel')), findsOneWidget);
+    expect(settings, findsOneWidget);
+    await t.tap(settings);
     await t.pumpAndSettle();
     expect(find.text(L10n.t('useModel')), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('choose-model')));
@@ -310,8 +324,14 @@ void main() {
       findsOneWidget,
     );
     await open(agent.copyWith(profile: model), [model]);
-    expect(first, findsNothing);
-    expect(second, findsNothing);
+    expect(find.text(L10n.t('selectTestedModel')), findsNothing);
+    expect(find.text(L10n.t('exploreModel')), findsNothing);
+    await t.scrollUntilVisible(
+      settings,
+      160,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(settings, findsOneWidget);
   });
 
   testWidgets(

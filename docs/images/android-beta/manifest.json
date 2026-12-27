@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "36fb65aa3c8bc7fd67d06d3457a94f3981c41c913909389011f4ab783fb155ac",
+    "uiSha256": "09bbdaa3d33508951f4218f1455c4b8c83f91c68ed7872fd7bd88a2b530d06b3",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "将 AI 探索的报告进度放回触发按钮原位，三语手机和平板展示场景不含报告生成页面。"
+    "reason": "AI 探索首页移除重复的模型引导，手机和平板三语各八个展示场景不含该页。"
   }
 }

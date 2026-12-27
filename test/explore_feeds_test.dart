@@ -517,7 +517,8 @@ void main() {
     await tap(find.byIcon(Icons.arrow_back_ios_new));
     expect(find.text(L10n.t('combinedFee')), findsOneWidget);
     await tap(find.text('获取报告'));
-    expect(find.byKey(const ValueKey('catalog')), findsOneWidget);
+    expect(find.byKey(const ValueKey('choose-model')), findsOneWidget);
+    expect(find.byKey(const ValueKey('catalog')), findsNothing);
     expect(desk.journal(agent.id).reports, isEmpty);
     await tap(find.byIcon(Icons.arrow_back_ios_new));
     await desk.report(

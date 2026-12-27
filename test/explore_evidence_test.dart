@@ -80,6 +80,11 @@ class _Archive extends ResearchArchive {
   );
 }
 
+class _ReadyStore extends MemoryResearchStore {
+  @override
+  Future<bool> isModelReady(ModelProfile model) async => model.remote;
+}
+
 class _Desk extends ResearchDesk {
   void clearReports(String id) {
     journal(id).reports.clear();
@@ -98,7 +103,7 @@ void main() {
     ) async {
       L10n.applyLanguage('zh');
       final desk = _Desk();
-      final store = MemoryResearchStore();
+      final store = _ReadyStore();
       final profile = ModelProfile.presets.first;
       final feeds = [
         for (var i = 0; i < 5; i++)

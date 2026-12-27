@@ -113,7 +113,7 @@ void main() {
       Finder key(String k) => find.byKey(ValueKey(k));
       await tap(find.text('open'));
       await tap(key('guide-explore'));
-      expect(key('setup-model'), findsNothing);
+      expect(key('agent-settings'), findsNothing);
       expect(key('new-researcher'), findsNothing);
       expect(find.text(L10n.t('getReport')), findsNothing);
       await tap(find.text(L10n.t('exploreCompany')));
