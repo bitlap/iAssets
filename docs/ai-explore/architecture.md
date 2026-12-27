@@ -28,40 +28,48 @@ flowchart TD
     B --> C["模型分批筛选标题"]
     C -->|无匹配| D["跳过该来源"]
     C -->|每源默认最多 8 条| K{"开启深度研究且未命中缓存？"}
-    K -->|否| E["生成或复用单源报告"]
-    K -->|是| L{"模型已接入搜索工具且额度足够？"}
-    L -->|是| M["搜索公开标题与链接，核对工具返回的网址"]
+    K -->|否| E["生成或复用资讯报告"]
+    K -->|是| L{"有搜索或原文工具且剩余额度足够？"}
+    L -->|是| M["调用原厂工具并核对原文网址"]
     L -->|否| N["设备读取入选文章，核对标题并提取正文"]
     M -->|缺少原文| N
     M -->|已读取| E
     N -->|有节选则附上，否则标明证据限制| E
     E --> F["校验引用编号"]
-    F -->|来源内查看| G["保存单源报告"]
-    F -->|首页获取| H["汇总有效单源分析，重排引用编号"]
+    F --> G["保存或复用资讯报告"]
+    G -->|首页获取| H["汇总有效单源分析，重排引用编号"]
     H --> I["模型综合分析并校验来源覆盖"]
     I --> J["保存综合报告和引文"]
 ```
 
 1. [筛选](../../lib/ai/models/research_models.dart)由模型判断相关性。本机不按股票关键词剔除资讯。每批最多 32 条，提供编号、域名、标题及股票名称和代码。筛选阶段不查原文，返回编号须有效且不重复。每源默认最多保留 8 条。深度研究设为 9–20 篇时，筛选上限同步提高。合并后超过上限再筛选。
-2. **单源分析**加入发布时间、App 语言和地区。深度研究默认关闭。开启后按下方流程补充原文。
-3. [综合分析](../../lib/ai/models/report_synthesis.dart)至少需要一份有效单源分析。即使只有一个来源，也单独调用模型综合。结论须引用有效证据，整份报告需覆盖参与综合的各来源。
+2. **单源分析**加入发布时间、App 语言和地区。查看报告时，[iOS 26 及以上](../../ios/Runner/ExploreBridge.swift)可用已安装的离线语言包翻译标题和结论，不改写归档或引文。深度研究默认关闭。开启后按下方流程补充原文。
+3. [综合分析](../../lib/ai/models/report_synthesis.dart)至少需要一份有效单源分析。即使只有一个来源也生成综合报告，命中缓存时复用。结论须引用有效证据，整份报告需覆盖参与综合的各来源。
 
 [预置提示词](../../lib/ai/core/research_agent.dart)可按智能体修改。角色提示词贯穿筛选和分析，单源与综合提示词分别用于对应报告。报告要求说明证据与不确定性，避免买卖、仓位和择时建议。
 
 ## 联网与输出约束
 
-[模型能力](../../lib/ai/models/model_capabilities.dart)按原厂、型号和已实现的协议选项判定，区分 JSON 对象和 JSON Schema。有效结构化结果、匹配原文地址的工具返回和摘要才会触发对应验证。连接测试、缓存和设备补读不计入。SQLite 按模型配置保存已验证的能力标记，更换密钥或删除配置时清除。
+[能力表](../../lib/ai/models/model_capabilities.dart)按原厂、型号和协议匹配。所有配置在深度研究中均可由设备补读原文。
 
-- [能力表](../../lib/ai/models/model_capabilities.dart)按厂商、型号和协议选择工具。
-  - OpenAI、xAI、Claude、[DeepSeek Flash](https://api-docs.deepseek.com/guides/web_tools/) 支持搜索，其中 OpenAI、Claude 和 DeepSeek Flash 也可读取原文。
-  - [智谱 BigModel](https://docs.bigmodel.cn/cn/guide/tools/web-search) 和 [Z.ai](https://docs.z.ai/guides/tools/web-search) 使用各自的搜索引擎，按 `web_search[].link` 核对来源。两站密钥独立。
-  - [Kimi K3](https://platform.kimi.ai/docs/api/responses) 和 [Qwen 3.7](https://www.alibabacloud.com/help/en/model-studio/web-search) 使用 Responses，核对已完成搜索的 `action.sources`。
-  - [Gemini URL Context](https://ai.google.dev/api/generate-content) 仅读取入选链接，要求首个候选的 `urlRetrievalStatus` 为成功。依据 [Google 搜索使用条款](https://ai.google.dev/gemini-api/terms#grounding-with-google-search)，报告流程不调用 Google Search。
-  - 其他配置由设备读取原文。
+| 预置模型 | 原厂联网工具 | 输出约束 |
+|---|---|---|
+| OpenAI、Claude | 搜索、读取原文 | JSON Schema |
+| xAI、[Kimi K3 系列](https://platform.kimi.ai/docs/api/responses) | 搜索 | JSON Schema |
+| [Gemini](https://ai.google.dev/api/generate-content) | URL Context 读取指定原文 | JSON Schema |
+| [DeepSeek Flash](https://api-docs.deepseek.com/guides/web_tools/) | 搜索、读取原文 | JSON 对象 |
+| DeepSeek V4 Pro | 无 | JSON 对象 |
+| [智谱 BigModel](https://docs.bigmodel.cn/cn/guide/tools/web-search)、[Z.ai](https://docs.z.ai/guides/tools/web-search) 的 GLM-5.4、5.3、5.3-Flash | 搜索 | JSON 对象 |
+| Z.ai 的 GLM-5.1、4.7 和 [Qwen 3.7](https://www.alibabacloud.com/help/en/model-studio/web-search) | 搜索 | 提示词 |
+| 其他预置型号和自定义 HTTPS | 无 | 提示词 |
+
+连接测试只验证文本请求。结构化结果通过解析、工具返回有效摘要且网址匹配时，分别记录对应能力。缓存和设备补读不计入验证。SQLite 按配置保存标记，更换密钥或删除配置后清除。
+
+- **来源校验**　智谱与 Z.ai 核对 `web_search[].link`，Kimi 和 Qwen 核对已完成搜索的 `action.sources`。Gemini 只采纳首个候选中读取成功的链接。依据 [Google 搜索使用条款](https://ai.google.dev/gemini-api/terms#grounding-with-google-search)，报告不使用 Google Search 结果。
 - [检索](../../lib/ai/models/web_research.dart)只使用编号、公开标题、域名、日期和文章链接。工具返回的网址须与入选链接相同。仅搜索引用不计入原文篇数。笔记、评价、关联股票和用户提示词不进入搜索。筛选、综合、研究回顾及后台刷新不调用搜索。
 - [读取上限](../../lib/ai/core/research_limits.dart)由智能体保存。按模型排序取每源前 1–20 篇合规链接，保留原引用编号。原厂搜索和设备补读共用这批链接。每篇传给分析模型的节选上限可选 200–12,000 个字符，默认每源 8 篇、每篇 1,200 字。两项设置参与深度研究的缓存键。标题筛选缓存按实际筛选上限区分。原厂工具返回简短摘要，节选字数上限不要求模型扩写。
-- [设备读取](../../lib/ai/feeds/article_reader.dart)只请求入选的公开 HTTPS 文章，不带查询参数、密钥或 Cookie，不跟随重定向。并发 2，每篇限 750 KB、5 秒。标题匹配后按智能体的字数上限提取正文，跳过受限页面。节选仅供本轮分析，报告保存原文篇数。缺少正文时要求模型区分标题推断与检索引用。
-- 预置 OpenAI、xAI、Claude、Gemini、Kimi K3 使用 JSON Schema，DeepSeek、GLM-5.4、GLM-5.3 和 GLM-5.3-Flash 使用 JSON 对象模式。其他配置使用提示词指定格式。所有结果在本机校验编号、引用、数字与交易建议。
+- [设备读取](../../lib/ai/feeds/article_reader.dart)只请求入选的公开 HTTPS 文章，不带查询参数、密钥或 Cookie，不跟随重定向。并发 2，每篇限 750 KB、5 秒。每批开始 10 秒后不再启动新请求。标题匹配后按智能体的字数上限提取正文，跳过受限页面。节选仅供本轮分析，报告保存原文篇数。缺少正文时要求模型区分标题推断与检索引用。
+- **失败处理**　工具返回 400、404、422 或无法解析时尝试设备补读。认证失败、限流等错误按请求失败处理。报告在本机校验编号、引用、数字和交易建议。
 
 ## 调用与费用
 
@@ -71,7 +79,7 @@ flowchart TD
 
 连接测试、标题筛选、联网工具请求和报告生成共用[用量解析](../../lib/ai/models/model_tokens.dart)。收到响应后先记录厂商返回的输入与输出 Token，再校验内容。SQLite 按模型配置只保存当日与累计汇总、返回用量的请求数。缓存命中不计费、不计量，缺失用量不估算。
 
-例如，两个来源各 20 条标题，均有入选且无缓存，生成综合报告需要 5 次调用，包括两次筛选、两次单源分析和一次综合。启用原厂搜索后每个来源最多增加一次模型请求。剩余一次额度时跳过搜索，将额度留给分析。厂商还可能按工具使用次数收费。
+例如，两个来源各 20 条标题，均有入选且无缓存，生成综合报告需要 5 次调用，包括两次筛选、两次单源分析和一次综合。启用深度研究后，每个来源最多增加一次原厂工具请求。只剩一次额度时跳过工具调用，保留给该来源的分析。厂商还可能按工具使用次数收费。
 
 [模型目录](../../lib/ai/models/model_catalog.dart)在本地定义原厂、型号、HTTPS 地址和协议。预置配置只保存厂商和型号，不能覆盖请求地址。密钥与厂商、型号、地址和协议绑定。测试连接、筛选标题和生成报告共用同一请求路径，不跟随重定向。
 
@@ -91,19 +99,19 @@ flowchart TD
 flowchart TD
     R["原报告和引用的资讯"] -->|在报告中添加| A["关联笔记"]
     A -->|长期记忆默认开启，可逐条关闭| B["笔记正文"]
-    C["历史报告与评价"] -->|同一模型且用户勾选| D["最近三条评价、评论和对应首条结论"]
+    C["历史报告与评价"] -->|同一模型且用户勾选，默认关闭| D["最近三条评价、评论和对应首条结论"]
     B --> E["首页综合分析"]
     D --> E
     F["本次单源分析与引文"] --> E
     E --> G["保存报告和笔记版本关联"]
     G --> C
     C -->|同一关键词的最近报告| H["按事件编号回查最新版本"]
-    I["本期与上期归档"] --> J["合并去重，最多八条"]
+    I["本期与上期归档"] --> J["合并去重，最多 8 条"]
     H --> J
     J --> K["长期研究回顾"]
 ```
 
-**首页综合报告**由[报告入口](../../lib/widgets/explore/explore_news.dart)读取[已分享笔记](../../lib/ai/core/research_runtime.dart)和[授权评价](../../lib/ai/research/research_journal.dart)。笔记和评价用于提出待验证的问题，只有本次公开资讯可作为引文。保存笔记或评价不会触发请求。切换模型后笔记分享关闭，原模型的评价不会转给新模型。
+**首页综合报告**由[报告入口](../../lib/widgets/explore/explore_news.dart)读取[已分享笔记](../../lib/ai/core/research_runtime.dart)和[授权评价](../../lib/ai/research/research_journal.dart)。笔记和评价用于提出待验证的问题，只有本次公开资讯可作为引文。保存笔记或评价不会触发请求。切换模型会关闭笔记分享。评价按模型配置匹配，切回原配置后仍可使用。清除研究记忆会删除归档、跟踪词、刷新记录和模型缓存，撤销评价分享，保留笔记分享设置。
 
 [笔记详情](../../lib/widgets/explore/note_details.dart)用智能体 ID 与报告创建时间定位原报告，再按笔记 ID 查找引用该笔记的综合报告。文章按链接和标题去重。SQLite 在同一事务中删除原报告及其自建笔记。综合报告记录参与分析的笔记 ID 和版本，不复制笔记正文。编辑保留 ID，删除后重建会生成新 ID。复用缓存仍核对版本关联。
 
