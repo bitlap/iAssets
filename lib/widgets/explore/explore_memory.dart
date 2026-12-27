@@ -273,7 +273,18 @@ class _MemoryPageState extends State<_MemoryPage>
             ),
           ),
         _gap,
-        _sectionHeading(Icons.timeline_rounded, L10n.t('memoryTimeline')),
+        _sectionHeading(
+          Icons.timeline_rounded,
+          L10n.t('memoryTimeline'),
+          trailing: _sectionAction(
+            Icons.delete_outline,
+            L10n.t('memoryClear'),
+            _canClear ? _clear : null,
+            key: const ValueKey('clear-research-memory'),
+            color: AppColors.danger,
+            size: _sectionIconSize,
+          ),
+        ),
         _gap,
         _ReportLinkTabs(
           value: linkFilter,
@@ -426,14 +437,5 @@ class _MemoryPageState extends State<_MemoryPage>
         );
       },
     ),
-    actions: [
-      IconButton(
-        key: const ValueKey('clear-research-memory'),
-        tooltip: L10n.t('memoryClear'),
-        icon: const Icon(Icons.delete_outline),
-        color: AppColors.danger,
-        onPressed: _canClear ? _clear : null,
-      ),
-    ],
   );
 }

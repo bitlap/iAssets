@@ -100,10 +100,12 @@ Widget _emptyResults({
 Widget _noMatches() =>
     _emptyResults(icon: Icons.search_off_outlined, title: L10n.t('aiNoMatch'));
 
+const _sectionIconSize = 18.0;
+
 Widget _sectionHeading(IconData icon, String title, {Widget? trailing}) => Row(
   spacing: AppLayout.sectionGap,
   children: [
-    Icon(icon, size: 18, color: AppColors.accent),
+    Icon(icon, size: _sectionIconSize, color: AppColors.accent),
     Expanded(
       child: Semantics(
         header: true,
@@ -119,11 +121,14 @@ Widget _sectionAction(
   String tooltip,
   VoidCallback? onPressed, {
   Key? key,
+  Color? color,
+  double size = 20,
 }) => IconButton(
   key: key,
   tooltip: tooltip,
-  icon: Icon(icon, size: 20),
-  color: AppColors.accent,
+  icon: Icon(icon, size: size),
+  color: color ?? AppColors.accent,
+  style: IconButton.styleFrom(tapTargetSize: MaterialTapTargetSize.shrinkWrap),
   padding: EdgeInsets.zero,
   alignment: AlignmentDirectional.centerEnd,
   constraints: const BoxConstraints(minWidth: 44, minHeight: 44),

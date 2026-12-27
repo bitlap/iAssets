@@ -472,10 +472,17 @@ void main() {
         await t.pumpAndSettle();
         expect(find.text('Story title'), findsOneWidget);
         final clear = find.byTooltip(L10n.t('memoryClear'));
-        expect(
-          find.descendant(of: find.byType(AppBar), matching: clear),
-          findsOneWidget,
+        final timeline = find.byIcon(Icons.timeline_rounded);
+        final trash = find.descendant(
+          of: clear,
+          matching: find.byIcon(Icons.delete_outline),
         );
+        await t.ensureVisible(clear);
+        await t.pumpAndSettle();
+        expect(t.getSize(trash), t.getSize(timeline));
+        expect(t.getCenter(trash).dy, closeTo(t.getCenter(timeline).dy, 1));
+        expect(t.getTopRight(trash).dx, closeTo(t.getTopRight(field).dx, 1));
+        expect(t.getSize(clear).shortestSide, greaterThanOrEqualTo(44));
         expect(find.text(L10n.t('memoryClear')), findsNothing);
         await t.tap(clear);
         await t.pumpAndSettle();
