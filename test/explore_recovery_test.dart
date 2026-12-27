@@ -258,6 +258,7 @@ void main() {
     final toggle = find.byKey(const ValueKey('web-research'));
     final sources = find.byKey(const ValueKey('agent-sources'));
     final reminders = find.byKey(const ValueKey('refresh-reminders'));
+    expect(find.text(L10n.t('exploreAuto')), findsOneWidget);
     final prompts = find.byKey(const ValueKey('agent-prompts'));
     expect(t.getRect(sources).bottom, lessThan(t.getRect(reminders).top));
     expect(t.getRect(reminders).bottom, lessThan(t.getRect(toggle).top));

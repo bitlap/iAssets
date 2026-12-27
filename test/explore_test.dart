@@ -337,14 +337,16 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(settings);
       await tester.pumpAndSettle();
-      final hint = find.text(L10n.t('researchSourcesHint'));
-      await tester.scrollUntilVisible(
-        hint,
-        250,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.pumpAndSettle();
-      expect(hint.hitTestable(), findsOneWidget, reason: locale);
+      for (final key in ['researchSourcesHint', 'demoHint', 'promptNotice']) {
+        final hint = find.text(L10n.t(key));
+        await tester.scrollUntilVisible(
+          hint,
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
+        expect(hint.hitTestable(), findsOneWidget, reason: locale);
+      }
       expect(tester.takeException(), isNull, reason: locale);
       await tester.pageBack();
       await tester.pumpAndSettle();
@@ -612,6 +614,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(refresh);
       await tester.pumpAndSettle();
+      expect(find.text(L10n.t('demoHint')), findsOneWidget);
       final panel = find.byKey(const ValueKey('refresh-reminders'));
       final intervals = tester.widgetList<ChoiceChip>(
         find.descendant(of: panel, matching: find.byType(ChoiceChip)),
@@ -705,6 +708,7 @@ void main() {
       expect(find.byKey(const ValueKey('researcher-custom')), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('new-researcher')));
       await tester.pumpAndSettle();
+      expect(find.text(L10n.t('researchTemplateHint')), findsOneWidget);
       final chip = find.text(source.name);
       await tester.ensureVisible(chip);
       await tester.pumpAndSettle();

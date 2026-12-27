@@ -930,6 +930,8 @@ class _EditorState extends State<_Editor> {
                 L10n.t('researchTemplate'),
               ),
             if (section == _Section.create)
+              _explanation('researchTemplateHint'),
+            if (section == _Section.create)
               _AgentStrip(
                 agents: widget.templates,
                 selectedId: template?.id,
@@ -1015,6 +1017,9 @@ class _EditorState extends State<_Editor> {
                 Icons.notifications_none_rounded,
                 L10n.t('researchOptions'),
               ),
+              subtitle: _tileDetail(
+                _explanation(widget.demo ? 'demoHint' : 'exploreAuto'),
+              ),
               shape: const Border(),
               collapsedShape: const Border(),
               tilePadding: EdgeInsets.zero,
@@ -1067,14 +1072,6 @@ class _EditorState extends State<_Editor> {
                     },
                   ),
               ],
-            ),
-            Text(
-              widget.demo
-                  ? L10n.t('demoHint')
-                  : L10n.t(
-                      'exploreAuto',
-                    ).replaceAll('iOS', Platform.isAndroid ? 'Android' : 'iOS'),
-              style: _ExploreText.detail,
             ),
           ]),
           if (widget.ready(selectedModel) && !widget.demo)
@@ -1307,8 +1304,8 @@ class _PromptFieldsState extends State<_PromptFields> {
     shape: const Border(),
     collapsedShape: const Border(),
     title: _sectionHeading(Icons.tune_rounded, L10n.t('agentPrompts')),
+    subtitle: _tileDetail(_explanation('promptNotice')),
     children: [
-      _explanation('promptNotice'),
       for (final kind in PromptKind.values) ...[
         Row(
           children: [

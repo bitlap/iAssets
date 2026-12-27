@@ -70,12 +70,15 @@ const Map<String, String> stringsVi = {
   "promptCombined": "Báo cáo tổng hợp",
   "promptTrend": "Báo cáo xu hướng",
   "promptReset": "Khôi phục mặc định",
-  "promptNotice": "Vai trò định hướng việc sàng lọc và phân tích. Chỉ dẫn được gửi đến mô hình đã chọn. Không nhập thông tin nhạy cảm.",
+  "promptNotice":
+      "Câu lệnh được gửi đến mô hình đã chọn. Không nhập thông tin nhạy cảm.",
   "defaultRole": "Là nhà phân tích đầu tư, hãy tách biệt sự thật và suy luận, nêu bất định và tránh khuyến nghị giao dịch.",
   "defaultSource": "Kiểm tra bài gốc. Tóm tắt thay đổi, tác động đến doanh nghiệp và ngành, cùng rủi ro. Đánh dấu thông tin chưa xác minh.",
   "defaultCombined": "Nêu kết luận trước. So sánh các báo cáo, ghi chú và đánh giá trước đây. Chỉ ra khác biệt, nhận định cần sửa và chỉ số cần theo dõi.",
   "defaultTrend": "Trình bày các thay đổi chính theo thời gian. Phân biệt xu hướng bền vững với biến động ngắn hạn. So sánh các giai đoạn nếu có. Nêu bằng chứng ủng hộ và phản bác, hạn chế dữ liệu và các chỉ số cần theo dõi.",
   "agentName": "Tên tác nhân",
+  "researchTemplateHint":
+      "Chỉ sao chép cài đặt. Báo cáo và bộ nhớ được lưu riêng.",
   "researchTemplate": "Mẫu tác nhân",
   "exploreNotes": "Ghi chú nghiên cứu",
   "exploreEmpty": "Chưa có ghi chú.",
@@ -183,7 +186,8 @@ const Map<String, String> stringsVi = {
   "explorePause": "Tạm dừng theo dõi",
   "exploreUpdate": "Có cập nhật mới",
   "exploreDaily": "Nhắc xem bản tin hằng ngày",
-  "exploreAuto": "Nguồn tin công khai được cập nhật khi mở hoặc lưu tác nhân. iOS có thể bỏ qua cập nhật. Lời nhắc không chạy tác vụ.",
+  "exploreAuto":
+      "Hệ thống lên lịch làm mới trong nền. Lời nhắc chỉ gửi thông báo.",
   "exploreCompany": "Phân tích doanh nghiệp",
   "researchCompanyDesc": "Đánh giá kết quả, hoạt động, công bố và rủi ro.",
   "researchPrivacy": "Quyền riêng tư",

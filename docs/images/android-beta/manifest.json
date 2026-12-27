@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "384845e32ba6be124bcbe804693321e6381f80ce364022cce0be689d4c256d38",
+    "uiSha256": "fcb868601bbb02b80b9569723076c2d7df69443931e8ad35961cc2bd3d235d0e",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "智能体设置内新增关联资讯源副标题，不影响手机和平板的八个展示场景。"
+    "reason": "调整智能体设置分组副标题，不涉及手机和平板的八个展示场景。"
   }
 }
