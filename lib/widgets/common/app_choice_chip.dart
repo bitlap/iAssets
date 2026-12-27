@@ -6,14 +6,13 @@ import 'app_action_button.dart';
 import 'app_button_style.dart';
 import 'app_ui.dart';
 
-/// 设置、筛选和账户表单共用选中配色，避免 Material 默认色混入主题。
+/// 选中时只切换配色，保持按钮宽度和原有图标不变。
 Widget appChoiceChip({
   Key? key,
   required Widget label,
   required bool selected,
   required ValueChanged<bool>? onSelected,
   Widget? avatar,
-  bool showCheckmark = true,
   bool embedded = false,
   MaterialTapTargetSize materialTapTargetSize = MaterialTapTargetSize.padded,
   EdgeInsetsGeometry? padding,
@@ -48,11 +47,10 @@ Widget appChoiceChip({
             ),
             child: avatar,
           ),
-    showCheckmark: showCheckmark,
+    showCheckmark: false,
     selectedColor: AppColors.primaryButton,
     backgroundColor: embedded ? Colors.transparent : AppColors.surfaceMuted,
     surfaceTintColor: Colors.transparent,
-    checkmarkColor: AppColors.onAccent,
     labelStyle: TextStyles.filterLabel.copyWith(
       color: selected
           ? AppColors.onAccent

@@ -762,7 +762,6 @@ class _SettingsPageState extends State<SettingsPage> {
     return appChoiceChip(
       label: Text(label),
       selected: isSelected,
-      showCheckmark: false,
       onSelected: (_) async {
         await _runSetting(() async {
           await SettingsService.setDefaultFeeType(type);
@@ -864,7 +863,6 @@ class _SettingsPageState extends State<SettingsPage> {
                       avatar: const Icon(Icons.arrow_upward, size: 16),
                       label: Text(SettingsConfig.sortAscending),
                       selected: _isSortAscending,
-                      showCheckmark: false,
                       onSelected: (selected) {
                         if (selected && !_isSortAscending) {
                           _toggleSortDirection();
@@ -875,7 +873,6 @@ class _SettingsPageState extends State<SettingsPage> {
                       avatar: const Icon(Icons.arrow_downward, size: 16),
                       label: Text(SettingsConfig.sortDescending),
                       selected: !_isSortAscending,
-                      showCheckmark: false,
                       onSelected: (selected) {
                         if (selected && _isSortAscending) {
                           _toggleSortDirection();

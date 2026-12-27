@@ -13,11 +13,19 @@ import 'package:assets/widgets/common/company_action_form.dart';
 import 'package:assets/widgets/common/form_sheet.dart';
 import 'package:assets/widgets/dividend/dividend_announcement_sheet.dart';
 import 'package:assets/widgets/dividend/dividend_estimate_sheet.dart';
+import 'package:assets/widgets/dividend/dividend_amount_comparison.dart';
 import 'package:assets/widgets/stock/company_action_carousel.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/core_fixtures.dart';
+
+Finder selectedAmounts() => find.descendant(
+  of: find.byType(DividendAmountComparison),
+  matching: find.byWidgetPredicate(
+    (w) => w is Semantics && w.properties.selected == true,
+  ),
+);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -148,20 +156,24 @@ void main() {
     hidden.value = false;
     await t.pumpAndSettle();
     for (final code in ['HKD', 'USD']) {
-      await t.tap(find.text('$code 0.123456789123'));
+      final label = find.text('$code 0.123456789123');
+      final before = t.getRect(label);
+      await t.tap(label);
       await t.pumpAndSettle();
+      expect(t.getRect(label), before);
+      expect(find.byIcon(Icons.check_rounded), findsNothing);
       expect(text('amount'), '0.123456789123');
       expect(
         find.text("${L10n.t('dividendAmountLabel')} ($code)"),
         findsOneWidget,
       );
-      expect(find.byIcon(Icons.check_rounded), findsOneWidget);
+      expect(selectedAmounts(), findsOneWidget);
       expect(form(t).confirmEnabled, isTrue);
       expect(saved, isNull);
     }
     await t.enterText(field('amount'), '0.23456789123');
     await t.pumpAndSettle();
-    expect(find.byIcon(Icons.check_rounded), findsNothing);
+    expect(selectedAmounts(), findsNothing);
     await t.tap(find.text(L10n.t('analysisRestoreSource')));
     await t.pumpAndSettle();
     expect(text('amount'), isEmpty);
@@ -326,7 +338,7 @@ void main() {
         await t.pumpAndSettle();
         expect(find.text(L10n.t('analysisRestoreSource')), findsOneWidget);
         expect(find.text(L10n.t('analysisTapToFill')), findsOneWidget);
-        expect(find.byIcon(Icons.check_rounded), findsOneWidget);
+        expect(selectedAmounts(), findsOneWidget);
         expect(t.takeException(), isNull, reason: lang);
         await t.pumpWidget(
           host(CompanyActionCarousel(items: [item]), theme: theme),

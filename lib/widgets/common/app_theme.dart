@@ -82,7 +82,7 @@ class AppTheme {
       chipTheme: ChipThemeData(
         selectedColor: AppColors.primaryButton,
         backgroundColor: Colors.transparent,
-        checkmarkColor: Colors.white,
+        showCheckmark: false,
         labelStyle: TextStyle(color: textPrimary),
         side: AppBorders.side(brightness: brightness),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),

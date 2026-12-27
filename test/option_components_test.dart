@@ -8,6 +8,52 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  testWidgets('选项按钮切换时不增加勾号、不挤动相邻文字', (tester) async {
+    for (final embedded in [false, true]) {
+      var selected = false;
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          home: Scaffold(
+            body: StatefulBuilder(
+              builder: (context, update) => Wrap(
+                children: [
+                  appChoiceChip(
+                    embedded: embedded,
+                    label: const Text('公司分析'),
+                    selected: selected,
+                    onSelected: (value) => update(() => selected = value),
+                  ),
+                  const Text('AI 半导体'),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final chip = find.byType(ChoiceChip);
+      final title = find.text('公司分析');
+      final neighbor = find.text('AI 半导体');
+      final before = [
+        tester.getRect(chip),
+        tester.getRect(title),
+        tester.getRect(neighbor),
+      ];
+      for (final active in [true, false]) {
+        await tester.tap(chip);
+        await tester.pumpAndSettle();
+        expect(tester.widget<ChoiceChip>(chip).selected, active);
+        expect(tester.widget<ChoiceChip>(chip).showCheckmark, isFalse);
+        expect([
+          tester.getRect(chip),
+          tester.getRect(title),
+          tester.getRect(neighbor),
+        ], before);
+      }
+    }
+  });
+
   for (final brightness in Brightness.values) {
     testWidgets('选项、主次按钮与标签在 $brightness 使用统一尺寸和配色', (tester) async {
       final previous = AppColors.isDark ? Brightness.dark : Brightness.light;
@@ -74,6 +120,7 @@ void main() {
       );
       expect(selected.materialTapTargetSize, MaterialTapTargetSize.padded);
       expect(selected.side!.color, selected.selectedColor);
+      expect(selected.showCheckmark, isFalse);
       expect(selected.selectedColor, AppColors.primaryButton);
       expect(selected.labelStyle!.color, AppColors.onAccent);
       expect(

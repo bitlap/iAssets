@@ -396,7 +396,6 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
     key: key,
     label: Text(label),
     selected: selected,
-    showCheckmark: false,
     onSelected: onSelected == null ? null : (_) => onSelected(),
   );
 

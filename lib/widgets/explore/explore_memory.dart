@@ -389,7 +389,6 @@ class _MemoryPageState extends State<_MemoryPage>
           children: [
             for (final n in [7, 30, 90, 365, 0])
               appChoiceChip(
-                showCheckmark: false,
                 label: Text(
                   n == 0
                       ? L10n.t('activityAll')
