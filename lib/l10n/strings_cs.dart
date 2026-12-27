@@ -293,6 +293,7 @@ const Map<String, String> stringsCs = {
   "reminderFollow": "Obecná nastavení",
   "reminderOff": "Ztlumit tento vklad",
   "reminderPrivacy": "Jen na tomto zařízení, bez názvů bank a částek.",
+  "notificationSettings": "Otevřít nastavení",
   "reminderAllow": "Povolte oznámení v nastavení systému",
   "reminderBody": "Zkontrolujte vklady splatné {date}.",
   "fxType": "Podle typu",

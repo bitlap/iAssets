@@ -1,4 +1,6 @@
 import '../common/scroll_edges.dart';
+import '../common/notification_prompt.dart';
+import '../../services/notification_access.dart';
 import '../common/data_load_status.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -95,7 +97,7 @@ Future<void> showDepositReminder(
   try {
     final service = DepositReminders.instance;
     final settings = await service.read();
-    final enabled = settings.enabled && await service.allowed();
+    final enabled = settings.enabled && await NotificationAccess.allowed();
     if (!context.mounted) return;
     final original = settings.overrides.containsKey(deposit.id)
         ? (settings.overrides[deposit.id] == null ? 2 : 1)
@@ -240,7 +242,7 @@ class _ReminderPageState extends State<ReminderPage>
     final token = ++generation;
     try {
       final value = await service.read();
-      final allowed = await service.allowed();
+      final allowed = await NotificationAccess.allowed();
       final assets = await widget.loadDeposits();
       if (mounted && token == generation) {
         setState(() {
@@ -259,12 +261,14 @@ class _ReminderPageState extends State<ReminderPage>
     if (busy) return;
     final updated = settings!.copy();
     change(updated);
-    if (updated.encode() == settings!.encode()) return;
+    final unchanged = updated.encode() == settings!.encode();
+    if (unchanged && (!updated.enabled || authorized)) {
+      return;
+    }
     setState(() => busy = true);
     try {
       if (updated.enabled &&
-          !await service.allowed() &&
-          !await service.allowed(request: true)) {
+          !await ensureNotificationAccess(context, L10n.t('reminderTitle'))) {
         if (mounted) {
           setState(() {
             authorized = false;
@@ -273,7 +277,9 @@ class _ReminderPageState extends State<ReminderPage>
         }
         return;
       }
-      await service.save(updated);
+      if (!mounted) return;
+      // The app reschedules existing reminders when it resumes.
+      if (!unchanged) await service.save(updated);
       if (mounted) {
         setState(() {
           settings = updated;
@@ -286,14 +292,6 @@ class _ReminderPageState extends State<ReminderPage>
       if (mounted) CenterToast.failure(context, error);
     } finally {
       if (mounted) setState(() => busy = false);
-    }
-  }
-
-  Future<void> _openNotificationSettings() async {
-    try {
-      await DepositReminders.channel.invokeMethod<bool>('settings');
-    } catch (error) {
-      if (mounted) CenterToast.failure(context, error);
     }
   }
 
@@ -350,9 +348,7 @@ class _ReminderPageState extends State<ReminderPage>
                         L10n.t('reminderTitle'),
                         control: _toggle(
                           active,
-                          (v) => s.enabled && !authorized
-                              ? _openNotificationSettings()
-                              : _save((s) => s.enabled = v),
+                          (v) => _save((s) => s.enabled = v),
                         ),
                       ),
                     ]),
@@ -363,7 +359,7 @@ class _ReminderPageState extends State<ReminderPage>
                     ),
                     if (!authorized && (denied || s.enabled))
                       TextButton(
-                        onPressed: _openNotificationSettings,
+                        onPressed: () => _save((s) => s.enabled = true),
                         child: Text(L10n.t('reminderAllow')),
                       ),
                     if (active) ...[

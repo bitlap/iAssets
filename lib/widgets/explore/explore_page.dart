@@ -25,7 +25,7 @@ import '../../ai/core/research_agent.dart';
 import '../../ai/core/research_limits.dart';
 import '../../ai/storage/research_credential.dart';
 import '../../ai/research/research_desk.dart';
-import '../../services/deposit_reminders.dart';
+import '../common/notification_prompt.dart';
 import '../../services/demo/demo_research.dart';
 import '../../ai/models/research_models.dart';
 import '../../ai/core/research_plan.dart';
@@ -414,8 +414,10 @@ class _ExplorePageState extends State<ExplorePage>
       }
       if (updated != null &&
           (section == _Section.agent || section == _Section.create)) {
-        if (!_ready(updated.profile) ||
-            !await widget.store.isModelReady(updated.profile)) {
+        if (!(section == _Section.agent &&
+                _localAutomationOnly(agent, updated)) &&
+            (!_ready(updated.profile) ||
+                !await widget.store.isModelReady(updated.profile))) {
           throw StateError('Verified model required');
         }
       }

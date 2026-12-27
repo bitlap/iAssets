@@ -279,6 +279,7 @@ const Map<String, String> stringsZh = {
   "reminderFollow": "跟随全局设置",
   "reminderOff": "此笔不提醒",
   "reminderPrivacy": "仅在本机通知，不显示银行名称或金额。",
+  "notificationSettings": "前往设置",
   "reminderAllow": "请在系统设置中允许通知",
   "reminderBody": "定期存款将于 {date} 到期，请查看。",
   "fxType": "按类型",

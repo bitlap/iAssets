@@ -294,6 +294,7 @@ const Map<String, String> stringsDa = {
   "reminderFollow": "Brug generelle indstillinger",
   "reminderOff": "Slå dette indskud fra",
   "reminderPrivacy": "Kun på denne enhed, uden banknavne og beløb.",
+  "notificationSettings": "Åbn indstillinger",
   "reminderAllow": "Tillad notifikationer i systemindstillingerne",
   "reminderBody": "Tjek indskud, der udløber {date}.",
   "fxType": "Efter type",

@@ -291,6 +291,7 @@ const Map<String, String> stringsRo = {
   "reminderFollow": "Setări generale",
   "reminderOff": "Fără alerte pentru acest depozit",
   "reminderPrivacy": "Doar pe acest dispozitiv, fără nume de bănci sau sume.",
+  "notificationSettings": "Deschide setările",
   "reminderAllow": "Permite notificările în setările sistemului",
   "reminderBody": "Verifică depozitele scadente pe {date}.",
   "fxType": "După tip",

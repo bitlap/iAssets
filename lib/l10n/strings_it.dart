@@ -296,6 +296,7 @@ const Map<String, String> stringsIt = {
   "reminderFollow": "Usa impostazioni generali",
   "reminderOff": "Silenzia questo deposito",
   "reminderPrivacy": "Solo su questo dispositivo, senza banche né importi.",
+  "notificationSettings": "Apri impostazioni",
   "reminderAllow": "Consenti le notifiche nelle impostazioni di sistema",
   "reminderBody": "Controlla i depositi in scadenza il {date}.",
   "fxType": "Per tipo",

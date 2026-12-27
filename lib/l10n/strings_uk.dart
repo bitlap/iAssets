@@ -298,6 +298,7 @@ const Map<String, String> stringsUk = {
   "reminderFollow": "Загальні налаштування",
   "reminderOff": "Не нагадувати про цей вклад",
   "reminderPrivacy": "Лише на цьому пристрої, без назв банків і сум.",
+  "notificationSettings": "Відкрити налаштування",
   "reminderAllow": "Дозволити сповіщення в системних налаштуваннях",
   "reminderBody": "Перевірте вклади з датою погашення {date}.",
   "fxType": "За типом",

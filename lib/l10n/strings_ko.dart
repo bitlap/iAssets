@@ -283,6 +283,7 @@ const Map<String, String> stringsKo = {
   "reminderFollow": "전체 설정 사용",
   "reminderOff": "이 예금 알림 끄기",
   "reminderPrivacy": "이 기기에서만 알리며 은행명과 금액은 표시하지 않습니다.",
+  "notificationSettings": "설정 열기",
   "reminderAllow": "시스템 설정에서 알림 허용",
   "reminderBody": "{date} 만기인 정기예금을 확인하세요.",
   "fxType": "유형별",

@@ -292,6 +292,7 @@ const Map<String, String> stringsFi = {
   "reminderFollow": "Käytä yleisiä asetuksia",
   "reminderOff": "Mykistä tämä talletus",
   "reminderPrivacy": "Vain tällä laitteella, ei pankkien nimiä tai summia.",
+  "notificationSettings": "Avaa asetukset",
   "reminderAllow": "Salli ilmoitukset järjestelmäasetuksissa",
   "reminderBody": "Tarkista {date} erääntyvät talletukset.",
   "fxType": "Tyypeittäin",

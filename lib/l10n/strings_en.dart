@@ -295,6 +295,7 @@ const Map<String, String> stringsEn = {
   "reminderOff": "Mute this deposit",
   "reminderPrivacy":
       "Notifications stay on this device and omit bank names and amounts.",
+  "notificationSettings": "Open Settings",
   "reminderAllow": "Allow notifications in system settings",
   "reminderBody": "Check your deposits maturing on {date}.",
   "fxType": "By type",

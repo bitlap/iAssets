@@ -282,6 +282,7 @@ const Map<String, String> stringsJa = {
   "reminderFollow": "全体設定を使用",
   "reminderOff": "この預金は通知しない",
   "reminderPrivacy": "この端末のみで通知し、銀行名や金額は表示しません。",
+  "notificationSettings": "設定を開く",
   "reminderAllow": "システム設定で通知を許可してください",
   "reminderBody": "{date} に満期を迎える定期預金をご確認ください。",
   "fxType": "種類別",

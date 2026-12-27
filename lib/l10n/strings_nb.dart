@@ -292,6 +292,7 @@ const Map<String, String> stringsNb = {
   "reminderFollow": "Bruk generelle innstillinger",
   "reminderOff": "Demp dette innskuddet",
   "reminderPrivacy": "Bare på denne enheten, uten banknavn og beløp.",
+  "notificationSettings": "Åpne innstillinger",
   "reminderAllow": "Tillat varslinger i systeminnstillingene",
   "reminderBody": "Sjekk innskudd som forfaller {date}.",
   "fxType": "Etter type",

@@ -1,12 +1,15 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:assets/services/notification_access.dart';
+
 import 'package:assets/ai/feeds/feed_source.dart';
 import 'package:assets/widgets/common/app_ui.dart';
 import 'package:assets/widgets/common/detail_panel.dart';
 import 'package:assets/ai/feeds/feed_catalog.dart';
 import 'package:assets/ai/models/model_calls.dart';
 import 'package:assets/ai/core/research_agent.dart';
+import 'package:assets/ai/core/research_presets.dart';
 import 'package:assets/ai/storage/research_database.dart';
 import 'package:assets/ai/research/research_desk.dart';
 import 'package:assets/ai/core/research_failure.dart';
@@ -35,6 +38,11 @@ class _GestureDesk extends ResearchDesk {
   }) async {
     if (manual) refreshes++;
   }
+}
+
+class _LocalDesk extends _GestureDesk {
+  @override
+  Future<void> edited(ResearchAgent before, ResearchAgent? after) async {}
 }
 
 class _VerifiedStore extends MemoryResearchStore {
@@ -185,6 +193,84 @@ void main() {
   setUpAll(() async {
     await CatalogFeed.load();
   });
+  testWidgets(
+    'local alert settings can be saved without a model and never request twice',
+    (t) async {
+      L10n.applyLanguage('zh');
+      final store = MemoryResearchStore();
+      await store.save([researchPresets(L10n.t)[1]]);
+      var allowed = false;
+      var opened = 0;
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(NotificationAccess.channel, (
+        call,
+      ) async {
+        if (call.method == 'authorized') return allowed;
+        if (call.method == 'settings') {
+          opened++;
+          return true;
+        }
+        throw StateError('Unexpected ${call.method}');
+      });
+      addTearDown(
+        () => messenger.setMockMethodCallHandler(
+          NotificationAccess.channel,
+          null,
+        ),
+      );
+      await t.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          home: ExplorePage(store: store, desk: _LocalDesk()),
+        ),
+      );
+      await t.pumpAndSettle();
+      Finder row(String k) => find.byKey(ValueKey(k));
+      Future<void> tap(Finder f) async {
+        await Scrollable.ensureVisible(t.element(f), alignment: .45);
+        await t.pumpAndSettle();
+        await t.tap(f);
+        await t.pumpAndSettle();
+      }
+
+      bool on(String id) => t
+          .widget<Switch>(
+            find.descendant(of: row(id), matching: find.byType(Switch)),
+          )
+          .value;
+      await tap(row('agent-settings'));
+      await tap(find.text(L10n.t('researchOptions')));
+      await tap(row('feedAlerts'));
+      expect(find.text(L10n.t('reminderAllow')), findsOneWidget);
+      await tap(find.text(L10n.t('btnCancel')));
+      expect(on('feedAlerts'), isFalse);
+      expect(opened, 0);
+      for (final grant in [false, true]) {
+        await tap(row('feedAlerts'));
+        await tap(find.text(L10n.t('notificationSettings')));
+        t.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+        allowed = grant;
+        t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+        await t.pumpAndSettle();
+        expect(on('feedAlerts'), grant);
+      }
+      await tap(row('notify-news'));
+      expect(on('notify-news'), isTrue);
+      expect(opened, 2);
+      await tap(row('feed-hours-3'));
+      await t.drag(row('feed-hours-3'), const Offset(0, -480));
+      await t.pumpAndSettle();
+      await tap(find.text(L10n.t('btnSave')));
+      expect(row('agent-settings'), findsOneWidget);
+      final saved = (await store.load()).single;
+      expect(saved.plan.hours, 3);
+      expect(saved.plan.alerts, isTrue);
+      expect(saved.plan.schedule(ReportKind.news).notify, isTrue);
+      expect(saved.plan.hasReports, isFalse);
+      expect(saved.profile.remote, isFalse);
+    },
+  );
   testWidgets('only agent settings selects a model, including first setup', (
     t,
   ) async {

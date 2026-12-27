@@ -295,6 +295,7 @@ const Map<String, String> stringsSv = {
   "reminderFollow": "Använd allmänna inställningar",
   "reminderOff": "Tysta denna insättning",
   "reminderPrivacy": "Endast på denna enhet, utan banknamn och belopp.",
+  "notificationSettings": "Öppna inställningar",
   "reminderAllow": "Tillåt notiser i systeminställningarna",
   "reminderBody": "Kontrollera insättningar som förfaller {date}.",
   "fxType": "Efter typ",

@@ -290,6 +290,7 @@ const Map<String, String> stringsBn = {
   "reminderFollow": "সাধারণ সেটিংস ব্যবহার করুন",
   "reminderOff": "এই আমানতের স্মারক বন্ধ রাখুন",
   "reminderPrivacy": "শুধু এই ডিভাইসে, ব্যাংকের নাম ও অঙ্ক ছাড়া।",
+  "notificationSettings": "সেটিংস খুলুন",
   "reminderAllow": "সিস্টেম সেটিংসে বিজ্ঞপ্তির অনুমতি দিন",
   "reminderBody": "{date} তারিখে মেয়াদপূর্তি হওয়া আমানত দেখুন।",
   "fxType": "ধরন অনুযায়ী",

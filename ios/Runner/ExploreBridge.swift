@@ -149,8 +149,6 @@ final class ExploreBridge {
       values.isExcludedFromBackup = true
       try dir.setResourceValues(values)
       result(nil)
-    case "permission":
-      result(try await center.requestAuthorization(options: [.alert, .sound]))
     case "schedule":
       let hours = args["hours"] as? Int ?? 0
       let defaults = UserDefaults.standard

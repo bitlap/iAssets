@@ -6,9 +6,10 @@ class _AutomationSettings extends StatefulWidget {
     required this.onFeed,
     required this.onReport,
     required this.demo,
+    required this.modelReady,
   });
   final ResearchPlan plan;
-  final bool demo;
+  final bool demo, modelReady;
   final void Function(bool refresh, int hours, bool alert) onFeed;
   final void Function(ReportKind kind, ReportSchedule value) onReport;
   @override
@@ -18,6 +19,22 @@ class _AutomationSettings extends StatefulWidget {
 class _AutomationSettingsState extends State<_AutomationSettings> {
   ReportKind selected = ReportKind.news;
   ResearchPlan get plan => widget.plan;
+  bool checking = false;
+  Future<void> _alert(bool enabled, String label, VoidCallback update) async {
+    if (checking) return;
+    if (!enabled || widget.demo) {
+      update();
+      return;
+    }
+    checking = true;
+    try {
+      final allowed = await ensureNotificationAccess(context, L10n.t(label));
+      if (mounted && allowed) update();
+    } finally {
+      checking = false;
+    }
+  }
+
   Widget _toggle(
     String label,
     String hint,
@@ -177,7 +194,11 @@ class _AutomationSettingsState extends State<_AutomationSettings> {
           'feedAlerts',
           'feedAlertsHint',
           plan.alerts,
-          (v) => widget.onFeed(!plan.paused, plan.hours, v),
+          (v) => _alert(
+            v,
+            'feedAlerts',
+            () => widget.onFeed(!plan.paused, plan.hours, v),
+          ),
         ),
         const AppDivider(height: 1),
         _gap,
@@ -191,19 +212,23 @@ class _AutomationSettingsState extends State<_AutomationSettings> {
           label: (v) => L10n.t(v.label),
           onChanged: (v) => setState(() => selected = v),
         ),
-        _toggle(
-          'autoReport',
-          kind.hint,
-          schedule.enabled,
-          (v) => widget.onReport(kind, schedule.change(enabled: v)),
-          id: 'auto-${kind.name}',
-        ),
+        _toggle('autoReport', kind.hint, schedule.enabled, (v) {
+          if (v && !widget.demo && !widget.modelReady) {
+            CenterToast.warning(context, L10n.t('selectTestedModel'));
+            return;
+          }
+          widget.onReport(kind, schedule.change(enabled: v));
+        }, id: 'auto-${kind.name}'),
         if (schedule.enabled) _schedule(schedule),
         _toggle(
           'reportAlert',
           'reportAlertHint',
           schedule.notify,
-          (v) => widget.onReport(kind, schedule.change(notify: v)),
+          (v) => _alert(
+            v,
+            'reportAlert',
+            () => widget.onReport(kind, plan.schedule(kind).change(notify: v)),
+          ),
           id: 'notify-${kind.name}',
         ),
       ],

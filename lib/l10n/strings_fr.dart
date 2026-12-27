@@ -294,6 +294,7 @@ const Map<String, String> stringsFr = {
   "reminderOff": "Ignorer ce dépôt",
   "reminderPrivacy":
       "Sur cet appareil uniquement, sans nom de banque ni montant.",
+  "notificationSettings": "Ouvrir les réglages",
   "reminderAllow": "Autoriser les notifications dans les réglages système",
   "reminderBody": "Vérifiez les dépôts à échéance le {date}.",
   "fxType": "Par type",

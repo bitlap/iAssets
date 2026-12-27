@@ -291,6 +291,7 @@ const Map<String, String> stringsId = {
   "reminderFollow": "Gunakan pengaturan umum",
   "reminderOff": "Bisukan deposito ini",
   "reminderPrivacy": "Hanya di perangkat ini, tanpa nama bank atau nominal.",
+  "notificationSettings": "Buka pengaturan",
   "reminderAllow": "Izinkan notifikasi di pengaturan sistem",
   "reminderBody": "Periksa deposito yang jatuh tempo pada {date}.",
   "fxType": "Menurut jenis",

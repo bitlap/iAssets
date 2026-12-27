@@ -293,6 +293,7 @@ const Map<String, String> stringsHi = {
   "reminderFollow": "सामान्य सेटिंग अपनाएँ",
   "reminderOff": "इस जमा के रिमाइंडर बंद करें",
   "reminderPrivacy": "केवल इस डिवाइस पर, बैंक के नाम और राशि के बिना।",
+  "notificationSettings": "सेटिंग खोलें",
   "reminderAllow": "सिस्टम सेटिंग में सूचनाओं की अनुमति दें",
   "reminderBody": "{date} को परिपक्व होने वाली जमाएँ देखें।",
   "fxType": "प्रकार के अनुसार",

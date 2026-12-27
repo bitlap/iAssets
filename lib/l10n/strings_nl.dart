@@ -294,6 +294,7 @@ const Map<String, String> stringsNl = {
   "reminderFollow": "Algemene instellingen",
   "reminderOff": "Dit deposito dempen",
   "reminderPrivacy": "Alleen op dit apparaat, zonder banknamen of bedragen.",
+  "notificationSettings": "Open instellingen",
   "reminderAllow": "Sta meldingen toe in de systeeminstellingen",
   "reminderBody": "Controleer de deposito’s die op {date} vervallen.",
   "fxType": "Per type",

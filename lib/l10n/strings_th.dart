@@ -288,6 +288,7 @@ const Map<String, String> stringsTh = {
   "reminderFollow": "ใช้การตั้งค่าทั่วไป",
   "reminderOff": "ปิดเตือนเงินฝากนี้",
   "reminderPrivacy": "เฉพาะอุปกรณ์นี้ ไม่แสดงชื่อธนาคารหรือจำนวนเงิน",
+  "notificationSettings": "เปิดการตั้งค่า",
   "reminderAllow": "อนุญาตการแจ้งเตือนในการตั้งค่าระบบ",
   "reminderBody": "ตรวจสอบเงินฝากที่ครบกำหนดวันที่ {date}",
   "fxType": "ตามประเภท",

@@ -302,6 +302,7 @@ const Map<String, String> stringsTr = {
   "reminderFollow": "Genel ayarları kullan",
   "reminderOff": "Bu mevduatı sessize al",
   "reminderPrivacy": "Yalnızca bu cihazda, banka adı ve tutar olmadan.",
+  "notificationSettings": "Ayarları aç",
   "reminderAllow": "Sistem ayarlarından bildirimlere izin verin",
   "reminderBody": "Vadesi {date} tarihinde dolan mevduatları kontrol edin.",
   "fxType": "Türe göre",

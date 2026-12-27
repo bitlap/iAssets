@@ -294,6 +294,7 @@ const Map<String, String> stringsMs = {
   "reminderFollow": "Guna tetapan umum",
   "reminderOff": "Senyapkan deposit ini",
   "reminderPrivacy": "Pada peranti ini sahaja tanpa nama bank atau amaun.",
+  "notificationSettings": "Buka tetapan",
   "reminderAllow": "Benarkan pemberitahuan dalam tetapan sistem",
   "reminderBody": "Semak deposit yang matang pada {date}.",
   "fxType": "Mengikut jenis",

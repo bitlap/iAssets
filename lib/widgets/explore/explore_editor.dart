@@ -11,6 +11,28 @@ enum _Section {
   final String label;
 }
 
+// Existing agents may change local reminders and stop paid runs without
+// credentials. Never allow a new or rescheduled paid run through this path.
+bool _localAutomationOnly(ResearchAgent before, ResearchAgent after) {
+  final old = before.plan, next = after.plan;
+  return before.id == after.id &&
+      before.name == after.name &&
+      before.profile.matches(after.profile) &&
+      before.webResearch == after.webResearch &&
+      before.reading == after.reading &&
+      mapEquals(before.prompts.overrides, after.prompts.overrides) &&
+      old.description == next.description &&
+      listEquals(old.sources, next.sources) &&
+      listEquals(old.stocks, next.stocks) &&
+      ReportKind.values.every((kind) {
+        final a = old.schedule(kind), b = next.schedule(kind);
+        return !b.enabled ||
+            a.enabledSince == b.enabledSince &&
+                a.minute == b.minute &&
+                a.weekday == b.weekday;
+      });
+}
+
 class _Editor extends StatefulWidget {
   const _Editor({
     required this.original,
@@ -292,11 +314,13 @@ class _EditorState extends State<_Editor> {
   bool get valid => switch (section) {
     _Section.feed => _validLibrary,
     _Section.agent || _Section.create =>
-      widget.ready(selectedModel) &&
-          plan.valid &&
+      plan.valid &&
           prompts.valid &&
           name.isNotEmpty &&
           !widget.names.contains(name.toLowerCase()) &&
+          (widget.ready(selectedModel) ||
+              section == _Section.agent &&
+                  _localAutomationOnly(agent, result(false)!)) &&
           (section == _Section.create ||
               webResearch != agent.webResearch ||
               reading != agent.reading ||
@@ -413,13 +437,13 @@ class _EditorState extends State<_Editor> {
               ReportKind.values.any(
                 (k) => plan.schedule(k).notify && !initial.schedule(k).notify,
               ))) {
-        final allowed = Platform.isAndroid
-            ? await DepositReminders.instance.allowed(request: true)
-            : await exploreChannel.invokeMethod<bool>('permission');
+        final allowed = await ensureNotificationAccess(
+          context,
+          L10n.t('researchOptions'),
+        );
         if (!mounted) return;
-        if (allowed != true) {
+        if (!allowed) {
           setState(() => saving = false);
-          CenterToast.warning(context, L10n.t('reminderAllow'));
           return;
         }
       }
@@ -1003,6 +1027,7 @@ class _EditorState extends State<_Editor> {
             _AutomationSettings(
               plan: plan,
               demo: widget.demo,
+              modelReady: widget.ready(selectedModel),
               onFeed: (refresh, h, notify) => setState(() {
                 paused = !refresh;
                 hours = h;

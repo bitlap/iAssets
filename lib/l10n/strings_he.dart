@@ -288,6 +288,7 @@ const Map<String, String> stringsHe = {
   "reminderFollow": "הגדרות כלליות",
   "reminderOff": "השתקת פיקדון זה",
   "reminderPrivacy": "במכשיר זה בלבד, ללא שמות בנקים או סכומים.",
+  "notificationSettings": "פתיחת הגדרות",
   "reminderAllow": "יש לאפשר התראות בהגדרות המערכת",
   "reminderBody": "כדאי לבדוק את הפיקדונות שמועד פירעונם {date}.",
   "fxType": "לפי סוג",

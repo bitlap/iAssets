@@ -296,6 +296,7 @@ const Map<String, String> stringsDe = {
   "reminderFollow": "Globale Einstellungen",
   "reminderOff": "Für diese Anlage ausschalten",
   "reminderPrivacy": "Nur auf diesem Gerät, ohne Banknamen und Beträge.",
+  "notificationSettings": "Einstellungen öffnen",
   "reminderAllow": "Mitteilungen in den Systemeinstellungen erlauben",
   "reminderBody": "Bitte die am {date} fälligen Einlagen prüfen.",
   "fxType": "Nach Art",

@@ -292,6 +292,7 @@ const Map<String, String> stringsVi = {
   "reminderFollow": "Dùng cài đặt chung",
   "reminderOff": "Tắt nhắc khoản này",
   "reminderPrivacy": "Chỉ trên thiết bị này, ẩn tên ngân hàng và số tiền.",
+  "notificationSettings": "Mở cài đặt",
   "reminderAllow": "Cho phép thông báo trong cài đặt hệ thống",
   "reminderBody": "Kiểm tra các khoản tiền gửi đáo hạn ngày {date}.",
   "fxType": "Theo loại",

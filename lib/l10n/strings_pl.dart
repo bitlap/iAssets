@@ -296,6 +296,7 @@ const Map<String, String> stringsPl = {
   "reminderFollow": "Ustawienia ogólne",
   "reminderOff": "Wycisz tę lokatę",
   "reminderPrivacy": "Tylko na tym urządzeniu, bez nazw banków i kwot.",
+  "notificationSettings": "Otwórz ustawienia",
   "reminderAllow": "Zezwól na powiadomienia w ustawieniach systemu",
   "reminderBody": "Sprawdź lokaty z terminem zapadalności {date}.",
   "fxType": "Według typu",

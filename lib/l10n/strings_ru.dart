@@ -295,6 +295,7 @@ const Map<String, String> stringsRu = {
   "reminderFollow": "Общие настройки",
   "reminderOff": "Не напоминать об этом вкладе",
   "reminderPrivacy": "Только на этом устройстве, без названий банков и сумм.",
+  "notificationSettings": "Открыть настройки",
   "reminderAllow": "Разрешить уведомления в настройках системы",
   "reminderBody": "Проверьте вклады со сроком погашения {date}.",
   "fxType": "По типу",

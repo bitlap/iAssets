@@ -292,6 +292,7 @@ const Map<String, String> stringsPtPt = {
   "reminderFollow": "Usar definições gerais",
   "reminderOff": "Silenciar este depósito",
   "reminderPrivacy": "Só neste dispositivo, sem nome do banco ou montantes.",
+  "notificationSettings": "Abrir definições",
   "reminderAllow": "Permitir notificações nas definições do sistema",
   "reminderBody": "Verifique os depósitos com vencimento em {date}.",
   "fxType": "Por tipo",

@@ -290,6 +290,7 @@ const Map<String, String> stringsAr = {
   "reminderFollow": "استخدام الإعدادات العامة",
   "reminderOff": "كتم هذه الوديعة",
   "reminderPrivacy": "على هذا الجهاز فقط دون أسماء البنوك أو المبالغ.",
+  "notificationSettings": "فتح الإعدادات",
   "reminderAllow": "اسمح بالإشعارات في إعدادات النظام",
   "reminderBody": "راجع الودائع المستحقة في {date}.",
   "fxType": "حسب النوع",

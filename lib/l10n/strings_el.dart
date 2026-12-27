@@ -292,6 +292,7 @@ const Map<String, String> stringsEl = {
   "reminderFollow": "Γενικές ρυθμίσεις",
   "reminderOff": "Σίγαση αυτής της κατάθεσης",
   "reminderPrivacy": "Μόνο σε αυτή τη συσκευή, χωρίς ονόματα τραπεζών ή ποσά.",
+  "notificationSettings": "Άνοιγμα ρυθμίσεων",
   "reminderAllow": "Επιτρέψτε ειδοποιήσεις στις ρυθμίσεις συστήματος",
   "reminderBody": "Ελέγξτε τις καταθέσεις που λήγουν στις {date}.",
   "fxType": "Ανά τύπο",
