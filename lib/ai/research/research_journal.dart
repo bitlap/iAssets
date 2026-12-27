@@ -74,6 +74,17 @@ class Journal {
   final attempts = <String, int>{};
   final reports = <ResearchReport>[];
 
+  void removeReport(ResearchReport removed) {
+    reports.remove(removed);
+    for (final report in reports) {
+      if (report.sourceReportKeys.contains(removed.key)) {
+        report._sourceReportKeys = List.unmodifiable(
+          report.sourceReportKeys.where((key) => key != removed.key),
+        );
+      }
+    }
+  }
+
   // Export only explicitly selected fields. Never send a complete report snapshot.
   List<Json> feedbackFor(ModelProfile profile) {
     final selected =

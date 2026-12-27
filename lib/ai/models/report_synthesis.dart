@@ -7,7 +7,8 @@ class ReportSynthesis {
     List<ResearchReport> reports, {
     List<Json> feedback = const [],
     List<ResearchNote> notes = const [],
-  }) : feedback = List.unmodifiable(feedback),
+  }) : sourceReportKeys = List.unmodifiable(reports.map((r) => r.key)),
+       feedback = List.unmodifiable(feedback),
        notes = List.unmodifiable(notes) {
     if (reports.isEmpty ||
         reports.map((r) => r.sourceId).toSet().length != reports.length) {
@@ -47,6 +48,8 @@ class ReportSynthesis {
       });
     }
   }
+  // Local provenance only. Never include database keys in model inputs.
+  final List<int> sourceReportKeys;
   final List<Json> feedback;
   final List<ResearchNote> notes;
   final events = <PublicEvidence>[];

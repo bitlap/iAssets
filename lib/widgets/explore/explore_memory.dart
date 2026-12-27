@@ -36,7 +36,6 @@ class _MemoryPageState extends State<_MemoryPage>
       days: range,
       limit: limit,
       filterBy: linkFilter,
-      citedIds: counts.keys.toSet(),
     );
   }
 

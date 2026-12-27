@@ -46,7 +46,7 @@ flowchart TD
 2. **单源分析**加入发布时间、App 语言和地区。查看报告时，[iOS 26 及以上](../../ios/Runner/ExploreBridge.swift)可用已安装的离线语言包翻译标题和结论，不改写归档或引文。深度研究默认关闭。开启后按下方流程补充原文。
 3. [综合分析](../../lib/ai/models/report_synthesis.dart)至少需要一份有效单源分析。即使只有一个来源也生成综合报告，命中缓存时复用。结论须引用有效证据，整份报告需覆盖参与综合的各来源。
 
-[预置提示词](../../lib/ai/core/research_agent.dart)可按智能体修改。角色提示词贯穿筛选和分析，资讯报告、综合报告和趋势回顾各用独立提示词。趋势回顾由回顾请求标识，选择全部时间时无需分期。每次生成前解析预置与自定义提示词，筛选、缓存和模型请求共用同一份文本。SQLite 报告快照只记录角色和本次报告类型的提示词原文，综合请求不会转发资讯报告的提示词快照。报告要求说明证据与不确定性，避免买卖、仓位和择时建议。
+[预置提示词](../../lib/ai/core/research_agent.dart)可按智能体修改。角色提示词贯穿筛选和分析，资讯报告、综合报告和趋势回顾各用独立提示词。趋势回顾由回顾请求标识，选择全部时间时无需分期。每次生成前解析预置与自定义提示词，筛选、缓存和模型请求共用同一份文本。`report_prompts` 保存当次角色和任务提示词原文，综合请求不会转发资讯报告的提示词快照。报告要求说明证据与不确定性，避免买卖、仓位和择时建议。
 
 ## 联网与输出约束
 
@@ -117,10 +117,29 @@ flowchart TD
 
 **关联筛选**按当前智能体的报告引文去重，跨修订版本匹配同一事件。证据时间线在 SQLite 分页前筛选，主题快讯按当前时间范围筛选。两者都不改变模型输入。
 
-**趋势回顾**在[本机检索](../../lib/ai/research/research_memory.dart)关键词，比较本期和等长上期，选择全部时间时不分期。先取本期 3 条、上期 2 条，再从最近同词报告回查最多 2 条仍匹配的事件，用其余结果补足。[回顾入口](../../lib/widgets/explore/explore_memory.dart)跳过标题筛选，直接分析公开事件。检索词、旧报告正文、笔记和评价不随回顾请求发送。
+**趋势回顾**在[本机检索](../../lib/ai/research/research_memory.dart)关键词，比较本期和等长上期，选择全部时间时不分期。先取本期 3 条、上期 2 条，再从最近同词报告的实际引文中回查最多 2 条仍匹配的最新事件，用其余结果补足。[回顾入口](../../lib/widgets/explore/explore_memory.dart)跳过标题筛选，直接分析公开事件。检索词、旧报告正文、笔记和评价不随回顾请求发送。
 
-## 存储与扩展
+## 本地存储
 
-- [SQLite](../../lib/ai/storage/research_database.dart) 位于应用支持目录 `explore/research.sqlite`。独立 isolate 执行事务，FTS5 检索归档。研究记录不参与资产同步或导出。
+[SQLite](../../lib/ai/storage/research_database.dart) 位于应用支持目录 `explore/v4/research.sqlite`，包含 18 张业务表和 1 张 FTS5 全文检索虚拟表。数据库操作在独立 isolate 中执行，研究记录不参与资产同步或导出。
+
+```mermaid
+erDiagram
+    researchers ||--o{ agent_stocks : "按选择顺序关联"
+    reports ||--o| report_prompts : "生成时的提示词"
+    reports ||--o| report_feedback : "当前评价"
+    reports ||--o{ report_evidence : "当时的资讯版本"
+    reports ||--o{ report_relations : "综合报告"
+    reports ||--o{ report_relations : "参与汇总的资讯报告"
+```
+
+- `agent_stocks` 按智能体保存股票 ID、代码、名称、别名和顺序。删除智能体时一并删除。
+- [报告存储](../../lib/ai/storage/report_store.dart)用智能体 ID 和创建时间定位报告。`reports` 保存正文和生成信息，与提示词、资讯和来源关系在同一事务写入。修改评分或评论只更新 `report_feedback`。清除长期记忆会撤销评价共享，保留评价内容。
+- `report_evidence` 保存分析时的标题、链接、发布时间、版本和引用段落序号。仅有段落引用的资讯计入关联报告。取消订阅或清除 `evidence` 后仍能查看报告中的原始引文。
+- `report_relations` 按汇总顺序记录实际使用的资讯报告。删除任一端时级联删除对应关系，另一端的报告及引文保留。复用历史综合报告前核对来源报告及笔记版本。
+
 - [模型密钥](../../lib/ai/storage/research_credential.dart)在 iOS 使用仅本机解锁时可读的钥匙串，在 Android 使用 Keystore 密钥加密。SQLite 不保存明文密钥。
+
+## 扩展
+
 - 新订阅格式实现 [FeedProtocol](../../lib/ai/feeds/protocols/feed_protocol.dart)，注册到 `FeedProtocols.standard`，补充[协议测试](../../test/explore_protocols_test.dart)。新增原厂模型在 [ModelService](../../lib/ai/models/model_catalog.dart) 中登记，新协议还需实现认证、连接测试、请求编码及响应校验。

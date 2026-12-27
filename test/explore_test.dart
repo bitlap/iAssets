@@ -172,7 +172,10 @@ void main() {
     expect(runtime.notes(saved).single.text, 'note');
     expect(saved.notes.single.toJson(), isNot(contains('branch')));
     await store.save([base]);
-    expect(await File('${dir.path}/explore/research.sqlite').exists(), isTrue);
+    expect(
+      await File('${dir.path}/explore/v4/research.sqlite').exists(),
+      isTrue,
+    );
   });
 
   test('public adapter pipeline authorizes each packet and rejects invented citations', () async {

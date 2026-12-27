@@ -57,7 +57,6 @@ class _Archive extends ResearchArchive {
     int days = 90,
     int limit = 40,
     ReportLinkFilter filterBy = ReportLinkFilter.all,
-    Set<String> citedIds = const {},
     DateTime? now,
   }) async => MemoryReview(
     entries: filterBy.matches(true) ? [row] : [],

@@ -105,10 +105,12 @@ class ResearchReport {
     this.sourceId,
     this.requestKey,
     this.prompts,
+    List<int> sourceReportKeys = const [],
     this.topic,
     this.cached = false,
     String? locale,
-  }) : noteVersions = Map.unmodifiable(noteVersions),
+  }) : _sourceReportKeys = List.unmodifiable(sourceReportKeys),
+       noteVersions = Map.unmodifiable(noteVersions),
        locale = locale ?? L10n.currentLocale.toLanguageTag();
   final String locale;
   final int feedbackCount;
@@ -146,6 +148,8 @@ class ResearchReport {
     return words.every(text.contains);
   }
 
+  List<int> _sourceReportKeys;
+  List<int> get sourceReportKeys => _sourceReportKeys;
   final ReportPrompts? prompts;
   PromptKind get promptKind => review != null
       ? PromptKind.trend
@@ -161,21 +165,26 @@ class ResearchReport {
   final String model;
   final List<PublicEvidence> events;
   final List<ResearchClaim> claims;
-  Json toJson() => {
-    'time': time.microsecondsSinceEpoch,
+  Json get metadata => {
     'review': review?.toJson(),
     'noteVersions': noteVersions,
     'feedbackCount': feedbackCount,
     if (originalCount != null) 'originalCount': originalCount,
-    'feedback': _feedback?.toJson(),
     'sourceId': sourceId,
     'requestKey': requestKey,
-    if (prompts case final saved?)
-      'prompts': {'role': saved.role, 'task': saved.task},
     'locale': locale,
     'cached': cached,
-    'topic': topic,
     'model': model,
+  };
+
+  Json toJson() => {
+    ...metadata,
+    'time': key,
+    'topic': topic,
+    'feedback': _feedback?.toJson(),
+    if (sourceReportKeys.isNotEmpty) 'sourceReportKeys': sourceReportKeys,
+    if (prompts case final saved?)
+      'prompts': {'role': saved.role, 'task': saved.task},
     'events': events.map(_encode).toList(),
     'claims': [
       for (final c in claims) {'text': c.text, 'ids': c.evidenceIds.toList()},
@@ -209,6 +218,8 @@ class ResearchReport {
           feedbackCount: j['feedbackCount'] ?? 0,
           originalCount: j['originalCount'],
           sourceId: j['sourceId'],
+          sourceReportKeys:
+              (j['sourceReportKeys'] as List?)?.cast<int>() ?? const [],
           requestKey: j['requestKey'],
           cached: j['cached'] == true,
           topic: j['topic'],

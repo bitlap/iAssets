@@ -43,12 +43,7 @@ class ResearchArchive {
       }
     }
     if (!includeReports) return journals;
-    for (final r in d.select('SELECT * FROM reports ORDER BY created DESC')) {
-      journals
-          .putIfAbsent(r['agent'], Journal.new)
-          .reports
-          .add(ResearchReport.fromJson(jsonDecode(r['snapshot'])));
-    }
+    ReportStore.load(d, journals);
     return journals;
   });
 
@@ -56,28 +51,16 @@ class ResearchArchive {
     String id,
     ResearchReport report,
     ReportFeedback? feedback,
-  ) => db.run((d) {
-    final snapshot = report.toJson()..['feedback'] = feedback?.toJson();
-    d.execute('UPDATE reports SET snapshot=? WHERE agent=? AND created=?', [
-      jsonEncode(snapshot),
-      id,
-      report.key,
-    ]);
-    if (d.updatedRows != 1) throw StateError('Report not found');
-  });
+  ) => db.run((d) => ReportStore.setFeedback(d, id, report.key, feedback));
 
   Future<void> report(String id, ResearchReport report, bool remove) =>
       db.run((d) {
-        final key = [id, report.key];
         if (remove) {
+          final key = [id, report.key];
           d.execute('DELETE FROM notes WHERE agent=? AND origin=?', key);
           d.execute('DELETE FROM reports WHERE agent=? AND created=?', key);
         } else {
-          d.execute('INSERT INTO reports VALUES(?,?,?,?)', [
-            ...key,
-            jsonEncode(report.toJson()),
-            report.topic,
-          ]);
+          ReportStore.insert(d, id, report);
         }
       });
 
@@ -236,8 +219,7 @@ class ResearchArchive {
   Future<void> clear(String id) => db.run((d) {
     // Retain saved evaluations but revoke their use in future prompts.
     d.execute(
-      "UPDATE reports SET snapshot=json_remove(snapshot, '\$.feedback.profile') "
-      "WHERE agent=? AND json_extract(snapshot, '\$.feedback.profile') IS NOT NULL",
+      'UPDATE report_feedback SET profile=NULL WHERE agent=? AND profile IS NOT NULL',
       [id],
     );
     for (final t in ['evidence', 'watches', 'checkpoints', 'model_cache']) {
@@ -251,7 +233,6 @@ class ResearchArchive {
     int days = 90,
     int limit = 40,
     ReportLinkFilter filterBy = ReportLinkFilter.all,
-    Set<String> citedIds = const {},
     DateTime? now,
   }) => db.run((d) {
     final end = now ?? DateTime.now();
@@ -312,13 +293,14 @@ class ResearchArchive {
     final where = '$base$match';
     final span = days == 0 ? '' : ' AND published>=?';
     final active = [...params, if (days != 0) boundary.millisecondsSinceEpoch];
-    // Bind the agent's cited IDs once per statement, before pagination.
-    const linked = 'event IN (SELECT value FROM json_each(?))';
-    final ids = jsonEncode(citedIds.toList());
-    final counts = d.select(
-      'SELECT count(*) n, coalesce(sum(corrected),0) c, count(*) FILTER (WHERE $linked) linked FROM evidence WHERE $where$span',
-      [ids, ...active],
-    ).single;
+    const linked =
+        "EXISTS (SELECT 1 FROM report_evidence AS re WHERE re.agent=evidence.agent AND re.event=evidence.event AND re.claim_indices <> '[]')";
+    final counts = d
+        .select(
+          'SELECT count(*) n, coalesce(sum(corrected),0) c, count(*) FILTER (WHERE $linked) linked FROM evidence WHERE $where$span',
+          active,
+        )
+        .single;
     final earlier = [
       ...params,
       start.millisecondsSinceEpoch,
@@ -342,7 +324,7 @@ class ResearchArchive {
     List<MemoryEntry> page(String clause, int size) => [
       for (final r in d.select(
         'SELECT * FROM evidence WHERE $where$span$clause ORDER BY published DESC,seq DESC LIMIT ?',
-        [...active, if (clause.isNotEmpty) ids, size],
+        [...active, size],
       ))
         _entry(r),
     ];
@@ -376,27 +358,25 @@ class ResearchArchive {
     // Anchor a follow-up in its previous public citations. Resolve each ID
     // against the latest revision. Never include saved text or private queries
     // in a model request.
-    final saved = d.select(
-      'SELECT snapshot FROM reports WHERE agent=? AND topic=? ORDER BY created DESC LIMIT 1',
-      [agent.id, query.toLowerCase()],
-    ).firstOrNull;
-    final last = saved == null
-        ? null
-        : ResearchReport.fromJson(jsonDecode(saved['snapshot']));
-    final recalled = <PublicEvidence>[];
-    if (last != null) {
-      for (final old in last.events) {
-        final row = d.select(
-          'SELECT * FROM evidence WHERE $where AND event=?',
-          [...params, old.id],
-        ).firstOrNull;
-        if (row == null) continue;
-        final e = _entry(row).event;
-        if (days != 0 && e.publishedAt.isBefore(start)) continue;
-        recalled.add(e);
-        if (recalled.length == 2) break;
-      }
-    }
+    final last =
+        d.select(
+              'SELECT created FROM reports WHERE agent=? AND topic=? ORDER BY created DESC LIMIT 1',
+              [agent.id, query.toLowerCase()],
+            ).firstOrNull?['created']
+            as int?;
+    final recalled = <PublicEvidence>[
+      if (last != null)
+        for (final r in d.select(
+          '''
+          SELECT latest.* FROM (SELECT * FROM evidence WHERE $where
+            ${days == 0 ? '' : 'AND published>=?'}) AS latest
+          JOIN report_evidence AS re ON latest.agent=re.agent AND latest.event=re.event
+          WHERE re.created=? AND re.claim_indices <> '[]' ORDER BY re.ordinal LIMIT 2
+        ''',
+          [...params, if (days != 0) start.millisecondsSinceEpoch, last],
+        ))
+          _entry(r).event,
+    ];
     final packet = <String, PublicEvidence>{};
     for (final e in [
       ...candidates.take(3).map((r) => r.event),
@@ -425,7 +405,7 @@ class ResearchArchive {
         ? null
         : d.select(
                 'SELECT count(*) n FROM evidence WHERE $where AND observed>?',
-                [...params, last.time.millisecondsSinceEpoch],
+                [...params, last ~/ 1000],
               ).single['n']
               as int;
     return MemoryReview(

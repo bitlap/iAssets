@@ -88,6 +88,10 @@ class SqliteResearchStore implements ResearchStore {
             _restore(
               jsonDecode(r['preferences']),
               db.select(
+                'SELECT id,code,name,alias FROM agent_stocks WHERE agent=? ORDER BY ordinal',
+                [r['agent']],
+              ),
+              db.select(
                 'SELECT branch,address,purpose FROM feeds WHERE agent=? ORDER BY ordinal',
                 [r['agent']],
               ),
@@ -101,9 +105,13 @@ class SqliteResearchStore implements ResearchStore {
 
   static ResearchAgent _restore(
     Json data,
+    Iterable<Map<String, dynamic>> stocks,
     Iterable<Map<String, dynamic>> feeds,
     Iterable<Map<String, dynamic>> notes,
   ) {
+    data['plan']['stocks'] = [
+      for (final stock in stocks) Map<String, dynamic>.of(stock),
+    ];
     data['plan']['subscriptions'] = [
       for (final f in feeds) Map<String, dynamic>.of(f),
     ];
@@ -153,7 +161,9 @@ class SqliteResearchStore implements ResearchStore {
     }
     for (final (i, a) in agents.indexed) {
       final data = a.toJson()..remove('notes');
-      data['plan'].remove('subscriptions');
+      data['plan']
+        ..remove('subscriptions')
+        ..remove('stocks');
       final payload = jsonEncode(data);
       db.execute(
         'INSERT INTO researchers VALUES(?,?,?) ON CONFLICT(agent) DO UPDATE SET ordinal=excluded.ordinal, preferences=excluded.preferences WHERE ordinal<>excluded.ordinal OR preferences<>excluded.preferences',
@@ -169,6 +179,17 @@ class SqliteResearchStore implements ResearchStore {
         if (!origins.contains(r['origin'])) {
           ResearchDatabase.forgetSource(db, a.id, r['origin']);
         }
+      }
+      db.execute('DELETE FROM agent_stocks WHERE agent=?', [a.id]);
+      for (final (n, stock) in a.plan.stocks.indexed) {
+        db.execute('INSERT INTO agent_stocks VALUES(?,?,?,?,?,?)', [
+          a.id,
+          n,
+          stock.id,
+          stock.code,
+          stock.name,
+          stock.alias,
+        ]);
       }
       db.execute('DELETE FROM feeds WHERE agent=?', [a.id]);
       db.execute('DELETE FROM notes WHERE agent=?', [a.id]);

@@ -270,9 +270,11 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
         synthesis: synthesis,
       );
       final versions = ResearchNote.versions(synthesis?.notes ?? const []);
+      final sourceKeys = synthesis?.sourceReportKeys ?? const <int>[];
       final previous = journal.reports
           .where(
             (r) =>
+                listEquals(r.sourceReportKeys, sourceKeys) &&
                 mapEquals(r.noteVersions, versions) &&
                 r.requestKey == request.fingerprint &&
                 r.sourceId == origin &&
@@ -376,11 +378,12 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
       if (cached != null &&
           previous != null &&
           listEquals(previous.events, packet) &&
-          jsonEncode(previous.toJson()['claims']) ==
-              jsonEncode([
-                for (final c in claims)
-                  {'text': c.text, 'ids': c.evidenceIds.toList()},
-              ])) {
+          previous.claims.length == claims.length &&
+          claims.indexed.every((entry) {
+            final old = previous.claims[entry.$1];
+            return old.text == entry.$2.text &&
+                setEquals(old.evidenceIds, entry.$2.evidenceIds);
+          })) {
         return previous;
       }
       final result = ResearchReport(
@@ -390,6 +393,7 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
         claims,
         feedbackCount: synthesis?.feedback.length ?? 0,
         noteVersions: versions,
+        sourceReportKeys: sourceKeys,
         sourceId: origin,
         originalCount: originalCount,
         requestKey: request.fingerprint,

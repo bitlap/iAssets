@@ -8,6 +8,7 @@ import 'package:workmanager/workmanager.dart';
 import 'package:sqlite3/sqlite3.dart' show Row;
 
 import '../storage/research_database.dart';
+import '../storage/report_store.dart';
 
 import '../../l10n/l10n.dart';
 import '../feeds/feed_source.dart';
@@ -112,7 +113,7 @@ class ResearchDesk extends ChangeNotifier {
     if (!transient) await archive.report(id, report, remove);
     final history = journal(id).reports;
     if (remove) {
-      history.remove(report);
+      journal(id).removeReport(report);
     } else {
       history.insert(0, report);
     }

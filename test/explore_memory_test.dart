@@ -1,5 +1,7 @@
+import 'dart:convert';
 import 'dart:io';
 
+import 'package:assets/ai/storage/research_database.dart';
 import 'package:assets/ai/storage/research_credential.dart';
 import 'package:assets/ai/feeds/feed_source.dart';
 import 'package:assets/ai/core/research_agent.dart';
@@ -43,6 +45,154 @@ void main() {
   tearDown(() async {
     await root.delete(recursive: true);
   });
+
+  test(
+    'split storage preserves ordered inputs, stocks and historic citations',
+    () async {
+      final db = ResearchDatabase(root);
+      final withStocks = ResearchAgent(
+        id: agent.id,
+        name: agent.name,
+        plan: ResearchPlan(
+          stocks: const [
+            ResearchStock('second', 'B', 'Beta', 'alt'),
+            ResearchStock('first', 'A', 'Alpha'),
+          ],
+        ),
+      );
+      await store.save([withStocks]);
+      final restored = (await store.load()).single.plan.stocks;
+      expect(restored.map((s) => s.id), ['second', 'first']);
+      expect(restored.first.alias, 'alt');
+      final sources = [
+        for (final i in [2, 1])
+          ResearchReport(
+            date.add(Duration(seconds: i)),
+            'model',
+            [item(i)],
+            [
+              (text: 'claim $i', evidenceIds: {item(i).id}),
+            ],
+            sourceId: 'feed-$i',
+          ),
+      ];
+      for (final source in sources) {
+        await desk.report(agent.id, source);
+      }
+      final inputs = ReportSynthesis(sources);
+      final combined = ResearchReport(
+        date.add(const Duration(minutes: 1)),
+        'model',
+        inputs.events,
+        [
+          (text: 'summary', evidenceIds: {item(1).id, item(2).id}),
+        ],
+        sourceReportKeys: inputs.sourceReportKeys,
+        prompts: (role: 'role', task: 'original'),
+      );
+      await desk.report(agent.id, combined);
+      final before = await _snapshot(db, agent.id, combined.key);
+      expect(
+        (jsonDecode(before) as Map).keys,
+        isNot(
+          contains(anyOf('events', 'prompts', 'feedback', 'sourceReportKeys')),
+        ),
+      );
+      expect(
+        await db.run(
+          (d) =>
+              d
+                      .select('SELECT preferences FROM researchers')
+                      .single['preferences']
+                  as String,
+        ),
+        isNot(contains('"stocks"')),
+      );
+      await desk.setFeedback(
+        agent.id,
+        combined,
+        ReportFeedback(rating: 4, comment: 'useful', updated: date),
+      );
+      expect(await _snapshot(db, agent.id, combined.key), before);
+      await desk.archive.clear(agent.id);
+      final reopened = ResearchDesk(directory: root);
+      await reopened.load();
+      final history = reopened.journal(agent.id).reports;
+      final saved = history.first;
+      expect(saved.sourceReportKeys, sources.map((s) => s.key));
+      expect(saved.prompts, combined.prompts);
+      expect(saved.feedback?.comment, 'useful');
+      expect(
+        saved.claims.single.evidenceIds,
+        combined.claims.single.evidenceIds,
+      );
+      await reopened.report(agent.id, history[1], remove: true);
+      expect(saved.sourceReportKeys, [sources.last.key]);
+      await reopened.load();
+      final latest = reopened.journal(agent.id).reports.first;
+      expect(latest.sourceReportKeys, [sources.last.key]);
+      expect(latest.events, inputs.events);
+      await store.save([]);
+      expect(
+        await db.run(
+          (d) => [
+            for (final table in [
+              'agent_stocks',
+              'reports',
+              'report_prompts',
+              'report_feedback',
+              'report_evidence',
+              'report_relations',
+            ])
+              d.select('SELECT count(*) n FROM $table').single['n'],
+            d.select('PRAGMA foreign_key_check').length,
+          ],
+        ),
+        everyElement(0),
+      );
+    },
+  );
+
+  test(
+    'a foreign source cannot link agents or leave a partial report',
+    () async {
+      final source = ResearchReport(
+        date,
+        'model',
+        [item(1)],
+        [
+          (text: 'a', evidenceIds: {item(1).id}),
+        ],
+        sourceId: feed.id,
+      );
+      await desk.report(agent.id, source);
+      final invalid = ResearchReport(
+        date.add(const Duration(minutes: 1)),
+        'model',
+        source.events,
+        source.claims,
+        sourceReportKeys: [source.key],
+        prompts: (role: 'role', task: 'task'),
+      );
+      await expectLater(desk.report('other', invalid), throwsStateError);
+      expect(
+        await ResearchDatabase(root).run(
+          (d) => [
+            for (final table in [
+              'reports',
+              'report_prompts',
+              'report_evidence',
+              'report_relations',
+            ])
+              d.select('SELECT count(*) n FROM $table WHERE agent=?', [
+                'other',
+              ]).single['n'],
+          ],
+        ),
+        everyElement(0),
+      );
+    },
+  );
 
   test(
     'evidence links only actual citations, across revisions and restart',
@@ -100,6 +250,15 @@ void main() {
       date.millisecondsSinceEpoch,
       0,
     );
+    await desk.report(
+      agent.id,
+      ResearchReport(date, 'test', events, [
+        (
+          text: 'Linked',
+          evidenceIds: {'event-0', 'event-12', 'event-52', 'event-70'},
+        ),
+      ]),
+    );
     Future<MemoryReview> load(ReportLinkFilter filter) => desk.archive.review(
       agent,
       query: 'chip',
@@ -107,7 +266,6 @@ void main() {
       now: date,
       limit: 3,
       filterBy: filter,
-      citedIds: {'event-0', 'event-12', 'event-52', 'event-70'},
     );
     final all = await load(ReportLinkFilter.all);
     final linked = await load(ReportLinkFilter.linked);
@@ -403,3 +561,12 @@ void main() {
     );
   });
 }
+
+Future<String> _snapshot(ResearchDatabase db, String id, int key) => db.run(
+  (d) =>
+      d.select('SELECT snapshot FROM reports WHERE agent=? AND created=?', [
+            id,
+            key,
+          ]).single['snapshot']
+          as String,
+);
