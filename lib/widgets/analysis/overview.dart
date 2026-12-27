@@ -483,21 +483,7 @@ class _DashboardState extends State<_Dashboard>
     );
     return card(
       [
-        if (AnalysisExploreAction.supported)
-          Row(
-            children: [
-              Expanded(child: heading),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: AnalysisExploreAction(widget.stocks),
-                ),
-              ),
-            ],
-          )
-        else
-          heading,
+        heading,
         const SizedBox(height: 4),
         if (!hide && display == null && waiting)
           progress('overview-total-loading')

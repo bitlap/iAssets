@@ -1,3 +1,4 @@
+import 'package:assets/widgets/stock/stock_header_card.dart';
 import 'package:assets/widgets/analysis/analysis_tabs.dart';
 
 import 'package:flutter/services.dart' show PlatformException;
@@ -227,6 +228,7 @@ void main() {
                 find.byKey(const ValueKey('overview-trend')),
                 findsOneWidget,
               );
+              expect(find.byKey(const ValueKey('stock-explore')), findsNothing);
               await capture('$prefix-light-overview');
               continue;
             }
@@ -264,6 +266,12 @@ void main() {
               expect(find.text(L10n.t('closedPositions')), findsOneWidget);
               expect(find.text(L10n.t('closedDetails')), findsNothing);
             }
+            final explore = find.byKey(const ValueKey('stock-explore'));
+            expect(explore.hitTestable(), findsOneWidget);
+            expect(
+              tester.getCenter(explore).dx,
+              greaterThan(tester.getCenter(find.byType(StockHeaderCard)).dx),
+            );
             await capture('$prefix-light-stocks', inlineHistory: inlineHistory);
             if (inlineHistory) debugPrint('STOCK_HISTORY_INLINE');
             if ((stockPages || review) && !inlineHistory) {

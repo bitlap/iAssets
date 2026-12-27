@@ -56,10 +56,11 @@ class _News extends StatefulWidget {
     required this.edit,
     required this.notebook,
     this.detail = false,
+    this.showHistory = true,
   });
   final VoidCallback configure, edit;
   final _ReportNotebook notebook;
-  final bool detail;
+  final bool detail, showHistory;
   final ResearchAgent agent;
   final ResearchDesk desk;
   @override
@@ -601,16 +602,17 @@ class _NewsState extends State<_News>
               ],
             ),
           ),
-          appOptionTile(
-            key: const ValueKey('report-history'),
-            leading: Icon(Icons.history, size: 20, color: AppColors.accent),
-            title: Text(
-              '${L10n.t("reportHistory")} · ${_count(reports.length)}',
-              style: TextStyles.bodyMedium,
+          if (widget.showHistory)
+            appOptionTile(
+              key: const ValueKey('report-history'),
+              leading: Icon(Icons.history, size: 20, color: AppColors.accent),
+              title: Text(
+                '${L10n.t("reportHistory")} · ${_count(reports.length)}',
+                style: TextStyles.bodyMedium,
+              ),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: generating || reports.isEmpty ? null : _history,
             ),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: generating || reports.isEmpty ? null : _history,
-          ),
         ]),
       ],
     );

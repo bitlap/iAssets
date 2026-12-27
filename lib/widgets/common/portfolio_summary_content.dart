@@ -18,6 +18,7 @@ class PortfolioSummaryContent extends StatelessWidget {
   static String get allAccountsTitle =>
       "${L10n.t('cryptoAll')} · ${StockConfig.assetTotalAssets}";
 
+  final Widget? trailing;
   final String? titleLabel;
   final String? actionLabel;
   final String amount;
@@ -32,6 +33,7 @@ class PortfolioSummaryContent extends StatelessWidget {
 
   const PortfolioSummaryContent({
     super.key,
+    this.trailing,
     this.titleLabel,
     this.actionLabel,
     required this.amount,
@@ -112,20 +114,35 @@ class PortfolioSummaryContent extends StatelessWidget {
         ),
       ],
     );
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (onHelp == null)
-          summary
-        else
-          Tooltip(
+    final balance = onHelp == null
+        ? summary
+        : Tooltip(
             message: actionLabel ?? label,
             child: AppTapSurface(
               scaleOnPress: false,
               onTap: onHelp,
               child: summary,
             ),
+          );
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (trailing == null)
+          balance
+        else
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(flex: 2, child: balance),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Align(
+                  alignment: AlignmentDirectional.topEnd,
+                  child: trailing,
+                ),
+              ),
+            ],
           ),
         const SizedBox(height: 8),
         metrics,

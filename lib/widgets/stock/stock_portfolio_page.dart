@@ -7,6 +7,7 @@ import '../../services/serde/reliable_profit_store.dart';
 import '../../services/asset_history.dart';
 import '../common/confirm_delete_dialog.dart';
 import '../common/demo_scope.dart';
+import '../explore/stock_explore_action.dart';
 import '../common/portfolio_panes.dart';
 import '../../services/serde/closed_position.dart';
 import 'closed_positions_page.dart';
@@ -152,6 +153,8 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     _filterMarket = null;
     _expandedPositionKey = null;
   });
+  void openExplore() => StockExploreAction(stocks).openExplore(context);
+
   List<StockModel> get stocks => _stocks;
   set stocks(List<StockModel> value) {
     _stocks = value;
@@ -2096,6 +2099,9 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 StockHeaderCard(
+                  trailing: StockExploreAction.supported
+                      ? StockExploreAction(stocks)
+                      : null,
                   wide: wide,
                   dataPhase: _manualRefreshing || _refreshInFlight != null
                       ? DataLoadPhase.refreshing

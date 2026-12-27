@@ -126,6 +126,7 @@ Widget _frame(
   String title,
   Widget child, {
   List<Widget>? actions,
+  double maxWidth = 720,
 }) => Scaffold(
   backgroundColor: AppColors.surfaceMuted,
   appBar: AppBar(
@@ -164,7 +165,7 @@ Widget _frame(
     top: false,
     child: Center(
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 720),
+        constraints: BoxConstraints(maxWidth: maxWidth),
         child: child,
       ),
     ),
@@ -204,8 +205,14 @@ class ExplorePage extends StatefulWidget {
   State<ExplorePage> createState() => _ExplorePageState();
 }
 
-class _ExplorePageState extends State<ExplorePage> {
-  late final desk =
+class _ExplorePageState extends State<ExplorePage>
+    with _ReportReader<ExplorePage> {
+  @override
+  ResearchAgent get agent => _agent;
+  @override
+  _ReportNotebook get notebook => _notebook;
+  @override
+  late final ResearchDesk desk =
       widget.desk ??
       (widget.store is SqliteResearchStore
           ? ResearchDesk.shared
@@ -522,6 +529,18 @@ class _ExplorePageState extends State<ExplorePage> {
             : const Center(child: CircularProgressIndicator()),
       );
     }
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final safe = MediaQuery.paddingOf(context);
+        return _workspace(
+          context,
+          constraints.maxWidth - safe.horizontal >= 820,
+        );
+      },
+    );
+  }
+
+  Widget _workspace(BuildContext context, bool split) {
     final agent = _agent;
     final setup = !desk.transient && !_ready(agent.profile);
     final overview = <Widget>[
@@ -578,6 +597,7 @@ class _ExplorePageState extends State<ExplorePage> {
       ],
       _News(
         key: ValueKey(agent.id),
+        showHistory: !split,
         agent: agent,
         desk: desk,
         notebook: _notebook,
@@ -632,28 +652,54 @@ class _ExplorePageState extends State<ExplorePage> {
     return _frame(
       context,
       L10n.t(widget.preview ? 'demoResearch' : 'exploreTitle'),
-      ListView(
-        key: ValueKey('researcher-${agent.id}'),
-        padding: _pagePadding,
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (widget.preview) ...[
-            Text(L10n.t('guideDemo'), style: TextStyles.body13Grey),
-            _gap,
-          ],
-          _sectionHeading(Icons.smart_toy_outlined, L10n.t('exploreAgents')),
-          _gap,
-          ...overview,
-          _gap,
-          if (!widget.preview)
-            privacy
-          else if (widget.canStart)
-            AppActionButton(
-              key: const ValueKey('start-explore'),
-              text: '${L10n.t("exploreTitle")} · Pro',
-              onTap: () => Navigator.pop(context, true),
+          Expanded(
+            flex: 6,
+            child: ListView(
+              primary: !split,
+              key: ValueKey('researcher-${agent.id}'),
+              padding: _pagePadding,
+              children: [
+                if (widget.preview) ...[
+                  Text(L10n.t('guideDemo'), style: TextStyles.body13Grey),
+                  _gap,
+                ],
+                _sectionHeading(
+                  Icons.smart_toy_outlined,
+                  L10n.t('exploreAgents'),
+                ),
+                _gap,
+                ...overview,
+                _gap,
+                if (!widget.preview)
+                  privacy
+                else if (widget.canStart)
+                  AppActionButton(
+                    key: const ValueKey('start-explore'),
+                    text: '${L10n.t("exploreTitle")} · Pro',
+                    onTap: () => Navigator.pop(context, true),
+                  ),
+              ],
+            ),
+          ),
+          if (split)
+            Expanded(
+              flex: 5,
+              child: _History(
+                desk,
+                journal,
+                scopeName,
+                _report,
+                notebook,
+                key: ValueKey(agent.id),
+                embedded: true,
+              ),
             ),
         ],
       ),
+      maxWidth: split ? 1240 : 720,
       actions: widget.preview
           ? null
           : [

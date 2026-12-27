@@ -298,7 +298,7 @@ void main() {
         );
         expect(pane.slivers, hasLength(1), reason: key);
         expect(pane.details, isNull);
-        expect(find.byKey(const ValueKey('analysis-explore')), findsNothing);
+        expect(find.byKey(const ValueKey('stock-explore')), findsNothing);
       }
       await tester.tap(find.byKey(const ValueKey('assetForecast')));
       await tester.pumpAndSettle();

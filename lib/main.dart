@@ -554,9 +554,9 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   }
 
   Future<void> _openExplore() async {
-    await _onTabChanged(0);
+    await _onTabChanged(1);
     await WidgetsBinding.instance.endOfFrame;
-    if (mounted && _currentIndex == 0) _analysisKey.currentState?.openExplore();
+    if (mounted && _currentIndex == 1) _stockKey.currentState?.openExplore();
   }
 
   Future<void> _consumeWidgetDestination() async {

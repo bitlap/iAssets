@@ -7,7 +7,7 @@ import 'package:assets/ai/core/research_presets.dart';
 import 'package:assets/ai/storage/research_store.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/services/privacy_service.dart';
-import 'package:assets/widgets/explore/analysis_explore_action.dart';
+import 'package:assets/widgets/explore/stock_explore_action.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/explore/explore_page.dart';
 import 'package:assets/widgets/pro/pro_page.dart';
@@ -216,10 +216,10 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           theme: AppTheme.data(Brightness.light),
-          home: const Scaffold(body: AnalysisExploreAction([])),
+          home: const Scaffold(body: StockExploreAction([])),
         ),
       );
-      await tester.tap(find.byKey(const ValueKey('analysis-explore')));
+      await tester.tap(find.byKey(const ValueKey('stock-explore')));
       await tester.pumpAndSettle();
       expect(
         tester.widget<ProPage>(find.byType(ProPage)).reason,
@@ -228,7 +228,7 @@ void main() {
       expect(find.byType(ExplorePage, skipOffstage: false), findsNothing);
       await tester.pageBack();
       await tester.pumpAndSettle();
-      expect(find.byKey(const ValueKey('analysis-explore')), findsOneWidget);
+      expect(find.byKey(const ValueKey('stock-explore')), findsOneWidget);
       expect(find.byType(ExplorePage), findsNothing);
     },
     variant: const TargetPlatformVariant({
@@ -253,7 +253,7 @@ void main() {
             child: Scaffold(
               body: Align(
                 alignment: Alignment.topRight,
-                child: AnalysisExploreAction([
+                child: StockExploreAction([
                   stock,
                   stock,
                   stock.copyWith(symbol: 'closed', shares: 0),
@@ -268,7 +268,7 @@ void main() {
           ),
         ),
       );
-      expect(find.byKey(const ValueKey('analysis-explore')), findsOneWidget);
+      expect(find.byKey(const ValueKey('stock-explore')), findsOneWidget);
       await tester.tap(find.text('AI 探索'));
       await tester.pump();
       await tester.pumpAndSettle();
@@ -281,7 +281,7 @@ void main() {
       expect(held(const ResearchStock('unknown', 'ZZZ', 'Unknown')), isFalse);
       await tester.tap(find.byIcon(Icons.arrow_back_ios_new));
       await tester.pumpAndSettle();
-      expect(find.byKey(const ValueKey('analysis-explore')), findsOneWidget);
+      expect(find.byKey(const ValueKey('stock-explore')), findsOneWidget);
       expect(find.byType(ExplorePage), findsNothing);
     },
     variant: const TargetPlatformVariant({

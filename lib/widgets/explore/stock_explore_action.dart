@@ -13,8 +13,8 @@ import '../common/demo_scope.dart';
 import '../pro/pro_page.dart';
 import 'explore_page.dart';
 
-class AnalysisExploreAction extends StatelessWidget {
-  const AnalysisExploreAction(this.stocks, {super.key});
+class StockExploreAction extends StatelessWidget {
+  const StockExploreAction(this.stocks, {super.key});
   static bool get supported =>
       defaultTargetPlatform == TargetPlatform.iOS ||
       defaultTargetPlatform == TargetPlatform.android;
@@ -23,7 +23,7 @@ class AnalysisExploreAction extends StatelessWidget {
   Widget build(BuildContext context) => !supported
       ? const SizedBox.shrink()
       : AppTapSurface(
-          key: const ValueKey('analysis-explore'),
+          key: const ValueKey('stock-explore'),
           minimumSize: const Size(44, 24),
           onTap: () => openExplore(context),
           child: Row(

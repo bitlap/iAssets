@@ -1,5 +1,3 @@
-import 'package:assets/widgets/explore/analysis_explore_action.dart';
-
 import 'dart:async';
 import 'dart:io';
 
@@ -71,7 +69,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('analysis-explore')), findsNothing);
+    expect(find.byKey(const ValueKey('stock-explore')), findsNothing);
     expect(find.text(L10n.t('assetTotalAssets')), findsNothing);
     final schedule = find
         .ancestor(
@@ -778,19 +776,8 @@ void main() {
         matching: find.text('USD'),
       );
       final title = find.text(L10n.t('assetTotalAssets'));
-      final explore = find.byKey(const ValueKey('analysis-explore'));
-      if (AnalysisExploreAction.supported) {
-        expect(
-          tester.getRect(explore).left,
-          greaterThan(tester.getRect(totalStatus).right),
-        );
-        expect(
-          tester.getCenter(explore).dy,
-          closeTo(tester.getCenter(title).dy, 1),
-        );
-      } else {
-        expect(explore, findsNothing);
-      }
+      final explore = find.byKey(const ValueKey('stock-explore'));
+      expect(explore, findsNothing);
       expect(tester.getRect(totalStatus).left - tester.getRect(title).right, 6);
       expect(currencyLabel, findsNothing);
       expect(find.text('处理中…'), findsNothing);

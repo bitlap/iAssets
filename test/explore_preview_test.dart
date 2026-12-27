@@ -13,6 +13,35 @@ import 'support/pro_fixtures.dart';
 void main() {
   setUpAll(() => initializeDateFormatting());
   setUp(() => L10n.applyLanguage('zh'));
+  testWidgets('wide screens keep history beside the active agent', (t) async {
+    await t.binding.setSurfaceSize(const Size(1024, 1100));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    await t.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.data(Brightness.light),
+        home: ExplorePage.preview(),
+      ),
+    );
+    await t.pumpAndSettle();
+    Finder key(String k) => find.byKey(ValueKey(k));
+    expect(key('report-history'), findsNothing);
+    expect(
+      t.getRect(key('history-search')).left,
+      greaterThan(t.getRect(key('latest-report')).right),
+    );
+    expect(find.text('全部 4'), findsOneWidget);
+    await t.tap(key('history-reviewed'));
+    await t.pumpAndSettle();
+    expect(find.text('全部 1'), findsOneWidget);
+    await t.tap(find.text(L10n.t('exploreCompany')));
+    await t.pumpAndSettle();
+    expect(find.text('全部 4'), findsOneWidget);
+    await t.binding.setSurfaceSize(const Size(390, 920));
+    await t.pumpAndSettle();
+    expect(key('history-search'), findsNothing);
+    expect(key('report-history'), findsOneWidget);
+  });
+
   test(
     'each demo has local sources, notes, reviewed history and fresh state',
     () async {

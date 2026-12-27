@@ -34,7 +34,16 @@ Widget _reportTypeFilter({
 );
 
 class _History extends StatefulWidget {
-  const _History(this.desk, this.journal, this.scope, this.open, this.notebook);
+  const _History(
+    this.desk,
+    this.journal,
+    this.scope,
+    this.open,
+    this.notebook, {
+    super.key,
+    this.embedded = false,
+  });
+  final bool embedded;
   final _ReportNotebook notebook;
   final ResearchDesk desk;
   final Journal journal;
@@ -55,10 +64,9 @@ class _HistoryState extends State<_History> {
   }
 
   @override
-  Widget build(BuildContext context) => _frame(
-    context,
-    L10n.t('reportHistory'),
-    ListenableBuilder(
+  Widget build(BuildContext context) {
+    final title = L10n.t('reportHistory');
+    final body = ListenableBuilder(
       listenable: widget.desk,
       builder: (_, _) {
         final current = widget.notebook.read();
@@ -133,6 +141,7 @@ class _HistoryState extends State<_History> {
               child: rows.isEmpty
                   ? _noMatches()
                   : ListView.separated(
+                      primary: !widget.embedded,
                       keyboardDismissBehavior:
                           ScrollViewKeyboardDismissBehavior.onDrag,
                       padding: _pagePadding,
@@ -195,8 +204,19 @@ class _HistoryState extends State<_History> {
           ],
         );
       },
-    ),
-  );
+    );
+    if (!widget.embedded) return _frame(context, title, body);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: _pagePadding.copyWith(bottom: 6),
+          child: _sectionHeading(Icons.history, title),
+        ),
+        Expanded(child: body),
+      ],
+    );
+  }
 }
 
 class _FeedbackPanel extends StatefulWidget {

@@ -25,6 +25,7 @@ import 'stock_style.dart';
 import '../common/summary_metric.dart';
 
 class StockHeaderCard extends StatefulWidget {
+  final Widget? trailing;
   final bool wide;
   final StockSnapshot? ledger;
   final VoidCallback? onClosedHistory;
@@ -50,6 +51,7 @@ class StockHeaderCard extends StatefulWidget {
 
   const StockHeaderCard({
     super.key,
+    this.trailing,
     this.wide = false,
     this.ledger,
     this.onClosedHistory,
@@ -94,6 +96,7 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
       gradient: StockStyle.summaryGradient,
       borderColor: StockStyle.summaryBorder,
       child: PortfolioSummaryContent(
+        trailing: widget.trailing,
         titleLabel: PortfolioSummaryContent.allStockAccountsTitle,
         dataPhase: widget.dataPhase,
         usesExchangeRates:
