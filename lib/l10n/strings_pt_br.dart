@@ -170,6 +170,7 @@ const Map<String, String> stringsPtBr = {
   "exploreFeed": "Fontes de notícias",
   "researchDescription": "Descrição",
   "researchSources": "Fontes vinculadas",
+  "otherLibrarySources": "Outras fontes salvas",
   "suggestedSources": "Fontes sugeridas",
   "issuerNews": "Comunicados da empresa",
   "gdeltHint": "Ao atualizar, palavras-chave da empresa são enviadas ao GDELT. Há um limite de solicitações.",

@@ -181,74 +181,60 @@ class _EditorState extends State<_Editor> {
     );
   }
 
-  Widget suggestions() => FutureBuilder<CompanySources>(
-    future: sourceIndex,
-    builder: (context, snapshot) {
-      if (snapshot.hasError) {
-        return Text(L10n.t('exploreFailure'), style: _ExploreText.detail);
-      }
-      final index = snapshot.data;
-      if (index == null) return const SizedBox.shrink();
-      final matches = index.suggest(stocks, widget.library);
-      matches.removeWhere((m) => discovered.contains(m.feed));
-      if (matches.isEmpty) return const SizedBox.shrink();
-      final visible = matches.take(showAllSuggestions ? matches.length : 3);
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _sectionHeading(Icons.rss_feed_rounded, L10n.t('suggestedSources')),
-          _gap,
-          for (final match in visible)
-            Semantics(
-              checked: selectedFeeds.contains(match.feed),
-              child: appOptionTile(
-                key: ValueKey('suggest-${match.feed.address}'),
-                contentPadding: EdgeInsets.zero,
-                title: Text(
-                  match.feed.purpose.isEmpty
-                      ? Uri.parse(match.feed.address).host
-                      : match.feed.purpose,
-                  style: _ExploreText.title,
-                ),
-                subtitle: _tileDetail(
-                  Text(
-                    [
-                      L10n.t(
-                        match.inLibrary
-                            ? 'sourceInLibrary'
-                            : 'sourceNotInLibrary',
-                      ),
-                      L10n.t(match.publisherLabel),
-                      match.codes.join(' / '),
-                    ].join(' · '),
-                    style: _ExploreText.detail,
-                  ),
-                ),
-                trailing: _sourceSelection(selectedFeeds.contains(match.feed)),
-                onTap: () => setState(() {
-                  if (!selectedFeeds.add(match.feed)) {
-                    selectedFeeds.remove(match.feed);
-                  }
-                }),
+  Widget suggestions(List<SourceMatch> matches) {
+    final visible = matches.take(showAllSuggestions ? matches.length : 3);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(L10n.t('suggestedSources'), style: _ExploreText.title),
+        _gap,
+        for (final match in visible)
+          Semantics(
+            checked: false,
+            child: appOptionTile(
+              key: ValueKey('suggest-${match.feed.address}'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(
+                match.feed.purpose.isEmpty
+                    ? Uri.parse(match.feed.address).host
+                    : match.feed.purpose,
+                style: _ExploreText.title,
               ),
-            ),
-          if (visible.any((m) => m.kind == MatchKind.search))
-            _explanation('gdeltHint'),
-          if (matches.length > 3)
-            TextButton(
-              key: const ValueKey('more-suggestions'),
-              onPressed: () =>
-                  setState(() => showAllSuggestions = !showAllSuggestions),
-              child: Text(
-                showAllSuggestions
-                    ? L10n.t('profitCollapse')
-                    : "${L10n.t('profitExpand')} (+${matches.length - 3})",
+              subtitle: _tileDetail(
+                Text(
+                  [
+                    L10n.t(
+                      match.inLibrary
+                          ? 'sourceInLibrary'
+                          : 'sourceNotInLibrary',
+                    ),
+                    L10n.t(match.publisherLabel),
+                    match.codes.join(' / '),
+                  ].join(' · '),
+                  style: _ExploreText.detail,
+                ),
               ),
+              trailing: _sourceSelection(false),
+              onTap: () => setState(() => selectedFeeds.add(match.feed)),
             ),
-        ],
-      );
-    },
-  );
+          ),
+        if (visible.any((m) => m.kind == MatchKind.search))
+          _explanation('gdeltHint'),
+        if (matches.length > 3)
+          TextButton(
+            key: const ValueKey('more-suggestions'),
+            onPressed: () =>
+                setState(() => showAllSuggestions = !showAllSuggestions),
+            child: Text(
+              showAllSuggestions
+                  ? L10n.t('profitCollapse')
+                  : "${L10n.t('profitExpand')} (+${matches.length - 3})",
+            ),
+          ),
+      ],
+    );
+  }
+
   late int hours = initial.hours;
   late int? minute = initial.dailyMinute;
   late bool alerts = initial.alerts, paused = initial.paused;
@@ -560,7 +546,7 @@ class _EditorState extends State<_Editor> {
     ],
   );
 
-  Future<void> addFromCatalog([ResearchBranch? branch]) async {
+  Future<void> addFromCatalog() async {
     final global = section == _Section.feed;
     final existing = global
         ? drafts.values
@@ -571,7 +557,6 @@ class _EditorState extends State<_Editor> {
         builder: (_) => _FeedPicker(
           {for (final f in existing) f.address: f},
           inLibrary: widget.library.values.map((f) => f.address).toSet(),
-          initialGroup: branch,
           linked: global ? null : selectedFeeds.map((f) => f.address).toSet(),
         ),
       ),
@@ -608,14 +593,11 @@ class _EditorState extends State<_Editor> {
     onPressed: addFromCatalog,
   );
 
-  late final directory = CatalogFeed.load();
-
-  Widget _sourceChip(FeedSpec feed, {bool preset = false}) => Tooltip(
+  Widget _sourceChip(FeedSpec feed) => Tooltip(
     message: feed.address,
     child: appChoiceChip(
       embedded: true,
       key: ValueKey(feed.address + feed.branch.name),
-      avatar: preset ? const Icon(Icons.add, size: 16) : null,
       label: Text(
         feed.purpose.isEmpty ? feed.address : feed.purpose,
         overflow: TextOverflow.ellipsis,
@@ -623,103 +605,59 @@ class _EditorState extends State<_Editor> {
       selected: selectedFeeds.contains(feed),
       onSelected: (on) => setState(() {
         if (on) {
-          if (preset) discovered.add(feed);
           selectedFeeds.add(feed);
         } else {
           selectedFeeds.remove(feed);
+          discovered.remove(feed);
         }
       }),
     ),
   );
 
-  List<Widget> _linkedSources(List<CatalogFeed> catalog) {
-    final available = {
-      ...widget.library.values,
-      ...discovered,
-      ...selectedFeeds,
-    };
-    final addresses = available.map((f) => f.address).toSet();
-    final groups = <(bool, ResearchBranch), List<FeedSpec>>{};
-    for (final feed in available) {
-      (groups[(selectedFeeds.contains(feed), feed.branch)] ??= []).add(feed);
+  List<Widget> _linkedSources(AsyncSnapshot<CompanySources> snapshot) {
+    final used = {for (final f in selectedFeeds) f.address};
+    final matches =
+        snapshot.data?.suggest(stocks, widget.library, exclude: used) ?? [];
+    used.addAll(matches.map((m) => m.feed.address));
+    final others = <ResearchBranch, List<FeedSpec>>{};
+    for (final feed in widget.library.values) {
+      if (used.add(feed.address)) (others[feed.branch] ??= []).add(feed);
     }
-    final choices = <ResearchBranch, List<FeedSpec>>{};
-    final totals = <ResearchBranch, int>{};
-    final branches = available.map((f) => f.branch).toSet();
-    for (final item in catalog) {
-      final f = item.source;
-      if (!branches.contains(f.branch)) continue;
-      totals[f.branch] = (totals[f.branch] ?? 0) + 1;
-      if (!addresses.contains(f.address)) {
-        (choices[f.branch] ??= []).add(f);
-      }
-    }
+
+    Widget chips(Iterable<FeedSpec> items) => Wrap(
+      spacing: AppLayout.sectionGap,
+      runSpacing: AppLayout.listItemGap,
+      children: items.map(_sourceChip).toList(),
+    );
+
     return [
-      Wrap(
-        alignment: WrapAlignment.spaceBetween,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          Text(L10n.t('reportsLinked'), style: _ExploreText.title),
-          _catalogEntry(),
-        ],
-      ),
-      for (final linked in [true, false]) ...[
-        if (!linked && selectedFeeds.length < available.length) ...[
+      if (selectedFeeds.isNotEmpty) ...[
+        Text(L10n.t('reportsLinked'), style: _ExploreText.title),
+        chips(selectedFeeds),
+      ],
+      if (stocks.isNotEmpty) ...[
+        if (selectedFeeds.isNotEmpty) const AppDivider(height: 1),
+        if (snapshot.hasError)
+          Text(L10n.t('exploreFailure'), style: _ExploreText.detail),
+        if (matches.isNotEmpty) suggestions(matches),
+        TextButton.icon(
+          key: const ValueKey('discover-feeds'),
+          icon: const Icon(Icons.travel_explore),
+          label: Text(L10n.t('discoverFeeds')),
+          onPressed: discover,
+        ),
+      ],
+      if (others.isNotEmpty) ...[
+        if (selectedFeeds.isNotEmpty || stocks.isNotEmpty)
           const AppDivider(height: 1),
-          Text(L10n.t('reportsUnlinked'), style: _ExploreText.title),
-        ],
+        Text(L10n.t('otherLibrarySources'), style: _ExploreText.title),
         for (final branch in ResearchBranch.values)
-          if (groups[(linked, branch)] case final items?) ...[
-            if (!linked && _compactLibrary)
-              _libraryHeading(branch, items.length),
-            if (linked ||
-                !_compactLibrary ||
-                _expandedGroups.contains(branch)) ...[
-              if (linked ||
-                  !_compactLibrary ||
-                  !groups.containsKey((true, branch)))
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        !linked && _compactLibrary
-                            ? L10n.t('sourceCatalog')
-                            : L10n.t(branch.label),
-                        style: _ExploreText.detail,
-                      ),
-                    ),
-                    if (choices.containsKey(branch) &&
-                        (linked || !groups.containsKey((true, branch))))
-                      TextButton(
-                        key: ValueKey('more-feeds-${branch.name}'),
-                        onPressed: () => addFromCatalog(branch),
-                        child: Text(
-                          '${L10n.t("activityAll")} · ${totals[branch]}',
-                        ),
-                      ),
-                  ],
-                ),
-              Wrap(
-                spacing: AppLayout.sectionGap,
-                runSpacing: AppLayout.listItemGap,
-                children: [for (final f in items) _sourceChip(f)],
-              ),
-              // Show each category's remaining presets once, after saved sources.
-              if (!linked || !groups.containsKey((false, branch)))
-                if (choices[branch] case final remaining?)
-                  SizedBox(
-                    height: 32 + MediaQuery.textScalerOf(context).scale(16),
-                    child: ListView.builder(
-                      key: PageStorageKey('available-${branch.name}'),
-                      scrollDirection: Axis.horizontal,
-                      itemCount: remaining.length,
-                      itemBuilder: (_, i) =>
-                          _sourceChip(remaining[i], preset: true),
-                    ),
-                  ),
-            ],
+          if (others[branch] case final items?) ...[
+            _libraryHeading(branch, items.length),
+            if (_expandedGroups.contains(branch)) chips(items),
           ],
       ],
+      _catalogEntry(),
     ];
   }
 
@@ -1045,14 +983,6 @@ class _EditorState extends State<_Editor> {
                 }
               },
             ),
-            if (stocks.isNotEmpty) suggestions(),
-            if (stocks.isNotEmpty)
-              TextButton.icon(
-                key: const ValueKey('discover-feeds'),
-                icon: const Icon(Icons.travel_explore),
-                label: Text(L10n.t('discoverFeeds')),
-                onPressed: discover,
-              ),
           ]),
           _formCard([
             ExpansionTile(
@@ -1065,12 +995,12 @@ class _EditorState extends State<_Editor> {
                 L10n.t('researchSources'),
               ),
               children: [
-                FutureBuilder<List<CatalogFeed>>(
-                  future: directory,
+                FutureBuilder<CompanySources>(
+                  future: stocks.isEmpty ? null : sourceIndex,
                   builder: (_, snapshot) => Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     spacing: AppLayout.sectionGap,
-                    children: _linkedSources(snapshot.data ?? const []),
+                    children: _linkedSources(snapshot),
                   ),
                 ),
               ],

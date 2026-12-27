@@ -211,17 +211,18 @@ void main() {
       await tap(find.text('智能体设置'));
       await tap(find.byKey(const ValueKey('agent-sources')));
       expect(find.text('公司行动 · 108'), findsNothing);
+      expect(find.text('股票推荐'), findsNothing);
+      expect(find.text('CMA · Apple'), findsNothing);
       expect(
         t.getTopLeft(find.text('Federal Reserve')).dy,
-        lessThan(t.getTopLeft(find.text('CMA · Apple')).dy),
+        lessThan(t.getTopLeft(find.text('其他已入库')).dy),
       );
-      final more = find.byKey(const ValueKey('more-feeds-competition'));
-      await t.ensureVisible(more);
-      await t.pumpAndSettle();
-      final merger = find.widgetWithText(ChoiceChip, 'CMA · mergers');
-      await tap(merger);
-      expect(t.widget<ChoiceChip>(merger).selected, isTrue);
-      await tap(more);
+      await tap(find.byKey(const ValueKey('library-category-competition')));
+      await tap(find.text('CMA · Apple'));
+      expect(find.text('CMA · Apple'), findsOneWidget);
+      await tap(find.byKey(const ValueKey('feed-catalog')));
+      await tap(find.byKey(const ValueKey('feed-category')));
+      await tap(_categoryOption('并购与竞争'));
       expect(
         find.descendant(
           of: find.byKey(const ValueKey('feed-category')),
@@ -229,13 +230,15 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(find.text('已关联'), findsWidgets);
       expect(find.text('CMA · open mergers'), findsOneWidget);
       expect(find.textContaining('未入库 · 并购与竞争'), findsWidgets);
       await t.enterText(find.byKey(const ValueKey('feed-search')), 'Apple');
       await t.pumpAndSettle();
       expect(find.textContaining('已入库 · 并购与竞争'), findsOneWidget);
-      await tap(find.text('CMA · Apple'));
+      expect(find.text('已关联'), findsOneWidget);
+      await t.enterText(find.byKey(const ValueKey('feed-search')), 'mergers');
+      await t.pumpAndSettle();
+      await tap(find.text('CMA · mergers'));
       await tap(find.byKey(const ValueKey('add-directory-feeds')));
       expect(
         t
@@ -256,7 +259,7 @@ void main() {
       final chip = find.widgetWithText(ChoiceChip, 'Airbus');
       expect(t.widget<ChoiceChip>(chip).selected, isTrue);
       await tap(chip);
-      expect(t.widget<ChoiceChip>(chip).selected, isFalse);
+      expect(chip, findsNothing);
       expect(
         (await store.loadLibrary(await store.load())).values
             .where((f) => f.purpose == 'Airbus'),

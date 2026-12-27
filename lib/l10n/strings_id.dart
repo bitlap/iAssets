@@ -168,6 +168,7 @@ const Map<String, String> stringsId = {
   "exploreFeed": "Sumber berita",
   "researchDescription": "Deskripsi",
   "researchSources": "Sumber berita tertaut",
+  "otherLibrarySources": "Sumber tersimpan lainnya",
   "suggestedSources": "Sumber yang disarankan",
   "issuerNews": "Pengumuman perusahaan",
   "gdeltHint": "Pembaruan mengirim kata kunci perusahaan ke GDELT. Frekuensi permintaan dibatasi.",

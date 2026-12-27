@@ -127,8 +127,9 @@ class CompanySources {
 
   List<SourceMatch> suggest(
     Iterable<ResearchStock> stocks,
-    FeedLibrary library,
-  ) {
+    FeedLibrary library, {
+    Set<String> exclude = const {},
+  }) {
     final existing = {for (final f in library.values) f.address: f};
     final merged = <String, SourceMatch>{};
     for (final stock in stocks) {
@@ -137,6 +138,7 @@ class CompanySources {
       final picks = _resolved.putIfAbsent(row, () => _resolve(row));
       for (final pick in picks) {
         final url = pick.feed.address;
+        if (exclude.contains(url)) continue;
         final item = merged.putIfAbsent(
           url,
           () => (

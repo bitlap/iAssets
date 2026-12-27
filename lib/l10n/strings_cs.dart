@@ -169,6 +169,7 @@ const Map<String, String> stringsCs = {
   "exploreFeed": "Zdroje zpráv",
   "researchDescription": "Popis",
   "researchSources": "Připojené zdroje zpráv",
+  "otherLibrarySources": "Další zdroje v knihovně",
   "suggestedSources": "Doporučené zdroje",
   "issuerNews": "Zprávy společnosti",
   "gdeltHint": "Při aktualizaci se klíčová slova firmy odešlou do GDELT. Počet požadavků je omezen.",

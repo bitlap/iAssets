@@ -168,6 +168,7 @@ const Map<String, String> stringsHi = {
   "exploreFeed": "समाचार स्रोत",
   "researchDescription": "विवरण",
   "researchSources": "जुड़े समाचार स्रोत",
+  "otherLibrarySources": "लाइब्रेरी के अन्य स्रोत",
   "suggestedSources": "सुझाए गए स्रोत",
   "issuerNews": "कंपनी की घोषणाएँ",
   "gdeltHint": "रीफ़्रेश करने पर कंपनी के कीवर्ड GDELT को भेजे जाते हैं। अनुरोध दर सीमित है।",

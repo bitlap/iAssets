@@ -167,6 +167,7 @@ const Map<String, String> stringsVi = {
   "exploreFeed": "Nguồn tin",
   "researchDescription": "Mô tả",
   "researchSources": "Nguồn tin liên kết",
+  "otherLibrarySources": "Các nguồn khác đã lưu",
   "suggestedSources": "Nguồn đề xuất",
   "issuerNews": "Thông báo của công ty",
   "gdeltHint": "Khi làm mới, từ khóa về công ty được gửi đến GDELT. Tần suất yêu cầu bị giới hạn.",

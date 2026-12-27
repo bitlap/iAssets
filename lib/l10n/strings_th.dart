@@ -166,6 +166,7 @@ const Map<String, String> stringsTh = {
   "exploreFeed": "แหล่งข่าว",
   "researchDescription": "คำอธิบาย",
   "researchSources": "แหล่งข่าวที่เชื่อมโยง",
+  "otherLibrarySources": "แหล่งข้อมูลอื่นที่บันทึกไว้",
   "suggestedSources": "แหล่งข่าวแนะนำ",
   "issuerNews": "ประกาศบริษัท",
   "gdeltHint":

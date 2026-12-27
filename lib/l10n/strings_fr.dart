@@ -171,6 +171,7 @@ const Map<String, String> stringsFr = {
   "exploreFeed": "Sources d’actualité",
   "researchDescription": "Description",
   "researchSources": "Sources associées",
+  "otherLibrarySources": "Autres sources enregistrées",
   "suggestedSources": "Sources suggérées",
   "issuerNews": "Communiqués de société",
   "gdeltHint": "L’actualisation envoie les mots-clés de l’entreprise à GDELT. La fréquence des requêtes est limitée.",

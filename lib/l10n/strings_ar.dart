@@ -168,6 +168,7 @@ const Map<String, String> stringsAr = {
   "exploreFeed": "مصادر الأخبار",
   "researchDescription": "الوصف",
   "researchSources": "مصادر الأخبار المرتبطة",
+  "otherLibrarySources": "مصادر أخرى في المكتبة",
   "suggestedSources": "مصادر مقترحة",
   "issuerNews": "أخبار الشركة",
   "gdeltHint":

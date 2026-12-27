@@ -171,6 +171,7 @@ const Map<String, String> stringsRu = {
   "exploreFeed": "Источники новостей",
   "researchDescription": "Описание",
   "researchSources": "Подключённые источники",
+  "otherLibrarySources": "Другие сохранённые источники",
   "suggestedSources": "Рекомендуемые источники",
   "issuerNews": "Сообщения компании",
   "gdeltHint": "При обновлении ключевые слова компании отправляются в GDELT. Частота запросов ограничена.",

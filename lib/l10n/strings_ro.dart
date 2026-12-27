@@ -166,6 +166,7 @@ const Map<String, String> stringsRo = {
   "exploreFeed": "Surse de știri",
   "researchDescription": "Descriere",
   "researchSources": "Surse asociate",
+  "otherLibrarySources": "Alte surse salvate",
   "suggestedSources": "Surse sugerate",
   "issuerNews": "Comunicate ale companiei",
   "gdeltHint": "Actualizarea trimite cuvinte-cheie despre companie către GDELT. Frecvența solicitărilor este limitată.",

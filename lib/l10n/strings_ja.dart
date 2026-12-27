@@ -166,6 +166,7 @@ const Map<String, String> stringsJa = {
   "exploreFeed": "ニュースソース",
   "researchDescription": "調査の説明",
   "researchSources": "連携するニュースソース",
+  "otherLibrarySources": "その他の登録済み情報源",
   "suggestedSources": "おすすめの情報源",
   "issuerNews": "企業発表",
   "gdeltHint": "更新時に企業のキーワードを GDELT に送信します。回数制限があります。",

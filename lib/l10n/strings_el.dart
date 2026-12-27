@@ -171,6 +171,7 @@ const Map<String, String> stringsEl = {
   "exploreFeed": "Πηγές ειδήσεων",
   "researchDescription": "Περιγραφή",
   "researchSources": "Συνδεδεμένες πηγές ειδήσεων",
+  "otherLibrarySources": "Άλλες πηγές στη βιβλιοθήκη",
   "suggestedSources": "Προτεινόμενες πηγές",
   "issuerNews": "Εταιρικές ανακοινώσεις",
   "gdeltHint": "Η ανανέωση στέλνει λέξεις-κλειδιά της εταιρείας στο GDELT. Ισχύει όριο αιτημάτων.",

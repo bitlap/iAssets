@@ -171,6 +171,7 @@ const Map<String, String> stringsSv = {
   "exploreFeed": "Nyhetskällor",
   "researchDescription": "Beskrivning",
   "researchSources": "Anslutna nyhetskällor",
+  "otherLibrarySources": "Andra sparade källor",
   "suggestedSources": "Föreslagna källor",
   "issuerNews": "Företagsnyheter",
   "gdeltHint": "Vid uppdatering skickas sökord för företaget till GDELT. Antalet förfrågningar är begränsat.",

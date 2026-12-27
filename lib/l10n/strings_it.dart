@@ -173,6 +173,7 @@ const Map<String, String> stringsIt = {
   "exploreFeed": "Fonti di notizie",
   "researchDescription": "Descrizione",
   "researchSources": "Fonti collegate",
+  "otherLibrarySources": "Altre fonti salvate",
   "suggestedSources": "Fonti suggerite",
   "issuerNews": "Comunicati aziendali",
   "gdeltHint": "L’aggiornamento invia le parole chiave aziendali a GDELT. La frequenza delle richieste è limitata.",

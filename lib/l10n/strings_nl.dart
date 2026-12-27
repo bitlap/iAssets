@@ -171,6 +171,7 @@ const Map<String, String> stringsNl = {
   "exploreFeed": "Nieuwsbronnen",
   "researchDescription": "Beschrijving",
   "researchSources": "Gekoppelde nieuwsbronnen",
+  "otherLibrarySources": "Andere opgeslagen bronnen",
   "suggestedSources": "Voorgestelde bronnen",
   "issuerNews": "Bedrijfsberichten",
   "gdeltHint": "Bij verversen gaan zoekwoorden over het bedrijf naar GDELT. Het aantal verzoeken is beperkt.",

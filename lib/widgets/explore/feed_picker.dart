@@ -1,14 +1,8 @@
 part of 'explore_page.dart';
 
 class _FeedPicker extends StatefulWidget {
-  const _FeedPicker(
-    this.saved, {
-    required this.inLibrary,
-    this.initialGroup,
-    this.linked,
-  });
+  const _FeedPicker(this.saved, {required this.inLibrary, this.linked});
   final Set<String> inLibrary;
-  final ResearchBranch? initialGroup;
   final Set<String>? linked;
   final Map<String, FeedSpec> saved;
   @override
@@ -19,7 +13,7 @@ class _FeedPickerState extends State<_FeedPicker> {
   final catalog = CatalogFeed.load();
   final selected = <FeedSpec>{};
   String query = '', market = '';
-  late ResearchBranch? group = widget.initialGroup;
+  ResearchBranch? group;
   (String, String)? filter;
   List<CatalogFeed> matches = const [];
   final counts = <ResearchBranch, int>{};

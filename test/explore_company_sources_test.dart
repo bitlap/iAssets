@@ -180,6 +180,19 @@ void main() {
     ]);
     expect(picks('105.AAPL').first.publisherLabel, 'sourceRegulator');
     expect(CompanySources.extend(library, [shared.feed]), library);
+    final stocks = [stock('105.AAPL'), stock('105.MSFT'), stock('106.KO')];
+    final linked = {
+      for (final m in index.suggest(stocks, {}))
+        if (m.feed.purpose.startsWith('CMA ·')) m.feed.address,
+    };
+    expect(linked, hasLength(3));
+    final remaining = index.suggest(stocks, {}, exclude: linked);
+    expect(remaining.any((m) => linked.contains(m.feed.address)), isFalse);
+    expect(remaining.take(3).expand((m) => m.codes).toSet(), {
+      'AAPL',
+      'MSFT',
+      'KO',
+    });
   });
 
   test('company search excludes restricted publishers and does not collect article bodies', () {
@@ -335,7 +348,9 @@ void main() {
       }
 
       await tap(find.text('智能体设置'));
-      expect(find.text('推荐资讯源'), findsOneWidget);
+      final sources = find.byKey(const ValueKey('agent-sources'));
+      await tap(sources);
+      expect(find.text('股票推荐'), findsOneWidget);
       await tap(find.byKey(const ValueKey('discover-feeds')));
       expect(find.text(L10n.t('discoveryHint')), findsOneWidget);
       await t.enterText(
@@ -352,7 +367,12 @@ void main() {
       final available = find.text('未入库 · 公司发布 · 7203');
       expect(available, findsOneWidget);
       await tap(name);
-      expect(available, findsOneWidget);
+      expect(available, findsNothing);
+      expect(name, findsOneWidget);
+      expect(
+        find.widgetWithText(ChoiceChip, 'Newsroom Toyota Europe'),
+        findsOneWidget,
+      );
       expect(await store.loadLibrary([a]), isEmpty);
       expect((await store.load()).single.plan.sources, isEmpty);
       await t.scrollUntilVisible(
@@ -371,9 +391,13 @@ void main() {
         agents.single.plan.sources.single,
       );
       await tap(find.text('智能体设置'));
+      await tap(sources);
       final added = find.text('已入库 · 公司发布 · 7203');
-      expect(added, findsOneWidget);
+      expect(added, findsNothing);
+      expect(name, findsOneWidget);
       await tap(name);
+      expect(name, findsOneWidget);
+      expect(find.text('其他已入库'), findsNothing);
       expect(added, findsOneWidget);
       await t.scrollUntilVisible(
         find.text('保存'),

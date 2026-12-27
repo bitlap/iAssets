@@ -568,15 +568,21 @@ void main() {
       await tester.tap(sources);
       await tester.pumpAndSettle();
       for (final title in [
-        '并购与竞争',
-        'AI 与半导体',
-        '央行政策',
-        '宏观环境',
+        '已关联',
         'Federal Reserve',
-        'DSIT · NVIDIA',
+        'U.S. BEA',
+        '其他已入库',
+        '并购与竞争 · 3',
+        'AI 与半导体 · 3',
       ]) {
         expect(find.text(title), findsOneWidget);
       }
+      expect(find.text('DSIT · NVIDIA'), findsNothing);
+      await tester.ensureVisible(find.text('AI 与半导体 · 3'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('AI 与半导体 · 3'));
+      await tester.pumpAndSettle();
+      expect(find.text('DSIT · NVIDIA'), findsOneWidget);
       expect(find.byType(Switch), findsNothing);
       expect(find.text('暂停订阅'), findsNothing);
       await tester.ensureVisible(refresh);

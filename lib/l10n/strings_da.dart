@@ -169,6 +169,7 @@ const Map<String, String> stringsDa = {
   "exploreFeed": "Nyhedskilder",
   "researchDescription": "Beskrivelse",
   "researchSources": "Tilknyttede nyhedskilder",
+  "otherLibrarySources": "Andre kilder i biblioteket",
   "suggestedSources": "Foreslåede kilder",
   "issuerNews": "Virksomhedsnyheder",
   "gdeltHint": "Ved opdatering sendes virksomhedens søgeord til GDELT. Antallet af forespørgsler er begrænset.",

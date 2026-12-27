@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "c96a18e3fab289600f3c34bcc024a17d0717e2f67f5cd3da331e9ba616d6bd01",
+    "uiSha256": "d1a72b6f0f89e14e296597a7df5c29bc43ffe4448601cede530ce024000dc1e7",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "本次修改 AI 探索内的智能体、资讯源和评价，三语手机和平板截图的八个场景不涉及这些控件。"
+    "reason": "本次修改智能体设置内的资讯源选择，三语手机和平板截图的八个场景不涉及该控件。"
   }
 }

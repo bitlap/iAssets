@@ -172,6 +172,7 @@ const Map<String, String> stringsUk = {
   "exploreFeed": "Джерела новин",
   "researchDescription": "Опис",
   "researchSources": "Пов’язані джерела новин",
+  "otherLibrarySources": "Інші збережені джерела",
   "suggestedSources": "Рекомендовані джерела",
   "issuerNews": "Повідомлення компанії",
   "gdeltHint": "Під час оновлення ключові слова компанії надсилаються до GDELT. Частота запитів обмежена.",

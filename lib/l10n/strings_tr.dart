@@ -174,6 +174,7 @@ const Map<String, String> stringsTr = {
   "exploreFeed": "Haber kaynakları",
   "researchDescription": "Açıklama",
   "researchSources": "Bağlı haber kaynakları",
+  "otherLibrarySources": "Diğer kayıtlı kaynaklar",
   "suggestedSources": "Önerilen kaynaklar",
   "issuerNews": "Şirket duyuruları",
   "gdeltHint": "Yenileme sırasında şirket anahtar sözcükleri GDELT’e gönderilir. İstek sıklığı sınırlıdır.",

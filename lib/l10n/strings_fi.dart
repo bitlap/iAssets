@@ -167,6 +167,7 @@ const Map<String, String> stringsFi = {
   "exploreFeed": "Uutislähteet",
   "researchDescription": "Kuvaus",
   "researchSources": "Liitetyt uutislähteet",
+  "otherLibrarySources": "Muut tallennetut lähteet",
   "suggestedSources": "Ehdotetut lähteet",
   "issuerNews": "Yritystiedotteet",
   "gdeltHint": "Päivitys lähettää yrityksen hakusanat GDELT-palveluun. Pyyntöjen määrää rajoitetaan.",

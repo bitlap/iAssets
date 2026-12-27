@@ -170,6 +170,7 @@ const Map<String, String> stringsHe = {
   "exploreFeed": "מקורות חדשות",
   "researchDescription": "תיאור",
   "researchSources": "מקורות חדשות מקושרים",
+  "otherLibrarySources": "מקורות נוספים בספרייה",
   "suggestedSources": "מקורות מומלצים",
   "issuerNews": "הודעות החברה",
   "gdeltHint": "ברענון נשלחות מילות חיפוש על החברה אל GDELT. קצב הבקשות מוגבל.",

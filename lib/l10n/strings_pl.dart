@@ -169,6 +169,7 @@ const Map<String, String> stringsPl = {
   "exploreFeed": "Źródła wiadomości",
   "researchDescription": "Opis",
   "researchSources": "Powiązane źródła wiadomości",
+  "otherLibrarySources": "Inne zapisane źródła",
   "suggestedSources": "Polecane źródła",
   "issuerNews": "Komunikaty spółki",
   "gdeltHint": "Odświeżenie wysyła hasła dotyczące spółki do GDELT. Liczba zapytań jest ograniczona.",

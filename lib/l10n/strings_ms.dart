@@ -170,6 +170,7 @@ const Map<String, String> stringsMs = {
   "exploreFeed": "Sumber berita",
   "researchDescription": "Penerangan",
   "researchSources": "Sumber berita terpaut",
+  "otherLibrarySources": "Sumber lain dalam pustaka",
   "suggestedSources": "Sumber disyorkan",
   "issuerNews": "Pengumuman syarikat",
   "gdeltHint": "Muat semula menghantar kata kunci syarikat ke GDELT. Kadar permintaan terhad.",
