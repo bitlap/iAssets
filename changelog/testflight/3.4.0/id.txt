@@ -1,5 +1,5 @@
-• Buka eksplorasi AI di bagian atas halaman saham dan pastikan tombol kembali membawa Anda ke halaman yang sama. Coba demo gratis di panduan.
-• Ganti agen, cari dan filter laporan terdahulu. Periksa jumlah dan tampilan dua kolom di iPad. Penyedia model dapat mengenakan biaya untuk uji koneksi dan laporan.
+• Tautkan sumber berita di Jelajah AI dan periksa filter berita serta laporan terdahulu.
+• Periksa kemampuan dan penggunaan model. Bandingkan laporan dengan dan tanpa riset mendalam. Uji koneksi dan pembuatan laporan dapat dikenai biaya.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

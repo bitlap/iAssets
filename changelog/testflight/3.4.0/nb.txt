@@ -1,5 +1,5 @@
-• Åpne KI-utforskning øverst på aksjesiden og sjekk at Tilbake tar deg dit igjen. Prøv den gratis demoen i brukerveiledningen.
-• Bytt agent, søk og filtrer i rapporthistorikken. Kontroller antall og de to kolonnene på iPad. Modellleverandøren kan ta betalt for tilkoblingstester og rapporter.
+• Koble til nyhetskilder i KI-utforskning og sjekk filtrene for nyheter og tidligere rapporter.
+• Sjekk modellens funksjoner og forbruk. Sammenlign rapporter med og uten dybdeundersøkelser. Tilkoblingstester og rapporter kan koste penger.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

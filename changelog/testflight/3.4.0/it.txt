@@ -1,5 +1,5 @@
-• Apri l’esplorazione IA in alto nella pagina Azioni e verifica che tornando indietro si riapra la stessa pagina. Prova la demo gratuita nella guida.
-• Cambia agente, cerca e filtra i rapporti precedenti. Verifica i conteggi e le due colonne su iPad. Il fornitore del modello potrebbe addebitare i test di connessione e i rapporti.
+• Collega le fonti nell’area IA e verifica i filtri delle notizie e dei rapporti precedenti.
+• Controlla le funzioni e l’utilizzo del modello. Confronta i rapporti con e senza ricerca approfondita. Il test di connessione e i rapporti possono comportare costi.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

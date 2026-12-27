@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "405c9a8fbbcc56183730067804a4300faad552a40f274b0b35cbca0e22ae51bd",
+    "uiSha256": "06d95c6f4aa84797724c353d97f468b5c46de188fe5a592c9b5a6ee4161bc02b",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "仅统一 AI 探索内部页面的排版、表单和导航，手机与平板三语八个展示场景不含这些页面，股票入口未变。"
+    "reason": "构建 133 仅调整 AI 探索译文源码换行，字符串逐项比对一致，手机和平板三语各八个展示场景均未改变。"
   }
 }

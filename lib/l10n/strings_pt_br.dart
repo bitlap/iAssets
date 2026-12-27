@@ -128,7 +128,8 @@ const Map<String, String> stringsPtBr = {
   "webArticleLimit": "Máx. de artigos por fonte",
   "webExcerptLimit": "Máx. de caracteres por trecho",
   "webResearch": "Pesquisa aprofundada",
-  "webResearchOff": "Analisa manchetes e fontes sem pesquisar na web nem ler os artigos.",
+  "webResearchOff":
+      "Analisa manchetes e fontes sem pesquisar na web nem ler os artigos.",
   "webReadHint": "O modelo lê apenas os links dos artigos selecionados.",
   "webToolsHint": "O modelo pode pesquisar títulos e links públicos.",
   "webArticleHint": "O iAssets pode enviar trechos de artigos públicos ao modelo. Pode haver cobranças extras.",
@@ -137,10 +138,12 @@ const Map<String, String> stringsPtBr = {
   "exploreModel": "Modelos de IA",
   "shareReportNotes": "Enviar notas ao modelo para o relatório consolidado",
   "newsRefreshHint": "A atualização das notícias não usa IA. As informações podem chegar com atraso ou estar incompletas.",
-  "combinedFee": "A IA reúne os relatórios de cada fonte. Pode haver várias cobranças.",
+  "combinedFee":
+      "A IA reúne os relatórios de cada fonte. Pode haver várias cobranças.",
   "sourceReportFee": "A IA seleciona notícias para o relatório pela fonte e pelo título. Pode haver várias cobranças.",
   "combinedReport": "Relatório consolidado",
-  "reviewFee": "A IA analisa as notícias do período escolhido. Pode haver cobrança.",
+  "reviewFee":
+      "A IA analisa as notícias do período escolhido. Pode haver cobrança.",
   "getReport": "Obter relatório",
   "exploreFeed": "Fontes de notícias",
   "researchDescription": "Descrição",

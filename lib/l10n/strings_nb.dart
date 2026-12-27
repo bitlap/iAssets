@@ -140,7 +140,8 @@ const Map<String, String> stringsNb = {
   "combinedFee": "KI sammenfatter rapportene fra de ulike kildene. Det kan påløpe flere gebyrer.",
   "sourceReportFee": "KI velger nyheter til rapporten ut fra kilde og overskrift. Flere gebyrer kan påløpe.",
   "combinedReport": "Samlet rapport",
-  "reviewFee": "KI går gjennom nyhetene fra valgt periode. Det kan påløpe gebyrer.",
+  "reviewFee":
+      "KI går gjennom nyhetene fra valgt periode. Det kan påløpe gebyrer.",
   "getReport": "Hent rapport",
   "exploreFeed": "Nyhetskilder",
   "researchDescription": "Beskrivelse",

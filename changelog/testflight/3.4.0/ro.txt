@@ -1,5 +1,5 @@
-• Deschide explorarea AI din partea de sus a paginii de acțiuni și verifică dacă revii la aceeași pagină. Încearcă demonstrația gratuită din ghid.
-• Schimbă agentul, caută și filtrează rapoartele anterioare. Verifică numărul lor și cele două coloane pe iPad. Furnizorul modelului poate taxa testele de conexiune și rapoartele.
+• Asociază surse în secțiunea AI și verifică filtrele pentru știri și rapoarte anterioare.
+• Verifică funcțiile și utilizarea modelului. Compară rapoartele cu și fără cercetare aprofundată. Testarea conexiunii și generarea rapoartelor pot implica costuri.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

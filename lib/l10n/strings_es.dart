@@ -130,7 +130,8 @@ const Map<String, String> stringsEs = {
   "webExcerptLimit": "Máx. de caracteres por extracto",
   "webResearch": "Investigación en profundidad",
   "webResearchOff": "Se analizan titulares y fuentes sin buscar en la web ni leer los artículos.",
-  "webReadHint": "El modelo solo lee los enlaces de los artículos seleccionados.",
+  "webReadHint":
+      "El modelo solo lee los enlaces de los artículos seleccionados.",
   "webToolsHint": "El modelo puede buscar titulares y enlaces públicos.",
   "webArticleHint": "iAssets puede enviar extractos de artículos públicos al modelo. Puede haber cargos adicionales.",
   "modelSharing": "Al elegir y guardar un modelo, autorizas enviarle nombres y símbolos de acciones vinculadas, titulares públicos, fuentes, fechas e instrucciones al solicitar un informe.",
@@ -138,10 +139,12 @@ const Map<String, String> stringsEs = {
   "exploreModel": "Modelos de IA",
   "shareReportNotes": "Enviar notas al modelo para el informe conjunto",
   "newsRefreshHint": "Actualizar las noticias no requiere IA. Pueden llegar tarde o estar incompletas.",
-  "combinedFee": "La IA combina los informes de cada fuente. Puede haber varios cargos.",
+  "combinedFee":
+      "La IA combina los informes de cada fuente. Puede haber varios cargos.",
   "sourceReportFee": "La IA selecciona noticias por fuente y titular al generar el informe. Puede haber varios cargos.",
   "combinedReport": "Informe conjunto",
-  "reviewFee": "La IA analiza las noticias del período elegido. Puede haber cargos.",
+  "reviewFee":
+      "La IA analiza las noticias del período elegido. Puede haber cargos.",
   "getReport": "Obtener informe",
   "exploreFeed": "Fuentes de noticias",
   "researchDescription": "Descripción",

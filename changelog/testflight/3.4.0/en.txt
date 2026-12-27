@@ -1,5 +1,5 @@
-• Open AI Explore from the top of Stocks and check that Back returns to Stocks. Try the free demo in the user guide.
-• Switch agents, search and filter report history, and check the counts and iPad split view. Model providers may charge for connection tests and reports.
+• Link news sources in AI Explore and check the filters for news and past reports.
+• Check model capabilities and usage. Compare reports with deep research on and off. Connection tests and reports may incur charges.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

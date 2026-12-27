@@ -131,7 +131,8 @@ const Map<String, String> stringsIt = {
   "webArticleLimit": "Articoli max per fonte",
   "webExcerptLimit": "Caratteri max per estratto",
   "webResearch": "Ricerca approfondita",
-  "webResearchOff": "Analisi di titoli e fonti senza ricerche web né lettura degli articoli.",
+  "webResearchOff":
+      "Analisi di titoli e fonti senza ricerche web né lettura degli articoli.",
   "webReadHint": "Il modello legge solo i link degli articoli selezionati.",
   "webToolsHint": "Il modello può cercare titoli e link pubblici.",
   "webArticleHint": "iAssets può inviare estratti di articoli pubblici al modello. Sono possibili costi aggiuntivi.",
@@ -143,7 +144,8 @@ const Map<String, String> stringsIt = {
   "combinedFee": "L’IA sintetizza i report delle varie fonti. Sono possibili più addebiti.",
   "sourceReportFee": "L’IA seleziona le notizie per il rapporto in base a fonte e titolo. Sono possibili più addebiti.",
   "combinedReport": "Rapporto di sintesi",
-  "reviewFee": "L’IA analizza le notizie del periodo scelto. Potrebbero esserci costi.",
+  "reviewFee":
+      "L’IA analizza le notizie del periodo scelto. Potrebbero esserci costi.",
   "getReport": "Ottieni rapporto",
   "exploreFeed": "Fonti di notizie",
   "researchDescription": "Descrizione",

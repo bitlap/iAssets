@@ -143,7 +143,8 @@ const Map<String, String> stringsSv = {
   "combinedFee": "AI sammanställer rapporterna från de olika källorna. Flera avgifter kan tillkomma.",
   "sourceReportFee": "AI väljer nyheter till rapporten utifrån källa och rubrik. Flera avgifter kan tillkomma.",
   "combinedReport": "Samlad rapport",
-  "reviewFee": "AI går igenom nyheterna för den valda perioden. Avgifter kan tillkomma.",
+  "reviewFee":
+      "AI går igenom nyheterna för den valda perioden. Avgifter kan tillkomma.",
   "getReport": "Hämta rapport",
   "exploreFeed": "Nyhetskällor",
   "researchDescription": "Beskrivning",

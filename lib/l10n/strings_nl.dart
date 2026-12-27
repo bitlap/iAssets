@@ -131,7 +131,8 @@ const Map<String, String> stringsNl = {
   "webExcerptLimit": "Max. tekens per fragment",
   "webResearch": "Diepgaand onderzoek",
   "webResearchOff": "Analyse van koppen en bronnen zonder op internet te zoeken of artikelen te lezen.",
-  "webReadHint": "Het model leest alleen de links naar de geselecteerde artikelen.",
+  "webReadHint":
+      "Het model leest alleen de links naar de geselecteerde artikelen.",
   "webToolsHint": "Het model kan openbare koppen en links zoeken.",
   "webArticleHint": "iAssets kan fragmenten van openbare artikelen naar het model sturen. Extra kosten zijn mogelijk.",
   "modelSharing": "Door een model te kiezen en op te slaan geef je toestemming om bij een rapportaanvraag aandelennamen, symbolen, openbare koppen, bronnen, datums en instructies naar het model te sturen.",

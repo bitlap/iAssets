@@ -129,7 +129,8 @@ const Map<String, String> stringsMs = {
   "webArticleLimit": "Maks. artikel setiap sumber",
   "webExcerptLimit": "Maks. aksara setiap petikan",
   "webResearch": "Kajian mendalam",
-  "webResearchOff": "Menganalisis tajuk dan sumber tanpa carian web atau membaca artikel.",
+  "webResearchOff":
+      "Menganalisis tajuk dan sumber tanpa carian web atau membaca artikel.",
   "webReadHint": "Model hanya membaca pautan artikel yang dipilih.",
   "webToolsHint": "Model boleh mencari tajuk dan pautan awam.",
   "webArticleHint": "iAssets boleh menghantar petikan artikel awam kepada model. Caj tambahan mungkin dikenakan.",
@@ -137,11 +138,13 @@ const Map<String, String> stringsMs = {
   "addNewsSource": "Tambah sumber berita",
   "exploreModel": "Model AI",
   "shareReportNotes": "Hantar nota kepada model untuk laporan gabungan",
-  "newsRefreshHint": "Berita dikemas kini tanpa AI. Berita mungkin lewat atau tidak lengkap.",
+  "newsRefreshHint":
+      "Berita dikemas kini tanpa AI. Berita mungkin lewat atau tidak lengkap.",
   "combinedFee": "AI merumuskan laporan daripada setiap sumber. Caj mungkin dikenakan beberapa kali.",
   "sourceReportFee": "AI memilih berita untuk laporan berdasarkan sumber dan tajuk. Caj mungkin dikenakan beberapa kali.",
   "combinedReport": "Laporan gabungan",
-  "reviewFee": "AI menyemak berita bagi tempoh yang dipilih. Caj mungkin dikenakan.",
+  "reviewFee":
+      "AI menyemak berita bagi tempoh yang dipilih. Caj mungkin dikenakan.",
   "getReport": "Dapatkan laporan",
   "exploreFeed": "Sumber berita",
   "researchDescription": "Penerangan",

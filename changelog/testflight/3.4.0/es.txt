@@ -1,5 +1,5 @@
-• Abre la exploración con IA desde la parte superior de Acciones y comprueba que vuelves a esa página. Prueba la demo gratuita de la guía.
-• Cambia de agente, busca y filtra informes anteriores. Revisa los recuentos y las dos columnas en el iPad. El proveedor del modelo puede cobrar por las pruebas de conexión y los informes.
+• Vincula fuentes en la exploración con IA y comprueba los filtros de noticias e informes anteriores.
+• Revisa las funciones y el uso del modelo. Compara informes con y sin investigación en profundidad. Probar la conexión y generar informes puede tener un coste.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no pueden importar copias con datos de cuentas en formato 4. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

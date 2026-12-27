@@ -1,5 +1,5 @@
-• Abra a exploração com IA no topo da página de ações e confira se você volta à mesma página. Experimente a demonstração gratuita no guia.
-• Troque de agente, pesquise e filtre relatórios anteriores. Confira as contagens e as duas colunas no iPad. O provedor do modelo pode cobrar pelos testes de conexão e relatórios.
+• Vincule fontes na área de IA e confira os filtros de notícias e relatórios anteriores.
+• Confira os recursos e o uso do modelo. Compare relatórios com e sem pesquisa aprofundada. O teste de conexão e a geração de relatórios podem ter custos.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

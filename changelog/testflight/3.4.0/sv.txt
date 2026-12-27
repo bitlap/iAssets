@@ -1,5 +1,5 @@
-• Öppna AI-utforskning högst upp på aktiesidan och kontrollera att du kommer tillbaka till samma sida. Prova den kostnadsfria demon i guiden.
-• Byt agent, sök och filtrera i rapporthistoriken. Kontrollera antalet rapporter och de två kolumnerna på iPad. Modellleverantören kan ta betalt för anslutningstester och rapporter.
+• Koppla nyhetskällor i AI-utforskningen och kontrollera filtren för nyheter och tidigare rapporter.
+• Kontrollera modellens funktioner och förbrukning. Jämför rapporter med och utan fördjupad research. Anslutningstester och rapporter kan kosta pengar.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

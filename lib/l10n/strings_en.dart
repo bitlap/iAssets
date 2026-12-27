@@ -134,9 +134,12 @@ const Map<String, String> stringsEn = {
   "addNewsSource": "Add a news source",
   "exploreModel": "AI models",
   "shareReportNotes": "Send notes to the model for combined reports",
-  "newsRefreshHint": "Refreshing news doesn’t use AI. Updates may be delayed or incomplete.",
-  "combinedFee": "AI combines reports from each source. Multiple charges may apply.",
-  "sourceReportFee": "AI filters by source and headline. Multiple charges may apply.",
+  "newsRefreshHint":
+      "Refreshing news doesn’t use AI. Updates may be delayed or incomplete.",
+  "combinedFee":
+      "AI combines reports from each source. Multiple charges may apply.",
+  "sourceReportFee":
+      "AI filters by source and headline. Multiple charges may apply.",
   "combinedReport": "Combined research report",
   "reviewFee": "AI reviews news from the selected period. Fees may apply.",
   "getReport": "Get report",

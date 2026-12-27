@@ -129,7 +129,8 @@ const Map<String, String> stringsCs = {
   "webArticleLimit": "Max. článků na zdroj",
   "webExcerptLimit": "Max. znaků v úryvku",
   "webResearch": "Hloubkový průzkum",
-  "webResearchOff": "Analýza titulků a zdrojů bez vyhledávání na webu a čtení článků.",
+  "webResearchOff":
+      "Analýza titulků a zdrojů bez vyhledávání na webu a čtení článků.",
   "webReadHint": "Model čte pouze odkazy na vybrané články.",
   "webToolsHint": "Model může hledat veřejné titulky a odkazy.",
   "webArticleHint": "iAssets může modelu posílat úryvky veřejných článků. Mohou být účtovány další poplatky.",
@@ -141,7 +142,8 @@ const Map<String, String> stringsCs = {
   "combinedFee": "AI shrne zprávy z jednotlivých zdrojů. Poplatek může být účtován vícekrát.",
   "sourceReportFee": "Při tvorbě zprávy AI vybírá články podle zdroje a titulku. Může vzniknout více poplatků.",
   "combinedReport": "Souhrnná zpráva",
-  "reviewFee": "AI projde zprávy z vybraného období. Služba může být zpoplatněna.",
+  "reviewFee":
+      "AI projde zprávy z vybraného období. Služba může být zpoplatněna.",
   "getReport": "Získat zprávu",
   "exploreFeed": "Zdroje zpráv",
   "researchDescription": "Popis",

@@ -1,5 +1,5 @@
-• Otwórz analizę AI u góry strony akcji i sprawdź, czy wracasz na tę samą stronę. Wypróbuj bezpłatną wersję demonstracyjną w przewodniku.
-• Zmień agenta, wyszukaj i filtruj wcześniejsze raporty. Sprawdź liczby i dwie kolumny na iPadzie. Dostawca modelu może pobierać opłaty za testy połączenia i raporty.
+• Połącz źródła w sekcji AI i sprawdź filtry wiadomości oraz wcześniejszych raportów.
+• Sprawdź możliwości i wykorzystanie modelu. Porównaj raporty z włączonym i wyłączonym badaniem pogłębionym. Test połączenia i generowanie raportów mogą być płatne.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

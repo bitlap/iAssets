@@ -135,8 +135,10 @@ const Map<String, String> stringsVi = {
   "addNewsSource": "Thêm nguồn tin",
   "exploreModel": "Mô hình AI",
   "shareReportNotes": "Gửi ghi chú cho mô hình để lập báo cáo tổng hợp",
-  "newsRefreshHint": "Làm mới tin không dùng AI. Tin có thể đến chậm hoặc không đầy đủ.",
-  "combinedFee": "AI tổng hợp báo cáo từ từng nguồn. Bạn có thể bị tính phí nhiều lần.",
+  "newsRefreshHint":
+      "Làm mới tin không dùng AI. Tin có thể đến chậm hoặc không đầy đủ.",
+  "combinedFee":
+      "AI tổng hợp báo cáo từ từng nguồn. Bạn có thể bị tính phí nhiều lần.",
   "sourceReportFee": "AI chọn tin cho báo cáo theo nguồn và tiêu đề. Có thể tính phí nhiều lần.",
   "combinedReport": "Báo cáo tổng hợp",
   "reviewFee": "AI phân tích tin tức trong khoảng thời gian đã chọn. Có thể phát sinh phí.",

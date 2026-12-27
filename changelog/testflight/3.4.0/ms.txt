@@ -1,5 +1,5 @@
-• Buka penerokaan AI di bahagian atas halaman saham dan pastikan anda kembali ke halaman yang sama. Cuba demo percuma dalam panduan.
-• Tukar ejen, cari dan tapis laporan terdahulu. Semak bilangan dan paparan dua lajur pada iPad. Penyedia model mungkin mengenakan bayaran untuk ujian sambungan dan laporan.
+• Pautkan sumber berita dalam Teroka AI dan semak penapis berita serta laporan terdahulu.
+• Semak keupayaan dan penggunaan model. Bandingkan laporan dengan dan tanpa penyelidikan mendalam. Ujian sambungan dan penjanaan laporan mungkin dikenakan caj.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

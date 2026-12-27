@@ -136,11 +136,13 @@ const Map<String, String> stringsDa = {
   "addNewsSource": "Tilføj nyhedskilde",
   "exploreModel": "AI-modeller",
   "shareReportNotes": "Send noter til modellen til den samlede rapport",
-  "newsRefreshHint": "Nyheder opdateres uden AI. De kan være forsinkede eller ufuldstændige.",
+  "newsRefreshHint":
+      "Nyheder opdateres uden AI. De kan være forsinkede eller ufuldstændige.",
   "combinedFee": "AI sammenfatter rapporterne fra de enkelte kilder. Der kan blive opkrævet flere gebyrer.",
   "sourceReportFee": "AI vælger nyheder til rapporten ud fra kilde og overskrift. Flere gebyrer kan forekomme.",
   "combinedReport": "Samlet rapport",
-  "reviewFee": "AI gennemgår nyheder fra den valgte periode. Der kan være gebyrer.",
+  "reviewFee":
+      "AI gennemgår nyheder fra den valgte periode. Der kan være gebyrer.",
   "getReport": "Hent rapport",
   "exploreFeed": "Nyhedskilder",
   "researchDescription": "Beskrivelse",

@@ -141,7 +141,8 @@ const Map<String, String> stringsId = {
   "combinedFee": "AI merangkum laporan dari tiap sumber. Biaya dapat dikenakan beberapa kali.",
   "sourceReportFee": "AI memilih berita untuk laporan berdasarkan sumber dan judul. Biaya dapat dikenakan beberapa kali.",
   "combinedReport": "Laporan gabungan",
-  "reviewFee": "AI meninjau berita dari periode yang dipilih. Biaya mungkin berlaku.",
+  "reviewFee":
+      "AI meninjau berita dari periode yang dipilih. Biaya mungkin berlaku.",
   "getReport": "Dapatkan laporan",
   "exploreFeed": "Sumber berita",
   "researchDescription": "Deskripsi",

@@ -1,5 +1,5 @@
-• Otevřete průzkum s AI nahoře na stránce akcií a ověřte návrat na stejnou stránku. V příručce je bezplatná ukázka.
-• Přepněte agenta, vyhledejte a filtrujte starší zprávy. Zkontrolujte počty a dva sloupce na iPadu. Poskytovatel modelu může účtovat testy připojení i zprávy.
+• V průzkumu s AI propojte zdroje a ověřte filtry zpráv a starších přehledů.
+• Zkontrolujte možnosti a využití modelu. Porovnejte přehledy se zapnutým a vypnutým hloubkovým průzkumem. Test připojení a tvorba přehledů mohou být zpoplatněny.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

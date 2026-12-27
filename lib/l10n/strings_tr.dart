@@ -144,7 +144,8 @@ const Map<String, String> stringsTr = {
   "combinedFee": "Yapay zekâ her kaynağın raporunu birleştirir. Birden fazla ücret alınabilir.",
   "sourceReportFee": "Yapay zekâ rapor için haberleri kaynak ve başlığa göre seçer. Birden fazla ücret alınabilir.",
   "combinedReport": "Birleşik rapor",
-  "reviewFee": "Yapay zekâ seçilen dönemin haberlerini inceler. Ücret alınabilir.",
+  "reviewFee":
+      "Yapay zekâ seçilen dönemin haberlerini inceler. Ücret alınabilir.",
   "getReport": "Rapor al",
   "exploreFeed": "Haber kaynakları",
   "researchDescription": "Açıklama",
