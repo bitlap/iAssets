@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "d41c642efa719cb94d794503a1e3a127c9df02abaece1dd83a03658c2bdadbc9",
+    "uiSha256": "213ebb14ea627916d674c21f6b65c2813a5746ad96eb19dc85ba2d23248fe23b",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "已核对手机和平板三语八个展示场景。智能体联网选项与原文计数仅显示在 AI 探索内部，既有展示图无需更换。"
+    "reason": "复核手机和平板三语展示图，智能体设置的深度研究开关不在八个展示场景内。"
   }
 }

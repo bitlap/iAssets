@@ -685,10 +685,13 @@ class _EditorState extends State<_Editor> {
                   title: _sectionHeading(Icons.language, L10n.t('webResearch')),
                   subtitle: _tileDetail(
                     Text(
-                      [
-                        if (selectedModel.nativeSearch) L10n.t('webToolsHint'),
-                        L10n.t('webArticleHint'),
-                      ].join(' '),
+                      !webResearch
+                          ? L10n.t('webResearchOff')
+                          : [
+                              if (selectedModel.nativeSearch)
+                                L10n.t('webToolsHint'),
+                              L10n.t('webArticleHint'),
+                            ].join(' '),
                       style: TextStyles.body13Grey.copyWith(height: 1.4),
                     ),
                   ),
