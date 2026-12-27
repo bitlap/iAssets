@@ -121,34 +121,40 @@ String _modelName(ResearchReport report) =>
     [report.model, if (report.cached) L10n.t('exchangeRateCached')].join(' · ');
 
 mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
-  bool generating = false;
+  Stopwatch? _clock;
+  bool get generating => _clock != null;
   bool cancelled = false;
-  String? progress;
-  Widget _progress() => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      const LinearProgressIndicator(),
-      Row(
-        children: [
-          Expanded(
-            child: Semantics(
-              liveRegion: true,
-              child: Text(
-                [L10n.t('aiGenerating'), ?progress].join(' · '),
-                style: _ExploreText.detail,
-              ),
-            ),
-          ),
-          TextButton(
-            onPressed: cancelled
-                ? null
-                : () => setState(() => cancelled = true),
-            child: Text(L10n.t('btnCancel')),
-          ),
-        ],
-      ),
-    ],
-  );
+  String _stage = '', _detail = '';
+
+  void _begin(Stopwatch clock, String stage) => setState(() {
+    _clock = clock..start();
+    cancelled = false;
+    _stage = stage;
+    _detail = '';
+  });
+
+  void _finish() {
+    _clock?.stop();
+    if (mounted) setState(() => _clock = null);
+  }
+
+  void _showStage(String stage, String detail) {
+    if (!mounted || cancelled || !generating) return;
+    setState(() {
+      _stage = stage;
+      _detail = detail;
+    });
+  }
+
+  Widget _progress() {
+    final clock = _clock!;
+    return ReportProgress(
+      stage: L10n.t(cancelled ? 'btnProcessing' : _stage),
+      detail: _detail,
+      elapsed: () => clock.elapsed,
+      onCancel: cancelled ? null : () => setState(() => cancelled = true),
+    );
+  }
 
   Future<void> _generate(
     List<PublicEvidence> events, {
@@ -157,6 +163,7 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
     DateTime? boundary,
     Map<String, List<PublicEvidence>>? sources,
     bool combine = false,
+    Stopwatch? started,
     List<ResearchNote> notes = const [],
     List<Json> feedback = const [],
   }) async {
@@ -215,6 +222,10 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
       return active();
     }
 
+    final clock = started ?? Stopwatch();
+    var source = '';
+    var sourceStart = Duration.zero;
+    String stories(String n) => '${L10n.t("reportNews")} $n';
     final headlineLimit =
         snapshot.webResearch &&
             !desk.transient &&
@@ -251,6 +262,20 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
       ReportSynthesis? synthesis,
     }) async {
       if (!await valid(packet)) return null;
+      final writing = synthesis != null
+          ? 'reportCombining'
+          : review != null
+          ? 'reportTrending'
+          : 'reportWriting';
+      String description([int? originals]) => [
+        if (source.isNotEmpty) source,
+        if (synthesis != null)
+          '${L10n.t("exploreFeed")} ${_count(synthesis.inputs.length)}',
+        stories(_count(packet.length)),
+        if (originals != null)
+          '${L10n.t("originalsRead")} ${_count(originals)}',
+      ].join(' · ');
+      _showStage(writing, description());
       final online =
           snapshot.webResearch &&
           origin != null &&
@@ -304,8 +329,7 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
         if (!await prepare(packet)) return null;
         var articles = <int, ArticleContext>{};
         Future<void> enrich() async {
-          final status = progress;
-          if (active()) setState(() => progress = L10n.t('webResearch'));
+          _showStage('reportReading', description());
           articles = await WebResearch().gather(
             config,
             packet,
@@ -330,7 +354,7 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
           originalCount = articles.values
               .where((e) => e.kind != ArticleKind.citation)
               .length;
-          setState(() => progress = status);
+          _showStage(writing, description(originalCount));
         }
 
         Future<List<ResearchClaim>> send() async {
@@ -386,6 +410,7 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
           })) {
         return previous;
       }
+      _showStage('reportSaving', description(originalCount));
       final result = ResearchReport(
         DateTime.now(),
         title,
@@ -396,6 +421,8 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
         sourceReportKeys: sourceKeys,
         sourceId: origin,
         originalCount: originalCount,
+        generationTime:
+            clock.elapsed - (origin == null ? Duration.zero : sourceStart),
         requestKey: request.fingerprint,
         prompts: request.promptSnapshot,
         locale: language,
@@ -407,11 +434,7 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
       return result;
     }
 
-    setState(() {
-      generating = true;
-      cancelled = false;
-      progress = null;
-    });
+    _begin(clock, 'aiGenerating');
     try {
       ResearchReport? result;
       if (sources == null) {
@@ -420,9 +443,20 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
         );
       } else {
         final reports = <ResearchReport>[];
+        final labels = {
+          for (final f in snapshot.plan.sources)
+            FeedSource(f.address, f.branch).id: f.purpose.trim().isEmpty
+                ? Uri.parse(f.address).host
+                : f.purpose.trim(),
+        };
         for (final (i, entry) in sources.entries.indexed) {
           if (!active()) return;
-          setState(() => progress = '${i + 1} / ${sources.length}');
+          sourceStart = combine ? clock.elapsed : Duration.zero;
+          source = [
+            if (sources.length > 1)
+              '${L10n.t("reportProcessed")} ${_count(i)}/${_count(sources.length)}',
+            labels[entry.key] ?? entry.value.first.source.host,
+          ].join(' · ');
           if (!await valid(entry.value)) return;
           final List<PublicEvidence> selected;
           try {
@@ -430,6 +464,12 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
               entry.value,
               screen,
               limit: headlineLimit,
+              onBatch: (first, last, total) {
+                final range = total == 1
+                    ? _count(total)
+                    : '${_count(first)}–${_count(last)}/${_count(total)}';
+                _showStage('reportScreening', '$source · ${stories(range)}');
+              },
             );
           } on FormatException {
             throw const ResearchFailure('aiSelectionInvalid');
@@ -451,7 +491,7 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
         } else {
           if (!await valid(reports.expand((r) => r.events).toList())) return;
           if (!active()) return;
-          setState(() => progress = L10n.t('combinedReport'));
+          source = '';
           final synthesis = ReportSynthesis(
             reports,
             notes: notes,
@@ -460,12 +500,23 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
           result = await analyze(synthesis.events, synthesis: synthesis);
         }
       }
-      if (result != null && active()) await _report(result);
+      if (result != null && active()) {
+        _finish();
+        await _report(result);
+      }
     } catch (error) {
       if (!mounted || !active()) return;
-      CenterToast.warning(context, _problem(error, model: true));
+      CenterToast.warning(
+        context,
+        [
+          L10n.t(_stage),
+          reportDuration(clock.elapsed),
+          _problem(error, model: true),
+          if (source.isNotEmpty) source,
+        ].join(' · '),
+      );
     } finally {
-      if (mounted) setState(() => generating = false);
+      if (identical(_clock, clock)) _finish();
     }
   }
 }
@@ -542,19 +593,24 @@ class _NewsState extends State<_News>
       }
       return;
     }
+    final started = Stopwatch()..start();
     var items = visible;
     if (items.isEmpty &&
         !widget.detail &&
         !agent.plan.paused &&
         !desk.transient) {
       final current = agent;
+      _begin(started, 'dataRefreshing');
       try {
         await desk.refresh(current, manual: true);
       } catch (error) {
-        if (mounted) CenterToast.error(context, _problem(error));
+        if (mounted && !cancelled) CenterToast.error(context, _problem(error));
         return;
+      } finally {
+        _finish();
       }
       if (!mounted ||
+          cancelled ||
           current != agent ||
           ModalRoute.of(context)?.isCurrent != true) {
         return;
@@ -579,6 +635,7 @@ class _NewsState extends State<_News>
       items,
       sources: packets,
       combine: !widget.detail,
+      started: started,
       feedback: widget.detail ? const [] : journal.feedbackFor(agent.profile),
       notes: widget.detail
           ? const []
@@ -938,7 +995,7 @@ class _NewsState extends State<_News>
               '${Platform.isAndroid ? 'Android' : 'iOS'} · ${L10n.t("cryptoRefresh")} · ${L10n.t("activityDisabled")} (${desk.scheduleError})',
               style: TextStyles.body13.copyWith(color: AppColors.warningText),
             ),
-          if (generating) _progress(),
+
           if (issues.isNotEmpty)
             Text(
               _failures(),
@@ -983,7 +1040,7 @@ class _NewsState extends State<_News>
             ),
         ],
       );
-      return RefreshIndicator.adaptive(
+      final list = RefreshIndicator.adaptive(
         onRefresh: () async {
           if (!desk.busy(agent.id) &&
               !generating &&
@@ -1013,6 +1070,22 @@ class _NewsState extends State<_News>
               ),
             );
           },
+        ),
+      );
+      return LayoutBuilder(
+        builder: (context, bounds) => Column(
+          children: [
+            if (generating)
+              ConstrainedBox(
+                constraints: BoxConstraints(maxHeight: bounds.maxHeight * 0.55),
+                child: SingleChildScrollView(
+                  primary: false,
+                  padding: _pagePadding,
+                  child: _progress(),
+                ),
+              ),
+            Expanded(child: list),
+          ],
         ),
       );
     },

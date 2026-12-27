@@ -63,6 +63,7 @@ Future<List<PublicEvidence>> screenHeadlines(
   List<PublicEvidence> items,
   Future<List<int>> Function(List<PublicEvidence>) choose, {
   int limit = ResearchLimits.storiesPerSource,
+  void Function(int first, int last, int total)? onBatch,
 }) async {
   if (limit < 1 || limit > ResearchLimits.maxArticles) {
     throw ArgumentError.value(limit);
@@ -79,6 +80,7 @@ Future<List<PublicEvidence>> screenHeadlines(
           .skip(start)
           .take(ResearchLimits.screeningBatch)
           .toList();
+      onBatch?.call(start + 1, start + batch.length, remaining.length);
       final ids = await choose(batch);
       if (ids.length > limit) throw const FormatException("Too many headlines");
       selected.addAll(ids.map((id) => batch[id - 1]));

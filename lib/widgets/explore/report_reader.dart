@@ -192,6 +192,8 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                           if (r.claims.isNotEmpty && target != r.locale)
                             r.locale,
                           AppDateTime.timestamp(r.time),
+                          if (r.generationTime case final duration?)
+                            '${L10n.t("reportElapsed")} ${reportDuration(duration)}',
                         ].join(' · '),
                         style: _ExploreText.detail,
                       ),

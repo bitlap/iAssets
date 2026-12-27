@@ -101,6 +101,7 @@ class ResearchReport {
     this.review,
     this.feedbackCount = 0,
     this.originalCount,
+    this.generationTime,
     Map<String, int> noteVersions = const {},
     this.sourceId,
     this.requestKey,
@@ -113,6 +114,7 @@ class ResearchReport {
        noteVersions = Map.unmodifiable(noteVersions),
        locale = locale ?? L10n.currentLocale.toLanguageTag();
   final String locale;
+  final Duration? generationTime;
   final int feedbackCount;
   final int? originalCount;
   final Map<String, int> noteVersions;
@@ -167,6 +169,8 @@ class ResearchReport {
   final List<ResearchClaim> claims;
   Json get metadata => {
     'review': review?.toJson(),
+    if (generationTime case final duration?)
+      'elapsedMs': duration.inMilliseconds,
     'noteVersions': noteVersions,
     'feedbackCount': feedbackCount,
     if (originalCount != null) 'originalCount': originalCount,
@@ -217,6 +221,9 @@ class ResearchReport {
               (j['noteVersions'] as Map?)?.cast<String, int>() ?? const {},
           feedbackCount: j['feedbackCount'] ?? 0,
           originalCount: j['originalCount'],
+          generationTime: j['elapsedMs'] == null
+              ? null
+              : Duration(milliseconds: j['elapsedMs']),
           sourceId: j['sourceId'],
           sourceReportKeys:
               (j['sourceReportKeys'] as List?)?.cast<int>() ?? const [],

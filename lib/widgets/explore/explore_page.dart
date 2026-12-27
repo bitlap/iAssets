@@ -8,6 +8,7 @@ import 'package:intl/intl.dart' show NumberFormat;
 import 'package:url_launcher/url_launcher.dart';
 
 import 'model_usage_panel.dart';
+import 'report_progress.dart';
 import '../../ai/feeds/company_sources.dart';
 import '../../ai/feeds/feed_catalog.dart';
 import '../../ai/feeds/feed_discovery.dart';
