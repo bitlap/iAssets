@@ -19,6 +19,7 @@ void main() {
   final custom = defaults
       .change(PromptKind.role, 'my-role')
       .change(PromptKind.source, 'my-source')
+      .change(PromptKind.trend, 'my-trend')
       .change(PromptKind.combined, 'my-combined');
   final events = <PublicEvidence>[
     (
@@ -50,10 +51,12 @@ void main() {
       for (final kind in PromptKind.values) {
         for (final language in L10n.languages.keys) {
           expect(L10n.translations[language]?[kind.preset], isNotEmpty);
+          expect(L10n.translations[language]?[kind.label], isNotEmpty);
         }
       }
       final a = presets.first;
       final edited = a.prompts
+          .change(PromptKind.trend, 'my-trend')
           .change(PromptKind.role, 'my-role')
           .change(PromptKind.combined, 'my-combined');
       await store.save([a.copyWith(prompts: edited), presets.last]);
@@ -62,10 +65,11 @@ void main() {
       final prompts = list.first.copyWith(name: 'new').prompts;
       expect(prompts[PromptKind.role], 'my-role');
       expect(prompts[PromptKind.combined], 'my-combined');
-      final reset = prompts.change(
-        PromptKind.role,
-        prompts.preset(PromptKind.role),
-      );
+      expect(prompts[PromptKind.trend], 'my-trend');
+      final reset = prompts
+          .change(PromptKind.trend, prompts.preset(PromptKind.trend))
+          .change(PromptKind.role, prompts.preset(PromptKind.role));
+      expect(reset[PromptKind.trend], a.prompts[PromptKind.trend]);
       expect(reset[PromptKind.role], a.prompts[PromptKind.role]);
       expect(reset[PromptKind.combined], 'my-combined');
       final restored = reset.change(
@@ -81,17 +85,35 @@ void main() {
   test(
     'only the effective stage prompt and role change each request fingerprint',
     () {
-      String key(AgentPrompts p, {bool home = false}) => ModelRequest(
+      String key(
+        AgentPrompts p, {
+        bool home = false,
+        bool trend = false,
+        DateTime? boundary,
+      }) => ModelRequest(
         profile,
         events,
         'en',
-        null,
+        boundary,
+        trend: trend,
         prompts: p,
         synthesis: home ? combined : null,
       ).fingerprint;
       final role = custom.change(PromptKind.role, 'another role');
       final source = custom.change(PromptKind.source, 'another source');
       final summary = custom.change(PromptKind.combined, 'another summary');
+      final trend = custom.change(PromptKind.trend, 'another trend');
+      expect(key(trend), key(custom));
+      expect(key(trend, home: true), key(custom, home: true));
+      for (final boundary in [null, DateTime.utc(2026)]) {
+        String review(AgentPrompts p) =>
+            key(p, trend: true, boundary: boundary);
+        expect(review(trend), isNot(review(custom)));
+        expect(review(role), isNot(review(custom)));
+        expect(review(source), review(custom));
+        expect(review(summary), review(custom));
+        expect(review(custom), isNot(key(custom)));
+      }
       expect(key(role), isNot(key(custom)));
       expect(key(role, home: true), isNot(key(custom, home: true)));
       expect(key(source), isNot(key(custom)));
@@ -122,22 +144,34 @@ void main() {
         200,
       );
     });
-    BriefProvider provider({bool home = false, bool review = false}) =>
-        BriefProvider(
-          profile.service,
-          token: 'token',
-          client: client,
-          prompts: custom,
-          synthesis: home ? combined : null,
-          boundary: review ? DateTime.utc(2026) : null,
-        );
+    BriefProvider provider({
+      bool home = false,
+      bool review = false,
+      bool all = false,
+    }) => BriefProvider(
+      profile.service,
+      token: 'token',
+      client: client,
+      prompts: custom,
+      synthesis: home ? combined : null,
+      trend: review || all,
+      boundary: review ? DateTime.utc(2026) : null,
+    );
     expect(await provider().probe(profile), isTrue);
     expect(await provider().screen(profile, events), [1]);
     await provider().summarize(profile, events);
     await provider(home: true).summarize(profile, events);
     await provider(review: true).summarize(profile, events);
+    await provider(all: true).summarize(profile, events);
+    expect(bodies, hasLength(6));
+    expect(bodies[4], contains('Contrast the current and previous periods'));
+    expect(
+      bodies[5],
+      isNot(contains('Contrast the current and previous periods')),
+    );
     for (final (i, body) in bodies.indexed) {
       expect(body.contains('my-role'), i > 0);
+      expect(body.contains('my-trend'), i >= 4);
       expect(body.contains('my-source'), i == 2);
       expect(body.contains('my-combined'), i == 3);
       if (i > 0) expect(body, contains('Never issue buy, sell or hold'));

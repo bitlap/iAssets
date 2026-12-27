@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "c1c6e10b749619ee44664d05c83866d56022d57057ee477293da1eb42220c8a6",
+    "uiSha256": "2397e7ade0d3e786539768c4bc8e8f8523a745c333ea2a5c8ba75750f603b1f4",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "仅智能体提示词编辑页的资讯报告字段名称调整。手机和平板三语八个展示场景均不含该字段。"
+    "reason": "趋势报告提示词仅在 AI 探索的智能体设置中展开显示，手机与平板三语各八个截图场景不包含该表单。"
   }
 }

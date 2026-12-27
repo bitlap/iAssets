@@ -644,6 +644,17 @@ void main() {
     expect(find.text('数据权限'), findsNothing);
     expect(find.text('智能体'), findsOneWidget);
     await tap(find.text('智能体设置'));
+    final promptGroup = find.byKey(const ValueKey('agent-prompts'));
+    await tap(promptGroup);
+    expect(find.text('趋势报告提示词'), findsOneWidget);
+    final trend = find.byKey(const ValueKey('prompt-trend'));
+    String trendText() => tester.widget<TextField>(trend).controller!.text;
+    expect(trendText(), L10n.t('defaultTrend'));
+    await tester.enterText(trend, '按事件时间比较');
+    await tester.pumpAndSettle();
+    await tap(find.byKey(const ValueKey('reset-trend')));
+    expect(trendText(), L10n.t('defaultTrend'));
+    await tap(promptGroup);
     await tester.enterText(find.byKey(const ValueKey('智能体名称')), '美国宏观跟踪');
     await tester.pump();
     await save();

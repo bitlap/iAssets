@@ -68,7 +68,8 @@ class ResearchNote {
 enum PromptKind {
   role('promptRole', 'defaultRole'),
   source('promptSource', 'defaultSource'),
-  combined('promptCombined', 'defaultCombined');
+  combined('promptCombined', 'defaultCombined'),
+  trend('promptTrend', 'defaultTrend');
 
   const PromptKind(this.label, this.preset);
   final String label, preset;

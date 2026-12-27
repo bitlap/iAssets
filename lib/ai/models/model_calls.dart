@@ -366,6 +366,7 @@ class ModelRequest {
     this.events,
     String language,
     DateTime? boundary, {
+    bool trend = false,
     ReportSynthesis? synthesis,
     bool webResearch = false,
     ReadingLimits reading = ResearchLimits.reading,
@@ -386,6 +387,7 @@ class ModelRequest {
              events,
              language,
              boundary: boundary,
+             trend: trend,
              synthesis: synthesis,
              prompts: prompts,
              stocks: stocks,
