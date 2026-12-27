@@ -439,43 +439,54 @@ class _EditorState extends State<_Editor> {
     int current,
     List<int> options,
     ValueChanged<int> change,
-  ) => AppPopupMenuButton<int>(
-    key: ValueKey(label),
-    tooltip: L10n.t(label),
-    constraints: const BoxConstraints(
-      minWidth: 136,
-      maxWidth: 210,
-      maxHeight: 360,
-    ),
-    onSelected: (value) => setState(() => change(value)),
-    itemBuilder: (_) => [
-      for (final n in options)
-        PopupMenuItem<int>(
-          value: n,
-          child: Row(
-            children: [
-              Expanded(child: Text(_count(n), style: _ExploreText.title)),
-              if (n == current)
-                Icon(Icons.check_rounded, size: 18, color: AppColors.accent),
-            ],
-          ),
-        ),
-    ],
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 48),
-      child: Row(
-        spacing: AppLayout.sectionGap,
-        children: [
-          Expanded(child: Text(L10n.t(label), style: _ExploreText.title)),
-          Text(
-            _count(current),
-            style: _ExploreText.title.copyWith(color: AppColors.accent),
-          ),
-          Icon(Icons.expand_more, size: 18, color: AppColors.textSecondary),
-        ],
+  ) {
+    final currentItem = GlobalKey();
+    return AppPopupMenuButton<int>(
+      alignEnd: true,
+      onOpened: () {
+        FocusScope.of(context).unfocus();
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          final item = currentItem.currentContext;
+          if (item != null) {
+            Scrollable.ensureVisible(item, alignment: .5);
+          }
+        });
+      },
+      key: ValueKey(label),
+      tooltip: L10n.t(label),
+      constraints: const BoxConstraints(
+        minWidth: 136,
+        maxWidth: 210,
+        maxHeight: 360,
       ),
-    ),
-  );
+      onSelected: (value) => setState(() => change(value)),
+      itemBuilder: (_) => [
+        for (final n in options)
+          PopupMenuItem<int>(
+            key: n == current ? currentItem : null,
+            value: n,
+            child: AppMenuSelection(
+              selected: n == current,
+              child: Text(_count(n), style: _ExploreText.title),
+            ),
+          ),
+      ],
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48),
+        child: Row(
+          spacing: AppLayout.sectionGap,
+          children: [
+            Expanded(child: Text(L10n.t(label), style: _ExploreText.title)),
+            Text(
+              _count(current),
+              style: _ExploreText.title.copyWith(color: AppColors.accent),
+            ),
+            Icon(Icons.expand_more, size: 18, color: AppColors.textSecondary),
+          ],
+        ),
+      ),
+    );
+  }
 
   Widget _formCard(List<Widget> fields) => DetailPanel(
     children: [
@@ -1028,13 +1039,6 @@ class _EditorState extends State<_Editor> {
               ),
           ]),
           _formCard([
-            _PromptFields(
-              key: ValueKey('prompts-${template?.id}'),
-              prompts: prompts,
-              onChanged: (value) => setState(() => prompts = value),
-            ),
-          ]),
-          _formCard([
             ExpansionTile(
               key: const ValueKey('agent-sources'),
               tilePadding: EdgeInsets.zero,
@@ -1054,6 +1058,13 @@ class _EditorState extends State<_Editor> {
                   ),
                 ),
               ],
+            ),
+          ]),
+          _formCard([
+            _PromptFields(
+              key: ValueKey('prompts-${template?.id}'),
+              prompts: prompts,
+              onChanged: (value) => setState(() => prompts = value),
             ),
           ]),
           _formCard([

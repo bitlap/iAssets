@@ -524,6 +524,15 @@ void main() {
       final branches = find.text('研究分支');
       final stocks = find.text('关联股票');
       final refresh = find.text('刷新与提醒');
+      final prompts = find.byKey(const ValueKey('agent-prompts'));
+      expect(
+        tester.getTopLeft(sources).dy,
+        lessThan(tester.getTopLeft(prompts).dy),
+      );
+      expect(
+        tester.getTopLeft(prompts).dy,
+        lessThan(tester.getTopLeft(refresh).dy),
+      );
       expect(branches, findsNothing);
       expect(
         tester.getTopLeft(stocks).dy,
@@ -648,6 +657,10 @@ void main() {
     expect(find.text('AI 模型'), findsNothing);
     await tap(find.byKey(const ValueKey('explore-settings')));
     expect(find.textContaining('已配置模型'), findsNothing);
+    expect(
+      tester.getTopLeft(find.text('AI 模型')).dy,
+      lessThan(tester.getTopLeft(find.text('资讯源')).dy),
+    );
     await tap(find.text('AI 模型'));
     expect(find.byKey(const ValueKey('catalog')), findsOneWidget);
     expect(find.text('搜索并添加模型'), findsOneWidget);
@@ -655,7 +668,13 @@ void main() {
     expect(find.textContaining('已配置模型'), findsOneWidget);
     await tap(find.byIcon(Icons.arrow_back_ios_new));
     expect(find.byKey(const ValueKey('add-note')), findsNothing);
-    expect(find.byKey(const ValueKey('report-history')), findsOneWidget);
+    final history = find.byKey(const ValueKey('report-history'));
+    expect(history, findsOneWidget);
+    expect(find.text('历史报告 · 0'), findsNothing);
+    await tap(history);
+    expect(find.text(L10n.t('profitNoData')), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
     await tap(find.byKey(const ValueKey('new-researcher')));
     await tap(find.text('使用模型'));
     await tap(find.text('gpt-test'));

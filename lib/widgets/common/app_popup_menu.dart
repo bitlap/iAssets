@@ -12,12 +12,14 @@ Future<T?> showAppMenu<T>({
   required List<PopupMenuEntry<T>> items,
   required BoxConstraints constraints,
   bool preferAbove = false,
+  bool alignEnd = false,
   EdgeInsetsGeometry menuPadding = const EdgeInsets.symmetric(vertical: 8),
 }) {
   return showAnchoredPanel<T>(
     context: context,
     constraints: constraints,
     preferAbove: preferAbove,
+    alignEnd: alignEnd,
     withinPane: true,
     child: IntrinsicWidth(
       child: SingleChildScrollView(
@@ -36,6 +38,7 @@ Future<T?> showAnchoredPanel<T>({
   required Widget child,
   bool withinPane = false,
   bool preferAbove = false,
+  bool alignEnd = false,
 }) {
   final button = context.findRenderObject()! as RenderBox;
   final pane = withinPane
@@ -48,8 +51,20 @@ Future<T?> showAnchoredPanel<T>({
   final navigator = Navigator.of(context);
   final overlay = navigator.overlay!.context.findRenderObject()! as RenderBox;
   final themes = InheritedTheme.capture(from: context, to: navigator.context);
-  Rect anchor() =>
-      button.localToGlobal(Offset.zero, ancestor: overlay) & button.size;
+  final rtl = Directionality.of(context) == TextDirection.rtl;
+  Rect anchor() {
+    final rect =
+        button.localToGlobal(Offset.zero, ancestor: overlay) & button.size;
+    // A full-width settings row opens from the value at its trailing edge.
+    if (!alignEnd) return rect;
+    return Rect.fromLTWH(
+      rtl ? rect.left : rect.right,
+      rect.top,
+      0,
+      rect.height,
+    );
+  }
+
   var lastAnchor = anchor();
   return showGeneralDialog<T>(
     context: context,
@@ -192,6 +207,7 @@ class AppPopupMenuButton<T> extends StatelessWidget {
   final PopupMenuItemBuilder<T> itemBuilder;
   final ValueChanged<T> onSelected;
   final VoidCallback? onOpened;
+  final bool alignEnd;
 
   const AppPopupMenuButton({
     super.key,
@@ -203,6 +219,7 @@ class AppPopupMenuButton<T> extends StatelessWidget {
     required this.itemBuilder,
     required this.onSelected,
     this.onOpened,
+    this.alignEnd = false,
   }) : assert((icon == null) != (child == null));
 
   @override
@@ -216,6 +233,7 @@ class AppPopupMenuButton<T> extends StatelessWidget {
         items: items,
         constraints: constraints,
         menuPadding: menuPadding,
+        alignEnd: alignEnd,
       );
       if (context.mounted && selected != null) onSelected(selected);
     }

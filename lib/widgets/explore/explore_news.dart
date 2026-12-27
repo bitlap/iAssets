@@ -695,13 +695,19 @@ class _NewsState extends State<_News>
           if (widget.showHistory)
             appOptionTile(
               key: const ValueKey('report-history'),
-              leading: Icon(Icons.history, size: 20, color: AppColors.accent),
+              leading: Icon(
+                Icons.description_outlined,
+                size: 20,
+                color: AppColors.accent,
+              ),
               title: Text(
-                '${L10n.t("reportHistory")} · ${_count(reports.length)}',
+                reports.isEmpty
+                    ? L10n.t('reportHistory')
+                    : '${L10n.t("reportHistory")} · ${_count(reports.length)}',
                 style: _ExploreText.title,
               ),
               trailing: _disclosure,
-              onTap: generating || reports.isEmpty ? null : _history,
+              onTap: generating ? null : _history,
             ),
         ]),
       ],

@@ -262,7 +262,27 @@ void main() {
         find.descendant(of: control, matching: find.text(option)),
         findsOneWidget,
       );
+      for (final width in [320.0, 430.0, 1024.0]) {
+        await t.binding.setSurfaceSize(Size(width, 850));
+        await t.pumpAndSettle();
+        final row = t.getRect(control);
+        await t.tapAt(row.centerLeft + const Offset(8, 0));
+        await t.pumpAndSettle();
+        final current = find.byType(PopupMenuItem<int>).last;
+        expect(current.hitTestable(), findsOneWidget);
+        expect(t.getRect(current).right, closeTo(row.right, 1));
+        expect(
+          find.descendant(of: current, matching: find.text(option)),
+          findsOneWidget,
+        );
+        await t.tapAt(const Offset(4, 4));
+        await t.pumpAndSettle();
+        expect(find.byType(PopupMenuItem<int>), findsNothing);
+        expect(t.takeException(), isNull);
+      }
     }
+    await t.binding.setSurfaceSize(null);
+    await t.pumpAndSettle();
     await t.tap(toggle);
     await t.pumpAndSettle();
     expect(find.text(L10n.t('webResearchOff')), findsOneWidget);

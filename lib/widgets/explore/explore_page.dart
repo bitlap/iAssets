@@ -46,6 +46,7 @@ import '../common/form_sheet.dart'
     show AppFormFieldGroup, AppFormSpacing, appInputDecoration;
 import '../common/app_option_tile.dart';
 import '../common/app_popup_menu.dart';
+import '../common/app_menu_selection.dart';
 import '../common/app_ui.dart';
 import '../common/app_tap_surface.dart';
 import '../common/confirm_delete_dialog.dart';
@@ -446,7 +447,9 @@ class _ExplorePageState extends State<ExplorePage>
         setState(() {
           _agents = next.isEmpty ? [_defaultAgent] : next;
           if (section != _Section.model) {
-            _index = updated == null ? 0 : next.indexOf(updated);
+            _index = updated == null
+                ? position.clamp(0, _agents!.length - 1)
+                : next.indexOf(updated);
           }
         });
       }
@@ -502,8 +505,8 @@ class _ExplorePageState extends State<ExplorePage>
       constraints: const BoxConstraints(minWidth: 172, maxWidth: 260),
       onSelected: (open) => open(),
       itemBuilder: (_) => [
-        entry(Icons.rss_feed, 'exploreFeed', () => _edit(_Section.feed)),
         entry(Icons.hub_outlined, 'exploreModel', _models),
+        entry(Icons.rss_feed, 'exploreFeed', () => _edit(_Section.feed)),
       ],
     );
   }
@@ -547,20 +550,31 @@ class _ExplorePageState extends State<ExplorePage>
     final agent = _agent;
     final setup = !desk.transient && !_ready(agent.profile);
     final overview = <Widget>[
-      Wrap(
-        spacing: AppLayout.sectionGap,
-        runSpacing: AppLayout.listItemGap,
+      DetailPanel(
         children: [
-          for (final (i, a) in _agents!.indexed)
-            appChoiceChip(
-              label: Text(a.name, maxLines: 1, overflow: TextOverflow.ellipsis),
-              selected: i == _index,
-              onSelected: (_) {
-                if (i == _index) return;
-                setState(() => _index = i);
-                unawaited(desk.refresh(_agent));
-              },
-            ),
+          _sectionHeading(Icons.smart_toy_outlined, L10n.t('exploreAgents')),
+          Wrap(
+            spacing: AppLayout.sectionGap,
+            runSpacing: AppLayout.listItemGap,
+            children: [
+              for (final (i, a) in _agents!.indexed)
+                appChoiceChip(
+                  embedded: true,
+                  key: ValueKey('agent-choice-${a.id}'),
+                  label: Text(
+                    a.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  selected: i == _index,
+                  onSelected: (_) {
+                    if (i == _index) return;
+                    setState(() => _index = i);
+                    unawaited(desk.refresh(_agent));
+                  },
+                ),
+            ],
+          ),
         ],
       ),
       _gap,
@@ -683,11 +697,6 @@ class _ExplorePageState extends State<ExplorePage>
                 Text(L10n.t('guideDemo'), style: _ExploreText.detail),
                 _gap,
               ],
-              _sectionHeading(
-                Icons.smart_toy_outlined,
-                L10n.t('exploreAgents'),
-              ),
-              _gap,
               ...overview,
               _gap,
               if (!widget.preview)
