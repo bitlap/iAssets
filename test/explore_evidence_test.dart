@@ -396,6 +396,8 @@ void main() {
       expect(related, findsOneWidget);
       expect(t.getTopLeft(published).dy, greaterThan(t.getTopLeft(related).dy));
       if (entry == 'open-news') {
+        expect(find.textContaining('公司行动'), findsOneWidget);
+        expect(find.text('关联报告 · 1'), findsOneWidget);
         expect(find.textContaining('example.org'), findsOneWidget);
         expect(find.text('example.org'), findsNothing);
       }

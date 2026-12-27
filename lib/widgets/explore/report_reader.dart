@@ -76,7 +76,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
     PublicEvidence e, {
     int? number,
     int? reportCount,
-    String? groupHost,
+    ({String host, ResearchBranch branch})? group,
     String? translation,
     VoidCallback? onTap,
   }) {
@@ -88,7 +88,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
             'www.rba.gov.au' => 'Source: RBA ${e.publishedAt.toUtc().year}',
             'www.eia.gov' => 'U.S. Energy Information Administration',
             'www.bis.org' => 'Bank for International Settlements (BIS)',
-            _ => e.source.host == groupHost ? null : e.source.host,
+            _ => e.source.host == group?.host ? null : e.source.host,
           };
     return appOptionTile(
       title: Text(
@@ -103,7 +103,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
             if (translation != null) Text(e.fact, style: TextStyles.body13Grey),
             Text(
               [
-                L10n.t(e.branch.label),
+                if (e.branch != group?.branch) L10n.t(e.branch.label),
                 if (reportCount != null) _relatedReports(reportCount),
                 if (changed) L10n.t('exploreRevised'),
               ].join(' · '),

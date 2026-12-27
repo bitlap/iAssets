@@ -823,7 +823,7 @@ class _NewsState extends State<_News>
                   for (final item in items.take(limit))
                     _row(
                       item,
-                      groupHost: uri.host,
+                      group: (host: uri.host, branch: feed.branch),
                       reportCount: counts[item.id] ?? 0,
                       onTap: () => _showEvidence(item),
                     ),
