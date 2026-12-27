@@ -63,7 +63,7 @@ const Map<String, String> stringsAr = {
   "exploreNew": "وكيل جديد",
   "agentPrompts": "تعليمات الوكيل",
   "promptRole": "الدور",
-  "promptSource": "تقرير المصدر",
+  "promptSource": "تقرير الأخبار",
   "promptCombined": "التقرير الموحد",
   "promptReset": "استعادة الإعدادات الافتراضية",
   "promptNotice": "يوجّه الدور الفرز والتحليل، والتعليمتان الأخريان للمصدر والتقرير الرئيسي. تُرسل التعليمات إلى النموذج المحدد. تجنب البيانات الحساسة.",

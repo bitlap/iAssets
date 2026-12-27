@@ -60,7 +60,7 @@ const Map<String, String> stringsZh = {
   "exploreNew": "新建智能体",
   "agentPrompts": "智能体提示词",
   "promptRole": "角色提示词",
-  "promptSource": "数据源报告提示词",
+  "promptSource": "资讯报告提示词",
   "promptCombined": "综合报告提示词",
   "promptReset": "恢复预置",
   "promptNotice": "角色用于筛选和分析。来源内获取报告用第二项，首页汇总用第三项。提示词会发送给所选模型，请勿填写敏感信息。",

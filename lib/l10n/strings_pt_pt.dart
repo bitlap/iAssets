@@ -63,7 +63,7 @@ const Map<String, String> stringsPtPt = {
   "exploreNew": "Novo agente",
   "agentPrompts": "Instruções do agente",
   "promptRole": "Função",
-  "promptSource": "Relatório por fonte",
+  "promptSource": "Relatório de notícias",
   "promptCombined": "Relatório de síntese",
   "promptReset": "Repor predefinições",
   "promptNotice": "A função orienta a seleção e a análise. As outras instruções aplicam-se à fonte e à síntese inicial. São enviadas ao modelo escolhido. Evite dados sensíveis.",

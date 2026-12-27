@@ -61,7 +61,7 @@ const Map<String, String> stringsEn = {
   "exploreNew": "New agent",
   "agentPrompts": "Agent prompts",
   "promptRole": "Role prompt",
-  "promptSource": "Source report prompt",
+  "promptSource": "News report prompt",
   "promptCombined": "Combined report prompt",
   "promptReset": "Restore defaults",
   "promptNotice": "The role guides screening and analysis. The second prompt is for individual feeds and the third for the home report. Prompts go to the selected model. Omit sensitive details.",

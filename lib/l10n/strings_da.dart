@@ -63,7 +63,7 @@ const Map<String, String> stringsDa = {
   "exploreNew": "Ny agent",
   "agentPrompts": "Agentinstruktioner",
   "promptRole": "Rolle",
-  "promptSource": "Rapport pr. kilde",
+  "promptSource": "Nyhedsrapport",
   "promptCombined": "Samlet rapport",
   "promptReset": "Gendan standard",
   "promptNotice": "Rollen styrer udvælgelse og analyse. De øvrige instruktioner gælder kilden og forsiden. De sendes til den valgte model. Undgå følsomme data.",

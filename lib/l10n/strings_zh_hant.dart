@@ -60,7 +60,7 @@ const Map<String, String> stringsZhHant = {
   "exploreNew": "新增智慧代理",
   "agentPrompts": "智慧代理提示詞",
   "promptRole": "角色提示詞",
-  "promptSource": "資料來源報告提示詞",
+  "promptSource": "資訊報告提示詞",
   "promptCombined": "綜合報告提示詞",
   "promptReset": "還原預設",
   "promptNotice": "角色用於篩選及分析。來源報告用第二項，首頁彙整用第三項。提示詞會傳給所選模型，請勿填寫敏感資訊。",

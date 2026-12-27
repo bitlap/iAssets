@@ -63,7 +63,7 @@ const Map<String, String> stringsHi = {
   "exploreNew": "नया एजेंट",
   "agentPrompts": "एजेंट के निर्देश",
   "promptRole": "भूमिका",
-  "promptSource": "स्रोत रिपोर्ट",
+  "promptSource": "समाचार रिपोर्ट",
   "promptCombined": "संयुक्त रिपोर्ट",
   "promptReset": "डिफ़ॉल्ट बहाल करें",
   "promptNotice": "भूमिका चयन और विश्लेषण के लिए है। अन्य निर्देश स्रोत और मुख्य रिपोर्ट के लिए हैं। ये चुने गए मॉडल को भेजे जाते हैं। संवेदनशील जानकारी न लिखें।",

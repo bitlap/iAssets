@@ -65,7 +65,7 @@ const Map<String, String> stringsSv = {
   "exploreNew": "Ny agent",
   "agentPrompts": "Agentinstruktioner",
   "promptRole": "Roll",
-  "promptSource": "Rapport per källa",
+  "promptSource": "Nyhetsrapport",
   "promptCombined": "Samlad rapport",
   "promptReset": "Återställ standard",
   "promptNotice": "Rollen styr urval och analys. De andra instruktionerna gäller källan och startrapporten. De skickas till vald modell. Undvik känsliga uppgifter.",

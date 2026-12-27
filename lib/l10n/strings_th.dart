@@ -62,7 +62,7 @@ const Map<String, String> stringsTh = {
   "exploreNew": "เพิ่มเอเจนต์",
   "agentPrompts": "คำสั่งของเอเจนต์",
   "promptRole": "บทบาท",
-  "promptSource": "รายงานรายแหล่ง",
+  "promptSource": "รายงานข่าว",
   "promptCombined": "รายงานสรุปรวม",
   "promptReset": "คืนค่าเริ่มต้น",
   "promptNotice": "บทบาทใช้คัดกรองและวิเคราะห์ ส่วนคำสั่งอื่นใช้กับรายงานรายแหล่งและหน้าหลัก คำสั่งจะส่งไปยังโมเดลที่เลือก โปรดอย่าใส่ข้อมูลอ่อนไหว",

@@ -63,7 +63,7 @@ const Map<String, String> stringsEs = {
   "exploreNew": "Nuevo agente",
   "agentPrompts": "Instrucciones del agente",
   "promptRole": "Rol",
-  "promptSource": "Informe por fuente",
+  "promptSource": "Informe de noticias",
   "promptCombined": "Informe conjunto",
   "promptReset": "Restaurar valores iniciales",
   "promptNotice": "El rol guía la selección y el análisis. Las otras instrucciones son para cada fuente y el informe de inicio. Se envían al modelo elegido. Evita datos sensibles.",

@@ -65,7 +65,7 @@ const Map<String, String> stringsNl = {
   "exploreNew": "Nieuwe agent",
   "agentPrompts": "Agentinstructies",
   "promptRole": "Rol",
-  "promptSource": "Bronrapport",
+  "promptSource": "Nieuwsrapport",
   "promptCombined": "Gecombineerd rapport",
   "promptReset": "Standaard herstellen",
   "promptNotice": "De rol stuurt selectie en analyse. De andere instructies gelden voor de bron en het hoofdrapport. Ze gaan naar het gekozen model. Vermijd gevoelige gegevens.",

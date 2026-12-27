@@ -62,7 +62,7 @@ const Map<String, String> stringsJa = {
   "exploreNew": "エージェントを追加",
   "agentPrompts": "エージェントのプロンプト",
   "promptRole": "役割",
-  "promptSource": "配信元別レポート",
+  "promptSource": "ニュースレポート",
   "promptCombined": "総合レポート",
   "promptReset": "初期設定に戻す",
   "promptNotice":

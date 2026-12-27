@@ -64,7 +64,7 @@ const Map<String, String> stringsMs = {
   "exploreNew": "Ejen baharu",
   "agentPrompts": "Arahan ejen",
   "promptRole": "Peranan",
-  "promptSource": "Laporan sumber",
+  "promptSource": "Laporan berita",
   "promptCombined": "Laporan gabungan",
   "promptReset": "Pulihkan lalai",
   "promptNotice": "Peranan memandu pemilihan dan analisis. Arahan lain untuk sumber dan halaman utama. Arahan dihantar kepada model pilihan. Elakkan data sensitif.",

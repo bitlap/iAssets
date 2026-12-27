@@ -64,7 +64,7 @@ const Map<String, String> stringsKo = {
   "exploreNew": "새 에이전트",
   "agentPrompts": "에이전트 프롬프트",
   "promptRole": "역할",
-  "promptSource": "출처별 보고서",
+  "promptSource": "뉴스 보고서",
   "promptCombined": "종합 보고서",
   "promptReset": "기본값 복원",
   "promptNotice": "역할은 선별과 분석에, 아래 두 항목은 출처별 보고서와 홈 보고서에 사용합니다. 선택한 모델에 전송되므로 민감한 정보를 입력하지 마세요.",

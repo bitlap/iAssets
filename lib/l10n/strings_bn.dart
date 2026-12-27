@@ -62,7 +62,7 @@ const Map<String, String> stringsBn = {
   "exploreNew": "নতুন এজেন্ট",
   "agentPrompts": "এজেন্টের নির্দেশনা",
   "promptRole": "ভূমিকা",
-  "promptSource": "উৎসের প্রতিবেদন",
+  "promptSource": "সংবাদ প্রতিবেদন",
   "promptCombined": "সমন্বিত প্রতিবেদন",
   "promptReset": "ডিফল্ট ফিরিয়ে আনুন",
   "promptNotice": "ভূমিকা বাছাই ও বিশ্লেষণ পরিচালনা করে। অন্য নির্দেশনা উৎস ও মূল প্রতিবেদনের জন্য। এগুলো নির্বাচিত মডেলে পাঠানো হয়। সংবেদনশীল তথ্য দেবেন না।",

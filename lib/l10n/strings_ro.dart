@@ -63,7 +63,7 @@ const Map<String, String> stringsRo = {
   "exploreNew": "Agent nou",
   "agentPrompts": "Instrucțiuni pentru agent",
   "promptRole": "Rol",
-  "promptSource": "Raport pe sursă",
+  "promptSource": "Raport de știri",
   "promptCombined": "Raport consolidat",
   "promptReset": "Restabilește valorile implicite",
   "promptNotice": "Rolul ghidează selecția și analiza. Celelalte instrucțiuni privesc sursa și pagina principală. Sunt trimise modelului ales. Evită datele sensibile.",

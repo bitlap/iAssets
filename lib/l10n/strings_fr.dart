@@ -64,7 +64,7 @@ const Map<String, String> stringsFr = {
   "exploreNew": "Nouvel agent",
   "agentPrompts": "Consignes de l’agent",
   "promptRole": "Rôle",
-  "promptSource": "Rapport par source",
+  "promptSource": "Rapport d’actualité",
   "promptCombined": "Rapport de synthèse",
   "promptReset": "Rétablir les valeurs par défaut",
   "promptNotice": "Le rôle guide le tri et l’analyse. Les deux autres consignes concernent la source et la synthèse d’accueil. Le modèle choisi les reçoit. Évitez les données sensibles.",

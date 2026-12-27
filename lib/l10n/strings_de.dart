@@ -64,7 +64,7 @@ const Map<String, String> stringsDe = {
   "exploreNew": "Neuer Agent",
   "agentPrompts": "Agentenanweisungen",
   "promptRole": "Rolle",
-  "promptSource": "Quellenbericht",
+  "promptSource": "Nachrichtenbericht",
   "promptCombined": "Gesamtbericht",
   "promptReset": "Standard wiederherstellen",
   "promptNotice": "Die Rolle gilt für Auswahl und Analyse. Die weiteren Vorgaben gelten für Quelle und Startseite. Sie gehen an das gewählte Modell. Keine sensiblen Daten eingeben.",

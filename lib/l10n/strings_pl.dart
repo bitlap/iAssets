@@ -65,7 +65,7 @@ const Map<String, String> stringsPl = {
   "exploreNew": "Nowy agent",
   "agentPrompts": "Instrukcje agenta",
   "promptRole": "Rola",
-  "promptSource": "Raport ze źródła",
+  "promptSource": "Raport z wiadomości",
   "promptCombined": "Raport zbiorczy",
   "promptReset": "Przywróć domyślne",
   "promptNotice": "Rola kieruje selekcją i analizą. Pozostałe instrukcje dotyczą źródła i raportu głównego. Otrzyma je wybrany model. Pomiń dane poufne.",

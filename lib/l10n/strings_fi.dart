@@ -64,7 +64,7 @@ const Map<String, String> stringsFi = {
   "exploreNew": "Uusi agentti",
   "agentPrompts": "Agentin ohjeet",
   "promptRole": "Rooli",
-  "promptSource": "Lähderaportti",
+  "promptSource": "Uutisraportti",
   "promptCombined": "Koontiraportti",
   "promptReset": "Palauta oletukset",
   "promptNotice": "Rooli ohjaa valintaa ja analyysia. Muut ohjeet koskevat lähdettä ja aloitussivua. Ne lähetetään valitulle mallille. Vältä arkaluonteisia tietoja.",

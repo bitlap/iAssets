@@ -63,7 +63,7 @@ const Map<String, String> stringsHe = {
   "exploreNew": "סוכן חדש",
   "agentPrompts": "הנחיות לסוכן",
   "promptRole": "תפקיד",
-  "promptSource": "דוח לפי מקור",
+  "promptSource": "דוח חדשות",
   "promptCombined": "דוח משולב",
   "promptReset": "שחזור ברירות מחדל",
   "promptNotice": "התפקיד מנחה את הסינון והניתוח. שאר ההנחיות מיועדות למקור ולדוח הבית. הן נשלחות למודל הנבחר. אין להזין מידע רגיש.",

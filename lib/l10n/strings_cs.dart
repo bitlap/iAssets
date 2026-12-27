@@ -64,7 +64,7 @@ const Map<String, String> stringsCs = {
   "exploreNew": "Nový agent",
   "agentPrompts": "Pokyny agenta",
   "promptRole": "Role",
-  "promptSource": "Zpráva ze zdroje",
+  "promptSource": "Zpravodajský přehled",
   "promptCombined": "Souhrnná zpráva",
   "promptReset": "Obnovit výchozí",
   "promptNotice": "Role určuje výběr a analýzu. Další pokyny platí pro zdroj a souhrn na úvodní stránce. Odesílají se zvolenému modelu. Nezadávejte citlivé údaje.",

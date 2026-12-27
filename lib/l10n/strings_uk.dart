@@ -65,7 +65,7 @@ const Map<String, String> stringsUk = {
   "exploreNew": "Новий агент",
   "agentPrompts": "Інструкції агента",
   "promptRole": "Роль",
-  "promptSource": "Звіт за джерелом",
+  "promptSource": "Звіт за новинами",
   "promptCombined": "Зведений звіт",
   "promptReset": "Відновити типові",
   "promptNotice": "Роль визначає відбір і аналіз. Інші інструкції стосуються джерела та зведення на головній. Їх отримує вибрана модель. Не вводьте чутливі дані.",

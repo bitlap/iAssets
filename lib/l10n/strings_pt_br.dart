@@ -63,7 +63,7 @@ const Map<String, String> stringsPtBr = {
   "exploreNew": "Novo agente",
   "agentPrompts": "Instruções do agente",
   "promptRole": "Papel",
-  "promptSource": "Relatório por fonte",
+  "promptSource": "Relatório de notícias",
   "promptCombined": "Relatório consolidado",
   "promptReset": "Restaurar padrões",
   "promptNotice": "O papel orienta a triagem e a análise. As demais instruções se aplicam à fonte e ao relatório inicial. O modelo escolhido as recebe. Evite dados sensíveis.",

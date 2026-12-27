@@ -62,7 +62,7 @@ const Map<String, String> stringsVi = {
   "exploreNew": "Thêm tác nhân",
   "agentPrompts": "Chỉ dẫn cho tác nhân",
   "promptRole": "Vai trò",
-  "promptSource": "Báo cáo theo nguồn",
+  "promptSource": "Báo cáo tin tức",
   "promptCombined": "Báo cáo tổng hợp",
   "promptReset": "Khôi phục mặc định",
   "promptNotice": "Vai trò hướng dẫn sàng lọc và phân tích. Các chỉ dẫn khác áp dụng cho nguồn và báo cáo trang chủ. Chỉ dẫn được gửi đến mô hình đã chọn. Không nhập dữ liệu nhạy cảm.",
