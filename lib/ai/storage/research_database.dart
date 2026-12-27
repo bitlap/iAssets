@@ -34,6 +34,11 @@ class ResearchDatabase {
           } else if (db.userVersion != 4) {
             throw const FormatException('Unsupported research database');
           }
+          // Additive to v4. Keep all local history and keychain identities.
+          db.execute('''CREATE TABLE IF NOT EXISTS report_jobs(
+            agent TEXT REFERENCES researchers(agent) ON DELETE CASCADE,
+            kind TEXT, scope TEXT, slot INTEGER, digest TEXT,
+            PRIMARY KEY(agent,kind,scope))''');
           final result = action(db);
           db.execute('COMMIT');
           return result;

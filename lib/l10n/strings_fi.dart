@@ -179,22 +179,29 @@ const Map<String, String> stringsFi = {
   "researchStockHint":
       "Tekoäly valitsee raportin uutiset lähteen ja otsikon perusteella.",
   "unlinkAgentSources": "Tallennus poistaa seuraavien lähteiden linkityksen ja tyhjentää niiden arkistot vain tältä agentilta.",
-  "researchOptions": "Päivitys ja muistutukset",
   "researchGlobal": "Kaikille yhteinen. URL-osoitteen muutos tai poisto tyhjentää sen arkiston kaikilta liitetyiltä agenteilta.",
   "researchMacroDesc": "Seuraa Fediä, Yhdysvaltain kasvua ja inflaatiota.",
   "researchChipDesc": "Seuraa tekoälysiruja, GPU:ita ja datakeskuksia.",
-  "explorePause": "Keskeytä päivitykset ja muistutukset",
-  "pauseFeedsHint": "Pysäyttää automaattiset ja manuaaliset päivitykset sekä muistutukset. Tallennettu sisältö säilyy.",
-  "feedFrequency": "Uutisten päivitysväli",
   "feedFrequencyHint": "Uutiset päivittyvät avattaessa. Jos valitset aikavälin, järjestelmä ajoittaa myös taustapäivitykset.",
+  "researchOptions": "Automaatio ja ilmoitukset",
+  "exploreAuto":
+      "Uutiset päivittyvät ilman mallia. Määritä raporttityypit erikseen.",
+  "autoFeeds": "Päivitä uutiset automaattisesti",
+  "autoReport": "Luo automaattisesti",
+  "reportWeekly": "Viikoittain",
+  "reportTime": "Luontiaika",
+  "reportAlert": "Raportti valmis",
+  "reportAlertHint":
+      "Ilmoita uudesta käsin tai automaattisesti luodusta raportista.",
+  "reportScheduleFee": "Automaattiset raportit voivat aiheuttaa mallikuluja. Viivästyneet tehtävät suoritetaan sovelluksen avautuessa.",
+  "autoNewsHint":
+      "Raportti kustakin lähteestä, jossa on uusia tai korjattuja uutisia.",
+  "autoCombinedHint":
+      "Yhdistä uutisraportit vain, kun uusia raportteja on saatavilla.",
+  "autoTrendHint": "Analysoi 90 päivän uutiset seurattavista aiheista tai kaikki uutiset, jos aiheita ei ole.",
   "feedAlerts": "Uutisilmoitukset",
   "feedAlertsHint": "Ensimmäinen päivitys on hiljainen. Sen jälkeen uusista tai korjatuista uutisista ilmoitetaan enintään kerran 8 tunnissa.",
-  "dailyNewsHint":
-      "Muistuttaa päivittäin valittuna aikana päivittämättä uutisia.",
   "exploreUpdate": "Tilaus päivitetty",
-  "exploreDaily": "Päivittäinen uutismuistutus",
-  "exploreAuto":
-      "Vain uutiset päivitetään. Mallia ei käytetä eikä raportteja luoda.",
   "exploreCompany": "Yritysanalyysi",
   "researchCompanyDesc": "Arvioi tuloksia, toimintaa, tiedotteita ja riskejä.",
   "researchPrivacy": "Tietosuoja",

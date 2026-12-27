@@ -145,34 +145,37 @@ void main() {
     },
   );
 
-  test('failure keeps prior evidence, pause blocks manual fetch', () async {
-    final dir = await Directory.systemTemp.createTemp('feed-failure-');
-    addTearDown(() => dir.delete(recursive: true));
-    var calls = 0;
-    final desk = ResearchDesk(
-      directory: dir,
-      fetcher: (_) async {
-        if (++calls > 1) throw const HttpException('offline');
-        return [event];
-      },
-    );
-    await desk.refresh(agent);
-    await desk.refresh(
-      agent.copyWith(
-        plan: const ResearchPlan(
-          paused: true,
-          subscriptions: [
-            (branch: ResearchBranch.industry, address: source, purpose: ''),
-          ],
+  test(
+    'failure keeps prior evidence, disabled automation allows manual fetch',
+    () async {
+      final dir = await Directory.systemTemp.createTemp('feed-failure-');
+      addTearDown(() => dir.delete(recursive: true));
+      var calls = 0;
+      final desk = ResearchDesk(
+        directory: dir,
+        fetcher: (_) async {
+          if (++calls > 1) throw const HttpException('offline');
+          return [event];
+        },
+      );
+      await desk.refresh(agent);
+      await desk.refresh(
+        agent.copyWith(
+          plan: const ResearchPlan(
+            paused: true,
+            subscriptions: [
+              (branch: ResearchBranch.industry, address: source, purpose: ''),
+            ],
+          ),
         ),
-      ),
-      manual: true,
-    );
-    expect(calls, 1);
-    await desk.refresh(agent, manual: true);
-    expect(desk.failed, contains(agent.id));
-    expect(desk.journal(agent.id).visible(agent), [event]);
-  });
+        manual: true,
+      );
+      expect(calls, 2);
+      await desk.refresh(agent, manual: true);
+      expect(desk.failed, contains(agent.id));
+      expect(desk.journal(agent.id).visible(agent), [event]);
+    },
+  );
 
   test(
     'custom HTTPS uses the specified endpoint and isolates credentials',

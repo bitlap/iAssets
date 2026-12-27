@@ -182,21 +182,29 @@ const Map<String, String> stringsPl = {
       "AI wybiera wiadomości do raportu na podstawie źródła i tytułu.",
   "unlinkAgentSources":
       "Zapisanie odłączy te źródła i usunie ich archiwa tylko dla tego agenta.",
-  "researchOptions": "Odświeżanie i przypomnienia",
   "researchGlobal": "Wspólne dla wszystkich. Zmiana lub usunięcie adresu URL kasuje jego archiwum u powiązanych agentów.",
   "researchMacroDesc": "Śledź Fed, wzrost i inflację w USA.",
   "researchChipDesc": "Śledź układy AI, GPU i centra danych.",
-  "explorePause": "Wstrzymaj odświeżanie i przypomnienia",
-  "pauseFeedsHint": "Wstrzymuje automatyczne i ręczne odświeżanie oraz przypomnienia. Zapisane treści pozostają dostępne.",
-  "feedFrequency": "Częstotliwość odświeżania wiadomości",
   "feedFrequencyHint": "Wiadomości odświeżają się po otwarciu. Po wybraniu odstępu system zaplanuje też odświeżanie w tle.",
+  "researchOptions": "Automatyzacja i powiadomienia",
+  "exploreAuto":
+      "Odświeżanie wiadomości nie używa AI. Ustaw każdy typ raportu osobno.",
+  "autoFeeds": "Odświeżaj wiadomości automatycznie",
+  "autoReport": "Generuj automatycznie",
+  "reportWeekly": "Co tydzień",
+  "reportTime": "Godzina",
+  "reportAlert": "Powiadomienie o raporcie",
+  "reportAlertHint":
+      "Powiadamiaj po ręcznym lub automatycznym utworzeniu raportu.",
+  "reportScheduleFee": "Model może naliczać opłaty. Opóźnione zadania ruszą po otwarciu aplikacji.",
+  "autoNewsHint":
+      "Generuj raporty dla źródeł z nowymi lub poprawionymi wiadomościami.",
+  "autoCombinedHint":
+      "Podsumuj dostępne raporty informacyjne, gdy pojawią się nowe.",
+  "autoTrendHint": "Analizuj wiadomości z 90 dni dla śledzonych tematów lub wszystkie, jeśli nie śledzisz żadnego.",
   "feedAlerts": "Powiadomienia o wiadomościach",
   "feedAlertsHint": "Pierwsze odświeżenie bez powiadomienia. Następnie najwyżej jedno co 8 godzin o nowych lub poprawionych wiadomościach.",
-  "dailyNewsHint":
-      "Przypomina codziennie o wybranej godzinie bez odświeżania wiadomości.",
   "exploreUpdate": "Aktualizacja subskrypcji",
-  "exploreDaily": "Codzienne przypomnienie o wiadomościach",
-  "exploreAuto": "Odświeżane są tylko wiadomości. Model nie jest wywoływany, a raporty nie są tworzone.",
   "exploreCompany": "Analiza spółek",
   "researchCompanyDesc": "Oceń wyniki, rozwój, komunikaty i ryzyko.",
   "researchPrivacy": "Prywatność danych",

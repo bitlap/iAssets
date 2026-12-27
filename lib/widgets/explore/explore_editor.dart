@@ -82,7 +82,8 @@ class _EditorState extends State<_Editor> {
     prompts = template?.prompts ?? const AgentPrompts();
     description = next.description;
     hours = next.hours;
-    minute = next.dailyMinute;
+    // Templates cannot grant permission for recurring paid calls.
+    schedules.clear();
     alerts = next.alerts;
     paused = next.paused;
     discovered.clear();
@@ -236,14 +237,14 @@ class _EditorState extends State<_Editor> {
   }
 
   late int hours = initial.hours;
-  late int? minute = initial.dailyMinute;
+  late final schedules = {...initial.reports};
   late bool alerts = initial.alerts, paused = initial.paused;
   ResearchPlan get plan => ResearchPlan(
     subscriptions: List.unmodifiable(selectedFeeds),
     description: description,
     stocks: List.unmodifiable(stocks),
     hours: hours,
-    dailyMinute: minute,
+    reports: Map.unmodifiable(schedules),
     alerts: alerts,
     paused: paused,
   );
@@ -408,11 +409,10 @@ class _EditorState extends State<_Editor> {
       if (!remove &&
           (section == _Section.agent || section == _Section.create) &&
           !widget.demo &&
-          !paused &&
-          (alerts || minute != null) &&
-          (alerts != initial.alerts ||
-              minute != initial.dailyMinute ||
-              initial.paused)) {
+          ((alerts && !initial.alerts) ||
+              ReportKind.values.any(
+                (k) => plan.schedule(k).notify && !initial.schedule(k).notify,
+              ))) {
         final allowed = Platform.isAndroid
             ? await DepositReminders.instance.allowed(request: true)
             : await exploreChannel.invokeMethod<bool>('permission');
@@ -461,25 +461,6 @@ class _EditorState extends State<_Editor> {
             : null,
       ),
       onChanged: (s) => setState(() => change(s.trim())),
-    ),
-  );
-
-  Widget _reminderSwitch(
-    String label,
-    String hint,
-    bool value,
-    ValueChanged<bool> update, {
-    bool enabled = true,
-  }) => appOptionTile(
-    key: ValueKey(label),
-    title: Text(L10n.t(label), style: _ExploreText.title),
-    subtitle: _tileDetail(_explanation(hint)),
-    contentPadding: EdgeInsets.zero,
-    enabled: enabled,
-    onTap: enabled ? () => setState(() => update(!value)) : null,
-    trailing: Switch.adaptive(
-      value: value,
-      onChanged: enabled ? (v) => setState(() => update(v)) : null,
     ),
   );
 
@@ -1019,94 +1000,16 @@ class _EditorState extends State<_Editor> {
             ),
           ]),
           _formCard([
-            ExpansionTile(
-              key: const ValueKey('refresh-reminders'),
-              expandedCrossAxisAlignment: CrossAxisAlignment.start,
-              title: _sectionHeading(
-                Icons.notifications_none_rounded,
-                L10n.t('researchOptions'),
-              ),
-              subtitle: _tileDetail(
-                _explanation(widget.demo ? 'demoHint' : 'exploreAuto'),
-              ),
-              shape: const Border(),
-              collapsedShape: const Border(),
-              tilePadding: EdgeInsets.zero,
-              children: [
-                _reminderSwitch(
-                  'explorePause',
-                  'pauseFeedsHint',
-                  paused,
-                  (v) => paused = v,
-                ),
-                const AppDivider(height: 1),
-                _gap,
-                Text(L10n.t('feedFrequency'), style: _ExploreText.title),
-                _tileDetail(_explanation('feedFrequencyHint')),
-                _gap,
-                Wrap(
-                  spacing: AppLayout.sectionGap,
-                  children: [
-                    for (final h in ResearchPlan.intervals)
-                      appChoiceChip(
-                        embedded: true,
-                        label: Text(h == 0 ? L10n.t('refreshOnOpen') : '$h h'),
-                        selected: h == hours,
-                        onSelected: paused
-                            ? null
-                            : (_) => setState(() => hours = h),
-                      ),
-                  ],
-                ),
-                const AppDivider(height: 1),
-                _reminderSwitch(
-                  'feedAlerts',
-                  'feedAlertsHint',
-                  alerts,
-                  (v) => alerts = v,
-                  enabled: !paused,
-                ),
-                _reminderSwitch(
-                  'exploreDaily',
-                  'dailyNewsHint',
-                  minute != null,
-                  (v) => minute = v ? 480 : null,
-                  enabled: !paused,
-                ),
-                if (minute != null)
-                  appOptionTile(
-                    enabled: !paused,
-                    title: Text(
-                      L10n.t('reminderTime'),
-                      style: _ExploreText.title,
-                    ),
-                    contentPadding: EdgeInsets.zero,
-                    trailing: Text(
-                      AppDateTime.timeOfDay(minute!),
-                      style: _ExploreText.title.copyWith(
-                        color: paused
-                            ? AppColors.textSecondary
-                            : AppColors.accent,
-                      ),
-                    ),
-                    onTap: paused
-                        ? null
-                        : () async {
-                            final time = await showTimePicker(
-                              context: context,
-                              initialTime: TimeOfDay(
-                                hour: minute! ~/ 60,
-                                minute: minute! % 60,
-                              ),
-                            );
-                            if (mounted && time != null) {
-                              setState(
-                                () => minute = time.hour * 60 + time.minute,
-                              );
-                            }
-                          },
-                  ),
-              ],
+            _AutomationSettings(
+              plan: plan,
+              demo: widget.demo,
+              onFeed: (refresh, h, notify) => setState(() {
+                paused = !refresh;
+                hours = h;
+                alerts = notify;
+              }),
+              onReport: (kind, value) =>
+                  setState(() => schedules[kind] = value),
             ),
           ]),
           if (widget.ready(selectedModel) && !widget.demo)

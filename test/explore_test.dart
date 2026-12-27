@@ -95,7 +95,7 @@ void main() {
       for (final p in presets) {
         expect(p.webResearch, isTrue);
         expect(p.plan.hours, 0);
-        expect(p.plan.dailyMinute, isNull);
+        expect(p.plan.reports, isEmpty);
         expect(p.plan.alerts, isFalse);
         expect(p.plan.sources, isNotEmpty);
         expect(p.toJson(), isNot(contains('branches')));
@@ -353,10 +353,11 @@ void main() {
       await tester.tap(heading);
       await tester.pumpAndSettle();
       for (final key in [
-        'pauseFeedsHint',
+        'reportScheduleFee',
         'feedFrequencyHint',
         'feedAlertsHint',
-        'dailyNewsHint',
+        'autoNewsHint',
+        'reportAlertHint',
       ]) {
         final help = find.text(L10n.t(key));
         await tester.ensureVisible(help);
@@ -568,7 +569,7 @@ void main() {
       }
       final branches = find.text('研究分支');
       final stocks = find.text('关联股票');
-      final refresh = find.text('刷新与提醒');
+      final refresh = find.text('自动化与提醒');
       final prompts = find.byKey(const ValueKey('agent-prompts'));
       expect(
         tester.getTopLeft(sources).dy,
@@ -625,7 +626,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('DSIT · NVIDIA'), findsOneWidget);
       expect(find.byType(Switch), findsNothing);
-      expect(find.text('暂停刷新与提醒'), findsNothing);
+      expect(find.text('自动刷新资讯'), findsNothing);
       await tester.ensureVisible(refresh);
       await tester.pumpAndSettle();
       await tester.tap(refresh);
@@ -647,13 +648,13 @@ void main() {
         expect(chip.side, BorderSide.none);
       }
       expect(
-        find.descendant(of: panel, matching: find.text('暂停刷新与提醒')),
+        find.descendant(of: panel, matching: find.text('自动刷新资讯')),
         findsOneWidget,
       );
       expect(find.descendant(of: panel, matching: branches), findsNothing);
       expect(
         find.descendant(of: panel, matching: find.byType(Switch)),
-        findsNWidgets(3),
+        findsNWidgets(4),
       );
       Finder row(String label) => find.byKey(ValueKey(label));
       Switch control(String label) => tester.widget<Switch>(
@@ -670,22 +671,23 @@ void main() {
       }
 
       await change('feedAlerts');
-      await change('exploreDaily');
-      expect(find.text(L10n.t('reminderTime')), findsOneWidget);
-      await change('explorePause');
-      for (final label in ['feedAlerts', 'exploreDaily']) {
-        expect(control(label).value, isTrue);
-        expect(control(label).onChanged, isNull);
-      }
-      expect(
-        tester.widget<ChoiceChip>(find.byType(ChoiceChip).last).onSelected,
-        isNull,
-      );
-      await change('explorePause');
-      for (final label in ['feedAlerts', 'exploreDaily']) {
-        expect(control(label).value, isTrue);
-        expect(control(label).onChanged, isNotNull);
-      }
+      await change('autoFeeds');
+      expect(control('feedAlerts').value, isTrue);
+      expect(row('feed-hours-1'), findsNothing);
+      await change('auto-news');
+      await change('notify-news');
+      await change('repeat-true');
+      await change('report-day-1');
+      await change('automation-combined');
+      expect(control('auto-combined').value, isFalse);
+      await change('notify-combined');
+      await change('automation-trend');
+      expect(control('notify-trend').value, isFalse);
+      await change('auto-trend');
+      await change('automation-news');
+      expect(control('auto-news').value, isTrue);
+      expect(control('notify-news').value, isTrue);
+      expect(tester.widget<ChoiceChip>(row('report-day-1')).selected, isTrue);
       expect(tester.takeException(), isNull);
     },
   );
@@ -714,7 +716,6 @@ void main() {
           subscriptions: plan.sources,
           description: '测试说明',
           paused: true,
-          dailyMinute: 600,
         ),
       );
       await store.save(

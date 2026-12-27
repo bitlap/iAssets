@@ -16,11 +16,29 @@ flowchart LR
 ```
 
 - 全局库从预置目录中选取标记为 `starter` 的 180 个来源。SQLite 用 `library-starters-v1` 标记本次补充，保留原有订阅和自定义来源，不恢复已删除的原始模板来源。后续启动不重复添加。
-- 进入探索后，每个智能体首次显示时请求其公开来源，跳过暂停状态、无来源和示例。页面内切换不重复请求，快讯详情保留手动刷新。同一智能体不会并发刷新。进度按已处理来源计数，新增数按 SQLite 首次入库的事件计数，重复和修订不计入。此流程不调用模型。
-- [ResearchDesk](../../lib/ai/research/research_desk.dart)在前台补跑到期任务。后台由 [iOS BGAppRefreshTask](../../ios/Runner/ExploreBridge.swift) 或 [Android WorkManager](../../lib/task/profit_task.dart) 调度。暂停后禁止自动和手动采集，调度时排除该智能体的后台刷新与每日提醒。每日提醒只发通知，不触发采集。
+- 进入探索后，每个智能体首次显示时请求其公开来源，跳过已关闭自动刷新、无来源和示例。页面内切换不重复请求，快讯详情保留手动刷新。同一智能体不会并发刷新。进度按已处理来源计数，新增数按 SQLite 首次入库的事件计数，重复和修订不计入。此流程不调用模型。
+- [ResearchDesk](../../lib/ai/research/research_desk.dart)在前台补跑到期任务。后台由 [iOS BGAppRefreshTask](../../ios/Runner/ExploreBridge.swift) 或 [Android WorkManager](../../lib/task/profit_task.dart) 调度。关闭自动刷新不影响手动刷新、报告计划或通知。
 - [FeedSource](../../lib/ai/feeds/feed_source.dart) 仅请求公开 HTTPS 地址，拒绝重定向。超时 8 秒，GDELT 为 20 秒。响应上限 1,500,000 字节，最多解析 200 条，支持 RSS、RDF、Atom 和 JSON Feed。
 - [归档](../../lib/ai/research/research_memory.dart)按来源 ID 和 GUID 识别事件，缺少 GUID 时用原文链接。内容变化保留修订。近期列表限 250 条，历史检索使用完整归档。
 - [更新通知](../../lib/ai/research/research_memory.dart)首次回填静默。开启后，修订或最近 24 小时的新事件可触发通知，同一智能体两次通知间隔超过 8 小时。
+
+## 报告自动化
+
+[计划](../../lib/ai/core/report_schedule.dart)按智能体和报告类型分别保存本地时间、每日或每周、启用时间和完成提醒。自动生成默认关闭。后台调度不保证准点。密钥不可用（如 iOS 锁屏）或没有 Pro 权益时不发起付费请求。
+
+```mermaid
+flowchart TD
+    A["系统唤醒、回到前台或前台定时检查"] --> B["检查最近到期时间、权益与模型"]
+    B --> C["SQLite 按智能体、类型和时间去重"]
+    C --> D["资讯：每个来源的标题"]
+    C --> E["综合：各来源最新有效资讯报告"]
+    C --> F["趋势：跟踪主题或全部，对比两个 90 天周期"]
+    D & E & F --> G["跳过空输入和未变化的输入"]
+    G --> H["复核配置，复用报告生成、缓存和限额"]
+    H --> I["保存新报告，按类型选择是否通知"]
+```
+
+[自动任务](../../lib/ai/research/report_automation.dart)按资讯、综合、趋势顺序检查。自动综合只用现有资讯报告及允许共享的笔记和评价，不补生成资讯报告。每次只补最近一期，已启用的任务不会追溯启用前的时间。完成提醒同样适用于手动生成。
 
 ## 从快讯到报告
 
@@ -72,7 +90,7 @@ flowchart TD
 连接测试只验证文本请求。结构化结果通过解析、工具返回有效摘要且网址匹配时，分别记录对应能力。缓存和设备补读不计入验证。SQLite 按配置保存标记，更换密钥或删除配置后清除。
 
 - **来源校验**　智谱与 Z.ai 核对 `web_search[].link`，Kimi 和 Qwen 核对已完成搜索的 `action.sources`。Gemini 只采纳首个候选中读取成功的链接。依据 [Google 搜索使用条款](https://ai.google.dev/gemini-api/terms#grounding-with-google-search)，报告不使用 Google Search 结果。
-- [检索](../../lib/ai/models/web_research.dart)只使用编号、公开标题、域名、日期和文章链接。工具返回的网址须与入选链接相同。仅搜索引用不计入原文篇数。笔记、评价、关联股票和用户提示词不进入搜索。筛选、综合、趋势回顾及后台刷新不调用搜索。
+- [检索](../../lib/ai/models/web_research.dart)只使用编号、公开标题、域名、日期和文章链接。工具返回的网址须与入选链接相同。仅搜索引用不计入原文篇数。笔记、评价、关联股票和用户提示词不进入搜索。筛选、综合、趋势回顾及资讯刷新不调用搜索。
 - [读取上限](../../lib/ai/core/research_limits.dart)由智能体保存。按模型排序取每源前 1–20 篇合规链接，保留原引用编号。原厂搜索和设备补读共用这批链接。每篇传给分析模型的节选上限可选 200–12,000 个字符，默认每源 8 篇、每篇 1,200 字。两项设置参与深度研究的缓存键。标题筛选缓存按实际筛选上限区分。原厂工具返回简短摘要，节选字数上限不要求模型扩写。
 - [设备读取](../../lib/ai/feeds/article_reader.dart)只请求入选的公开 HTTPS 文章，不带查询参数、密钥或 Cookie，不跟随重定向。并发 2，每篇限 750 KB、5 秒。每批开始 10 秒后不再启动新请求。标题匹配后按智能体的字数上限提取正文，跳过受限页面。节选仅供本轮分析，报告保存原文篇数。缺少正文时要求模型区分标题推断与检索引用。
 - **失败处理**　工具返回 400、404、422 或无法解析时尝试设备补读。认证失败、限流等错误按请求失败处理。报告须为完整 JSON。逐段检查非空正文和引用编号，缺失、重复、越界的引用会使该段失效。跳过重复段落、照抄标题和夹带网址的段落，只缓存和保存有效分析。没有有效段落时提示首个失败原因。
@@ -130,7 +148,7 @@ flowchart TD
 
 ## 本地存储
 
-[SQLite](../../lib/ai/storage/research_database.dart) 位于应用支持目录 `explore/v4/research.sqlite`，包含 18 张业务表和 1 张 FTS5 全文检索虚拟表。数据库操作在独立 isolate 中执行，研究记录不参与资产同步或导出。
+[SQLite](../../lib/ai/storage/research_database.dart) 位于应用支持目录 `explore/v4/research.sqlite`，包含 19 张业务表和 1 张 FTS5 全文检索虚拟表。数据库操作在独立 isolate 中执行，研究记录不参与资产同步或导出。
 
 首次启用新库时直接建表，旧内测库不导入、不覆盖。数据库版本与资产备份格式相互独立。
 
@@ -138,12 +156,14 @@ flowchart TD
 |---|---|---|
 | 全局配置 | `settings`、`feed_library`、`model_library` | 初始化状态、资讯源库和模型配置 |
 | 智能体 | `researchers`、`agent_stocks`、`feeds` | 研究设置、有序股票列表和订阅 |
+| 自动任务 | `report_jobs` | 最近执行时段及各来源或主题的输入摘要 |
 | 采集与检索 | `checkpoints`、`evidence`、`watches`、`search_index` | 刷新进度、资讯修订、跟踪词和全文检索 |
 | 研究记录 | `reports`、`report_prompts`、`report_feedback`、`report_evidence`、`report_relations`、`notes` | 报告、提示词、评价、引文、来源关系和笔记 |
 | 用量与缓存 | `model_usage`、`model_tokens`、`model_cache` | 按模型统计次数和 Token，按智能体隔离缓存 |
 
 ```mermaid
 erDiagram
+    researchers ||--o{ report_jobs : "按类型和输入去重"
     researchers ||--o{ agent_stocks : "按选择顺序关联"
     reports ||--o| report_prompts : "生成时的提示词"
     reports ||--o| report_feedback : "当前评价"

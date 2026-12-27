@@ -80,7 +80,8 @@ class ResearchArchive {
         }
       });
 
-  Future<({bool alert, int added, List<PublicEvidence> accepted})> ingest(
+  Future<({bool alert, int updates, int added, List<PublicEvidence> accepted})>
+  ingest(
     ResearchAgent agent,
     String origin,
     List<PublicEvidence> batch,
@@ -121,7 +122,7 @@ class ResearchArchive {
       [id, origin],
     ).isEmpty;
     final accepted = <PublicEvidence>[];
-    var alert = false;
+    var updates = 0;
     var added = 0;
     for (final e in const ResearchRuntime().select(batch)) {
       final old = d.select(
@@ -166,13 +167,15 @@ class ResearchArchive {
         ],
       );
       if (!first &&
-          agent.plan.alerts &&
-          now - lastAlert > const Duration(hours: 8).inMilliseconds &&
           (old != null ||
               now - published < const Duration(days: 1).inMilliseconds)) {
-        alert = true;
+        updates++;
       }
     }
+    final alert =
+        updates > 0 &&
+        agent.plan.alerts &&
+        now - lastAlert > const Duration(hours: 8).inMilliseconds;
     d.execute('INSERT OR REPLACE INTO checkpoints VALUES(?,?,?,?,?)', [
       id,
       origin,
@@ -180,7 +183,7 @@ class ResearchArchive {
       now,
       alert ? now : lastAlert,
     ]);
-    return (alert: alert, added: added, accepted: accepted);
+    return (alert: alert, updates: updates, added: added, accepted: accepted);
   });
 
   Future<void> follow(String id, String query, int? cursor) => db.run((d) {
@@ -224,7 +227,13 @@ class ResearchArchive {
       'UPDATE report_feedback SET profile=NULL WHERE agent=? AND profile IS NOT NULL',
       [id],
     );
-    for (final t in ['evidence', 'watches', 'checkpoints', 'model_cache']) {
+    for (final t in [
+      'evidence',
+      'watches',
+      'checkpoints',
+      'model_cache',
+      'report_jobs',
+    ]) {
       d.execute('DELETE FROM $t WHERE agent=?', [id]);
     }
   });

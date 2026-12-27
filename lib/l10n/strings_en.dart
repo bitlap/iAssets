@@ -180,22 +180,28 @@ const Map<String, String> stringsEn = {
   "researchStockHint":
       "AI selects news by source and headline when generating a report.",
   "unlinkAgentSources": "Saving will unlink these sources and clear their archives for this agent only.",
-  "researchOptions": "Refresh and reminders",
   "researchGlobal": "Shared by all agents. Changing or removing a URL clears its archive for linked agents.",
   "researchMacroDesc": "Track Federal Reserve policy, US growth and inflation.",
   "researchChipDesc": "Follow AI chips, GPUs and data centers.",
-  "explorePause": "Pause refresh and reminders",
-  "pauseFeedsHint": "Stops automatic and manual refreshes and all reminders for this agent. Saved news and reports stay available.",
-  "feedFrequency": "News refresh frequency",
   "feedFrequencyHint": "News refreshes on open. Choose an interval to also let the system schedule background refreshes.",
+  "researchOptions": "Automation and alerts",
+  "exploreAuto":
+      "News refreshes without a model. Set each report type separately.",
+  "autoFeeds": "Auto-refresh news",
+  "autoReport": "Generate automatically",
+  "reportWeekly": "Weekly",
+  "reportTime": "Generation time",
+  "reportAlert": "Report ready alert",
+  "reportAlertHint":
+      "Notify me when a new manual or automatic report is ready.",
+  "reportScheduleFee": "Automatic reports use your model and may cost money. If the system delays a run, the app catches up when opened.",
+  "autoNewsHint": "Generate one report per source with new or corrected news.",
+  "autoCombinedHint":
+      "Combine existing news reports. Skip if there are no new reports.",
+  "autoTrendHint": "Analyze 90 days of news by tracked topic, or all news if none are tracked.",
   "feedAlerts": "News alerts",
   "feedAlertsHint": "No alert on the first refresh. After that, get at most one alert every 8 hours for new or corrected news.",
-  "dailyNewsHint":
-      "Get a reminder at the chosen time each day. It won’t refresh the news.",
   "exploreUpdate": "Subscription updated",
-  "exploreDaily": "Daily news reminder",
-  "exploreAuto":
-      "Only news is refreshed. No model is called and no report is generated.",
   "exploreCompany": "Company analysis",
   "researchCompanyDesc": "Assess earnings, business developments, disclosures and operating risks.",
   "researchPrivacy": "Data privacy",

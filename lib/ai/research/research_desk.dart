@@ -4,28 +4,37 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:workmanager/workmanager.dart';
+import 'package:intl/intl.dart';
 import 'package:sqlite3/sqlite3.dart' show Row;
-
-import '../storage/research_database.dart';
-import '../storage/report_store.dart';
+import 'package:workmanager/workmanager.dart';
 
 import '../../l10n/l10n.dart';
-import '../feeds/feed_source.dart';
-import '../feeds/protocols/feed_protocols.dart';
+import '../../services/pro_service.dart';
 import '../core/research_agent.dart';
 import '../core/research_failure.dart';
-import '../core/research_runtime.dart';
-import '../storage/research_store.dart';
-
 import '../core/research_limits.dart';
+import '../core/research_plan.dart';
+import '../core/research_runtime.dart';
+import '../feeds/feed_source.dart';
+import '../feeds/protocols/feed_protocols.dart';
+import '../models/model_calls.dart';
+import '../models/model_capabilities.dart';
+import '../models/research_models.dart';
+import '../models/web_research.dart';
 import '../platform/research_channel.dart';
+import '../storage/automation_ledger.dart';
+import '../storage/report_store.dart';
+import '../storage/research_credential.dart';
+import '../storage/research_database.dart';
+import '../storage/research_store.dart';
 import 'research_journal.dart';
 
 export '../platform/research_channel.dart';
 export 'research_journal.dart';
 
 part 'research_memory.dart';
+part 'report_generation.dart';
+part 'report_automation.dart';
 
 const exploreRefreshTask = 'explore-refresh';
 bool get _mobile => Platform.isAndroid || Platform.isIOS;
@@ -52,6 +61,14 @@ class ResearchDesk extends ChangeNotifier {
   final bool transient;
   final Future<List<PublicEvidence>> Function(FeedSource)? fetcher;
   final _journals = <String, Journal>{};
+  final _manual = <String>{};
+  bool beginManual(String id) => !automating(id) && _manual.add(id);
+  void endManual(String id) => _manual.remove(id);
+  final _automating = <String>{};
+  final _attempted = <(String, ReportKind), int>{};
+  final automationErrors = <(String, ReportKind), ResearchFailure>{};
+  void _reportStateChanged() => notifyListeners();
+  bool automating(String id) => _automating.contains(id);
   final _busy = <String>{};
   final _progress = <String, FeedRefreshProgress>{};
   FeedRefreshProgress? refreshProgress(String id) => _progress[id];
@@ -61,6 +78,8 @@ class ResearchDesk extends ChangeNotifier {
   Map<String, ResearchFailure> failures(String agent) =>
       Map.unmodifiable(_failures[agent] ?? const <String, ResearchFailure>{});
   void _resetErrors(String id) {
+    _attempted.removeWhere((k, _) => k.$1 == id);
+    automationErrors.removeWhere((k, _) => k.$1 == id);
     _progress.remove(id);
     alertFailures.remove(id);
     _failures.remove(id);
@@ -183,12 +202,12 @@ class ResearchDesk extends ChangeNotifier {
     DateTime? deadline,
   }) async {
     if (transient ||
-        a.plan.paused ||
-        (!manual && a.plan.hours == 0) ||
+        (!manual && (a.plan.paused || a.plan.hours == 0)) ||
         !_busy.add(a.id)) {
       return;
     }
-    var completed = 0, added = 0;
+    var completed = 0, added = 0, changedFeeds = 0, changedItems = 0;
+    var sendAlert = false;
     final total = sourceId == null ? a.plan.sources.length : 1;
     void record() =>
         _progress[a.id] = (completed: completed, total: total, added: added);
@@ -257,17 +276,11 @@ class ResearchDesk extends ChangeNotifier {
           final alert = committed.alert;
           issues.remove(feed.id);
           if (alert) j.lastAlert = now;
-          if (alert && valid() && _mobile) {
-            try {
-              await exploreChannel.invokeMethod('alert', {
-                'id': a.id,
-                'body': L10n.t('exploreUpdate'),
-              });
-              if (valid()) alertFailures.remove(a.id);
-            } catch (_) {
-              if (valid()) alertFailures.add(a.id);
-            }
+          if (committed.updates > 0) {
+            changedFeeds++;
+            changedItems += committed.updates;
           }
+          sendAlert = sendAlert || alert;
         } on _SubscriptionChanged {
           return;
         } catch (error) {
@@ -282,6 +295,17 @@ class ResearchDesk extends ChangeNotifier {
         }
       }
       if (valid()) {
+        if (sendAlert && _mobile) {
+          final format = NumberFormat.decimalPattern(L10n.intlLocale);
+          await _alert(
+            a.id,
+            [
+              L10n.t('exploreUpdate'),
+              '${L10n.t("exploreFeed")} · ${format.format(changedFeeds)}',
+              '${L10n.t("reportNews")} · ${format.format(changedItems)}',
+            ].join('  '),
+          );
+        }
         if (issues.isNotEmpty) {
           failed.add(a.id);
         } else {
@@ -295,6 +319,22 @@ class ResearchDesk extends ChangeNotifier {
     }
   }
 
+  Future<void> _alert(
+    String id,
+    String body, {
+    String category = 'feed',
+  }) async {
+    try {
+      await exploreChannel.invokeMethod('alert', {
+        'id': '$id.$category',
+        'body': body,
+      });
+      alertFailures.remove(id);
+    } catch (_) {
+      alertFailures.add(id);
+    }
+  }
+
   int? scheduleError;
   Future<void> schedule(List<ResearchAgent> agents) async {
     if (!_mobile || transient) return;
@@ -305,7 +345,10 @@ class ResearchDesk extends ChangeNotifier {
             .map((a) => a.plan.hours)
             .toList()
           ..sort();
-    final hours = intervals.firstOrNull ?? 0;
+    // One system wake-up can service several independently due schedules.
+    final hours = agents.any((a) => a.plan.hasReports)
+        ? 1
+        : intervals.firstOrNull ?? 0;
     if (Platform.isAndroid) {
       if (hours == 0) {
         await Workmanager().cancelByUniqueName(exploreRefreshTask);
@@ -323,12 +366,9 @@ class ResearchDesk extends ChangeNotifier {
     }
     final code = await exploreChannel.invokeMethod<int>('schedule', {
       'hours': hours,
-      'daily': active
-          .map((a) => a.plan.dailyMinute)
-          .whereType<int>()
-          .toSet()
-          .toList(),
-      'body': L10n.t('exploreDaily'),
+      // Cancel legacy fixed-time notifications. Only real completions alert.
+      'daily': <int>[],
+      'body': L10n.t('exploreUpdate'),
     });
     scheduleError = code == 0 ? null : code;
     notifyListeners();
@@ -356,15 +396,22 @@ class ResearchDesk extends ChangeNotifier {
       if (epoch != _epoch || revision != _revision) return false;
       if (Platform.isAndroid && alreadyLoaded && !background && reschedule) {
         // A WorkManager engine can commit while the foreground isolate sleeps.
-        final fresh = await archive.load(includeReports: false);
+        final fresh = await archive.load();
         if (epoch != _epoch || revision != _revision) return false;
         for (final entry in fresh.entries) {
           final id = entry.key, newer = entry.value;
           final current = journal(id);
-          if (busy(id) ||
-              !newer.checked.entries.any(
-                (e) => e.value > (current.checked[e.key] ?? 0),
-              )) {
+          if (busy(id) || automating(id)) continue;
+          final known = current.reports.map((r) => r.key).toSet();
+          if (newer.reports.any((r) => !known.contains(r.key))) {
+            current.reports
+              ..clear()
+              ..addAll(newer.reports);
+            notifyListeners();
+          }
+          if (!newer.checked.entries.any(
+            (e) => e.value > (current.checked[e.key] ?? 0),
+          )) {
             continue;
           }
           if (current.checked.entries.any(
@@ -372,7 +419,9 @@ class ResearchDesk extends ChangeNotifier {
           )) {
             continue;
           }
-          newer.reports.addAll(current.reports);
+          newer.reports
+            ..clear()
+            ..addAll(current.reports);
           _journals[id] = newer;
           for (final e in newer.checked.entries) {
             if (e.value > (current.checked[e.key] ?? 0)) {
@@ -391,7 +440,7 @@ class ResearchDesk extends ChangeNotifier {
         }
       }
       final deadline = background
-          ? DateTime.now().add(const Duration(seconds: 10))
+          ? DateTime.now().add(Duration(seconds: Platform.isIOS ? 23 : 90))
           : null;
       final active = agents
           .where((a) => a.plan.hours > 0 && !a.plan.paused)
@@ -406,6 +455,18 @@ class ResearchDesk extends ChangeNotifier {
           break;
         }
         await refresh(a, deadline: deadline);
+      }
+      if (agents.any((a) => a.plan.hasReports)) {
+        final pro = ProService.instance;
+        if (background && !pro.isPro) await pro.refresh();
+        for (final agent in agents) {
+          if (epoch != _epoch || revision != _revision || !pro.isPro) break;
+          await runDueReports(
+            agent,
+            eligible: () => pro.isPro,
+            deadline: deadline,
+          );
+        }
       }
       return epoch == _epoch && !active.any((a) => failed.contains(a.id));
     } catch (_) {

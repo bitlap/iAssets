@@ -186,21 +186,29 @@ const Map<String, String> stringsTr = {
   "researchStockHint":
       "Yapay zekâ rapor için haberleri kaynak ve başlığa göre seçer.",
   "unlinkAgentSources": "Kaydettiğinizde bu kaynakların bağlantısı kesilir ve arşivleri yalnızca bu ajan için silinir.",
-  "researchOptions": "Yenileme ve hatırlatıcılar",
   "researchGlobal": "Herkes için ortaktır. URL değişikliği veya silinmesi bağlı ajanlardaki ilgili arşivi temizler.",
   "researchMacroDesc": "Fed, ABD büyümesi ve enflasyonunu izle.",
   "researchChipDesc": "Yapay zekâ çipleri, GPU ve veri merkezlerini izle.",
-  "explorePause": "Yenilemeyi ve hatırlatıcıları duraklat",
-  "pauseFeedsHint": "Otomatik ve elle yenilemeyi ve hatırlatıcıları durdurur. Kayıtlı haberler ve raporlar erişilebilir kalır.",
-  "feedFrequency": "Haber yenileme sıklığı",
   "feedFrequencyHint": "Haberler açılışta yenilenir. Aralık seçerseniz sistem arka planda yenilemeyi de planlar.",
+  "researchOptions": "Otomasyon ve bildirimler",
+  "exploreAuto":
+      "Haber yenileme yapay zekâ kullanmaz. Her raporu ayrı ayarlayın.",
+  "autoFeeds": "Haberleri otomatik yenile",
+  "autoReport": "Otomatik oluştur",
+  "reportWeekly": "Haftalık",
+  "reportTime": "Oluşturma saati",
+  "reportAlert": "Rapor bildirimi",
+  "reportAlertHint":
+      "Elle veya otomatik oluşturulan rapor hazır olduğunda bildir.",
+  "reportScheduleFee":
+      "Model ücretli olabilir. Geciken görevler uygulama açıldığında çalışır.",
+  "autoNewsHint":
+      "Yeni veya düzeltilmiş haberleri olan her kaynak için rapor oluştur.",
+  "autoCombinedHint": "Yeni haber raporları varsa mevcut raporları özetle.",
+  "autoTrendHint": "Takip edilen konular için son 90 günlük haberleri, konu yoksa tümünü analiz et.",
   "feedAlerts": "Haber bildirimleri",
   "feedAlertsHint": "İlk yenilemede bildirim gönderilmez. Sonrasında yeni veya düzeltilmiş haberler için 8 saatte en fazla bir bildirim gönderilir.",
-  "dailyNewsHint": "Haberleri yenilemeden her gün seçilen saatte hatırlatır.",
   "exploreUpdate": "Abonelik güncellendi",
-  "exploreDaily": "Günlük haber hatırlatıcısı",
-  "exploreAuto":
-      "Yalnızca haberler yenilenir. Model çağrılmaz ve rapor oluşturulmaz.",
   "exploreCompany": "Şirket analizi",
   "researchCompanyDesc":
       "Sonuçları, gelişmeleri, duyuruları ve riskleri inceleyin.",

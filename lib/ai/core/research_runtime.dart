@@ -21,7 +21,7 @@ abstract interface class ResearchSource {
 typedef ResearchClaim = ({String text, Set<String> evidenceIds});
 
 /// Implementations receive public facts only. A profile is not a permit.
-/// Bind a provider only to a specific foreground request.
+/// Bind a provider only to a specific request.
 abstract interface class ResearchProvider {
   ModelService get service;
   Future<bool> available(ModelProfile profile);

@@ -22,7 +22,7 @@ part 'model_response.dart';
 part 'report_synthesis.dart';
 part 'report_translation.dart';
 
-/// The adapter is created for one foreground request. Authentication never
+/// The adapter is created for one request. Authentication never
 /// flows through agent persistence, analytics, or source requests.
 class BriefProvider implements ResearchProvider {
   BriefProvider(

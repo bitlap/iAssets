@@ -59,7 +59,7 @@ class ValuationBridgePlugin : FlutterPlugin, ActivityAware {
             io.flutter.plugin.common.StandardMethodCodec.INSTANCE, messenger.makeBackgroundTaskQueue())
         val bridge = ExploreBridge(context)
         explore.setMethodCallHandler { call, result ->
-            if (!hasActivity && call.method != "alert") result.notImplemented()
+            if (!hasActivity && call.method !in setOf("alert", "hasKey", "readKey")) result.notImplemented()
             else bridge.handle(call, result)
         }
         channels = listOf(buildChannel, integrityChannel, cryptoChannel, explore)

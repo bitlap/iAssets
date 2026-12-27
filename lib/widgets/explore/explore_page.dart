@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io' show Platform;
 
-import 'package:flutter/foundation.dart' show listEquals, mapEquals, setEquals;
+import 'package:flutter/foundation.dart' show listEquals, mapEquals;
 import 'package:material_ui/material_ui.dart';
-import 'package:intl/intl.dart' show NumberFormat;
+import 'package:intl/intl.dart' show DateFormat, NumberFormat;
 import 'package:url_launcher/url_launcher.dart';
 
 import 'model_usage_panel.dart';
@@ -21,7 +21,6 @@ import '../common/sliver_empty_state.dart';
 import '../../ai/feeds/feed_rights.dart';
 import '../../ai/models/model_calls.dart';
 import '../../ai/models/model_capabilities.dart';
-import '../../ai/models/web_research.dart';
 import '../../ai/core/research_agent.dart';
 import '../../ai/core/research_limits.dart';
 import '../../ai/storage/research_credential.dart';
@@ -59,6 +58,7 @@ import '../common/sensitive_text.dart';
 part 'explore_feedback.dart';
 part 'explore_style.dart';
 part 'explore_editor.dart';
+part 'automation_settings.dart';
 part 'explore_key.dart';
 part 'explore_memory.dart';
 part 'explore_history.dart';
@@ -468,8 +468,11 @@ class _ExplorePageState extends State<ExplorePage>
       if (updated != null &&
           (section == _Section.create ||
               (section == _Section.agent &&
-                  jsonEncode(agent.plan.toJson()) !=
-                      jsonEncode(updated.plan.toJson()))) &&
+                  (agent.plan.paused ||
+                      !listEquals(
+                        agent.plan.sources,
+                        updated.plan.sources,
+                      )))) &&
           updated.plan.sources.isNotEmpty &&
           !updated.plan.paused) {
         _visited.remove(updated.id);

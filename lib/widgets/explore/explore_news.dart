@@ -165,341 +165,54 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
     List<Json> feedback = const [],
   }) async {
     if (generating || events.isEmpty) return;
+    if (!desk.beginManual(agent.id)) {
+      CenterToast.warning(context, L10n.t('aiGenerating'));
+      return;
+    }
     final snapshot = agent;
-    final prompts = snapshot.prompts.resolved();
-    final config = snapshot.profile;
-    final service = config.service;
-    if (service == ModelService.rules) return;
     final language = L10n.currentLocale.toLanguageTag();
-    final title = [
-      config.vendorLabel,
-      config.model,
-    ].where((s) => s.isNotEmpty).join(' · ');
-    final remote = config.remote && !desk.transient;
-    final calls = ModelCalls(
-      desk.archive.db,
-      snapshot.id,
-      budget: ResearchCredential(snapshot).budget,
-    );
-    String? token;
     bool active() =>
         mounted &&
         !cancelled &&
         agent == snapshot &&
         language == L10n.currentLocale.toLanguageTag() &&
         ModalRoute.of(context)?.isCurrent == true;
-    final observed = <ModelFeature>{};
-    Future<void> recordFeatures(Set<ModelFeature> features) async {
-      final added = features.difference(observed);
-      if (added.isEmpty || !remote || !active()) return;
-      await ResearchCredential(snapshot).recordCapabilities(calls.db, added);
-      observed.addAll(added);
-    }
-
-    Future<bool> valid(List<PublicEvidence> packet) async {
-      if (!active()) return false;
-      final current = desk.transient
-          ? packet.every((e) => journal.events[e.id] == e)
-          : await desk.archive.current(snapshot.id, packet);
-      return current && active();
-    }
-
-    Future<bool> prepare(List<PublicEvidence> packet) async {
-      if (!await valid(packet)) return false;
-      if (service != ModelService.apple && token == null) {
-        final usage = remote ? await calls.usage() : null;
-        if (usage?.exhausted == true) throw const LimitReached();
-        if (!remote || !active()) return false;
-        token = await ResearchCredential(snapshot).forReport(calls.db);
-        if (token == null && active() && mounted) {
-          CenterToast.warning(context, L10n.t('selectTestedModel'));
-        }
-        if (token == null || !active()) return false;
-      }
-      return active();
-    }
-
+    final previous = journal.reports.firstOrNull;
     final clock = started ?? Stopwatch();
     var source = '';
-    var sourceStart = Duration.zero;
-    String stories(String n) => '${L10n.t("reportNews")} $n';
-    final headlineLimit =
-        snapshot.webResearch &&
-            !desk.transient &&
-            snapshot.reading.articles > ResearchLimits.storiesPerSource
-        ? snapshot.reading.articles
-        : ResearchLimits.storiesPerSource;
-    Future<List<int>> screen(List<PublicEvidence> batch) async {
-      Future<List<int>> send() => BriefProvider(
-        service,
-        token: token ?? '',
-        onTokens: remote ? calls.recordTokens : null,
-        onCapabilities: recordFeatures,
-        stocks: snapshot.plan.stocks,
-        prompts: prompts,
-      ).screen(config, batch, limit: headlineLimit);
-      if (desk.transient) {
-        if (!await prepare(batch)) throw StateError('Screening cancelled');
-        return send();
-      }
-      return calls.screen(
-        config,
-        batch,
-        snapshot.plan.stocks,
-        send,
-        limit: headlineLimit,
-        authorize: () => prepare(batch),
-        prompts: prompts,
-      );
-    }
-
-    Future<ResearchReport?> analyze(
-      List<PublicEvidence> packet, {
-      String? origin,
-      ReportSynthesis? synthesis,
-    }) async {
-      if (!await valid(packet)) return null;
-      final writing = synthesis != null
-          ? 'reportCombining'
-          : review != null
-          ? 'reportTrending'
-          : 'reportWriting';
-      String description([int? originals]) => [
-        if (source.isNotEmpty) source,
-        if (synthesis != null)
-          '${L10n.t("exploreFeed")} ${_count(synthesis.inputs.length)}',
-        stories(_count(packet.length)),
-        if (originals != null)
-          '${L10n.t("originalsRead")} ${_count(originals)}',
-      ].join(' · ');
-      _showStage(writing, description());
-      final online =
-          snapshot.webResearch &&
-          origin != null &&
-          synthesis == null &&
-          review == null &&
-          !desk.transient;
-      final request = ModelRequest(
-        config,
-        packet,
-        language,
-        boundary,
-        trend: review != null,
-        webResearch: online,
-        reading: snapshot.reading,
-        stocks: snapshot.plan.stocks,
-        prompts: prompts,
-        synthesis: synthesis,
-      );
-      final versions = ResearchNote.versions(synthesis?.notes ?? const []);
-      final sourceKeys = synthesis?.sourceReportKeys ?? const <int>[];
-      final previous = journal.reports
-          .where(
-            (r) =>
-                listEquals(r.sourceReportKeys, sourceKeys) &&
-                mapEquals(r.noteVersions, versions) &&
-                r.requestKey == request.fingerprint &&
-                r.sourceId == origin &&
-                r.topic == topic &&
-                r.locale == language &&
-                r.claims.isNotEmpty &&
-                jsonEncode(r.review?.toJson()) == jsonEncode(review?.toJson()),
-          )
-          .firstOrNull;
-      final age = previous == null
-          ? null
-          : DateTime.now().difference(previous.time);
-      if (!remote &&
-          previous != null &&
-          age != null &&
-          !age.isNegative &&
-          age < ResearchLimits.cacheLifetime) {
-        return previous;
-      }
-      final cached = remote ? await calls.cached(request) : null;
-      if (!active()) return null;
-      int? originalCount = previous?.originalCount;
-      List<ResearchClaim> claims;
-      if (cached != null) {
-        claims = cached;
-      } else {
-        if (!await prepare(packet)) return null;
-        var articles = <int, ArticleContext>{};
-        Future<void> enrich() async {
-          _showStage('reportReading', description());
-          articles = await WebResearch().gather(
-            config,
-            packet,
-            active: active,
-            reading: snapshot.reading,
-            search: remote
-                ? (items) async {
-                    if (!await valid(packet)) return {};
-                    return await calls.lookup(
-                          () => BriefProvider(
-                            service,
-                            token: token!,
-                            onTokens: calls.recordTokens,
-                            onCapabilities: recordFeatures,
-                          ).search(config, items),
-                        ) ??
-                        {};
-                  }
-                : null,
-          );
-          if (!await valid(packet)) return;
-          originalCount = articles.values
-              .where((e) => e.kind != ArticleKind.citation)
-              .length;
-          _showStage(writing, description(originalCount));
-        }
-
-        Future<List<ResearchClaim>> send() async {
-          final runtime = PublicResearch(
-            providers: [
-              BriefProvider(
-                service,
-                token: token ?? '',
-                onTokens: remote ? calls.recordTokens : null,
-                onCapabilities: recordFeatures,
-                stocks: snapshot.plan.stocks,
-                prompts: prompts,
-                language: language,
-                articles: articles,
-                boundary: boundary,
-                trend: review != null,
-                synthesis: synthesis,
-              ),
-            ],
-          );
-          return runtime.summarize(
-            profile: config,
-            events: packet,
-            authorize: (_, items) => valid(items),
-          );
-        }
-
-        if (remote) {
-          claims = await calls.run(
-            request,
-            send,
-            authorize: () => valid(packet),
-            beforeSend: online ? enrich : null,
-          );
-        } else {
-          if (online) await enrich();
-          if (!await valid(packet)) return null;
-          claims = await send();
-        }
-      }
-      if (!await valid(packet)) return null;
-      if (claims.isEmpty) {
-        throw const ResearchFailure('aiReportEmpty');
-      }
-      if (cached != null &&
-          previous != null &&
-          listEquals(previous.events, packet) &&
-          previous.claims.length == claims.length &&
-          claims.indexed.every((entry) {
-            final old = previous.claims[entry.$1];
-            return old.text == entry.$2.text &&
-                setEquals(old.evidenceIds, entry.$2.evidenceIds);
-          })) {
-        return previous;
-      }
-      _showStage('reportSaving', description(originalCount));
-      final result = ResearchReport(
-        DateTime.now(),
-        title,
-        packet,
-        claims,
-        feedbackCount: synthesis?.feedback.length ?? 0,
-        noteVersions: versions,
-        sourceReportKeys: sourceKeys,
-        sourceId: origin,
-        originalCount: originalCount,
-        generationTime:
-            clock.elapsed - (origin == null ? Duration.zero : sourceStart),
-        requestKey: request.fingerprint,
-        prompts: request.promptSnapshot,
-        locale: language,
-        cached: cached != null,
-        review: review,
-        topic: topic,
-      );
-      await desk.report(snapshot.id, result);
-      return result;
-    }
-
     _begin(clock, 'aiGenerating');
     try {
-      ResearchReport? result;
-      if (sources == null) {
-        result = await analyze(
-          events.take(ResearchLimits.storiesPerSource).toList(),
-        );
-      } else {
-        final reports = <ResearchReport>[];
-        final labels = {
-          for (final f in snapshot.plan.sources)
-            FeedSource(f.address, f.branch).id: f.purpose.trim().isEmpty
-                ? Uri.parse(f.address).host
-                : f.purpose.trim(),
-        };
-        for (final (i, entry) in sources.entries.indexed) {
-          if (!active()) return;
-          sourceStart = combine ? clock.elapsed : Duration.zero;
-          source = [
-            if (sources.length > 1)
-              '${L10n.t("reportProcessed")} ${_count(i)}/${_count(sources.length)}',
-            labels[entry.key] ?? entry.value.first.source.host,
-          ].join(' · ');
-          if (!await valid(entry.value)) return;
-          final List<PublicEvidence> selected;
-          try {
-            selected = await screenHeadlines(
-              entry.value,
-              screen,
-              limit: headlineLimit,
-              onBatch: (first, last, total) {
-                final range = total == 1
-                    ? _count(total)
-                    : '${_count(first)}–${_count(last)}/${_count(total)}';
-                _showStage('reportScreening', '$source · ${stories(range)}');
-              },
-            );
-          } on FormatException {
-            throw const ResearchFailure('aiSelectionInvalid');
-          }
-          if (!await valid(entry.value)) return;
-          if (selected.isEmpty) continue;
-          final report = await analyze(selected, origin: entry.key);
-          if (report == null || !active()) return;
-          reports.add(report);
-        }
-        if (reports.isEmpty) {
-          if (mounted && active()) {
+      final result = await desk.generateReport(
+        snapshot,
+        events,
+        isActive: active,
+        progress: _showStage,
+        onSource: (v) => source = v,
+        onEmpty: () {
+          if (active()) {
             CenterToast.warning(context, L10n.t('exploreEmptyFeed'));
           }
-          return;
-        }
-        if (!combine && reports.length == 1) {
-          result = reports.single;
-        } else {
-          if (!await valid(reports.expand((r) => r.events).toList())) return;
-          if (!active()) return;
-          source = '';
-          final synthesis = ReportSynthesis(
-            reports,
-            notes: notes,
-            feedback: feedback,
-          );
-          result = await analyze(synthesis.events, synthesis: synthesis);
-        }
-      }
+        },
+        review: review,
+        topic: topic,
+        boundary: boundary,
+        sources: sources,
+        combine: combine,
+        started: clock,
+        notes: notes,
+        feedback: feedback,
+      );
       if (result != null && active()) {
         _finish();
-        await _report(result);
+        if (previous != result && journal.reports.firstOrNull == result) {
+          final kind = review != null
+              ? ReportKind.trend
+              : combine
+              ? ReportKind.combined
+              : ReportKind.news;
+          await desk.reportAlert(snapshot, kind, 1);
+        }
+        if (active()) await _report(result);
       }
     } catch (error) {
       if (!mounted || !active()) return;
@@ -513,6 +226,7 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
         ].join(' · '),
       );
     } finally {
+      desk.endManual(snapshot.id);
       if (identical(_clock, clock)) _finish();
     }
   }
@@ -681,6 +395,18 @@ class _NewsState extends State<_News>
         DetailPanel(
           children: [
             _sectionHeading(Icons.auto_awesome, L10n.t('combinedReport')),
+            if (desk.automating(agent.id)) _explanation('aiGenerating'),
+            for (final k in ReportKind.values)
+              if (desk.automationErrors[(agent.id, k)]
+                  case final ResearchFailure error)
+                Text(
+                  '${L10n.t(k.label)} · ${_problem(error, model: true, persistent: true)}',
+                  style: TextStyles.body13.copyWith(
+                    color: AppColors.warningText,
+                  ),
+                ),
+            if (desk.alertFailures.contains(agent.id) && agent.plan.hasAlerts)
+              _explanation('reminderAllow'),
             if (latest == null)
               Text(
                 agent.plan.description.isEmpty
@@ -866,7 +592,7 @@ class _NewsState extends State<_News>
             ),
           ),
           children: [
-            if (issue != null && !agent.plan.paused && !desk.transient)
+            if (issue != null && !desk.transient)
               TextButton.icon(
                 key: ValueKey('retry-$id'),
                 icon: const Icon(Icons.refresh, size: 18),
@@ -984,23 +710,20 @@ class _NewsState extends State<_News>
                 : _sectionAction(
                     Icons.refresh,
                     L10n.t('cryptoRefresh'),
-                    agent.plan.paused ||
-                            desk.transient ||
-                            generating ||
-                            feeds.isEmpty
+                    desk.transient || generating || feeds.isEmpty
                         ? null
                         : () => _refresh(),
                   ),
           ),
           if (!preview && feeds.isNotEmpty) _explanation('newsRefreshHint'),
-          if (desk.alertFailures.contains(agent.id) && agent.plan.alerts)
+          if (desk.alertFailures.contains(agent.id) && agent.plan.hasAlerts)
             Text(
               '${L10n.t("exploreUpdate")} · ${L10n.t("reminderAllow")}',
               style: TextStyles.body13.copyWith(color: AppColors.warningText),
             ),
           if (desk.scheduleError != null &&
-              agent.plan.hours > 0 &&
-              !agent.plan.paused)
+              (agent.plan.hasReports ||
+                  agent.plan.hours > 0 && !agent.plan.paused))
             Text(
               '${Platform.isAndroid ? 'Android' : 'iOS'} · ${L10n.t("cryptoRefresh")} · ${L10n.t("activityDisabled")} (${desk.scheduleError})',
               style: TextStyles.body13.copyWith(color: AppColors.warningText),
@@ -1047,7 +770,6 @@ class _NewsState extends State<_News>
         onRefresh: () async {
           if (!desk.busy(agent.id) &&
               !generating &&
-              !agent.plan.paused &&
               !desk.transient &&
               feeds.isNotEmpty) {
             await _refresh();

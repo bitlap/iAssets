@@ -20,7 +20,8 @@ import 'package:material_ui/material_ui.dart';
 class _Archive extends ResearchArchive {
   _Archive() : super(const ResearchDatabase(null));
   @override
-  Future<({bool alert, int added, List<PublicEvidence> accepted})> ingest(
+  Future<({bool alert, int updates, int added, List<PublicEvidence> accepted})>
+  ingest(
     ResearchAgent agent,
     String origin,
     List<PublicEvidence> batch,
@@ -28,7 +29,7 @@ class _Archive extends ResearchArchive {
     int now,
     int lastAlert, {
     FeedSource? scheduledFeed,
-  }) async => (alert: false, added: batch.length, accepted: batch);
+  }) async => (alert: false, updates: 0, added: batch.length, accepted: batch);
 
   final MemoryEntry row = (
     event: (

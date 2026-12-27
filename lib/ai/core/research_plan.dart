@@ -1,4 +1,6 @@
 import 'research_types.dart';
+import 'report_schedule.dart';
+export 'report_schedule.dart';
 
 typedef FeedSpec = ({ResearchBranch branch, String address, String purpose});
 
@@ -25,13 +27,17 @@ class ResearchPlan {
     description: description,
     stocks: stocks,
     hours: hours,
-    dailyMinute: dailyMinute,
+    reports: reports,
     alerts: alerts,
     paused: paused,
   );
 
   final int hours;
-  final int? dailyMinute;
+  final Map<ReportKind, ReportSchedule> reports;
+  ReportSchedule schedule(ReportKind kind) =>
+      reports[kind] ?? const ReportSchedule();
+  bool get hasReports => reports.values.any((s) => s.enabled);
+  bool get hasAlerts => alerts || reports.values.any((s) => s.notify);
   final bool alerts, paused;
 
   const ResearchPlan({
@@ -39,7 +45,7 @@ class ResearchPlan {
     this.description = '',
     this.stocks = const [],
     this.hours = 0,
-    this.dailyMinute,
+    this.reports = const {},
     this.alerts = false,
     this.paused = false,
   }) : sources = subscriptions;
@@ -68,7 +74,7 @@ class ResearchPlan {
       sources.map((f) => (f.branch, f.address)).toSet().length ==
           sources.length &&
       intervals.contains(hours) &&
-      (dailyMinute == null || dailyMinute! >= 0 && dailyMinute! < 1440) &&
+      reports.values.every((s) => s.valid) &&
       description.length <= 512 &&
       stocks.every((s) => s.id.isNotEmpty && s.code.trim().isNotEmpty) &&
       stocks.map((s) => s.id).toSet().length == stocks.length;
@@ -81,7 +87,10 @@ class ResearchPlan {
     'description': description,
     'stocks': stocks.map((s) => s.toJson()).toList(),
     'hours': hours,
-    'daily': dailyMinute,
+    'reports': {
+      for (final k in ReportKind.values)
+        if (reports.containsKey(k)) k.name: reports[k]!.toJson(),
+    },
     'alerts': alerts,
     'paused': paused,
   };
@@ -100,7 +109,11 @@ class ResearchPlan {
         for (final item in j['stocks'] ?? []) ResearchStock.fromJson(item),
       ]),
       hours: j['hours'],
-      dailyMinute: j['daily'],
+      reports: Map.unmodifiable({
+        for (final kind in ReportKind.values)
+          if (j['reports']?[kind.name] case final Json data)
+            kind: ReportSchedule.fromJson(data),
+      }),
       alerts: j['alerts'],
       paused: j['paused'],
     );
