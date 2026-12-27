@@ -178,9 +178,7 @@ class _ModelListState extends State<_ModelList> {
 }
 
 extension _ModelDisplay on ModelProfile {
-  String get vendorLabel => provider.isNotEmpty
-      ? provider
-      : service == ModelService.custom
+  String get vendorLabel => service == ModelService.custom
       ? Uri.tryParse(endpoint)?.host ?? 'HTTPS'
       : _service(service);
 }
@@ -324,11 +322,10 @@ class _ModelKeyState extends State<_ModelKey>
       final access = DetailPanel(
         children: [
           _sectionHeading(Icons.key_outlined, 'API Key *'),
-          if (p.service == ModelService.custom)
-            Text(
-              BriefProvider.target(p).toString(),
-              style: TextStyles.body13Grey,
-            ),
+          Text(
+            BriefProvider.target(p).toString(),
+            style: TextStyles.body13Grey,
+          ),
           TextField(
             key: const ValueKey('model-secret'),
             controller: controller,

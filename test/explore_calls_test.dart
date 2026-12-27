@@ -15,7 +15,7 @@ import 'package:http/testing.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const profile = ModelProfile(service: ModelService.openAI, model: 'test');
+  const profile = ModelProfile(service: ModelService.deepSeek, model: 'test');
   late Directory directory;
   late ModelCalls calls;
   final day = DateTime(2026, 12, 31, 23, 59);
@@ -87,7 +87,7 @@ void main() {
         id: 'two',
         name: 'second',
         profile: const ModelProfile(
-          service: ModelService.openAI,
+          service: ModelService.deepSeek,
           model: 'different',
         ),
       ),
@@ -259,7 +259,7 @@ void main() {
         null,
       ),
       ModelRequest(
-        const ModelProfile(service: ModelService.deepSeek, model: 'test'),
+        const ModelProfile(service: ModelService.mistral, model: 'test'),
         events,
         'en',
         null,

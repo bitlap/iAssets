@@ -10,7 +10,15 @@ import '../platform/research_channel.dart';
 class ResearchCredential {
   ResearchCredential(ResearchAgent agent) : this.forModel(agent.profile);
   ResearchCredential.forModel(ModelProfile profile)
-    : account = researchId(jsonEncode(['model-library', profile.toJson()]));
+    : account = researchId(
+        jsonEncode([
+          'model-library',
+          profile.service.name,
+          profile.model,
+          profile.baseUrl,
+          profile.wire.name,
+        ]),
+      );
   String get budget => 'model:$account';
   final String account;
 

@@ -1,108 +1,12 @@
 import 'dart:math';
 
 import '../../l10n/l10n.dart';
+import '../models/model_catalog.dart';
 import 'research_plan.dart';
-
 import 'research_types.dart';
+
+export '../models/model_catalog.dart';
 export 'research_types.dart';
-
-enum ModelService {
-  rules(''),
-  apple('Apple Foundation Models'),
-  openAI('OpenAI'),
-  anthropic('Anthropic'),
-  gemini('Gemini'),
-  deepSeek('DeepSeek'),
-  custom('HTTPS');
-
-  const ModelService(this.label);
-  final String label;
-}
-
-enum ModelProtocol {
-  chat('Chat Completions'),
-  responses('Responses'),
-  messages('Messages'),
-  generate('generateContent'),
-  converse('Bedrock Converse');
-
-  const ModelProtocol(this.label);
-  final String label;
-}
-
-/// A preference, never a credential or authorization to send a request.
-class ModelProfile {
-  const ModelProfile({
-    this.service = ModelService.rules,
-    this.model = '',
-    this.endpoint = '',
-    this.protocol = ModelProtocol.chat,
-    this.provider = '',
-  });
-  final ModelService service;
-  final String model, endpoint, provider;
-  final ModelProtocol protocol;
-  bool matches(ModelProfile other) =>
-      service == other.service &&
-      model == other.model &&
-      endpoint == other.endpoint &&
-      protocol == other.protocol &&
-      provider == other.provider;
-
-  bool get remote =>
-      service != ModelService.rules && service != ModelService.apple;
-  ModelProtocol get wire => switch (service) {
-    ModelService.custom => protocol,
-    ModelService.anthropic => ModelProtocol.messages,
-    _ => ModelProtocol.chat,
-  };
-
-  bool get valid {
-    if (service != ModelService.custom &&
-        (provider.isNotEmpty || protocol != ModelProtocol.chat)) {
-      return false;
-    }
-    if (!RegExp(r'^[a-zA-Z0-9._-]{0,96}$').hasMatch(provider)) return false;
-    if (service == ModelService.rules || service == ModelService.apple) {
-      return model.isEmpty && endpoint.isEmpty;
-    }
-    if (!RegExp(r'^[a-zA-Z0-9@~][a-zA-Z0-9@~._:/-]{0,159}$').hasMatch(model) ||
-        model.startsWith('sk-')) {
-      return false;
-    }
-    if (service != ModelService.custom) return endpoint.isEmpty;
-    final url = Uri.tryParse(endpoint);
-    return url != null &&
-        url.scheme == 'https' &&
-        url.host.isNotEmpty &&
-        url.userInfo.isEmpty &&
-        !url.hasQuery &&
-        !url.hasFragment &&
-        !endpoint.contains('@') &&
-        !endpoint.contains(r'\') &&
-        !endpoint.contains(r'$') &&
-        !endpoint.contains(RegExp(r'\s'));
-  }
-
-  Json toJson() => {
-    'service': service.name,
-    'model': model,
-    'endpoint': endpoint,
-    'protocol': protocol.name,
-    'provider': provider,
-  };
-  factory ModelProfile.fromJson(Json j) {
-    final profile = ModelProfile(
-      service: ModelService.values.byName(j['service']),
-      model: j['model'],
-      endpoint: j['endpoint'],
-      protocol: ModelProtocol.values.byName(j['protocol']),
-      provider: j['provider'],
-    );
-    if (!profile.valid) throw const FormatException('Invalid model profile');
-    return profile;
-  }
-}
 
 /// IDs remain local. Two notes can have the same content and timestamp.
 class ResearchNote {

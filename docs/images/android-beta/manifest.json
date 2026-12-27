@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "baed70ed5e92a3cb983beb986418df95e8f0cd5eb6844c911db9352a554bde42",
+    "uiSha256": "f603e471a3bcc0252efceb8d00c8fede520fd4bd190c06b5a836ca7ecee96ffe",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "三语手机和平板各八个场景及总览已重拍并核对。股票卡片右上角显示 AI 探索，总览无重复入口，平板保留平仓记录。后续仅调整探索内页与测试，不影响展示图。"
+    "reason": "核对手机和平板三语八个场景，展示图未包含模型选择页，股票卡片入口不变。"
   }
 }

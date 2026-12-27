@@ -14,7 +14,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 void main() {
-  const profile = ModelProfile(service: ModelService.openAI, model: 'test');
+  const profile = ModelProfile(service: ModelService.deepSeek, model: 'test');
   const defaults = AgentPrompts();
   final custom = defaults
       .change(PromptKind.role, 'my-role')

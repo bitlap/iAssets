@@ -154,7 +154,7 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
     if (service == ModelService.rules) return;
     final language = L10n.currentLocale.toLanguageTag();
     final title = [
-      config.provider.isEmpty ? _service(service) : config.provider,
+      config.vendorLabel,
       config.model,
     ].where((s) => s.isNotEmpty).join(' · ');
     final remote = config.remote && !desk.transient;

@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:assets/ai/feeds/feed_source.dart';
-import 'package:assets/ai/models/model_catalog.dart';
 import 'package:assets/ai/core/research_agent.dart';
 import 'package:assets/ai/research/research_desk.dart';
 import 'package:assets/ai/models/research_models.dart';
@@ -175,24 +174,20 @@ void main() {
     expect(desk.journal(agent.id).visible(agent), [event]);
   });
 
-  for (final service in ModelService.values.where(
-    (s) => s != ModelService.apple && s != ModelService.rules,
-  )) {
-    test('request and response contract for ${service.name}', () async {
-      final profile = ModelProfile(
-        service: service,
+  test(
+    'custom HTTPS uses the specified endpoint and isolates credentials',
+    () async {
+      const profile = ModelProfile(
+        service: ModelService.custom,
         model: 'demo-v1',
-        endpoint: service == ModelService.custom
-            ? 'https://model.example.com/v1'
-            : '',
+        endpoint: 'https://model.example.com/v1',
       );
-      final claude = service == ModelService.anthropic;
       final client = MockClient((request) async {
-        expect(request.url, BriefProvider.target(profile));
         expect(
-          request.headers[claude ? 'x-api-key' : 'authorization'],
-          claude ? 'temp' : 'Bearer temp',
+          request.url.toString(),
+          'https://model.example.com/v1/chat/completions',
         );
+        expect(request.headers['authorization'], 'Bearer temp');
         expect(request.followRedirects, isFalse);
         expect(request.body, contains('Chip supply'));
         expect(request.body, isNot(contains('private name')));
@@ -200,33 +195,29 @@ void main() {
         expect(request.body, isNot(contains('example.com/one')));
         const summary = '[{"text":"Chip supply","id":1}]';
         return http.Response(
-          jsonEncode(
-            claude
-                ? {
-                    'content': [
-                      {'type': 'text', 'text': summary},
-                    ],
-                  }
-                : {
-                    'choices': [
-                      {
-                        'message': {'content': summary},
-                      },
-                    ],
-                  },
-          ),
+          jsonEncode({
+            'choices': [
+              {
+                'message': {'content': summary},
+              },
+            ],
+          }),
           200,
         );
       });
-      final provider = BriefProvider(service, token: 'temp', client: client);
+      final provider = BriefProvider(
+        profile.service,
+        token: 'temp',
+        client: client,
+      );
       final results = await PublicResearch(providers: [provider]).summarize(
         profile: profile,
         events: [event],
         authorize: (_, _) async => true,
       );
       expect(results.single.evidenceIds, {event.id});
-    });
-  }
+    },
+  );
 
   test(
     'unsubstantiated numbers, recommendations, unknown references rejected',
@@ -284,148 +275,174 @@ void main() {
   });
 
   test(
-    'bundled OpenCode catalog resolves every text profile and protocol',
-    () async {
-      final models = await CatalogModel.load();
-      expect(models.map((m) => m.provider).toSet().length, greaterThan(100));
-      expect(models.any((m) => !m.text), isTrue);
-      expect(models.any((m) => m.endpoint.isEmpty), isTrue);
-      for (final m in models.where((m) => m.text)) {
-        final profile = ModelProfile(
-          service: ModelService.custom,
-          provider: m.provider,
-          model: m.id,
-          protocol: m.protocol,
-          endpoint: m.endpoint.isEmpty
-              ? 'https://gateway.example/v1'
-              : m.endpoint,
-        );
-        if (!profile.valid || BriefProvider.target(profile).scheme != 'https') {
-          fail(m.search);
-        }
-      }
-      for (final wire in ModelProtocol.values) {
-        final bedrock = wire == ModelProtocol.converse;
-        final m = models.firstWhere(
-          (m) =>
-              m.provider == (bedrock ? 'amazon-bedrock' : 'opencode') &&
-              m.protocol == wire &&
-              m.text,
-        );
-        final profile = ModelProfile.fromJson(
+    'preset addresses cannot be overridden or restored from external input',
+    () {
+      final preset = ModelProfile.presets.first;
+      final modified = ModelProfile.fromJson({
+        ...preset.toJson(),
+        'endpoint': 'https://gateway.example',
+        'protocol': 'messages',
+      });
+      expect(
+        BriefProvider.target(modified).toString(),
+        'https://api.openai.com/v1/responses',
+      );
+      expect(modified.wire, ModelProtocol.responses);
+      expect(modified.toJson().keys, unorderedEquals(['service', 'model']));
+      expect(
+        () => BriefProvider.target(
           ModelProfile(
-            service: ModelService.custom,
-            provider: m.provider,
-            model: m.id,
-            protocol: wire,
-            endpoint: bedrock
-                ? 'https://bedrock-runtime.us-west-2.amazonaws.com'
-                : m.endpoint,
-          ).toJson(),
+            service: preset.service,
+            model: preset.model,
+            endpoint: 'https://gateway.example',
+          ),
+        ),
+        throwsArgumentError,
+      );
+    },
+  );
+
+  test('every preset targets the publisher with its native authentication and schema', () async {
+    const hosts = {
+      ModelService.openAI: 'api.openai.com',
+      ModelService.anthropic: 'api.anthropic.com',
+      ModelService.gemini: 'generativelanguage.googleapis.com',
+      ModelService.deepSeek: 'api.deepseek.com',
+      ModelService.mistral: 'api.mistral.ai',
+      ModelService.xai: 'api.x.ai',
+      ModelService.alibaba: 'dashscope-intl.aliyuncs.com',
+      ModelService.moonshot: 'api.moonshot.ai',
+      ModelService.zai: 'api.z.ai',
+      ModelService.minimax: 'api.minimax.io',
+      ModelService.cohere: 'api.cohere.ai',
+      ModelService.amazon: 'bedrock-runtime.us-east-1.amazonaws.com',
+    };
+    expect(
+      ModelProfile.presets.map((m) => m.service).toSet(),
+      hosts.keys.toSet(),
+    );
+    expect(
+      ModelProfile.presets.map((m) => m.wire).toSet(),
+      ModelProtocol.values.toSet(),
+    );
+    for (final preset in ModelProfile.presets) {
+      final profile = ModelProfile.fromJson(preset.toJson());
+      expect(profile.valid, isTrue);
+      final wire = profile.wire;
+      const summary = '[{"text":"Chip supply","id":1}]';
+      final client = MockClient((req) async {
+        expect(req.url.host, hosts[profile.service]);
+        expect(req.url.scheme, 'https');
+        expect(req.url.hasQuery, isFalse);
+        expect(
+          req.headers.keys.where(
+            (k) => [
+              'authorization',
+              'x-api-key',
+              'x-goog-api-key',
+            ].contains(k.toLowerCase()),
+          ),
+          hasLength(1),
         );
-        const summary = '[{"text":"Chip supply","id":1}]';
-        final client = MockClient((req) async {
-          expect(
-            req.url.host,
-            bedrock ? 'bedrock-runtime.us-west-2.amazonaws.com' : 'opencode.ai',
-          );
-          expect(req.followRedirects, isFalse);
-          expect(req.body, isNot(contains('private purpose')));
-          final data = jsonDecode(req.body);
-          expect(req.body, contains('professional financial investment'));
-          expect(switch (wire) {
-            ModelProtocol.messages => data['system'],
-            ModelProtocol.converse => data['system'][0]['text'],
-            ModelProtocol.generate =>
-              data['systemInstruction']['parts'][0]['text'],
-            ModelProtocol.responses => data['instructions'],
-            ModelProtocol.chat => data['messages'][0]['content'],
-          }, BriefProvider.systemInstructions);
-          final Json result;
-          switch (wire) {
-            case ModelProtocol.converse:
-              expect(req.url.path, endsWith('/converse'));
-              expect(
-                data['messages'][0]['content'][0]['text'],
-                contains('Chip supply'),
-              );
-              expect(req.headers['authorization'], 'Bearer temp');
-              result = {
-                'output': {
-                  'message': {
-                    'content': [
+        expect(req.followRedirects, isFalse);
+        expect(req.body, isNot(contains('private purpose')));
+        final data = jsonDecode(req.body);
+        expect(req.body, contains('professional financial investment'));
+        expect(switch (wire) {
+          ModelProtocol.messages => data['system'],
+          ModelProtocol.converse => data['system'][0]['text'],
+          ModelProtocol.generate =>
+            data['systemInstruction']['parts'][0]['text'],
+          ModelProtocol.responses => data['instructions'],
+          ModelProtocol.chat => data['messages'][0]['content'],
+        }, BriefProvider.systemInstructions);
+        final Json result;
+        switch (wire) {
+          case ModelProtocol.converse:
+            expect(req.url.path, endsWith('/converse'));
+            expect(
+              data['messages'][0]['content'][0]['text'],
+              contains('Chip supply'),
+            );
+            expect(req.headers['authorization'], 'Bearer temp');
+            result = {
+              'output': {
+                'message': {
+                  'content': [
+                    {'text': summary},
+                  ],
+                },
+              },
+            };
+          case ModelProtocol.responses:
+            expect(req.url.path, endsWith('/responses'));
+            expect(data['input'], contains('Chip supply'));
+            expect(data['store'], isFalse);
+            expect(req.headers['authorization'], 'Bearer temp');
+            result = {
+              'output': [
+                {'type': 'reasoning'},
+                {
+                  'type': 'message',
+                  'content': [
+                    {'type': 'output_text', 'text': summary},
+                  ],
+                },
+              ],
+            };
+          case ModelProtocol.generate:
+            expect(
+              req.url.path,
+              endsWith('/models/${profile.model}:generateContent'),
+            );
+            expect(req.headers['x-goog-api-key'], 'temp');
+            expect(
+              data['contents'][0]['parts'][0]['text'],
+              contains('Chip supply'),
+            );
+            result = {
+              'candidates': [
+                {
+                  'content': {
+                    'parts': [
+                      {'thought': true, 'text': 'hidden'},
                       {'text': summary},
                     ],
                   },
                 },
-              };
-            case ModelProtocol.responses:
-              expect(req.url.path, endsWith('/responses'));
-              expect(data['input'], contains('Chip supply'));
-              expect(data['store'], isFalse);
-              expect(req.headers['authorization'], 'Bearer temp');
-              result = {
-                'output': [
-                  {'type': 'reasoning'},
-                  {
-                    'type': 'message',
-                    'content': [
-                      {'type': 'output_text', 'text': summary},
-                    ],
-                  },
-                ],
-              };
-            case ModelProtocol.generate:
-              expect(req.url.path, endsWith('/models/${m.id}:generateContent'));
-              expect(req.headers['x-goog-api-key'], 'temp');
-              expect(
-                data['contents'][0]['parts'][0]['text'],
-                contains('Chip supply'),
-              );
-              result = {
-                'candidates': [
-                  {
-                    'content': {
-                      'parts': [
-                        {'thought': true, 'text': 'hidden'},
-                        {'text': summary},
-                      ],
-                    },
-                  },
-                ],
-              };
-            case ModelProtocol.messages:
-              expect(req.url.path, endsWith('/messages'));
-              expect(req.headers['x-api-key'], 'temp');
-              expect(data['model'], m.id);
-              result = {
-                'content': [
-                  {'type': 'text', 'text': summary},
-                ],
-              };
-            case ModelProtocol.chat:
-              expect(req.url.path, endsWith('/chat/completions'));
-              expect(req.headers['authorization'], 'Bearer temp');
-              expect(data['model'], m.id);
-              result = {
-                'choices': [
-                  {
-                    'message': {'content': summary},
-                  },
-                ],
-              };
-          }
-          return http.Response(jsonEncode(result), 200);
-        });
-        final claims = await BriefProvider(
-          ModelService.custom,
-          client: client,
-          token: 'temp',
-        ).summarize(profile, [event]);
-        expect(claims.single.text, 'Chip supply');
-      }
-    },
-  );
+              ],
+            };
+          case ModelProtocol.messages:
+            expect(req.url.path, endsWith('/messages'));
+            expect(req.headers['x-api-key'], 'temp');
+            expect(data['model'], profile.model);
+            result = {
+              'content': [
+                {'type': 'text', 'text': summary},
+              ],
+            };
+          case ModelProtocol.chat:
+            expect(req.url.path, endsWith('/chat/completions'));
+            expect(req.headers['authorization'], 'Bearer temp');
+            expect(data['model'], profile.model);
+            result = {
+              'choices': [
+                {
+                  'message': {'content': summary},
+                },
+              ],
+            };
+        }
+        return http.Response(jsonEncode(result), 200);
+      });
+      final claims = await BriefProvider(
+        profile.service,
+        client: client,
+        token: 'temp',
+      ).summarize(profile, [event]);
+      expect(claims.single.text, 'Chip supply');
+    }
+  });
 
   testWidgets('configure sources, open and persist report in isolated store', (
     tester,

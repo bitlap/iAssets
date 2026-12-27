@@ -38,21 +38,21 @@ class BriefProvider implements ResearchProvider {
   final AgentPrompts prompts;
   final http.Client? client;
 
-  static Uri target(ModelProfile p) => Uri.parse(switch (p.service) {
-    ModelService.openAI => 'https://api.openai.com/v1/chat/completions',
-    ModelService.deepSeek => 'https://api.deepseek.com/chat/completions',
-    ModelService.gemini => 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
-    ModelService.anthropic => 'https://api.anthropic.com/v1/messages',
-    ModelService.custom =>
-      '${p.endpoint.replaceFirst(RegExp(r"/+$"), "")}/${switch (p.wire) {
-        ModelProtocol.chat => 'chat/completions',
-        ModelProtocol.responses => 'responses',
-        ModelProtocol.messages => 'messages',
-        ModelProtocol.converse => 'model/${Uri.encodeComponent(p.model)}/converse',
-        ModelProtocol.generate => 'models/${Uri.encodeComponent(p.model)}:generateContent',
-      }}',
-    _ => throw StateError('No remote endpoint'),
-  });
+  static Uri target(ModelProfile profile) {
+    if (!profile.remote || !profile.valid) {
+      throw ArgumentError('Unsupported model endpoint');
+    }
+    final base = profile.baseUrl.replaceFirst(RegExp(r'/+$'), '');
+    final model = Uri.encodeComponent(profile.model);
+    final path = switch (profile.wire) {
+      ModelProtocol.chat => 'chat/completions',
+      ModelProtocol.responses => 'responses',
+      ModelProtocol.messages => 'messages',
+      ModelProtocol.converse => 'model/$model/converse',
+      ModelProtocol.generate => 'models/$model:generateContent',
+    };
+    return Uri.parse('$base/$path');
+  }
 
   @override
   Future<bool> available(ModelProfile profile) async {
@@ -298,8 +298,7 @@ class BriefProvider implements ResearchProvider {
               {'text': system},
             ],
           },
-        if (service == ModelService.openAI || wire == ModelProtocol.responses)
-          'store': false,
+        if (wire == ModelProtocol.responses) 'store': false,
         if (wire == ModelProtocol.generate)
           'contents': [
             {

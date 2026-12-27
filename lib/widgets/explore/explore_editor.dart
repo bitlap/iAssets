@@ -55,7 +55,6 @@ class _EditorState extends State<_Editor> {
       ? const ModelProfile()
       : agent.profile;
 
-  late String provider = seed.provider;
   late ModelProtocol protocol = seed.protocol;
   ResearchAgent? template;
   late ModelService service = seed.service;
@@ -233,7 +232,6 @@ class _EditorState extends State<_Editor> {
     model: model,
     endpoint: endpoint,
     protocol: protocol,
-    provider: provider,
   );
 
   final groupLimits = <ResearchBranch, int>{};
@@ -929,18 +927,11 @@ class _EditorState extends State<_Editor> {
         ];
       case _Section.model:
         return [
-          _sectionHeading(
-            Icons.hub_outlined,
-            provider.isEmpty ? _service(service) : provider,
-          ),
-          if (model.isNotEmpty &&
-              (service != ModelService.custom || provider.isNotEmpty))
+          _sectionHeading(Icons.hub_outlined, _service(service)),
+          if (service != ModelService.custom || widget.replacing != null)
             Text(model, style: TextStyles.bodyMedium),
-          if (widget.replacing == null &&
-              service == ModelService.custom &&
-              (seed.endpoint.isEmpty || seed.provider.isEmpty)) ...[
-            if (seed.provider.isEmpty)
-              field('Model ID', model, (s) => model = s, limit: 160),
+          if (widget.replacing == null && service == ModelService.custom) ...[
+            field('Model ID', model, (s) => model = s, limit: 160),
             Wrap(
               spacing: AppLayout.sectionGap,
               children: [

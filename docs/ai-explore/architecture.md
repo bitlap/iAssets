@@ -49,7 +49,9 @@ flowchart TD
 
 例如，两个来源各 20 条标题，均有入选且无缓存，生成综合报告需要 5 次调用，包括两次筛选、两次单源分析和一次综合。
 
-[模型目录](../../lib/ai/models/model_catalog.dart)使用 models.dev 快照。型号可搜索不代表服务可用，保存前需测试连接。基础地址应包含所需版本号，客户端追加以下路径。
+[模型目录](../../lib/ai/models/model_catalog.dart)在本地定义原厂、型号、HTTPS 地址和协议。预置配置只保存厂商和型号，不能覆盖请求地址。密钥与厂商、型号、地址和协议绑定。测试连接、筛选标题和生成报告共用同一请求路径，不跟随重定向。
+
+自定义接入需填写型号和 HTTPS 基础地址，选择协议并测试通过。基础地址包含 API 版本，客户端追加以下路径。
 
 | 请求协议 | 基础地址之后的路径 | 认证方式 |
 |---|---|---|
@@ -89,4 +91,4 @@ flowchart TD
 
 - [SQLite](../../lib/ai/storage/research_database.dart) 位于应用支持目录 `explore/research.sqlite`。独立 isolate 执行事务，FTS5 检索归档。研究记录不参与资产同步或导出。
 - [模型密钥](../../lib/ai/storage/research_credential.dart)在 iOS 使用仅本机解锁时可读的钥匙串，在 Android 使用 Keystore 密钥加密。SQLite 不保存明文密钥。
-- 新订阅格式实现 [FeedProtocol](../../lib/ai/feeds/protocols/feed_protocol.dart)，注册到 `FeedProtocols.standard`，补充[协议测试](../../test/explore_protocols_test.dart)。新增模型可[更新目录](../../scripts/update_explore_models.py)，新协议还需实现认证、连接测试、请求编码及响应校验。
+- 新订阅格式实现 [FeedProtocol](../../lib/ai/feeds/protocols/feed_protocol.dart)，注册到 `FeedProtocols.standard`，补充[协议测试](../../test/explore_protocols_test.dart)。新增原厂模型在 [ModelService](../../lib/ai/models/model_catalog.dart) 中登记，新协议还需实现认证、连接测试、请求编码及响应校验。

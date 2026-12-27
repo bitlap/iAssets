@@ -4,7 +4,6 @@ import 'dart:io';
 import 'package:assets/ai/feeds/feed_source.dart';
 import 'package:assets/ai/feeds/feed_catalog.dart';
 import 'package:assets/ai/models/model_calls.dart';
-import 'package:assets/ai/models/model_catalog.dart';
 import 'package:assets/ai/core/research_agent.dart';
 import 'package:assets/ai/storage/research_database.dart';
 import 'package:assets/ai/research/research_desk.dart';
@@ -181,8 +180,6 @@ void main() {
   });
   setUpAll(() async {
     await CatalogFeed.load();
-    final models = await CatalogModel.load();
-    expect(await CatalogModel.load(), same(models));
   });
   testWidgets('setup follows model verification and agent selection', (
     t,
@@ -283,5 +280,17 @@ void main() {
     await t.tap(find.byIcon(Icons.close).last);
     await t.pumpAndSettle();
     expect(find.text('没有匹配结果'), findsNothing);
+    await t.enterText(find.byType(TextField), 'google flash-lite');
+    await t.pumpAndSettle();
+    expect(
+      find.text('generativelanguage.googleapis.com · generateContent'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('api.openai.com'), findsNothing);
+    await t.tap(find.textContaining('gemini-3.5-flash-lite'));
+    await t.pumpAndSettle();
+    expect(find.text('gemini-3.5-flash-lite'), findsOneWidget);
+    expect(find.text('Model ID'), findsNothing);
+    expect(t.takeException(), isNull);
   });
 }
