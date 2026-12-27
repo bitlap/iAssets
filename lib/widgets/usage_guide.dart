@@ -1,13 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/l10n.dart';
+import 'explore/analysis_explore_action.dart';
 import 'common/action_sheet.dart';
 import 'common/app_colors.dart';
 import 'common/app_option_tile.dart';
 import 'common/app_ui.dart';
 import 'common/currency_selector.dart';
 
-enum GuideAction { stock, cash, demo }
+enum GuideAction { stock, cash, demo, explore }
 
 typedef GuideChoice = ({GuideAction action, String currency});
 
@@ -88,6 +89,14 @@ Future<GuideChoice?> showUsageGuide(
               subtitle: L10n.t('guideDemo'),
               onTap: () => select(GuideAction.demo),
             ),
+            if (AnalysisExploreAction.supported)
+              AppSheetAction(
+                key: const ValueKey('guide-explore'),
+                icon: Icons.auto_awesome,
+                title: L10n.t('demoResearch'),
+                subtitle: L10n.t('guideDemo'),
+                onTap: () => select(GuideAction.explore),
+              ),
           ],
         ),
       );

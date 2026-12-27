@@ -36,6 +36,17 @@ const Map<String, String> stringsDe = {
   "memoryClearHint": "Nachrichten und gefolgte Themen löschen? Berichte und Notizen bleiben erhalten.",
   "memoryKey":
       "Der Schlüssel wird nur im Schlüsselbund dieses Geräts gespeichert.",
+  "demoResearch": "KI-Analyse testen",
+  "demoMacroRates": "Bei 4 % Zinsen bleiben Kredite teuer.",
+  "demoMacroInflation": "Die Kerninflation sank von 3,2 % auf 2,8 %. Ein Monat lässt noch keinen Zinsschritt erkennen.",
+  "demoCompanySales": "8 % mehr Umsatz sprechen für stabile Nachfrage.",
+  "demoCompanyMargin": "Die Bruttomarge sank von 42 % auf 39 %. Der Bruttogewinn stieg damit nur um rund 0,3 %.",
+  "demoChipOrders":
+      "20 % mehr Bestellungen für KI-Chips deuten auf wachsende Nachfrage hin.",
+  "demoChipCapacity": "Die Kapazität für Chipgehäuse stieg nur um 5 %. Lieferungen könnten sich verzögern.",
+  "demoMemo": "Mit dem Vorquartal vergleichen und den Trend prüfen.",
+  "demoReview":
+      "Bitte kurzfristige Schwankungen vom langfristigen Trend trennen.",
   "exploreTitle": "KI-Analyse",
   "exploreAgents": "Agenten",
   "exploreAgent": "Agenteneinstellungen",

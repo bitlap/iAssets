@@ -35,6 +35,18 @@ const Map<String, String> stringsCs = {
   "memoryClear": "Vymazat paměť",
   "memoryClearHint": "Odstranit zprávy a sledovaná témata? Uložené přehledy a poznámky zůstanou.",
   "memoryKey": "Klíč se uloží jen do Klíčenky tohoto zařízení.",
+  "demoResearch": "Vyzkoušet průzkum AI",
+  "demoMacroRates": "Při sazbě 4 % zůstávají úvěry drahé.",
+  "demoMacroInflation": "Jádrová inflace klesla z 3,2 % na 2,8 %. Jeden měsíc nestačí k předpovědi snížení sazeb.",
+  "demoCompanySales": "Růst tržeb o 8 % naznačuje stabilní poptávku.",
+  "demoCompanyMargin":
+      "Hrubá marže klesla ze 42 % na 39 %. Hrubý zisk vzrostl jen asi o 0,3 %.",
+  "demoChipOrders":
+      "O 20 % více objednávek čipů AI naznačuje silnější poptávku.",
+  "demoChipCapacity":
+      "Kapacita pouzdření vzrostla jen o 5 %. Dodávky se mohou opozdit.",
+  "demoMemo": "Porovnat s minulým čtvrtletím a ověřit trend.",
+  "demoReview": "Odlišit krátké výkyvy od dlouhodobého trendu.",
   "exploreTitle": "Průzkum AI",
   "exploreAgents": "Agenti",
   "exploreAgent": "Nastavení agenta",

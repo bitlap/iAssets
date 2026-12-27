@@ -36,6 +36,16 @@ const Map<String, String> stringsDa = {
   "memoryClearHint":
       "Slet nyheder og fulgte emner? Rapporter og noter bevares.",
   "memoryKey": "Nøglen gemmes kun i enhedens nøglering.",
+  "demoResearch": "Prøv AI-oversigt",
+  "demoMacroRates": "Med en rente på 4 % er lån stadig dyre.",
+  "demoMacroInflation": "Kerneinflationen faldt fra 3,2 % til 2,8 %. Én måned kan ikke forudsige en rentenedsættelse.",
+  "demoCompanySales": "Salget steg 8 %, hvilket tyder på stabil efterspørgsel.",
+  "demoCompanyMargin": "Bruttomarginen faldt fra 42 % til 39 %. Bruttofortjenesten steg kun ca. 0,3 %.",
+  "demoChipOrders":
+      "20 % flere ordrer på AI-chips tyder på øget efterspørgsel.",
+  "demoChipCapacity": "Kapaciteten til indkapsling steg kun 5 %. Leverancer kan blive forsinket.",
+  "demoMemo": "Sammenlign med sidste kvartal for at se, om tendensen holder.",
+  "demoReview": "Skeln mellem korte udsving og den langsigtede tendens.",
   "exploreTitle": "AI-oversigt",
   "exploreAgents": "Agenter",
   "exploreAgent": "Agentindstillinger",

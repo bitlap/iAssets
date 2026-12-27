@@ -37,6 +37,17 @@ const Map<String, String> stringsNl = {
   "memoryClearHint": "Nieuws en gevolgde thema’s wissen? Rapporten en notities blijven bewaard.",
   "memoryKey":
       "De sleutel wordt alleen in de sleutelhanger van dit apparaat bewaard.",
+  "demoResearch": "AI-verkenning proberen",
+  "demoMacroRates": "Bij 4% rente blijft lenen duur.",
+  "demoMacroInflation": "De kerninflatie zakte van 3,2% naar 2,8%. Eén maand voorspelt geen renteverlaging.",
+  "demoCompanySales": "De omzet steeg 8%, wat wijst op stevige vraag.",
+  "demoCompanyMargin": "De brutomarge daalde van 42% naar 39%. De brutowinst groeide slechts circa 0,3%.",
+  "demoChipOrders":
+      "20% meer bestellingen voor AI-chips wijzen op toenemende vraag.",
+  "demoChipCapacity": "De verpakkingscapaciteit steeg maar 5%. Leveringen kunnen vertraging oplopen.",
+  "demoMemo": "Vergelijk met vorig kwartaal om de trend te toetsen.",
+  "demoReview":
+      "Maak onderscheid tussen korte schommelingen en de langetermijntrend.",
   "exploreTitle": "AI-verkenning",
   "exploreAgents": "Agenten",
   "exploreAgent": "Agentinstellingen",

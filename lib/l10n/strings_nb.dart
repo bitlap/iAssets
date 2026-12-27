@@ -36,6 +36,16 @@ const Map<String, String> stringsNb = {
   "memoryClearHint":
       "Slette nyheter og fulgte temaer? Rapporter og notater beholdes.",
   "memoryKey": "Nøkkelen lagres bare i nøkkelringen på denne enheten.",
+  "demoResearch": "Prøv Utforsk KI",
+  "demoMacroRates": "Med rente på 4 % er lån fortsatt dyre.",
+  "demoMacroInflation": "Kjerneinflasjonen falt fra 3,2 % til 2,8 %. Én måned er ikke nok til å forutsi et rentekutt.",
+  "demoCompanySales": "Salget økte 8 %, noe som tyder på stabil etterspørsel.",
+  "demoCompanyMargin": "Bruttomarginen falt fra 42 % til 39 %. Bruttofortjenesten økte bare rundt 0,3 %.",
+  "demoChipOrders":
+      "20 % flere bestillinger av KI-brikker tyder på økt etterspørsel.",
+  "demoChipCapacity": "Kapasiteten for innkapsling steg bare 5 %. Leveranser kan bli forsinket.",
+  "demoMemo": "Sammenlign med forrige kvartal for å se om trenden holder.",
+  "demoReview": "Skill kortsiktige svingninger fra den langsiktige trenden.",
   "exploreTitle": "Utforsk KI",
   "exploreAgents": "Agenter",
   "exploreAgent": "Agentinnstillinger",

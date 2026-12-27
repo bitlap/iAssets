@@ -36,6 +36,16 @@ const Map<String, String> stringsRo = {
   "memoryClearHint":
       "Ștergi știrile și temele urmărite? Rapoartele și notițele se păstrează.",
   "memoryKey": "Cheia este salvată doar în portcheiul acestui dispozitiv.",
+  "demoResearch": "Încearcă Explorare AI",
+  "demoMacroRates": "La o dobândă de 4%, creditul rămâne scump.",
+  "demoMacroInflation": "Inflația de bază a scăzut de la 3,2% la 2,8%. O lună nu prezice reducerea dobânzii.",
+  "demoCompanySales": "Vânzările au crescut cu 8%, semn de cerere solidă.",
+  "demoCompanyMargin": "Marja brută a scăzut de la 42% la 39%. Profitul brut a crescut doar cu circa 0,3%.",
+  "demoChipOrders":
+      "Comenzile de cipuri AI au crescut cu 20%, semn de cerere mai mare.",
+  "demoChipCapacity": "Capacitatea de încapsulare a crescut doar cu 5%. Livrările pot întârzia.",
+  "demoMemo": "Compară cu trimestrul trecut pentru a verifica tendința.",
+  "demoReview": "Separă fluctuațiile scurte de tendința pe termen lung.",
   "exploreTitle": "Explorare AI",
   "exploreAgents": "Agenți",
   "exploreAgent": "Setări agent",

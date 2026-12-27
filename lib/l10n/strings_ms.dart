@@ -37,6 +37,16 @@ const Map<String, String> stringsMs = {
   "memoryClearHint":
       "Padam berita dan topik dijejaki? Laporan dan nota dikekalkan.",
   "memoryKey": "Kunci disimpan dalam Rantai Kunci peranti ini sahaja.",
+  "demoResearch": "Cuba Teroka AI",
+  "demoMacroRates": "Kadar kekal 4%, jadi kos pinjaman masih tinggi.",
+  "demoMacroInflation": "Inflasi teras turun daripada 3.2% kepada 2.8%. Sebulan belum cukup untuk meramal penurunan kadar.",
+  "demoCompanySales": "Jualan naik 8%, menandakan permintaan kukuh.",
+  "demoCompanyMargin": "Margin kasar turun daripada 42% kepada 39%. Untung kasar hanya naik kira-kira 0.3%.",
+  "demoChipOrders": "Pesanan cip AI naik 20%, menandakan permintaan meningkat.",
+  "demoChipCapacity":
+      "Kapasiti pembungkusan hanya naik 5%. Penghantaran mungkin tertunda.",
+  "demoMemo": "Bandingkan dengan suku lalu untuk menyemak trend.",
+  "demoReview": "Bezakan turun naik sementara daripada trend jangka panjang.",
   "exploreTitle": "Teroka AI",
   "exploreAgents": "Ejen",
   "exploreAgent": "Tetapan ejen",

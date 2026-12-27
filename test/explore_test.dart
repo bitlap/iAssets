@@ -238,9 +238,9 @@ void main() {
   );
 
   testWidgets(
-    'analysis action opens research with local holding markers and returns',
+    'free demo portfolio opens isolated research with local holding markers and returns',
     (tester) async {
-      await setTestPro();
+      await setTestPro(enabled: false);
       final portfolio = DemoPortfolio(DateTime(2026, 1, 1));
       final stock = (await portfolio.loadStockSnapshot()).stocks.first.copyWith(
         shares: 5,

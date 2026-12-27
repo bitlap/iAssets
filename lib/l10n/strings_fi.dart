@@ -36,6 +36,17 @@ const Map<String, String> stringsFi = {
   "memoryClearHint":
       "Poistetaanko uutiset ja seurannat? Raportit ja muistiinpanot säilyvät.",
   "memoryKey": "Avain tallennetaan vain tämän laitteen avainnippuun.",
+  "demoResearch": "Kokeile tekoälyhakua",
+  "demoMacroRates": "Korko pysyi 4 %:ssa, joten lainaaminen on yhä kallista.",
+  "demoMacroInflation": "Pohjainflaatio laski 3,2 %:sta 2,8 %:iin. Yksi kuukausi ei ennusta koronlaskua.",
+  "demoCompanySales": "Myynti kasvoi 8 %, mikä viittaa vakaaseen kysyntään.",
+  "demoCompanyMargin": "Myyntikate laski 42 %:sta 39 %:iin. Kate euroissa kasvoi vain noin 0,3 %.",
+  "demoChipOrders":
+      "Tekoälysirujen tilaukset kasvoivat 20 %, mikä viittaa kysynnän kasvuun.",
+  "demoChipCapacity":
+      "Kotelointikapasiteetti kasvoi vain 5 %. Toimitukset voivat viivästyä.",
+  "demoMemo": "Vertaa edelliseen neljännekseen ja tarkista trendi.",
+  "demoReview": "Erota lyhyet vaihtelut pitkän aikavälin trendistä.",
   "exploreTitle": "Tekoälyhaku",
   "exploreAgents": "Agentit",
   "exploreAgent": "Agentin asetukset",

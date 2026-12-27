@@ -35,6 +35,18 @@ const Map<String, String> stringsFr = {
   "memoryClear": "Effacer la mémoire",
   "memoryClearHint": "Supprimer les actualités et sujets suivis ? Les rapports et notes seront conservés.",
   "memoryKey": "Clé enregistrée uniquement dans le trousseau de cet appareil.",
+  "demoResearch": "Essayer l’exploration IA",
+  "demoMacroRates": "À 4 %, les taux maintiennent un coût du crédit élevé.",
+  "demoMacroInflation": "L’inflation sous-jacente recule de 3,2 % à 2,8 %. Un mois ne permet pas de dater une baisse des taux.",
+  "demoCompanySales":
+      "Les ventes progressent de 8 %, signe de demande soutenue.",
+  "demoCompanyMargin": "Le taux de marge brute passe de 42 % à 39 %. La marge brute en valeur ne gagne que 0,3 % environ.",
+  "demoChipOrders":
+      "Les commandes de puces IA augmentent de 20 %, signe de demande accrue.",
+  "demoChipCapacity": "La capacité de conditionnement ne progresse que de 5 %. Les livraisons pourraient être retardées.",
+  "demoMemo": "Comparer au trimestre précédent pour vérifier la tendance.",
+  "demoReview":
+      "Distinguer les fluctuations passagères de la tendance de fond.",
   "exploreTitle": "Exploration IA",
   "exploreAgents": "Agents",
   "exploreAgent": "Paramètres de l’agent",

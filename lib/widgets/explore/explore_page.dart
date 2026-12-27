@@ -21,6 +21,7 @@ import '../../ai/research_agent.dart';
 import '../../ai/research_credential.dart';
 import '../../ai/research_desk.dart';
 import '../../services/deposit_reminders.dart';
+import '../../services/demo/demo_research.dart';
 import '../../ai/research_models.dart';
 import '../../ai/research_plan.dart';
 import '../../ai/research_presets.dart';
@@ -132,8 +133,25 @@ Widget _options(List<Widget> items) => DetailPanel.list(
   ),
 );
 
+Future<bool> showResearchPreview(BuildContext context) async {
+  final preview = ExplorePage.preview(canStart: true);
+  return await Navigator.push<bool>(
+        context,
+        MaterialPageRoute(builder: (_) => preview),
+      ) ??
+      false;
+}
+
 class ExplorePage extends StatefulWidget {
-  const ExplorePage({super.key, required this.store, this.desk, this.isHeld});
+  const ExplorePage({super.key, required this.store, this.desk, this.isHeld})
+    : canStart = false;
+
+  ExplorePage.preview({super.key, this.isHeld, this.canStart = false})
+    : store = MemoryResearchStore(),
+      desk = DemoResearchDesk();
+
+  bool get preview => desk is DemoResearchDesk;
+  final bool canStart;
   final ResearchDesk? desk;
   final bool Function(ResearchStock)? isHeld;
   final ResearchStore store;
@@ -181,7 +199,11 @@ class _ExplorePageState extends State<ExplorePage> {
       await desk.load();
       models = await widget.store.loadModels();
       await _refreshReady();
-      final loaded = await widget.store.load(presets: researchPresets(L10n.t));
+      final presets = researchPresets(L10n.t);
+      final loaded = switch (desk) {
+        DemoResearchDesk demo => await demo.samples(presets),
+        _ => await widget.store.load(presets: presets),
+      };
       library = await widget.store.loadLibrary(loaded);
       if (mounted) {
         setState(() => _agents = loaded.isEmpty ? [_defaultAgent] : loaded);
@@ -210,6 +232,7 @@ class _ExplorePageState extends State<ExplorePage> {
 
   Future<void> _models() async {
     await _openModels(null);
+    if (mounted) setState(() {});
   }
 
   Future<ModelProfile?> _openModels(ModelProfile? selection) =>
@@ -455,6 +478,7 @@ class _ExplorePageState extends State<ExplorePage> {
     }
     final agent = _agent;
     final notes = const ResearchRuntime().notes(agent);
+    final setup = !desk.transient && !_ready(agent.profile);
     final overview = <Widget>[
       Wrap(
         spacing: 8,
@@ -472,6 +496,41 @@ class _ExplorePageState extends State<ExplorePage> {
         ],
       ),
       _gap,
+      if (setup) ...[
+        _options([
+          appOptionTile(
+            key: const ValueKey('setup-model'),
+            leading: Icon(
+              readyModels.isEmpty ? Icons.hub_outlined : Icons.check_circle,
+              color: AppColors.accent,
+            ),
+            title: Text(
+              '1 · ${L10n.t("exploreModel")}',
+              style: TextStyles.bodyMedium,
+            ),
+            subtitle: Text(
+              readyModels.isEmpty
+                  ? '${L10n.t("addModelSearch")} → API Key → ${L10n.t("cryptoTest")} → ${L10n.t("btnSave")}'
+                  : readyModels.first.model,
+              style: TextStyles.body13Grey,
+            ),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: _models,
+          ),
+          appOptionTile(
+            key: const ValueKey('setup-agent'),
+            leading: const Icon(Icons.tune),
+            title: Text('2 · ${L10n.t("exploreAgent")}'),
+            subtitle: Text(
+              '${L10n.t("useModel")} · ${L10n.t("researchSources")} · ${L10n.t("btnSave")}',
+            ),
+            enabled: readyModels.isNotEmpty,
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => _edit(_Section.agent),
+          ),
+        ]),
+        _gap,
+      ],
       _News(
         key: ValueKey(agent.id),
         agent: agent,
@@ -481,35 +540,41 @@ class _ExplorePageState extends State<ExplorePage> {
             readyModels.isEmpty ? _models() : _edit(_Section.agent),
         edit: () => _edit(_Section.agent),
       ),
-      _gap,
-      _options([
-        if (!desk.transient)
-          appOptionTile(
-            key: const ValueKey('research-memory'),
-            leading: Icon(
-              Icons.history_rounded,
-              size: 20,
-              color: AppColors.accent,
+      if (!widget.preview) ...[
+        _gap,
+        _options([
+          if (!desk.transient)
+            appOptionTile(
+              key: const ValueKey('research-memory'),
+              leading: Icon(
+                Icons.history_rounded,
+                size: 20,
+                color: AppColors.accent,
+              ),
+              title: Text(L10n.t('memoryTitle'), style: TextStyles.bodyMedium),
+              subtitle: Text(
+                L10n.t('memoryHint'),
+                style: TextStyles.body13Grey,
+              ),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => _MemoryPage(agent, desk)),
+              ),
             ),
-            title: Text(L10n.t('memoryTitle'), style: TextStyles.bodyMedium),
-            subtitle: Text(L10n.t('memoryHint'), style: TextStyles.body13Grey),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => _MemoryPage(agent, desk)),
+          if (!setup)
+            _link(
+              Icons.tune,
+              _Section.agent,
+              [
+                agent.name,
+                if (agent.plan.stocks.isNotEmpty)
+                  agent.plan.stocks.map((s) => s.code).join(' · '),
+                '${L10n.t("exploreFeed")} × ${agent.plan.sources.length}',
+              ].join(' · '),
             ),
-          ),
-        _link(
-          Icons.tune,
-          _Section.agent,
-          [
-            agent.name,
-            if (agent.plan.stocks.isNotEmpty)
-              agent.plan.stocks.map((s) => s.code).join(' · '),
-            '${L10n.t("exploreFeed")} × ${agent.plan.sources.length}',
-          ].join(' · '),
-        ),
-      ]),
+        ]),
+      ],
     ];
     final notebook = <Widget>[
       _sectionHeading(
@@ -578,29 +643,42 @@ class _ExplorePageState extends State<ExplorePage> {
     );
     return _frame(
       context,
-      L10n.t('exploreTitle'),
+      L10n.t(widget.preview ? 'demoResearch' : 'exploreTitle'),
       ListView(
         key: ValueKey('researcher-${agent.id}'),
         padding: _pagePadding,
         children: [
+          if (widget.preview) ...[
+            Text(L10n.t('guideDemo'), style: TextStyles.body13Grey),
+            _gap,
+          ],
           _sectionHeading(Icons.smart_toy_outlined, L10n.t('exploreAgents')),
           _gap,
           ...overview,
           _gap,
           ...notebook,
           _gap,
-          privacy,
+          if (!widget.preview)
+            privacy
+          else if (widget.canStart)
+            AppActionButton(
+              key: const ValueKey('start-explore'),
+              text: '${L10n.t("exploreTitle")} · Pro',
+              onTap: () => Navigator.pop(context, true),
+            ),
         ],
       ),
-      actions: [
-        _settingsMenu(),
-        IconButton(
-          key: const ValueKey('new-researcher'),
-          tooltip: L10n.t('exploreNew'),
-          onPressed: () => _edit(_Section.create),
-          icon: Icon(Icons.add, color: AppColors.accent),
-        ),
-      ],
+      actions: widget.preview
+          ? null
+          : [
+              _settingsMenu(),
+              IconButton(
+                key: const ValueKey('new-researcher'),
+                tooltip: L10n.t('exploreNew'),
+                onPressed: () => _edit(_Section.create),
+                icon: Icon(Icons.add, color: AppColors.accent),
+              ),
+            ],
     );
   }
 }

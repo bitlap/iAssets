@@ -36,6 +36,18 @@ const Map<String, String> stringsSv = {
   "memoryClearHint":
       "Ta bort nyheter och följda ämnen? Rapporter och anteckningar sparas.",
   "memoryKey": "Nyckeln sparas bara i den här enhetens nyckelring.",
+  "demoResearch": "Prova Utforska AI",
+  "demoMacroRates": "Med räntan på 4 % är det fortsatt dyrt att låna.",
+  "demoMacroInflation": "Kärninflationen sjönk från 3,2 % till 2,8 %. En månad räcker inte för att förutse en räntesänkning.",
+  "demoCompanySales":
+      "Försäljningen steg 8 %, vilket tyder på stabil efterfrågan.",
+  "demoCompanyMargin": "Bruttomarginalen föll från 42 % till 39 %. Bruttovinsten steg bara cirka 0,3 %.",
+  "demoChipOrders":
+      "20 % fler beställningar av AI-chip tyder på ökad efterfrågan.",
+  "demoChipCapacity":
+      "Kapaciteten för kapsling steg bara 5 %. Leveranser kan försenas.",
+  "demoMemo": "Jämför med förra kvartalet för att se om trenden håller.",
+  "demoReview": "Skilj korta svängningar från den långsiktiga trenden.",
   "exploreTitle": "Utforska AI",
   "exploreAgents": "Agenter",
   "exploreAgent": "Agentinställningar",

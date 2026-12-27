@@ -35,6 +35,17 @@ const Map<String, String> stringsPtBr = {
   "memoryClear": "Limpar memória",
   "memoryClearHint": "Excluir notícias e temas acompanhados? Relatórios e notas serão mantidos.",
   "memoryKey": "A chave fica apenas nas Chaves deste dispositivo.",
+  "demoResearch": "Testar Explorar com IA",
+  "demoMacroRates": "Com juros de 4%, o crédito continua caro.",
+  "demoMacroInflation": "O núcleo da inflação caiu de 3,2% para 2,8%. Um mês não basta para prever um corte de juros.",
+  "demoCompanySales": "As vendas cresceram 8%, sinal de demanda firme.",
+  "demoCompanyMargin": "A margem bruta caiu de 42% para 39%. O lucro bruto cresceu apenas cerca de 0,3%.",
+  "demoChipOrders":
+      "Os pedidos de chips de IA subiram 20%, sinal de maior demanda.",
+  "demoChipCapacity": "A capacidade de encapsulamento cresceu só 5%. Pode haver atrasos nas entregas.",
+  "demoMemo": "Comparar com o trimestre anterior para verificar a tendência.",
+  "demoReview":
+      "Separar oscilações de curto prazo da tendência de longo prazo.",
   "exploreTitle": "Explorar com IA",
   "exploreAgents": "Agentes",
   "exploreAgent": "Configurações do agente",

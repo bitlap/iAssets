@@ -36,6 +36,12 @@ class _GestureDesk extends ResearchDesk {
   }
 }
 
+class _VerifiedStore extends MemoryResearchStore {
+  @override
+  Future<bool> isModelReady(ModelProfile model) async =>
+      model.model == 'verified';
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   test('safe actionable failures and both forms of Retry-After', () {
@@ -178,6 +184,42 @@ void main() {
     final models = await CatalogModel.load();
     expect(await CatalogModel.load(), same(models));
   });
+  testWidgets('setup follows model verification and agent selection', (
+    t,
+  ) async {
+    L10n.applyLanguage('zh');
+    final store = _VerifiedStore();
+    const model = ModelProfile(service: ModelService.openAI, model: 'verified');
+    final agent = ResearchAgent(id: 'test', name: 'Test');
+    final first = find.byKey(const ValueKey('setup-model'));
+    final second = find.byKey(const ValueKey('setup-agent'));
+    Future<void> open(ResearchAgent a, List<ModelProfile> models) async {
+      await store.save([a], models: models);
+      await t.pumpWidget(
+        MaterialApp(
+          key: UniqueKey(),
+          theme: AppTheme.data(Brightness.light),
+          home: ExplorePage(store: store, desk: _GestureDesk()),
+        ),
+      );
+      await t.pumpAndSettle();
+    }
+
+    await open(agent, []);
+    expect(t.widget<ListTile>(second).enabled, isFalse);
+    await t.tap(first);
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('catalog')), findsOneWidget);
+    await open(agent, [model]);
+    expect(t.widget<ListTile>(second).enabled, isTrue);
+    await t.tap(second);
+    await t.pumpAndSettle();
+    expect(find.text(L10n.t('useModel')), findsOneWidget);
+    await open(agent.copyWith(profile: model), [model]);
+    expect(first, findsNothing);
+    expect(second, findsNothing);
+  });
+
   testWidgets(
     'a large source list builds only visible cards for the full catalog',
     (t) async {

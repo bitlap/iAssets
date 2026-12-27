@@ -36,6 +36,17 @@ const Map<String, String> stringsId = {
   "memoryClearHint":
       "Hapus berita dan topik pantauan? Laporan dan catatan tetap ada.",
   "memoryKey": "Kunci hanya disimpan di Rantai Kunci perangkat ini.",
+  "demoResearch": "Coba Jelajah AI",
+  "demoMacroRates": "Suku bunga tetap 4%, sehingga pinjaman masih mahal.",
+  "demoMacroInflation": "Inflasi inti turun dari 3,2% ke 2,8%. Satu bulan belum cukup untuk memprediksi penurunan suku bunga.",
+  "demoCompanySales": "Penjualan naik 8%, menandakan permintaan kuat.",
+  "demoCompanyMargin":
+      "Margin kotor turun dari 42% ke 39%. Laba kotor hanya naik sekitar 0,3%.",
+  "demoChipOrders": "Pesanan cip AI naik 20%, menandakan permintaan meningkat.",
+  "demoChipCapacity":
+      "Kapasitas pengemasan hanya naik 5%. Pengiriman bisa terlambat.",
+  "demoMemo": "Bandingkan dengan kuartal lalu untuk memeriksa tren.",
+  "demoReview": "Bedakan fluktuasi singkat dari tren jangka panjang.",
   "exploreTitle": "Jelajah AI",
   "exploreAgents": "Agen",
   "exploreAgent": "Pengaturan agen",

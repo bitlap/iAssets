@@ -15,6 +15,7 @@ import 'services/app_review.dart';
 import 'services/demo/demo_portfolio.dart';
 import 'services/demo/demo_sources.dart';
 import 'widgets/usage_guide.dart';
+import 'widgets/explore/explore_page.dart';
 import 'widgets/common/demo_scope.dart';
 import 'utils/center_toast.dart';
 import 'widgets/common/operation_feedback_anchor.dart';
@@ -432,6 +433,11 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       first: first,
     );
     if (!mounted || choice == null) return;
+    if (choice.action == GuideAction.explore) {
+      final start = await showResearchPreview(context);
+      if (mounted && start) await _openExplore();
+      return;
+    }
     if (choice.action == GuideAction.demo) {
       await Navigator.push<void>(
         context,
@@ -541,6 +547,12 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     });
   }
 
+  Future<void> _openExplore() async {
+    await _onTabChanged(0);
+    await WidgetsBinding.instance.endOfFrame;
+    if (mounted && _currentIndex == 0) _analysisKey.currentState?.openExplore();
+  }
+
   Future<void> _consumeWidgetDestination() async {
     try {
       final destination = await _widgetNavigation.invokeMethod<String>(
@@ -555,9 +567,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
               ModalRoute.of(context)?.isCurrent != true) {
             return;
           }
-          await _onTabChanged(0);
-          await WidgetsBinding.instance.endOfFrame;
-          if (mounted) _analysisKey.currentState?.openExplore();
+          await _openExplore();
         });
         WidgetsBinding.instance.scheduleFrame();
       }

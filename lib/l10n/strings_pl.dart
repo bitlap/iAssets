@@ -37,6 +37,17 @@ const Map<String, String> stringsPl = {
   "memoryClearHint":
       "Usunąć wiadomości i śledzone tematy? Raporty i notatki pozostaną.",
   "memoryKey": "Klucz jest zapisywany tylko w pęku kluczy tego urządzenia.",
+  "demoResearch": "Wypróbuj eksplorację AI",
+  "demoMacroRates": "Przy stopie 4% kredyt pozostaje drogi.",
+  "demoMacroInflation": "Inflacja bazowa spadła z 3,2% do 2,8%. Jeden miesiąc nie przesądza o obniżce stóp.",
+  "demoCompanySales": "Wzrost sprzedaży o 8% wskazuje na stabilny popyt.",
+  "demoCompanyMargin": "Marża brutto spadła z 42% do 39%. Zysk brutto ze sprzedaży wzrósł tylko o około 0,3%.",
+  "demoChipOrders":
+      "Wzrost zamówień na układy AI o 20% wskazuje na większy popyt.",
+  "demoChipCapacity":
+      "Zdolności montażowe wzrosły tylko o 5%. Dostawy mogą się opóźnić.",
+  "demoMemo": "Porównać z poprzednim kwartałem i sprawdzić trend.",
+  "demoReview": "Oddzielić krótkie wahania od długoterminowego trendu.",
   "exploreTitle": "Eksploracja AI",
   "exploreAgents": "Agenci",
   "exploreAgent": "Ustawienia agenta",

@@ -38,6 +38,18 @@ const Map<String, String> stringsTr = {
   "memoryClearHint":
       "Haberler ve izlenen konular silinsin mi? Raporlar ve notlar kalır.",
   "memoryKey": "Anahtar yalnızca bu aygıtın Anahtar Zinciri’nde saklanır.",
+  "demoResearch": "YZ Keşfini deneyin",
+  "demoMacroRates": "Faiz %4 seviyesinde kaldı, borçlanma hâlâ pahalı.",
+  "demoMacroInflation": "Çekirdek enflasyon %3,2’den %2,8’e indi. Tek ay faiz indirimi zamanını göstermez.",
+  "demoCompanySales": "Satışlardaki %8 artış güçlü talebe işaret ediyor.",
+  "demoCompanyMargin":
+      "Brüt marj %42’den %39’a indi. Brüt kâr yalnızca yaklaşık %0,3 arttı.",
+  "demoChipOrders":
+      "YZ çipi siparişlerindeki %20 artış talebin güçlendiğini gösteriyor.",
+  "demoChipCapacity":
+      "Paketleme kapasitesi yalnızca %5 arttı. Teslimatlar gecikebilir.",
+  "demoMemo": "Eğilimi görmek için önceki çeyrekle karşılaştır.",
+  "demoReview": "Kısa dalgalanmaları uzun vadeli eğilimden ayır.",
   "exploreTitle": "YZ Keşfi",
   "exploreAgents": "Ajanlar",
   "exploreAgent": "Ajan ayarları",

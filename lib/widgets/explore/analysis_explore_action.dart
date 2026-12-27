@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, TargetPlatform;
 import 'package:material_ui/material_ui.dart';
 
+import '../../ai/research_plan.dart';
 import '../../ai/research_store.dart';
 import '../../l10n/l10n.dart';
 import '../../models/stock_model.dart';
@@ -44,23 +45,19 @@ class AnalysisExploreAction extends StatelessWidget {
         );
   Future<void> openExplore(BuildContext context) async {
     if (!supported) return;
-    final allowed = await ensurePro(context, reason: ProReason.explore);
+    final demo = DemoScope.read(context) != null;
+    final allowed = demo || await ensurePro(context, reason: ProReason.explore);
     if (!allowed || !context.mounted) return;
-    final store = DemoScope.read(context) != null
-        ? MemoryResearchStore()
-        : const SqliteResearchStore();
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => ExplorePage(
-          store: store,
-          isHeld: (s) => stocks.any(
-            (h) =>
-                !h.isCustom &&
-                h.shares > 0 &&
-                (h.secid == s.id || (h.secid.isEmpty && h.symbol == s.code)),
-          ),
-        ),
-      ),
+
+    bool held(ResearchStock s) => stocks.any(
+      (h) =>
+          !h.isCustom &&
+          h.shares > 0 &&
+          (h.secid == s.id || (h.secid.isEmpty && h.symbol == s.code)),
     );
+    final page = demo
+        ? ExplorePage.preview(isHeld: held)
+        : ExplorePage(store: const SqliteResearchStore(), isHeld: held);
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
   }
 }

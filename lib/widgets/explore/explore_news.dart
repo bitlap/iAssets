@@ -175,7 +175,25 @@ mixin _Reporting<T extends StatefulWidget> on State<T> {
         L10n.t('exploreFeed');
   }
 
+  bool get preview => desk is DemoResearchDesk;
+
   Future<void> _open(PublicEvidence e) async {
+    if (preview) {
+      await showDialog<void>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(L10n.t('demoResearch')),
+          content: Text(e.fact),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(MaterialLocalizations.of(ctx).closeButtonLabel),
+            ),
+          ],
+        ),
+      );
+      return;
+    }
     try {
       if (await launchUrl(e.source, mode: LaunchMode.externalApplication)) {
         return;
@@ -203,15 +221,25 @@ mixin _Reporting<T extends StatefulWidget> on State<T> {
             ].join(' · '),
             style: TextStyles.body13Grey,
           ),
-          Text(switch (e.source.host) {
-            'www.rba.gov.au' => 'Source: RBA ${e.publishedAt.toUtc().year}',
-            'www.eia.gov' => 'U.S. Energy Information Administration',
-            'www.bis.org' => 'Bank for International Settlements (BIS)',
-            _ => e.source.host,
-          }, style: TextStyles.accentLink),
+          Text(
+            preview
+                ? L10n.t('demoResearch')
+                : switch (e.source.host) {
+                    'www.rba.gov.au' =>
+                      'Source: RBA ${e.publishedAt.toUtc().year}',
+                    'www.eia.gov' => 'U.S. Energy Information Administration',
+                    'www.bis.org' => 'Bank for International Settlements (BIS)',
+                    _ => e.source.host,
+                  },
+            style: TextStyles.accentLink,
+          ),
         ],
       ),
-      trailing: Icon(Icons.open_in_new, size: 18, color: AppColors.accent),
+      trailing: Icon(
+        preview ? Icons.article_outlined : Icons.open_in_new,
+        size: 18,
+        color: AppColors.accent,
+      ),
       onTap: () => _open(e),
     );
   }
@@ -226,7 +254,9 @@ mixin _Reporting<T extends StatefulWidget> on State<T> {
           });
     if (!mounted) return;
     final target = L10n.currentLocale.toLanguageTag();
-    final translations = Platform.isIOS ? reportTranslations(r, target) : null;
+    final translations = !preview && Platform.isIOS
+        ? reportTranslations(r, target)
+        : null;
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (ctx) => _frame(
@@ -324,33 +354,34 @@ mixin _Reporting<T extends StatefulWidget> on State<T> {
                   ),
                   _gap,
                   _FeedbackPanel(desk, agent, r),
-                  _gap,
-                  AppActionButton(
-                    text: L10n.t('btnDelete'),
-                    background: AppColors.destructiveButton,
-                    onTap: () async {
-                      if (!await ConfirmDeleteDialog.show(
-                        ctx,
-                        title: L10n.t('btnDelete'),
-                        content: L10n.t('deleteConfirm')
-                            .replaceAll('{name}', L10n.t('exploreReport')),
-                      )) {
-                        return;
-                      }
-                      if (!ctx.mounted) return;
-                      try {
-                        await desk.report(agent.id, r, remove: true);
-                        if (ctx.mounted) Navigator.pop(ctx);
-                      } catch (_) {
-                        if (ctx.mounted) {
-                          CenterToast.error(
-                            ctx,
-                            L10n.t('operationStorageError'),
-                          );
+                  if (!preview) _gap,
+                  if (!preview)
+                    AppActionButton(
+                      text: L10n.t('btnDelete'),
+                      background: AppColors.destructiveButton,
+                      onTap: () async {
+                        if (!await ConfirmDeleteDialog.show(
+                          ctx,
+                          title: L10n.t('btnDelete'),
+                          content: L10n.t('deleteConfirm')
+                              .replaceAll('{name}', L10n.t('exploreReport')),
+                        )) {
+                          return;
                         }
-                      }
-                    },
-                  ),
+                        if (!ctx.mounted) return;
+                        try {
+                          await desk.report(agent.id, r, remove: true);
+                          if (ctx.mounted) Navigator.pop(ctx);
+                        } catch (_) {
+                          if (ctx.mounted) {
+                            CenterToast.error(
+                              ctx,
+                              L10n.t('operationStorageError'),
+                            );
+                          }
+                        }
+                      },
+                    ),
                 ],
               );
             },
@@ -798,7 +829,7 @@ class _NewsState extends State<_News> with _Reporting<_News> {
                     ),
                 ],
               ),
-            if (!generating)
+            if (!generating && !preview)
               _ReportButton(
                 onPressed: busy ? null : () => _request(events),
                 refresh: latest != null,
@@ -833,7 +864,7 @@ class _NewsState extends State<_News> with _Reporting<_News> {
                     dimension: 20,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                else
+                else if (!preview)
                   IconButton(
                     icon: Icon(Icons.refresh, color: AppColors.accent),
                     tooltip: L10n.t('cryptoRefresh'),
@@ -893,7 +924,7 @@ class _NewsState extends State<_News> with _Reporting<_News> {
               Text(
                 [
                   L10n.t(feed.branch.label),
-                  feed.purpose.isEmpty ? uri.path : uri.host,
+                  if (!preview) feed.purpose.isEmpty ? uri.path : uri.host,
                 ].join(' · '),
                 style: TextStyles.body13Grey,
                 maxLines: 2,
@@ -932,15 +963,27 @@ class _NewsState extends State<_News> with _Reporting<_News> {
             if (items.isEmpty && issue == null)
               Text(L10n.t('exploreEmptyFeed'), style: TextStyles.body13Grey),
             if (items.isNotEmpty) ...[
-              _ReportButton(
-                loading: generating && requestingSource == id,
-                onPressed: busy || generating
-                    ? null
-                    : () {
-                        requestingSource = id;
-                        _request(items);
-                      },
-              ),
+              if (preview)
+                TextButton.icon(
+                  icon: const Icon(Icons.article_outlined),
+                  label: Text(L10n.t('exploreReport')),
+                  onPressed: () {
+                    final report = journal.reports
+                        .where((r) => r.sourceId == id)
+                        .firstOrNull;
+                    if (report != null) _report(report);
+                  },
+                )
+              else
+                _ReportButton(
+                  loading: generating && requestingSource == id,
+                  onPressed: busy || generating
+                      ? null
+                      : () {
+                          requestingSource = id;
+                          _request(items);
+                        },
+                ),
               _gap,
               AppOptionList(
                 children: [for (final item in items.take(limit)) _row(item)],
@@ -989,7 +1032,9 @@ class _NewsState extends State<_News> with _Reporting<_News> {
           _sectionHeading(
             Icons.dynamic_feed_outlined,
             '${L10n.t("exploreFeed")} · ${_count(feeds.length)}',
-            trailing: busy
+            trailing: preview
+                ? null
+                : busy
                 ? const SizedBox.square(
                     dimension: 20,
                     child: CircularProgressIndicator(strokeWidth: 2),
