@@ -76,10 +76,20 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
     PublicEvidence e, {
     int? number,
     int? reportCount,
+    String? groupHost,
     String? translation,
     VoidCallback? onTap,
   }) {
     final changed = journal.changes.contains(e.id);
+    // Publisher credits remain visible even when the feed host matches.
+    final credit = preview
+        ? L10n.t('demoResearch')
+        : switch (e.source.host) {
+            'www.rba.gov.au' => 'Source: RBA ${e.publishedAt.toUtc().year}',
+            'www.eia.gov' => 'U.S. Energy Information Administration',
+            'www.bis.org' => 'Bank for International Settlements (BIS)',
+            _ => e.source.host == groupHost ? null : e.source.host,
+          };
     return appOptionTile(
       title: Text(
         '${number == null ? '' : '[$number] '}${translation ?? e.fact}',
@@ -99,19 +109,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
               ].join(' · '),
               style: TextStyles.body13Grey,
             ),
-            Text(
-              preview
-                  ? L10n.t('demoResearch')
-                  : switch (e.source.host) {
-                      'www.rba.gov.au' =>
-                        'Source: RBA ${e.publishedAt.toUtc().year}',
-                      'www.eia.gov' => 'U.S. Energy Information Administration',
-                      'www.bis.org' =>
-                        'Bank for International Settlements (BIS)',
-                      _ => e.source.host,
-                    },
-              style: TextStyles.accentLink,
-            ),
+            if (credit != null) Text(credit, style: TextStyles.accentLink),
             _publishedAt(e),
           ],
         ),

@@ -226,7 +226,7 @@ void main() {
         final store = MemoryResearchStore();
         final desk = _Desk();
         final source = FeedSource(
-          'https://example.org/rss',
+          'https://feeds.example.org/rss',
           ResearchBranch.company,
         );
         final agent = ResearchAgent(
@@ -259,13 +259,19 @@ void main() {
         for (final f in [
           find.byKey(const ValueKey('open-news')),
           find.byType(ExpansionTile).first,
-          find.text('Story title'),
         ]) {
           await t.ensureVisible(f);
           await t.pumpAndSettle();
           await t.tap(f);
           await t.pumpAndSettle();
         }
+        expect(find.textContaining('feeds.example.org'), findsOneWidget);
+        expect(find.text('example.org'), findsOneWidget);
+        final story = find.text('Story title');
+        await t.ensureVisible(story);
+        await t.pumpAndSettle();
+        await t.tap(story);
+        await t.pumpAndSettle();
         expect(find.text('Google Search'), findsNothing);
         expect(find.text('example.org'), findsWidgets);
         expect(t.takeException(), isNull);
@@ -390,10 +396,8 @@ void main() {
       expect(related, findsOneWidget);
       expect(t.getTopLeft(published).dy, greaterThan(t.getTopLeft(related).dy));
       if (entry == 'open-news') {
-        expect(
-          t.getTopLeft(published).dy,
-          greaterThan(t.getTopLeft(find.text('example.org')).dy),
-        );
+        expect(find.textContaining('example.org'), findsOneWidget);
+        expect(find.text('example.org'), findsNothing);
       }
       await tap(find.text('Story title'));
       expect(
