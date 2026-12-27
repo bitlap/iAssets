@@ -26,6 +26,7 @@ import '../../ai/core/research_limits.dart';
 import '../../ai/storage/research_credential.dart';
 import '../../ai/research/research_desk.dart';
 import '../common/notification_prompt.dart';
+import '../../services/notification_access.dart';
 import '../../services/demo/demo_research.dart';
 import '../../ai/models/research_models.dart';
 import '../../ai/core/research_plan.dart';
@@ -270,8 +271,12 @@ class _ExplorePageState extends State<ExplorePage>
     }
   }
 
-  ResearchAgent get _defaultAgent =>
-      ResearchAgent(id: 'default', name: 'iAssets');
+  bool _initialAlerts = false;
+  ResearchAgent get _defaultAgent => ResearchAgent(
+    id: 'default',
+    name: 'iAssets',
+    plan: ResearchPlan(alerts: _initialAlerts),
+  );
   ResearchAgent get _agent => _agents![_index];
 
   @override
@@ -286,7 +291,9 @@ class _ExplorePageState extends State<ExplorePage>
       await desk.load();
       models = await widget.store.loadModels();
       await _refreshReady();
-      final presets = researchPresets(L10n.t);
+      _initialAlerts =
+          !desk.transient && await NotificationAccess.defaultAlerts();
+      final presets = researchPresets(L10n.t, alerts: _initialAlerts);
       final loaded = switch (desk) {
         DemoResearchDesk demo => await demo.samples(presets),
         _ => await widget.store.load(presets: presets),
@@ -407,6 +414,13 @@ class _ExplorePageState extends State<ExplorePage>
     final original = _agents!;
     final position = original.indexOf(agent);
     if (position < 0) return;
+    final creating = section == _Section.create;
+    final initialPlan = creating
+        ? ResearchPlan(
+            alerts: !desk.transient && await NotificationAccess.defaultAlerts(),
+          )
+        : agent.plan;
+    if (!mounted) return;
     Future<void> save(ResearchAgent? updated, FeedLibrary? sources) async {
       if (section == _Section.model) {
         await _changeLibrary(replacing, updated!.profile);
@@ -414,8 +428,9 @@ class _ExplorePageState extends State<ExplorePage>
       }
       if (updated != null &&
           (section == _Section.agent || section == _Section.create)) {
-        if (!(section == _Section.agent &&
-                _localAutomationOnly(agent, updated)) &&
+        final previousModel = creating ? const ModelProfile() : agent.profile;
+        if ((updated.plan.startsReportComparedTo(initialPlan) ||
+                !updated.profile.matches(previousModel)) &&
             (!_ready(updated.profile) ||
                 !await widget.store.isModelReady(updated.profile))) {
           throw StateError('Verified model required');
@@ -495,6 +510,7 @@ class _ExplorePageState extends State<ExplorePage>
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => _Editor(
+          initialPlan: initialPlan,
           section: section,
           demo: desk.transient,
           protocols: desk.protocols,

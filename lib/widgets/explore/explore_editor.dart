@@ -11,31 +11,10 @@ enum _Section {
   final String label;
 }
 
-// Existing agents may change local reminders and stop paid runs without
-// credentials. Never allow a new or rescheduled paid run through this path.
-bool _localAutomationOnly(ResearchAgent before, ResearchAgent after) {
-  final old = before.plan, next = after.plan;
-  return before.id == after.id &&
-      before.name == after.name &&
-      before.profile.matches(after.profile) &&
-      before.webResearch == after.webResearch &&
-      before.reading == after.reading &&
-      mapEquals(before.prompts.overrides, after.prompts.overrides) &&
-      old.description == next.description &&
-      listEquals(old.sources, next.sources) &&
-      listEquals(old.stocks, next.stocks) &&
-      ReportKind.values.every((kind) {
-        final a = old.schedule(kind), b = next.schedule(kind);
-        return !b.enabled ||
-            a.enabledSince == b.enabledSince &&
-                a.minute == b.minute &&
-                a.weekday == b.weekday;
-      });
-}
-
 class _Editor extends StatefulWidget {
   const _Editor({
     required this.original,
+    required this.initialPlan,
     required this.templates,
     required this.chooseModel,
     required this.ready,
@@ -58,6 +37,7 @@ class _Editor extends StatefulWidget {
   final ModelCalls? calls;
   final ModelProfile? initialModel, replacing;
   final ResearchAgent original;
+  final ResearchPlan initialPlan;
   final List<ResearchAgent> templates;
   final Future<ModelProfile?> Function(ModelProfile) chooseModel;
   final _Section section;
@@ -106,7 +86,7 @@ class _EditorState extends State<_Editor> {
     hours = next.hours;
     // Templates cannot grant permission for recurring paid calls.
     schedules.clear();
-    alerts = next.alerts;
+    alerts = initial.alerts;
     paused = next.paused;
     discovered.clear();
     replaceStocks(next.stocks);
@@ -146,9 +126,7 @@ class _EditorState extends State<_Editor> {
             purpose: f.purpose,
           ),
   };
-  late final initial = section == _Section.create
-      ? const ResearchPlan()
-      : agent.plan;
+  late final initial = widget.initialPlan;
   late AgentPrompts prompts = section == _Section.create
       ? const AgentPrompts()
       : agent.prompts;
@@ -318,9 +296,8 @@ class _EditorState extends State<_Editor> {
           prompts.valid &&
           name.isNotEmpty &&
           !widget.names.contains(name.toLowerCase()) &&
-          (widget.ready(selectedModel) ||
-              section == _Section.agent &&
-                  _localAutomationOnly(agent, result(false)!)) &&
+          (!plan.startsReportComparedTo(initial) ||
+              widget.ready(selectedModel)) &&
           (section == _Section.create ||
               webResearch != agent.webResearch ||
               reading != agent.reading ||

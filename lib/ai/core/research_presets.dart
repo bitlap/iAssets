@@ -2,12 +2,16 @@ import 'research_agent.dart';
 import 'research_plan.dart';
 
 /// The three built-in agents use deep research only when generating reports.
-List<ResearchAgent> researchPresets(String Function(String) translate) => [
+List<ResearchAgent> researchPresets(
+  String Function(String) translate, {
+  bool alerts = false,
+}) => [
   ResearchAgent(
     webResearch: true,
     id: 'preset.us-macro',
     name: translate('exploreUSMacro'),
     plan: ResearchPlan(
+      alerts: alerts,
       description: translate('researchMacroDesc'),
       subscriptions: [
         (
@@ -28,6 +32,7 @@ List<ResearchAgent> researchPresets(String Function(String) translate) => [
     id: 'preset.company',
     name: translate('exploreCompany'),
     plan: ResearchPlan(
+      alerts: alerts,
       description: translate('researchCompanyDesc'),
       stocks: const [
         ResearchStock('105.AAPL', 'AAPL', 'Apple'),
@@ -58,6 +63,7 @@ List<ResearchAgent> researchPresets(String Function(String) translate) => [
     id: 'preset.ai-chips',
     name: translate('exploreAIChips'),
     plan: ResearchPlan(
+      alerts: alerts,
       description: translate('researchChipDesc'),
       stocks: const [
         ResearchStock('105.AMD', 'AMD', 'Advanced Micro Devices'),

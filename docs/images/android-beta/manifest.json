@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "bb00ce46f581de725d74085e31728a4c184e98480982a738ac181e2362e11f4b",
+    "uiSha256": "879d7730622b6dcb58f870d0fec264e5a6ed822b8b62a99596c60d90923cbfd2",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "统一通知授权及提醒设置保存逻辑，未改变手机或平板的八个展示场景。"
+    "reason": "调整资讯提醒默认值和智能体保存校验，未改变手机和平板的八个展示场景。"
   }
 }

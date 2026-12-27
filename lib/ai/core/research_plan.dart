@@ -37,6 +37,17 @@ class ResearchPlan {
   ReportSchedule schedule(ReportKind kind) =>
       reports[kind] ?? const ReportSchedule();
   bool get hasReports => reports.values.any((s) => s.enabled);
+
+  /// Changing local settings or disabling a schedule cannot start a paid job.
+  bool startsReportComparedTo(ResearchPlan previous) =>
+      ReportKind.values.any((kind) {
+        final next = schedule(kind), old = previous.schedule(kind);
+        return next.enabled &&
+            (next.enabledSince != old.enabledSince ||
+                next.minute != old.minute ||
+                next.weekday != old.weekday);
+      });
+
   bool get hasAlerts => alerts || reports.values.any((s) => s.notify);
   final bool alerts, paused;
 

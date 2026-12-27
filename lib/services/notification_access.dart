@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io' show Platform;
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -9,6 +10,21 @@ abstract final class NotificationAccess {
 
   static Future<bool> allowed() async =>
       await channel.invokeMethod<bool>('authorized') ?? false;
+
+  /// Reading a default never prompts and cannot block offline setup.
+  static Future<bool> defaultAlerts() async {
+    if (!Platform.isIOS && !Platform.isAndroid) return false;
+    try {
+      return await allowed().timeout(
+        const Duration(seconds: 2),
+        onTimeout: () => false,
+      );
+    } on MissingPluginException {
+      return false;
+    } on PlatformException {
+      return false;
+    }
+  }
 
   // Called only by first-run setup. Individual features never request again.
   static Future<bool> requestAtStartup() async =>

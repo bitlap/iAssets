@@ -35,6 +35,36 @@ void main() {
     },
   );
 
+  test(
+    'only starting or changing an active report schedule requires a model',
+    () {
+      const empty = ResearchPlan();
+      for (final kind in ReportKind.values) {
+        ResearchPlan plan(ReportSchedule schedule) =>
+            ResearchPlan(reports: {kind: schedule});
+        const enabled = ReportSchedule(enabledSince: 1);
+        final original = plan(enabled);
+        expect(original.startsReportComparedTo(empty), isTrue);
+        expect(
+          plan(enabled.change(notify: true)).startsReportComparedTo(original),
+          isFalse,
+        );
+        expect(
+          plan(enabled.change(minute: 630)).startsReportComparedTo(original),
+          isTrue,
+        );
+        expect(
+          plan(enabled.change(weekday: 4)).startsReportComparedTo(original),
+          isTrue,
+        );
+        expect(
+          plan(enabled.change(enabled: false)).startsReportComparedTo(original),
+          isFalse,
+        );
+      }
+    },
+  );
+
   test('independent local schedules never backfill before opt-in', () {
     final start = DateTime(2026, 12, 28, 9);
     final daily = const ReportSchedule().change(enabled: true, now: start);

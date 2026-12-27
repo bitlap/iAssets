@@ -712,6 +712,57 @@ void main() {
   );
 
   testWidgets(
+    'new agents save without credentials; explicit opt-out survives reload',
+    (t) async {
+      L10n.applyLanguage('zh');
+      final store = MemoryResearchStore();
+      final presets = researchPresets(L10n.t, alerts: true);
+      for (final p in presets) {
+        expect(p.plan.alerts, isTrue);
+        expect(p.plan.hours, 0);
+        expect(p.plan.paused, isFalse);
+        expect(p.plan.hasReports, isFalse);
+      }
+      await store.save(presets);
+      await t.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          home: ExplorePage(store: store),
+        ),
+      );
+      await t.pumpAndSettle();
+      Future<void> tap(Finder f) async {
+        if (f.evaluate().isEmpty) {
+          await t.scrollUntilVisible(
+            f,
+            250,
+            scrollable: find.byType(Scrollable).first,
+          );
+        }
+        await Scrollable.ensureVisible(t.element(f), alignment: .45);
+        await t.pumpAndSettle();
+        await t.tap(f);
+        await t.pumpAndSettle();
+      }
+
+      await tap(find.byKey(const ValueKey('agent-settings')));
+      await tap(find.text(L10n.t('researchOptions')));
+      await tap(find.byKey(const ValueKey('feedAlerts')));
+      await tap(find.text(L10n.t('btnSave')));
+      expect((await store.load(presets: presets)).first.plan.alerts, isFalse);
+      await tap(find.byKey(const ValueKey('new-researcher')));
+      await t.enterText(find.byKey(ValueKey(L10n.t('agentName'))), '未绑定模型');
+      await t.pumpAndSettle();
+      await tap(find.text(L10n.t('btnSave')));
+      final saved = await store.load();
+      expect(saved.last.name, '未绑定模型');
+      expect(saved.last.profile.remote, isFalse);
+      expect(saved.last.plan.hasReports, isFalse);
+      expect(saved.first.plan.alerts, isFalse);
+    },
+  );
+
+  testWidgets(
     'agents wrap and require taps, templates reuse settings without notes',
     (tester) async {
       L10n.applyLanguage('zh');
@@ -862,7 +913,10 @@ void main() {
     await tester.enterText(find.byKey(const ValueKey('智能体名称')), '美国宏观跟踪');
     await tester.pump();
     await save();
-    expect((await store.load()).first.name, '美股宏观');
+    final renamed = (await store.load()).first;
+    expect(renamed.name, '美国宏观跟踪');
+    expect(renamed.profile.remote, isFalse);
+    await tap(find.text('智能体设置'));
     await tap(find.text('使用模型'));
     expect(find.text('已关闭'), findsNothing);
     expect(find.text('unverified'), findsNothing);
