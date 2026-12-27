@@ -428,12 +428,5 @@ class _MemoryPageState extends State<_MemoryPage>
         ),
       ],
     ),
-    actions: [
-      IconButton(
-        icon: Icon(Icons.history, color: AppColors.accent),
-        tooltip: L10n.t('reportHistory'),
-        onPressed: _history,
-      ),
-    ],
   );
 }
