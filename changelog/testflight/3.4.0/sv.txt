@@ -1,5 +1,5 @@
-• Uppdatera från bygge 134 utan att radera appen och kontrollera varje agents modell. Analyser från bygge 133 eller äldre överförs inte.
-• Öppna AI Explore från Aktier på iPad. Kontrollera högerpanelen, rapportens förlopp och avbrytande. Modellanrop kan kosta pengar.
+• Uppdatera från bygge 135 utan att radera appen och kontrollera varje agents modell. Analyser från bygge 133 eller äldre överförs inte.
+• Kontrollera automatisk nyhetsuppdatering, dubbletter bland källor och filter i rapporthistoriken. Modellanrop kan kosta pengar.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

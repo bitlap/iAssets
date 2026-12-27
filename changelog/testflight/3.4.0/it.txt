@@ -1,5 +1,5 @@
-• Aggiorna dalla build 134 senza eliminare l’app e verifica il modello di ciascun agente. Le ricerche della build 133 o precedenti non vengono importate.
-• Su iPad apri AI Explore da Azioni. Verifica il pannello destro, l’avanzamento del report e l’annullamento. Le richieste al modello possono essere a pagamento.
+• Aggiorna dalla build 135 senza eliminare l’app e verifica il modello di ciascun agente. Le ricerche della build 133 o precedenti non vengono importate.
+• Verifica l’aggiornamento automatico delle notizie, le fonti duplicate e i filtri della cronologia dei report. Le richieste al modello possono essere a pagamento.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

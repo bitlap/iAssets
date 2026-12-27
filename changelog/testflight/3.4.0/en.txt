@@ -1,5 +1,5 @@
-• Update from build 134 without deleting the app and check each agent’s linked model. Research from build 133 or earlier won’t transfer.
-• Open AI Explore from Stocks on iPad. Check the right pane, report progress and cancellation. Model calls may incur charges.
+• Update from build 135 without deleting the app and check each agent’s linked model. Research from build 133 or earlier won’t transfer.
+• In AI Explore, check automatic news refresh, duplicate sources and report history filters. Model calls may incur charges.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 
