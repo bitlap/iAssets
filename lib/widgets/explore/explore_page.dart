@@ -6,7 +6,6 @@ import 'package:flutter/foundation.dart' show listEquals, mapEquals;
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart' show NumberFormat;
 import 'package:url_launcher/url_launcher.dart';
-import 'package:webview_flutter/webview_flutter.dart';
 
 import 'model_usage_panel.dart';
 import '../../ai/feeds/company_sources.dart';
@@ -66,7 +65,6 @@ part 'note_details.dart';
 part 'model_picker.dart';
 part 'model_badges.dart';
 part 'feed_picker.dart';
-part 'google_search_page.dart';
 part 'discover_feeds.dart';
 part 'research_picker.dart';
 

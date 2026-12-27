@@ -129,7 +129,6 @@ const Map<String, String> stringsNl = {
   "webExcerptLimit": "Max. tekens per fragment",
   "webResearch": "Diepgaand onderzoek",
   "webResearchOff": "Analyse van koppen en bronnen zonder op internet te zoeken of artikelen te lezen.",
-  "googleSearchNotice": "Kop, bron, datum en taal gaan naar Google. Er kunnen kosten zijn. De app bewaart geen resultaten.",
   "webReadHint": "Het model leest alleen de links naar de geselecteerde artikelen.",
   "webToolsHint": "Het model kan openbare koppen en links zoeken.",
   "webArticleHint": "iAssets kan fragmenten van openbare artikelen naar het model sturen. Extra kosten zijn mogelijk.",

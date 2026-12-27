@@ -10,7 +10,6 @@ import '../core/research_agent.dart';
 import '../research/research_journal.dart';
 import '../platform/research_channel.dart';
 import '../core/research_limits.dart';
-import '../core/research_failure.dart';
 import '../core/research_runtime.dart';
 import '../core/research_plan.dart';
 
@@ -19,7 +18,6 @@ import 'model_capabilities.dart';
 import 'web_research.dart';
 
 part 'report_synthesis.dart';
-part 'google_search.dart';
 part 'report_translation.dart';
 
 /// The adapter is created for one foreground request. Authentication never
@@ -319,14 +317,11 @@ class BriefProvider implements ResearchProvider {
     TokenRecorder? record,
     bool screening = false,
     Json? tools,
-    bool googleSearch = false,
     void Function(Json)? capture,
   }) async {
     final String output;
     final research = text != probeText;
-    final system = googleSearch
-        ? _searchInstruction
-        : tools != null
+    final system = tools != null
         ? WebResearch.toolInstructions(profile)
         : research
         ? instructions(prompts)

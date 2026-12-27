@@ -131,7 +131,6 @@ const Map<String, String> stringsTr = {
   "webExcerptLimit": "Alıntı başına en fazla karakter",
   "webResearch": "Derin araştırma",
   "webResearchOff": "Başlıklar ve kaynaklar, web araması yapılmadan veya makaleler okunmadan analiz edilir.",
-  "googleSearchNotice": "Başlık, kaynak, tarih ve dil Google’a gönderilir. Ücret alınabilir. Uygulama sonuçları kaydetmez.",
   "webReadHint": "Model yalnızca seçilen makalelerin bağlantılarını okur.",
   "webToolsHint": "Model herkese açık başlık ve bağlantıları arayabilir.",
   "webArticleHint": "iAssets herkese açık yazılardan alıntıları modele gönderebilir. Ek ücret alınabilir.",

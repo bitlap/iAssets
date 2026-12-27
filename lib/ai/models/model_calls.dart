@@ -196,9 +196,6 @@ class ModelCalls {
         return send();
       });
 
-  Future<GoogleResult> googleSearch(Future<GoogleResult> Function() send) =>
-      _dispatch(send);
-
   /// A hosted search is a separately metered call. Keep the last call for analysis.
   Future<T?> lookup<T>(Future<T> Function() send) async {
     final u = await usage();

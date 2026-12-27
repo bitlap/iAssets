@@ -486,7 +486,7 @@ class _EditorState extends State<_Editor> {
     ],
   );
 
-  Future<void> addFromCatalog([ResearchBranch? category]) async {
+  Future<void> addFromCatalog() async {
     final global = section == _Section.feed;
     final existing = global
         ? drafts.values
@@ -494,10 +494,7 @@ class _EditorState extends State<_Editor> {
     final result = await Navigator.push<Set<FeedSpec>>(
       context,
       MaterialPageRoute(
-        builder: (_) => _FeedPicker(
-          existing.map((f) => f.address).toSet(),
-          category: category,
-        ),
+        builder: (_) => _FeedPicker(existing.map((f) => f.address).toSet()),
       ),
     );
     if (!mounted || result == null || result.isEmpty) return;
@@ -526,8 +523,72 @@ class _EditorState extends State<_Editor> {
     });
   }
 
+  Widget _catalogEntry() => TextButton.icon(
+    key: const ValueKey('feed-catalog'),
+    icon: const Icon(Icons.search_rounded, size: 19),
+    label: Text(L10n.t('sourceCatalog')),
+    onPressed: addFromCatalog,
+  );
+
+  List<Widget> _linkedSources() {
+    final available = {
+      ...widget.library.values,
+      ...discovered,
+      ...selectedFeeds,
+    };
+    final groups = <(bool, ResearchBranch), List<FeedSpec>>{};
+    for (final feed in available) {
+      (groups[(selectedFeeds.contains(feed), feed.branch)] ??= []).add(feed);
+    }
+    return [
+      Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Text(L10n.t('reportsLinked'), style: TextStyles.bodyMedium),
+          _catalogEntry(),
+        ],
+      ),
+      for (final linked in [true, false]) ...[
+        if (!linked && selectedFeeds.length < available.length) ...[
+          const AppDivider(height: 1),
+          Text(L10n.t('reportsUnlinked'), style: TextStyles.bodyMedium),
+        ],
+        for (final branch in ResearchBranch.values)
+          if (groups[(linked, branch)] case final items?) ...[
+            Text(L10n.t(branch.label), style: TextStyles.body13Grey),
+            Wrap(
+              spacing: AppLayout.sectionGap,
+              runSpacing: AppLayout.listItemGap,
+              children: [
+                for (final f in items)
+                  Tooltip(
+                    message: f.address,
+                    child: appChoiceChip(
+                      embedded: true,
+                      key: ValueKey(f.address + branch.name),
+                      label: Text(
+                        f.purpose.isEmpty ? f.address : f.purpose,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      selected: linked,
+                      onSelected: (on) => setState(() {
+                        if (on) {
+                          selectedFeeds.add(f);
+                        } else {
+                          selectedFeeds.remove(f);
+                        }
+                      }),
+                    ),
+                  ),
+              ],
+            ),
+          ],
+      ],
+    ];
+  }
+
   List<Widget> fields() {
-    final availableFeeds = [...widget.library.values, ...discovered];
     switch (section) {
       case _Section.feed:
         final urlCounts = <String, int>{};
@@ -540,8 +601,11 @@ class _EditorState extends State<_Editor> {
         }
         return [
           Wrap(
-            alignment: WrapAlignment.spaceEvenly,
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
+              Text(L10n.t('btnAdded'), style: TextStyles.bodyMedium),
+              _catalogEntry(),
               PopupMenuButton<ResearchBranch>(
                 key: const ValueKey('feed-manual'),
                 onSelected: (category) => setState(() {
@@ -578,9 +642,6 @@ class _EditorState extends State<_Editor> {
               ),
             ],
           ),
-          _CatalogChoices(addFromCatalog),
-          const AppDivider(height: 1),
-          _sectionHeading(Icons.bookmark_outline, L10n.t('btnAdded')),
           _explanation('researchGlobal'),
           for (final b in ResearchBranch.values)
             if (feeds[b]!.isNotEmpty) ...[
@@ -935,42 +996,7 @@ class _EditorState extends State<_Editor> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   spacing: AppLayout.sectionGap,
-                  children: [
-                    _CatalogChoices(addFromCatalog),
-                    const AppDivider(height: 1),
-                    for (final b in ResearchBranch.values)
-                      if (availableFeeds.any((f) => f.branch == b)) ...[
-                        Text(L10n.t(b.label), style: TextStyles.body13Grey),
-                        Wrap(
-                          spacing: AppLayout.sectionGap,
-                          runSpacing: AppLayout.listItemGap,
-                          children: [
-                            for (final f in availableFeeds.where(
-                              (f) => f.branch == b,
-                            ))
-                              Tooltip(
-                                message: f.address,
-                                child: appChoiceChip(
-                                  embedded: true,
-                                  key: ValueKey(f.address + b.name),
-                                  label: Text(
-                                    f.purpose.isEmpty ? f.address : f.purpose,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                  selected: selectedFeeds.contains(f),
-                                  onSelected: (on) => setState(() {
-                                    if (on) {
-                                      selectedFeeds.add(f);
-                                    } else {
-                                      selectedFeeds.remove(f);
-                                    }
-                                  }),
-                                ),
-                              ),
-                          ],
-                        ),
-                      ],
-                  ],
+                  children: _linkedSources(),
                 ),
               ],
             ),

@@ -127,7 +127,6 @@ const Map<String, String> stringsRo = {
   "webExcerptLimit": "Max. caractere pe fragment",
   "webResearch": "Cercetare aprofundată",
   "webResearchOff": "Analizează titluri și surse fără căutări pe web sau citirea articolelor.",
-  "googleSearchNotice": "Titlul, sursa, data și limba sunt trimise la Google. Se pot aplica taxe. Aplicația nu salvează rezultatele.",
   "webReadHint": "Modelul citește doar linkurile articolelor selectate.",
   "webToolsHint": "Modelul poate căuta titluri și linkuri publice.",
   "webArticleHint": "iAssets poate trimite modelului fragmente din articole publice. Se pot aplica taxe suplimentare.",

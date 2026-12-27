@@ -215,7 +215,7 @@ void main() {
     },
   );
   testWidgets(
-    'Google Search is opt-in on Gemini evidence without running a query on open',
+    'Gemini uses the standard evidence details in both research modes',
     (t) async {
       L10n.applyLanguage('zh');
       final profile = ModelProfile.presets.firstWhere(
@@ -265,14 +265,8 @@ void main() {
           await t.tap(f);
           await t.pumpAndSettle();
         }
-        expect(
-          find.text('Google Search'),
-          enabled ? findsWidgets : findsNothing,
-        );
-        expect(
-          find.text(L10n.t('googleSearchNotice')),
-          enabled ? findsWidgets : findsNothing,
-        );
+        expect(find.text('Google Search'), findsNothing);
+        expect(find.text('example.org'), findsWidgets);
         expect(t.takeException(), isNull);
       }
     },

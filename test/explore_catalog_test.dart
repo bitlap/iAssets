@@ -166,7 +166,14 @@ void main() {
 
       await tap(find.text('智能体设置'));
       await tap(find.byKey(const ValueKey('agent-sources')));
-      await tap(find.byKey(const ValueKey('catalog-company')));
+      expect(find.text('公司行动 · 108'), findsNothing);
+      expect(
+        t.getTopLeft(find.text('Federal Reserve')).dy,
+        lessThan(t.getTopLeft(find.text('CMA · Apple')).dy),
+      );
+      await tap(find.byKey(const ValueKey('feed-catalog')));
+      await tap(find.byKey(const ValueKey('feed-category')));
+      await tap(find.widgetWithText(CheckedPopupMenuItem<String>, '公司行动'));
       await tap(find.text('Airbus'));
       await tap(find.byKey(const ValueKey('add-directory-feeds')));
       final chip = find.widgetWithText(ChoiceChip, 'Airbus');
@@ -203,15 +210,9 @@ void main() {
 
       await tap(find.byKey(const ValueKey('explore-settings')));
       await tap(find.text('资讯源'));
-      for (final b in ResearchBranch.values) {
-        expect(find.byKey(ValueKey('catalog-${b.name}')), findsOneWidget);
-      }
       expect(find.text('备注 · Federal Reserve'), findsOneWidget);
-      await tap(find.byKey(const ValueKey('catalog-chips')));
-      expect(find.text('Airbus'), findsNothing);
-      expect(find.text('DSIT · NVIDIA'), findsWidgets);
-      await t.pageBack();
-      await t.pumpAndSettle();
+      expect(find.text('公司行动 · 108'), findsNothing);
+      expect(find.text('预置资讯源'), findsOneWidget);
       await tap(find.byKey(const ValueKey('feed-catalog')));
       final search = find.byKey(const ValueKey('feed-search'));
       final category = find.byKey(const ValueKey('feed-category'));

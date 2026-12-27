@@ -129,7 +129,6 @@ const Map<String, String> stringsSv = {
   "webExcerptLimit": "Max tecken per utdrag",
   "webResearch": "Fördjupad analys",
   "webResearchOff": "Analyserar rubriker och källor utan att söka på webben eller läsa artiklar.",
-  "googleSearchNotice": "Rubrik, källa, datum och språk skickas till Google. Avgifter kan tillkomma. Appen sparar inte resultaten.",
   "webReadHint": "Modellen läser bara länkarna till de valda artiklarna.",
   "webToolsHint": "Modellen kan söka efter offentliga rubriker och länkar.",
   "webArticleHint": "iAssets kan skicka utdrag ur offentliga artiklar till modellen. Avgifter kan tillkomma.",

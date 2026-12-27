@@ -127,7 +127,6 @@ const Map<String, String> stringsDa = {
   "webExcerptLimit": "Maks. tegn pr. uddrag",
   "webResearch": "Dybdegående analyse",
   "webResearchOff": "Analyserer overskrifter og kilder uden at søge på nettet eller læse artikler.",
-  "googleSearchNotice": "Google modtager overskrift, kilde, dato og sprog. Der kan være gebyrer. Appen gemmer ikke resultaterne.",
   "webReadHint": "Modellen læser kun de valgte artiklers links.",
   "webToolsHint": "Modellen kan søge efter offentlige overskrifter og links.",
   "webArticleHint": "iAssets kan sende uddrag af offentlige artikler til modellen. Ekstra gebyrer kan forekomme.",

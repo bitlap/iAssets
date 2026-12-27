@@ -360,7 +360,7 @@ void main() {
       await t.pumpAndSettle();
       expect(find.textContaining(name), findsWidgets);
     }
-    await t.enterText(find.byType(TextField), '谷歌 flash-lite 联网搜索');
+    await t.enterText(find.byType(TextField), '谷歌 flash-lite');
     await t.pumpAndSettle();
     expect(
       find.text('generativelanguage.googleapis.com · generateContent'),
@@ -369,7 +369,6 @@ void main() {
     expect(find.textContaining('api.openai.com'), findsNothing);
     expect(find.text('原文读取'), findsOneWidget);
     expect(find.text('结构化输出'), findsOneWidget);
-    expect(find.text('Google Search'), findsOneWidget);
     await t.tap(find.textContaining('gemini-3.5-flash-lite'));
     await t.pumpAndSettle();
     expect(find.text('gemini-3.5-flash-lite'), findsOneWidget);

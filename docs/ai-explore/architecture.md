@@ -56,16 +56,14 @@ flowchart TD
 |---|---|---|
 | OpenAI、Claude | 搜索、读取原文 | JSON Schema |
 | xAI、[Kimi K3 系列](https://platform.kimi.ai/docs/api/responses) | 搜索 | JSON Schema |
-| [Gemini](https://ai.google.dev/api/generate-content) | 报告用 URL Context 读取指定原文，单条资讯可手动使用 Google Search | JSON Schema |
+| [Gemini](https://ai.google.dev/api/generate-content) | URL Context 读取指定原文 | JSON Schema |
 | [DeepSeek Flash](https://api-docs.deepseek.com/guides/web_tools/) | 搜索、读取原文 | JSON 对象 |
 | DeepSeek V4 Pro | 无 | JSON 对象 |
 | [智谱 BigModel](https://docs.bigmodel.cn/cn/guide/tools/web-search)、[Z.ai](https://docs.z.ai/guides/tools/web-search) 的 GLM-5.4、5.3、5.3-Flash | 搜索 | JSON 对象 |
 | Z.ai 的 GLM-5.1、4.7 和 [Qwen 3.7](https://www.alibabacloud.com/help/en/model-studio/web-search) | 搜索 | 提示词 |
 | 其他预置型号和自定义 HTTPS | 无 | 提示词 |
 
-[Google Search](../../lib/ai/models/google_search.dart) 独立于报告流程。开启深度研究后，用户可在[资讯详情](../../lib/widgets/explore/evidence_details.dart)手动请求。只提交公开标题、来源域名、日期、语言地区和固定指令。请求使用当前 Gemini 配置的密钥、额度和 Token 统计。响应须包含正文和搜索建议。[结果页](../../lib/widgets/explore/google_search_page.dart)直接展示回答、来源和原厂建议，不写入 SQLite，不进入后续分析。
-
-连接测试只验证文本请求。结构化结果通过解析、工具返回有效摘要且网址匹配时，分别记录对应能力。独立 Google 搜索返回正文和搜索建议后标记搜索及工具能力。缓存和设备补读不计入验证。SQLite 按配置保存标记，更换密钥或删除配置后清除。
+连接测试只验证文本请求。结构化结果通过解析、工具返回有效摘要且网址匹配时，分别记录对应能力。缓存和设备补读不计入验证。SQLite 按配置保存标记，更换密钥或删除配置后清除。
 
 - **来源校验**　智谱与 Z.ai 核对 `web_search[].link`，Kimi 和 Qwen 核对已完成搜索的 `action.sources`。Gemini 只采纳首个候选中读取成功的链接。依据 [Google 搜索使用条款](https://ai.google.dev/gemini-api/terms#grounding-with-google-search)，报告不使用 Google Search 结果。
 - [检索](../../lib/ai/models/web_research.dart)只使用编号、公开标题、域名、日期和文章链接。工具返回的网址须与入选链接相同。仅搜索引用不计入原文篇数。笔记、评价、关联股票和用户提示词不进入搜索。筛选、综合、研究回顾及后台刷新不调用搜索。
@@ -75,11 +73,11 @@ flowchart TD
 
 ## 调用与费用
 
-[ModelCalls](../../lib/ai/models/model_calls.dart) 合并并发的相同请求。筛选与报告缓存按智能体和实际请求内容区分，每个智能体最多 64 项，[有效期 24 小时](../../lib/ai/core/research_limits.dart)。命中缓存不扣次数。
+[ModelCalls](../../lib/ai/models/model_calls.dart) 合并并发的相同请求。缓存按智能体和实际请求内容区分，每个智能体最多 64 项，[有效期 24 小时](../../lib/ai/core/research_limits.dart)。命中缓存不扣次数。
 
 未命中时检查密钥、[限流](../../lib/ai/core/research_failure.dart)和额度。共享模型配置的智能体共用每日或累计额度，默认不限。连接测试也计次。发送前在事务中扣一次，失败或超时（45 秒）不退回。HTTP 429 默认冷却 60 秒，429 和 503 支持 `Retry-After`。
 
-连接测试、标题筛选、联网工具请求、独立 Google 搜索和报告生成共用[用量解析](../../lib/ai/models/model_tokens.dart)。收到响应后先记录厂商返回的输入与输出 Token，再校验内容。SQLite 按模型配置只保存当日与累计汇总、返回用量的请求数。缓存命中不计费、不计量，缺失用量不估算。
+连接测试、标题筛选、联网工具请求和报告生成共用[用量解析](../../lib/ai/models/model_tokens.dart)。收到响应后先记录厂商返回的输入与输出 Token，再校验内容。SQLite 按模型配置只保存当日与累计汇总、返回用量的请求数。缓存命中不计费、不计量，缺失用量不估算。
 
 例如，两个来源各 20 条标题，均有入选且无缓存，生成综合报告需要 5 次调用，包括两次筛选、两次单源分析和一次综合。启用深度研究后，每个来源最多增加一次原厂工具请求。只剩一次额度时跳过工具调用，保留给该来源的分析。厂商还可能按工具使用次数收费。
 

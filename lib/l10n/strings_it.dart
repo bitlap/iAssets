@@ -130,7 +130,6 @@ const Map<String, String> stringsIt = {
   "webExcerptLimit": "Caratteri max per estratto",
   "webResearch": "Ricerca approfondita",
   "webResearchOff": "Analisi di titoli e fonti senza ricerche web né lettura degli articoli.",
-  "googleSearchNotice": "Titolo, fonte, data e lingua vengono inviati a Google. Possono esserci costi. L’app non salva i risultati.",
   "webReadHint": "Il modello legge solo i link degli articoli selezionati.",
   "webToolsHint": "Il modello può cercare titoli e link pubblici.",
   "webArticleHint": "iAssets può inviare estratti di articoli pubblici al modello. Sono possibili costi aggiuntivi.",

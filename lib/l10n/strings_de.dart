@@ -128,7 +128,6 @@ const Map<String, String> stringsDe = {
   "webExcerptLimit": "Max. Zeichen pro Auszug",
   "webResearch": "Tiefenrecherche",
   "webResearchOff": "Analyse anhand von Schlagzeilen und Quellen ohne Websuche oder Artikelabruf.",
-  "googleSearchNotice": "Titel, Quelle, Datum und Sprache gehen an Google. Gebühren sind möglich. Die App speichert keine Ergebnisse.",
   "webReadHint": "Das Modell liest nur die verlinkten Artikel der Auswahl.",
   "webToolsHint": "Das Modell kann öffentliche Titel und Links suchen.",
   "webArticleHint": "iAssets kann Auszüge öffentlicher Artikel an das Modell senden. Zusatzkosten sind möglich.",
