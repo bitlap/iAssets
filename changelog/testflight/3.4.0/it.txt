@@ -1,5 +1,5 @@
-• Aggiorna dalla build 137 senza eliminare l’app e verifica il modello di ciascun agente. Le ricerche della build 133 o precedenti non vengono importate.
-• Cambia lingua e controlla gli agenti e i modelli predefiniti. Aggiorna le notizie manualmente. Entro un’ora si riprovano solo le richieste non riuscite. Verifica l’indicatore di caricamento e il conto alla rovescia sul pulsante.
+• Aggiorna dalla build 138 senza eliminare l’app e verifica il modello di ciascun agente. Le ricerche della build 133 o precedenti non vengono importate.
+• Cambia schermata o agente mentre generi un rapporto di sintesi, sulle notizie o sulle tendenze. Al ritorno verifica i progressi e il tempo trascorso, annulla l’attività o apri il rapporto completato.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

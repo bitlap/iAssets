@@ -1,5 +1,5 @@
-• Mettez à jour depuis le build 137 sans supprimer l’app et vérifiez le modèle de chaque agent. Les recherches du build 133 ou antérieur ne seront pas importées.
-• Changez de langue et vérifiez les agents prédéfinis et les modèles. Actualisez les actualités manuellement. Pendant une heure, seules les sources en échec sont réessayées. Vérifiez la progression et le compte à rebours sur le bouton.
+• Mettez à jour depuis le build 138 sans supprimer l’app et vérifiez le modèle de chaque agent. Les recherches du build 133 ou antérieur ne seront pas importées.
+• Changez d’écran ou d’agent pendant la création d’un rapport de synthèse, d’actualités ou de tendances. Au retour, vérifiez la progression et le temps écoulé, annulez la tâche ou ouvrez le rapport terminé.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

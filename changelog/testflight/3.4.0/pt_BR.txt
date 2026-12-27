@@ -1,5 +1,5 @@
-• Atualize a partir da compilação 137 sem apagar o app e confira o modelo de cada agente. Pesquisas da 133 ou anteriores não serão importadas.
-• Altere o idioma e confira os agentes e modelos predefinidos. Atualize as notícias manualmente. Durante uma hora, só as fontes com falha devem ser consultadas novamente. Verifique o progresso e a contagem regressiva no botão.
+• Atualize a partir da compilação 138 sem apagar o app e confira o modelo de cada agente. Pesquisas da 133 ou anteriores não serão importadas.
+• Troque de tela ou agente enquanto gera um relatório combinado, de notícias ou de tendências. Volte para conferir o progresso e o tempo decorrido, cancelar a tarefa ou abrir o relatório concluído.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

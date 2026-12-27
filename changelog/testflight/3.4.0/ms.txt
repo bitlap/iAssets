@@ -1,5 +1,5 @@
-• Kemas kini daripada binaan 137 tanpa memadamkan aplikasi dan semak model setiap ejen. Penyelidikan daripada binaan 133 atau lebih awal tidak diimport.
-• Tukar bahasa dan semak ejen serta templat lalai. Kemas kini berita secara manual. Dalam masa sejam, hanya sumber yang gagal akan dicuba semula. Semak kemajuan dan kira detik pada butang.
+• Kemas kini daripada binaan 138 tanpa memadamkan aplikasi dan semak model setiap ejen. Penyelidikan daripada binaan 133 atau lebih awal tidak diimport.
+• Tukar skrin atau ejen semasa menjana laporan gabungan, berita atau trend. Kembali untuk menyemak kemajuan dan masa berlalu, membatalkan tugas atau membuka laporan yang telah siap.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

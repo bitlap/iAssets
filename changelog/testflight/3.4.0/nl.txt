@@ -1,5 +1,5 @@
-• Werk bij vanaf build 137 zonder de app te verwijderen en controleer het model van elke agent. Onderzoek uit build 133 of ouder wordt niet overgenomen.
-• Wijzig de taal en controleer de standaardagenten en sjablonen. Vernieuw het nieuws handmatig. Binnen een uur worden alleen mislukte verzoeken herhaald. Controleer de voortgang en de afteltimer op de knop.
+• Werk bij vanaf build 138 zonder de app te verwijderen en controleer het model van elke agent. Onderzoek uit build 133 of ouder wordt niet overgenomen.
+• Wissel van scherm of agent tijdens het maken van een gecombineerd rapport, nieuwsrapport of trendrapport. Ga terug om de voortgang en verstreken tijd te bekijken, de taak te annuleren of het voltooide rapport te openen.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

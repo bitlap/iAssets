@@ -1,5 +1,5 @@
-• Uppdatera från bygge 137 utan att radera appen och kontrollera varje agents modell. Analyser från bygge 133 eller äldre överförs inte.
-• Byt språk och kontrollera förinställda agenter och mallar. Uppdatera nyheterna manuellt. Inom en timme ska endast misslyckade hämtningar göras om. Kontrollera förloppsindikatorn och nedräkningen på knappen.
+• Uppdatera från bygge 138 utan att radera appen och kontrollera varje agents modell. Analyser från bygge 133 eller äldre överförs inte.
+• Byt vy eller agent medan en sammanställning, nyhetsrapport eller trendrapport skapas. Gå tillbaka och kontrollera förlopp och tidsåtgång, avbryt uppgiften eller öppna den färdiga rapporten.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

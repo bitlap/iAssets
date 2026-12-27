@@ -1,5 +1,5 @@
-• Oppdater fra bygg 137 uten å slette appen, og sjekk modellen til hver agent. Analyser fra bygg 133 eller eldre overføres ikke.
-• Bytt språk og sjekk forhåndsinnstilte agenter og maler. Oppdater nyheter manuelt. Innen én time skal bare mislykkede forespørsler prøves på nytt. Sjekk fremdrift og nedtelling på knappen.
+• Oppdater fra bygg 138 uten å slette appen, og sjekk modellen til hver agent. Analyser fra bygg 133 eller eldre overføres ikke.
+• Bytt skjerm eller agent mens en samlet rapport, nyhetsrapport eller trendrapport opprettes. Gå tilbake og sjekk fremdrift og tidsbruk, avbryt oppgaven eller åpne den ferdige rapporten.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 
