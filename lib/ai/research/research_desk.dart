@@ -7,334 +7,27 @@ import 'package:flutter/services.dart';
 import 'package:workmanager/workmanager.dart';
 import 'package:sqlite3/sqlite3.dart' show Row;
 
-import 'research_database.dart';
+import '../storage/research_database.dart';
 
-import '../l10n/l10n.dart';
-import 'feed_source.dart';
-import 'feed_protocols.dart';
-import 'research_agent.dart';
-import 'research_failure.dart';
-import 'research_runtime.dart';
-import 'research_store.dart';
+import '../../l10n/l10n.dart';
+import '../feeds/feed_source.dart';
+import '../feeds/protocols/feed_protocols.dart';
+import '../core/research_agent.dart';
+import '../core/research_failure.dart';
+import '../core/research_runtime.dart';
+import '../storage/research_store.dart';
+
+import '../core/research_limits.dart';
+import '../platform/research_channel.dart';
+import 'research_journal.dart';
+
+export '../platform/research_channel.dart';
+export 'research_journal.dart';
 
 part 'research_memory.dart';
 
 const exploreRefreshTask = 'explore-refresh';
 bool get _mobile => Platform.isAndroid || Platform.isIOS;
-const exploreChannel = MethodChannel('org.bitlap.assets/explore');
-
-Json _encode(PublicEvidence e) => {
-  'id': e.id,
-  'version': e.version,
-  'branch': e.branch.name,
-  'time': e.publishedAt.millisecondsSinceEpoch,
-  'source': e.source.toString(),
-  'fact': e.fact,
-};
-PublicEvidence _decode(Json j) => (
-  id: j['id'],
-  version: j['version'],
-  branch: ResearchBranch.values.byName(j['branch']),
-  publishedAt: DateTime.fromMillisecondsSinceEpoch(j['time']),
-  source: Uri.parse(j['source']),
-  fact: j['fact'],
-);
-
-/// Save facts, not localized display strings. A later language change must
-/// never require a new model call just to display the period comparison.
-class ReportReview {
-  ReportReview(MemoryReview view)
-    : days = view.days,
-      end = view.boundary.add(Duration(days: view.days)),
-      current = view.current,
-      previous = view.previous,
-      revisions = view.revisions,
-      sinceReport = view.sinceReport,
-      sources = Map.unmodifiable(view.sources);
-  final int days, current, previous, revisions;
-  final int? sinceReport;
-  final DateTime end;
-  final Map<String, int> sources;
-  Json toJson() => {
-    'days': days,
-    'end': end.millisecondsSinceEpoch,
-    'current': current,
-    'previous': previous,
-    'revisions': revisions,
-    'since': sinceReport,
-    'sources': sources,
-  };
-  ReportReview.fromJson(Json j)
-    : days = j['days'],
-      end = DateTime.fromMillisecondsSinceEpoch(j['end']),
-      current = j['current'],
-      previous = j['previous'],
-      revisions = j['revisions'],
-      sinceReport = j['since'],
-      sources = Map<String, int>.unmodifiable(j['sources']);
-}
-
-class ReportFeedback {
-  ReportFeedback({
-    required int rating,
-    required String comment,
-    required DateTime updated,
-    ModelProfile? rememberFor,
-  }) : this._(
-         rating,
-         comment.trim(),
-         updated,
-         rememberFor == null ? null : _key(rememberFor),
-       );
-
-  ReportFeedback._(this.rating, this.comment, this.updated, this._profile) {
-    if (rating < 0 || rating > 5 || (rating == 0 && comment.isEmpty)) {
-      throw const FormatException('Invalid feedback');
-    }
-  }
-
-  final int rating;
-  final String comment;
-  final DateTime updated;
-  final String? _profile;
-  static String _key(ModelProfile p) => researchId(jsonEncode(p.toJson()));
-  bool sharedWith(ModelProfile p) =>
-      p.service != ModelService.rules && _profile == _key(p);
-
-  Json toJson() => {
-    'rating': rating,
-    'comment': comment,
-    'updated': updated.microsecondsSinceEpoch,
-    'profile': _profile,
-  };
-  factory ReportFeedback.fromJson(Json data) => ReportFeedback._(
-    data['rating'],
-    data['comment'],
-    DateTime.fromMicrosecondsSinceEpoch(data['updated']),
-    data['profile'],
-  );
-}
-
-class ResearchReport {
-  ResearchReport(
-    this.time,
-    this.model,
-    this.events,
-    this.claims, {
-    this.review,
-    this.feedbackCount = 0,
-    this.noteCount = 0,
-    this.sourceId,
-    this.requestKey,
-    this.topic,
-    this.cached = false,
-    String? locale,
-  }) : locale = locale ?? L10n.currentLocale.toLanguageTag();
-  final String locale;
-  final int noteCount, feedbackCount;
-  ReportFeedback? _feedback;
-  ReportFeedback? get feedback => _feedback;
-
-  bool matchesHistory(String query, String scope) {
-    final words = query.trim().toLowerCase().split(RegExp(r'\s+'));
-    if (words.first.isEmpty) return true;
-    final text = [
-      scope,
-      model,
-      locale,
-      time.toIso8601String().split('T').first,
-      topic ?? '',
-      _feedback?.comment ?? '',
-      for (final claim in claims) claim.text,
-      for (final item in events) ...[item.fact, item.source.host],
-    ].join(' ').toLowerCase();
-    return words.every(text.contains);
-  }
-
-  final String? sourceId, requestKey;
-  final bool cached;
-  final ReportReview? review;
-  final String? topic;
-  final DateTime time;
-  final String model;
-  final List<PublicEvidence> events;
-  final List<ResearchClaim> claims;
-  Json toJson() => {
-    'time': time.microsecondsSinceEpoch,
-    'review': review?.toJson(),
-    'noteCount': noteCount,
-    'feedbackCount': feedbackCount,
-    'feedback': _feedback?.toJson(),
-    'sourceId': sourceId,
-    'requestKey': requestKey,
-    'locale': locale,
-    'cached': cached,
-    'topic': topic,
-    'model': model,
-    'events': events.map(_encode).toList(),
-    'claims': [
-      for (final c in claims) {'text': c.text, 'ids': c.evidenceIds.toList()},
-    ],
-  };
-  factory ResearchReport.fromJson(Json j) =>
-      ResearchReport(
-          DateTime.fromMicrosecondsSinceEpoch(j['time']),
-          j['model'],
-          (j['events'] as List).cast<Json>().map(_decode).toList(),
-          [
-            for (final c in j['claims'])
-              (
-                text: c['text'] as String,
-                evidenceIds: (c['ids'] as List).cast<String>().toSet(),
-              ),
-          ],
-          review: j['review'] is Json
-              ? ReportReview.fromJson(j['review'])
-              : null,
-          locale: j['locale'],
-          noteCount: j['noteCount'] ?? 0,
-          feedbackCount: j['feedbackCount'] ?? 0,
-          sourceId: j['sourceId'],
-          requestKey: j['requestKey'],
-          cached: j['cached'] == true,
-          topic: j['topic'],
-        )
-        .._feedback = j['feedback'] is Json
-            ? ReportFeedback.fromJson(j['feedback'])
-            : null;
-}
-
-class Journal {
-  Journal();
-  final events = <String, PublicEvidence>{};
-  final checked = <String, int>{};
-  final attempts = <String, int>{};
-  final reports = <ResearchReport>[];
-
-  // Export only explicitly selected fields. Never send a complete report snapshot.
-  List<Json> feedbackFor(ModelProfile profile) {
-    final selected =
-        reports
-            .where(
-              (r) =>
-                  r.claims.isNotEmpty &&
-                  r.feedback?.sharedWith(profile) == true,
-            )
-            .toList()
-          ..sort((a, b) => b.feedback!.updated.compareTo(a.feedback!.updated));
-    return [
-      for (final r in selected.take(3))
-        {
-          'priorFinding': r.claims.first.text,
-          if (r.feedback!.rating > 0) 'stars': r.feedback!.rating,
-          if (r.feedback!.comment.isNotEmpty) 'comment': r.feedback!.comment,
-        },
-    ];
-  }
-
-  final excerpts = <String, String>{};
-  final origins = <String, String>{};
-  final changes = <String>{};
-  int lastAlert = 0;
-  List<PublicEvidence> visible(
-    ResearchAgent agent, {
-    String? origin,
-    bool bySource = false,
-  }) {
-    final allowed = agent.plan.sources
-        .map((e) => FeedSource(e.address, e.branch).id)
-        .toSet();
-    final ordered =
-        events.values
-            .where(
-              (e) =>
-                  (origins[e.id] == null
-                      ? agent.plan.sources.any((s) => s.branch == e.branch)
-                      : allowed.contains(origins[e.id])) &&
-                  (origin == null || origin == origins[e.id]),
-            )
-            .toList()
-          ..sort((a, b) => b.publishedAt.compareTo(a.publishedAt));
-    final seen = <(String?, Uri, String)>{};
-    return ordered
-        .where(
-          (e) => seen.add((bySource ? origins[e.id] : null, e.source, e.fact)),
-        )
-        .toList();
-  }
-
-  Json toJson() => {
-    'events': events.values.map(_encode).toList(),
-    'excerpts': excerpts,
-    'origins': origins,
-    'checked': checked,
-    'attempts': attempts,
-    'changes': changes.toList(),
-    'reports': reports.map((e) => e.toJson()).toList(),
-    'lastAlert': lastAlert,
-  };
-  factory Journal.fromJson(Json j) {
-    final journal = Journal();
-    for (final e in (j['events'] as List).cast<Json>().map(_decode)) {
-      journal.events[e.id] = e;
-    }
-    return journal
-      ..excerpts.addAll((j['excerpts'] as Json?)?.cast<String, String>() ?? {})
-      ..origins.addAll((j['origins'] as Json?)?.cast<String, String>() ?? {})
-      ..checked.addAll((j['checked'] as Json).cast<String, int>())
-      ..attempts.addAll((j['attempts'] as Json).cast<String, int>())
-      ..reports.addAll(
-        (j['reports'] as List).cast<Json>().map(ResearchReport.fromJson),
-      )
-      ..changes.addAll((j['changes'] as List).cast<String>())
-      ..lastAlert = j['lastAlert'];
-  }
-
-  /// First import is silent. Equal timestamps with a corrected title still
-  /// invalidate old reports, but replaying an identical item is a no-op.
-  bool merge(
-    ResearchAgent a,
-    FeedSource feed,
-    List<PublicEvidence> batch,
-    DateTime now, {
-    Map<String, String> bodies = const {},
-  }) {
-    final first = !checked.containsKey(feed.id);
-    var notify = false;
-    for (final e in const ResearchRuntime().select(batch)) {
-      origins[e.id] = feed.id;
-      final old = events[e.id];
-      if (old == null || old.version <= e.version) {
-        excerpts[e.id] = bodies[e.id] ?? '';
-      }
-      if (old != null &&
-          (old.version > e.version ||
-              (old.version == e.version && old.fact == e.fact))) {
-        continue;
-      }
-      if (old != null && old.fact != e.fact) changes.add(e.id);
-      if (!first &&
-          (old == null || old.fact != e.fact) &&
-          (old != null ||
-              now.difference(e.publishedAt) < const Duration(days: 1))) {
-        notify = true;
-      }
-      events[e.id] = e;
-    }
-    checked[feed.id] = now.millisecondsSinceEpoch;
-    if (events.length > 250) {
-      final sorted = events.values.toList()
-        ..sort((a, b) => b.publishedAt.compareTo(a.publishedAt));
-      for (final e in sorted.skip(250)) {
-        excerpts.remove(e.id);
-        events.remove(e.id);
-        origins.remove(e.id);
-      }
-    }
-    changes.removeWhere((id) => !events.containsKey(id));
-    return notify;
-  }
-}
 
 class _SubscriptionChanged implements Exception {
   const _SubscriptionChanged();
@@ -382,25 +75,8 @@ class ResearchDesk extends ChangeNotifier {
     _generation[id] = (_generation[id] ?? 0) + 1;
     if (!transient) await archive.clear(id);
     final j = journal(id);
-    for (final report in j.reports) {
-      final f = report.feedback;
-      if (f != null && f._profile != null) {
-        report._feedback = ReportFeedback._(
-          f.rating,
-          f.comment,
-          f.updated,
-          null,
-        );
-      }
-    }
     _resetErrors(id);
-    j.events.clear();
-    j.origins.clear();
-    j.excerpts.clear();
-    j.attempts.clear();
-    j.checked.clear();
-    j.changes.clear();
-    j.lastAlert = 0;
+    j.clearMemory();
     notifyListeners();
   }
 
@@ -424,7 +100,7 @@ class ResearchDesk extends ChangeNotifier {
       throw StateError('Report not found');
     }
     if (!transient) await archive.setFeedback(id, report, feedback);
-    report._feedback = feedback;
+    journal(id).updateFeedback(report, feedback);
     notifyListeners();
   }
 

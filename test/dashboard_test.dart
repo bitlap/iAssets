@@ -71,6 +71,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('analysis-explore')), findsNothing);
+    expect(find.text(L10n.t('assetTotalAssets')), findsNothing);
     final schedule = find
         .ancestor(
           of: find.text(L10n.t('analysisUpcoming')),

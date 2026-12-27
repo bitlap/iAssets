@@ -13,10 +13,12 @@ import 'package:flutter_test/flutter_test.dart';
 
 AnimatedHomeHeader header({
   double page = 0,
+  VoidCallback? exitDemo,
   ValueChanged<String>? selected,
   DateTime? updated,
 }) => AnimatedHomeHeader(
   page: page,
+  onExitDemo: exitDemo,
   analysisUpdatedAt: updated,
   analysisTitle: L10n.t('analysisTitle'),
   currency: 'USD',
@@ -200,6 +202,45 @@ void main() {
     await tester.pumpAndSettle();
     expect(taps, ['currency']);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('演示和正式四页共用标题、币种位置和菜单', (tester) async {
+    L10n.applyLanguage('zh');
+    for (final width in [320.0, 430.0, 1024.0]) {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = Size(width, 800);
+      addTearDown(tester.view.reset);
+      for (final page in [-1.0, 0.0, 1.0, 2.0]) {
+        final actions = <String>[];
+        Future<List<Rect>> layout(bool demo) async {
+          await tester.pumpWidget(
+            MaterialApp(
+              home: Scaffold(
+                body: header(
+                  page: page,
+                  selected: actions.add,
+                  exitDemo: demo ? () {} : null,
+                ),
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+          return [
+            tester.getRect(find.text('USD')),
+            tester.getRect(find.byKey(const ValueKey('home-actions-menu'))),
+          ];
+        }
+
+        final real = await layout(false);
+        expect(await layout(true), real);
+        await tester.tap(find.byKey(const ValueKey('home-actions-menu')));
+        await tester.pumpAndSettle();
+        expect(find.text(L10n.t('homeMenuSettings')), findsNothing);
+        await tester.tap(find.text(L10n.t('homeMenuDisplayCurrency')));
+        await tester.pumpAndSettle();
+        expect(actions, ['currency']);
+      }
+    }
   });
 
   for (final brightness in Brightness.values) {

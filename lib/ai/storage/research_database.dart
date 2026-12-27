@@ -33,8 +33,15 @@ class ResearchDatabase {
       final version = db.userVersion;
       if (version == 0) {
         db.execute(_schema);
-        db.userVersion = 1;
-      } else if (version != 1) {
+        db.userVersion = 2;
+      } else if (version == 1) {
+        db.execute("ALTER TABLE notes ADD COLUMN note_id TEXT");
+        db.execute(
+          "ALTER TABLE notes ADD COLUMN revision INTEGER NOT NULL DEFAULT 1",
+        );
+        db.execute("UPDATE notes SET note_id=lower(hex(randomblob(16)))");
+        db.userVersion = 2;
+      } else if (version != 2) {
         throw const FormatException('Unsupported research database');
       }
       db.execute(
@@ -80,7 +87,7 @@ CREATE INDEX model_expiry ON model_cache(agent,created DESC);
 CREATE TABLE settings (key TEXT PRIMARY KEY);
 CREATE TABLE researchers (agent TEXT PRIMARY KEY, ordinal INTEGER NOT NULL, preferences TEXT NOT NULL);
 CREATE TABLE feeds (agent TEXT REFERENCES researchers ON DELETE CASCADE, ordinal INTEGER, branch TEXT, address TEXT, purpose TEXT, PRIMARY KEY(agent,ordinal));
-CREATE TABLE notes (agent TEXT REFERENCES researchers ON DELETE CASCADE, ordinal INTEGER, content TEXT, created TEXT, PRIMARY KEY(agent,ordinal));
+CREATE TABLE notes (agent TEXT REFERENCES researchers ON DELETE CASCADE, ordinal INTEGER, content TEXT, created TEXT, note_id TEXT NOT NULL, revision INTEGER NOT NULL, PRIMARY KEY(agent,ordinal));
 CREATE TABLE checkpoints (agent TEXT, origin TEXT, checked INTEGER, attempted INTEGER, alert INTEGER, PRIMARY KEY(agent,origin));
 CREATE TABLE reports (agent TEXT, created INTEGER, snapshot TEXT, topic TEXT, PRIMARY KEY(agent,created));
 CREATE TABLE watches (agent TEXT, term TEXT COLLATE NOCASE, reviewed INTEGER, PRIMARY KEY(agent,term));

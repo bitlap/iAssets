@@ -1,4 +1,4 @@
-import 'research_agent.dart';
+import 'research_types.dart';
 
 typedef FeedSpec = ({ResearchBranch branch, String address, String purpose});
 

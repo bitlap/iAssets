@@ -5,9 +5,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
-import 'package:assets/ai/research_database.dart';
-import 'package:assets/ai/research_desk.dart';
-import 'package:assets/ai/feed_source.dart';
+import 'package:assets/ai/storage/research_database.dart';
+import 'package:assets/ai/research/research_desk.dart';
+import 'package:assets/ai/feeds/feed_source.dart';
 import 'package:assets/main.dart' as app;
 import 'package:assets/services/serde/storage_file_lock.dart';
 import 'package:assets/services/platform/google_drive_backend.dart';

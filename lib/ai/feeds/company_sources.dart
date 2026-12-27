@@ -4,9 +4,9 @@ import 'package:flutter/services.dart';
 
 import 'feed_catalog.dart';
 import 'company_search.dart';
-import 'research_agent.dart';
-import 'research_plan.dart';
-import 'research_presets.dart';
+import '../core/research_agent.dart';
+import '../core/research_plan.dart';
+import '../core/research_presets.dart';
 
 enum MatchKind { issuer, topic, search, industry, market }
 

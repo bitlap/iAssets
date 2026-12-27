@@ -1,12 +1,12 @@
 import 'dart:io';
 
-import 'package:assets/ai/feed_catalog.dart';
-import 'package:assets/ai/feed_rights.dart';
-import 'package:assets/ai/feed_source.dart';
-import 'package:assets/ai/research_agent.dart';
-import 'package:assets/ai/research_plan.dart';
-import 'package:assets/ai/research_presets.dart';
-import 'package:assets/ai/research_store.dart';
+import 'package:assets/ai/feeds/feed_catalog.dart';
+import 'package:assets/ai/feeds/feed_rights.dart';
+import 'package:assets/ai/feeds/feed_source.dart';
+import 'package:assets/ai/core/research_agent.dart';
+import 'package:assets/ai/core/research_plan.dart';
+import 'package:assets/ai/core/research_presets.dart';
+import 'package:assets/ai/storage/research_store.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/utils/market_util.dart';
 import 'package:assets/widgets/common/app_theme.dart';

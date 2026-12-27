@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 
 import 'package:workmanager/workmanager.dart';
 
-import '../ai/research_desk.dart';
+import '../ai/research/research_desk.dart';
 import '../config/app_config.dart';
 import '../l10n/l10n.dart';
 import '../models/stock_model.dart';

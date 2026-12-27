@@ -49,7 +49,7 @@ class _HistoryState extends State<_History> {
                       enableSuggestions: false,
                       textInputAction: TextInputAction.search,
                       onChanged: (_) => setState(() {}),
-                      decoration: InputDecoration(
+                      decoration: appInputDecoration().copyWith(
                         prefixIcon: const Icon(Icons.search),
                         hintText: L10n.t('historySearch'),
                         suffixIcon: search.text.isEmpty
@@ -234,10 +234,7 @@ class _FeedbackPanelState extends State<_FeedbackPanel>
           maxLength: 500,
           minLines: 2,
           maxLines: 5,
-          decoration: InputDecoration(
-            hintText: L10n.t('reportComment'),
-            border: const OutlineInputBorder(),
-          ),
+          decoration: _panelInput().copyWith(hintText: L10n.t('reportComment')),
           onChanged: (_) => setState(() {}),
         ),
         if (profile.service != ModelService.rules)

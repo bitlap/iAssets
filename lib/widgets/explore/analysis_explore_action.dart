@@ -2,8 +2,8 @@ import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, TargetPlatform;
 import 'package:material_ui/material_ui.dart';
 
-import '../../ai/research_plan.dart';
-import '../../ai/research_store.dart';
+import '../../ai/core/research_plan.dart';
+import '../../ai/storage/research_store.dart';
 import '../../l10n/l10n.dart';
 import '../../models/stock_model.dart';
 import '../common/app_colors.dart';

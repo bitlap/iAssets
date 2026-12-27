@@ -7,26 +7,27 @@ import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart' show NumberFormat;
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../ai/company_sources.dart';
-import '../../ai/feed_catalog.dart';
-import '../../ai/feed_discovery.dart';
-import '../../ai/feed_protocols.dart';
-import '../../ai/feed_source.dart';
-import '../../ai/research_failure.dart';
+import '../../ai/feeds/company_sources.dart';
+import '../../ai/feeds/feed_catalog.dart';
+import '../../ai/feeds/feed_discovery.dart';
+import '../../ai/feeds/protocols/feed_protocols.dart';
+import '../../ai/feeds/feed_source.dart';
+import '../../ai/core/research_failure.dart';
 import '../common/empty_state_widget.dart';
-import '../../ai/feed_rights.dart';
-import '../../ai/model_catalog.dart';
-import '../../ai/model_calls.dart';
-import '../../ai/research_agent.dart';
-import '../../ai/research_credential.dart';
-import '../../ai/research_desk.dart';
+import '../../ai/feeds/feed_rights.dart';
+import '../../ai/models/model_catalog.dart';
+import '../../ai/models/model_calls.dart';
+import '../../ai/core/research_agent.dart';
+import '../../ai/core/research_limits.dart';
+import '../../ai/storage/research_credential.dart';
+import '../../ai/research/research_desk.dart';
 import '../../services/deposit_reminders.dart';
 import '../../services/demo/demo_research.dart';
-import '../../ai/research_models.dart';
-import '../../ai/research_plan.dart';
-import '../../ai/research_presets.dart';
-import '../../ai/research_runtime.dart';
-import '../../ai/research_store.dart';
+import '../../ai/models/research_models.dart';
+import '../../ai/core/research_plan.dart';
+import '../../ai/core/research_presets.dart';
+import '../../ai/core/research_runtime.dart';
+import '../../ai/storage/research_store.dart';
 import '../../l10n/l10n.dart';
 import '../../services/stock_search_service.dart';
 import '../../utils/center_toast.dart';
@@ -36,6 +37,8 @@ import '../common/app_action_button.dart';
 import '../common/app_choice_chip.dart';
 import '../common/app_colors.dart';
 import '../common/app_button_style.dart';
+import '../common/app_glass.dart';
+import '../common/form_sheet.dart' show appInputDecoration;
 import '../common/app_option_tile.dart';
 import '../common/app_popup_menu.dart';
 import '../common/app_ui.dart';
@@ -45,11 +48,14 @@ import '../common/detail_panel.dart';
 import '../common/sensitive_text.dart';
 
 part 'explore_feedback.dart';
+part 'explore_style.dart';
 part 'explore_editor.dart';
 part 'explore_key.dart';
 part 'explore_memory.dart';
 part 'explore_history.dart';
 part 'explore_news.dart';
+part 'report_reader.dart';
+part 'note_details.dart';
 part 'model_picker.dart';
 part 'feed_picker.dart';
 part 'discover_feeds.dart';
@@ -102,10 +108,16 @@ Widget _frame(
     toolbarHeight: 48,
     backgroundColor: AppColors.surfaceMuted,
     scrolledUnderElevation: 0,
-    leading: IconButton(
-      tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-      icon: const Icon(Icons.arrow_back_ios_new, size: 18),
-      onPressed: () => Navigator.maybePop(context),
+    leadingWidth: 64,
+    leading: Center(
+      child: _navGlass(
+        IconButton(
+          key: const ValueKey('explore-back'),
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+          icon: const Icon(Icons.arrow_back_ios_new, size: 18),
+          onPressed: () => Navigator.maybePop(context),
+        ),
+      ),
     ),
     title: Text(
       title,
@@ -113,7 +125,16 @@ Widget _frame(
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
     ),
-    actions: actions,
+    actions: actions == null || actions.isEmpty
+        ? null
+        : [
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: 10),
+              child: _navGlass(
+                Row(mainAxisSize: MainAxisSize.min, children: actions),
+              ),
+            ),
+          ],
   ),
   body: SafeArea(
     top: false,
@@ -594,22 +615,33 @@ class _ExplorePageState extends State<ExplorePage> {
           ],
         )
       else
-        _options([
-          for (final n in notes)
-            appOptionTile(
-              title: SensitiveText(
-                n.text,
-                style: TextStyles.bodyMedium,
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-              ),
-              subtitle: Text(
-                AppDateTime.timestamp(n.created),
-                style: TextStyles.body13Grey,
-              ),
-              onTap: () => _edit(_Section.note, note: n),
-            ),
-        ]),
+        ListenableBuilder(
+          listenable: desk,
+          builder: (_, _) {
+            final reports = desk.journal(agent.id).reports;
+            final counts = <String, int>{};
+            for (final r in reports) {
+              for (final id in r.noteVersions.keys) {
+                counts[id] = (counts[id] ?? 0) + 1;
+              }
+            }
+            return _options([
+              for (final n in notes)
+                _noteTile(n, () async {
+                  final edit = await _openNote(
+                    context,
+                    agent,
+                    desk,
+                    n,
+                    editable: true,
+                  );
+                  if (edit && mounted && agent == _agent) {
+                    await _edit(_Section.note, note: n);
+                  }
+                }, count: counts[n.id] ?? 0),
+            ]);
+          },
+        ),
     ];
     final privacy = DetailPanel(
       children: [

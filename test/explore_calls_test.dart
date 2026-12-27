@@ -1,14 +1,14 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:assets/ai/model_calls.dart';
-import 'package:assets/ai/research_plan.dart';
-import 'package:assets/ai/research_agent.dart';
-import 'package:assets/ai/research_database.dart';
-import 'package:assets/ai/research_credential.dart';
-import 'package:assets/ai/research_desk.dart';
-import 'package:assets/ai/research_models.dart';
-import 'package:assets/ai/research_runtime.dart';
+import 'package:assets/ai/models/model_calls.dart';
+import 'package:assets/ai/core/research_plan.dart';
+import 'package:assets/ai/core/research_agent.dart';
+import 'package:assets/ai/storage/research_database.dart';
+import 'package:assets/ai/storage/research_credential.dart';
+import 'package:assets/ai/research/research_desk.dart';
+import 'package:assets/ai/models/research_models.dart';
+import 'package:assets/ai/core/research_runtime.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';

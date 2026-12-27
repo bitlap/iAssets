@@ -1,13 +1,13 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:assets/ai/company_search.dart';
-import 'package:assets/ai/company_sources.dart';
-import 'package:assets/ai/feed_catalog.dart';
-import 'package:assets/ai/feed_source.dart';
-import 'package:assets/ai/research_agent.dart';
-import 'package:assets/ai/research_plan.dart';
-import 'package:assets/ai/research_store.dart';
+import 'package:assets/ai/feeds/company_search.dart';
+import 'package:assets/ai/feeds/company_sources.dart';
+import 'package:assets/ai/feeds/feed_catalog.dart';
+import 'package:assets/ai/feeds/feed_source.dart';
+import 'package:assets/ai/core/research_agent.dart';
+import 'package:assets/ai/core/research_plan.dart';
+import 'package:assets/ai/storage/research_store.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/explore/explore_page.dart';

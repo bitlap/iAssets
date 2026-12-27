@@ -1,11 +1,11 @@
 import 'dart:io';
 
-import 'package:assets/ai/model_calls.dart';
-import 'package:assets/ai/research_agent.dart';
-import 'package:assets/ai/research_database.dart';
-import 'package:assets/ai/research_models.dart';
-import 'package:assets/ai/research_plan.dart';
-import 'package:assets/ai/research_runtime.dart';
+import 'package:assets/ai/models/model_calls.dart';
+import 'package:assets/ai/core/research_agent.dart';
+import 'package:assets/ai/storage/research_database.dart';
+import 'package:assets/ai/models/research_models.dart';
+import 'package:assets/ai/core/research_plan.dart';
+import 'package:assets/ai/core/research_runtime.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

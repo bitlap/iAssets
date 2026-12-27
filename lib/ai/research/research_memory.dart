@@ -1,40 +1,5 @@
 part of 'research_desk.dart';
 
-/// Only source material is indexed. Private notes, watch terms, model output
-/// and portfolio access never become evidence for a model.
-typedef MemoryEntry = ({
-  PublicEvidence event,
-  String body,
-  int sequence,
-  bool corrected,
-});
-typedef TrackedTopic = ({String term, int unread, int cursor});
-
-class MemoryReview {
-  const MemoryReview({
-    required this.entries,
-    required this.bins,
-    required this.sources,
-    required this.sinceReport,
-    required this.current,
-    required this.previous,
-    required this.revisions,
-    required this.cursor,
-    required this.tracking,
-    required this.packet,
-    required this.days,
-    required this.boundary,
-  });
-  final List<MemoryEntry> entries;
-  final List<int> bins;
-  final Map<String, int> sources;
-  final int? sinceReport;
-  final List<TrackedTopic> tracking;
-  final List<PublicEvidence> packet;
-  final int current, previous, revisions, cursor, days;
-  final DateTime boundary;
-}
-
 MemoryEntry _entry(Row r) => (
   event: (
     id: r['event'] as String,
@@ -67,7 +32,7 @@ class ResearchArchive {
     for (final pair in journals.entries) {
       final j = pair.value;
       for (final r in d.select(
-        'SELECT * FROM evidence WHERE agent=? AND latest=1 ORDER BY published DESC,seq DESC LIMIT 250',
+        'SELECT * FROM evidence WHERE agent=? AND latest=1 ORDER BY published DESC,seq DESC LIMIT ${ResearchLimits.recentEvents}',
         [pair.key],
       )) {
         final item = _entry(r);
@@ -426,7 +391,7 @@ class ResearchArchive {
       ...past,
     ]) {
       packet[e.id] = e;
-      if (packet.length == 8) break;
+      if (packet.length == ResearchLimits.storiesPerSource) break;
     }
     final bins = List<int>.filled(12, 0);
     if (days > 0) {

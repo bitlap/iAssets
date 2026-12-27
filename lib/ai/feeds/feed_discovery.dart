@@ -9,10 +9,10 @@ import 'package:http/io_client.dart';
 import 'company_search.dart';
 import 'feed_catalog.dart';
 import 'feed_source.dart';
-import 'feed_protocols.dart';
-import 'research_agent.dart';
-import 'research_failure.dart';
-import 'research_plan.dart';
+import 'protocols/feed_protocols.dart';
+import '../core/research_agent.dart';
+import '../core/research_failure.dart';
+import '../core/research_plan.dart';
 
 /// Interactive only. No portfolio data, user aliases or model calls.
 class FeedDiscovery {

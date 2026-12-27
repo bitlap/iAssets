@@ -337,7 +337,7 @@ class _ModelKeyState extends State<_ModelKey>
             enableSuggestions: false,
             autocorrect: false,
             enableIMEPersonalizedLearning: false,
-            decoration: InputDecoration(
+            decoration: _panelInput().copyWith(
               hintText: saved ? '••••••••' : 'API Key / API Secret',
             ),
             onChanged: (_) => setState(() {
@@ -408,6 +408,7 @@ class _ModelKeyState extends State<_ModelKey>
                   children: [
                     for (final value in CallLimit.values)
                       appChoiceChip(
+                        embedded: true,
                         label: Text(_limitLabel(value)),
                         selected: mode == value,
                         onSelected: pending
@@ -422,7 +423,7 @@ class _ModelKeyState extends State<_ModelKey>
                     enabled: !pending,
                     keyboardType: TextInputType.number,
                     maxLength: 9,
-                    decoration: InputDecoration(
+                    decoration: _panelInput().copyWith(
                       labelText: _limitLabel(mode),
                       errorText: limit.text.isNotEmpty && cap < 1
                           ? L10n.t('operationInvalidData')

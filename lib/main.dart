@@ -1,4 +1,4 @@
-import 'ai/research_desk.dart';
+import 'ai/research/research_desk.dart';
 import 'widgets/common/app_system_bars.dart';
 import 'widgets/common/app_glass.dart';
 
@@ -340,6 +340,12 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     if (_demo != null) {
       _selectedCurrency = widget.demoCurrency ?? AppConfig.defaultCurrency;
       unawaited(_refreshCrypto());
+      // Mount the stock page once so the overview receives the demo snapshot.
+      if (widget.demoCurrency != null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted && _tabTransition == 0) unawaited(_onTabChanged(0));
+        });
+      }
       return;
     }
     _loadDefaultCurrency();
@@ -845,7 +851,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         _syncStockTotalValue();
       });
       _scheduleWidgetSnapshot();
-      if (notify) CenterToast.saved(context);
+      if (notify && _demo == null) CenterToast.saved(context);
     } catch (error) {
       if (!notify) rethrow;
       if (mounted) CenterToast.failure(context, error);

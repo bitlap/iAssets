@@ -1,26 +1,10 @@
-import '../l10n/l10n.dart';
+import 'dart:math';
+
+import '../../l10n/l10n.dart';
 import 'research_plan.dart';
 
-enum ResearchBranch {
-  company('corporateActions'),
-  competition('feedCompetition'),
-  chips('feedChips'),
-  tech('feedTech'),
-  finance('feedFinance'),
-  health('feedHealth'),
-  energy('feedEnergy'),
-  consumer('feedConsumer'),
-  transport('feedTransport'),
-  industry('feedIndustry'),
-  central('feedCentral'),
-  trade('feedTrade'),
-  jobs('feedJobs'),
-  policy('feedPolicy'),
-  macro('exploreMacro');
-
-  const ResearchBranch(this.label);
-  final String label;
-}
+import 'research_types.dart';
+export 'research_types.dart';
 
 enum ModelService {
   rules(''),
@@ -45,8 +29,6 @@ enum ModelProtocol {
   const ModelProtocol(this.label);
   final String label;
 }
-
-typedef Json = Map<String, dynamic>;
 
 /// A preference, never a credential or authorization to send a request.
 class ModelProfile {
@@ -122,13 +104,39 @@ class ModelProfile {
   }
 }
 
+/// IDs remain local. Two notes can have the same content and timestamp.
 class ResearchNote {
-  const ResearchNote(this.text, this.created);
-  final String text;
+  ResearchNote(this.text, this.created, {String? id, this.revision = 1})
+    : id = id ?? _newId();
+
+  static final _random = Random.secure();
+  static String _newId() => List.generate(
+    16,
+    (_) => _random.nextInt(256).toRadixString(16).padLeft(2, '0'),
+  ).join();
+  final String id, text;
+  final int revision;
   final DateTime created;
-  Json toJson() => {'text': text, 'created': created.toUtc().toIso8601String()};
-  factory ResearchNote.fromJson(Json j) =>
-      ResearchNote(j['text'], DateTime.parse(j['created']).toLocal());
+
+  ResearchNote edited(String value) =>
+      ResearchNote(value, created, id: id, revision: revision + 1);
+
+  static Map<String, int> versions(Iterable<ResearchNote> notes) => {
+    for (final note in notes) note.id: note.revision,
+  };
+
+  Json toJson() => {
+    'text': text,
+    'created': created.toUtc().toIso8601String(),
+    'id': id,
+    'revision': revision,
+  };
+  factory ResearchNote.fromJson(Json j) => ResearchNote(
+    j['text'],
+    DateTime.parse(j['created']).toLocal(),
+    id: j['id'],
+    revision: j['revision'] ?? 1,
+  );
 }
 
 enum PromptKind {
@@ -200,6 +208,7 @@ class ResearchAgent {
        notes = List.unmodifiable(notes) {
     if (id.isEmpty ||
         name.trim().isEmpty ||
+        notes.map((n) => n.id).toSet().length != notes.length ||
         !this.prompts.valid ||
         !plan.valid ||
         !profile.valid) {

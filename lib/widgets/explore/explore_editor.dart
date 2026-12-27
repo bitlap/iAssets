@@ -286,7 +286,7 @@ class _EditorState extends State<_Editor> {
         return agent.copyWith(
           notes: [
             if (!remove)
-              ResearchNote(note, widget.note?.created ?? DateTime.now()),
+              widget.note?.edited(note) ?? ResearchNote(note, DateTime.now()),
             ...agent.notes.where((n) => n != widget.note),
           ],
         );
@@ -388,7 +388,7 @@ class _EditorState extends State<_Editor> {
     minLines: multi ? 3 : 1,
     autocorrect: false,
     enableSuggestions: false,
-    decoration: InputDecoration(
+    decoration: _panelInput().copyWith(
       labelText: label,
       errorText:
           label == L10n.t('agentName') &&
@@ -515,6 +515,8 @@ class _EditorState extends State<_Editor> {
                 KeyedSubtree(
                   key: f.anchor,
                   child: ExpansionTile(
+                    shape: const Border(),
+                    collapsedShape: const Border(),
                     tilePadding: EdgeInsets.zero,
                     childrenPadding: const EdgeInsets.symmetric(
                       vertical: AppLayout.sectionGap,
@@ -550,12 +552,8 @@ class _EditorState extends State<_Editor> {
                         keyboardType: TextInputType.url,
                         autocorrect: false,
                         enableSuggestions: false,
-                        decoration: InputDecoration(
+                        decoration: _panelInput().copyWith(
                           hintText: 'https://…',
-                          contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 16,
-                          ),
                           errorMaxLines: 3,
                           errorText: f.address.text.trim().isEmpty
                               ? null
@@ -588,12 +586,7 @@ class _EditorState extends State<_Editor> {
                           initialValue: f.purpose,
                           maxLength: 48,
                           style: TextStyles.bodyRegular,
-                          decoration: const InputDecoration(
-                            contentPadding: EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 16,
-                            ),
-                          ),
+                          decoration: _panelInput(),
                           onChanged: (s) =>
                               setState(() => f.purpose = s.trim()),
                         ),
@@ -673,6 +666,7 @@ class _EditorState extends State<_Editor> {
                 children: [
                   for (final preset in researchPresets(L10n.t))
                     appChoiceChip(
+                      embedded: true,
                       label: Text(preset.name, overflow: TextOverflow.ellipsis),
                       selected: template?.id == preset.id,
                       onSelected: (selected) => setState(() {
@@ -704,6 +698,7 @@ class _EditorState extends State<_Editor> {
               key: ValueKey(template?.id),
               child: field(L10n.t('agentName'), name, (s) => name = s),
             ),
+            const AppDivider(),
             KeyedSubtree(
               key: ValueKey('desc-${template?.id}'),
               child: field(
@@ -813,6 +808,7 @@ class _EditorState extends State<_Editor> {
                               Tooltip(
                                 message: f.address,
                                 child: appChoiceChip(
+                                  embedded: true,
                                   key: ValueKey(f.address + b.name),
                                   label: Text(
                                     f.purpose.isEmpty ? f.address : f.purpose,
@@ -854,6 +850,7 @@ class _EditorState extends State<_Editor> {
                   children: [
                     for (final h in ResearchPlan.intervals)
                       appChoiceChip(
+                        embedded: true,
                         label: Text(h == 0 ? L10n.t('sortByManual') : '$h h'),
                         selected: h == hours,
                         onSelected: (_) => setState(() => hours = h),
@@ -925,6 +922,7 @@ class _EditorState extends State<_Editor> {
               children: [
                 for (final value in ModelProtocol.values)
                   appChoiceChip(
+                    embedded: true,
                     label: Text(value.label),
                     selected: protocol == value,
                     onSelected: (_) => setState(() => protocol = value),
@@ -1080,8 +1078,7 @@ class _PromptFieldsState extends State<_PromptFields> {
           maxLines: 6,
           maxLength: 1200,
           style: TextStyles.bodyRegular,
-          decoration: InputDecoration(
-            border: const OutlineInputBorder(),
+          decoration: _panelInput().copyWith(
             hintText: widget.prompts.preset(kind),
             errorText: fields[kind]!.text.trim().isEmpty
                 ? L10n.t('promptReset')

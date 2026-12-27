@@ -1,10 +1,10 @@
 import 'dart:io';
 
-import 'package:assets/ai/research_agent.dart';
-import 'package:assets/ai/research_plan.dart';
-import 'package:assets/ai/research_runtime.dart';
-import 'package:assets/ai/research_presets.dart';
-import 'package:assets/ai/research_store.dart';
+import 'package:assets/ai/core/research_agent.dart';
+import 'package:assets/ai/core/research_plan.dart';
+import 'package:assets/ai/core/research_runtime.dart';
+import 'package:assets/ai/core/research_presets.dart';
+import 'package:assets/ai/storage/research_store.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/services/privacy_service.dart';
 import 'package:assets/widgets/explore/analysis_explore_action.dart';

@@ -1,4 +1,4 @@
-import 'package:assets/ai/research_presets.dart';
+import 'package:assets/ai/core/research_presets.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/services/demo/demo_research.dart';
 import 'package:assets/widgets/common/app_theme.dart';
@@ -116,6 +116,18 @@ void main() {
             .any((r) => r.feedback?.rating == 5),
         isTrue,
       );
+      await t.pageBack();
+      await t.pumpAndSettle();
+      await t.pageBack();
+      await t.pumpAndSettle();
+      final previewPage = t.widget<ExplorePage>(find.byType(ExplorePage));
+      final demoNote = find.text(L10n.t('demoMemo'));
+      await tap(demoNote);
+      expect(find.byKey(const ValueKey('edit-note')), findsOneWidget);
+      expect(find.text('Quarterly sales rise 8%'), findsOneWidget);
+      final report = previewPage.desk!.journal('preset.company').reports.first;
+      await tap(key('note-report-${report.time.microsecondsSinceEpoch}'));
+      expect(find.byKey(const ValueKey('report-evidence')), findsOneWidget);
       await t.pageBack();
       await t.pumpAndSettle();
       await t.pageBack();

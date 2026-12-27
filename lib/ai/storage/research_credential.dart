@@ -1,10 +1,10 @@
 import 'dart:convert';
 
-import 'feed_source.dart';
-import 'model_calls.dart';
+import '../feeds/feed_source.dart';
+import '../models/model_calls.dart';
 import 'research_database.dart';
-import 'research_agent.dart';
-import 'research_desk.dart';
+import '../core/research_agent.dart';
+import '../platform/research_channel.dart';
 
 /// The secure storage account is shared by agents linked to the exact same configuration.
 class ResearchCredential {

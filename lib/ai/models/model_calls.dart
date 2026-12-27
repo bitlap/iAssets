@@ -2,13 +2,14 @@ import 'dart:convert';
 
 import 'package:sqlite3/sqlite3.dart';
 
-import 'feed_source.dart';
-import 'research_agent.dart';
-import 'research_failure.dart';
-import 'research_database.dart';
+import '../feeds/feed_source.dart';
+import '../core/research_limits.dart';
+import '../core/research_agent.dart';
+import '../core/research_failure.dart';
+import '../storage/research_database.dart';
 import 'research_models.dart';
-import 'research_plan.dart';
-import 'research_runtime.dart';
+import '../core/research_plan.dart';
+import '../core/research_runtime.dart';
 
 enum CallLimit { unlimited, daily, total }
 
@@ -48,7 +49,7 @@ Map<String, List<PublicEvidence>> sourcePackets(
 }
 
 /// Screen the complete visible set. When several batches return more than
-/// eight candidates, let the model rank the survivors again across batches.
+/// the source limit, let the model rank the survivors again across batches.
 Future<List<PublicEvidence>> screenHeadlines(
   List<PublicEvidence> items,
   Future<List<int>> Function(List<PublicEvidence>) choose,
@@ -56,12 +57,19 @@ Future<List<PublicEvidence>> screenHeadlines(
   var remaining = items;
   while (remaining.isNotEmpty) {
     final selected = <PublicEvidence>[];
-    for (var start = 0; start < remaining.length; start += 32) {
-      final batch = remaining.skip(start).take(32).toList();
+    for (
+      var start = 0;
+      start < remaining.length;
+      start += ResearchLimits.screeningBatch
+    ) {
+      final batch = remaining
+          .skip(start)
+          .take(ResearchLimits.screeningBatch)
+          .toList();
       final ids = await choose(batch);
       selected.addAll(ids.map((id) => batch[id - 1]));
     }
-    if (selected.length <= 8) return selected;
+    if (selected.length <= ResearchLimits.storiesPerSource) return selected;
     remaining = selected;
   }
   return const [];
@@ -254,7 +262,7 @@ class ModelCalls {
   Future<String?> _lookup(String key, int time) => db.run((d) {
     d.execute(
       'DELETE FROM model_cache WHERE agent=? AND (created<=? OR created>?)',
-      [agent, time - const Duration(days: 1).inMilliseconds, time],
+      [agent, time - ResearchLimits.cacheLifetime.inMilliseconds, time],
     );
     return d.select(
           'SELECT result FROM model_cache WHERE agent=? AND fingerprint=?',

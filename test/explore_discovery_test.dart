@@ -1,9 +1,9 @@
 import 'dart:io';
 
-import 'package:assets/ai/feed_discovery.dart';
-import 'package:assets/ai/feed_source.dart';
-import 'package:assets/ai/research_agent.dart';
-import 'package:assets/ai/research_plan.dart';
+import 'package:assets/ai/feeds/feed_discovery.dart';
+import 'package:assets/ai/feeds/feed_source.dart';
+import 'package:assets/ai/core/research_agent.dart';
+import 'package:assets/ai/core/research_plan.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';

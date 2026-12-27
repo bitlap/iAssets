@@ -8,11 +8,11 @@ import 'package:html/parser.dart' as html;
 import 'company_search.dart';
 import 'feed_catalog.dart';
 import 'feed_rights.dart';
-import 'feed_protocols.dart';
-import 'research_agent.dart';
-import 'research_failure.dart';
-import 'research_plan.dart';
-import 'research_runtime.dart';
+import 'protocols/feed_protocols.dart';
+import '../core/research_agent.dart';
+import '../core/research_failure.dart';
+import '../core/research_plan.dart';
+import '../core/research_runtime.dart';
 
 String researchId(String input) =>
     sha256.convert(utf8.encode(input)).toString();

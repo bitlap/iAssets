@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-import 'research_agent.dart';
+import '../core/research_agent.dart';
 
 /// Offline snapshot of models.dev, the catalog used by OpenCode.
 class CatalogModel {

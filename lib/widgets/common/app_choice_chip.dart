@@ -14,6 +14,7 @@ Widget appChoiceChip({
   required ValueChanged<bool>? onSelected,
   Widget? avatar,
   bool showCheckmark = true,
+  bool embedded = false,
   MaterialTapTargetSize materialTapTargetSize = MaterialTapTargetSize.padded,
   EdgeInsetsGeometry? padding,
 }) => Builder(
@@ -49,14 +50,20 @@ Widget appChoiceChip({
           ),
     showCheckmark: showCheckmark,
     selectedColor: AppColors.primaryButton,
-    backgroundColor: AppColors.surfaceMuted,
+    backgroundColor: embedded ? Colors.transparent : AppColors.surfaceMuted,
     surfaceTintColor: Colors.transparent,
     checkmarkColor: AppColors.onAccent,
     labelStyle: TextStyles.filterLabel.copyWith(
-      color: selected ? AppColors.onAccent : AppColors.textPrimary,
+      color: selected
+          ? AppColors.onAccent
+          : embedded
+          ? AppColors.accent
+          : AppColors.textPrimary,
     ),
-    side: AppBorders.side(
-      color: selected ? AppColors.primaryButton : AppColors.controlBorder,
-    ),
+    side: embedded
+        ? BorderSide.none
+        : AppBorders.side(
+            color: selected ? AppColors.primaryButton : AppColors.controlBorder,
+          ),
   ),
 );

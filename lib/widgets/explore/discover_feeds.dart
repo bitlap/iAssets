@@ -89,6 +89,7 @@ class _DiscoverFeedsState extends State<_DiscoverFeeds> {
               children: [
                 for (final s in widget.stocks)
                   appChoiceChip(
+                    embedded: true,
                     key: ValueKey('lookup-${s.id}'),
                     label: Text(s.code),
                     selected: stock == s,
@@ -105,7 +106,7 @@ class _DiscoverFeedsState extends State<_DiscoverFeeds> {
               enableSuggestions: false,
               minLines: 1,
               maxLines: 3,
-              decoration: const InputDecoration(hintText: 'https://…'),
+              decoration: _panelInput().copyWith(hintText: 'https://…'),
               onChanged: (_) => setState(() {
                 stock = null;
                 clearResults();

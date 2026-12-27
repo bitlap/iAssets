@@ -3,72 +3,18 @@ import 'dart:io';
 
 import 'package:http/http.dart' as http;
 
-import '../l10n/l10n.dart';
-import 'feed_rights.dart';
-import 'feed_source.dart';
-import 'research_agent.dart';
-import 'research_desk.dart';
-import 'research_runtime.dart';
-import 'research_plan.dart';
+import '../../l10n/l10n.dart';
+import '../feeds/feed_rights.dart';
+import '../feeds/feed_source.dart';
+import '../core/research_agent.dart';
+import '../research/research_journal.dart';
+import '../platform/research_channel.dart';
+import '../core/research_limits.dart';
+import '../core/research_runtime.dart';
+import '../core/research_plan.dart';
 
-/// Source analysis is context, never a new primary source. Renumber the
-/// original citations once so the final report still opens the original URLs.
-class ReportSynthesis {
-  ReportSynthesis(
-    List<ResearchReport> reports, {
-    List<Json> feedback = const [],
-    List<ResearchNote> notes = const [],
-  }) : feedback = List.unmodifiable(feedback),
-       notes = List.unmodifiable(notes) {
-    if (reports.isEmpty ||
-        reports.map((r) => r.sourceId).toSet().length != reports.length) {
-      throw const FormatException('Distinct source reports required');
-    }
-    for (final report in reports) {
-      if (report.sourceId == null ||
-          report.claims.isEmpty ||
-          report.review != null) {
-        throw const FormatException('Missing source analysis');
-      }
-      final ids = <String, int>{};
-      for (final e in report.events) {
-        if (report.claims.any((c) => c.evidenceIds.contains(e.id))) {
-          events.add(e);
-          ids[e.id] = events.length;
-        }
-      }
-      if (ids.isEmpty ||
-          report.claims.any(
-            (c) =>
-                c.evidenceIds.isEmpty ||
-                !ids.keys.toSet().containsAll(c.evidenceIds),
-          )) {
-        throw const FormatException('Missing primary evidence');
-      }
-      _sources.add(ids.keys.toSet());
-      inputs.add({
-        'report': inputs.length + 1,
-        'findings': [
-          for (final c in report.claims)
-            {
-              'text': c.text,
-              'ids': [for (final id in c.evidenceIds) ids[id]],
-            },
-        ],
-      });
-    }
-  }
-  final List<Json> feedback;
-  final List<ResearchNote> notes;
-  final events = <PublicEvidence>[];
-  final inputs = <Json>[];
-  final _sources = <Set<String>>[];
-
-  bool coversAll(List<ResearchClaim> claims) {
-    final ids = claims.expand((c) => c.evidenceIds).toSet();
-    return _sources.every((group) => group.any(ids.contains));
-  }
-}
+part 'report_synthesis.dart';
+part 'report_translation.dart';
 
 /// The adapter is created for one foreground request. Authentication never
 /// flows through agent persistence, analytics, or source requests.
@@ -138,7 +84,7 @@ class BriefProvider implements ResearchProvider {
     List<PublicEvidence> items,
     List<ResearchStock> stocks,
   ) {
-    return '${_credit(items)}Screen every headline for investment research. Select up to eight most relevant distinct stories, strongest first. '
+    return '${_credit(items)}Screen every headline for investment research. Select up to ${ResearchLimits.storiesPerSource} most relevant distinct stories, strongest first. '
         'Consider direct and indirect effects including customers, suppliers, peers, regulation and macro policy. '
         'Do not require a ticker or company name in the headline. Avoid speculative links. '
         'When no companies are linked use the public source context. '
@@ -154,7 +100,7 @@ class BriefProvider implements ResearchProvider {
 
   static List<int> selection(String text, int count) {
     final rows = _parse(text);
-    if (rows.length > 8 ||
+    if (rows.length > ResearchLimits.storiesPerSource ||
         rows.toSet().length != rows.length ||
         rows.any((v) => v is! int || v < 1 || v > count)) {
       throw const FormatException('Invalid headline selection');
@@ -278,7 +224,8 @@ class BriefProvider implements ResearchProvider {
     if (service != profile.service ||
         !profile.valid ||
         evidence.isEmpty ||
-        (synthesis == null && evidence.length > 8)) {
+        (synthesis == null &&
+            evidence.length > ResearchLimits.storiesPerSource)) {
       throw ArgumentError('Invalid request');
     }
     final text = prompt(
@@ -316,7 +263,7 @@ class BriefProvider implements ResearchProvider {
                 'instructions': system,
                 'prompt': text,
               })
-              .timeout(const Duration(seconds: 45)) ??
+              .timeout(ResearchLimits.modelTimeout) ??
           '';
     } else {
       final wire = profile.wire;
@@ -385,7 +332,7 @@ class BriefProvider implements ResearchProvider {
             request,
             client: client,
             limit: 256000,
-            timeout: const Duration(seconds: 45),
+            timeout: ResearchLimits.modelTimeout,
           ),
         ) as Json;
         output = switch (wire) {
@@ -475,29 +422,5 @@ class BriefProvider implements ResearchProvider {
       claims.add((text: text, evidenceIds: {for (final e in cited) e.id}));
     }
     return claims;
-  }
-}
-
-/// Never translate private topic names or notes. The original packet remains
-/// the source of truth for validation, caching and saved evidence.
-Future<Map<String, String>> reportTranslations(
-  ResearchReport report,
-  String target,
-) async {
-  final lines = <String>{
-    for (final event in report.events) event.fact,
-    for (final claim in report.claims) claim.text,
-  };
-  if (lines.isEmpty) return const {};
-  try {
-    return await exploreChannel
-            .invokeMapMethod<String, String>('reportTranslations', {
-              'target': target,
-              'lines': lines.toList(),
-            })
-            .timeout(const Duration(seconds: 12)) ??
-        const {};
-  } catch (_) {
-    return const {};
   }
 }

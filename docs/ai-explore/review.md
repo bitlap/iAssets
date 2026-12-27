@@ -1,6 +1,6 @@
 # 海外 App Store 送审评估
 
-[交互原型](README.md) · [技术架构](architecture.md)
+[使用说明](README.md) · [技术架构](architecture.md)
 
 本文是设计期风险检查，非资质认定或过审保证。目标为中国大陆以外的已选商店，具体名单、开发者主体和数据授权均待核实。提交前按实际发行版本重新核对 [Apple App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) 与当地要求。下表中的条款号均指该指南，产品限制为本项目建议。
 

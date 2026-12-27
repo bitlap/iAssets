@@ -5,11 +5,11 @@ import 'package:sqlite3/sqlite3.dart' show Database;
 
 import 'research_database.dart';
 import 'research_credential.dart';
-import 'feed_source.dart';
+import '../feeds/feed_source.dart';
 
-import 'research_agent.dart';
-import 'research_plan.dart';
-import 'research_presets.dart';
+import '../core/research_agent.dart';
+import '../core/research_plan.dart';
+import '../core/research_presets.dart';
 
 abstract interface class ResearchStore {
   Future<List<ModelProfile>> loadModels();
@@ -74,29 +74,30 @@ class SqliteResearchStore implements ResearchStore {
   });
 
   @override
-  Future<List<ResearchAgent>> load({
-    List<ResearchAgent> presets = const [],
-  }) => _db.run((db) {
-    if (db.select('SELECT 1 FROM settings WHERE key=?', [
-      'initialized',
-    ]).isEmpty) {
-      return [...presets];
-    }
-    return [
-      for (final r in db.select('SELECT * FROM researchers ORDER BY ordinal'))
-        _restore(
-          jsonDecode(r['preferences']),
-          db.select(
-            'SELECT branch,address,purpose FROM feeds WHERE agent=? ORDER BY ordinal',
-            [r['agent']],
-          ),
-          db.select(
-            'SELECT content,created FROM notes WHERE agent=? ORDER BY ordinal',
-            [r['agent']],
-          ),
-        ),
-    ];
-  });
+  Future<List<ResearchAgent>> load({List<ResearchAgent> presets = const []}) =>
+      _db.run((db) {
+        if (db.select('SELECT 1 FROM settings WHERE key=?', [
+          'initialized',
+        ]).isEmpty) {
+          return [...presets];
+        }
+        return [
+          for (final r in db.select(
+            'SELECT * FROM researchers ORDER BY ordinal',
+          ))
+            _restore(
+              jsonDecode(r['preferences']),
+              db.select(
+                'SELECT branch,address,purpose FROM feeds WHERE agent=? ORDER BY ordinal',
+                [r['agent']],
+              ),
+              db.select(
+                'SELECT content,created,note_id,revision FROM notes WHERE agent=? ORDER BY ordinal',
+                [r['agent']],
+              ),
+            ),
+        ];
+      });
 
   static ResearchAgent _restore(
     Json data,
@@ -107,7 +108,13 @@ class SqliteResearchStore implements ResearchStore {
       for (final f in feeds) Map<String, dynamic>.of(f),
     ];
     data['notes'] = [
-      for (final n in notes) {'text': n['content'], 'created': n['created']},
+      for (final n in notes)
+        {
+          'text': n['content'],
+          'created': n['created'],
+          'id': n['note_id'],
+          'revision': n['revision'],
+        },
     ];
     return ResearchAgent.fromJson(data);
   }
@@ -174,8 +181,15 @@ class SqliteResearchStore implements ResearchStore {
       }
       for (final (n, note) in a.notes.indexed) {
         db.execute(
-          'INSERT INTO notes(agent,ordinal,content,created) VALUES(?,?,?,?)',
-          [a.id, n, note.text, note.created.toUtc().toIso8601String()],
+          'INSERT INTO notes(agent,ordinal,content,created,note_id,revision) VALUES(?,?,?,?,?,?)',
+          [
+            a.id,
+            n,
+            note.text,
+            note.created.toUtc().toIso8601String(),
+            note.id,
+            note.revision,
+          ],
         );
       }
     }

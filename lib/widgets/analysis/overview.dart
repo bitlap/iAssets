@@ -439,6 +439,23 @@ class _DashboardState extends State<_Dashboard>
   double get extraHeight =>
       ((MediaQuery.sizeOf(context).height - 1000) * .24).clamp(0, 85);
 
+  bool get _showTrend {
+    final input = widget.input;
+    return widget.balances?.$1.isNotEmpty == true ||
+        widget.stocks.any((s) => s.shares != 0) ||
+        (input.stockValue.isFinite && input.stockValue != 0) ||
+        (input.includeCrypto &&
+            input.cryptoUsd.isFinite &&
+            input.cryptoUsd != 0) ||
+        days.any(
+          (day) =>
+              day.legacy?.isNotEmpty == true ||
+              day.amounts.keys.any(
+                (key) => input.includeCrypto || key.kind != 'crypto',
+              ),
+        );
+  }
+
   Widget trend(bool hide, bool wide) {
     final now = widget.stats.today;
     final since = period.start(now);
@@ -1366,7 +1383,15 @@ class _DashboardState extends State<_Dashboard>
           builder: (context, hide, _) => PortfolioPanes(
             onRefresh: widget.refresh,
             slivers: pane([
-              trend(hide, wide),
+              if (_showTrend)
+                trend(hide, wide)
+              else if (historyError || widget.failed)
+                TextButton(
+                  onPressed: widget.refresh,
+                  child: Text(t('activityRetry')),
+                )
+              else if (widget.input.status.warning case final warning?)
+                Text(warning, style: small, textAlign: TextAlign.center),
               metrics(hide),
               if (!wide) allocation(hide, wide),
               monthly(wide),

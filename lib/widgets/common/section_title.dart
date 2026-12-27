@@ -110,87 +110,104 @@ class _AnimatedHomeHeaderState extends State<AnimatedHomeHeader> {
           ignoring: progress != index,
           child: Opacity(
             opacity: opacity,
-            child: demo
-                ? _HeaderTitle(
-                    title: text,
-                    subtitle: compactDemo ? null : L10n.t('demoHint'),
-                    demo: true,
-                  )
-                : _UpdateTitle(
-                    expanded: _expanded,
-                    onToggle: () => setState(() => _expanded = !_expanded),
-                    title: text,
-                    updatedAt: updatedAt,
-                  ),
+            child: _UpdateTitle(
+              expanded: _expanded,
+              onToggle: () => setState(() => _expanded = !_expanded),
+              title: text,
+              updatedAt: updatedAt,
+            ),
           ),
         ),
       );
     }
 
     return Padding(
-      padding: demo
-          ? const EdgeInsets.fromLTRB(16, 8, 16, 0)
-          : const EdgeInsetsDirectional.only(start: 16, end: 8),
-      child: Row(
+      padding: const EdgeInsetsDirectional.only(start: 16, end: 8),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Expanded(
-            child: Stack(
-              alignment: AlignmentDirectional.centerStart,
-              children: [
-                if (widget.analysisTitle != null)
-                  title(-1, widget.analysisTitle!, widget.analysisUpdatedAt),
-                title(0, widget.stockTitle, widget.stockUpdatedAt),
-                title(1, widget.cryptoTitle, widget.cryptoUpdatedAt),
-                title(2, widget.assetTitle, widget.assetUpdatedAt),
-              ],
-            ),
-          ),
-          const SizedBox(width: 8),
-          // 三字母币种在窄屏大字号下按可用宽度缩放，保留标题和菜单的空间。
-          ConstrainedBox(
-            constraints: BoxConstraints(
-              maxWidth: MediaQuery.sizeOf(context).width * .17,
-            ),
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                widget.currency,
-                style: TextStyles.body13.copyWith(
-                  color: AppColors.headerAction,
-                  fontWeight: FontWeight.w600,
+          Row(
+            children: [
+              Expanded(
+                child: Stack(
+                  alignment: AlignmentDirectional.centerStart,
+                  children: [
+                    if (widget.analysisTitle != null)
+                      title(
+                        -1,
+                        widget.analysisTitle!,
+                        widget.analysisUpdatedAt,
+                      ),
+                    title(0, widget.stockTitle, widget.stockUpdatedAt),
+                    title(1, widget.cryptoTitle, widget.cryptoUpdatedAt),
+                    title(2, widget.assetTitle, widget.assetUpdatedAt),
+                  ],
                 ),
               ),
-            ),
-          ),
-          const SizedBox(width: 8),
-          _HomeActionsMenu(
-            onSelectCurrency: widget.onSelectCurrency,
-            onBackup: demo ? null : widget.onBackup,
-            onSettings: demo ? null : widget.onSettings,
-            onPrivacy: demo ? null : widget.onPrivacy,
-          ),
-          if (compactDemo)
-            IconButton(
-              tooltip: L10n.t('demoExit'),
-              icon: Icon(Icons.close_rounded, color: AppColors.accent),
-              onPressed: widget.onExitDemo,
-            )
-          else if (widget.onExitDemo != null)
-            ConstrainedBox(
-              constraints: BoxConstraints(
-                maxWidth: MediaQuery.sizeOf(context).width * .35,
-              ),
-              child: TextButton(
-                onPressed: widget.onExitDemo,
-                child: Text(
-                  L10n.t('demoExit'),
-                  textAlign: TextAlign.center,
-                  style: TextStyles.body13.copyWith(
-                    color: AppColors.accent,
-                    fontWeight: FontWeight.w600,
+              const SizedBox(width: 8),
+              // 三字母币种在窄屏大字号下按可用宽度缩放，保留标题和菜单的空间。
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: MediaQuery.sizeOf(context).width * .17,
+                ),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    widget.currency,
+                    style: TextStyles.body13.copyWith(
+                      color: AppColors.headerAction,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ),
+              const SizedBox(width: 8),
+              _HomeActionsMenu(
+                onSelectCurrency: widget.onSelectCurrency,
+                onBackup: demo ? null : widget.onBackup,
+                onSettings: demo ? null : widget.onSettings,
+                onPrivacy: demo ? null : widget.onPrivacy,
+              ),
+            ],
+          ),
+          if (demo)
+            Row(
+              children: [
+                Expanded(
+                  child: Tooltip(
+                    message: L10n.t('demoHint'),
+                    child: Text(
+                      L10n.t(compactDemo ? 'demoTitle' : 'demoHint'),
+                      style: TextStyles.body13Grey,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                if (compactDemo)
+                  IconButton(
+                    tooltip: L10n.t('demoExit'),
+                    icon: Icon(Icons.close_rounded, color: AppColors.accent),
+                    onPressed: widget.onExitDemo,
+                  )
+                else
+                  ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxWidth: MediaQuery.sizeOf(context).width * .4,
+                    ),
+                    child: TextButton(
+                      onPressed: widget.onExitDemo,
+                      child: Text(
+                        L10n.t('demoExit'),
+                        textAlign: TextAlign.end,
+                        style: TextStyles.body13Bold.copyWith(
+                          color: AppColors.accent,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
             ),
         ],
       ),
@@ -305,46 +322,16 @@ class _HeaderTitle extends StatelessWidget {
   final String title;
   final String? subtitle;
 
-  final bool demo;
-  const _HeaderTitle({
-    required this.title,
-    required this.subtitle,
-    this.demo = false,
-  });
+  const _HeaderTitle({required this.title, required this.subtitle});
 
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     mainAxisSize: MainAxisSize.min,
     children: [
-      Wrap(
-        spacing: 8,
-        runSpacing: 4,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          Text(
-            title,
-            style: TextStyles.headline.copyWith(fontSize: 22, height: 1.2),
-          ),
-          if (demo)
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-              decoration: BoxDecoration(
-                color: AppColors.accent.withValues(alpha: .12),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Tooltip(
-                message: L10n.t('demoHint'),
-                child: Text(
-                  L10n.t('demoTitle'),
-                  style: TextStyles.caption.copyWith(
-                    color: AppColors.accent,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-            ),
-        ],
+      Text(
+        title,
+        style: TextStyles.headline.copyWith(fontSize: 22, height: 1.2),
       ),
       if (subtitle != null) ...[
         const SizedBox(height: AppLayout.listItemGap),

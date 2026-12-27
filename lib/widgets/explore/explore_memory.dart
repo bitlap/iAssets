@@ -8,7 +8,8 @@ class _MemoryPage extends StatefulWidget {
   State<_MemoryPage> createState() => _MemoryPageState();
 }
 
-class _MemoryPageState extends State<_MemoryPage> with _Reporting<_MemoryPage> {
+class _MemoryPageState extends State<_MemoryPage>
+    with _ReportReader<_MemoryPage>, _Reporting<_MemoryPage> {
   @override
   ResearchAgent get agent => widget.agent;
   @override
@@ -353,7 +354,7 @@ class _MemoryPageState extends State<_MemoryPage> with _Reporting<_MemoryPage> {
           textInputAction: TextInputAction.search,
           enableSuggestions: false,
           autocorrect: false,
-          decoration: InputDecoration(
+          decoration: appInputDecoration().copyWith(
             prefixIcon: const Icon(Icons.search),
             hintText: L10n.t('memorySearch'),
             suffixIcon: search.text.isEmpty

@@ -4,9 +4,9 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:collection';
 
-import 'package:assets/ai/feed_source.dart';
-import 'package:assets/ai/research_agent.dart';
-import 'package:assets/ai/research_plan.dart';
+import 'package:assets/ai/feeds/feed_source.dart';
+import 'package:assets/ai/core/research_agent.dart';
+import 'package:assets/ai/core/research_plan.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

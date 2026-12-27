@@ -1,13 +1,13 @@
 import 'dart:io';
 
-import 'package:assets/ai/research_credential.dart';
-import 'package:assets/ai/feed_source.dart';
-import 'package:assets/ai/research_agent.dart';
-import 'package:assets/ai/research_desk.dart';
-import 'package:assets/ai/research_models.dart';
-import 'package:assets/ai/research_plan.dart';
-import 'package:assets/ai/research_runtime.dart';
-import 'package:assets/ai/research_store.dart';
+import 'package:assets/ai/storage/research_credential.dart';
+import 'package:assets/ai/feeds/feed_source.dart';
+import 'package:assets/ai/core/research_agent.dart';
+import 'package:assets/ai/research/research_desk.dart';
+import 'package:assets/ai/models/research_models.dart';
+import 'package:assets/ai/core/research_plan.dart';
+import 'package:assets/ai/core/research_runtime.dart';
+import 'package:assets/ai/storage/research_store.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

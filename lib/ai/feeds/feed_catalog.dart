@@ -2,8 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
-import 'research_agent.dart';
-import 'research_plan.dart';
+import '../core/research_agent.dart';
+import '../core/research_plan.dart';
 
 /// The bundled directory is independent of the user's library and subscriptions.
 class CatalogFeed {

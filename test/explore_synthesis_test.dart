@@ -1,14 +1,14 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:assets/ai/feed_source.dart';
-import 'package:assets/ai/model_calls.dart';
-import 'package:assets/ai/research_agent.dart';
-import 'package:assets/ai/research_desk.dart';
-import 'package:assets/ai/research_models.dart';
-import 'package:assets/ai/research_presets.dart';
-import 'package:assets/ai/research_runtime.dart';
-import 'package:assets/ai/research_store.dart';
+import 'package:assets/ai/feeds/feed_source.dart';
+import 'package:assets/ai/models/model_calls.dart';
+import 'package:assets/ai/core/research_agent.dart';
+import 'package:assets/ai/research/research_desk.dart';
+import 'package:assets/ai/models/research_models.dart';
+import 'package:assets/ai/core/research_presets.dart';
+import 'package:assets/ai/core/research_runtime.dart';
+import 'package:assets/ai/storage/research_store.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -20,6 +20,47 @@ void main() {
     source: Uri.parse('https://example.org/$n'),
     fact: 'Primary headline $n',
   );
+  test('note links survive edits and restart, point only to cited articles and disappear with the report', () async {
+    final dir = await Directory.systemTemp.createTemp('note-links-');
+    addTearDown(() => dir.delete(recursive: true));
+    final store = SqliteResearchStore(directory: dir);
+    final time = DateTime.utc(2026);
+    final note = ResearchNote('private note', time);
+    final twin = ResearchNote('private note', time);
+    final agent = ResearchAgent(id: 'demo', name: 'Test', notes: [note, twin]);
+    await store.save([agent]);
+    final desk = ResearchDesk(directory: dir);
+    await desk.load();
+    final report = ResearchReport(
+      time,
+      'model',
+      [item(1), item(2)],
+      [
+        (text: 'Summary', evidenceIds: {'id1'}),
+      ],
+      noteVersions: ResearchNote.versions([note]),
+    );
+    await desk.report(agent.id, report);
+    expect(jsonEncode(report.toJson()), isNot(contains('private note')));
+    final changed = note.edited('updated note');
+    await store.save([
+      agent.copyWith(notes: [twin, changed]),
+    ]);
+    final loaded = (await store.load()).single;
+    final reopened = ResearchDesk(directory: dir);
+    await reopened.load();
+    final journal = reopened.journal(agent.id);
+    expect(journal.reportsFor(loaded.notes.first), isEmpty);
+    final saved = journal.reportsFor(loaded.notes.last).single;
+    expect(saved.citations.single.source, item(1).source);
+    expect(saved.noteVersions[changed.id], 1);
+    expect(loaded.notes.last.revision, 2);
+    expect(loaded.notes.last.id, note.id);
+    await reopened.report(agent.id, saved, remove: true);
+    expect(journal.reportsFor(changed), isEmpty);
+    expect((await store.load()).single.notes, hasLength(2));
+  });
+
   test('each active feed has its own selection budget', () {
     final agent = researchPresets((k) => k).first;
     final ids = agent.plan.sources
@@ -188,7 +229,7 @@ void main() {
         'model',
         s.events,
         source.claims,
-        noteCount: 1,
+        noteVersions: ResearchNote.versions(s.notes),
       );
       expect(ResearchReport.fromJson(result.toJson()).noteCount, 1);
       expect(jsonEncode(result.toJson()), isNot(contains('manual hypothesis')));

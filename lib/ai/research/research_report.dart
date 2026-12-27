@@ -1,0 +1,192 @@
+part of 'research_journal.dart';
+
+Json _encode(PublicEvidence e) => {
+  'id': e.id,
+  'version': e.version,
+  'branch': e.branch.name,
+  'time': e.publishedAt.millisecondsSinceEpoch,
+  'source': e.source.toString(),
+  'fact': e.fact,
+};
+PublicEvidence _decode(Json j) => (
+  id: j['id'],
+  version: j['version'],
+  branch: ResearchBranch.values.byName(j['branch']),
+  publishedAt: DateTime.fromMillisecondsSinceEpoch(j['time']),
+  source: Uri.parse(j['source']),
+  fact: j['fact'],
+);
+
+/// Save facts, not localized display strings. A later language change must
+/// never require a new model call just to display the period comparison.
+class ReportReview {
+  ReportReview(MemoryReview view)
+    : days = view.days,
+      end = view.boundary.add(Duration(days: view.days)),
+      current = view.current,
+      previous = view.previous,
+      revisions = view.revisions,
+      sinceReport = view.sinceReport,
+      sources = Map.unmodifiable(view.sources);
+  final int days, current, previous, revisions;
+  final int? sinceReport;
+  final DateTime end;
+  final Map<String, int> sources;
+  Json toJson() => {
+    'days': days,
+    'end': end.millisecondsSinceEpoch,
+    'current': current,
+    'previous': previous,
+    'revisions': revisions,
+    'since': sinceReport,
+    'sources': sources,
+  };
+  ReportReview.fromJson(Json j)
+    : days = j['days'],
+      end = DateTime.fromMillisecondsSinceEpoch(j['end']),
+      current = j['current'],
+      previous = j['previous'],
+      revisions = j['revisions'],
+      sinceReport = j['since'],
+      sources = Map<String, int>.unmodifiable(j['sources']);
+}
+
+class ReportFeedback {
+  ReportFeedback({
+    required int rating,
+    required String comment,
+    required DateTime updated,
+    ModelProfile? rememberFor,
+  }) : this._(
+         rating,
+         comment.trim(),
+         updated,
+         rememberFor == null ? null : _key(rememberFor),
+       );
+
+  ReportFeedback._(this.rating, this.comment, this.updated, this._profile) {
+    if (rating < 0 || rating > 5 || (rating == 0 && comment.isEmpty)) {
+      throw const FormatException('Invalid feedback');
+    }
+  }
+
+  final int rating;
+  final String comment;
+  final DateTime updated;
+  final String? _profile;
+  static String _key(ModelProfile p) => researchId(jsonEncode(p.toJson()));
+  bool sharedWith(ModelProfile p) =>
+      p.service != ModelService.rules && _profile == _key(p);
+
+  Json toJson() => {
+    'rating': rating,
+    'comment': comment,
+    'updated': updated.microsecondsSinceEpoch,
+    'profile': _profile,
+  };
+  factory ReportFeedback.fromJson(Json data) => ReportFeedback._(
+    data['rating'],
+    data['comment'],
+    DateTime.fromMicrosecondsSinceEpoch(data['updated']),
+    data['profile'],
+  );
+}
+
+class ResearchReport {
+  ResearchReport(
+    this.time,
+    this.model,
+    this.events,
+    this.claims, {
+    this.review,
+    this.feedbackCount = 0,
+    Map<String, int> noteVersions = const {},
+    this.sourceId,
+    this.requestKey,
+    this.topic,
+    this.cached = false,
+    String? locale,
+  }) : noteVersions = Map.unmodifiable(noteVersions),
+       locale = locale ?? L10n.currentLocale.toLanguageTag();
+  final String locale;
+  final int feedbackCount;
+  final Map<String, int> noteVersions;
+  int get noteCount => noteVersions.length;
+
+  Iterable<PublicEvidence> get citations {
+    final used = claims.expand((c) => c.evidenceIds).toSet();
+    return events.where((event) => used.contains(event.id));
+  }
+
+  ReportFeedback? _feedback;
+  ReportFeedback? get feedback => _feedback;
+
+  bool matchesHistory(String query, String scope) {
+    final words = query.trim().toLowerCase().split(RegExp(r'\s+'));
+    if (words.first.isEmpty) return true;
+    final text = [
+      scope,
+      model,
+      locale,
+      time.toIso8601String().split('T').first,
+      topic ?? '',
+      _feedback?.comment ?? '',
+      for (final claim in claims) claim.text,
+      for (final item in events) ...[item.fact, item.source.host],
+    ].join(' ').toLowerCase();
+    return words.every(text.contains);
+  }
+
+  final String? sourceId, requestKey;
+  final bool cached;
+  final ReportReview? review;
+  final String? topic;
+  final DateTime time;
+  final String model;
+  final List<PublicEvidence> events;
+  final List<ResearchClaim> claims;
+  Json toJson() => {
+    'time': time.microsecondsSinceEpoch,
+    'review': review?.toJson(),
+    'noteVersions': noteVersions,
+    'feedbackCount': feedbackCount,
+    'feedback': _feedback?.toJson(),
+    'sourceId': sourceId,
+    'requestKey': requestKey,
+    'locale': locale,
+    'cached': cached,
+    'topic': topic,
+    'model': model,
+    'events': events.map(_encode).toList(),
+    'claims': [
+      for (final c in claims) {'text': c.text, 'ids': c.evidenceIds.toList()},
+    ],
+  };
+  factory ResearchReport.fromJson(Json j) =>
+      ResearchReport(
+          DateTime.fromMicrosecondsSinceEpoch(j['time']),
+          j['model'],
+          (j['events'] as List).cast<Json>().map(_decode).toList(),
+          [
+            for (final c in j['claims'])
+              (
+                text: c['text'] as String,
+                evidenceIds: (c['ids'] as List).cast<String>().toSet(),
+              ),
+          ],
+          review: j['review'] is Json
+              ? ReportReview.fromJson(j['review'])
+              : null,
+          locale: j['locale'],
+          noteVersions:
+              (j['noteVersions'] as Map?)?.cast<String, int>() ?? const {},
+          feedbackCount: j['feedbackCount'] ?? 0,
+          sourceId: j['sourceId'],
+          requestKey: j['requestKey'],
+          cached: j['cached'] == true,
+          topic: j['topic'],
+        )
+        .._feedback = j['feedback'] is Json
+            ? ReportFeedback.fromJson(j['feedback'])
+            : null;
+}

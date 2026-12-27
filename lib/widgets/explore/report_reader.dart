@@ -1,0 +1,277 @@
+part of 'explore_page.dart';
+
+mixin _ReportReader<T extends StatefulWidget> on State<T> {
+  ResearchAgent get agent;
+  ResearchDesk get desk;
+  Journal get journal => desk.journal(agent.id);
+  void _history() {
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => _History(desk, journal, scopeName, _report),
+      ),
+    );
+  }
+
+  ResearchPlan? indexedPlan;
+  Map<String, String> sourceNames = {};
+  String scopeName(ResearchReport report) {
+    if (report.review != null) return L10n.t('memoryTitle');
+    if (report.sourceId == null) {
+      return [
+        L10n.t('combinedReport'),
+        if (report.feedbackCount > 0)
+          "${L10n.t('reportFeedback')} × ${report.feedbackCount}",
+        if (report.noteCount > 0)
+          "${L10n.t('exploreNotes')} × ${report.noteCount}",
+      ].join(' · ');
+    }
+    if (indexedPlan != agent.plan) {
+      indexedPlan = agent.plan;
+      sourceNames = {
+        for (final f in agent.plan.sources)
+          FeedSource(f.address, f.branch).id: f.purpose.isEmpty
+              ? Uri.parse(f.address).host
+              : f.purpose,
+      };
+    }
+    return sourceNames[report.sourceId] ??
+        report.events.firstOrNull?.source.host ??
+        L10n.t('exploreFeed');
+  }
+
+  bool get preview => desk is DemoResearchDesk;
+
+  Future<void> _open(PublicEvidence e) async {
+    if (preview) {
+      await showDialog<void>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(L10n.t('demoResearch')),
+          content: Text(e.fact),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(MaterialLocalizations.of(ctx).closeButtonLabel),
+            ),
+          ],
+        ),
+      );
+      return;
+    }
+    try {
+      if (await launchUrl(e.source, mode: LaunchMode.externalApplication)) {
+        return;
+      }
+    } catch (_) {}
+    if (mounted) CenterToast.error(context, L10n.t('proLinkError'));
+  }
+
+  Widget _row(PublicEvidence e, {int? number, String? translation}) {
+    final changed = journal.changes.contains(e.id);
+    return appOptionTile(
+      title: Text(
+        '${number == null ? '' : '[$number] '}${translation ?? e.fact}',
+        style: TextStyles.bodyMedium,
+      ),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (translation != null) Text(e.fact, style: TextStyles.body13Grey),
+          Text(
+            [
+              L10n.t(e.branch.label),
+              AppDateTime.timestamp(e.publishedAt),
+              if (changed) L10n.t('exploreRevised'),
+            ].join(' · '),
+            style: TextStyles.body13Grey,
+          ),
+          Text(
+            preview
+                ? L10n.t('demoResearch')
+                : switch (e.source.host) {
+                    'www.rba.gov.au' =>
+                      'Source: RBA ${e.publishedAt.toUtc().year}',
+                    'www.eia.gov' => 'U.S. Energy Information Administration',
+                    'www.bis.org' => 'Bank for International Settlements (BIS)',
+                    _ => e.source.host,
+                  },
+            style: TextStyles.accentLink,
+          ),
+        ],
+      ),
+      trailing: Icon(
+        preview ? Icons.article_outlined : Icons.open_in_new,
+        size: 18,
+        color: AppColors.accent,
+      ),
+      onTap: () => _open(e),
+    );
+  }
+
+  Future<void> _report(ResearchReport r, {bool fromNote = false}) async {
+    final notes = agent.notes
+        .where((note) => r.noteVersions.containsKey(note.id))
+        .toList();
+    final stale = !desk.transient
+        ? !await desk.archive.current(agent.id, r.events)
+        : r.events.any((e) {
+            final latest = journal.events[e.id];
+            return latest != null &&
+                (latest.version != e.version || latest.fact != e.fact);
+          });
+    if (!mounted) return;
+    final target = L10n.currentLocale.toLanguageTag();
+    final translations = !preview && Platform.isIOS
+        ? reportTranslations(r, target)
+        : null;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (ctx) => _frame(
+          ctx,
+          L10n.t('exploreReport'),
+          FutureBuilder<Map<String, String>>(
+            future: translations,
+            builder: (_, snapshot) {
+              final translated = snapshot.data ?? const <String, String>{};
+              final insights = r.claims;
+              return ListView(
+                padding: _pagePadding,
+                children: [
+                  DetailPanel(
+                    children: [
+                      _sectionHeading(Icons.article_outlined, scopeName(r)),
+                      Text(
+                        [
+                          _modelName(r),
+                          if (r.claims.isNotEmpty && target != r.locale)
+                            r.locale,
+                          AppDateTime.timestamp(r.time),
+                        ].join(' · '),
+                        style: TextStyles.body13Grey,
+                      ),
+                      if (stale)
+                        Text(
+                          L10n.t('exploreRevised'),
+                          style: TextStyles.bodyMedium.copyWith(
+                            color: AppColors.warningText,
+                          ),
+                        ),
+                      for (final (i, c) in insights.indexed) ...[
+                        if (i > 0) const AppDivider(),
+                        Text(
+                          translated[c.text] ?? c.text,
+                          style: i == 0
+                              ? TextStyles.bodyMedium
+                              : TextStyles.bodyRegular,
+                        ),
+                        Wrap(
+                          spacing: AppLayout.sectionGap,
+                          children: [
+                            for (final (index, event) in r.events.indexed)
+                              if (c.evidenceIds.contains(event.id))
+                                ActionChip(
+                                  label: Text(
+                                    '[${index + 1}]',
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                  tooltip: event.fact,
+                                  visualDensity: VisualDensity.compact,
+                                  onPressed: () => _open(event),
+                                ),
+                          ],
+                        ),
+                      ],
+                      if (r.claims.isNotEmpty)
+                        Text(
+                          L10n.t('exploreNotice'),
+                          style: TextStyles.body13Grey,
+                        ),
+                    ],
+                  ),
+                  _gap,
+                  DetailPanel(
+                    children: [
+                      if (r.review != null)
+                        Text(_summary(r), style: TextStyles.bodyRegular),
+                      Material(
+                        type: MaterialType.transparency,
+                        child: ExpansionTile(
+                          key: const ValueKey('report-evidence'),
+                          tilePadding: EdgeInsets.zero,
+                          title: _sectionHeading(
+                            Icons.library_books_outlined,
+                            '${L10n.t("analysisSource")} · ${_count(r.events.length)}',
+                          ),
+                          shape: const Border(),
+                          collapsedShape: const Border(),
+                          subtitle: r.review != null
+                              ? null
+                              : Text(_summary(r), style: TextStyles.body13Grey),
+                          children: [
+                            for (final (i, e) in r.events.indexed)
+                              _row(
+                                e,
+                                number: i + 1,
+                                translation: translated[e.fact],
+                              ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  _gap,
+                  if (!fromNote && notes.isNotEmpty) ...[
+                    _sectionHeading(
+                      Icons.edit_note_rounded,
+                      L10n.t('exploreNotes'),
+                    ),
+                    _gap,
+                    _options([
+                      for (final n in notes)
+                        _noteTile(
+                          n,
+                          () => _openNote(ctx, agent, desk, n),
+                          version: r.noteVersions[n.id],
+                        ),
+                    ]),
+                    _gap,
+                  ],
+                  _FeedbackPanel(desk, agent, r),
+                  if (!preview) _gap,
+                  if (!preview)
+                    AppActionButton(
+                      text: L10n.t('btnDelete'),
+                      background: AppColors.destructiveButton,
+                      onTap: () async {
+                        if (!await ConfirmDeleteDialog.show(
+                          ctx,
+                          title: L10n.t('btnDelete'),
+                          content: L10n.t('deleteConfirm')
+                              .replaceAll('{name}', L10n.t('exploreReport')),
+                        )) {
+                          return;
+                        }
+                        if (!ctx.mounted) return;
+                        try {
+                          await desk.report(agent.id, r, remove: true);
+                          if (ctx.mounted) Navigator.pop(ctx);
+                        } catch (_) {
+                          if (ctx.mounted) {
+                            CenterToast.error(
+                              ctx,
+                              L10n.t('operationStorageError'),
+                            );
+                          }
+                        }
+                      },
+                    ),
+                ],
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -1,8 +1,8 @@
-import '../../ai/feed_source.dart';
-import '../../ai/research_agent.dart';
-import '../../ai/research_desk.dart';
-import '../../ai/research_plan.dart';
-import '../../ai/research_runtime.dart';
+import '../../ai/feeds/feed_source.dart';
+import '../../ai/core/research_agent.dart';
+import '../../ai/research/research_desk.dart';
+import '../../ai/core/research_plan.dart';
+import '../../ai/core/research_runtime.dart';
 import '../../l10n/l10n.dart';
 
 /// Each preview owns its journals. Fictional feeds never reach a transport.
@@ -63,6 +63,7 @@ class DemoResearchDesk extends ResearchDesk {
         j.checked[id] = now.millisecondsSinceEpoch;
       }
       final older = now.subtract(const Duration(days: 3));
+      final note = ResearchNote(L10n.t('demoMemo'), older);
       ResearchReport report(
         DateTime time,
         String text,
@@ -73,6 +74,9 @@ class DemoResearchDesk extends ResearchDesk {
         label,
         items,
         [(text: text, evidenceIds: items.map((e) => e.id).toSet())],
+        noteVersions: source == null && time == now
+            ? ResearchNote.versions([note])
+            : const {},
         sourceId: source,
         topic: a.name,
       );
@@ -94,12 +98,7 @@ class DemoResearchDesk extends ResearchDesk {
           updated: older,
         ),
       );
-      result.add(
-        a.copyWith(
-          plan: a.plan.withSources(feeds),
-          notes: [ResearchNote(L10n.t('demoMemo'), older)],
-        ),
-      );
+      result.add(a.copyWith(plan: a.plan.withSources(feeds), notes: [note]));
     }
     return result;
   }

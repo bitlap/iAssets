@@ -55,7 +55,7 @@ class _SearchInputState extends State<_SearchInput> {
     autocorrect: false,
     enableSuggestions: false,
     textInputAction: TextInputAction.search,
-    decoration: InputDecoration(
+    decoration: appInputDecoration().copyWith(
       prefixIcon: const Icon(Icons.search),
       hintText: widget.hint,
       hintMaxLines: 1,

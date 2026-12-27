@@ -13,6 +13,7 @@ import 'package:flutter/services.dart';
 import '../l10n/l10n.dart';
 import '../widgets/common/app_glass.dart';
 import '../widgets/common/operation_feedback_anchor.dart';
+import '../widgets/common/demo_scope.dart';
 
 /// 全 App 共用的底部操作结果提示；保留旧名称以兼容现有调用。
 /// 根浮层保证表单关闭后仍可见，新提示替换旧提示，不积压过时结果。
@@ -24,6 +25,11 @@ class CenterToast {
   static OverlayState? _activeOverlay;
 
   static void saved(BuildContext context, {String? message}) {
+    if (!context.mounted) return;
+    if (DemoScope.read(context) != null) {
+      success(context, message ?? L10n.t('guideDemo'));
+      return;
+    }
     final cloudError = IcloudStorage.pendingCloudError;
     if (cloudError != null) {
       warning(
