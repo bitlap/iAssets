@@ -21,7 +21,7 @@ class _MemoryPageState extends State<_MemoryPage>
   @override
   ResearchDesk get desk => widget.desk;
   final search = TextEditingController();
-  int range = 90, limit = 30;
+  int range = 0, limit = 30;
   String term = '';
   Timer? debounce;
   late Future<MemoryReview> result = _query();
@@ -374,7 +374,7 @@ class _MemoryPageState extends State<_MemoryPage>
         _gap,
         _ExploreFilterTabs<int>(
           prefix: 'memory-range',
-          options: const [7, 30, 90, 365, 0],
+          options: const [0, 7, 30, 90, 365],
           value: range,
           label: (n) => n == 0
               ? L10n.t('activityAll')

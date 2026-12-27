@@ -2,7 +2,10 @@ part of 'explore_page.dart';
 
 /// Labels describe integrations, not an account's current permissions.
 List<String> _modelLabels(ModelProfile model) => [
-  if (model.nativeSearch) L10n.t('capSearch'),
+  if (model.googleSearch)
+    'Google Search'
+  else if (model.nativeSearch)
+    L10n.t('capSearch'),
   L10n.t(model.supports(ModelFeature.read) ? 'capRead' : 'capAppRead'),
   if (model.supports(ModelFeature.structured))
     model.jsonObject ? 'JSON' : L10n.t('capStructured'),

@@ -129,6 +129,7 @@ const Map<String, String> stringsPl = {
   "webExcerptLimit": "Maks. znaków we fragmencie",
   "webResearch": "Pogłębiona analiza",
   "webResearchOff": "Analiza nagłówków i źródeł bez wyszukiwania w sieci i czytania artykułów.",
+  "googleSearchNotice": "Nagłówek, źródło, data i język trafią do Google. Mogą obowiązywać opłaty. Aplikacja nie zapisuje wyników.",
   "webReadHint": "Model odczytuje tylko linki do wybranych artykułów.",
   "webToolsHint": "Model może wyszukiwać publiczne nagłówki i linki.",
   "webArticleHint": "iAssets może wysyłać modelowi fragmenty publicznych artykułów. Możliwe dodatkowe opłaty.",

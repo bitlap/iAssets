@@ -129,6 +129,7 @@ const Map<String, String> stringsKo = {
   "webExcerptLimit": "기사별 최대 발췌 글자 수",
   "webResearch": "심층 리서치",
   "webResearchOff": "제목과 출처를 분석하며 웹 검색이나 원문 조회는 하지 않습니다.",
+  "googleSearchNotice": "제목, 출처, 날짜 및 언어를 Google에 전송합니다. 요금이 부과될 수 있습니다. 앱에 결과를 저장하지 않습니다.",
   "webReadHint": "모델은 선택한 기사 링크만 읽습니다.",
   "webToolsHint": "모델이 공개 제목과 링크를 검색할 수 있습니다.",
   "webArticleHint": "iAssets가 공개 기사 발췌문을 모델로 보낼 수 있습니다. 추가 요금이 발생할 수 있습니다.",

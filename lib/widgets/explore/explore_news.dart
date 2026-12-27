@@ -916,7 +916,7 @@ class _NewsState extends State<_News>
             value: days,
             label: (d) => d == 1
                 ? '24 h'
-                : L10n.t(d == 0 ? 'activityAllTime' : 'profitRange7d'),
+                : L10n.t(d == 0 ? 'activityAll' : 'profitRange7d'),
             onChanged: (d) => setState(() {
               days = d;
               limits.clear();

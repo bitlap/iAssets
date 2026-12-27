@@ -214,6 +214,69 @@ void main() {
       expect(find.text('关联报告 · 3'), findsOneWidget);
     },
   );
+  testWidgets(
+    'Google Search is opt-in on Gemini evidence without running a query on open',
+    (t) async {
+      L10n.applyLanguage('zh');
+      final profile = ModelProfile.presets.firstWhere(
+        (m) => m.service == ModelService.gemini,
+      );
+      for (final enabled in [false, true]) {
+        final store = MemoryResearchStore();
+        final desk = _Desk();
+        final source = FeedSource(
+          'https://example.org/rss',
+          ResearchBranch.company,
+        );
+        final agent = ResearchAgent(
+          id: 'check',
+          name: 'Agent',
+          profile: profile,
+          webResearch: enabled,
+          plan: ResearchPlan(
+            subscriptions: [
+              (
+                address: source.address,
+                branch: source.branch,
+                purpose: 'Example',
+              ),
+            ],
+          ),
+        );
+        await store.save([agent], models: [profile]);
+        final journal = desk.journal(agent.id);
+        journal.events['story'] = desk.archive.row.event;
+        journal.origins['story'] = source.id;
+        await t.pumpWidget(
+          MaterialApp(
+            key: ValueKey(enabled),
+            theme: AppTheme.data(Brightness.light),
+            home: ExplorePage(store: store, desk: desk),
+          ),
+        );
+        await t.pumpAndSettle();
+        for (final f in [
+          find.byKey(const ValueKey('open-news')),
+          find.byType(ExpansionTile).first,
+          find.text('Story title'),
+        ]) {
+          await t.ensureVisible(f);
+          await t.pumpAndSettle();
+          await t.tap(f);
+          await t.pumpAndSettle();
+        }
+        expect(
+          find.text('Google Search'),
+          enabled ? findsWidgets : findsNothing,
+        );
+        expect(
+          find.text(L10n.t('googleSearchNotice')),
+          enabled ? findsWidgets : findsNothing,
+        );
+        expect(t.takeException(), isNull);
+      }
+    },
+  );
   for (final entry in ['research-memory', 'open-news']) {
     testWidgets('$entry opens evidence details and linked reports', (t) async {
       L10n.applyLanguage('zh');
@@ -271,6 +334,20 @@ void main() {
       await tap(find.byKey(ValueKey(entry)));
       Size tabSize(String key) => t.getSize(find.byKey(ValueKey(key)));
       final rangePrefix = entry == 'open-news' ? 'news-range' : 'memory-range';
+      final all = find.byKey(ValueKey('$rangePrefix-0'));
+      expect(
+        t.getTopLeft(all).dx,
+        lessThan(t.getTopLeft(find.byKey(ValueKey('$rangePrefix-7'))).dx),
+      );
+      expect(
+        t
+            .widget<Semantics>(
+              find.ancestor(of: all, matching: find.byType(Semantics)).first,
+            )
+            .properties
+            .selected,
+        isTrue,
+      );
       final rangeSize = tabSize('$rangePrefix-0');
       expect(rangeSize.height, 44);
       expect(tabSize('$rangePrefix-7'), rangeSize);

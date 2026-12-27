@@ -85,6 +85,10 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
                   : publisher.credit,
               style: TextStyles.body13Grey,
             ),
+          if (!desk.transient &&
+              agent.webResearch &&
+              agent.profile.googleSearch)
+            _GoogleLookup(agent, desk, row.event),
           TextButton.icon(
             onPressed: () => _open(row.event),
             icon: Icon(

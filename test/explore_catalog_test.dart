@@ -145,6 +145,43 @@ void main() {
   });
 
   testWidgets(
+    'agent can select other categories without changing the library before save',
+    (t) async {
+      await t.runAsync(CatalogFeed.load);
+      L10n.applyLanguage('zh');
+      final store = MemoryResearchStore();
+      await t.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          home: ExplorePage(store: store),
+        ),
+      );
+      await t.pumpAndSettle();
+      Future<void> tap(Finder f) async {
+        await t.ensureVisible(f);
+        await t.pumpAndSettle();
+        await t.tap(f);
+        await t.pumpAndSettle();
+      }
+
+      await tap(find.text('智能体设置'));
+      await tap(find.byKey(const ValueKey('agent-sources')));
+      await tap(find.byKey(const ValueKey('catalog-company')));
+      await tap(find.text('Airbus'));
+      await tap(find.byKey(const ValueKey('add-directory-feeds')));
+      final chip = find.widgetWithText(ChoiceChip, 'Airbus');
+      expect(t.widget<ChoiceChip>(chip).selected, isTrue);
+      await tap(chip);
+      expect(t.widget<ChoiceChip>(chip).selected, isFalse);
+      expect(
+        (await store.loadLibrary(await store.load())).values
+            .where((f) => f.purpose == 'Airbus'),
+        isEmpty,
+      );
+    },
+  );
+
+  testWidgets(
     'catalog selection stays local, does not subscribe, and is searchable',
     (t) async {
       await t.runAsync(CatalogFeed.load);
@@ -166,6 +203,15 @@ void main() {
 
       await tap(find.byKey(const ValueKey('explore-settings')));
       await tap(find.text('资讯源'));
+      for (final b in ResearchBranch.values) {
+        expect(find.byKey(ValueKey('catalog-${b.name}')), findsOneWidget);
+      }
+      expect(find.text('备注 · Federal Reserve'), findsOneWidget);
+      await tap(find.byKey(const ValueKey('catalog-chips')));
+      expect(find.text('Airbus'), findsNothing);
+      expect(find.text('DSIT · NVIDIA'), findsWidgets);
+      await t.pageBack();
+      await t.pumpAndSettle();
       await tap(find.byKey(const ValueKey('feed-catalog')));
       final search = find.byKey(const ValueKey('feed-search'));
       final category = find.byKey(const ValueKey('feed-category'));

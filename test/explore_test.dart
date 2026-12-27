@@ -460,6 +460,7 @@ void main() {
       find.descendant(of: field, matching: find.byType(TextField)),
     );
     expect(input.controller!.text, url);
+    expect(find.text('备注 · —'), findsOneWidget);
     expect(input.maxLines, 3);
     expect(input.decoration!.labelText, isNull);
     expect(tester.takeException(), isNull);

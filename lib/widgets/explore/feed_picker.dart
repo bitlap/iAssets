@@ -1,7 +1,74 @@
 part of 'explore_page.dart';
 
+/// The counts describe the bundled directory, never active subscriptions.
+class _CatalogChoices extends StatefulWidget {
+  const _CatalogChoices(this.open);
+  final void Function([ResearchBranch? category]) open;
+  @override
+  State<_CatalogChoices> createState() => _CatalogChoicesState();
+}
+
+class _CatalogChoicesState extends State<_CatalogChoices> {
+  final categories = CatalogFeed.load().then((feeds) {
+    final counts = <ResearchBranch, int>{};
+    for (final item in feeds) {
+      counts.update(item.source.branch, (n) => n + 1, ifAbsent: () => 1);
+    }
+    return counts;
+  });
+  @override
+  Widget build(BuildContext context) => FutureBuilder<Map<ResearchBranch, int>>(
+    future: categories,
+    builder: (context, snapshot) {
+      final counts = snapshot.data;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          appOptionTile(
+            key: const ValueKey('feed-catalog'),
+            contentPadding: EdgeInsets.zero,
+            leading: Icon(Icons.search, color: AppColors.accent),
+            title: Text(L10n.t('sourceCatalog'), style: TextStyles.bodyMedium),
+            trailing: TextButton(
+              onPressed: () => widget.open(),
+              child: Text(
+                [
+                  L10n.t('activityAll'),
+                  if (counts != null)
+                    _count(counts.values.fold<int>(0, (a, b) => a + b)),
+                ].join(' · '),
+              ),
+            ),
+            onTap: () => widget.open(),
+          ),
+          if (counts != null)
+            Wrap(
+              spacing: AppLayout.sectionGap,
+              runSpacing: AppLayout.listItemGap,
+              children: [
+                for (final b in ResearchBranch.values)
+                  if (counts.containsKey(b))
+                    appChoiceChip(
+                      embedded: true,
+                      key: ValueKey('catalog-${b.name}'),
+                      label: Text(
+                        '${L10n.t(b.label)} · ${_count(counts[b]!)}',
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      selected: false,
+                      onSelected: (_) => widget.open(b),
+                    ),
+              ],
+            ),
+        ],
+      );
+    },
+  );
+}
+
 class _FeedPicker extends StatefulWidget {
-  const _FeedPicker(this.existing);
+  const _FeedPicker(this.existing, {this.category});
+  final ResearchBranch? category;
   final Set<String> existing;
   @override
   State<_FeedPicker> createState() => _FeedPickerState();
@@ -11,7 +78,7 @@ class _FeedPickerState extends State<_FeedPicker> {
   final catalog = CatalogFeed.load();
   final selected = <FeedSpec>{};
   String query = '', market = '';
-  ResearchBranch? group;
+  late ResearchBranch? group = widget.category;
   (String, String)? filter;
   List<CatalogFeed> matches = const [];
   final counts = <ResearchBranch, int>{};

@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "7682da16cb25b2ee1c3edbf0f54d4005ddfe353c0642842140fe2d308f860d9a",
+    "uiSha256": "b48caacbd6657600650a54cb159fb1b2074ecff4e5c373f75c84cddf4bdd0784",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "已复核手机和平板三语八个展示场景，联网工具、模型目录和深度研究说明不涉及原展示图。"
+    "reason": "已复核手机和平板三语展示场景。资讯源、时间筛选和独立 Google 搜索仅在 AI 探索内部调整，不改变展示图。"
   }
 }

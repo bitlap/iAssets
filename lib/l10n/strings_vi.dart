@@ -126,6 +126,7 @@ const Map<String, String> stringsVi = {
   "webExcerptLimit": "Số ký tự tối đa mỗi đoạn trích",
   "webResearch": "Nghiên cứu chuyên sâu",
   "webResearchOff": "Phân tích tiêu đề và nguồn tin mà không tìm kiếm trên web hoặc đọc bài gốc.",
+  "googleSearchNotice": "Tiêu đề, nguồn, ngày và ngôn ngữ được gửi đến Google. Có thể mất phí. Ứng dụng không lưu kết quả.",
   "webReadHint": "Mô hình chỉ đọc liên kết của các bài viết đã chọn.",
   "webToolsHint": "Mô hình có thể tìm tiêu đề và liên kết công khai.",
   "webArticleHint": "iAssets có thể gửi trích đoạn bài viết công khai cho mô hình. Có thể phát sinh phí.",

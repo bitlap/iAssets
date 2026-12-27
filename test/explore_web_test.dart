@@ -630,4 +630,89 @@ void main() {
     expect(await calls.lookup(() async => fail('no extra call')), isNull);
     expect((await calls.usage()).total, 1);
   });
+  test(
+    'Gemini live Google Search is isolated, metered, and never cached',
+    () async {
+      final model = ModelProfile.presets.firstWhere((m) => m.googleSearch);
+      final dir = await Directory.systemTemp.createTemp('google-search');
+      addTearDown(() => dir.delete(recursive: true));
+      final calls = ModelCalls(ResearchDatabase(dir), 'agent');
+      await calls.configure(CallLimit.total, 2);
+      var requests = 0;
+      final verified = <ModelFeature>{};
+      final provider = BriefProvider(
+        model.service,
+        token: 'fake',
+        language: 'zh-Hans',
+        onTokens: calls.recordTokens,
+        onCapabilities: (flags) async => verified.addAll(flags),
+        stocks: [ResearchStock('test', 'SECRET', 'private name')],
+        prompts: const AgentPrompts(overrides: {PromptKind.role: 'SECRET'}),
+        client: MockClient((req) async {
+          requests++;
+          expect(req.url.host, 'generativelanguage.googleapis.com');
+          final data = jsonDecode(req.body);
+          expect(data['tools'], [
+            {'googleSearch': {}},
+          ]);
+          expect(req.body, isNot(contains('SECRET')));
+          expect(req.body, isNot(contains(item.source.toString())));
+          expect(jsonDecode(data['contents'].single['parts'].single['text']), {
+            'headline': title,
+            'source': item.source.host,
+            'date': item.publishedAt.toUtc().toIso8601String(),
+            'language': 'zh-Hans',
+          });
+          return http.Response(
+            jsonEncode({
+              'usageMetadata': {
+                'promptTokenCount': 17,
+                'candidatesTokenCount': 5,
+              },
+              'candidates': [
+                {
+                  'content': {
+                    'parts': [
+                      {'text': 'Exact answer'},
+                    ],
+                  },
+                  if (requests == 1)
+                    'groundingMetadata': {
+                      'searchEntryPoint': {
+                        'renderedContent': '<div>Suggestions</div>',
+                      },
+                      'groundingChunks': [
+                        {
+                          'web': {
+                            'title': 'Source',
+                            'uri': 'https://example.org/story',
+                          },
+                        },
+                        {
+                          'web': {'uri': 'file:///bad'},
+                        },
+                      ],
+                    },
+                },
+              ],
+            }),
+            200,
+          );
+        }),
+      );
+      Future<GoogleResult> run() =>
+          calls.googleSearch(() => provider.googleSearch(model, item));
+      final result = await run();
+      expect(result.answer, 'Exact answer');
+      expect(result.suggestions, '<div>Suggestions</div>');
+      expect(result.links.single.title, 'Source');
+      expect(verified, {ModelFeature.search, ModelFeature.tools});
+      verified.clear();
+      await expectLater(run(), throwsA(isA<ResearchFailure>()));
+      expect(verified, isEmpty);
+      await expectLater(run(), throwsA(isA<LimitReached>()));
+      expect(requests, 2);
+      expect((await calls.usage()).total, 2);
+    },
+  );
 }

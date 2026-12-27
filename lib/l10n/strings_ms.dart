@@ -128,6 +128,7 @@ const Map<String, String> stringsMs = {
   "webExcerptLimit": "Maks. aksara setiap petikan",
   "webResearch": "Kajian mendalam",
   "webResearchOff": "Menganalisis tajuk dan sumber tanpa carian web atau membaca artikel.",
+  "googleSearchNotice": "Tajuk, sumber, tarikh dan bahasa dihantar kepada Google. Caj mungkin dikenakan. Aplikasi tidak menyimpan hasil.",
   "webReadHint": "Model hanya membaca pautan artikel yang dipilih.",
   "webToolsHint": "Model boleh mencari tajuk dan pautan awam.",
   "webArticleHint": "iAssets boleh menghantar petikan artikel awam kepada model. Caj tambahan mungkin dikenakan.",

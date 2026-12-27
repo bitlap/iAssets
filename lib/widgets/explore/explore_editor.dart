@@ -486,16 +486,27 @@ class _EditorState extends State<_Editor> {
     ],
   );
 
-  Future<void> addFromCatalog() async {
+  Future<void> addFromCatalog([ResearchBranch? category]) async {
+    final global = section == _Section.feed;
+    final existing = global
+        ? drafts.values
+        : [...widget.library.values, ...discovered, ...selectedFeeds];
     final result = await Navigator.push<Set<FeedSpec>>(
       context,
       MaterialPageRoute(
-        builder: (_) =>
-            _FeedPicker(drafts.values.map((f) => f.address).toSet()),
+        builder: (_) => _FeedPicker(
+          existing.map((f) => f.address).toSet(),
+          category: category,
+        ),
       ),
     );
     if (!mounted || result == null || result.isEmpty) return;
     setState(() {
+      if (!global) {
+        discovered.addAll(result);
+        selectedFeeds.addAll(result);
+        return;
+      }
       for (final source in result) {
         final group = feeds[source.branch]!;
         final index = group.indexWhere(
@@ -516,6 +527,7 @@ class _EditorState extends State<_Editor> {
   }
 
   List<Widget> fields() {
+    final availableFeeds = [...widget.library.values, ...discovered];
     switch (section) {
       case _Section.feed:
         final urlCounts = <String, int>{};
@@ -530,12 +542,6 @@ class _EditorState extends State<_Editor> {
           Wrap(
             alignment: WrapAlignment.spaceEvenly,
             children: [
-              TextButton.icon(
-                key: const ValueKey('feed-catalog'),
-                icon: const Icon(Icons.search),
-                label: Text(L10n.t('sourceCatalog')),
-                onPressed: addFromCatalog,
-              ),
               PopupMenuButton<ResearchBranch>(
                 key: const ValueKey('feed-manual'),
                 onSelected: (category) => setState(() {
@@ -572,6 +578,9 @@ class _EditorState extends State<_Editor> {
               ),
             ],
           ),
+          _CatalogChoices(addFromCatalog),
+          const AppDivider(height: 1),
+          _sectionHeading(Icons.bookmark_outline, L10n.t('btnAdded')),
           _explanation('researchGlobal'),
           for (final b in ResearchBranch.values)
             if (feeds[b]!.isNotEmpty) ...[
@@ -591,21 +600,47 @@ class _EditorState extends State<_Editor> {
                     title: Text(
                       f.address.text.isEmpty
                           ? L10n.t('addNewsSource')
-                          : f.purpose.isEmpty
-                          ? widget.protocols.label
-                          : f.purpose,
+                          : f.host ?? widget.protocols.label,
                       style: TextStyles.bodyMedium,
-                      maxLines: 2,
+                      maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
                     subtitle: f.address.text.isEmpty
                         ? null
                         : _tileDetail(
-                            Text(
-                              f.address.text,
-                              style: TextStyles.body13Grey,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              spacing: AppLayout.listItemGap,
+                              children: [
+                                Row(
+                                  children: [
+                                    Icon(
+                                      Icons.edit_note_rounded,
+                                      size: 18,
+                                      color: f.purpose.isEmpty
+                                          ? TextStyles.body13Grey.color
+                                          : AppColors.accent,
+                                    ),
+                                    const SizedBox(width: 4),
+                                    Expanded(
+                                      child: Text(
+                                        "${L10n.t('activityNote')} · ${f.purpose.isEmpty ? '—' : f.purpose}",
+                                        style: f.purpose.isEmpty
+                                            ? TextStyles.body13Grey
+                                            : TextStyles.bodyRegular,
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                Text(
+                                  f.address.text,
+                                  style: TextStyles.body13Grey,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ],
                             ),
                           ),
                     children: [
@@ -650,6 +685,7 @@ class _EditorState extends State<_Editor> {
                         ),
                         _gap,
                         TextFormField(
+                          key: ValueKey('feed-note-${f.id}'),
                           initialValue: f.purpose,
                           maxLength: 48,
                           style: TextStyles.bodyRegular,
@@ -870,23 +906,6 @@ class _EditorState extends State<_Editor> {
               },
             ),
             if (stocks.isNotEmpty) suggestions(),
-            for (final f in discovered)
-              appOptionTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(f.purpose, style: TextStyles.bodyMedium),
-                subtitle: _tileDetail(
-                  Text(f.address, style: TextStyles.body13Grey),
-                ),
-                trailing: Icon(
-                  selectedFeeds.contains(f)
-                      ? Icons.check_circle
-                      : Icons.radio_button_unchecked,
-                  color: AppColors.accent,
-                ),
-                onTap: () => setState(() {
-                  if (!selectedFeeds.add(f)) selectedFeeds.remove(f);
-                }),
-              ),
             if (stocks.isNotEmpty)
               TextButton.icon(
                 key: const ValueKey('discover-feeds'),
@@ -917,22 +936,16 @@ class _EditorState extends State<_Editor> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   spacing: AppLayout.sectionGap,
                   children: [
-                    if (widget.library.isEmpty)
-                      Text(
-                        [
-                          L10n.t('exploreFeed'),
-                          L10n.t('addNewsSource'),
-                        ].join(' → '),
-                        style: TextStyles.body13Grey,
-                      ),
+                    _CatalogChoices(addFromCatalog),
+                    const AppDivider(height: 1),
                     for (final b in ResearchBranch.values)
-                      if (widget.library.values.any((f) => f.branch == b)) ...[
+                      if (availableFeeds.any((f) => f.branch == b)) ...[
                         Text(L10n.t(b.label), style: TextStyles.body13Grey),
                         Wrap(
                           spacing: AppLayout.sectionGap,
                           runSpacing: AppLayout.listItemGap,
                           children: [
-                            for (final f in widget.library.values.where(
+                            for (final f in availableFeeds.where(
                               (f) => f.branch == b,
                             ))
                               Tooltip(
@@ -1139,6 +1152,11 @@ class _FeedDraft {
           key ??
           'custom-${DateTime.now().microsecondsSinceEpoch}-${_counter++}',
       address = TextEditingController(text: url);
+  String? get host {
+    final host = Uri.tryParse(address.text.trim())?.host;
+    return host == null || host.isEmpty ? null : host;
+  }
+
   final TextEditingController address;
   String purpose;
 }

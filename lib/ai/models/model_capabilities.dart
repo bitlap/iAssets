@@ -13,6 +13,9 @@ enum ModelFeature {
 
 /// Protocol compatibility alone does not imply access to hosted tools.
 extension ModelCapabilities on ModelProfile {
+  // Standalone Google results never enter the report pipeline.
+  bool get googleSearch =>
+      service == ModelService.gemini && service.models.contains(model);
   bool get nativeSearch =>
       service.models.contains(model) &&
       switch (service) {
@@ -50,7 +53,7 @@ extension ModelCapabilities on ModelProfile {
       };
 
   bool supports(ModelFeature feature) => switch (feature) {
-    ModelFeature.search => nativeSearch,
+    ModelFeature.search => nativeSearch || googleSearch,
     ModelFeature.tools => webTools,
     ModelFeature.read => nativeRead,
     ModelFeature.structured => outputOptions(screening: false).isNotEmpty,
