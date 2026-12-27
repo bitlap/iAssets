@@ -25,6 +25,7 @@ class _MemoryPageState extends State<_MemoryPage>
   String term = '';
   Timer? debounce;
   late Future<MemoryReview> result = _query();
+  bool _searching = false;
 
   ReportLinkFilter linkFilter = ReportLinkFilter.all;
   late Map<String, int> counts;
@@ -61,10 +62,11 @@ class _MemoryPageState extends State<_MemoryPage>
     }
   }
 
-  void _refresh() {
+  void _refresh({bool searching = false}) {
     if (!mounted) return;
     final next = _query();
     setState(() {
+      _searching = searching;
       result = next;
     });
   }
@@ -74,7 +76,7 @@ class _MemoryPageState extends State<_MemoryPage>
     term = value.trim();
     if (search.text.trim() != term) search.text = term;
     limit = 30;
-    _refresh();
+    _refresh(searching: true);
   }
 
   Future<void> _follow(int? cursor) async {
@@ -338,12 +340,17 @@ class _MemoryPageState extends State<_MemoryPage>
     FutureBuilder<MemoryReview>(
       future: result,
       builder: (_, snap) {
-        final empty = snap.data?.entries.isEmpty ?? false;
+        final loading =
+            snap.connectionState != ConnectionState.done &&
+            (!snap.hasData || _searching);
+        final empty = snap.data?.entries.isEmpty ?? true;
         return CustomScrollView(
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           slivers: [
             SliverPadding(
-              padding: empty ? _pagePadding.copyWith(bottom: 0) : _pagePadding,
+              padding: empty || loading
+                  ? _pagePadding.copyWith(bottom: 0)
+                  : _pagePadding,
               sliver: SliverList.list(
                 children: [
                   TextField(
@@ -390,17 +397,7 @@ class _MemoryPageState extends State<_MemoryPage>
                       _refresh();
                     },
                   ),
-                  if (snap.hasError)
-                    TextButton(
-                      onPressed: _refresh,
-                      child: Text(L10n.t('activityRetry')),
-                    )
-                  else if (!snap.hasData)
-                    const Padding(
-                      padding: EdgeInsets.all(28),
-                      child: Center(child: CircularProgressIndicator()),
-                    )
-                  else
+                  if (!loading && snap.hasData)
                     // Keep the list in place while SQLite updates the selection.
                     IgnorePointer(
                       ignoring: snap.connectionState != ConnectionState.done,
@@ -409,7 +406,16 @@ class _MemoryPageState extends State<_MemoryPage>
                 ],
               ),
             ),
-            if (empty)
+            if (loading)
+              const SliverEmptyState(child: SearchLoadingIndicator())
+            else if (snap.hasError)
+              SliverEmptyState(
+                child: TextButton(
+                  onPressed: _refresh,
+                  child: Text(L10n.t('activityRetry')),
+                ),
+              )
+            else if (empty)
               SliverEmptyState(
                 child: EmptyStateWidget(
                   icon: Icons.article_outlined,

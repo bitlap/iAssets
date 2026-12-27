@@ -854,7 +854,10 @@ class _NewsState extends State<_News>
                 onPressed: busy || generating ? null : () => _refresh(id),
               ),
             if (items.isEmpty && issue == null)
-              Text(L10n.t('exploreEmptyFeed'), style: _ExploreText.detail),
+              EmptyStateWidget(
+                icon: Icons.article_outlined,
+                title: L10n.t('exploreEmptyFeed'),
+              ),
             if (items.isNotEmpty) ...[
               if (preview)
                 TextButton.icon(
@@ -1031,7 +1034,7 @@ class _NewsState extends State<_News>
             await _refresh();
           }
         },
-        child: feeds.isNotEmpty && shown.isEmpty
+        child: shown.isEmpty
             ? _emptyResults(
                 icon: Icons.article_outlined,
                 title: L10n.t('exploreEmptyFeed'),

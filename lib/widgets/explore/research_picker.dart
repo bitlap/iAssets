@@ -108,9 +108,63 @@ class _ResearchPickerState extends State<_ResearchPicker> {
     super.dispose();
   }
 
+  Widget _results() {
+    if (loading) return const SearchLoadingIndicator();
+    final list = searching ? results : chosen.values.toList();
+    if (list.isEmpty) {
+      return CustomScrollView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        slivers: [
+          SliverEmptyState(
+            footer: errorText == null
+                ? null
+                : TextButton(
+                    onPressed: () => search(last),
+                    child: Text(L10n.t('analysisRetry')),
+                  ),
+            child: EmptyStateWidget(
+              icon: searching
+                  ? Icons.search_off_outlined
+                  : Icons.search_outlined,
+              title:
+                  errorText ??
+                  L10n.t(searching ? 'searchNotFound' : 'searchInitHint'),
+            ),
+          ),
+        ],
+      );
+    }
+    return ListView.builder(
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+      itemCount: list.length,
+      itemBuilder: (_, index) {
+        final s = list[index];
+        void toggle() => setState(() {
+          if (chosen.remove(s.id) == null) chosen[s.id] = s;
+        });
+        return InkWell(
+          onTap: toggle,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: AppLayout.sectionGap),
+            child: _StockLine(
+              s,
+              widget.isHeld,
+              market: markets[s.id],
+              Checkbox(
+                activeColor: AppColors.primaryButton,
+                checkColor: AppColors.onAccent,
+                value: chosen.containsKey(s.id),
+                onChanged: (_) => toggle(),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final list = searching ? results : chosen.values.toList();
     return _frame(
       context,
       L10n.t('researchStocks'),
@@ -121,52 +175,8 @@ class _ResearchPickerState extends State<_ResearchPicker> {
           children: [
             _SearchInput(L10n.t('searchHint'), search, autofocus: true),
             _gap,
-            if (loading)
-              const LinearProgressIndicator()
-            else if (errorText != null)
-              Row(
-                children: [
-                  Expanded(child: Text(errorText!, style: _ExploreText.detail)),
-                  TextButton(
-                    onPressed: () => search(last),
-                    child: Text(L10n.t('analysisRetry')),
-                  ),
-                ],
-              )
-            else if (searching && results.isEmpty)
-              Text(L10n.t('searchNotFound'), style: _ExploreText.detail),
-            Expanded(
-              child: ListView.builder(
-                keyboardDismissBehavior:
-                    ScrollViewKeyboardDismissBehavior.onDrag,
-                itemCount: list.length,
-                itemBuilder: (_, index) {
-                  final s = list[index];
-                  void toggle() => setState(() {
-                    if (chosen.remove(s.id) == null) chosen[s.id] = s;
-                  });
-                  return InkWell(
-                    onTap: toggle,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: AppLayout.sectionGap,
-                      ),
-                      child: _StockLine(
-                        s,
-                        widget.isHeld,
-                        market: markets[s.id],
-                        Checkbox(
-                          activeColor: AppColors.primaryButton,
-                          checkColor: AppColors.onAccent,
-                          value: chosen.containsKey(s.id),
-                          onChanged: (_) => toggle(),
-                        ),
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
+            Expanded(child: _results()),
+            _gap,
             AppActionButton(
               text: '${L10n.t("btnSave")} · ${chosen.length}',
               onTap: () => Navigator.pop(context, chosen.values.toList()),

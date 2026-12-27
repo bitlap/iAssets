@@ -13,6 +13,9 @@ import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/explore/explore_page.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
+import 'package:http/http.dart' as http;
+import 'package:assets/widgets/common/empty_state_widget.dart';
+import 'package:assets/widgets/common/app_action_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 class _ReadyStore extends MemoryResearchStore {
@@ -220,6 +223,83 @@ void main() {
       throwsStateError,
     );
     expect(sent, isFalse);
+  });
+
+  testWidgets('linked stock search centers idle, loading and empty states', (
+    t,
+  ) async {
+    await t.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    await http.runWithClient(
+      () async {
+        final store = _ReadyStore();
+        await store.save([ResearchAgent(id: 'empty', name: 'Research')]);
+        await t.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.data(Brightness.light),
+            home: ExplorePage(store: store),
+          ),
+        );
+        await t.pumpAndSettle();
+        for (final target in [
+          find.byKey(const ValueKey('agent-settings')),
+          find.text(L10n.t('addStockBySearch')),
+        ]) {
+          await t.ensureVisible(target);
+          await t.pumpAndSettle();
+          await t.tap(target);
+          await t.pumpAndSettle();
+        }
+        final field = find.byType(TextField);
+        final save = find.byType(AppActionButton);
+        final prompt = find.descendant(
+          of: find.byType(EmptyStateWidget),
+          matching: find.byType(Row),
+        );
+        void centered(Finder f) {
+          final center = t.getCenter(f);
+          expect(center.dx, closeTo(t.getCenter(field).dx, 1));
+          expect(
+            center.dy,
+            closeTo((t.getBottomLeft(field).dy + t.getTopLeft(save).dy) / 2, 1),
+          );
+        }
+
+        expect(find.text(L10n.t('searchInitHint')), findsOneWidget);
+        centered(prompt);
+        await t.enterText(field, 'no-stock-match');
+        await t.pump();
+        expect(find.byType(LinearProgressIndicator), findsNothing);
+        final spinner = find.byType(CircularProgressIndicator);
+        centered(spinner);
+        final size = t.getSize(spinner);
+        await t.binding.setSurfaceSize(const Size(320, 568));
+        t.view.viewInsets = FakeViewPadding(
+          bottom: 280 * t.view.devicePixelRatio,
+        );
+        addTearDown(t.view.resetViewInsets);
+        await t.pump();
+        centered(spinner);
+        expect(t.getSize(spinner), size);
+        await t.pump(const Duration(milliseconds: 400));
+        await t.pumpAndSettle();
+        expect(find.text(L10n.t('searchNotFound')), findsOneWidget);
+        centered(prompt);
+        await t.enterText(field, 'retry');
+        await t.pump(const Duration(milliseconds: 400));
+        await t.pumpAndSettle();
+        expect(find.text(L10n.t('analysisRetry')), findsOneWidget);
+        await t.enterText(field, '');
+        await t.pumpAndSettle();
+        expect(find.text(L10n.t('searchInitHint')), findsOneWidget);
+      },
+      () => MockClient(
+        (req) async => http.Response(
+          '{}',
+          req.url.queryParameters['input'] == 'retry' ? 400 : 200,
+        ),
+      ),
+    );
   });
 
   testWidgets(

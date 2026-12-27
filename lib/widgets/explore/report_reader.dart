@@ -304,12 +304,9 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                             ),
                             _gap,
                             if (notes.isEmpty)
-                              Align(
-                                alignment: AlignmentDirectional.centerStart,
-                                child: Text(
-                                  L10n.t('exploreEmpty'),
-                                  style: _ExploreText.detail,
-                                ),
+                              EmptyStateWidget(
+                                icon: Icons.edit_note_rounded,
+                                title: L10n.t('exploreEmpty'),
                               )
                             else
                               _options([

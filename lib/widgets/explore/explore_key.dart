@@ -121,6 +121,29 @@ class _ModelListState extends State<_ModelList> {
     final models = widget.selection == null
         ? widget.models()
         : widget.models().where(widget.ready).toList();
+    final header = <Widget>[
+      _options([
+        appOptionTile(
+          key: const ValueKey('catalog'),
+          leading: Icon(Icons.search, color: AppColors.accent, size: 20),
+          title: Text(
+            L10n.t('addModelSearch'),
+            style: _ExploreText.title.copyWith(color: AppColors.accent),
+          ),
+          trailing: _disclosure,
+          onTap: search,
+        ),
+      ]),
+      _gap,
+      _sectionHeading(
+        Icons.hub_outlined,
+        '${L10n.t("configuredModels")} · ${models.length}',
+      ),
+      if (widget.selection != null && models.isNotEmpty) ...[
+        _gap,
+        _explanation('modelSharing'),
+      ],
+    ];
     return PopScope(
       canPop: !busy,
       child: _frame(
@@ -128,40 +151,20 @@ class _ModelListState extends State<_ModelList> {
         L10n.t('exploreModel'),
         AbsorbPointer(
           absorbing: busy,
-          child: ListView(
-            padding: _pagePadding,
-            children: [
-              _options([
-                appOptionTile(
-                  key: const ValueKey('catalog'),
-                  leading: Icon(
-                    Icons.search,
-                    color: AppColors.accent,
-                    size: 20,
-                  ),
-                  title: Text(
-                    L10n.t('addModelSearch'),
-                    style: _ExploreText.title.copyWith(color: AppColors.accent),
-                  ),
-                  trailing: _disclosure,
-                  onTap: search,
+          child: models.isEmpty
+              ? _emptyResults(
+                  icon: Icons.hub_outlined,
+                  title: L10n.t('profitNoData'),
+                  header: header,
+                )
+              : ListView(
+                  padding: _pagePadding,
+                  children: [
+                    ...header,
+                    _gap,
+                    _options([for (final m in models) row(m)]),
+                  ],
                 ),
-              ]),
-              _gap,
-              _sectionHeading(
-                Icons.hub_outlined,
-                '${L10n.t("configuredModels")} · ${models.length}',
-              ),
-              if (widget.selection != null && models.isNotEmpty) ...[
-                _gap,
-                _explanation('modelSharing'),
-              ],
-              if (models.isNotEmpty) ...[
-                _gap,
-                _options([for (final m in models) row(m)]),
-              ],
-            ],
-          ),
         ),
       ),
     );

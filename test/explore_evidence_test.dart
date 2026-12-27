@@ -52,6 +52,7 @@ class _Archive extends ResearchArchive {
     ),
   ];
   Completer<bool>? pending;
+  Completer<MemoryReview>? pendingSearch;
   @override
   Future<bool> current(String id, List<PublicEvidence> packet) =>
       pending?.future ?? Future.value(true);
@@ -63,21 +64,23 @@ class _Archive extends ResearchArchive {
     int limit = 40,
     ReportLinkFilter filterBy = ReportLinkFilter.all,
     DateTime? now,
-  }) async => MemoryReview(
-    entries: filterBy.matches(true) ? [row] : [],
-    bins: [1],
-    sources: {'example.org': 1},
-    sinceReport: null,
-    current: 1,
-    linked: 1,
-    previous: 0,
-    revisions: 0,
-    cursor: 1,
-    tracking: [],
-    packet: [row.event],
-    days: days,
-    boundary: DateTime(2026),
-  );
+  }) async => query.isNotEmpty && pendingSearch != null
+      ? pendingSearch!.future
+      : MemoryReview(
+          entries: filterBy.matches(true) ? [row] : [],
+          bins: [1],
+          sources: {'example.org': 1},
+          sinceReport: null,
+          current: 1,
+          linked: 1,
+          previous: 0,
+          revisions: 0,
+          cursor: 1,
+          tracking: [],
+          packet: [row.event],
+          days: days,
+          boundary: DateTime(2026),
+        );
 }
 
 class _ReadyStore extends MemoryResearchStore {
@@ -448,6 +451,26 @@ void main() {
         isTrue,
       );
       if (entry == 'research-memory') {
+        desk.archive.pendingSearch = Completer<MemoryReview>();
+        final field = find.byType(TextField);
+        await t.enterText(field, 'topic');
+        await t.pump(const Duration(milliseconds: 300));
+        final spinner = find.byType(CircularProgressIndicator);
+        final viewport = t.getRect(find.byType(CustomScrollView));
+        expect(t.getCenter(spinner).dx, closeTo(viewport.center.dx, 1));
+        expect(
+          t.getCenter(spinner).dy,
+          closeTo((t.getBottomLeft(all).dy + viewport.bottom) / 2, 2),
+        );
+        await t.enterText(field, '');
+        await t.pump(const Duration(milliseconds: 300));
+        await t.pumpAndSettle();
+        expect(spinner, findsNothing);
+        desk.archive.pendingSearch!.complete(
+          await desk.archive.review(agent, filterBy: ReportLinkFilter.unlinked),
+        );
+        await t.pumpAndSettle();
+        expect(find.text('Story title'), findsOneWidget);
         final clear = find.byTooltip(L10n.t('memoryClear'));
         expect(
           find.descendant(of: find.byType(AppBar), matching: clear),

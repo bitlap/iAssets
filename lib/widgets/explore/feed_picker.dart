@@ -32,10 +32,13 @@ class _FeedPickerState extends State<_FeedPicker> {
       future: catalog,
       builder: (context, snapshot) {
         if (snapshot.hasError) {
-          return Center(child: Text(L10n.t('exploreFailure')));
+          return EmptyStateWidget(
+            icon: Icons.error_outline,
+            title: L10n.t('exploreFailure'),
+          );
         }
         if (!snapshot.hasData) {
-          return const Center(child: CircularProgressIndicator());
+          return const SearchLoadingIndicator();
         }
         if (filter != (market, query)) {
           filter = (market, query);

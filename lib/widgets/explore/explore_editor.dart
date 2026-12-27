@@ -191,6 +191,7 @@ class _EditorState extends State<_Editor> {
       if (index == null) return const SizedBox.shrink();
       final matches = index.suggest(stocks, widget.library);
       matches.removeWhere((m) => discovered.contains(m.feed));
+      if (matches.isEmpty) return const SizedBox.shrink();
       final visible = matches.take(showAllSuggestions ? matches.length : 3);
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

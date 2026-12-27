@@ -1,5 +1,6 @@
 import '../common/scroll_edges.dart';
 import '../common/empty_state_widget.dart';
+import '../common/search_loading_indicator.dart';
 import '../common/app_borders.dart';
 import '../common/action_sheet.dart';
 import 'trade_entry_sheet.dart';
@@ -436,7 +437,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
               _buildTag(MarketUtil.searchAll, _selectedMarket == null),
               for (final market in MarketUtil.searchMarkets)
                 _buildTag(market, _selectedMarket == market),
-              if (_isLoading)
+              if (_isLoading && _results.isNotEmpty)
                 SizedBox(
                   width: 14,
                   height: 14,
@@ -530,12 +531,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
   /// 搜索结果列表
   Widget _buildResultsList() {
     if (_isLoading && _results.isEmpty) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(40),
-          child: CircularProgressIndicator(color: AppColors.accent),
-        ),
-      );
+      return const SearchLoadingIndicator();
     }
 
     if (!_hasSearched || _results.isEmpty) {

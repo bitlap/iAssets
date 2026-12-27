@@ -16,6 +16,7 @@ import '../../ai/feeds/protocols/feed_protocols.dart';
 import '../../ai/feeds/feed_source.dart';
 import '../../ai/core/research_failure.dart';
 import '../common/empty_state_widget.dart';
+import '../common/search_loading_indicator.dart';
 import '../common/sliver_empty_state.dart';
 import '../../ai/feeds/feed_rights.dart';
 import '../../ai/models/model_calls.dart';

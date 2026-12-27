@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -145,6 +146,31 @@ void main() {
       expect(tester.getRect(field), emptyRect);
       await tester.pumpWidget(const SizedBox());
     }
+  });
+
+  testWidgets('首次搜索只显示一个居中加载圆环', (tester) async {
+    final response = Completer<http.Response>();
+    await http.runWithClient(() async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: SearchStockDialog(onStockAdded: (_, _) {})),
+        ),
+      );
+      final field = find.byType(TextField);
+      await tester.enterText(field, 'waiting-no-match');
+      await tester.pump(
+        const Duration(milliseconds: AppConfig.searchDebounceMs + 1),
+      );
+      final spinner = find.byType(CircularProgressIndicator);
+      expect(spinner, findsOneWidget);
+      expect(
+        tester.getCenter(spinner).dx,
+        closeTo(tester.getCenter(find.byType(SearchStockDialog)).dx, 1),
+      );
+      response.complete(http.Response('{}', 200));
+      await tester.pumpAndSettle();
+      expect(spinner, findsNothing);
+    }, () => MockClient((_) => response.future));
   });
 
   testWidgets('英文搜索只查询可见行，滚动后补齐新显示的名称', (tester) async {
