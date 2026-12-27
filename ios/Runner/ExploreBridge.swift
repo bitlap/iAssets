@@ -35,7 +35,7 @@ final class ExploreBridge {
         catch { result(FlutterError(code: "explore", message: "Unavailable", details: nil)) }
       }
     }
-    BGTaskScheduler.shared.register(forTaskWithIdentifier: identifier, using: .main) { task in
+    BGTaskScheduler.shared.register(forTaskWithIdentifier: identifier, using: .main) { [self] task in
       Task { @MainActor in
         guard let refresh = task as? BGAppRefreshTask, self.pending == nil else {
           task.setTaskCompleted(success: false)
