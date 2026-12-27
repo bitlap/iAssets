@@ -94,7 +94,6 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
             Text(
               [
                 L10n.t(e.branch.label),
-                AppDateTime.timestamp(e.publishedAt),
                 if (reportCount != null) _relatedReports(reportCount),
                 if (changed) L10n.t('exploreRevised'),
               ].join(' · '),
@@ -113,6 +112,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                     },
               style: TextStyles.accentLink,
             ),
+            _publishedAt(e),
           ],
         ),
       ),

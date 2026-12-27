@@ -760,16 +760,6 @@ class _NewsState extends State<_News>
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
-                if (stamp != null)
-                  Text(
-                    L10n.t('homeSubtitleRefresh').replaceAll(
-                      '{time}',
-                      AppDateTime.timestamp(
-                        DateTime.fromMillisecondsSinceEpoch(stamp),
-                      ),
-                    ),
-                    style: TextStyles.body13Grey,
-                  ),
                 if (issue != null)
                   Padding(
                     padding: const EdgeInsets.only(top: AppLayout.listItemGap),
@@ -779,6 +769,16 @@ class _NewsState extends State<_News>
                         color: AppColors.warningText,
                       ),
                     ),
+                  ),
+                if (stamp != null)
+                  Text(
+                    L10n.t('homeSubtitleRefresh').replaceAll(
+                      '{time}',
+                      AppDateTime.timestamp(
+                        DateTime.fromMillisecondsSinceEpoch(stamp),
+                      ),
+                    ),
+                    style: TextStyles.body13Grey,
                   ),
               ],
             ),

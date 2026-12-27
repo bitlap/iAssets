@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "135d893a5dd61df05af2657abc034c2e74ae4e672bd72d726d7ed09f74d523a2",
+    "uiSha256": "42e231fb26b64d283ee10de8fee218fa4e79512646ceb15b6d86a6a8f98a7928",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "仅调整长期研究记忆统计卡片，手机和平板三语八个展示场景均未显示该卡片。"
+    "reason": "仅调整 AI 探索资讯更新时间和文章发布时间的排版，手机和平板三语八个展示场景均不含这些条目。"
   }
 }

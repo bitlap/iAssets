@@ -296,16 +296,23 @@ class _MemoryPageState extends State<_MemoryPage>
                   overflow: TextOverflow.ellipsis,
                 ),
                 subtitle: _tileDetail(
-                  Text(
-                    [
-                      if (selected != null && row.sequence > selected.cursor)
-                        '●',
-                      AppDateTime.date(row.event.publishedAt),
-                      row.event.source.host,
-                      _relatedReports(counts[row.event.id] ?? 0),
-                      if (row.corrected) L10n.t('exploreRevised'),
-                    ].join(' · '),
-                    style: TextStyles.body13Grey,
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: AppLayout.listItemGap,
+                    children: [
+                      Text(
+                        [
+                          if (selected != null &&
+                              row.sequence > selected.cursor)
+                            '●',
+                          row.event.source.host,
+                          _relatedReports(counts[row.event.id] ?? 0),
+                          if (row.corrected) L10n.t('exploreRevised'),
+                        ].join(' · '),
+                        style: TextStyles.body13Grey,
+                      ),
+                      _publishedAt(row.event),
+                    ],
                   ),
                 ),
                 trailing: const Icon(Icons.chevron_right, size: 18),

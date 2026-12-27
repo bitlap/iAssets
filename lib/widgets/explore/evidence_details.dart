@@ -1,5 +1,10 @@
 part of 'explore_page.dart';
 
+Widget _publishedAt(PublicEvidence event) => Text(
+  AppDateTime.timestamp(event.publishedAt),
+  style: TextStyles.body13Grey,
+);
+
 String _relatedReports(int count) =>
     '${L10n.t("relatedReports")} · ${_count(count)}';
 
@@ -70,7 +75,6 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
           Text(
             [
               if (versions.length > 1) 'v${revisions[row.event]}',
-              AppDateTime.timestamp(row.event.publishedAt),
               L10n.t(row.event.branch.label),
             ].join(' · '),
             style: TextStyles.body13Grey,
@@ -95,6 +99,7 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
               preview ? L10n.t("demoResearch") : row.event.source.host,
             ),
           ),
+          _publishedAt(row.event),
         ],
       );
     }

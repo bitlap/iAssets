@@ -6,6 +6,7 @@ import 'package:assets/ai/research/research_desk.dart';
 import 'package:assets/ai/storage/research_database.dart';
 import 'package:assets/ai/storage/research_store.dart';
 import 'package:assets/l10n/l10n.dart';
+import 'package:assets/utils/date_time_util.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/empty_state_widget.dart';
 import 'package:assets/widgets/explore/explore_page.dart';
@@ -382,8 +383,23 @@ void main() {
       expect(find.text('已关联 1'), findsOneWidget);
       if (entry == 'open-news') await tap(find.byType(ExpansionTile).first);
       expect(find.byTooltip(L10n.t('reportHistory')), findsNothing);
-      expect(find.textContaining('关联报告 · 1'), findsOneWidget);
+      final published = find.text(
+        AppDateTime.timestamp(desk.archive.row.event.publishedAt),
+      );
+      final related = find.textContaining('关联报告 · 1');
+      expect(related, findsOneWidget);
+      expect(t.getTopLeft(published).dy, greaterThan(t.getTopLeft(related).dy));
+      if (entry == 'open-news') {
+        expect(
+          t.getTopLeft(published).dy,
+          greaterThan(t.getTopLeft(find.text('example.org')).dy),
+        );
+      }
       await tap(find.text('Story title'));
+      expect(
+        t.getTopLeft(published).dy,
+        greaterThan(t.getTopLeft(find.text('example.org').first).dy),
+      );
       expect(find.textContaining(L10n.t('relatedReports')), findsOneWidget);
       expect(find.text('example.org'), findsWidgets);
       expect(tabSize('report-type-combined'), statusSize);
