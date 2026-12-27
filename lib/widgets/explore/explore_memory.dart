@@ -104,11 +104,21 @@ class _MemoryPageState extends State<_MemoryPage>
       : L10n.t('incomeReviewDays').replaceAll('{days}', _count(days));
   Widget _header(MemoryReview v) {
     final peak = v.bins.fold(1, (int a, int b) => a > b ? a : b);
-    final labels = {
-      L10n.t('memoryCurrent'): v.current,
-      if (v.days > 0) L10n.t('memoryPrevious'): v.previous,
-      L10n.t('memoryCorrections'): v.revisions,
-    };
+    Widget metric(String label, int value, TextAlign alignment) => Expanded(
+      child: Column(
+        spacing: AppLayout.listItemGap,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text('$value', textAlign: alignment, style: TextStyles.headline),
+          Text(
+            L10n.t(label),
+            textAlign: alignment,
+            style: TextStyles.body13Grey,
+          ),
+        ],
+      ),
+    );
+
     return DetailPanel(
       children: [
         _sectionHeading(
@@ -119,17 +129,10 @@ class _MemoryPageState extends State<_MemoryPage>
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            for (final p in labels.entries)
-              Expanded(
-                child: Column(
-                  spacing: AppLayout.listItemGap,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('${p.value}', style: TextStyles.headline),
-                    Text(p.key, style: TextStyles.body13Grey),
-                  ],
-                ),
-              ),
+            metric('memoryCurrent', v.current, TextAlign.start),
+            if (v.days > 0)
+              metric('memoryPrevious', v.previous, TextAlign.center),
+            metric('memoryCorrections', v.revisions, TextAlign.end),
           ],
         ),
         if (v.days > 0) ...[

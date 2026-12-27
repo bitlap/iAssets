@@ -342,6 +342,31 @@ void main() {
             .selected,
         isTrue,
       );
+      if (entry == 'research-memory') {
+        void checkMetric(String key, TextAlign alignment) {
+          final column = find
+              .ancestor(
+                of: find.text(L10n.t(key)),
+                matching: find.byType(Column),
+              )
+              .first;
+          final fields = t.widget<Column>(column);
+          expect(fields.crossAxisAlignment, CrossAxisAlignment.stretch);
+          expect(fields.children.whereType<Text>().map((t) => t.textAlign), [
+            alignment,
+            alignment,
+          ]);
+        }
+
+        checkMetric('memoryCurrent', TextAlign.start);
+        checkMetric('memoryCorrections', TextAlign.end);
+        expect(find.text(L10n.t('memoryPrevious')), findsNothing);
+        await tap(find.byKey(const ValueKey('memory-range-7')));
+        checkMetric('memoryCurrent', TextAlign.start);
+        checkMetric('memoryPrevious', TextAlign.center);
+        checkMetric('memoryCorrections', TextAlign.end);
+        await tap(all);
+      }
       final rangeSize = tabSize('$rangePrefix-0');
       expect(rangeSize.height, 44);
       expect(tabSize('$rangePrefix-7'), rangeSize);
