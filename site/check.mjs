@@ -94,14 +94,16 @@ async function checkPreviewPreferences() {
     if (!blocked) {
       await page.locator('[data-platform=android]').click();
       await page.locator('nav a[lang="zh-Hant"]').click();
-      await page.waitForFunction(() => document.querySelector('[data-platform=android]').getAttribute('aria-selected') === 'true');
+      await page.waitForURL(origin + 'zh-hant/', {waitUntil:'domcontentloaded'});
+      await page.locator('[data-platform=android][aria-selected="true"]').waitFor();
       assert.equal(await page.locator('[data-platform=android]').getAttribute('aria-selected'), 'true');
       assert.ok((await page.locator('.art img').first().getAttribute('src')).includes('android-zh-hant-light-overview.png'));
       await selectPreview(page, 'ios');
       await page.locator('[data-device=ios]').press('ArrowRight');
       assert.equal(await page.locator('[data-device=ipad]').getAttribute('aria-selected'), 'true');
       await page.locator('nav a[lang="en"]').click();
-      await page.waitForFunction(() => document.querySelector('[data-device=ipad]').getAttribute('aria-selected') === 'true');
+      await page.waitForURL(origin + '?lang=en', {waitUntil:'domcontentloaded'});
+      await page.locator('[data-device=ipad][aria-selected="true"]').waitFor();
       assert.equal(await page.locator('[data-device=ipad]').getAttribute('aria-selected'), 'true');
       assert.ok((await page.locator('.art img').last().getAttribute('src')).includes('ipad-en-light-stocks.webp'));
       await selectPreview(page, 'androidtablet');
