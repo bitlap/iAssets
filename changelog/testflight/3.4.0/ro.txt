@@ -1,5 +1,5 @@
-• Actualizează de la versiunea 139 fără a șterge aplicația și verifică modelul fiecărui agent. Cercetările din 133 sau mai vechi nu se transferă.
-• Atingeți + pentru a crea un agent de la zero, dintr-un șablon sau prin copiere. Verificați dacă setările sunt copiate fără rapoarte și notițe.
+• Actualizează de la versiunea 140 fără a șterge aplicația și verifică modelul fiecărui agent. Cercetările din 133 sau mai vechi nu se transferă.
+• Schimbă limba și copiază un agent de companie. Verifică denumirile acțiunilor și instrucțiunile implicite în noua limbă. Modificările tale trebuie păstrate.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

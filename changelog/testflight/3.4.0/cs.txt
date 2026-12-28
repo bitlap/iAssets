@@ -1,5 +1,5 @@
-• Aktualizujte ze sestavení 139 bez smazání aplikace a ověřte modely agentů. Výzkum ze sestavení 133 a starších se nepřenese.
-• Klepněte na + a vytvořte agenta od začátku, ze šablony nebo zkopírováním. Ověřte, že se zkopírují nastavení, ale ne zprávy a poznámky.
+• Aktualizujte ze sestavení 140 bez smazání aplikace a ověřte modely agentů. Výzkum ze sestavení 133 a starších se nepřenese.
+• Změňte jazyk a zkopírujte agenta pro firmu. Zkontrolujte názvy akcií a výchozí pokyny v novém jazyce. Vlastní úpravy mají zůstat zachovány.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

@@ -175,7 +175,10 @@ List<ResearchAgent> localizedAgents(List<ResearchAgent> agents) => [
   for (final agent in agents) _localized(agent, L10n.t),
 ];
 
-bool _matchesLanguage(ResearchAgent agent) {
+bool _canCopy(ResearchAgent agent) {
+  // Company templates keep their focus across languages. _localized translates
+  // the default description and leaves user edits intact.
+  if (agent.prompts.focus.isNotEmpty) return true;
   final preset = AgentPreset.byId(agent.prompts.template);
   if (preset != null &&
       _defaultText(preset.nameKey, agent.name) &&
@@ -203,7 +206,7 @@ List<ResearchAgent> researchTemplates(
 ) {
   final saved = [
     for (final agent in agents)
-      if (_matchesLanguage(agent)) _localized(agent, translate),
+      if (_canCopy(agent)) _localized(agent, translate),
   ];
   return [
     for (final a in saved)

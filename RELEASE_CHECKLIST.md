@@ -50,7 +50,7 @@ flutter build ios --simulator --debug --no-codesign --no-pub
 
 ## 3. 文档与 changelog
 
-- [ ] App Store 正式送审、上架核对时执行 `bash scripts/check_release_tools.sh --official`。官网部署前执行 `bash site/check.sh`。两处都要[复核 Android 截图](site/README.md#android-截图复核)，对照当前界面检查 iPhone、iPad、Android 手机和平板的简中、繁中、英文各 8 个场景。共享界面有变化时同步检查两端，更新过期图片，核对 README 手机图、平板链接和官网切换结果。Android 保留内测标识，仅 Apple 图上传 App Store。
+- [ ] App Store 正式送审、上架核对时执行 `bash scripts/check_release_tools.sh --official`。官网部署前执行 `bash site/check.sh`。两处都要[复核 Android 截图](site/README.md#android-截图复核)，对照当前界面检查 iPhone、iPad、Android 手机和平板的简中、繁中、英文各 6 个场景。共享界面有变化时同步检查两端，更新过期图片，核对 README 手机图、平板链接和官网切换结果。Android 保留内测标识，仅 Apple 图上传 App Store。
 - [ ] 每次发布对照在售版和目标变更检查[官网](https://bitlap.org/iAssets/)三语功能、免费与 Pro 范围、截图及下载入口。仍准确时记录理由，未上线功能标明范围。按需更新，按[网站维护说明](site/README.md)检查和部署，核对仓库主页与商店营销网址。涉及官网的变更合入 `master` 后，核对自动部署或内容相同跳过的结果及线上回读。
 - [ ] 对照实际功能及限制核对 README、文档、支持、隐私和 EULA 链接。界面变化影响现有图片时按[商店优化说明](docs/app-store-optimization.md)更新对应语言和设备截图、清单及 README 引用。
 - [ ] 重要功能同步更新 `changelog/app_store/` 全语言产品描述及关键词。按[多语言规则](docs/localization.md)核对注册表、平台映射、译文、回退和缺失原因。区分本地校验、人工审校及后台回读。单改文案可用 `python3 scripts/check_release_notes.py`，已跑完整工具检查时免重复。

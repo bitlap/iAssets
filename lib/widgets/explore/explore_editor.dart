@@ -27,7 +27,8 @@ class _Editor extends StatefulWidget {
     required this.save,
     required this.names,
     required this.library,
-    this.isHeld,
+    this.holdingName,
+    required this.companies,
     this.note,
     this.report,
   });
@@ -45,7 +46,8 @@ class _Editor extends StatefulWidget {
   final ResearchReport? report;
   final Set<String> names;
   final FeedLibrary library;
-  final bool Function(ResearchStock)? isHeld;
+  final String? Function(ResearchStock)? holdingName;
+  final Map<String, CompanyAgent> companies;
   final Future<void> Function(ResearchAgent?, FeedLibrary?) save;
   @override
   State<_Editor> createState() => _EditorState();
@@ -946,7 +948,8 @@ class _EditorState extends State<_Editor> {
             for (final stock in stocks)
               _StockLine(
                 stock,
-                widget.isHeld,
+                widget.holdingName,
+                widget.companies,
                 IconButton(
                   tooltip: L10n.t('btnDelete'),
                   onPressed: () =>
@@ -962,7 +965,11 @@ class _EditorState extends State<_Editor> {
                 final result = await Navigator.push<List<ResearchStock>>(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => _ResearchPicker(stocks, widget.isHeld),
+                    builder: (_) => _ResearchPicker(
+                      stocks,
+                      widget.holdingName,
+                      widget.companies,
+                    ),
                   ),
                 );
                 if (mounted && result != null) {
@@ -1208,6 +1215,22 @@ class _PromptFieldsState extends State<_PromptFields> {
     for (final kind in PromptKind.values)
       kind: TextEditingController(text: widget.prompts[kind]),
   };
+
+  String _language = L10n.currentLang;
+
+  @override
+  void didUpdateWidget(_PromptFields oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (_language == L10n.currentLang) return;
+    _language = L10n.currentLang;
+    for (final kind in PromptKind.values) {
+      if (widget.prompts.overrides.containsKey(kind)) continue;
+      final controller = fields[kind]!;
+      final text = widget.prompts.preset(kind);
+      if (controller.text != text) controller.text = text;
+    }
+  }
+
   @override
   void dispose() {
     for (final controller in fields.values) {

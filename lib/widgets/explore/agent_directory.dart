@@ -21,7 +21,7 @@ class _AgentEntry {
   final String group;
   final String? alias;
 
-  String get title => agent?.name ?? company!.stock.name;
+  String get title => agent?.name ?? company!.displayName;
   String get detail {
     if (company case final c?) return '${c.stock.code} · ${c.focus}';
     if (agent case final a?) {
@@ -31,9 +31,10 @@ class _AgentEntry {
           a.prompts.focus.isNotEmpty &&
           description.startsWith('${a.prompts.focus}\n')) {
         final stock = stocks.single;
-        final prefix = '${stock.name} (${stock.code}) · ';
-        if (a.prompts.focus.startsWith(prefix)) {
-          return '${stock.code} · ${a.prompts.focus.substring(prefix.length)}';
+        final marker = ' (${stock.code}) · ';
+        final split = a.prompts.focus.indexOf(marker);
+        if (split >= 0) {
+          return '${stock.code} · ${a.prompts.focus.substring(split + marker.length)}';
         }
       }
       return [
@@ -50,6 +51,7 @@ class _AgentEntry {
         title,
         detail,
         L10n.t(group),
+        if (company case final c?) c.stock.name,
         company?.alias ?? alias ?? '',
         if (agent case final a?) a.plan.description,
         if (agent case final a?)
@@ -99,7 +101,11 @@ class _AgentDirectoryState extends State<_AgentDirectory> {
           AgentPreset.byId(a.prompts.template)?.category ??
           company?.sector.label ??
           'marketCustom';
-      return _AgentEntry(agent: a, group: group, alias: company?.alias);
+      return _AgentEntry(
+        agent: index.localizeAgent(a),
+        group: group,
+        alias: company?.alias,
+      );
     }
 
     if (!widget.presets) {

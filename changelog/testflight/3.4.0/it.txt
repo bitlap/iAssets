@@ -1,5 +1,5 @@
-• Aggiorna dalla build 139 senza eliminare l’app e verifica il modello di ciascun agente. Le ricerche della build 133 o precedenti non vengono importate.
-• Tocca + per creare un agente da zero, usare un modello o copiare un agente. Verifica che siano copiate le impostazioni senza i report e le note.
+• Aggiorna dalla build 140 senza eliminare l’app e verifica il modello di ciascun agente. Le ricerche della build 133 o precedenti non vengono importate.
+• Cambia lingua e copia un agente aziendale. Controlla i nomi delle azioni e le istruzioni predefinite nella nuova lingua. Le tue modifiche devono essere mantenute.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

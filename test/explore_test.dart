@@ -201,6 +201,13 @@ void main() {
     await store.save([edited, entries.last], library: library);
     L10n.applyLanguage('en');
     final restored = await store.load();
+    final copies = researchTemplates(restored, L10n.t);
+    expect(copies.map((a) => a.name), ['我的研究', 'b']);
+    expect(copies.first.plan.description, '只关注服务业务');
+    expect(
+      copies.last.plan.description,
+      contains(L10n.t('researchCompanyDesc')),
+    );
     expect(restored.first.name, '我的研究');
     expect(restored.first.plan.description, '只关注服务业务');
     expect(
@@ -307,6 +314,84 @@ void main() {
   });
 
   testWidgets(
+    'Chinese company agents can be copied after switching to English',
+    (t) async {
+      L10n.applyLanguage('zh');
+      addTearDown(() => L10n.applyLanguage('zh'));
+      final index = await CompanySources.load();
+      final saved = [
+        for (final c in await CompanyAgent.load())
+          if (['AAPL', 'NVDA'].contains(c.stock.code))
+            ResearchAgent.fromJson({
+              ...c.build(index, {}).toJson(),
+              'id': 'my-${c.stock.code}',
+            }),
+      ];
+      final store = MemoryResearchStore();
+      await store.save(
+        saved,
+        library: CompanySources.extend(
+          {},
+          saved.expand((a) => a.plan.sources).toList(),
+        ),
+      );
+      await t.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          home: ExplorePage(store: store),
+        ),
+      );
+      await t.pumpAndSettle();
+      L10n.applyLanguage('en');
+      await t.pumpAndSettle();
+      Finder key(String id) => find.byKey(ValueKey(id));
+      for (final id in ['new-researcher', 'agent-copy']) {
+        await t.tap(key(id));
+        await t.pumpAndSettle();
+      }
+      expect(key('agent-entry-saved.my-AAPL'), findsOneWidget);
+      await t.enterText(key('agent-search'), 'NVDA');
+      await t.pumpAndSettle();
+      await t.tap(key('agent-entry-saved.my-NVDA'));
+      await t.pumpAndSettle();
+      expect(find.text('Nvidia 2'), findsOneWidget);
+      expect(find.text('Nvidia'), findsOneWidget);
+      expect(find.textContaining('Nvidia (NVDA)'), findsWidgets);
+      expect(find.textContaining(L10n.t('researchCompanyDesc')), findsWidgets);
+      L10n.applyLanguage('zh');
+      await t.pumpAndSettle();
+      expect(find.text('英伟达'), findsOneWidget);
+      expect(find.text('英伟达 2'), findsOneWidget);
+      expect(find.textContaining('英伟达 (NVDA)'), findsWidgets);
+      L10n.applyLanguage('en');
+      await t.pumpAndSettle();
+      final save = find.text(L10n.t('btnSave'));
+      await t.scrollUntilVisible(
+        save,
+        280,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await t.pumpAndSettle();
+      await t.tap(save);
+      await t.pumpAndSettle();
+      L10n.applyLanguage('zh');
+      await t.pumpAndSettle();
+      expect(find.text('英伟达 2'), findsWidgets);
+      final copies = researchTemplates(await store.load(), L10n.t);
+      expect(copies, hasLength(3));
+      final original = copies.singleWhere((a) => a.id == 'saved.my-NVDA');
+      final duplicate = copies.singleWhere((a) => a.name == 'Nvidia 2');
+      expect(duplicate.id, isNot(original.id));
+      expect(duplicate.plan.sources, original.plan.sources);
+      expect(duplicate.plan.description, original.plan.description);
+      expect(
+        duplicate.plan.description,
+        contains(L10n.t('researchCompanyDesc')),
+      );
+    },
+  );
+
+  testWidgets(
     'company directory is opt in, searchable and independent after removal',
     (t) async {
       L10n.applyLanguage('zh');
@@ -345,7 +430,7 @@ void main() {
         await tap(key('agent-entry-NVDA'));
         expect(find.text(L10n.t('researchTemplate')), findsNothing);
         expect(
-          find.descendant(of: key('智能体名称'), matching: find.text('Nvidia')),
+          find.descendant(of: key('智能体名称'), matching: find.text('英伟达')),
           findsOneWidget,
         );
         expect(find.text('NVDA'), findsWidgets);
@@ -623,6 +708,8 @@ void main() {
       final portfolio = DemoPortfolio(DateTime(2026, 1, 1));
       final stock = (await portfolio.loadStockSnapshot()).stocks.first.copyWith(
         shares: 5,
+        companyName: '持仓原名',
+        englishName: 'Verified holding name',
       );
       await tester.pumpWidget(
         MaterialApp(
@@ -652,12 +739,25 @@ void main() {
       await tester.pump();
       await tester.pumpAndSettle();
       expect(find.byType(ExplorePage), findsOneWidget);
-      final held = tester.widget<ExplorePage>(find.byType(ExplorePage)).isHeld!;
+      final held = tester
+          .widget<ExplorePage>(find.byType(ExplorePage))
+          .holdingName!;
       expect(
-        held(ResearchStock(stock.secid, stock.symbol, stock.companyName)),
-        isTrue,
+        held(ResearchStock(stock.secid, stock.symbol, 'different')),
+        stock.companyName,
       );
-      expect(held(const ResearchStock('unknown', 'ZZZ', 'Unknown')), isFalse);
+      L10n.applyLanguage('en');
+      expect(
+        held(ResearchStock(stock.secid, stock.symbol, 'different')),
+        'Verified holding name',
+      );
+      L10n.applyLanguage('zh');
+      expect(
+        held(ResearchStock(stock.secid, stock.symbol, 'different')),
+        '持仓原名',
+      );
+      await tester.pumpAndSettle();
+      expect(held(const ResearchStock('unknown', 'ZZZ', 'Unknown')), isNull);
       await tester.tap(find.byIcon(Icons.arrow_back_ios_new));
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('stock-explore')), findsOneWidget);
@@ -1297,7 +1397,24 @@ void main() {
     expect(trendText(), L10n.t('defaultTrend'));
     await tester.enterText(trend, '按事件时间比较');
     await tester.pumpAndSettle();
+    L10n.applyLanguage('en');
+    await tester.pumpAndSettle();
+    expect(trendText(), '按事件时间比较');
+    for (final kind in [
+      PromptKind.role,
+      PromptKind.source,
+      PromptKind.combined,
+    ]) {
+      final field = find.byKey(ValueKey('prompt-${kind.name}'));
+      expect(
+        tester.widget<TextField>(field).controller!.text,
+        researchPresets(L10n.t).first.prompts[kind],
+      );
+    }
     await tap(find.byKey(const ValueKey('reset-trend')));
+    expect(trendText(), L10n.t('defaultTrend'));
+    L10n.applyLanguage('zh');
+    await tester.pumpAndSettle();
     expect(trendText(), L10n.t('defaultTrend'));
     await tap(promptGroup);
     await tester.enterText(find.byKey(const ValueKey('智能体名称')), '美国宏观跟踪');

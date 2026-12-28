@@ -1,5 +1,5 @@
-• Werk bij vanaf build 139 zonder de app te verwijderen en controleer het model van elke agent. Onderzoek uit build 133 of ouder wordt niet overgenomen.
-• Tik op + om zelf een agent te maken, een sjabloon te gebruiken of een agent te kopiëren. Controleer of de instellingen zonder rapporten en notities worden gekopieerd.
+• Werk bij vanaf build 140 zonder de app te verwijderen en controleer het model van elke agent. Onderzoek uit build 133 of ouder wordt niet overgenomen.
+• Wijzig de taal en kopieer een bedrijfsagent. Controleer de aandelennamen en standaardinstructies in de nieuwe taal. Je eigen wijzigingen moeten behouden blijven.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

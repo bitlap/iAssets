@@ -1,46 +1,126 @@
 part of 'explore_page.dart';
 
 class _StockLine extends StatelessWidget {
-  const _StockLine(this.stock, this.isHeld, this.action, {this.market});
+  const _StockLine(
+    this.stock,
+    this.holdingName,
+    this.companies,
+    this.action, {
+    this.market,
+  });
   final String? market;
   final ResearchStock stock;
-  final bool Function(ResearchStock)? isHeld;
+  final String? Function(ResearchStock)? holdingName;
+  final Map<String, CompanyAgent> companies;
   final Widget action;
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Expanded(
-        child: Column(
-          spacing: AppLayout.listItemGap,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Wrap(
-              spacing: AppLayout.sectionGap,
-              children: [
-                Text(stock.code, style: _ExploreText.title),
-                if (market != null) Text(market!, style: _ExploreText.detail),
-                if (isHeld?.call(stock) == true)
-                  SensitiveText(
-                    L10n.t('heldScope'),
-                    style: TextStyles.body13Bold.copyWith(
-                      color: AppColors.accent,
+  Widget build(BuildContext context) {
+    final held = holdingName?.call(stock);
+    final company = companies[CompanySources.listing(stock)];
+    final name =
+        held ??
+        company?.displayName ??
+        localizedStockName(stock.name, stock.alias);
+    return Row(
+      children: [
+        Expanded(
+          child: Column(
+            spacing: AppLayout.listItemGap,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Wrap(
+                spacing: AppLayout.sectionGap,
+                children: [
+                  Text(stock.code, style: _ExploreText.title),
+                  if (market != null)
+                    Text(
+                      MarketUtil.marketLabel(market!),
+                      style: _ExploreText.detail,
                     ),
-                  ),
-              ],
-            ),
-            Text(stock.name, style: _ExploreText.detail),
-          ],
+                  if (held != null)
+                    SensitiveText(
+                      L10n.t('heldScope'),
+                      style: TextStyles.body13Bold.copyWith(
+                        color: AppColors.accent,
+                      ),
+                    ),
+                ],
+              ),
+              if (held == null &&
+                  company == null &&
+                  usesEnglishStockNames &&
+                  stock.alias.isEmpty)
+                _EnglishStockName(
+                  stock,
+                  market,
+                  key: ValueKey((stock.id, stock.name, market)),
+                )
+              else
+                Text(name, style: _ExploreText.detail),
+            ],
+          ),
         ),
+        action,
+      ],
+    );
+  }
+}
+
+// Only rows built by the list request missing names. Use the stock page's
+// exchange checks, request coalescing, cache and rate limits.
+class _EnglishStockName extends StatefulWidget {
+  const _EnglishStockName(this.stock, this.market, {required super.key});
+  final ResearchStock stock;
+  final String? market;
+
+  @override
+  State<_EnglishStockName> createState() => _EnglishStockNameState();
+}
+
+class _EnglishStockNameState extends State<_EnglishStockName> {
+  late final result = StockNameService.instance.resolve(
+    StockSearchResult(
+      secid: widget.stock.id,
+      code: widget.stock.code,
+      name: widget.stock.name,
+      market: widget.market ?? _market(widget.stock),
+    ),
+  );
+
+  String _market(ResearchStock stock) {
+    final region = CompanySources.listing(stock)?.split(':').first;
+    return switch (region) {
+      'US' => MarketUtil.marketFromProvider(
+        MarketUtil.searchMarketUS,
+        secid: stock.id,
       ),
-      action,
-    ],
+      'CN' => MarketUtil.marketFromProvider(
+        MarketUtil.searchMarketCN,
+        secid: stock.id,
+      ),
+      'HK' => MarketUtil.exchangeHK,
+      'JP' => MarketUtil.exchangeJPX,
+      'KR' => MarketUtil.exchangeKRX,
+      'UK' => MarketUtil.exchangeLSE,
+      _ => '',
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<StockSearchResult>(
+    future: result,
+    builder: (_, snapshot) => Text(
+      snapshot.data?.name ?? widget.stock.name,
+      style: _ExploreText.detail,
+    ),
   );
 }
 
 class _ResearchPicker extends StatefulWidget {
-  const _ResearchPicker(this.initial, this.isHeld);
+  const _ResearchPicker(this.initial, this.holdingName, this.companies);
   final List<ResearchStock> initial;
-  final bool Function(ResearchStock)? isHeld;
+  final String? Function(ResearchStock)? holdingName;
+  final Map<String, CompanyAgent> companies;
   @override
   State<_ResearchPicker> createState() => _ResearchPickerState();
 }
@@ -54,6 +134,14 @@ class _ResearchPickerState extends State<_ResearchPicker> {
   bool loading = false, searching = false;
   String? errorText;
   String last = '';
+
+  @override
+  void initState() {
+    super.initState();
+    L10n.notifier.addListener(_languageChanged);
+  }
+
+  void _languageChanged() => setState(() {});
 
   void search(String value) {
     delay?.cancel();
@@ -75,15 +163,15 @@ class _ResearchPickerState extends State<_ResearchPicker> {
         setState(() {
           loading = false;
           for (final h in hits) {
-            markets[h.secid] = MarketUtil.marketLabel(h.market);
+            markets[h.secid] = h.market;
           }
           results = [
             for (final h in hits)
               ResearchStock(
                 h.secid,
                 h.code,
-                h.name,
-                h.name == h.originalName ? h.englishName ?? '' : h.originalName,
+                h.originalName,
+                h.englishName ?? '',
               ),
           ];
         });
@@ -104,6 +192,7 @@ class _ResearchPickerState extends State<_ResearchPicker> {
 
   @override
   void dispose() {
+    L10n.notifier.removeListener(_languageChanged);
     delay?.cancel();
     super.dispose();
   }
@@ -148,7 +237,8 @@ class _ResearchPickerState extends State<_ResearchPicker> {
             padding: const EdgeInsets.symmetric(vertical: AppLayout.sectionGap),
             child: _StockLine(
               s,
-              widget.isHeld,
+              widget.holdingName,
+              widget.companies,
               market: markets[s.id],
               Checkbox(
                 activeColor: AppColors.primaryButton,

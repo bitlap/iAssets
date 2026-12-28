@@ -1,5 +1,5 @@
-• Aktualisiere von Build 139, ohne die App zu löschen, und prüfe die Modelle der Agenten. Analysen aus Build 133 oder älter werden nicht übernommen.
-• Tippe auf + und erstelle einen Agenten selbst, aus einer Vorlage oder als Kopie. Prüfe, ob die Einstellungen ohne Berichte und Notizen übernommen werden.
+• Aktualisiere von Build 140, ohne die App zu löschen, und prüfe die Modelle der Agenten. Analysen aus Build 133 oder älter werden nicht übernommen.
+• Wechsle die Sprache und kopiere einen Unternehmensagenten. Prüfe Aktiennamen und Standardanweisungen in der neuen Sprache. Eigene Änderungen sollen erhalten bleiben.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

@@ -1,5 +1,5 @@
-• Uygulamayı silmeden 139 numaralı derlemeden güncelleyin ve her ajanın modelini kontrol edin. 133 ve önceki derlemelerdeki araştırmalar aktarılmaz.
-• + düğmesine dokunup sıfırdan, şablondan veya kopyalayarak bir ajan oluşturun. Ayarların kopyalandığını, rapor ve notların kopyalanmadığını kontrol edin.
+• Uygulamayı silmeden 140 numaralı derlemeden güncelleyin ve her ajanın modelini kontrol edin. 133 ve önceki derlemelerdeki araştırmalar aktarılmaz.
+• Dili değiştirip bir şirket temsilcisini kopyalayın. Hisse adlarını ve varsayılan talimatları yeni dilde kontrol edin. Yaptığınız değişiklikler korunmalıdır.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler hesap verilerini içeren biçim 4 yedeklerini içe aktaramaz. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

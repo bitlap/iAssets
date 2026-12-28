@@ -37,6 +37,9 @@ import '../../ai/core/research_runtime.dart';
 import '../../ai/storage/research_store.dart';
 import '../../l10n/l10n.dart';
 import '../../services/stock_search_service.dart';
+import '../../services/stock_name_service.dart';
+import '../../models/stock_search_models.dart';
+import '../../utils/stock_name.dart';
 import '../../utils/center_toast.dart';
 import '../../utils/market_util.dart';
 import '../../utils/date_time_util.dart';
@@ -209,17 +212,21 @@ Future<bool> showResearchPreview(BuildContext context) async {
 }
 
 class ExplorePage extends StatefulWidget {
-  const ExplorePage({super.key, required this.store, this.desk, this.isHeld})
-    : canStart = false;
+  const ExplorePage({
+    super.key,
+    required this.store,
+    this.desk,
+    this.holdingName,
+  }) : canStart = false;
 
-  ExplorePage.preview({super.key, this.isHeld, this.canStart = false})
+  ExplorePage.preview({super.key, this.holdingName, this.canStart = false})
     : store = MemoryResearchStore(),
       desk = DemoResearchDesk();
 
   bool get preview => desk is DemoResearchDesk;
   final bool canStart;
   final ResearchDesk? desk;
-  final bool Function(ResearchStock)? isHeld;
+  final String? Function(ResearchStock)? holdingName;
   final ResearchStore store;
   @override
   State<ExplorePage> createState() => _ExplorePageState();
@@ -238,6 +245,12 @@ class _ExplorePageState extends State<ExplorePage>
           ? ResearchDesk.shared
           : ResearchDesk(transient: true));
   List<ResearchAgent>? _agents;
+  final _companies = <String, CompanyAgent>{};
+
+  List<ResearchAgent> _localized(List<ResearchAgent> agents) => [
+    for (final agent in localizedAgents(agents))
+      _companies.localizeAgent(agent),
+  ];
   FeedLibrary library = {};
   List<ModelProfile> models = const [];
   List<ModelProfile> readyModels = const [];
@@ -282,10 +295,25 @@ class _ExplorePageState extends State<ExplorePage>
     super.initState();
     L10n.notifier.addListener(_languageChanged);
     _load();
+    unawaited(_loadCompanyNames());
+  }
+
+  Future<void> _loadCompanyNames() async {
+    // The optional catalog must not delay opening saved agents or reports.
+    try {
+      final companies = await CompanyAgent.load();
+      if (!mounted) return;
+      for (final company in companies) {
+        _companies['US:${company.stock.code}'] = company;
+      }
+      _languageChanged();
+    } catch (_) {
+      // Keep the names already saved with each agent.
+    }
   }
 
   void _languageChanged() {
-    if (_agents != null) setState(() => _agents = localizedAgents(_agents!));
+    if (_agents != null) setState(() => _agents = _localized(_agents!));
   }
 
   @override
@@ -323,7 +351,7 @@ class _ExplorePageState extends State<ExplorePage>
       library = await widget.store.loadLibrary(loaded);
       if (mounted) {
         setState(() {
-          _agents = localizedAgents(loaded);
+          _agents = _localized(loaded);
           final ongoing = _agents!.indexWhere(
             (a) => desk.generatingReport(a.id),
           );
@@ -535,7 +563,7 @@ class _ExplorePageState extends State<ExplorePage>
       }
       if (mounted) {
         setState(() {
-          _agents = localizedAgents(next);
+          _agents = _localized(next);
           if (section != _Section.model) {
             _index = updated == null
                 ? next.isEmpty
@@ -552,7 +580,7 @@ class _ExplorePageState extends State<ExplorePage>
         builder: (_) => ValueListenableBuilder(
           valueListenable: L10n.notifier,
           builder: (_, _, _) {
-            final localized = localizedAgents(original);
+            final localized = _localized(original);
             final current = localized.isEmpty ? agent : localized[position];
             return _Editor(
               initialPlan: creating ? initialPlan : current.plan,
@@ -564,14 +592,15 @@ class _ExplorePageState extends State<ExplorePage>
                   : null,
               original: current,
               template: template != null
-                  ? localizedAgents([template]).single
+                  ? _localized([template]).single
                   : template,
               chooseModel: _openModels,
               ready: _ready,
               initialModel: initial,
               replacing: replacing,
               library: library,
-              isHeld: widget.isHeld,
+              holdingName: widget.holdingName,
+              companies: _companies,
               note: note,
               report: report,
               names: localized

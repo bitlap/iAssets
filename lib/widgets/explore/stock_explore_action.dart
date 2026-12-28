@@ -54,15 +54,21 @@ class StockExploreAction extends StatelessWidget {
     final allowed = demo || await ensurePro(context, reason: ProReason.explore);
     if (!allowed || !context.mounted) return;
 
-    bool held(ResearchStock s) => stocks.any(
-      (h) =>
-          !h.isCustom &&
-          h.shares > 0 &&
-          (h.secid == s.id || (h.secid.isEmpty && h.symbol == s.code)),
-    );
+    String? holdingName(ResearchStock s) => stocks
+        .where(
+          (h) =>
+              !h.isCustom &&
+              h.shares > 0 &&
+              (h.secid == s.id || (h.secid.isEmpty && h.symbol == s.code)),
+        )
+        .firstOrNull
+        ?.companyName;
     final page = demo
-        ? ExplorePage.preview(isHeld: held)
-        : ExplorePage(store: const SqliteResearchStore(), isHeld: held);
+        ? ExplorePage.preview(holdingName: holdingName)
+        : ExplorePage(
+            store: const SqliteResearchStore(),
+            holdingName: holdingName,
+          );
     if (present?.call(page) == true) return;
     Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
   }
