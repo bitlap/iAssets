@@ -99,7 +99,7 @@ class ReleaseNotesTests(unittest.TestCase):
         self.assertEqual(len(texts), 32)
         self.assertEqual(texts['en-US'], texts['en-GB'])
         for locale, text in texts.items():
-            self.assertLess(text.index('API'), text.index('Face ID'), locale)
+            self.assertLess(text.index('Face ID'), text.index('API'), locale)
             self.assertIn('https://bitlap.org/iAssets/privacy/', text)
             self.assertIn('Pro', text.split('\n\n')[1], locale)
         for code, locale in [('zh', 'zh-Hans'), ('zh_Hant', 'zh-Hant'),
@@ -108,8 +108,8 @@ class ReleaseNotesTests(unittest.TestCase):
             self.assertEqual(texts[locale].count(overview.split('• ')[1]), 1, locale)
         self.assertIn('收益日历', texts['zh-Hans'])
         self.assertIn('资产预测', texts['zh-Hans'])
-        self.assertIn('AI 投研 · Pro', texts['zh-Hans'])
-        self.assertIn('AI Research · Pro', texts['en-US'])
+        self.assertIn('AI 投研（Pro）', texts['zh-Hans'])
+        self.assertIn('AI Research (Pro)', texts['en-US'])
         self.assertNotIn('自动续订', texts['zh-Hans'])
         self.assertNotIn('renews automatically', texts['en-US'])
 
@@ -128,15 +128,21 @@ class ReleaseNotesTests(unittest.TestCase):
     def test_store_cannot_lead_with_pro(self):
         path = checker.product_path('en')
         blocks = path.read_text().split('\n\n')
-        blocks[1], blocks[3] = blocks[3], blocks[1]
+        blocks[1], blocks[7] = blocks[7], blocks[1]
         path.write_text('\n\n'.join(blocks))
         with self.assertRaisesRegex(ValueError, 'expected core features'):
+            checker.validate('2.2.0')
+
+    def test_store_headings_omit_explanations(self):
+        path = checker.product_path('zh')
+        path.write_text(path.read_text().replace('【收益日历】', '【收益日历 · 核对每月到账】'))
+        with self.assertRaisesRegex(ValueError, 'remove explanation'):
             checker.validate('2.2.0')
 
     def test_store_paid_features_are_labelled(self):
         path = checker.product_path('en')
         blocks = path.read_text().split('\n\n')
-        for index in (3, 5, 7):
+        for index in (7, 8, 9):
             changed = blocks.copy()
             changed[index] = changed[index].replace('Pro', '', 1)
             path.write_text('\n\n'.join(changed))
