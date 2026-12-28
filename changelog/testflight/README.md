@@ -4,6 +4,8 @@
 
 3.4.0 草稿和 TestFlight 共享介绍已完成[各 32 个地区的回读](../../docs/release-checks/3.4.0-pro-copy.md)。
 
+[3.4.0（149）](../../docs/release-checks/3.4.0-149-testflight.md) 仅供内测。检查新建智能体默认每 3 小时刷新，旧设置保持不变。检查首次静默和后续通知中心提醒。
+
 [3.4.0（148）](../../docs/release-checks/3.4.0-148-testflight.md) 仅供内测。核对来源上限、最新相关原文与报告证据，检查短期波动和持续变化是否区分清楚。
 
 [3.4.0（147）](../../docs/release-checks/3.4.0-147-testflight.md) 仅供内测。启动后立即打开 AI 投研，核对 Pro 用户直接进入和免费用户的权益提示。
