@@ -525,10 +525,12 @@ void main() {
   ) async {
     L10n.applyLanguage('zh');
 
+    final store = MemoryResearchStore();
+    await store.save([]);
     await t.pumpWidget(
       MaterialApp(
         theme: AppTheme.data(Brightness.light),
-        home: ExplorePage(store: MemoryResearchStore()),
+        home: ExplorePage(store: store),
       ),
     );
     await t.pumpAndSettle();

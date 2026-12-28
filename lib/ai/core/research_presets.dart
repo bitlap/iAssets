@@ -133,6 +133,11 @@ List<ResearchAgent> rebindSources(
 bool _defaultText(String key, String text) =>
     L10n.translations.values.any((strings) => strings[key] == text);
 
+bool _defaultDescription(AgentPreset preset, String text) => L10n
+    .translations
+    .values
+    .any((strings) => preset.describe((key) => strings[key] ?? key) == text);
+
 ResearchAgent _localized(ResearchAgent agent, String Function(String) t) {
   final preset = AgentPreset.byId(agent.prompts.template);
   final focus = agent.prompts.focus;
@@ -156,8 +161,8 @@ ResearchAgent _localized(ResearchAgent agent, String Function(String) t) {
       ? t(preset.nameKey)
       : agent.name;
   final plan = agent.plan;
-  final description = _defaultText(preset.descriptionKey, plan.description)
-      ? t(preset.descriptionKey)
+  final description = _defaultDescription(preset, plan.description)
+      ? preset.describe(t)
       : plan.description;
   if (name == agent.name && description == plan.description) return agent;
   return agent.copyWith(
@@ -174,7 +179,7 @@ bool _matchesLanguage(ResearchAgent agent) {
   final preset = AgentPreset.byId(agent.prompts.template);
   if (preset != null &&
       _defaultText(preset.nameKey, agent.name) &&
-      _defaultText(preset.descriptionKey, agent.plan.description)) {
+      _defaultDescription(preset, agent.plan.description)) {
     return true;
   }
   if (agent.language.isNotEmpty) return agent.language == L10n.currentLang;
@@ -187,7 +192,7 @@ bool _matchesLanguage(ResearchAgent agent) {
     (p) =>
         strings[p.nameKey] == base &&
         (agent.plan.description.isEmpty ||
-            strings[p.descriptionKey] == agent.plan.description),
+            p.describe(L10n.t) == agent.plan.description),
   );
 }
 

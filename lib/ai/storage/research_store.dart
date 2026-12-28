@@ -13,6 +13,7 @@ import '../core/research_plan.dart';
 import '../core/research_presets.dart';
 
 abstract interface class ResearchStore {
+  Future<bool> initialized();
   Future<List<ModelProfile>> loadModels();
   Future<bool> isModelReady(ModelProfile model);
   Future<FeedLibrary> loadLibrary(List<ResearchAgent> agents);
@@ -21,12 +22,14 @@ abstract interface class ResearchStore {
     List<ResearchAgent> agents, {
     FeedLibrary? library,
     List<ModelProfile>? models,
+    bool onlyIfNew = false,
   });
 }
 
 class SqliteResearchStore implements ResearchStore {
   const SqliteResearchStore({this.directory});
   final Directory? directory;
+  @override
   Future<bool> initialized() => _db.run(
     (d) =>
         d.select("SELECT 1 FROM settings WHERE key='initialized'").isNotEmpty,
@@ -177,7 +180,15 @@ class SqliteResearchStore implements ResearchStore {
     List<ResearchAgent> agents, {
     FeedLibrary? library,
     List<ModelProfile>? models,
+    bool onlyIfNew = false,
   }) => _db.run((db) {
+    // Check in the same write transaction so two open windows cannot reseed.
+    if (onlyIfNew &&
+        db
+            .select("SELECT 1 FROM settings WHERE key='initialized'")
+            .isNotEmpty) {
+      return;
+    }
     if (models != null) _writeModels(db, models);
     if (library != null) {
       validateLibrary(agents, library);
@@ -257,7 +268,9 @@ class SqliteResearchStore implements ResearchStore {
 
 /// Demo navigation must never load or modify the real research store.
 class MemoryResearchStore implements ResearchStore {
-  List<ResearchAgent> _agents = const [];
+  List<ResearchAgent>? _agents;
+  @override
+  Future<bool> initialized() async => _agents != null;
   FeedLibrary? _library;
   List<ModelProfile> _models = const [];
   @override
@@ -269,13 +282,16 @@ class MemoryResearchStore implements ResearchStore {
   Future<FeedLibrary> loadLibrary(List<ResearchAgent> agents) async =>
       _library ?? initialLibrary(agents);
   @override
-  Future<List<ResearchAgent>> load() async => localizedAgents(_agents);
+  Future<List<ResearchAgent>> load() async =>
+      localizedAgents(_agents ?? const []);
   @override
   Future<void> save(
     List<ResearchAgent> agents, {
     FeedLibrary? library,
     List<ModelProfile>? models,
+    bool onlyIfNew = false,
   }) async {
+    if (onlyIfNew && _agents != null) return;
     if (library != null) {
       validateLibrary(agents, library);
       _library = Map.unmodifiable(library);

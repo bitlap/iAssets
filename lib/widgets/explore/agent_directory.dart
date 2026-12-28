@@ -48,7 +48,13 @@ class _AgentDirectory extends StatefulWidget {
 
 class _AgentDirectoryState extends State<_AgentDirectory> {
   String group = 'marketAll', query = '';
-  late Future<List<CompanyAgent>> companies = CompanyAgent.load();
+  late Future<List<CompanyAgent>> companies = loadDirectory();
+  List<ResearchAgent> starters = const [];
+  Future<List<CompanyAgent>> loadDirectory() async {
+    final companies = await CompanyAgent.load();
+    if (widget.create) starters = await starterAgents();
+    return companies;
+  }
 
   @override
   void initState() {
@@ -69,11 +75,10 @@ class _AgentDirectoryState extends State<_AgentDirectory> {
       final company = a.plan.stocks.length == 1
           ? index[CompanySources.listing(a.plan.stocks.single)]
           : null;
-      final group = switch (AgentPreset.byId(a.prompts.template)) {
-        AgentPreset.macro => 'exploreMacro',
-        AgentPreset.chips => 'feedChips',
-        _ => company?.sector.label ?? 'marketCustom',
-      };
+      final group =
+          AgentPreset.byId(a.prompts.template)?.category ??
+          company?.sector.label ??
+          'marketCustom';
       return _AgentEntry(agent: a, group: group, alias: company?.alias);
     }
 
@@ -82,12 +87,8 @@ class _AgentDirectoryState extends State<_AgentDirectory> {
     }
     return [
       const _AgentEntry(group: 'marketCustom'),
-      for (final a in researchPresets(L10n.t))
-        if (a.id != AgentPreset.company.id)
-          _AgentEntry(
-            agent: a,
-            group: a.id == AgentPreset.macro.id ? 'exploreMacro' : 'feedChips',
-          ),
+      for (final a in localizedAgents(starters))
+        _AgentEntry(agent: a, group: AgentPreset.byId(a.id)!.category),
       for (final a in researchTemplates(widget.agents, L10n.t))
         _AgentEntry(agent: a, group: 'marketCustom'),
       for (final c in companies) _AgentEntry(company: c, group: c.sector.label),
@@ -104,7 +105,7 @@ class _AgentDirectoryState extends State<_AgentDirectory> {
         if (snapshot.hasError) {
           return Center(
             child: TextButton(
-              onPressed: () => setState(() => companies = CompanyAgent.load()),
+              onPressed: () => setState(() => companies = loadDirectory()),
               child: Text(L10n.t('activityRetry')),
             ),
           );

@@ -23,6 +23,7 @@ import '../../ai/models/model_calls.dart';
 import '../../ai/models/model_capabilities.dart';
 import '../../ai/core/research_agent.dart';
 import '../../ai/feeds/company_agents.dart';
+import '../../ai/feeds/starter_agents.dart';
 import '../../ai/core/research_limits.dart';
 import '../../ai/storage/research_credential.dart';
 import '../../ai/research/research_desk.dart';
@@ -293,6 +294,22 @@ class _ExplorePageState extends State<ExplorePage>
     super.dispose();
   }
 
+  Future<List<ResearchAgent>> _loadWorkspace() async {
+    final store = widget.store;
+    if (!await store.initialized()) {
+      final agents = await starterAgents(
+        alerts: !desk.transient && await NotificationAccess.defaultAlerts(),
+      );
+      final initial = await store.loadLibrary(const []);
+      final sources = CompanySources.extend(
+        initial,
+        agents.expand((a) => a.plan.sources),
+      );
+      await store.save(agents, library: sources, onlyIfNew: true);
+    }
+    return store.load();
+  }
+
   Future<void> _load() async {
     if (_error) setState(() => _error = false);
     try {
@@ -301,7 +318,7 @@ class _ExplorePageState extends State<ExplorePage>
       await _refreshReady();
       final loaded = switch (desk) {
         DemoResearchDesk demo => await demo.samples(researchPresets(L10n.t)),
-        _ => await widget.store.load(),
+        _ => await _loadWorkspace(),
       };
       library = await widget.store.loadLibrary(loaded);
       if (mounted) {

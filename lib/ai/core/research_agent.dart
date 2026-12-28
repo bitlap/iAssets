@@ -80,9 +80,40 @@ typedef ReportPrompts = ({String role, String task});
 enum AgentPreset {
   macro('preset.us-macro', 'exploreUSMacro', 'researchMacroDesc'),
   company('preset.company', 'exploreCompany', 'researchCompanyDesc'),
-  chips('preset.ai-chips', 'exploreAIChips', 'researchChipDesc');
+  chips('preset.ai-chips', 'exploreAIChips', 'researchChipDesc'),
+  tech('preset.nasdaq-tech', 'feedTech', 'marketNASDAQ', [
+    'MSFT',
+    'GOOGL',
+    'META',
+  ], 'Azure · Gemini · Instagram'),
+  consumer('preset.nasdaq-consumer', 'feedConsumer', 'marketNASDAQ', [
+    'AMZN',
+    'COST',
+  ], 'Prime · Kirkland'),
+  health('preset.nasdaq-health', 'feedHealth', 'marketNASDAQ', [
+    'AMGN',
+    'GILD',
+  ], 'Repatha · Biktarvy');
 
-  const AgentPreset(this.id, this.nameKey, this.descriptionKey);
+  const AgentPreset(
+    this.id,
+    this.nameKey,
+    this.descriptionKey, [
+    this.codes = const [],
+    this.topic = '',
+  ]);
+  final List<String> codes;
+  final String topic;
+  String get category => switch (this) {
+    macro => 'exploreMacro',
+    chips => 'feedChips',
+    _ => nameKey,
+  };
+
+  String describe(String Function(String) t) => [
+    t(descriptionKey),
+    if (topic.isNotEmpty) ...[t(nameKey), topic],
+  ].join(' · ');
   final String id, nameKey, descriptionKey;
 
   static AgentPreset? byId(String id) =>
@@ -100,10 +131,10 @@ class AgentPrompts {
   final Map<PromptKind, String> overrides;
 
   String preset(PromptKind kind) {
-    final task = AgentPreset.byId(template)?.descriptionKey;
+    final task = AgentPreset.byId(template);
     return [
       L10n.t(kind.preset),
-      if (kind == PromptKind.role && task != null) L10n.t(task),
+      if (kind == PromptKind.role && task != null) task.describe(L10n.t),
       if (kind == PromptKind.role && focus.isNotEmpty) ...[
         L10n.t('researchCompanyDesc'),
         focus,

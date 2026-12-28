@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:assets/ai/feeds/company_agents.dart';
+import 'package:assets/ai/feeds/starter_agents.dart';
 import 'package:assets/ai/feeds/company_sources.dart';
 
 import 'package:assets/ai/core/research_agent.dart';
@@ -208,11 +209,95 @@ void main() {
     expect(c.build(index, library).plan.sources, original.plan.sources);
   });
 
+  test('new workspace seeds once and retains changes across languages and empty saves', () async {
+    L10n.applyLanguage('zh');
+    final dir = await Directory.systemTemp.createTemp('starter-agents-');
+    addTearDown(() => dir.delete(recursive: true));
+    final store = SqliteResearchStore(directory: dir);
+    expect(await store.initialized(), isFalse);
+    final agents = await starterAgents(alerts: true);
+    expect(agents.map((a) => a.name), [
+      '美股宏观',
+      'AI 半导体',
+      '科技与通信',
+      '消费与零售',
+      '医疗健康',
+    ]);
+    for (final a in agents) {
+      expect(a.plan.sources, isNotEmpty);
+      expect(a.plan.alerts, isTrue);
+      expect(a.plan.hasReports, isFalse);
+      expect(a.profile.remote, isFalse);
+      expect(a.webResearch, isTrue);
+    }
+    for (final a in agents.skip(1)) {
+      expect(a.plan.stocks.length, greaterThanOrEqualTo(2));
+      expect(a.plan.stocks.every((s) => s.id.startsWith('105.')), isTrue);
+    }
+    final library = CompanySources.extend(
+      await store.loadLibrary([]),
+      agents.expand((a) => a.plan.sources),
+    );
+    Future<void> install() =>
+        store.save(agents, library: library, onlyIfNew: true);
+    await install();
+    expect(await store.initialized(), isTrue);
+    for (final lang in L10n.languages.keys) {
+      L10n.applyLanguage(lang);
+      final restored = await store.load();
+      final expected = await starterAgents(alerts: true);
+      expect(
+        restored.map((a) => a.name),
+        expected.map((a) => a.name),
+        reason: lang,
+      );
+      expect(
+        restored.map((a) => a.plan.description),
+        expected.map((a) => a.plan.description),
+        reason: lang,
+      );
+      expect(researchTemplates(restored, L10n.t), hasLength(5));
+    }
+    await store.save([agents.last.copyWith(name: 'Personal')]);
+    await install();
+    expect((await store.load()).single.name, 'Personal');
+    await store.save([]);
+    await install();
+    expect(await store.load(), isEmpty);
+  });
+
+  testWidgets('first visit shows starters, deleted agents stay deleted', (
+    t,
+  ) async {
+    L10n.applyLanguage('zh');
+    final store = MemoryResearchStore();
+    Future<void> open() async {
+      await t.pumpWidget(
+        MaterialApp(
+          key: UniqueKey(),
+          theme: AppTheme.data(Brightness.light),
+          home: ExplorePage(store: store),
+        ),
+      );
+      await t.pumpAndSettle();
+    }
+
+    await open();
+    expect(find.text('美股宏观'), findsOneWidget);
+    expect(find.text('公司分析'), findsNothing);
+    expect(await store.load(), hasLength(5));
+    await store.save([]);
+    await open();
+    expect(find.text('美股宏观'), findsNothing);
+    expect(await store.load(), isEmpty);
+  });
+
   testWidgets(
     'company directory is opt in, searchable and independent after removal',
     (t) async {
       L10n.applyLanguage('zh');
       final store = MemoryResearchStore();
+      await store.save([]);
       await t.binding.setSurfaceSize(const Size(375, 812));
       addTearDown(() => t.binding.setSurfaceSize(null));
       await t.pumpWidget(
@@ -313,7 +398,7 @@ void main() {
       expect(find.text(L10n.t('exploreNew')), findsWidgets, reason: lang);
       expect(t.takeException(), isNull, reason: lang);
     }
-    expect(await store.load(), isEmpty);
+    expect(await store.load(), hasLength(5));
   });
 
   test('researcher has no portfolio scope', () {
