@@ -1,6 +1,8 @@
 # TestFlight 测试说明
 
-用 `python3 scripts/testflight_description.py` 生成 32 个地区的共享测试介绍。开头使用当地推广文本，正文沿用产品功能、使用限制和隐私链接，去掉商店购买方案。共享介绍会影响旧构建，更新前须核对影响范围。各构建的 What to Test 仍单独生成。
+用 `python3 scripts/testflight_description.py` 生成 32 个地区的共享测试介绍。开头使用当地推广文本，正文沿用[产品描述](../README.md#产品描述)的功能顺序、使用限制和隐私链接，省略重复的总览正文和商店购买方案。共享介绍会影响旧构建，更新前须核对影响范围。各构建的 What to Test 仍单独生成。
+
+3.4.0 草稿和 TestFlight 共享介绍已完成[各 32 个地区的回读](../../docs/release-checks/3.4.0-pro-copy.md)。
 
 [3.4.0（146）](../../docs/release-checks/3.4.0-146-testflight.md) 仅供内测。核对三类报告的原报告入口、更新提示和资讯变化。
 

@@ -10,7 +10,9 @@
 
 界面文案核对全部语言的键、参数、按钮语义和术语。历史 AI 复核范围见 [仓库审查](implementation-checks/repository-visual-localization-review.md) 和 [语言质量复核](implementation-checks/2.3.0-language-review.md)；AI 复核不等于母语者人工验收，未取得验收记录的语言保持未验证。
 
-产品描述的本地源文件也覆盖全部语言。[搜索关键词源文件](../changelog/app_store/keywords.json) 按 App 代码保存；发布时核对本地来源与后台差异，关键词同时校验100字符与100个 UTF-8 字节，并按 locale 保存和回读。全部产品描述统一放在 `changelog/app_store/<App 语言代码>.txt`；各语言描述以中英文为基准，对应 4 项主要功能、4 项隐私与体验说明，并保持相同的 EULA、隐私政策及反馈链接。逐条检查含义，不以相同条数代替语义核对；本地修改不自动代表后台已更新。TestFlight 的 What to Test 应在更新说明之外补充本构建的测试重点和已知限制。
+[产品描述](../changelog/README.md#产品描述)按 App 语言保存在 `changelog/app_store/<App 语言代码>.txt`。各语言统一先列六项基础功能，再列三项 Pro 功能，最后说明购买方案。标题只保留功能名和适用的 Pro 标记。逐项核对含义、使用限制及开源项目、隐私政策和使用条款链接。
+
+TestFlight 共享介绍沿用相同的功能顺序，省略商店购买方案。各构建的 What to Test 单独说明测试重点和已知限制。发布时按地区保存并回读[产品描述和关键词](app-store-optimization.md)。
 
 ## App Store 优化来源
 
@@ -400,7 +402,7 @@ Apple 的[可本地化语言列表](https://developer.apple.com/help/app-store-c
 
 1. 修改语言注册表和 `lib/l10n/strings_*.dart`，保持键及动态参数一致。
 2. 执行 `python3 scripts/sync_native_l10n.py`，核对原生权限说明、组件文案和语言声明。
-3. 版本 changelog 只更新中简、中繁和英文，保持含义、顺序及限制一致；重要功能同时更新全部 App 语言的产品描述及关键词，不以 TestFlight 说明代替。产品描述保持4项主要功能、分析说明与数据限制、4项隐私与体验的对应结构；其他发布译文按平台需要准备。
+3. 版本日志只维护简体中文、繁体中文和英文，保持含义、顺序及使用限制一致。重要功能变更同时核对所有 App 语言的产品描述和[关键词](../changelog/app_store/keywords.json)。其他译文按发布平台准备。
 4. 执行 `python3 scripts/check_release_notes.py` 和 `python3 scripts/test_release_notes.py`。缺少三语日志、英文整段回退、条目数量不一致、任一 App 语言产品描述缺失或缺少条款链接都会失败。
 5. 发布文案时按平台映射逐语言保存并回读，区分本地准备、后台保存、人工校对及实际可见状态。
 
