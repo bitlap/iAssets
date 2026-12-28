@@ -198,6 +198,7 @@ class ResearchAgent {
     this.profile = const ModelProfile(),
     this.webResearch = false,
     this.reading = ResearchLimits.reading,
+    this.combinedSourceLimit = ResearchLimits.defaultCombinedSourceLimit,
     this.trendCount = ResearchLimits.defaultTrendCount,
     this.reuseReports = true,
     List<ResearchNote> notes = const [],
@@ -211,6 +212,7 @@ class ResearchAgent {
         name.trim().isEmpty ||
         notes.map((n) => n.id).toSet().length != notes.length ||
         !reading.valid ||
+        !ResearchLimits.combinedSourceLimits.contains(combinedSourceLimit) ||
         !ResearchLimits.trendCounts.contains(trendCount) ||
         !this.prompts.valid ||
         !plan.valid ||
@@ -244,6 +246,7 @@ class ResearchAgent {
   final ModelProfile profile;
   final bool webResearch;
   final ReadingLimits reading;
+  final int combinedSourceLimit;
   final int trendCount;
   final bool reuseReports;
   final List<ResearchNote> notes;
@@ -255,6 +258,7 @@ class ResearchAgent {
     ModelProfile? profile,
     bool? webResearch,
     ReadingLimits? reading,
+    int? combinedSourceLimit,
     int? trendCount,
     bool? reuseReports,
     List<ResearchNote>? notes,
@@ -267,6 +271,7 @@ class ResearchAgent {
     profile: profile ?? this.profile,
     webResearch: webResearch ?? this.webResearch,
     reading: reading ?? this.reading,
+    combinedSourceLimit: combinedSourceLimit ?? this.combinedSourceLimit,
     trendCount: trendCount ?? this.trendCount,
     reuseReports: reuseReports ?? this.reuseReports,
     notes: profile != null && !profile.matches(this.profile)
@@ -286,6 +291,7 @@ class ResearchAgent {
     'profile': profile.toJson(),
     'webResearch': webResearch,
     'articleLimit': reading.articles,
+    'combinedSourceLimit': combinedSourceLimit,
     'trendCount': trendCount,
     'reuseReports': reuseReports,
     'excerptLimit': reading.characters,
@@ -299,6 +305,11 @@ class ResearchAgent {
     prompts: j['prompts'] is Json ? AgentPrompts.fromJson(j['prompts']) : null,
     profile: ModelProfile.fromJson(j['profile']),
     webResearch: j['webResearch'] == true,
+    combinedSourceLimit: switch (j['combinedSourceLimit'] as int?) {
+      null => ResearchLimits.defaultCombinedSourceLimit,
+      > ResearchLimits.maxCombinedSources => ResearchLimits.maxCombinedSources,
+      final value => value,
+    },
     trendCount: j['trendCount'] as int? ?? ResearchLimits.defaultTrendCount,
     reuseReports: j['reuseReports'] != false,
     reading: (

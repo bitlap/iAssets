@@ -90,6 +90,9 @@ extension ReportGeneration on ResearchDesk {
     String stories(String n) => '${L10n.t("reportNews")} $n';
     final headlineLimit = cache.headlineLimit(desk.transient);
     Future<List<int>> screen(List<PublicEvidence> batch) async {
+      final batchLimit = desk.transient
+          ? headlineLimit
+          : cache.screeningLimit(headlineLimit, batch.length);
       Future<List<int>> send() => BriefProvider(
         service,
         token: token ?? '',
@@ -97,7 +100,7 @@ extension ReportGeneration on ResearchDesk {
         onCapabilities: recordFeatures,
         stocks: snapshot.plan.stocks,
         prompts: prompts,
-      ).screen(config, batch, limit: headlineLimit);
+      ).screen(config, batch, limit: batchLimit);
       if (desk.transient) {
         if (!await prepare(batch)) throw StateError('Screening cancelled');
         return send();
@@ -107,7 +110,7 @@ extension ReportGeneration on ResearchDesk {
         batch,
         snapshot.plan.stocks,
         send,
-        limit: headlineLimit,
+        limit: batchLimit,
         authorize: () => prepare(batch),
         prompts: prompts,
       );
@@ -402,7 +405,21 @@ extension ReportGeneration on ResearchDesk {
               ? Uri.parse(f.address).host
               : f.purpose.trim(),
       };
-      for (final (i, entry) in sources.entries.indexed) {
+      final bounded = combine && sources.length > snapshot.combinedSourceLimit;
+      final ranking = CombinedSources(snapshot.combinedSourceLimit);
+      final pending =
+          <
+            String,
+            ({
+              List<PublicEvidence> items,
+              String key,
+              Map<String, ArticleMeta> metadata,
+            })
+          >{};
+      final candidates = bounded
+          ? ranking.candidates(sources)
+          : sources.entries;
+      for (final (i, entry) in candidates.indexed) {
         if (!active()) return null;
         sourceStart = combine ? clock.elapsed : Duration.zero;
         source = [
@@ -432,6 +449,7 @@ extension ReportGeneration on ResearchDesk {
                 entry.value,
                 screen,
                 limit: headlineLimit,
+                newestFirst: snapshot.webResearch && !desk.transient,
                 onBatch: (first, last, total) {
                   final range = total == 1
                       ? count(total)
@@ -449,6 +467,15 @@ extension ReportGeneration on ResearchDesk {
           }
           continue;
         }
+        if (bounded) {
+          ranking.add(entry.key, selected);
+          pending[entry.key] = (
+            items: selected,
+            key: input,
+            metadata: metadata,
+          );
+          continue;
+        }
         final report = await analyze(
           selected,
           origin: entry.key,
@@ -457,6 +484,24 @@ extension ReportGeneration on ResearchDesk {
         );
         if (report == null || !active()) return null;
         reports.add(report);
+      }
+      if (bounded) {
+        final winners = ranking.selected.toList();
+        for (final (i, id) in winners.indexed) {
+          final packet = pending[id]!;
+          sourceStart = clock.elapsed;
+          source =
+              '${L10n.t("reportProcessed")} ${count(i)}/${count(winners.length)} · ${labels[id] ?? packet.items.first.source.host}';
+          onSource?.call(source);
+          final report = await analyze(
+            packet.items,
+            origin: id,
+            metadata: packet.metadata,
+            inputKey: packet.key,
+          );
+          if (report == null || !active()) return null;
+          reports.add(report);
+        }
       }
       if (reports.isEmpty) {
         onEmpty?.call();

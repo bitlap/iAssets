@@ -67,7 +67,7 @@ class _AutomationSettingsState extends State<_AutomationSettings> {
             ),
           ),
           const SizedBox(width: AppOptionSpacing.gap),
-          Switch.adaptive(value: value, onChanged: update),
+          appSwitch(value: value, onChanged: update),
         ],
       ),
     ),

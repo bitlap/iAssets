@@ -302,6 +302,7 @@ void main() {
   test(
     'custom HTTPS uses the specified endpoint and isolates credentials',
     () async {
+      const credential = 'fixture-auth-only-73ad9c';
       const profile = ModelProfile(
         service: ModelService.custom,
         model: 'demo-v1',
@@ -312,11 +313,11 @@ void main() {
           request.url.toString(),
           'https://model.example.com/v1/chat/completions',
         );
-        expect(request.headers['authorization'], 'Bearer temp');
+        expect(request.headers['authorization'], 'Bearer $credential');
         expect(request.followRedirects, isFalse);
         expect(request.body, contains('Chip supply'));
         expect(request.body, isNot(contains('private name')));
-        expect(request.body, isNot(contains('temp')));
+        expect(request.body, isNot(contains(credential)));
         expect(request.body, isNot(contains('example.com/one')));
         const summary = '[{"text":"Chip supply","id":1}]';
         return http.Response(
@@ -332,7 +333,7 @@ void main() {
       });
       final provider = BriefProvider(
         profile.service,
-        token: 'temp',
+        token: credential,
         client: client,
       );
       final results = await PublicResearch(providers: [provider]).summarize(

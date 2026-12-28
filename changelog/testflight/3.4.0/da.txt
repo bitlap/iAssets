@@ -1,5 +1,5 @@
-• Opdater fra build 146 uden at slette appen, og tjek agenternes modeller. Analyser fra build 133 og tidligere overføres ikke.
-• Genstart appen, og tryk straks på AI-analyse. Med aktiv Pro-adgang bør du komme direkte ind efter bekræftelsen uden at trykke igen.
+• Opdater fra build 147 uden at slette appen, og tjek agenternes modeller. Analyser fra build 133 og tidligere overføres ikke.
+• Kontrollér standardgrænsen på 10 kilder pr. samlet rapport. Tjek, at korte, underbyggede konklusioner skelner mellem udsving og varige ændringer.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

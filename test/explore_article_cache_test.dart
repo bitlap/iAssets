@@ -34,12 +34,12 @@ void main() {
       ),
   ];
   final date = DateTime(2026, 1, 1);
-  PublicEvidence event(int i) => (
+  PublicEvidence event(int i, {int hours = 0}) => (
     id: 'story$i',
     fact: 'Example headline $i',
     version: 1,
     branch: feed.branch,
-    publishedAt: date,
+    publishedAt: date.add(Duration(hours: hours)),
     source: Uri.parse('https://example.com/news/$i'),
   );
   final items = [event(1), event(2), event(3)];
@@ -79,6 +79,36 @@ void main() {
     );
   }
 
+  test(
+    'read newest eligible articles first without renumbering citations',
+    () async {
+      final packet = [
+        for (final i in [1, 9, 2, 8, 7, 6, 5, 4, 3, 10])
+          event(i, hours: i == 10 ? 9 : i),
+      ];
+      await desk.archive.ingest(
+        agents.first,
+        origin,
+        packet,
+        {},
+        date.millisecondsSinceEpoch,
+        0,
+      );
+      final requested = <int>[];
+      await cache.context(
+        packet,
+        await cache.index('a', packet),
+        reading: ResearchLimits.reading,
+        trend: true,
+        active: () => true,
+        fetch: (articles) async {
+          requested.addAll(articles.keys);
+          return {};
+        },
+      );
+      expect(requested, [2, 10, 4, 5, 6, 7, 8, 9]);
+    },
+  );
   test('ordinary reports and trends use only stored feed summaries, without sending them for screening', () async {
     final data = await read('a', null, trend: true);
     expect(data.keys, [1, 2]);

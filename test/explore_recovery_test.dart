@@ -5,6 +5,7 @@ import 'package:assets/services/notification_access.dart';
 
 import 'package:assets/ai/feeds/feed_source.dart';
 import 'package:assets/widgets/common/app_ui.dart';
+import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/detail_panel.dart';
 import 'package:assets/ai/feeds/feed_catalog.dart';
 import 'package:assets/ai/models/model_calls.dart';
@@ -50,6 +51,16 @@ class _VerifiedStore extends MemoryResearchStore {
   @override
   Future<bool> isModelReady(ModelProfile model) async =>
       model.model == 'verified';
+}
+
+void expectSettingsSwitch(WidgetTester t, Finder row) {
+  final control = t.widget<Switch>(
+    find.descendant(of: row, matching: find.byType(Switch)),
+  );
+  expect(control.activeThumbColor, AppColors.accent);
+  expect(control.activeTrackColor, AppColors.accent.withValues(alpha: .45));
+  expect(control.inactiveThumbColor, AppColors.switchInactiveThumb);
+  expect(control.inactiveTrackColor, AppColors.switchInactiveTrack);
 }
 
 void main() {
@@ -304,6 +315,7 @@ void main() {
       expect(find.text(L10n.t('reminderAllow')), findsOneWidget);
       await tap(find.text(L10n.t('btnCancel')));
       expect(on('feedAlerts'), isFalse);
+      expectSettingsSwitch(t, row('feedAlerts'));
       expect(opened, 0);
       for (final grant in [false, true]) {
         await tap(row('feedAlerts'));
@@ -415,6 +427,7 @@ void main() {
 
     await reveal(toggle);
     expect(t.widget<SwitchListTile>(toggle).value, isFalse);
+    expectSettingsSwitch(t, toggle);
     expect(find.text('深度研究'), findsOneWidget);
     expect(find.text(L10n.t('webResearchOff')), findsOneWidget);
     expect(find.textContaining(L10n.t('webArticleHint')), findsNothing);
@@ -424,30 +437,53 @@ void main() {
     expect(find.text(L10n.t('webResearchOff')), findsNothing);
     expect(find.text(L10n.t('webArticleHint')), findsOneWidget);
     final articles = find.byKey(const ValueKey('webArticleLimit'));
+    Finder hint(String n) => find.descendant(
+      of: articles,
+      matching: find.text(
+        L10n.t('webArticleLimitHint').replaceAll('{count}', n),
+      ),
+    );
+    expect(hint('8'), findsOneWidget);
     final excerpt = find.byKey(const ValueKey('webExcerptLimit'));
     final reuse = find.byKey(const ValueKey('reuse-reports'));
     await reveal(reuse);
     expect(t.widget<SwitchListTile>(reuse).value, isTrue);
+    expectSettingsSwitch(t, reuse);
     await t.tap(reuse);
     await t.pumpAndSettle();
     expect(t.widget<SwitchListTile>(reuse).value, isFalse);
+    final sourceLimit = find.byKey(const ValueKey('combinedSourceLimit'));
+    expect(
+      find.descendant(of: sourceLimit, matching: find.text('10')),
+      findsOneWidget,
+    );
     final trends = find.byKey(const ValueKey('trendCount'));
     expect(
       find.descendant(of: trends, matching: find.text('50')),
       findsOneWidget,
     );
-    for (final (control, option) in [
-      (articles, '20'),
-      (excerpt, '12,000'),
-      (trends, '200'),
+    for (final (control, option, hintKey) in [
+      (articles, '20', 'webArticleLimitHint'),
+      (excerpt, '12,000', 'webExcerptLimitHint'),
+      (sourceLimit, '20', 'combinedSourceHint'),
+      (trends, '200', 'trendCountHint'),
     ]) {
       await reveal(control);
       await t.tap(control);
       await t.pumpAndSettle();
-      await t.ensureVisible(find.text(option).last);
+      final choice = find.descendant(
+        of: find.byType(PopupMenuItem<int>),
+        matching: find.text(option),
+      );
+      await t.ensureVisible(choice);
       await t.pumpAndSettle();
-      await t.tap(find.text(option).last);
+      await t.tap(choice);
       await t.pumpAndSettle();
+      final detail = find.descendant(
+        of: control,
+        matching: find.text(L10n.t(hintKey).replaceAll('{count}', option)),
+      );
+      expect(detail, findsOneWidget);
       expect(
         find.descendant(of: control, matching: find.text(option)),
         findsOneWidget,
@@ -457,6 +493,13 @@ void main() {
         await t.pumpAndSettle();
         await reveal(control);
         final row = t.getRect(control);
+        final titleRow = find
+            .descendant(of: control, matching: find.byType(Row))
+            .first;
+        expect(
+          t.getTopLeft(detail).dy - t.getBottomLeft(titleRow).dy,
+          closeTo(AppLayout.listItemGap, 0.01),
+        );
         await t.tapAt(row.centerLeft + const Offset(8, 0));
         await t.pumpAndSettle();
         final current = find.byType(PopupMenuItem<int>).last;

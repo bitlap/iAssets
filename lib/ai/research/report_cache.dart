@@ -13,6 +13,11 @@ class _ReportCache {
       ? agent.reading.articles
       : ResearchLimits.storiesPerSource;
 
+  // Deep research needs all relevant IDs before the local publication-time cut.
+  int screeningLimit(int limit, int count) => agent.webResearch && count > limit
+      ? ResearchLimits.screeningBatch
+      : limit;
+
   ModelRequest request(
     Journal journal,
     List<PublicEvidence> packet,
@@ -141,7 +146,11 @@ class _ReportCache {
     final digest = researchId(
       jsonEncode([
         request.fingerprint,
-        BriefProvider.screeningPrompt(events, stocks, limit: limit),
+        BriefProvider.screeningPrompt(
+          events,
+          stocks,
+          limit: screeningLimit(limit, events.length),
+        ),
         ResearchLimits.screeningBatch,
       ]),
     );
@@ -235,8 +244,11 @@ extension ReportLookup on ResearchDesk {
       )];
     }
     final reports = <ResearchReport>[];
-    for (final e in sourcePackets(agent, events, j.origins).entries) {
-      if (sourceId != null && sourceId != e.key) continue;
+    final packets = sourcePackets(agent, events, j.origins);
+    if (sourceId != null) packets.removeWhere((id, _) => id != sourceId);
+    final ranking = CombinedSources(agent.combinedSourceLimit);
+    final selections = <String, ResearchReport>{};
+    for (final e in ranking.candidates(packets)) {
       final key = cache.source(
         e.key,
         e.value,
@@ -246,14 +258,19 @@ extension ReportLookup on ResearchDesk {
       if (cache.noMatches(key)) continue;
       final selected = cache[key];
       if (selected == null) return null;
+      ranking.add(e.key, selected.events);
+      selections[e.key] = selected;
+    }
+    for (final id in ranking.selected) {
+      final selected = selections[id]!;
       final request = cache.request(
         j,
         selected.events,
         index,
-        origin: e.key,
+        origin: id,
         online: agent.webResearch,
       );
-      final match = cache.matchingSelection(e.key, request);
+      final match = cache.matchingSelection(id, request);
       if (match == null) return null;
       reports.add(match);
     }

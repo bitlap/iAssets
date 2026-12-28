@@ -91,7 +91,11 @@ class _ReportInputs extends StatelessWidget {
         ),
         Text(
           combined
-              ? L10n.t('combinedInput')
+              ? packets != null && packets.length > agent.combinedSourceLimit
+                    ? L10n.t(
+                        'combinedSourceHint',
+                      ).replaceAll('{count}', _count(agent.combinedSourceLimit))
+                    : L10n.t('combinedInput')
               : L10n.t(
                   agent.webResearch ? 'reportDeepData' : 'reportBasicData',
                 ),

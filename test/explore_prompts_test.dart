@@ -241,6 +241,29 @@ void main() {
     await provider(review: true).summarize(profile, events);
     await provider(all: true).summarize(profile, events);
     expect(bodies, hasLength(6));
+    expect(bodies[1], contains('earnings power'));
+    expect(bodies[2], contains('what changed, why it matters'));
+    expect(bodies[3], contains('evidence quality, not vote count'));
+    for (final body in bodies.skip(4)) {
+      expect(body, contains('strengthened, weakened or reversed'));
+      expect(body, contains('No trend from a single event'));
+    }
+    for (final body in bodies.skip(2)) {
+      expect(body, contains('individual investors'));
+      expect(body, contains('temporary shocks from lasting effects'));
+      expect(body, contains('technology substitution'));
+      expect(body, contains('rates, inflation, FX'));
+      expect(body, contains('observable metric'));
+    }
+    expect(bodies[1], contains('unique input ids and no explanations'));
+    expect(bodies[1], isNot(contains('short sentences')));
+    for (final (i, body) in bodies.indexed.skip(2)) {
+      expect(body, contains(i == 3 ? 'At most 4 items' : 'At most 3 items'));
+      expect(body, contains('1–2 short sentences'));
+      expect(body, contains('one JSON object only'));
+      expect(body, contains('Do not browse'));
+      expect(body, contains('Cite both sides of comparisons'));
+    }
     expect(bodies[4], contains('Contrast the current and previous periods'));
     expect(
       bodies[5],

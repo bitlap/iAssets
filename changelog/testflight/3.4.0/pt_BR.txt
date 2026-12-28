@@ -1,5 +1,5 @@
-• Atualize a partir da compilação 146 sem apagar o app e confira o modelo de cada agente. Pesquisas da 133 ou anteriores não serão importadas.
-• Reinicie o app e toque imediatamente em Pesquisa IA. Com o Pro ativo, a página deve abrir logo após a verificação, sem precisar tocar novamente.
+• Atualize a partir da compilação 147 sem apagar o app e confira o modelo de cada agente. Pesquisas da 133 ou anteriores não serão importadas.
+• Confira o limite padrão de 10 fontes por relatório consolidado. Veja se as conclusões são breves, fundamentadas e distinguem oscilações de mudanças duradouras.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

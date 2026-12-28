@@ -93,10 +93,11 @@ const Map<String, String> stringsSv = {
   "promptTrend": "Trendrapport",
   "promptReset": "Återställ standard",
   "promptNotice": "Instruktionerna skickas till den valda modellen. Ange inga känsliga uppgifter.",
-  "defaultRole": "Som finansanalytiker, skilj fakta från slutsatser och ange osäkerheter utan handelsråd.",
-  "defaultSource": "Kontrollera originalartiklarna. Sammanfatta förändringar, följder för bolag och branscher samt risker. Markera obekräftade uppgifter.",
-  "defaultCombined": "Börja med slutsatsen. Jämför rapporter, anteckningar och tidigare omdömen. Ange skillnader, ändringar och nyckeltal att följa.",
-  "defaultTrend": "Beskriv viktiga förändringar över tid. Skilj varaktiga trender från tillfälliga svängningar. Jämför angivna perioder. Redovisa belägg för och emot, luckor i underlaget och indikatorer att följa.",
+  "defaultRole":
+      "Skilj som finansanalytiker fakta från antaganden. Ge inga handelsråd.",
+  "defaultSource": "Beskriv den viktigaste förändringen, möjlig påverkan och största risken.",
+  "defaultCombined": "Börja med slutsatsen. Väg motstridiga belägg och ange vad som kan ändra bedömningen.",
+  "defaultTrend": "Skilj varaktiga trender från tillfälliga svängningar och ange luckor i underlaget.",
   "agentName": "Agentnamn",
   "researchTemplateHint":
       "Bara inställningarna kopieras. Rapporter och minne hålls åtskilda.",
@@ -178,8 +179,16 @@ const Map<String, String> stringsSv = {
   "capUnavailable": "Ej integrerat",
   "reuseReports": "Återanvänd rapporter vid oförändrade nyheter",
   "reuseReportsHint": "Om du stänger av detta upprepas analysen vid manuella förfrågningar, vilket kan kosta pengar. Automatiska uppgifter hoppar fortfarande över oförändrade nyheter.",
+  "combinedSourceLimit": "Max antal källor per samlad rapport",
+  "combinedSourceHint": "Välj upp till {count} källor efter när de publicerade sin senaste relevanta nyhet.",
+  "trendCountHint":
+      "Välj upp till {count} nyheter från olika perioder och källor.",
   "trendCount": "Max antal nyheter per trendrapport",
   "webArticleLimit": "Max artiklar per källa",
+  "webArticleLimitHint":
+      "Läs upp till {count} utvalda artiklar, med de senast publicerade först.",
+  "webExcerptLimitHint":
+      "Högst {count} tecken per artikel. Längre utdrag kan kosta mer.",
   "webExcerptLimit": "Max tecken per utdrag",
   "webResearch": "Fördjupad analys",
   "webResearchOff": "Analysera rubriker och tillgängliga offentliga sammanfattningar utan att söka eller hämta artiklar.",
@@ -195,7 +204,7 @@ const Map<String, String> stringsSv = {
   "reportCandidates": "Artiklar för urval",
   "reportSample": "Artiklar i urvalet",
   "reportBasicData": "Standard · Rubriker och tillgängliga sammanfattningar",
-  "reportDeepData": "Fördjupad analys · Först original, sedan sammanfattningar och sist rubriker",
+  "reportDeepData": "Fördjupad analys · Först de senaste originalartiklarna, sedan sammanfattningar och sist rubriker",
   "combinedFee": "AI sammanställer rapporterna från de olika källorna. Flera avgifter kan tillkomma.",
   "sourceReportFee": "AI väljer nyheter till rapporten utifrån källa och rubrik. Flera avgifter kan tillkomma.",
   "combinedReport": "Samlad rapport",

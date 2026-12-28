@@ -91,10 +91,11 @@ const Map<String, String> stringsPtBr = {
   "promptTrend": "Relatório de tendências",
   "promptReset": "Restaurar padrões",
   "promptNotice": "As instruções são enviadas ao modelo escolhido. Não inclua dados sensíveis.",
-  "defaultRole": "Como analista de investimentos, diferencie fatos de inferências e indique incertezas sem recomendar operações.",
-  "defaultSource": "Verifique os artigos originais. Resuma mudanças, impactos em empresas e setores, riscos e pontos não confirmados.",
-  "defaultCombined": "Comece pela conclusão. Compare relatórios, notas e avaliações anteriores. Indique divergências, revisões e indicadores a acompanhar.",
-  "defaultTrend": "Descreva as principais mudanças ao longo do tempo. Diferencie tendências persistentes de oscilações passageiras. Compare os períodos indicados. Cite evidências favoráveis e contrárias, lacunas nos dados e indicadores a acompanhar.",
+  "defaultRole": "Como analista financeiro, separe fatos de hipóteses. Não recomende operações.",
+  "defaultSource":
+      "Explique a principal mudança, seu possível impacto e o maior risco.",
+  "defaultCombined": "Comece pela conclusão. Avalie evidências contrárias e indique o que mudaria a avaliação.",
+  "defaultTrend": "Diferencie tendências persistentes de oscilações passageiras e indique lacunas nos dados.",
   "agentName": "Nome do agente",
   "researchTemplateHint":
       "Apenas os ajustes são copiados. Relatórios e memória ficam separados.",
@@ -176,8 +177,14 @@ const Map<String, String> stringsPtBr = {
   "capUnavailable": "Não integrado",
   "reuseReports": "Reutilizar relatórios se as notícias não mudarem",
   "reuseReportsHint": "Se desativado, os pedidos manuais repetem a análise e podem gerar cobranças. As tarefas automáticas continuam ignorando notícias sem alterações.",
+  "combinedSourceLimit": "Limite de fontes por relatório consolidado",
+  "combinedSourceHint": "Até {count} fontes pela data da notícia relevante mais recente de cada uma.",
+  "trendCountHint": "Até {count} notícias de diferentes períodos e fontes.",
   "trendCount": "Máximo de notícias por relatório de tendências",
   "webArticleLimit": "Máx. de artigos por fonte",
+  "webArticleLimitHint": "Lê até {count} artigos selecionados, começando pelos publicados mais recentemente.",
+  "webExcerptLimitHint":
+      "Até {count} caracteres por artigo. Trechos maiores podem custar mais.",
   "webExcerptLimit": "Máx. de caracteres por trecho",
   "webResearch": "Pesquisa aprofundada",
   "webResearchOff": "Analisa títulos e resumos públicos disponíveis sem buscar ou baixar artigos.",
@@ -193,8 +200,7 @@ const Map<String, String> stringsPtBr = {
   "reportCandidates": "Notícias candidatas",
   "reportSample": "Notícias da amostra",
   "reportBasicData": "Padrão · Títulos e resumos disponíveis",
-  "reportDeepData":
-      "Pesquisa aprofundada · Originais, depois resumos e por fim títulos",
+  "reportDeepData": "Pesquisa aprofundada · Artigos originais mais recentes, depois resumos e por fim títulos",
   "combinedFee":
       "A IA reúne os relatórios de cada fonte. Pode haver várias cobranças.",
   "sourceReportFee": "A IA seleciona notícias para o relatório pela fonte e pelo título. Pode haver várias cobranças.",

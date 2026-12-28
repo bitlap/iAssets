@@ -391,9 +391,9 @@
     }
   ],
   "review": {
-    "uiSha256": "df6d7b1cd5b2a8fc497844086f01dc2d5989db1e45afd8338463d97ef29c85bb",
+    "uiSha256": "71de11d8b501c704dc1313cb1ea8907020cc739c206b8ecec5223d883fee168c",
     "iosManifestSha256": "92e62497e15cbc2382164e986fa3c30ca4973ae03b44a92ede334744382dbfef",
     "androidCaptureSha256": "8be4e80e19f1cfb2b1320bb221499701d7ff84cfbfac7d5b394f47fa324c55a9",
-    "reason": "复核三语手机和平板六个展示场景。投研入口只在点按后等待权益时显示进度，静态展示原图未变。"
+    "reason": "已核对手机与平板三语六个展示场景，AI 投研预置提示词与报告输出未出现在展示图中，保留原图。"
   }
 }

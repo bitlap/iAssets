@@ -1,5 +1,5 @@
-• Uppdatera från bygge 146 utan att radera appen och kontrollera varje agents modell. Analyser från bygge 133 eller äldre överförs inte.
-• Starta om appen och tryck direkt på AI-analys. Med aktiv Pro-åtkomst ska sidan öppnas direkt efter verifieringen utan att du behöver trycka igen.
+• Uppdatera från bygge 147 utan att radera appen och kontrollera varje agents modell. Analyser från bygge 133 eller äldre överförs inte.
+• Kontrollera standardgränsen på 10 källor per samlad rapport. Skiljer de korta, underbyggda slutsatserna tillfälliga svängningar från bestående förändringar?
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

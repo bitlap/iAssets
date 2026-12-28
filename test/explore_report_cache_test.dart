@@ -456,6 +456,26 @@ void main() {
     final retry = await desk.requestReport(agent, changed);
     expect(retry!.result!.sourceReportKeys, updated.sourceReportKeys);
     expect(history, hasLength(5));
+
+    // A tighter cap reuses the winning source and only changes synthesis.
+    final limited = agent.copyWith(combinedSourceLimit: 1);
+    final one = ReportSynthesis([history[1]]);
+    await calls.configure(CallLimit.total, total + 4);
+    await prime(
+      ModelRequest(
+        profile,
+        one.events,
+        language,
+        null,
+        prompts: prompts,
+        synthesis: one,
+      ),
+    );
+    final capped = await desk.requestReport(limited, changed);
+    expect(capped!.failure, isNull);
+    expect(capped.result!.sourceReportKeys, one.sourceReportKeys);
+    expect(await desk.cachedReport(limited, changed), same(capped.result));
+    expect(history, hasLength(6));
   });
   test(
     'batch retries, source edits and note edits reuse unaffected digests',
@@ -520,6 +540,13 @@ void main() {
           expect(batch.notes, isEmpty);
           expect(batch.feedback, isEmpty);
           expect(batch.intermediate, isTrue);
+          final prompt = BriefProvider.prompt(
+            batch.events,
+            language,
+            synthesis: batch,
+          );
+          expect(prompt, contains('Intermediate digest only'));
+          expect(prompt, contains('At most 3 items'));
           expect(batch.inputs, hasLength(8));
           if (index == 2 && interrupted) return null;
           return calls.run(

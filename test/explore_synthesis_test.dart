@@ -289,6 +289,8 @@ void main() {
       );
       final prompt = BriefProvider.prompt(s.events, 'en', synthesis: s);
       expect(prompt, contains('manual hypothesis'));
+      expect(prompt, contains('supports, overturns or leaves unresolved'));
+      expect(prompt, contains('Never imply access to other history'));
       expect(prompt, contains('Do not browse'));
       expect(prompt, contains('headline-only'));
       expect(prompt, isNot(contains('site:<source>')));

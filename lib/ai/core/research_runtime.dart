@@ -11,6 +11,14 @@ typedef PublicEvidence = ({
   Uri source,
   String fact,
 });
+
+/// Keep original citation indices and preserve input order for equal timestamps.
+List<(int, PublicEvidence)> newestEvidence(List<PublicEvidence> items) =>
+    items.indexed.toList()..sort((a, b) {
+      final time = b.$2.publishedAt.compareTo(a.$2.publishedAt);
+      return time != 0 ? time : a.$1.compareTo(b.$1);
+    });
+
 typedef SourcePage = ({List<PublicEvidence> events, String? nextCursor});
 
 abstract interface class ResearchSource {

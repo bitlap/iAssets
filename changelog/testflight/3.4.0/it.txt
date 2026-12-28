@@ -1,5 +1,5 @@
-• Aggiorna dalla build 146 senza eliminare l’app e verifica il modello di ciascun agente. Le ricerche della build 133 o precedenti non vengono importate.
-• Riavvia l’app e apri subito Ricerca IA. Con Pro attivo, dopo la verifica dovresti accedere direttamente senza dover toccare di nuovo lo schermo.
+• Aggiorna dalla build 147 senza eliminare l’app e verifica il modello di ciascun agente. Le ricerche della build 133 o precedenti non vengono importate.
+• Verifica il limite predefinito di 10 fonti per rapporto combinato. Controlla se le conclusioni sono concise, documentate e distinguono le oscillazioni dai cambiamenti duraturi.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

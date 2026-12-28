@@ -24,14 +24,15 @@ void main() {
   late ModelCalls calls;
   final day = DateTime(2026, 12, 31, 23, 59);
   final tomorrow = DateTime(2027);
-  PublicEvidence event(int n, String title, {int version = 1}) => (
-    id: 'id$n',
-    version: version,
-    branch: ResearchBranch.company,
-    publishedAt: day,
-    source: Uri.parse('https://example.org/$n'),
-    fact: title,
-  );
+  PublicEvidence event(int n, String title, {int version = 1, int hours = 0}) =>
+      (
+        id: 'id$n',
+        version: version,
+        branch: ResearchBranch.company,
+        publishedAt: day.add(Duration(hours: hours)),
+        source: Uri.parse('https://example.org/$n'),
+        fact: title,
+      );
   final events = [event(1, 'ABC update'), event(2, 'XYZ update')];
   final request = ModelRequest(profile, events, 'en', null);
   Future<bool> allow() async => true;
@@ -542,6 +543,22 @@ void main() {
       expect(seen, items.map((e) => e.id));
       expect(chosen.map((e) => e.id), ['id69', 'id31']);
       expect(await screenHeadlines(items, (batch) async => []), isEmpty);
+    },
+  );
+  test(
+    'deep reading takes the newest relevant stories across batches',
+    () async {
+      final items = List.generate(40, (i) => event(i, 'Story $i', hours: i));
+      var batches = 0;
+      final chosen = await screenHeadlines(items, (batch) async {
+        batches++;
+        return [
+          for (final (i, e) in batch.indexed)
+            if (e.id != 'id39') i + 1,
+        ];
+      }, newestFirst: true);
+      expect(batches, 2);
+      expect(chosen.map((e) => e.id), List.generate(8, (i) => 'id${38 - i}'));
     },
   );
   test(

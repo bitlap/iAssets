@@ -91,10 +91,12 @@ const Map<String, String> stringsNb = {
   "promptTrend": "Trendrapport",
   "promptReset": "Gjenopprett standard",
   "promptNotice": "Instruksjonene sendes til den valgte modellen. Ikke ta med sensitive opplysninger.",
-  "defaultRole": "Som finansanalytiker skal du skille fakta fra antakelser og forklare usikkerhet uten handelsråd.",
-  "defaultSource": "Sjekk originalartiklene. Oppsummer endringer, konsekvenser for selskaper og bransjer samt risiko. Merk ubekreftede opplysninger.",
-  "defaultCombined": "Start med konklusjonen. Sammenlign rapporter, notater og tidligere vurderinger. Vis uenigheter, endringer og nøkkeltall å følge.",
-  "defaultTrend": "Beskriv de viktigste endringene over tid. Skill varige trender fra kortsiktige svingninger. Sammenlign periodene hvis de er oppgitt. Vis til funn for og imot, mangler i dataene og indikatorer å følge videre.",
+  "defaultRole":
+      "Skill fakta fra antakelser som finansanalytiker. Unngå handelsråd.",
+  "defaultSource":
+      "Beskriv den viktigste endringen, mulig virkning og største risiko.",
+  "defaultCombined": "Start med konklusjonen. Vurder motstridende funn og hva som kan endre vurderingen.",
+  "defaultTrend": "Skill varige trender fra kortvarige svingninger og påpek mangler i dataene.",
   "agentName": "Agentnavn",
   "researchTemplateHint":
       "Bare innstillingene kopieres. Rapporter og minne holdes atskilt.",
@@ -176,8 +178,15 @@ const Map<String, String> stringsNb = {
   "capUnavailable": "Ikke integrert",
   "reuseReports": "Gjenbruk rapporter når nyhetene er uendret",
   "reuseReportsHint": "Slår du av dette, gjentas analysen ved manuelle forespørsler. Det kan koste penger. Automatiske oppgaver hopper fortsatt over uendrede nyheter.",
+  "combinedSourceLimit": "Maks. kilder per samlerapport",
+  "combinedSourceHint": "Velg opptil {count} kilder etter når de publiserte sin siste relevante nyhet.",
+  "trendCountHint": "Velg opptil {count} nyheter fra ulike perioder og kilder.",
   "trendCount": "Maks antall nyheter per trendrapport",
   "webArticleLimit": "Maks artikler per kilde",
+  "webArticleLimitHint":
+      "Les opptil {count} utvalgte artikler, med de sist publiserte først.",
+  "webExcerptLimitHint":
+      "Opptil {count} tegn per artikkel. Lengre utdrag kan koste mer.",
   "webExcerptLimit": "Maks tegn per utdrag",
   "webResearch": "Dybdeanalyse",
   "webResearchOff": "Analyser overskrifter og tilgjengelige offentlige sammendrag uten å søke etter eller hente artikler.",
@@ -193,7 +202,7 @@ const Map<String, String> stringsNb = {
   "reportCandidates": "Artikler til utvalg",
   "reportSample": "Artikler i utvalget",
   "reportBasicData": "Standard · Overskrifter og tilgjengelige sammendrag",
-  "reportDeepData": "Dybdeanalyse · Først originaler, så sammendrag og til slutt overskrifter",
+  "reportDeepData": "Dybdeanalyse · Først de nyeste originalartiklene, så sammendrag og til slutt overskrifter",
   "combinedFee": "KI sammenfatter rapportene fra de ulike kildene. Det kan påløpe flere gebyrer.",
   "sourceReportFee": "KI velger nyheter til rapporten ut fra kilde og overskrift. Flere gebyrer kan påløpe.",
   "combinedReport": "Samlet rapport",

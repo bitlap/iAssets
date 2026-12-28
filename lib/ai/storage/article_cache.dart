@@ -68,7 +68,7 @@ class ArticleCache {
     final refs = <int, int>{};
     final chosen = <String, int>{};
     if (fetch != null) {
-      for (final (i, event) in packet.indexed) {
+      for (final (i, event) in newestEvidence(packet)) {
         final meta = index[event.id];
         if (meta == null || !ArticleReader.eligible(event)) continue;
         final n = counts[meta.origin] ?? 0;

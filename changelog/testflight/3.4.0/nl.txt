@@ -1,5 +1,5 @@
-• Werk bij vanaf build 146 zonder de app te verwijderen en controleer het model van elke agent. Onderzoek uit build 133 of ouder wordt niet overgenomen.
-• Start de app opnieuw en tik meteen op AI-onderzoek. Met actieve Pro-toegang zou de pagina na verificatie direct moeten openen zonder nogmaals te tikken.
+• Werk bij vanaf build 147 zonder de app te verwijderen en controleer het model van elke agent. Onderzoek uit build 133 of ouder wordt niet overgenomen.
+• Controleer de standaardlimiet van 10 bronnen per gecombineerd rapport. Zijn de conclusies kort en onderbouwd en onderscheiden ze schommelingen van blijvende veranderingen?
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

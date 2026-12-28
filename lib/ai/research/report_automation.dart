@@ -110,7 +110,12 @@ extension ReportAutomation on ResearchDesk {
           if (remaining.isEmpty) break;
         }
         if (latest.isNotEmpty) {
-          yield ReportInput.combined([for (final id in allowed) ?latest[id]]);
+          final ranking = CombinedSources(agent.combinedSourceLimit);
+          for (final id in allowed) {
+            if (latest[id] case final r?) ranking.add(id, r.events);
+          }
+          final inputs = [for (final id in ranking.selected) latest[id]!];
+          if (inputs.isNotEmpty) yield ReportInput.combined(inputs);
         }
       case ReportKind.trend:
         final full = await archive.review(agent, now: now);

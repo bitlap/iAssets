@@ -94,10 +94,11 @@ const Map<String, String> stringsDe = {
   "promptReset": "Standard wiederherstellen",
   "promptNotice":
       "Prompts gehen an das gewählte Modell. Keine sensiblen Daten eingeben.",
-  "defaultRole": "Analysiere als Finanzanalyst Anlagen. Trenne Fakten von Annahmen und benenne Unsicherheiten ohne Handelsempfehlungen.",
-  "defaultSource": "Prüfe die Originalartikel. Fasse Änderungen, Branchen- und Unternehmensfolgen sowie Risiken zusammen. Kennzeichne ungeprüfte Aussagen.",
-  "defaultCombined": "Beginne mit dem Fazit. Vergleiche Berichte, Notizen und frühere Bewertungen. Zeige Widersprüche, Korrekturen und wichtige Kennzahlen auf.",
-  "defaultTrend": "Beschreibe die wichtigsten Veränderungen im Zeitverlauf. Trenne anhaltende Trends von kurzfristigen Schwankungen. Vergleiche die angegebenen Zeiträume. Nenne Belege und Gegenbelege, Datenlücken und künftig relevante Kennzahlen.",
+  "defaultRole": "Trenne in der Finanzanalyse Fakten von Annahmen. Gib keine Handelsempfehlungen.",
+  "defaultSource":
+      "Nenne die wichtigste Änderung, mögliche Folgen und das größte Risiko.",
+  "defaultCombined": "Beginne mit dem Fazit. Wäge Gegenbelege ab und nenne, was das Urteil ändern könnte.",
+  "defaultTrend": "Trenne dauerhafte Trends von kurzen Schwankungen und benenne Datenlücken.",
   "agentName": "Agentenname",
   "researchTemplateHint": "Nur Einstellungen werden kopiert. Berichte und Gedächtnis bleiben getrennt.",
   "createFromPreset": "Aus Vorlage erstellen",
@@ -178,8 +179,15 @@ const Map<String, String> stringsDe = {
   "capUnavailable": "Nicht integriert",
   "reuseReports": "Berichte bei unveränderten Nachrichten wiederverwenden",
   "reuseReportsHint": "Wenn deaktiviert, wird bei manuellen Anfragen erneut analysiert. Dafür können Kosten anfallen. Automatische Aufgaben überspringen unveränderte Nachrichten weiterhin.",
+  "combinedSourceLimit": "Quellenlimit für Gesamtberichte",
+  "combinedSourceHint": "Bis zu {count} Quellen nach dem Datum ihrer neuesten relevanten Meldung auswählen.",
+  "trendCountHint":
+      "Bis zu {count} Meldungen aus verschiedenen Zeiträumen und Quellen.",
   "trendCount": "Max. Meldungen pro Trendbericht",
   "webArticleLimit": "Max. Artikel pro Quelle",
+  "webArticleLimitHint": "Bis zu {count} ausgewählte Artikel lesen, beginnend mit den zuletzt veröffentlichten.",
+  "webExcerptLimitHint":
+      "Bis zu {count} Zeichen pro Artikel. Längere Auszüge können mehr kosten.",
   "webExcerptLimit": "Max. Zeichen pro Auszug",
   "webResearch": "Tiefenrecherche",
   "webResearchOff": "Titel und vorhandene öffentliche Kurzfassungen auswerten, ohne zu suchen oder Artikel abzurufen.",
@@ -195,8 +203,7 @@ const Map<String, String> stringsDe = {
   "reportCandidates": "Artikel zur Auswahl",
   "reportSample": "Stichprobe",
   "reportBasicData": "Standard · Titel und verfügbare Kurzfassungen",
-  "reportDeepData":
-      "Vertiefte Recherche · Erst Originale, dann Kurzfassungen, dann Titel",
+  "reportDeepData": "Vertiefte Recherche · Erst die neuesten Originalartikel, dann Kurzfassungen, dann Titel",
   "combinedFee": "Die KI fasst die Berichte der einzelnen Quellen zusammen. Dabei können mehrfach Kosten entstehen.",
   "sourceReportFee": "Die KI wählt Beiträge für den Bericht nach Quelle und Titel aus. Mehrere Gebühren möglich.",
   "combinedReport": "Gesamtbericht",

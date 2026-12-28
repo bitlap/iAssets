@@ -92,10 +92,11 @@ const Map<String, String> stringsVi = {
   "promptReset": "Khôi phục mặc định",
   "promptNotice":
       "Câu lệnh được gửi đến mô hình đã chọn. Không nhập thông tin nhạy cảm.",
-  "defaultRole": "Là nhà phân tích đầu tư, hãy tách biệt sự thật và suy luận, nêu bất định và tránh khuyến nghị giao dịch.",
-  "defaultSource": "Kiểm tra bài gốc. Tóm tắt thay đổi, tác động đến doanh nghiệp và ngành, cùng rủi ro. Đánh dấu thông tin chưa xác minh.",
-  "defaultCombined": "Nêu kết luận trước. So sánh các báo cáo, ghi chú và đánh giá trước đây. Chỉ ra khác biệt, nhận định cần sửa và chỉ số cần theo dõi.",
-  "defaultTrend": "Trình bày các thay đổi chính theo thời gian. Phân biệt xu hướng bền vững với biến động ngắn hạn. So sánh các giai đoạn nếu có. Nêu bằng chứng ủng hộ và phản bác, hạn chế dữ liệu và các chỉ số cần theo dõi.",
+  "defaultRole": "Là nhà phân tích tài chính, hãy tách biệt sự thật với suy luận. Không khuyến nghị giao dịch.",
+  "defaultSource":
+      "Nêu thay đổi chính, tác động có thể xảy ra và rủi ro lớn nhất.",
+  "defaultCombined": "Nêu kết luận trước. Cân nhắc bằng chứng trái chiều và điều gì có thể thay đổi nhận định.",
+  "defaultTrend": "Phân biệt xu hướng kéo dài với biến động ngắn hạn. Nêu hạn chế của dữ liệu.",
   "agentName": "Tên tác nhân",
   "researchTemplateHint":
       "Chỉ sao chép cài đặt. Báo cáo và bộ nhớ được lưu riêng.",
@@ -176,8 +177,16 @@ const Map<String, String> stringsVi = {
   "capUnavailable": "Chưa tích hợp",
   "reuseReports": "Dùng lại báo cáo khi tin tức không đổi",
   "reuseReportsHint": "Khi tắt, yêu cầu thủ công sẽ phân tích lại và có thể phát sinh phí. Tác vụ tự động vẫn bỏ qua tin tức không đổi.",
+  "combinedSourceLimit": "Giới hạn nguồn cho báo cáo tổng hợp",
+  "combinedSourceHint": "Chọn tối đa {count} nguồn theo thời điểm đăng tin liên quan mới nhất của từng nguồn.",
+  "trendCountHint":
+      "Chọn tối đa {count} tin từ nhiều giai đoạn và nguồn khác nhau.",
   "trendCount": "Số tin tối đa mỗi báo cáo xu hướng",
   "webArticleLimit": "Số bài tối đa mỗi nguồn",
+  "webArticleLimitHint":
+      "Đọc tối đa {count} bài đã chọn, ưu tiên bài có thời gian đăng mới nhất.",
+  "webExcerptLimitHint":
+      "Tối đa {count} ký tự mỗi bài. Đoạn trích dài hơn có thể tốn thêm phí.",
   "webExcerptLimit": "Số ký tự tối đa mỗi đoạn trích",
   "webResearch": "Nghiên cứu chuyên sâu",
   "webResearchOff": "Phân tích tiêu đề và tóm tắt công khai có sẵn mà không tìm kiếm hay tải bài viết.",
@@ -193,8 +202,7 @@ const Map<String, String> stringsVi = {
   "reportCandidates": "Tin chờ chọn",
   "reportSample": "Tin trong mẫu",
   "reportBasicData": "Thông thường · Tiêu đề và tóm tắt có sẵn",
-  "reportDeepData":
-      "Nghiên cứu sâu · Ưu tiên bài gốc, sau đó là tóm tắt rồi tiêu đề",
+  "reportDeepData": "Nghiên cứu sâu · Ưu tiên bài gốc mới nhất, sau đó là tóm tắt rồi tiêu đề",
   "combinedFee":
       "AI tổng hợp báo cáo từ từng nguồn. Bạn có thể bị tính phí nhiều lần.",
   "sourceReportFee": "AI chọn tin cho báo cáo theo nguồn và tiêu đề. Có thể tính phí nhiều lần.",

@@ -10,6 +10,7 @@ import 'common/app_borders.dart';
 import 'common/app_tap_surface.dart';
 import 'common/app_choice_chip.dart';
 import 'common/app_option_tile.dart';
+import 'common/app_switch.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -322,8 +323,7 @@ class _SettingsPageState extends State<SettingsPage> {
         children: [
           ValueListenableBuilder<bool>(
             valueListenable: PrivacyService.instance.biometricLock,
-            builder: (context, enabled, _) => SwitchListTile(
-              minTileHeight: AppOptionSpacing.height,
+            builder: (context, enabled, _) => appSwitchTile(
               secondary: Icon(Icons.fingerprint, color: AppColors.accent),
               title: Text(
                 L10n.t('privacyBiometricLock'),
@@ -334,8 +334,6 @@ class _SettingsPageState extends State<SettingsPage> {
                 style: TextStyles.body13Grey,
               ),
               value: enabled,
-              activeTrackColor: AppColors.accent.withValues(alpha: .45),
-              activeThumbColor: AppColors.accent,
               onChanged: (value) async {
                 try {
                   if (value) {
@@ -375,8 +373,7 @@ class _SettingsPageState extends State<SettingsPage> {
           _buildGroupDivider(),
           ValueListenableBuilder<bool>(
             valueListenable: PrivacyService.instance.hideAmounts,
-            builder: (context, hidden, _) => SwitchListTile(
-              minTileHeight: AppOptionSpacing.height,
+            builder: (context, hidden, _) => appSwitchTile(
               secondary: Icon(Icons.shield_outlined, color: AppColors.accent),
               title: Text(
                 L10n.t('privacyHideAmounts'),
@@ -387,8 +384,6 @@ class _SettingsPageState extends State<SettingsPage> {
                 style: TextStyles.body13Grey,
               ),
               value: hidden,
-              activeTrackColor: AppColors.accent.withValues(alpha: .45),
-              activeThumbColor: AppColors.accent,
               onChanged: (value) async {
                 try {
                   await PrivacyService.instance.setHideAmounts(value);
@@ -915,7 +910,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   : SettingsConfig.syncScope,
               style: TextStyles.body13Grey,
             ),
-            trailing: Switch(
+            trailing: appSwitch(
               value: _syncSettings,
               onChanged: PlatformServices.isInternal
                   ? null
@@ -925,10 +920,6 @@ class _SettingsPageState extends State<SettingsPage> {
                       if (mounted) setState(() => _syncSettings = v);
                       if (v) await widget.onSyncToggled?.call();
                     }),
-              activeTrackColor: AppColors.accent.withValues(alpha: .45),
-              activeThumbColor: AppColors.accent,
-              inactiveThumbColor: AppColors.switchInactiveThumb,
-              inactiveTrackColor: AppColors.switchInactiveTrack,
             ),
           ),
           if (!_loadingSettings && _syncSettings) ...[

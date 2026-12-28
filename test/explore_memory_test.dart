@@ -7,6 +7,7 @@ import 'package:assets/ai/feeds/feed_source.dart';
 import 'package:assets/ai/core/research_agent.dart';
 import 'package:assets/ai/core/research_presets.dart';
 import 'package:assets/ai/research/research_desk.dart';
+import 'package:assets/ai/research/combined_sources.dart';
 import 'package:assets/ai/models/research_models.dart';
 import 'package:assets/ai/core/research_plan.dart';
 import 'package:assets/ai/core/research_runtime.dart';
@@ -33,6 +34,30 @@ void main() {
     source: Uri.parse('https://example.org/post/$n'),
     fact: title ?? 'Chip update $n',
   );
+  test('combined sources skip unrelated news, replace older matches and stop early', () {
+    final rank = CombinedSources(2);
+    final screened = <String>[];
+    for (final e in rank.candidates({
+      'old': [item(12)],
+      'mixed': [item(0), item(9)],
+      'irrelevant': [item(1)],
+      'recent': [item(2)],
+      'next': [item(3)],
+      'tie': [item(3)],
+    })) {
+      screened.add(e.key);
+      if (e.key != 'irrelevant') rank.add(e.key, [e.value.last]);
+    }
+    expect(screened, ['mixed', 'irrelevant', 'recent', 'next']);
+    expect(rank.selected, ['recent', 'next']);
+    final scheduled = CombinedSources(2);
+    scheduled.add('old', [item(12)]);
+    scheduled.add('mixed', [item(9)]);
+    scheduled.add('recent', [item(2)]);
+    scheduled.add('next', [item(3)]);
+    scheduled.add('tie', [item(3)]);
+    expect(scheduled.selected, rank.selected);
+  });
   late Directory root;
   late ResearchDesk desk;
   late SqliteResearchStore store;
@@ -333,11 +358,28 @@ void main() {
           ],
         ),
         trendCount: 200,
+        combinedSourceLimit: 5,
         reuseReports: false,
       );
       await store.save([a]);
       final saved = (await store.load()).single;
       expect(saved.trendCount, 200);
+      expect(agent.combinedSourceLimit, 10);
+      expect(saved.combinedSourceLimit, 5);
+      expect(() => a.copyWith(combinedSourceLimit: 30), throwsFormatException);
+      for (final old in [30, 50, 100]) {
+        final restored = ResearchAgent.fromJson({
+          ...a.toJson(),
+          'combinedSourceLimit': old,
+        });
+        expect(restored.combinedSourceLimit, 20);
+        expect(restored.trendCount, 200);
+      }
+      expect(
+        researchTemplates([saved], (key) => key).single.combinedSourceLimit,
+        5,
+      );
+      expect(() => a.copyWith(combinedSourceLimit: 0), throwsFormatException);
       expect(saved.reuseReports, isFalse);
       expect(
         researchTemplates([saved], (key) => key).single.reuseReports,

@@ -22,6 +22,9 @@ abstract final class ResearchLimits {
   ];
   static const screeningBatch = 32;
   static const recentEventsPerSource = 250;
+  static const maxCombinedSources = 20;
+  static const defaultCombinedSourceLimit = 10;
+  static const combinedSourceLimits = [1, 3, 5, 10, 15, maxCombinedSources];
   static const trendCounts = [20, 50, 100, 200];
   static const defaultTrendCount = 50;
   static const synthesisBatch = 8;

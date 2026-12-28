@@ -1,5 +1,5 @@
-• Oppdater fra bygg 146 uten å slette appen, og sjekk modellen til hver agent. Analyser fra bygg 133 eller eldre overføres ikke.
-• Start appen på nytt og trykk straks på KI-analyse. Med aktiv Pro-tilgang skal du komme direkte inn etter bekreftelsen uten å trykke igjen.
+• Oppdater fra bygg 147 uten å slette appen, og sjekk modellen til hver agent. Analyser fra bygg 133 eller eldre overføres ikke.
+• Sjekk standardgrensen på 10 kilder per samlerapport. Se om korte, underbygde konklusjoner skiller mellom kortvarige svingninger og varige endringer.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

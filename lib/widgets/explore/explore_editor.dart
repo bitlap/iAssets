@@ -84,6 +84,9 @@ class _EditorState extends State<_Editor> {
       : agent.profile;
 
   late bool reuseReports = section != _Section.agent || agent.reuseReports;
+  late int combinedSourceLimit = section == _Section.agent
+      ? agent.combinedSourceLimit
+      : ResearchLimits.defaultCombinedSourceLimit;
   late int trendCount = section == _Section.agent
       ? agent.trendCount
       : ResearchLimits.defaultTrendCount;
@@ -100,6 +103,7 @@ class _EditorState extends State<_Editor> {
     if (widget.ready(source.profile)) selectedModel = source.profile;
     webResearch = source.webResearch;
     reading = source.reading;
+    combinedSourceLimit = source.combinedSourceLimit;
     trendCount = source.trendCount;
     reuseReports = source.reuseReports;
     prompts = source.prompts;
@@ -322,6 +326,7 @@ class _EditorState extends State<_Editor> {
           (section == _Section.create ||
               webResearch != agent.webResearch ||
               reading != agent.reading ||
+              combinedSourceLimit != agent.combinedSourceLimit ||
               trendCount != agent.trendCount ||
               reuseReports != agent.reuseReports ||
               !selectedModel.matches(agent.profile) ||
@@ -345,6 +350,7 @@ class _EditorState extends State<_Editor> {
           profile: selectedModel,
           webResearch: webResearch,
           reading: reading,
+          combinedSourceLimit: combinedSourceLimit,
           trendCount: trendCount,
           reuseReports: reuseReports,
           prompts: prompts,
@@ -363,6 +369,7 @@ class _EditorState extends State<_Editor> {
                 profile: selectedModel,
                 webResearch: webResearch,
                 reading: reading,
+                combinedSourceLimit: combinedSourceLimit,
                 trendCount: trendCount,
                 reuseReports: reuseReports,
                 plan: plan,
@@ -500,8 +507,9 @@ class _EditorState extends State<_Editor> {
     String label,
     int current,
     List<int> options,
-    ValueChanged<int> change,
-  ) {
+    ValueChanged<int> change, {
+    required String hint,
+  }) {
     final currentItem = GlobalKey();
     return AppPopupMenuButton<int>(
       alignEnd: true,
@@ -534,20 +542,34 @@ class _EditorState extends State<_Editor> {
             ),
           ),
       ],
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 48),
-        child: Row(
-          spacing: AppLayout.sectionGap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          vertical: AppOptionSpacing.vertical,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Expanded(child: Text(L10n.t(label), style: _ExploreText.title)),
-            Text(
-              _count(current),
-              style: _ExploreText.title.copyWith(color: AppColors.accent),
+            Row(
+              spacing: AppLayout.sectionGap,
+              children: [
+                Expanded(child: Text(L10n.t(label), style: _ExploreText.title)),
+                Text(
+                  _count(current),
+                  style: _ExploreText.title.copyWith(color: AppColors.accent),
+                ),
+                Icon(
+                  Icons.arrow_drop_down,
+                  size: 20,
+                  color: AppColors.textSecondary,
+                ),
+              ],
             ),
-            Icon(
-              Icons.arrow_drop_down,
-              size: 20,
-              color: AppColors.textSecondary,
+            _tileDetail(
+              Text(
+                L10n.t(hint).replaceAll('{count}', _count(current)),
+                style: _ExploreText.detail,
+              ),
             ),
           ],
         ),
@@ -950,8 +972,16 @@ class _EditorState extends State<_Editor> {
             _explanation('goalPrivacy'),
           ]),
           _formCard([
-            _sectionHeading(Icons.show_chart_rounded, L10n.t('researchStocks')),
-            _explanation('researchStockHint'),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _sectionHeading(
+                  Icons.show_chart_rounded,
+                  L10n.t('researchStocks'),
+                ),
+                _tileDetail(_explanation('researchStockHint')),
+              ],
+            ),
             for (final stock in stocks)
               _StockLine(
                 stock,
@@ -1019,7 +1049,7 @@ class _EditorState extends State<_Editor> {
                 type: MaterialType.transparency,
                 child: Column(
                   children: [
-                    SwitchListTile.adaptive(
+                    appSwitchTile(
                       key: const ValueKey('web-research'),
                       contentPadding: const EdgeInsets.symmetric(
                         vertical: AppLayout.listItemGap,
@@ -1057,6 +1087,7 @@ class _EditorState extends State<_Editor> {
                           articles: value,
                           characters: reading.characters,
                         ),
+                        hint: 'webArticleLimitHint',
                       ),
                       const AppDivider(height: 1),
                       _readingLimit(
@@ -1067,6 +1098,7 @@ class _EditorState extends State<_Editor> {
                           articles: reading.articles,
                           characters: value,
                         ),
+                        hint: 'webExcerptLimitHint',
                       ),
                     ],
                   ],
@@ -1076,7 +1108,7 @@ class _EditorState extends State<_Editor> {
           _interactivePanel(
             Column(
               children: [
-                SwitchListTile.adaptive(
+                appSwitchTile(
                   key: const ValueKey('reuse-reports'),
                   contentPadding: const EdgeInsets.symmetric(
                     vertical: AppLayout.listItemGap,
@@ -1098,10 +1130,19 @@ class _EditorState extends State<_Editor> {
                 ),
                 const AppDivider(height: 1),
                 _readingLimit(
+                  'combinedSourceLimit',
+                  combinedSourceLimit,
+                  ResearchLimits.combinedSourceLimits,
+                  (value) => combinedSourceLimit = value,
+                  hint: 'combinedSourceHint',
+                ),
+                const AppDivider(height: 1),
+                _readingLimit(
                   'trendCount',
                   trendCount,
                   ResearchLimits.trendCounts,
                   (value) => trendCount = value,
+                  hint: 'trendCountHint',
                 ),
               ],
             ),
@@ -1136,7 +1177,7 @@ class _EditorState extends State<_Editor> {
             limit: 1200,
             multi: true,
           ),
-          SwitchListTile.adaptive(
+          appSwitchTile(
             key: const ValueKey('remember-note'),
             contentPadding: EdgeInsets.zero,
             title: Text(L10n.t('noteMemory'), style: _ExploreText.title),

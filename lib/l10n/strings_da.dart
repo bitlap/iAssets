@@ -91,10 +91,12 @@ const Map<String, String> stringsDa = {
   "promptTrend": "Trendrapport",
   "promptReset": "Gendan standard",
   "promptNotice": "Instruktionerne sendes til den valgte model. Undlad følsomme oplysninger.",
-  "defaultRole": "Som finansanalytiker skal du skelne fakta fra antagelser og forklare usikkerheder uden handelsråd.",
-  "defaultSource": "Kontrollér originalartiklerne. Opsummér ændringer, følger for virksomheder og brancher samt risici. Markér ubekræftede oplysninger.",
-  "defaultCombined": "Start med konklusionen. Sammenlign rapporter, noter og tidligere vurderinger. Angiv uenigheder, ændringer og nøgletal at følge.",
-  "defaultTrend": "Beskriv de vigtigste ændringer over tid. Skeln mellem varige tendenser og kortvarige udsving. Sammenlign perioderne, hvis de er angivet. Angiv belæg for og imod, mangler i data og indikatorer at følge.",
+  "defaultRole":
+      "Skeln som finansanalytiker mellem fakta og skøn. Undgå handelsråd.",
+  "defaultSource":
+      "Beskriv den vigtigste ændring, mulig effekt og største risiko.",
+  "defaultCombined": "Giv konklusionen først. Vej modstridende fund og angiv, hvad der kan ændre den.",
+  "defaultTrend": "Skeln mellem varige tendenser og korte udsving. Angiv datagrundlagets begrænsninger.",
   "agentName": "Agentnavn",
   "researchTemplateHint":
       "Kun indstillinger kopieres. Rapporter og hukommelse holdes adskilt.",
@@ -176,8 +178,15 @@ const Map<String, String> stringsDa = {
   "capUnavailable": "Ikke integreret",
   "reuseReports": "Genbrug rapporter ved uændrede nyheder",
   "reuseReportsHint": "Slår du fra, gentages analysen ved manuelle anmodninger. Det kan koste penge. Automatiske opgaver springer stadig uændrede nyheder over.",
+  "combinedSourceLimit": "Maks. kilder pr. samlet rapport",
+  "combinedSourceHint": "Vælg op til {count} kilder efter datoen for deres seneste relevante nyhed.",
+  "trendCountHint":
+      "Op til {count} nyheder fra forskellige perioder og kilder.",
   "trendCount": "Maks. antal nyheder i trendrapporten",
   "webArticleLimit": "Maks. artikler pr. kilde",
+  "webArticleLimitHint": "Læs op til {count} af de valgte artikler, nyeste først efter udgivelsesdato.",
+  "webExcerptLimitHint":
+      "Op til {count} tegn pr. artikel. Længere uddrag kan koste mere.",
   "webExcerptLimit": "Maks. tegn pr. uddrag",
   "webResearch": "Dybdegående analyse",
   "webResearchOff": "Analysér overskrifter og tilgængelige offentlige resuméer uden at søge efter eller hente artikler.",
@@ -193,7 +202,7 @@ const Map<String, String> stringsDa = {
   "reportCandidates": "Artikler til udvælgelse",
   "reportSample": "Artikler i stikprøven",
   "reportBasicData": "Standard · Overskrifter og tilgængelige resuméer",
-  "reportDeepData": "Dybdegående analyse · Først originaler, så resuméer og til sidst overskrifter",
+  "reportDeepData": "Dybdegående analyse · Først de nyeste originaler, så resuméer og til sidst overskrifter",
   "combinedFee": "AI sammenfatter rapporterne fra de enkelte kilder. Der kan blive opkrævet flere gebyrer.",
   "sourceReportFee": "AI vælger nyheder til rapporten ud fra kilde og overskrift. Flere gebyrer kan forekomme.",
   "combinedReport": "Samlet rapport",

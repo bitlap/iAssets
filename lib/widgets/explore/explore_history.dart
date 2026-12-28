@@ -339,7 +339,7 @@ class _FeedbackPanelState extends State<_FeedbackPanel>
                   style: _ExploreText.detail,
                 ),
               ),
-              Switch.adaptive(
+              appSwitch(
                 key: const ValueKey('remember-feedback'),
                 value: remember,
                 onChanged: busy ? null : (v) => setState(() => remember = v),

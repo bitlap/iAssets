@@ -63,12 +63,13 @@ Map<String, List<PublicEvidence>> sourcePackets(
   return result;
 }
 
-/// Screen the complete visible set. When several batches return more than
-/// the source limit, let the model rank the survivors again across batches.
+/// Screen the complete set before applying the per-source cut. Deep research
+/// uses publication time across batches. Ordinary reports re-rank by relevance.
 Future<List<PublicEvidence>> screenHeadlines(
   List<PublicEvidence> items,
   Future<List<int>> Function(List<PublicEvidence>) choose, {
   int limit = ResearchLimits.storiesPerSource,
+  bool newestFirst = false,
   void Function(int first, int last, int total)? onBatch,
 }) async {
   if (limit < 1 || limit > ResearchLimits.maxArticles) {
@@ -88,10 +89,15 @@ Future<List<PublicEvidence>> screenHeadlines(
           .toList();
       onBatch?.call(start + 1, start + batch.length, remaining.length);
       final ids = await choose(batch);
-      if (ids.length > limit) throw const FormatException("Too many headlines");
+      if (ids.length > (newestFirst ? batch.length : limit)) {
+        throw const FormatException("Too many headlines");
+      }
       selected.addAll(ids.map((id) => batch[id - 1]));
     }
     if (selected.length <= limit) return selected;
+    if (newestFirst) {
+      return newestEvidence(selected).take(limit).map((e) => e.$2).toList();
+    }
     remaining = selected;
   }
   return const [];
@@ -461,7 +467,7 @@ class ModelRequest {
            if (summarySignature.isNotEmpty) summarySignature,
            if (webResearch)
              [
-               'web-v3',
+               events.length > reading.articles ? 'web-v4-newest' : 'web-v3',
                reading.articles,
                reading.characters,
                for (final event in events) event.source.toString(),

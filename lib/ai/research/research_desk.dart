@@ -30,6 +30,7 @@ import '../storage/article_files.dart';
 import '../storage/research_credential.dart';
 import '../storage/research_database.dart';
 import '../storage/research_store.dart';
+import 'combined_sources.dart';
 import 'research_journal.dart';
 
 export '../platform/research_channel.dart';

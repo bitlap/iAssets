@@ -1,5 +1,5 @@
-• Aktualizujte ze sestavení 146 bez smazání aplikace a ověřte modely agentů. Výzkum ze sestavení 133 a starších se nepřenese.
-• Po restartu aplikace hned otevřete analýzu AI. S aktivním přístupem Pro by se měla po ověření otevřít přímo bez dalšího klepnutí.
+• Aktualizujte ze sestavení 147 bez smazání aplikace a ověřte modely agentů. Výzkum ze sestavení 133 a starších se nepřenese.
+• Ověřte výchozí limit 10 zdrojů souhrnné zprávy. Zkontrolujte, zda stručné a podložené závěry odlišují krátkodobé výkyvy od trvalých změn.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

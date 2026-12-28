@@ -92,10 +92,11 @@ const Map<String, String> stringsCs = {
   "promptReset": "Obnovit výchozí",
   "promptNotice":
       "Pokyny se odesílají vybranému modelu. Nezadávejte citlivé údaje.",
-  "defaultRole": "Jako investiční analytik odlišujte fakta od úsudků a uveďte nejistoty bez obchodních doporučení.",
-  "defaultSource": "Ověřte původní články. Shrňte změny, dopady na firmy a odvětví a rizika. Označte neověřené informace.",
-  "defaultCombined": "Začněte závěrem. Porovnejte zprávy, poznámky a dřívější hodnocení. Uveďte rozpory, změny a ukazatele ke sledování.",
-  "defaultTrend": "Popište klíčové změny v čase. Odlište trvalé trendy od krátkodobých výkyvů. Porovnejte zadaná období. Uveďte důkazy pro i proti, mezery v datech a ukazatele k dalšímu sledování.",
+  "defaultRole": "Jako finanční analytik oddělujte fakta od odhadů. Nedoporučujte obchody.",
+  "defaultSource": "Popište hlavní změnu, možný dopad a klíčové riziko.",
+  "defaultCombined":
+      "Začněte závěrem. Zvažte protichůdné důkazy a co by závěr změnilo.",
+  "defaultTrend": "Odlište trvalý trend od výkyvu a uveďte omezení dat.",
   "agentName": "Název agenta",
   "researchTemplateHint":
       "Zkopíruje se jen nastavení. Zprávy a paměť zůstanou oddělené.",
@@ -176,8 +177,14 @@ const Map<String, String> stringsCs = {
   "capUnavailable": "Neintegrováno",
   "reuseReports": "Použít existující přehledy, pokud se zprávy nezměnily",
   "reuseReportsHint": "Po vypnutí se analýza při ručním požadavku zopakuje a může být zpoplatněna. Automatické úlohy dál přeskakují nezměněné zprávy.",
+  "combinedSourceLimit": "Maximum zdrojů souhrnné zprávy",
+  "combinedSourceHint": "Podle data nejnovější relevantní zprávy z každého zdroje se vybere až {count} zdrojů.",
+  "trendCountHint": "Až {count} zpráv z různých období a zdrojů.",
   "trendCount": "Maximum zpráv v přehledu trendů",
   "webArticleLimit": "Max. článků na zdroj",
+  "webArticleLimitHint": "Z vybraných článků se podle data vydání načte nejvýše {count} nejnovějších.",
+  "webExcerptLimitHint":
+      "Až {count} znaků na článek. Delší úryvky mohou být dražší.",
   "webExcerptLimit": "Max. znaků v úryvku",
   "webResearch": "Hloubkový průzkum",
   "webResearchOff": "Analýza titulků a dostupných veřejných souhrnů bez vyhledávání a stahování článků.",
@@ -192,8 +199,7 @@ const Map<String, String> stringsCs = {
   "reportCandidates": "Články k výběru",
   "reportSample": "Články ve vzorku",
   "reportBasicData": "Běžný režim · Titulky a dostupné souhrny",
-  "reportDeepData":
-      "Hloubkový průzkum · Nejprve originály, pak souhrny a nakonec titulky",
+  "reportDeepData": "Hloubkový průzkum · Nejprve nejnovější originály, pak souhrny a nakonec titulky",
   "combinedFee": "AI shrne zprávy z jednotlivých zdrojů. Poplatek může být účtován vícekrát.",
   "sourceReportFee": "Při tvorbě zprávy AI vybírá články podle zdroje a titulku. Může vzniknout více poplatků.",
   "combinedReport": "Souhrnná zpráva",

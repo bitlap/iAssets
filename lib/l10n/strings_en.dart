@@ -89,10 +89,11 @@ const Map<String, String> stringsEn = {
   "promptReset": "Restore defaults",
   "promptNotice":
       "Prompts go to the selected model. Leave out sensitive information.",
-  "defaultRole": "You are a professional financial investment analyst. Separate verified facts from inferences, explain uncertainty and avoid trading advice.",
-  "defaultSource": "Find and check the original articles. Summarize key developments, effects on companies and industries, and major risks. Flag unverified claims.",
-  "defaultCombined": "Lead with the main finding. Compare agreements and contradictions across reports. Revisit notes and prior feedback, explain what has changed and identify indicators to track.",
-  "defaultTrend": "Trace key changes over time. Separate sustained trends from short-term fluctuations. Compare periods when provided. Cite evidence for and against the assessment, explain gaps and identify indicators to monitor next.",
+  "defaultRole": "As a financial analyst, separate facts from inference. Give no trading advice.",
+  "defaultSource":
+      "Explain the key change, its likely impact and the main risk.",
+  "defaultCombined": "Lead with the assessment. Weigh conflicting evidence and say what would change it.",
+  "defaultTrend": "Distinguish persistent trends from short-term moves. Flag gaps in evidence.",
   "agentName": "Agent name",
   "researchTemplateHint":
       "Only settings are copied. Reports and memory stay separate.",
@@ -173,8 +174,15 @@ const Map<String, String> stringsEn = {
   "capUnavailable": "Not integrated",
   "reuseReports": "Reuse matching reports",
   "reuseReportsHint": "Turn off to rerun manual analyses. Scheduled tasks still skip unchanged inputs.",
+  "combinedSourceLimit": "Max sources per combined report",
+  "combinedSourceHint": "Use up to {count} sources, ranked by when each published its latest relevant story.",
+  "trendCountHint":
+      "Sample up to {count} stories across time periods and sources.",
   "trendCount": "Max news items per trend report",
   "webArticleLimit": "Max articles per source",
+  "webArticleLimitHint":
+      "Read up to {count} selected articles, newest first by publication date.",
+  "webExcerptLimitHint": "Use up to {count} characters per article. Longer excerpts may cost more.",
   "webExcerptLimit": "Max characters per excerpt",
   "webResearch": "Deep research",
   "webResearchOff": "Use headlines and available public summaries without searching or fetching articles.",
@@ -190,8 +198,7 @@ const Map<String, String> stringsEn = {
   "reportCandidates": "Candidate stories",
   "reportSample": "Sampled stories",
   "reportBasicData": "Standard · Headlines and available summaries",
-  "reportDeepData":
-      "Deep research · Original articles, then summaries, then headlines",
+  "reportDeepData": "Deep research · Newest original articles first, then summaries, then headlines",
   "combinedFee": "Missing source reports may require multiple paid calls.",
   "sourceReportFee":
       "AI filters by source and headline. Multiple charges may apply.",

@@ -215,6 +215,10 @@ void main() {
         ]);
         expect(data['response_format'], isNull);
         expect(
+          data['messages'].first['content'],
+          contains('One factual sentence, at most 240 characters'),
+        );
+        expect(
           data['messages'].last['content'],
           contains(item.source.toString()),
         );

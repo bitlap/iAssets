@@ -32,6 +32,18 @@ void main() {
   tearDownAll(() => storage.deleteSync(recursive: true));
   tearDown(() => L10n.applyLanguage(L10n.langZh));
 
+  test('关闭开关时滑块与轨道在深浅主题下均清晰可辨', () {
+    final previous = AppColors.isDark ? Brightness.dark : Brightness.light;
+    addTearDown(() => AppColors.applyBrightness(previous));
+    for (final brightness in Brightness.values) {
+      AppColors.applyBrightness(brightness);
+      final thumb = AppColors.switchInactiveThumb.computeLuminance() + .05;
+      final track = AppColors.switchInactiveTrack.computeLuminance() + .05;
+      final contrast = thumb > track ? thumb / track : track / thumb;
+      expect(contrast, greaterThanOrEqualTo(3), reason: brightness.name);
+    }
+  });
+
   testWidgets('资产保存等待持久化，失败保留输入且不重复提交', (tester) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(390, 844);
