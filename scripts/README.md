@@ -152,7 +152,7 @@ Android 构建成功后，[APK 同步工作流](../.github/workflows/android-pre
 
 ## App Store 与 TestFlight 文案
 
-App Store 产品描述和 TestFlight Beta 产品描述使用 `changelog/app_store/<App 语言代码>.txt`。产品描述前六项与 README、官网一致，依次为总览、收益日历、资产预测、股票、加密货币和资产。TestFlight 用推广文本替换开场总览，省略购买条款。名称、副标题与推广文本使用同目录 `metadata.json`，其中 31 种 App 语言对应 32 个商店地区，英美共用英文。使用前运行发布文案检查。重要功能变更同时维护全部语言的产品描述与 `keywords.json`，不得仅更新版本日志或测试重点；每次发布比较本地来源与后台现状，按授权更新并回读共享产品描述。版本更新说明只维护 `changelog/<版本>.md` 的中简、中繁、英文三段；App Store/TestFlight 发布时按平台需要另行翻译其他语言，译文及回读结果保存在本次发布证据目录，不要求写回版本日志。
+App Store 产品描述和 TestFlight Beta 产品描述使用 `changelog/app_store/<App 语言代码>.txt`。产品描述前六项与 README、官网一致，依次为总览、收益日历、资产预测、股票、加密货币和资产。TestFlight 以推广文本开场，仅在总览正文与推广文本相同时省略重复段落，并去掉商店购买方案。名称、副标题与推广文本使用同目录 `metadata.json`，其中 31 种 App 语言对应 32 个商店地区，英美共用英文。使用前运行发布文案检查。重要功能变更同时维护全部语言的产品描述与 `keywords.json`，不得仅更新版本日志或测试重点；每次发布比较本地来源与后台现状，按授权更新并回读共享产品描述。版本更新说明只维护 `changelog/<版本>.md` 的中简、中繁、英文三段；App Store/TestFlight 发布时按平台需要另行翻译其他语言，译文及回读结果保存在本次发布证据目录，不要求写回版本日志。
 
 TestFlight 的 What to Test 保留两条测试重点与必要限制，可按构建选择省略重复的版本日志。生成方式、历史构建保护和翻译规则见 [测试说明维护](../changelog/testflight/README.md)。
 
