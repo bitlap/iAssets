@@ -222,7 +222,7 @@ const Map<String, String> stringsMs = {
   "researchGlobal": "Dikongsi semua. Mengubah atau membuang URL memadam arkibnya bagi ejen berkaitan.",
   "researchMacroDesc": "Pantau Fed, pertumbuhan dan inflasi AS.",
   "researchChipDesc": "Pantau cip AI, GPU dan pusat data.",
-  "feedFrequencyHint": "Secara lalai, berita yang dimuat turun dalam 24 jam terakhir digunakan semula apabila dibuka. Pilih selang untuk mengemas kini di latar belakang juga.",
+  "feedFrequencyHint": "Selang lalai ialah 3 jam. Sistem menjadualkan kemas kini latar belakang. Apabila dibuka, berita yang diambil dalam 24 jam lalu digunakan semula.",
   "researchOptions": "Automasi dan pemberitahuan",
   "exploreAuto":
       "Berita disegar tanpa AI. Tetapkan setiap laporan secara berasingan.",

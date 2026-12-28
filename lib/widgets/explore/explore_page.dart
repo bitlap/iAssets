@@ -335,6 +335,14 @@ class _ExplorePageState extends State<ExplorePage>
         agents.expand((a) => a.plan.sources),
       );
       await store.save(agents, library: sources, onlyIfNew: true);
+      // Startup scheduling runs before the first workspace exists.
+      final saved = await store.load();
+      try {
+        await desk.schedule(saved);
+      } catch (_) {
+        if (mounted) CenterToast.warning(context, L10n.t('exploreFailure'));
+      }
+      return saved;
     }
     return store.load();
   }

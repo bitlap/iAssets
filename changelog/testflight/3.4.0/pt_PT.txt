@@ -1,5 +1,5 @@
-• Atualize a partir da compilação 147 sem apagar a aplicação e verifique o modelo de cada agente. As pesquisas da 133 ou anteriores não serão importadas.
-• Confirme o limite predefinido de 10 fontes por relatório combinado. Verifique se as conclusões são breves, fundamentadas e distinguem oscilações de alterações duradouras.
+• Atualize a partir da compilação 148 sem apagar a aplicação e verifique o modelo de cada agente. As pesquisas da 133 ou anteriores não serão importadas.
+• Confirme que os novos agentes usam o intervalo de 3 horas e que os anteriores mantêm as definições. Permita notificações. A primeira sincronização deve ser silenciosa. Consulte os avisos seguintes na Central de notificações.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

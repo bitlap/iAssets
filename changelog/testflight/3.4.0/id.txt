@@ -1,5 +1,5 @@
-• Perbarui dari build 147 tanpa menghapus aplikasi dan periksa model setiap agen. Riset dari build 133 atau lebih lama tidak diimpor.
-• Periksa batas bawaan 10 sumber per laporan gabungan. Pastikan kesimpulan ringkas, didukung bukti, dan membedakan fluktuasi sesaat dari perubahan jangka panjang.
+• Perbarui dari build 148 tanpa menghapus aplikasi dan periksa model setiap agen. Riset dari build 133 atau lebih lama tidak diimpor.
+• Pastikan agen baru menggunakan interval 3 jam dan interval lama tetap sama. Izinkan pemberitahuan. Sinkronisasi pertama harus senyap. Periksa pembaruan berikutnya di Pusat Pemberitahuan.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

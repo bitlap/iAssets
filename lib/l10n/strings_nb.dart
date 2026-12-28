@@ -225,7 +225,7 @@ const Map<String, String> stringsNb = {
   "researchGlobal": "Delt av alle. Endring eller fjerning av en URL sletter arkivet for alle tilknyttede analytikere.",
   "researchMacroDesc": "Følg Fed, vekst og inflasjon i USA.",
   "researchChipDesc": "Følg KI-brikker, GPU-er og datasentre.",
-  "feedFrequencyHint": "Som standard gjenbrukes nyheter hentet de siste 24 timene ved åpning. Velg et intervall for å oppdatere også i bakgrunnen.",
+  "feedFrequencyHint": "Standardintervallet er 3 timer. Systemet planlegger bakgrunnsoppdateringer. Ved åpning brukes nyheter hentet de siste 24 timene på nytt.",
   "researchOptions": "Automatisering og varsler",
   "exploreAuto":
       "Nyheter oppdateres uten KI. Velg innstillinger per rapporttype.",

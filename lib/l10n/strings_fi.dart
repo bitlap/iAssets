@@ -220,7 +220,7 @@ const Map<String, String> stringsFi = {
   "researchGlobal": "Kaikille yhteinen. URL-osoitteen muutos tai poisto tyhjentää sen arkiston kaikilta liitetyiltä agenteilta.",
   "researchMacroDesc": "Seuraa Fediä, Yhdysvaltain kasvua ja inflaatiota.",
   "researchChipDesc": "Seuraa tekoälysiruja, GPU:ita ja datakeskuksia.",
-  "feedFrequencyHint": "Avattaessa käytetään oletuksena viimeisten 24 tunnin aikana haettuja uutisia. Valitse päivitysväli, jos haluat päivityksiä myös taustalla.",
+  "feedFrequencyHint": "Oletusväli on 3 tuntia. Järjestelmä ajoittaa taustapäivitykset. Avattaessa käytetään viimeisten 24 tunnin aikana haettuja uutisia.",
   "researchOptions": "Automaatio ja ilmoitukset",
   "exploreAuto":
       "Uutiset päivittyvät ilman mallia. Määritä raporttityypit erikseen.",

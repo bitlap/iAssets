@@ -223,7 +223,7 @@ const Map<String, String> stringsNl = {
   "researchGlobal": "Gedeeld door iedereen. Wijzigen of verwijderen van een URL wist het bijbehorende archief voor alle gekoppelde agenten.",
   "researchMacroDesc": "Volg de Fed, groei en inflatie in de VS.",
   "researchChipDesc": "Volg AI-chips, GPU’s en datacenters.",
-  "feedFrequencyHint": "Bij het openen wordt standaard nieuws van de laatste 24 uur hergebruikt. Kies een interval om ook op de achtergrond te vernieuwen.",
+  "feedFrequencyHint": "Standaard elke 3 uur. Het systeem plant updates op de achtergrond. Bij openen worden berichten van de afgelopen 24 uur hergebruikt.",
   "researchOptions": "Automatisering en meldingen",
   "exploreAuto":
       "Nieuws verversen gebruikt geen AI. Stel elk rapport apart in.",

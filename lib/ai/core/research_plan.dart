@@ -59,7 +59,7 @@ class ResearchPlan {
     List<FeedSpec> subscriptions = const [],
     this.description = '',
     this.stocks = const [],
-    this.hours = 0,
+    this.hours = 3,
     this.reports = const {},
     this.alerts = false,
     this.paused = false,

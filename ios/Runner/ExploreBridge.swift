@@ -183,6 +183,11 @@ final class ExploreBridge {
       }
       result(0)
     case "alert":
+      let status = await center.notificationSettings().authorizationStatus
+      guard status == .authorized || status == .provisional || status == .ephemeral else {
+        result(FlutterError(code: "notifications_disabled", message: nil, details: nil))
+        return
+      }
       guard let id = args["id"] as? String else { throw CocoaError(.coderInvalidValue) }
       let content = UNMutableNotificationContent()
       content.title = "iAssets"

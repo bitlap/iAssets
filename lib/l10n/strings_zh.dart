@@ -210,7 +210,7 @@ const Map<String, String> stringsZh = {
   "researchGlobal": "所有智能体共用。修改或移除地址会清除关联智能体在该地址的归档。",
   "researchMacroDesc": "跟踪美联储政策、美国经济增长与通胀。",
   "researchChipDesc": "跟踪 AI 芯片、GPU 与数据中心动态。",
-  "feedFrequencyHint": "打开时默认复用 24 小时内的资讯。选择间隔后按该间隔更新，也会安排后台刷新。",
+  "feedFrequencyHint": "默认每 3 小时刷新，后台执行时间由系统决定。「打开时」复用 24 小时内的资讯。",
   "researchOptions": "自动化与提醒",
   "exploreAuto": "资讯刷新不调用模型。三类报告可分别设置。",
   "autoFeeds": "自动刷新资讯",

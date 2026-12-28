@@ -88,8 +88,10 @@ import workmanager_apple
     _ center: UNUserNotificationCenter, willPresent notification: UNNotification,
     withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
   ) {
-    if notification.request.identifier.hasPrefix(MaturityNotifications.prefix) ||
-       notification.request.identifier.hasPrefix(ExploreBridge.prefix) {
+    if notification.request.identifier.hasPrefix(ExploreBridge.prefix) {
+      // Most feed updates arrive while the user is reading the app.
+      completionHandler([.banner, .list, .sound])
+    } else if notification.request.identifier.hasPrefix(MaturityNotifications.prefix) {
       completionHandler([.banner, .sound])
     } else {
       super.userNotificationCenter(center, willPresent: notification, withCompletionHandler: completionHandler)

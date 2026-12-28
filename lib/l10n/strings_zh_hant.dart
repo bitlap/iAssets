@@ -211,7 +211,7 @@ const Map<String, String> stringsZhHant = {
   "researchGlobal": "所有智慧代理共用。更改或移除網址會清除關聯智慧代理在該網址的封存資料。",
   "researchMacroDesc": "追蹤美國聯準會政策、經濟成長與通膨。",
   "researchChipDesc": "追蹤 AI 晶片、GPU 與資料中心動態。",
-  "feedFrequencyHint": "開啟時預設沿用 24 小時內的資訊。選擇間隔後會按該間隔更新，並安排背景更新。",
+  "feedFrequencyHint": "預設每 3 小時更新，背景執行時間由系統決定。「開啟時」會沿用 24 小時內的資訊。",
   "researchOptions": "自動化與提醒",
   "exploreAuto": "更新資訊不會呼叫模型。三類報告可分別設定。",
   "autoFeeds": "自動更新資訊",

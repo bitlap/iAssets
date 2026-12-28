@@ -214,7 +214,7 @@ const Map<String, String> stringsKo = {
   "researchGlobal": "모든 에이전트이 공유합니다. URL 변경 또는 삭제 시 연결된 에이전트의 해당 자료가 삭제됩니다.",
   "researchMacroDesc": "미국 통화 정책, 성장 및 물가 추적",
   "researchChipDesc": "AI 반도체, GPU 및 데이터 센터 추적",
-  "feedFrequencyHint": "기본적으로 열 때 지난 24시간 내에 가져온 뉴스를 사용합니다. 주기를 선택하면 해당 주기에 따라 갱신하고 백그라운드 새로고침도 예약합니다.",
+  "feedFrequencyHint": "기본 간격은 3시간입니다. 백그라운드 새로 고침 시점은 시스템이 정합니다. 열 때는 지난 24시간 동안 가져온 뉴스를 재사용합니다.",
   "researchOptions": "자동화 및 알림",
   "exploreAuto": "뉴스 새로고침에는 모델을 사용하지 않습니다. 보고서 유형별로 설정하세요.",
   "autoFeeds": "뉴스 자동 새로고침",

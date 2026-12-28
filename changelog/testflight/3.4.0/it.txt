@@ -1,5 +1,5 @@
-• Aggiorna dalla build 147 senza eliminare l’app e verifica il modello di ciascun agente. Le ricerche della build 133 o precedenti non vengono importate.
-• Verifica il limite predefinito di 10 fonti per rapporto combinato. Controlla se le conclusioni sono concise, documentate e distinguono le oscillazioni dai cambiamenti duraturi.
+• Aggiorna dalla build 148 senza eliminare l’app e verifica il modello di ciascun agente. Le ricerche della build 133 o precedenti non vengono importate.
+• Verifica che i nuovi agenti usino un intervallo di 3 ore e che quelli esistenti mantengano il proprio. Consenti le notifiche. La prima sincronizzazione è silenziosa. Controlla gli avvisi successivi nel Centro Notifiche.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

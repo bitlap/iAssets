@@ -227,7 +227,7 @@ const Map<String, String> stringsSv = {
   "researchGlobal": "Delas av alla. Om en URL ändras eller tas bort raderas dess arkiv för alla kopplade analytiker.",
   "researchMacroDesc": "Följ Fed, tillväxt och inflation i USA.",
   "researchChipDesc": "Följ AI-chip, GPU:er och datacenter.",
-  "feedFrequencyHint": "Vid öppning återanvänds som standard nyheter som hämtats de senaste 24 timmarna. Välj ett intervall för att även uppdatera i bakgrunden.",
+  "feedFrequencyHint": "Standardintervallet är 3 timmar. Systemet schemalägger bakgrundsuppdateringar. Vid öppning återanvänds nyheter hämtade de senaste 24 timmarna.",
   "researchOptions": "Automatisering och notiser",
   "exploreAuto": "Nyheter uppdateras utan AI. Ställ in varje rapport separat.",
   "autoFeeds": "Uppdatera nyheter automatiskt",

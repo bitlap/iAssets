@@ -276,7 +276,7 @@ class ResearchDesk extends ChangeNotifier {
     final interval = Duration(hours: a.plan.hours == 0 ? 24 : a.plan.hours)
         .inMilliseconds;
     var completed = 0, added = 0, changedFeeds = 0, changedItems = 0;
-    var sendAlert = false;
+    int? previousAlert, reservedAlert;
     var total = 0;
     void record() =>
         _progress[a.id] = (completed: completed, total: total, added: added);
@@ -393,12 +393,14 @@ class ResearchDesk extends ChangeNotifier {
           added += committed.added;
           final alert = committed.alert;
           issues.remove(feed.id);
-          if (alert) j.lastAlert = now;
+          if (alert) {
+            previousAlert ??= j.lastAlert;
+            reservedAlert = j.lastAlert = now;
+          }
           if (committed.updates > 0) {
             changedFeeds++;
             changedItems += committed.updates;
           }
-          sendAlert = sendAlert || alert;
         } on _SubscriptionChanged {
           return;
         } catch (error) {
@@ -419,9 +421,9 @@ class ResearchDesk extends ChangeNotifier {
         }
       }
       if (valid()) {
-        if (sendAlert && _mobile) {
+        if (reservedAlert != null && _mobile) {
           final format = NumberFormat.decimalPattern(L10n.intlLocale);
-          await _alert(
+          final sent = await _alert(
             a.id,
             [
               L10n.t('exploreUpdate'),
@@ -429,6 +431,7 @@ class ResearchDesk extends ChangeNotifier {
               '${L10n.t("reportNews")} · ${format.format(changedItems)}',
             ].join('  '),
           );
+          if (sent) reservedAlert = null;
         }
         if (issues.isNotEmpty) {
           failed.add(a.id);
@@ -440,12 +443,22 @@ class ResearchDesk extends ChangeNotifier {
       if (foreground && (!valid() || completed != total)) {
         _progress.remove(a.id);
       }
-      _busy.remove(a.id);
-      notifyListeners();
+      try {
+        if (_mobile && reservedAlert != null) {
+          final j = _journals[a.id];
+          if (j != null && j.lastAlert == reservedAlert) {
+            j.lastAlert = previousAlert!;
+          }
+          await archive.releaseAlert(a.id, reservedAlert, previousAlert!);
+        }
+      } finally {
+        _busy.remove(a.id);
+        notifyListeners();
+      }
     }
   }
 
-  Future<void> _alert(
+  Future<bool> _alert(
     String id,
     String body, {
     String category = 'feed',
@@ -456,8 +469,10 @@ class ResearchDesk extends ChangeNotifier {
         'body': body,
       });
       alertFailures.remove(id);
+      return true;
     } catch (_) {
       alertFailures.add(id);
+      return false;
     }
   }
 

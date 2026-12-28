@@ -391,9 +391,9 @@
     }
   ],
   "review": {
-    "uiSha256": "71de11d8b501c704dc1313cb1ea8907020cc739c206b8ecec5223d883fee168c",
+    "uiSha256": "ca8008a1a56aa537a81d6ee2079e7332aeb52a4a65e83a1219cb4b1c0959b7d9",
     "iosManifestSha256": "92e62497e15cbc2382164e986fa3c30ca4973ae03b44a92ede334744382dbfef",
     "androidCaptureSha256": "8be4e80e19f1cfb2b1320bb221499701d7ff84cfbfac7d5b394f47fa324c55a9",
-    "reason": "已核对手机与平板三语六个展示场景，AI 投研预置提示词与报告输出未出现在展示图中，保留原图。"
+    "reason": "已复核三语手机和平板共 72 张展示图。3.4.0（149）只调整投研刷新设置与系统通知，六个展示场景、平板分栏和 Android 内测标识未变。"
   }
 }

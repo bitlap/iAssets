@@ -1,5 +1,5 @@
-• Uppdatera från bygge 147 utan att radera appen och kontrollera varje agents modell. Analyser från bygge 133 eller äldre överförs inte.
-• Kontrollera standardgränsen på 10 källor per samlad rapport. Skiljer de korta, underbyggda slutsatserna tillfälliga svängningar från bestående förändringar?
+• Uppdatera från bygge 148 utan att radera appen och kontrollera varje agents modell. Analyser från bygge 133 eller äldre överförs inte.
+• Kontrollera att nya agenter har ett intervall på 3 timmar och att gamla inställningar finns kvar. Tillåt notiser. Första synkroniseringen ska vara tyst. Se senare uppdateringar i Notiscenter.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

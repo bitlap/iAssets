@@ -269,6 +269,17 @@ class ResearchArchive {
     return (alert: alert, updates: updates, added: added, accepted: accepted);
   });
 
+  // A failed handoff must not suppress the next update. A concurrent worker
+  // may already have posted a newer alert, so only revert this reservation.
+  Future<void> releaseAlert(String agent, int reserved, int previous) =>
+      db.run((d) {
+        d.execute('UPDATE checkpoints SET alert=? WHERE agent=? AND alert=?', [
+          previous,
+          agent,
+          reserved,
+        ]);
+      });
+
   Future<void> follow(String id, String query, int? cursor) => db.run((d) {
     final term = query.trim();
     if (term.isEmpty || term.length > 240) {

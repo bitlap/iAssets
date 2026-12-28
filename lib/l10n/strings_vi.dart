@@ -224,7 +224,7 @@ const Map<String, String> stringsVi = {
   "researchGlobal": "Dùng chung. Đổi hoặc xóa URL sẽ xóa kho tin của URL đó cho mọi tác nhân liên kết.",
   "researchMacroDesc": "Theo dõi Fed, tăng trưởng và lạm phát Mỹ.",
   "researchChipDesc": "Theo dõi chip AI, GPU và trung tâm dữ liệu.",
-  "feedFrequencyHint": "Khi mở, ứng dụng mặc định dùng lại tin đã tải trong 24 giờ qua. Chọn khoảng thời gian để cập nhật cả trong nền.",
+  "feedFrequencyHint": "Mặc định 3 giờ một lần. Hệ thống lên lịch cập nhật nền. Khi mở, ứng dụng dùng lại tin đã tải trong 24 giờ qua.",
   "researchOptions": "Tự động hóa và thông báo",
   "exploreAuto": "Làm mới tin không dùng AI. Cài đặt riêng từng loại báo cáo.",
   "autoFeeds": "Tự động làm mới tin",

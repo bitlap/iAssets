@@ -1,5 +1,5 @@
-• Update from build 147 without deleting the app and check each agent’s linked model. Research from build 133 or earlier won’t transfer.
-• Check the default limit of 10 sources per combined report in AI Research. Look for concise, supported findings that separate short-term moves from lasting changes.
+• Update from build 148 without deleting the app and check each agent’s linked model. Research from build 133 or earlier won’t transfer.
+• Check that new agents default to 3 hours and existing intervals stay unchanged. Allow notifications. The first sync should be silent. Look for later updates in Notification Center.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

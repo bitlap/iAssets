@@ -51,7 +51,12 @@ void main() {
           return [event];
         },
       );
-      final a = agent.copyWith(plan: ResearchPlan(subscriptions: plan.sources));
+      final a = agent.copyWith(
+        plan: ResearchPlan.fromJson(
+          ResearchPlan(subscriptions: plan.sources, hours: 0).toJson(),
+        ),
+      );
+      expect(a.plan.hours, 0);
       final desk = open();
       await desk.refresh(a, onOpen: true);
       await desk.refresh(a, onOpen: true);
@@ -71,14 +76,21 @@ void main() {
         j.attempts[feed.id] = j.checked[feed.id] = time;
       }
 
+      age(2);
+      final defaults = agent.copyWith(
+        plan: ResearchPlan(subscriptions: plan.sources),
+      );
+      await restarted.refresh(defaults);
+      expect(calls, 1);
       age(23);
+      await restarted.refresh(a);
       await restarted.refresh(a, onOpen: true);
       expect(calls, 1);
       // Age both agents, otherwise the second one still has a fresh response.
       await restarted.archive.db.run(
         (db) => db.execute('UPDATE checkpoints SET checked=0'),
       );
-      await restarted.refresh(agent, onOpen: true);
+      await restarted.refresh(defaults);
       expect(calls, 2);
       await restarted.refresh(a, manual: true);
       expect(calls, 3);
@@ -198,6 +210,44 @@ void main() {
     expect(ResearchPlan.accepts('https://x.y/?token=private'), isFalse);
     expect(ResearchPlan.accepts('https://user@x.y/'), isFalse);
   });
+
+  test(
+    'failed notification releases only its own cooldown across restarts',
+    () async {
+      final dir = await Directory.systemTemp.createTemp('feed-alert-');
+      addTearDown(() => dir.delete(recursive: true));
+      final archive = ResearchDesk(directory: dir).archive;
+      final a = agent.copyWith(
+        plan: ResearchPlan(subscriptions: plan.sources, alerts: true),
+      );
+      final start = event.publishedAt.millisecondsSinceEpoch;
+      final previous = start - const Duration(hours: 9).inMilliseconds;
+      Future<bool> update(int offset, int last) async {
+        final result = await archive.ingest(
+          a,
+          feed.id,
+          [event],
+          {event.id: 'revision $offset'},
+          start + offset,
+          last,
+        );
+        return result.alert;
+      }
+
+      Future<int> restored() async =>
+          (await ResearchDesk(directory: dir).archive.load())[a.id]!.lastAlert;
+
+      expect(await update(0, previous), isFalse);
+      expect(await update(1, previous), isTrue);
+      await archive.releaseAlert(a.id, start + 1, previous);
+      expect(await restored(), previous);
+      expect(await update(1, previous), isFalse);
+      expect(await update(2, previous), isTrue);
+      await archive.releaseAlert(a.id, start + 1, previous);
+      expect(await restored(), start + 2);
+      expect(await update(3, await restored()), isFalse);
+    },
+  );
 
   test(
     'alerts skip backfill and duplicates, corrected evidence marks history',

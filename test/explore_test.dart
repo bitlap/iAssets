@@ -249,6 +249,7 @@ void main() {
     for (final a in agents) {
       expect(a.plan.sources, isNotEmpty);
       expect(a.plan.alerts, isTrue);
+      expect(a.plan.hours, 3);
       expect(a.plan.hasReports, isFalse);
       expect(a.profile.remote, isFalse);
       expect(a.webResearch, isTrue);
@@ -564,14 +565,14 @@ void main() {
   });
 
   test(
-    'presets enable deep reports without scheduling background refreshes',
+    'presets refresh every three hours with automatic reports off',
     () async {
       L10n.applyLanguage('zh');
       final presets = researchPresets(L10n.t);
       expect(presets.map((p) => p.name), ['美股宏观', '公司分析', 'AI 半导体']);
       for (final p in presets) {
         expect(p.webResearch, isTrue);
-        expect(p.plan.hours, 0);
+        expect(p.plan.hours, 3);
         expect(p.plan.reports, isEmpty);
         expect(p.plan.alerts, isFalse);
         expect(p.plan.sources, isNotEmpty);
@@ -1271,7 +1272,7 @@ void main() {
       final presets = researchPresets(L10n.t, alerts: true);
       for (final p in presets) {
         expect(p.plan.alerts, isTrue);
-        expect(p.plan.hours, 0);
+        expect(p.plan.hours, 3);
         expect(p.plan.paused, isFalse);
         expect(p.plan.hasReports, isFalse);
       }

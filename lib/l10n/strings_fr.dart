@@ -224,7 +224,7 @@ const Map<String, String> stringsFr = {
   "researchMacroDesc":
       "Suivre la Fed, la croissance et l’inflation américaines.",
   "researchChipDesc": "Suivre les puces IA, GPU et centres de données.",
-  "feedFrequencyHint": "À l’ouverture, les actualités récupérées depuis moins de 24 h sont réutilisées par défaut. Choisissez un autre intervalle pour activer aussi les mises à jour en arrière-plan.",
+  "feedFrequencyHint": "Par défaut, toutes les 3 heures. Le système planifie les mises à jour en arrière-plan. À l’ouverture, les actualités récupérées depuis moins de 24 h sont réutilisées.",
   "researchOptions": "Automatisation et alertes",
   "exploreAuto": "Les actualités sont mises à jour sans modèle. Chaque type de rapport se règle séparément.",
   "autoFeeds": "Actualisation automatique",

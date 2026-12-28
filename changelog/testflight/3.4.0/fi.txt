@@ -1,5 +1,5 @@
-• Päivitä koontiversiosta 147 poistamatta sovellusta ja tarkista agenttien mallit. Version 133 tai aiempien versioiden tutkimukset eivät siirry.
-• Tarkista koontiraportin oletusraja, 10 lähdettä. Erottavatko lyhyet ja perustellut päätelmät tilapäiset vaihtelut pysyvistä muutoksista?
+• Päivitä koontiversiosta 148 poistamatta sovellusta ja tarkista agenttien mallit. Version 133 tai aiempien versioiden tutkimukset eivät siirry.
+• Tarkista, että uusien agenttien väli on 3 tuntia ja vanhat asetukset säilyvät. Salli ilmoitukset. Ensimmäinen synkronointi ei lähetä ilmoitusta. Tarkista myöhemmät päivitykset Ilmoituskeskuksesta.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 
