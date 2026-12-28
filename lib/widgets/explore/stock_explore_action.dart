@@ -55,7 +55,7 @@ class StockExploreAction extends StatelessWidget {
         );
   Widget _icon() => SizedBox(
     width: 64,
-    height: 31,
+    height: 26,
     child: checking
         ? Center(
             child: SizedBox.square(
@@ -78,12 +78,13 @@ class StockExploreAction extends StatelessWidget {
                   ? ResearchDesk.shared.unreadSourceCount
                   : 0;
               return Stack(
-                alignment: Alignment.bottomCenter,
+                alignment: Alignment.center,
+                clipBehavior: Clip.none,
                 children: [
                   icon!,
                   if (count > 0)
                     PositionedDirectional(
-                      top: 0,
+                      top: -5,
                       end: 0,
                       child: _unreadBadge(count),
                     ),

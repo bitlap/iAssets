@@ -20,45 +20,68 @@ void main() {
   setUpAll(() async => storage = await initializeTestStorage());
   tearDownAll(() => storage.deleteSync(recursive: true));
 
-  testWidgets('股票摘要刷新前后标题与金额位置不变', (tester) async {
-    const label = '全部账户 · 总资产';
-    const amount = r'$125.00';
-    for (final width in [260.0, 310.0, 374.0]) {
-      Future<void> show(bool loading) => tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: SizedBox(
-              width: width,
-              child: PortfolioSummaryContent(
-                titleLabel: label,
-                amount: amount,
-                fitAmount: true,
-                usesExchangeRates: false,
-                metrics: const SizedBox(),
-                onHelp: () {},
-                trailing: const StockExploreAction([]),
-                dataPhase: loading ? DataLoadPhase.refreshing : null,
+  testWidgets(
+    '股票摘要刷新前后标题与金额位置不变',
+    (tester) async {
+      const label = '全部账户 · 总资产';
+      const amount = r'$125.00';
+      for (final (width, scale) in [
+        (260.0, 1.0),
+        (310.0, 1.0),
+        (374.0, 1.0),
+        (520.0, 1.5),
+        (260.0, 1.5),
+      ]) {
+        Future<void> show(bool loading) => tester.pumpWidget(
+          MaterialApp(
+            home: MediaQuery(
+              data: MediaQueryData(textScaler: TextScaler.linear(scale)),
+              child: Scaffold(
+                body: SizedBox(
+                  width: width,
+                  child: PortfolioSummaryContent(
+                    titleLabel: label,
+                    amount: amount,
+                    fitAmount: true,
+                    usesExchangeRates: false,
+                    metrics: const SizedBox(),
+                    onHelp: () {},
+                    trailing: const StockExploreAction([]),
+                    dataPhase: loading ? DataLoadPhase.refreshing : null,
+                  ),
+                ),
               ),
             ),
           ),
-        ),
-      );
-      await show(false);
-      final a = tester.getRect(find.text(label));
-      final b = tester.getRect(find.text(amount));
-      await show(true);
-      expect(tester.getRect(find.text(label)), a);
-      expect(tester.getRect(find.text(amount)), b);
-      if (width == 260) {
-        expect(
-          find.byKey(const ValueKey('summary-refresh-indicator')),
-          findsOneWidget,
         );
+        await show(false);
+        final a = tester.getRect(find.text(label));
+        final b = tester.getRect(find.text(amount));
+        final entry = find.byKey(const ValueKey('stock-explore'));
+        final icon = tester.getRect(find.byIcon(Icons.auto_awesome));
+        final caption = tester.getRect(find.text(L10n.t('exploreTitle')));
+        final center = (a.top + b.bottom) / 2;
+        expect((icon.top + caption.bottom) / 2, closeTo(center, 1));
+        expect(tester.getCenter(entry).dy, closeTo(center, 1));
+        await show(true);
+        expect(tester.getCenter(entry).dy, closeTo(center, 1));
+        expect(tester.getRect(find.text(label)), a);
+        expect(tester.getRect(find.text(amount)), b);
+        if (width == 260) {
+          expect(
+            find.byKey(const ValueKey('summary-refresh-indicator')),
+            findsOneWidget,
+          );
+        }
+        expect(tester.takeException(), isNull);
       }
-      expect(tester.takeException(), isNull);
-    }
-    await tester.pumpWidget(const SizedBox());
-  }, variant: const TargetPlatformVariant({TargetPlatform.iOS}));
+      await tester.pumpWidget(const SizedBox());
+    },
+    variant: const TargetPlatformVariant({
+      TargetPlatform.iOS,
+      TargetPlatform.android,
+    }),
+  );
 
   testWidgets('资产首次读取和后台刷新使用统一状态并保留已有金额', (tester) async {
     await tester.runAsync(() async {

@@ -2230,7 +2230,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                         )
                       : null,
                   wide: wide || split,
-                  dataPhase: _manualRefreshing || _refreshInFlight != null
+                  dataPhase: _manualRefreshing
                       ? DataLoadPhase.refreshing
                       : null,
                   usesExchangeRates: usesExchangeRates,

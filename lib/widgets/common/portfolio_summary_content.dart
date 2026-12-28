@@ -151,13 +151,13 @@ class PortfolioSummaryContent extends StatelessWidget {
           balance
         else
           Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Expanded(flex: 2, child: balance),
               const SizedBox(width: 8),
               Flexible(
                 child: Align(
-                  alignment: AlignmentDirectional.topEnd,
+                  alignment: AlignmentDirectional.centerEnd,
                   child: trailing,
                 ),
               ),
