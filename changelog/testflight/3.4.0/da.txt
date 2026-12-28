@@ -1,5 +1,5 @@
-• Opdater fra build 141 uden at slette appen, og tjek agenternes modeller. Analyser fra build 133 og tidligere overføres ikke.
-• Tjek kilderne, og se, om rapporten genbruges ved uændrede input. Ret målet eller en delt note, og prøv igen. Nye rapporter kan koste penge.
+• Opdater fra build 142 uden at slette appen, og tjek agenternes modeller. Analyser fra build 133 og tidligere overføres ikke.
+• Tjek opdateringstidspunktet for nyheder. Ved for mange forespørgsler vises kun tidspunktet for næste forsøg. Nye artikler tælles stadig, hvis nogle kilder fejler.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

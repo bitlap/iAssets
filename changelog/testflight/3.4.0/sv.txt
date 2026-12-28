@@ -1,5 +1,5 @@
-• Uppdatera från bygge 141 utan att radera appen och kontrollera varje agents modell. Analyser från bygge 133 eller äldre överförs inte.
-• Kontrollera källorna och att rapporten återanvänds när uppgifterna är oförändrade. Ändra målet eller en delad anteckning och försök igen. Nya rapporter kan kosta pengar.
+• Uppdatera från bygge 142 utan att radera appen och kontrollera varje agents modell. Analyser från bygge 133 eller äldre överförs inte.
+• Kontrollera när nyheterna uppdaterades. Vid för många förfrågningar visas bara tiden för nästa försök. Nya artiklar räknas även om vissa källor inte svarar.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

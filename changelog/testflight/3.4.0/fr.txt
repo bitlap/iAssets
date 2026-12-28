@@ -1,5 +1,5 @@
-• Mettez à jour depuis le build 141 sans supprimer l’app et vérifiez le modèle de chaque agent. Les recherches du build 133 ou antérieur ne seront pas importées.
-• Vérifiez les sources et la réutilisation du rapport à données identiques. Modifiez l’objectif ou une note partagée et réessayez. Les nouveaux rapports peuvent être payants.
+• Mettez à jour depuis le build 142 sans supprimer l’app et vérifiez le modèle de chaque agent. Les recherches du build 133 ou antérieur ne seront pas importées.
+• Vérifiez l’heure de mise à jour des actualités. En cas de limitation des requêtes, seule l’heure du prochain essai apparaît. Les nouveaux articles sont comptés même si certaines sources échouent.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

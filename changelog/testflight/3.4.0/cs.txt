@@ -1,5 +1,5 @@
-• Aktualizujte ze sestavení 141 bez smazání aplikace a ověřte modely agentů. Výzkum ze sestavení 133 a starších se nepřenese.
-• Zkontrolujte citace a opětovné použití zprávy při stejných vstupech. Změňte cíl výzkumu nebo sdílenou poznámku a zkuste to znovu. Nové zprávy mohou být zpoplatněny.
+• Aktualizujte ze sestavení 142 bez smazání aplikace a ověřte modely agentů. Výzkum ze sestavení 133 a starších se nepřenese.
+• Po aktualizaci zpráv zkontrolujte čas aktualizace. Při omezení požadavků se zobrazí jen čas dalšího pokusu. Nové zprávy se započítají i při výpadku některých zdrojů.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

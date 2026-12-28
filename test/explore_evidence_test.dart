@@ -345,6 +345,7 @@ void main() {
         .widget<Text>(find.byKey(const ValueKey('news-refresh-status')))
         .data!;
     expect(label, contains('2 / 2'));
+    expect(label, isNot(contains('+0')));
     expect(label, contains(AppDateTime.timestamp(retry, seconds: true)));
   });
 
@@ -355,11 +356,18 @@ void main() {
       final store = MemoryResearchStore();
       final gate = Completer<List<PublicEvidence>>();
       var requests = 0;
+      final retry = DateTime.now().add(const Duration(minutes: 5));
       final desk = _Desk(
         fetch: (feed) async {
           requests++;
           if (requests == 2) return gate.future;
-          if (requests == 3) throw TimeoutException('offline');
+          if (requests == 3) {
+            throw ResearchFailure(
+              'searchRateLimitShort',
+              status: 429,
+              retryAt: retry,
+            );
+          }
           return [];
         },
       );
@@ -404,7 +412,11 @@ void main() {
       expect(status(), contains('+1'));
       expect(find.byType(CircularProgressIndicator), findsNothing);
       await pick('B');
-      expect(status(), contains(L10n.t('aiRefreshFailed')));
+      expect(desk.journal('B').checked, hasLength(1));
+      expect(
+        status(),
+        '${L10n.t("aiRefreshFailed")} · 1 / 2 · ${L10n.t("analysisRetry")} · ${AppDateTime.timestamp(retry, seconds: true)}',
+      );
       await pick('C');
       await pick('A');
       expect(requests, 4);

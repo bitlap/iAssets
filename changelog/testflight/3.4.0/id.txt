@@ -1,5 +1,5 @@
-• Perbarui dari build 141 tanpa menghapus aplikasi dan periksa model setiap agen. Riset dari build 133 atau lebih lama tidak diimpor.
-• Periksa kutipan dan penggunaan ulang laporan saat data sama. Ubah tujuan riset atau catatan bersama, lalu coba lagi. Laporan baru mungkin berbayar.
+• Perbarui dari build 142 tanpa menghapus aplikasi dan periksa model setiap agen. Riset dari build 133 atau lebih lama tidak diimpor.
+• Periksa waktu pembaruan berita. Saat permintaan dibatasi, hanya waktu untuk mencoba lagi yang muncul. Berita baru tetap dihitung jika sebagian sumber gagal.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

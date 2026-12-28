@@ -622,13 +622,13 @@ class _NewsState extends State<_News>
         fraction,
       ] else
         _countLabel('exploreFeed', agent.plan.sources.length),
-      if (!busy && journal.checked.isNotEmpty)
+      if (!busy && !error && journal.checked.isNotEmpty)
         AppDateTime.timestamp(
           DateTime.fromMillisecondsSinceEpoch(
             journal.checked.values.reduce((a, b) => a > b ? a : b),
           ),
         ),
-      if (!busy && progress != null)
+      if (!busy && progress != null && (!error || progress.added > 0))
         '${L10n.t("reportNews")} +${_count(progress.added)}',
     ].join(' · ');
     return Text(

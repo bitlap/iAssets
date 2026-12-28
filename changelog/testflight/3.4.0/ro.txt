@@ -1,5 +1,5 @@
-• Actualizează de la versiunea 141 fără a șterge aplicația și verifică modelul fiecărui agent. Cercetările din 133 sau mai vechi nu se transferă.
-• Verificați sursele și reutilizarea raportului cu aceleași date. Modificați obiectivul sau o notă partajată și încercați din nou. Rapoartele noi pot implica costuri.
+• Actualizează de la versiunea 142 fără a șterge aplicația și verifică modelul fiecărui agent. Cercetările din 133 sau mai vechi nu se transferă.
+• Verificați ora actualizării știrilor. La limitarea solicitărilor apare doar ora reîncercării. Știrile noi sunt numărate chiar dacă unele surse nu răspund.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

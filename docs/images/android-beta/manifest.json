@@ -391,9 +391,9 @@
     }
   ],
   "review": {
-    "uiSha256": "d9b93817a57d7b1e588eaab4f1360f204e7e42f97f96fa1388c098b2303550c2",
+    "uiSha256": "306b1a43896f23475f395accfccca2e6be52e1c0b85588b4819d0d33780f80ba",
     "iosManifestSha256": "772af86898a5514e6886f3e0b4fe5e8fe216673c9d044e8dbec14e70b512cede",
     "androidCaptureSha256": "8be4e80e19f1cfb2b1320bb221499701d7ff84cfbfac7d5b394f47fa324c55a9",
-    "reason": "复核三语手机和平板六场景、内测标识及股票入口。股票页已重拍，后续改动仅影响进入 AI 投研后的排版，展示图不变。"
+    "reason": "三语手机和平板六场景已复核。仅调整 AI 投研内研究资讯刷新失败时的提示，股票入口与展示图均未改变。"
   }
 }

@@ -1,5 +1,5 @@
-• Atualize a partir da compilação 141 sem apagar a aplicação e verifique o modelo de cada agente. As pesquisas da 133 ou anteriores não serão importadas.
-• Verifique as fontes e a reutilização do relatório com os mesmos dados. Altere o objetivo ou uma nota partilhada e tente novamente. Os novos relatórios podem ter custos.
+• Atualize a partir da compilação 142 sem apagar a aplicação e verifique o modelo de cada agente. As pesquisas da 133 ou anteriores não serão importadas.
+• Confirme a hora de atualização das notícias. Se atingir o limite de pedidos, só aparece a hora da próxima tentativa. As notícias novas são contadas mesmo que algumas fontes falhem.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

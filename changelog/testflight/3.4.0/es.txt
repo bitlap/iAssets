@@ -1,5 +1,5 @@
-• Actualiza desde la compilación 141 sin borrar la app y comprueba el modelo de cada agente. Los análisis de la 133 o anteriores no se importan.
-• Revisa las citas y comprueba que se reutilice el informe con los mismos datos. Cambia el objetivo o una nota compartida y vuelve a probar. Los informes nuevos pueden tener un coste.
+• Actualiza desde la compilación 142 sin borrar la app y comprueba el modelo de cada agente. Los análisis de la 133 o anteriores no se importan.
+• Comprueba la hora de actualización de las noticias. Si se alcanza el límite de solicitudes, solo aparece la hora de reintento. Las noticias nuevas se cuentan aunque fallen algunas fuentes.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no pueden importar copias con datos de cuentas en formato 4. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

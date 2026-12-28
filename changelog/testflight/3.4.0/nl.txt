@@ -1,5 +1,5 @@
-• Werk bij vanaf build 141 zonder de app te verwijderen en controleer het model van elke agent. Onderzoek uit build 133 of ouder wordt niet overgenomen.
-• Controleer de bronnen en het hergebruik van het rapport bij gelijke invoer. Wijzig het onderzoeksdoel of een gedeelde notitie en probeer het opnieuw. Nieuwe rapporten kunnen geld kosten.
+• Werk bij vanaf build 142 zonder de app te verwijderen en controleer het model van elke agent. Onderzoek uit build 133 of ouder wordt niet overgenomen.
+• Controleer wanneer het nieuws is bijgewerkt. Bij te veel verzoeken verschijnt alleen het tijdstip voor een nieuwe poging. Nieuwe berichten tellen ook mee als enkele bronnen uitvallen.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 
