@@ -1,5 +1,5 @@
-• Atualize a partir da compilação 138 sem apagar a aplicação e verifique o modelo de cada agente. As pesquisas da 133 ou anteriores não serão importadas.
-• Mude de ecrã ou de agente durante a criação de um relatório combinado, de notícias ou de tendências. Volte para verificar o progresso e o tempo decorrido, cancelar a tarefa ou abrir o relatório concluído.
+• Atualize a partir da compilação 139 sem apagar a aplicação e verifique o modelo de cada agente. As pesquisas da 133 ou anteriores não serão importadas.
+• Toque em + para criar um agente de raiz, usar um modelo ou copiar um agente. Verifique se as definições são copiadas sem relatórios nem notas.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

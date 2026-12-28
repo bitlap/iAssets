@@ -1,5 +1,5 @@
-• Opdater fra build 138 uden at slette appen, og tjek agenternes modeller. Analyser fra build 133 og tidligere overføres ikke.
-• Skift skærm eller agent, mens en samlet rapport, nyhedsrapport eller trendrapport oprettes. Vend tilbage, og tjek status og tidsforbrug, annuller opgaven, eller åbn den færdige rapport.
+• Opdater fra build 139 uden at slette appen, og tjek agenternes modeller. Analyser fra build 133 og tidligere overføres ikke.
+• Tryk på + for at oprette en agent fra bunden, bruge en skabelon eller kopiere en agent. Kontrollér, at kun indstillingerne kopieres, ikke rapporter og noter.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

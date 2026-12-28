@@ -26,12 +26,13 @@ iAssets 是支持 iPhone、iPad 和 Android 手机／平板的开源资产管理
 ## 主要功能
 
 - **总览**　在[总览](docs/dividend-analysis.md)查看总资产、今日涨跌和持仓热力图。拖动曲线回看历史余额，按当天记录的汇率换算。
-- **资产预测（3.4 测试版 · Pro）**　根据每日记录估算未来 3 个月至 5 年的资产变化。从十种模型中选出最多五种进行比较，用[历史回测](docs/forecast.md)查看预测误差。
 - **收益日历**　在[日历](docs/dividend-analysis.md)核对股息和定期利息，分账户登记实际到账金额，对比去年同期收入。
+- **资产预测（3.4 测试版 · Pro）**　根据每日记录估算未来 3 个月至 5 年的资产变化。从十种模型中选出最多五种进行比较，用[历史回测](docs/forecast.md)查看预测误差。
 - **股票**　按[交易账户](docs/trading-accounts.md)分别记录同一只股票的成本、盈亏和股息，查看[公司行动](docs/corporate-actions.md)。平仓后仍可查阅交易历史。
 - **加密货币（Pro）**　通过币安只读 API 查看现货、合约和带单资产，无需交易或转账权限。API 凭证不包含在 JSON 备份中。
 - **资产**　管理现金、存款、理财和[自定义资产](docs/asset-categories.md)，设置[到期提醒](docs/asset-categories.md#到期提醒)，按[币种](docs/asset-categories.md#币种分布)查看分布并试算汇率变化对总额的影响。
-- **AI 探索（3.4 测试版 · Pro）**　从「股票」顶部卡片右上角进入。无需模型即可新建智能体、刷新快讯。绑定已验证的模型后，可分别设置资讯、综合和趋势报告的生成时间，自动生成默认关闭。每份报告保留生成时的提示词和引文。「使用指南」提供免费示例。模型和搜索服务可能收费。[配置与本机存储](docs/ai-explore/README.md)
+
+另有 [AI 探索](docs/ai-explore/README.md)（3.4 测试版 · Pro），可订阅资讯并用自选模型生成研究报告。模型与搜索服务可能收费。
 
 资产记录保存在本机，支持生物识别、桌面组件和深浅主题。iOS 可选 iCloud 同步，Android 暂不支持云同步。
 
@@ -41,9 +42,9 @@ iAssets 是支持 iPhone、iPad 和 Android 手机／平板的开源资产管理
 
 ### iPhone
 
-| 总览 | 资产预测 · Pro | 收益日历 |
+| 总览 | 收益日历 | 资产预测 · Pro |
 | --- | --- | --- |
-| [<img src="docs/images/iphone-17-pro/showcase/zh-light-overview.webp" width="220" alt="总览">](docs/images/iphone-17-pro/showcase/zh-light-overview.webp) | [<img src="docs/images/iphone-17-pro/showcase/zh-light-analysis-forecast.webp" width="220" alt="资产预测 · Pro">](docs/images/iphone-17-pro/showcase/zh-light-analysis-forecast.webp) | [<img src="docs/images/iphone-17-pro/showcase/zh-light-analysis-calendar.webp" width="220" alt="收益日历">](docs/images/iphone-17-pro/showcase/zh-light-analysis-calendar.webp) |
+| [<img src="docs/images/iphone-17-pro/showcase/zh-light-overview.webp" width="220" alt="总览">](docs/images/iphone-17-pro/showcase/zh-light-overview.webp) | [<img src="docs/images/iphone-17-pro/showcase/zh-light-analysis-calendar.webp" width="220" alt="收益日历">](docs/images/iphone-17-pro/showcase/zh-light-analysis-calendar.webp) | [<img src="docs/images/iphone-17-pro/showcase/zh-light-analysis-forecast.webp" width="220" alt="资产预测 · Pro">](docs/images/iphone-17-pro/showcase/zh-light-analysis-forecast.webp) |
 
 | 股票 | 加密货币 · Pro | 资产 |
 | --- | --- | --- |
@@ -53,9 +54,9 @@ iAssets 是支持 iPhone、iPad 和 Android 手机／平板的开源资产管理
 
 ### Android（测试版）
 
-| 总览 | 资产预测 · Pro | 收益日历 |
+| 总览 | 收益日历 | 资产预测 · Pro |
 | --- | --- | --- |
-| [<img src="docs/images/android-beta/phone/zh-light-overview.png" width="220" alt="总览">](docs/images/android-beta/phone/zh-light-overview.png) | [<img src="docs/images/android-beta/phone/zh-light-analysis-forecast.png" width="220" alt="资产预测 · Pro">](docs/images/android-beta/phone/zh-light-analysis-forecast.png) | [<img src="docs/images/android-beta/phone/zh-light-analysis-calendar.png" width="220" alt="收益日历">](docs/images/android-beta/phone/zh-light-analysis-calendar.png) |
+| [<img src="docs/images/android-beta/phone/zh-light-overview.png" width="220" alt="总览">](docs/images/android-beta/phone/zh-light-overview.png) | [<img src="docs/images/android-beta/phone/zh-light-analysis-calendar.png" width="220" alt="收益日历">](docs/images/android-beta/phone/zh-light-analysis-calendar.png) | [<img src="docs/images/android-beta/phone/zh-light-analysis-forecast.png" width="220" alt="资产预测 · Pro">](docs/images/android-beta/phone/zh-light-analysis-forecast.png) |
 
 | 股票 | 加密货币 · Pro | 资产 |
 | --- | --- | --- |

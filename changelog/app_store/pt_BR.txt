@@ -3,11 +3,11 @@ iAssets: Seu patrimônio
 Visão geral
 • Ações, fundos, criptoativos e depósitos em uma só moeda. Compare contas e acompanhe dividendos e juros. Criptoativos em modo somente leitura com o Pro.
 
-Projeção patrimonial · Pro
-• Estime seu patrimônio de 3 meses a 5 anos com o histórico, sem inserir mais dados. Escolha entre dez modelos, compare até cinco de cada vez e verifique os erros com os saldos anteriores. Apenas estimativas. Resultados passados não garantem resultados futuros.
-
 Calendário de renda
 • Confira as previsões de dividendos e juros de depósitos a prazo e registre manualmente o que recebeu. Veja a renda média mensal e compare o mesmo período de anos diferentes. As estatísticas anuais mostram a participação de cada ação na renda, as variações em relação ao ano anterior e os totais por conta; o histórico de dividendos mostra cada recebimento. Revise a renda mensal e compare com o mês e o ano anteriores.
+
+Projeção patrimonial · Pro
+• Estime seu patrimônio de 3 meses a 5 anos com o histórico, sem inserir mais dados. Escolha entre dez modelos, compare até cinco de cada vez e verifique os erros com os saldos anteriores. Apenas estimativas. Resultados passados não garantem resultados futuros.
 
 Ações, fundos e ETFs
 • Busque ações, fundos e ETFs em vários mercados. Registre compras e vendas, veja ganhos e perdas separados dos dividendos líquidos e confira avisos de desdobramentos e grupamentos de ações. Mesmo depois de encerrar a posição, você pode consultar o histórico de operações e dividendos. Registre a mesma ação em várias contas e compare os custos e dividendos de cada uma.

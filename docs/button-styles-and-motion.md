@@ -45,12 +45,6 @@ iOS 启动时读取「减少透明度」，设置改变时即时更新。开启�
 
 股票「记录」「更多」和资产卡片「更多」使用相同的图标、文字和箭头布局。菜单在按钮旁展开，宽度 280 点，窄窗按可用空间收窄，分栏时留在所属栏。表单和详情在手机上使用全宽底部弹窗，在 iPad 和 Android 平板上居中显示，最大宽度 560 点，左右各留至少 16 点。弹窗四角圆润，隐藏拖动柄，保留关闭入口和键盘避让。横竖屏和分屏随可用空间收窄，原有右侧分栏不变。
 
-| 场景 | iPad 竖屏 | Android 平板横屏 |
-| --- | --- | --- |
-| 资产分布 | [查看](images/ipad-air-13/zh-light-currency.webp) | [查看](images/android-beta/tablet/zh-light-currency.png) |
-| 添加定期存款 | [查看](screenshots/tablet/ipad-deposit.png) | [查看](screenshots/tablet/android-deposit.png) |
-| 今日涨跌 | [查看](screenshots/overview/pad-changes.png) | [查看](screenshots/tablet/android-changes.png) |
-
 ## 早期控件验证
 
 早期按压诊断截图保存在本地忽略目录 `output/button-ui-review/`，触点十字来自自动化工具，应用内不显示。

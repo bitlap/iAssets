@@ -63,7 +63,7 @@ def main():
     if args.stock_pages:
         scenes = ['stocks'] if inline_history else ['stocks', 'closed-positions']
     if args.review:
-        scenes.extend(['crypto-balances', 'crypto-positions', 'analysis-dividends'])
+        scenes.extend(['currency', 'reminders', 'analysis-annual', 'crypto-balances', 'crypto-positions', 'analysis-dividends'])
         if not inline_history:
             scenes.extend(['closed-positions', 'asset-activity'])
     expected = len(languages) * len(scenes)

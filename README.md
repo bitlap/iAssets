@@ -25,12 +25,13 @@ Beta testing requires no purchase. Android is not on Google Play yet; the App St
 ## Features
 
 - **Overview** — Check total assets, daily changes and the holdings heatmap. Drag along the [chart](docs/dividend-analysis.md) to see past balances at each day’s saved exchange rates.
-- **Asset forecast (3.4 beta · Pro)** — Project balances 3 months to 5 years ahead using daily snapshots. Compare up to five of ten models and [backtest](docs/forecast.md) them against past balances.
 - **Earnings calendar** — Check dividends and deposit interest in the [calendar](docs/dividend-analysis.md), record payments by account and compare income year over year.
+- **Asset forecast (3.4 beta · Pro)** — Project balances 3 months to 5 years ahead using daily snapshots. Compare up to five of ten models and [backtest](docs/forecast.md) them against past balances.
 - **Stocks** — Track costs, gains and dividends separately for each [trading account](docs/trading-accounts.md). Review [corporate actions](docs/corporate-actions.md) and keep your trade history after closing a position.
 - **Crypto (Pro)** — View Binance spot, futures and lead trader balances with read-only API access. No trading or transfer permissions are needed. JSON backups exclude credentials.
 - **Assets** — Track cash, deposits, investment products and [custom assets](docs/asset-categories.md). Set [maturity reminders](docs/asset-categories.md#到期提醒) and see how exchange rates affect your [balances by currency](docs/asset-categories.md#币种分布).
-- **AI Explore (3.4 beta · Pro)** — Tap AI Explore at the top right of the Stocks card. Create agents and refresh feeds without a model. Schedule news, combined and trend reports separately with a tested model. Automatic reports are off by default. Each report keeps its citations and prompts. Try the free demo in the user guide. Model and search fees may apply. [Setup and local storage](docs/ai-explore/README.md)
+
+[AI Explore](docs/ai-explore/README.md) (3.4 beta · Pro) follows news feeds and generates research reports with your chosen model. Model and search fees may apply.
 
 Portfolio records stay on your device. The app supports biometrics, Home Screen widgets, and light and dark themes. iCloud sync is optional on iOS. Android cloud sync is not available yet.
 
@@ -40,9 +41,9 @@ Beta previews with sample data. Select an image to enlarge it.
 
 ### iPhone
 
-| Overview | Asset forecast · Pro | Earnings calendar |
+| Overview | Earnings calendar | Asset forecast · Pro |
 | --- | --- | --- |
-| [<img src="docs/images/iphone-17-pro/showcase/en-light-overview.webp" width="220" alt="Overview">](docs/images/iphone-17-pro/showcase/en-light-overview.webp) | [<img src="docs/images/iphone-17-pro/showcase/en-light-analysis-forecast.webp" width="220" alt="Asset forecast · Pro">](docs/images/iphone-17-pro/showcase/en-light-analysis-forecast.webp) | [<img src="docs/images/iphone-17-pro/showcase/en-light-analysis-calendar.webp" width="220" alt="Earnings calendar">](docs/images/iphone-17-pro/showcase/en-light-analysis-calendar.webp) |
+| [<img src="docs/images/iphone-17-pro/showcase/en-light-overview.webp" width="220" alt="Overview">](docs/images/iphone-17-pro/showcase/en-light-overview.webp) | [<img src="docs/images/iphone-17-pro/showcase/en-light-analysis-calendar.webp" width="220" alt="Earnings calendar">](docs/images/iphone-17-pro/showcase/en-light-analysis-calendar.webp) | [<img src="docs/images/iphone-17-pro/showcase/en-light-analysis-forecast.webp" width="220" alt="Asset forecast · Pro">](docs/images/iphone-17-pro/showcase/en-light-analysis-forecast.webp) |
 
 | Stocks | Crypto · Pro | Assets |
 | --- | --- | --- |
@@ -52,9 +53,9 @@ Beta previews with sample data. Select an image to enlarge it.
 
 ### Android · Beta
 
-| Overview | Asset forecast · Pro | Earnings calendar |
+| Overview | Earnings calendar | Asset forecast · Pro |
 | --- | --- | --- |
-| [<img src="docs/images/android-beta/phone/en-light-overview.png" width="220" alt="Overview">](docs/images/android-beta/phone/en-light-overview.png) | [<img src="docs/images/android-beta/phone/en-light-analysis-forecast.png" width="220" alt="Asset forecast · Pro">](docs/images/android-beta/phone/en-light-analysis-forecast.png) | [<img src="docs/images/android-beta/phone/en-light-analysis-calendar.png" width="220" alt="Earnings calendar">](docs/images/android-beta/phone/en-light-analysis-calendar.png) |
+| [<img src="docs/images/android-beta/phone/en-light-overview.png" width="220" alt="Overview">](docs/images/android-beta/phone/en-light-overview.png) | [<img src="docs/images/android-beta/phone/en-light-analysis-calendar.png" width="220" alt="Earnings calendar">](docs/images/android-beta/phone/en-light-analysis-calendar.png) | [<img src="docs/images/android-beta/phone/en-light-analysis-forecast.png" width="220" alt="Asset forecast · Pro">](docs/images/android-beta/phone/en-light-analysis-forecast.png) |
 
 | Stocks | Crypto · Pro | Assets |
 | --- | --- | --- |

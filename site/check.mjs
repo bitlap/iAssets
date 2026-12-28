@@ -159,7 +159,7 @@ try {
     assert.equal(await page.locator('input,form').count(), 0);
     assert.equal(await page.locator('script').count(), 2);
     const sections = page.locator('summary');
-    const scenes = ['overview','analysis-forecast','analysis-calendar','stocks','crypto','assets'];
+    const scenes = ['overview','analysis-calendar','analysis-forecast','stocks','crypto','assets'];
     const prefix = {en:'en','zh-Hans':'zh','zh-Hant':'zh-hant'}[code];
     assert.ok((await page.locator('meta[property="og:image"]').getAttribute('content')).endsWith('/media/' + prefix + '-light-overview.webp'));
     const platformGroups = page.locator('.closing-platform');

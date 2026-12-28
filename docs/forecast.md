@@ -2,13 +2,6 @@
 
 在「分析 → 资产预测」选择预测、模型对比或历史回测。顶部标签可横向滚动，第二行只接受点按。普通账户可以查看权益，演示组合可用示例数据体验。隐藏金额时不展示预测结果。
 
-| 深色模式演示 | iPhone | iPad |
-| --- | --- | --- |
-| 新增情景 | [手机](screenshots/forecast/phone-models.png) | [分栏](screenshots/forecast/pad-models.png) |
-| 资产预测 | [手机](screenshots/forecast/phone-forecast.png) | [分栏](screenshots/forecast/pad-forecast.png) |
-| 模型对比 | [手机](screenshots/forecast/phone-compare.png) | [分栏](screenshots/forecast/pad-compare.png) |
-| 历史回测 | [手机](screenshots/forecast/phone-backtest.png) | [分栏](screenshots/forecast/pad-backtest.png) |
-
 ## 看懂曲线
 
 预测根据历史资产变化估算，仅供参考，不代表未来收益。日常存取和汇率变化也会改变总资产。
@@ -19,8 +12,6 @@
 - 计算在本机完成，不写入资产、曲线、备份或同步记录。更换设备后用同步或恢复的快照重新计算。未收集到的历史无法补算。
 
 ## 最低数据要求
-
-[手机底部帮助](screenshots/forecast/phone-help.png) · [iPad 居中帮助](screenshots/forecast/pad-help.png)
 
 到「分析 → 总览 → 总资产」选「全部」，可对照预测使用的历史曲线。预测读取全部历史，不受总览时间筛选影响。快照就是一次成功估值后保存的当日总资产，同一天多次刷新只算一个点。持仓时间、股票盈亏曲线、交易笔数和派息记录不能替代这些点。
 

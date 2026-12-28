@@ -1,5 +1,5 @@
-• Actualizează de la versiunea 138 fără a șterge aplicația și verifică modelul fiecărui agent. Cercetările din 133 sau mai vechi nu se transferă.
-• Schimbă ecranul sau agentul în timp ce generezi un raport combinat, de știri sau de tendințe. Revino pentru a verifica progresul și timpul scurs, a anula sarcina sau a deschide raportul finalizat.
+• Actualizează de la versiunea 139 fără a șterge aplicația și verifică modelul fiecărui agent. Cercetările din 133 sau mai vechi nu se transferă.
+• Atingeți + pentru a crea un agent de la zero, dintr-un șablon sau prin copiere. Verificați dacă setările sunt copiate fără rapoarte și notițe.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

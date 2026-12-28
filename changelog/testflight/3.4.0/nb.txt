@@ -1,5 +1,5 @@
-• Oppdater fra bygg 138 uten å slette appen, og sjekk modellen til hver agent. Analyser fra bygg 133 eller eldre overføres ikke.
-• Bytt skjerm eller agent mens en samlet rapport, nyhetsrapport eller trendrapport opprettes. Gå tilbake og sjekk fremdrift og tidsbruk, avbryt oppgaven eller åpne den ferdige rapporten.
+• Oppdater fra bygg 139 uten å slette appen, og sjekk modellen til hver agent. Analyser fra bygg 133 eller eldre overføres ikke.
+• Trykk på + for å opprette en agent fra bunnen av, bruke en mal eller kopiere en agent. Sjekk at innstillingene kopieres uten rapporter og notater.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

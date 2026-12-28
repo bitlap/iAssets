@@ -128,7 +128,7 @@ class ReleaseNotesTests(unittest.TestCase):
     def test_store_cannot_lead_with_pro(self):
         path = checker.product_path('en')
         blocks = path.read_text().split('\n\n')
-        blocks[1], blocks[2] = blocks[2], blocks[1]
+        blocks[1], blocks[3] = blocks[3], blocks[1]
         path.write_text('\n\n'.join(blocks))
         with self.assertRaisesRegex(ValueError, 'expected core features'):
             checker.validate('2.2.0')
@@ -136,7 +136,7 @@ class ReleaseNotesTests(unittest.TestCase):
     def test_store_paid_features_are_labelled(self):
         path = checker.product_path('en')
         blocks = path.read_text().split('\n\n')
-        for index in (2, 5, 7):
+        for index in (3, 5, 7):
             changed = blocks.copy()
             changed[index] = changed[index].replace('Pro', '', 1)
             path.write_text('\n\n'.join(changed))

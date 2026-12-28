@@ -1,5 +1,5 @@
-• Aktualisiere von Build 138, ohne die App zu löschen, und prüfe die Modelle der Agenten. Analysen aus Build 133 oder älter werden nicht übernommen.
-• Wechsle die Ansicht oder den Agenten, während ein Gesamt-, Nachrichten- oder Trendbericht erstellt wird. Prüfe danach den Fortschritt und die verstrichene Zeit, brich den Vorgang ab oder öffne den fertigen Bericht.
+• Aktualisiere von Build 139, ohne die App zu löschen, und prüfe die Modelle der Agenten. Analysen aus Build 133 oder älter werden nicht übernommen.
+• Tippe auf + und erstelle einen Agenten selbst, aus einer Vorlage oder als Kopie. Prüfe, ob die Einstellungen ohne Berichte und Notizen übernommen werden.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

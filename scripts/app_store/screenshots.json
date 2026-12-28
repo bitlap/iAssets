@@ -1,24 +1,22 @@
 {
   "order": [
-    "assets",
+    "overview",
     "analysis-calendar",
-    "stocks",
-    "analysis-annual",
-    "currency",
-    "reminders",
     "analysis-forecast",
-    "crypto"
+    "stocks",
+    "crypto",
+    "assets"
   ],
   "languages": {
     "zh": {
       "label": "资产总览与股息记录",
       "scenes": {
-        "assets": {
+        "overview": {
           "title": [
-            "所有资产",
+            "总资产走势",
             "一目了然"
           ],
-          "caption": "股票、现金和存款，换算成同一种货币"
+          "caption": "查看今日涨跌，回看每天的资产变化"
         },
         "analysis-calendar": {
           "title": [
@@ -27,34 +25,6 @@
           ],
           "caption": "区分预计收入与实收款项，到账后手动登记"
         },
-        "stocks": {
-          "title": [
-            "每笔买卖",
-            "盈亏清晰"
-          ],
-          "caption": "平仓后仍可查看交易和股息记录"
-        },
-        "analysis-annual": {
-          "title": [
-            "年度收入",
-            "看清每股贡献"
-          ],
-          "caption": "对照收入占比与同比，逐笔股息独立查看"
-        },
-        "currency": {
-          "title": [
-            "汇率变化",
-            "影响多少"
-          ],
-          "caption": "按币种查看占比，估算汇率变动的影响"
-        },
-        "reminders": {
-          "title": [
-            "定期存款",
-            "到期前提醒"
-          ],
-          "caption": "可为每笔存款单独设置提醒"
-        },
         "analysis-forecast": {
           "title": [
             "用已有记录",
@@ -62,24 +32,38 @@
           ],
           "caption": "十种模型可选，历史误差可回测 · Pro"
         },
+        "stocks": {
+          "title": [
+            "每笔买卖",
+            "盈亏清晰"
+          ],
+          "caption": "平仓后仍可查看交易和股息记录"
+        },
         "crypto": {
           "title": [
             "加密货币资产",
             "只读查看"
           ],
           "caption": "需 Pro · 不提供交易或转账"
+        },
+        "assets": {
+          "title": [
+            "现金和存款",
+            "统一管理"
+          ],
+          "caption": "按币种查看余额，跟踪每笔存款"
         }
       }
     },
     "zh-hant": {
       "label": "資產總覽與股息記錄",
       "scenes": {
-        "assets": {
+        "overview": {
           "title": [
-            "所有資產",
+            "總資產走勢",
             "一目瞭然"
           ],
-          "caption": "股票、現金和存款，換算成同一種貨幣"
+          "caption": "查看今日漲跌，回顧每天的資產變化"
         },
         "analysis-calendar": {
           "title": [
@@ -88,34 +72,6 @@
           ],
           "caption": "區分預計收入與實收款項，入帳後手動登記"
         },
-        "stocks": {
-          "title": [
-            "每筆買賣",
-            "損益清楚"
-          ],
-          "caption": "平倉後仍可查看交易和股息記錄"
-        },
-        "analysis-annual": {
-          "title": [
-            "年度收入",
-            "看清每股貢獻"
-          ],
-          "caption": "對照收入佔比與年增率，逐筆股息獨立查看"
-        },
-        "currency": {
-          "title": [
-            "匯率變化",
-            "影響多少"
-          ],
-          "caption": "依幣別查看占比，估算匯率變動的影響"
-        },
-        "reminders": {
-          "title": [
-            "定期存款",
-            "到期前提醒"
-          ],
-          "caption": "可為每筆存款個別設定提醒"
-        },
         "analysis-forecast": {
           "title": [
             "用既有紀錄",
@@ -123,24 +79,38 @@
           ],
           "caption": "十種模型可選，回測歷史誤差 · Pro"
         },
+        "stocks": {
+          "title": [
+            "每筆買賣",
+            "損益清楚"
+          ],
+          "caption": "平倉後仍可查看交易和股息記錄"
+        },
         "crypto": {
           "title": [
             "加密貨幣資產",
             "唯讀查看"
           ],
           "caption": "需 Pro · 不提供交易或轉帳"
+        },
+        "assets": {
+          "title": [
+            "現金與存款",
+            "集中管理"
+          ],
+          "caption": "依幣別查看餘額，追蹤每筆存款"
         }
       }
     },
     "en": {
       "label": "Your portfolio and dividends",
       "scenes": {
-        "assets": {
+        "overview": {
           "title": [
-            "All your assets",
-            "in one place"
+            "Your assets",
+            "over time"
           ],
-          "caption": "See stocks, cash and deposits in one currency."
+          "caption": "See today’s change and review past balances"
         },
         "analysis-calendar": {
           "title": [
@@ -149,34 +119,6 @@
           ],
           "caption": "Track dividends and interest. Log actual receipts."
         },
-        "stocks": {
-          "title": [
-            "Track trades",
-            "and returns"
-          ],
-          "caption": "Keep your trade history even after you sell."
-        },
-        "analysis-annual": {
-          "title": [
-            "Understand",
-            "your income"
-          ],
-          "caption": "Compare income shares and year-over-year changes."
-        },
-        "currency": {
-          "title": [
-            "See your",
-            "currency mix"
-          ],
-          "caption": "Estimate the impact of exchange rate changes."
-        },
-        "reminders": {
-          "title": [
-            "Get a reminder",
-            "before maturity"
-          ],
-          "caption": "Set an alert for each term deposit."
-        },
         "analysis-forecast": {
           "title": [
             "Forecast your",
@@ -184,12 +126,26 @@
           ],
           "caption": "Explore ten models and backtest estimates with Pro."
         },
+        "stocks": {
+          "title": [
+            "Track trades",
+            "and returns"
+          ],
+          "caption": "Keep your trade history even after you sell."
+        },
         "crypto": {
           "title": [
             "Check crypto",
             "balances"
           ],
           "caption": "Read-only · Requires Pro · No trading or transfers"
+        },
+        "assets": {
+          "title": [
+            "Manage cash",
+            "and deposits"
+          ],
+          "caption": "Track balances across currencies"
         }
       }
     }

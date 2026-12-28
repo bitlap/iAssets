@@ -3,11 +3,11 @@ iAssets: Majetek a dividendy
 Přehled
 • Akcie, fondy, kryptoměny a vklady v jedné měně. Porovnávejte účty a sledujte dividendy i úroky. Kryptoměny jsou v Pro pouze ke čtení.
 
-Prognóza majetku · Pro
-• Odhadněte majetek na 3 měsíce až 5 let podle historie bez dalších vstupů. Vyberte z deseti modelů, porovnejte až pět najednou a ověřte chyby vůči minulým zůstatkům. Pouze odhad. Minulé výsledky nezaručují budoucí výsledky.
-
 Kalendář příjmů
 • Porovnejte očekávané dividendy a úroky z termínovaných vkladů s ručně zadanými platbami. Sledujte měsíční průměr a porovnávejte stejná období různých let. Roční statistiky zobrazují podíl každé akcie na příjmu, meziroční změny a součty podle účtů; záznamy dividend ukazují jednotlivé platby. Prohlížejte měsíční příjmy s meziměsíčním a meziročním srovnáním.
+
+Prognóza majetku · Pro
+• Odhadněte majetek na 3 měsíce až 5 let podle historie bez dalších vstupů. Vyberte z deseti modelů, porovnejte až pět najednou a ověřte chyby vůči minulým zůstatkům. Pouze odhad. Minulé výsledky nezaručují budoucí výsledky.
 
 Akcie, fondy a ETF
 • Vyhledávejte akcie, fondy a ETF na různých trzích. Zapisujte nákupy i prodeje, sledujte zisky a ztráty odděleně od čistých dividend a kontrolujte oznámení o štěpení a slučování akcií. Historie obchodů a dividend zůstane dostupná i po uzavření pozice. Evidujte stejnou akcii na více účtech a porovnejte náklady a dividendy podle účtu.

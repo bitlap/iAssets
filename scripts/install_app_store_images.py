@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
+import shutil
 import subprocess
 
 from PIL import Image
@@ -67,6 +68,9 @@ def main():
         with Image.open(target) as installed:
             if hashlib.sha256(installed.convert('RGB').tobytes()).hexdigest() != pixels:
                 raise ValueError(f'无损编码像素不匹配：{relative}')
+        showcase = target.parent / 'showcase'
+        showcase.mkdir(exist_ok=True)
+        shutil.copyfile(raw, showcase / target.name)
         rows.append({
             'path': str(relative), 'scene': source['scene'],
             'language': source['language'], 'theme': 'light',

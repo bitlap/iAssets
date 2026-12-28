@@ -3,11 +3,11 @@ iAssets : Portefeuille
 Aperçu
 • Actions, fonds, cryptomonnaies et dépôts dans une seule devise. Comparez vos comptes et suivez dividendes et intérêts. Crypto en lecture seule avec Pro.
 
-Prévision du patrimoine · Pro
-• Estimez votre patrimoine à 3 mois ou jusqu’à 5 ans à partir de votre historique, sans saisie supplémentaire. Choisissez parmi dix modèles, comparez-en jusqu’à cinq à la fois et mesurez leurs erreurs sur vos soldes passés. Estimations indicatives. Les résultats passés ne garantissent pas les résultats futurs.
-
 Calendrier des revenus
 • Comparez les dividendes et intérêts des dépôts à terme prévus aux montants reçus, à saisir manuellement. Consultez votre moyenne mensuelle et comparez les mêmes périodes d’une année à l’autre. Les statistiques annuelles affichent la part de chaque action dans les revenus, les variations par rapport à l’année précédente et les totaux par compte ; l’historique des dividendes détaille chaque versement. Consultez les revenus mensuels et comparez-les au mois précédent et à l’année précédente.
+
+Prévision du patrimoine · Pro
+• Estimez votre patrimoine à 3 mois ou jusqu’à 5 ans à partir de votre historique, sans saisie supplémentaire. Choisissez parmi dix modèles, comparez-en jusqu’à cinq à la fois et mesurez leurs erreurs sur vos soldes passés. Estimations indicatives. Les résultats passés ne garantissent pas les résultats futurs.
 
 Actions, fonds et ETF
 • Recherchez des actions, fonds et ETF sur plusieurs marchés. Notez vos achats et ventes, distinguez les gains et pertes des dividendes nets et suivez les divisions et regroupements d’actions. Retrouvez vos opérations et dividendes même après la clôture d’une position. Suivez une même action dans plusieurs comptes et comparez les coûts et les dividendes par compte.

@@ -3,11 +3,11 @@ iAssets: Il tuo portafoglio
 Panoramica
 • Azioni, fondi, criptovalute e depositi in una valuta. Confronta i conti e controlla dividendi e interessi. Criptovalute in sola lettura con Pro.
 
-Previsione patrimoniale · Pro
-• Stima il patrimonio da 3 mesi a 5 anni usando lo storico, senza inserire altri dati. Scegli tra dieci modelli, confrontane fino a cinque alla volta e verifica gli errori sui saldi passati. Solo stime. I risultati passati non garantiscono quelli futuri.
-
 Calendario entrate
 • Confronta i dividendi e gli interessi sui depositi vincolati previsti con gli importi incassati che registri a mano. Controlla la media mensile e confronta lo stesso periodo di anni diversi. Le statistiche annuali mostrano la quota di reddito di ogni titolo, le variazioni rispetto all’anno precedente e i totali per conto; lo storico dei dividendi mostra i singoli accrediti. Rivedi i redditi mensili e confrontali con il mese e l’anno precedenti.
+
+Previsione patrimoniale · Pro
+• Stima il patrimonio da 3 mesi a 5 anni usando lo storico, senza inserire altri dati. Scegli tra dieci modelli, confrontane fino a cinque alla volta e verifica gli errori sui saldi passati. Solo stime. I risultati passati non garantiscono quelli futuri.
 
 Azioni, fondi ed ETF
 • Cerca azioni, fondi ed ETF su più mercati. Registra acquisti e vendite, consulta utili e perdite separatamente dai dividendi netti e verifica gli avvisi di frazionamento e raggruppamento azionario. Lo storico delle operazioni e dei dividendi resta disponibile anche dopo la chiusura della posizione. Registra lo stesso titolo in più conti e confronta costi e dividendi per conto.

@@ -3,11 +3,11 @@ iAssets: O seu património
 Visão geral
 • Ações, fundos, criptoativos e depósitos numa só moeda. Compare contas e acompanhe dividendos e juros. Criptoativos apenas para consulta com o Pro.
 
-Projeção patrimonial · Pro
-• Estime o património de 3 meses a 5 anos com o histórico, sem inserir mais dados. Escolha entre dez modelos, compare até cinco de cada vez e verifique os erros com os saldos anteriores. Apenas estimativas. Resultados passados não garantem resultados futuros.
-
 Calendário de rendimentos
 • Consulte os dividendos e juros de depósitos a prazo previstos e registe manualmente os montantes recebidos. Veja a média mensal e compare o mesmo período de anos diferentes. As estatísticas anuais mostram a percentagem de cada ação no rendimento, as variações homólogas e os totais por conta; o histórico de dividendos mostra cada recebimento. Reveja o rendimento mensal e compare com o mês anterior e o período homólogo.
+
+Projeção patrimonial · Pro
+• Estime o património de 3 meses a 5 anos com o histórico, sem inserir mais dados. Escolha entre dez modelos, compare até cinco de cada vez e verifique os erros com os saldos anteriores. Apenas estimativas. Resultados passados não garantem resultados futuros.
 
 Ações, fundos e ETF
 • Pesquise ações, fundos e ETF em vários mercados. Registe compras e vendas, veja ganhos e perdas em separado dos dividendos líquidos e consulte os avisos de desdobramentos e agrupamentos de ações. Pode consultar as operações e os dividendos mesmo depois de fechar a posição. Registe a mesma ação em várias contas e compare os custos e dividendos de cada uma.

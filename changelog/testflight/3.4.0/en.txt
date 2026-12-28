@@ -1,5 +1,5 @@
-• Update from build 138 without deleting the app and check each agent’s linked model. Research from build 133 or earlier won’t transfer.
-• Switch screens or agents while generating a combined, news or trend report. Return to check progress and elapsed time, cancel the task or open a report that finished while you were away.
+• Update from build 139 without deleting the app and check each agent’s linked model. Research from build 133 or earlier won’t transfer.
+• In AI Explore, tap + to start from scratch, use a preset or copy an agent. Check that copies keep settings without copying reports or notes.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

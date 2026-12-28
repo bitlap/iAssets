@@ -152,7 +152,7 @@ Android 构建成功后，[APK 同步工作流](../.github/workflows/android-pre
 
 ## App Store 与 TestFlight 文案
 
-App Store 产品描述和 TestFlight Beta 产品描述使用 `changelog/app_store/<App 语言代码>.txt`。产品描述前六项与 README、官网一致，依次为总览、资产预测、收益日历、股票、加密货币和资产。TestFlight 用推广文本替换开场总览，省略购买条款。名称、副标题与推广文本使用同目录 `metadata.json`，其中 31 种 App 语言对应 32 个商店地区，英美共用英文。使用前运行发布文案检查。重要功能变更同时维护全部语言的产品描述与 `keywords.json`，不得仅更新版本日志或测试重点；每次发布比较本地来源与后台现状，按授权更新并回读共享产品描述。版本更新说明只维护 `changelog/<版本>.md` 的中简、中繁、英文三段；App Store/TestFlight 发布时按平台需要另行翻译其他语言，译文及回读结果保存在本次发布证据目录，不要求写回版本日志。
+App Store 产品描述和 TestFlight Beta 产品描述使用 `changelog/app_store/<App 语言代码>.txt`。产品描述前六项与 README、官网一致，依次为总览、收益日历、资产预测、股票、加密货币和资产。TestFlight 用推广文本替换开场总览，省略购买条款。名称、副标题与推广文本使用同目录 `metadata.json`，其中 31 种 App 语言对应 32 个商店地区，英美共用英文。使用前运行发布文案检查。重要功能变更同时维护全部语言的产品描述与 `keywords.json`，不得仅更新版本日志或测试重点；每次发布比较本地来源与后台现状，按授权更新并回读共享产品描述。版本更新说明只维护 `changelog/<版本>.md` 的中简、中繁、英文三段；App Store/TestFlight 发布时按平台需要另行翻译其他语言，译文及回读结果保存在本次发布证据目录，不要求写回版本日志。
 
 TestFlight 的 What to Test 保留两条测试重点与必要限制，可按构建选择省略重复的版本日志。生成方式、历史构建保护和翻译规则见 [测试说明维护](../changelog/testflight/README.md)。
 
@@ -205,13 +205,13 @@ StoreKit 2 交易在设备端验证，应用启动、回到前台、收到交易
 
 单独重拍简体中文时，给两台设备的 `capture_readme.py`、原图校验 `prepare_readme_images.py` 和安装 `install_app_store_images.py` 都加上 `--language zh`。渲染命令保持不变。此模式使用中文示例账户名，只替换两台设备的 16 张简体图。也可指定 `en` 或 `zh-hant`。清单中单独更新的语言以 `renderingByLanguage` 的排版记录为准，其余沿用 `rendering`。
 
-原始界面仍使用 `python3 scripts/capture_readme.py --device <专用模拟器 UUID> --output output/readme-refresh/<设备>` 采集，只允许专用 UI／README 模拟器；每台设备采集三语八场景共24张，使用演示数据，不使用真实凭证。原始采集顺序不代表展示顺序。
+原始界面仍使用 `python3 scripts/capture_readme.py --device <专用模拟器 UUID> --output output/readme-refresh/<设备>` 采集，只允许专用 UI／README 模拟器；每台设备采集三语六场景共18张，使用演示数据，不使用真实凭证。原始采集顺序不代表展示顺序。
 
 首次使用演示、主页展示图和深浅色表单截图共用 `DemoPortfolio`。默认每次运行生成新的组合。主页截图同一批次的各语言使用同一个随机种子。要对照两台设备，在第二台设备的采集命令加 `--seed <第一台 captures.json 的 demoSeed>`。交易和日程日期相对采集当天生成，跨天复用种子会平移日期。
 
-只复查股票时使用 `--stock-pages`，保持所有股票卡片收起。复查更多页面时使用 `--review`，额外截取币种余额、合约仓位和股息记录。窄屏再单独截平仓和资产变更记录，宽屏在主页右侧展示。两种复查模式互斥，请单独指定输出目录，正式排版仍用标准八场景。
+只复查股票时使用 `--stock-pages`，保持所有股票卡片收起。复查更多页面时使用 `--review`，额外截取币种余额、合约仓位和股息记录。窄屏再单独截平仓和资产变更记录，宽屏在主页右侧展示。两种复查模式互斥，请单独指定输出目录，正式排版仍用标准六场景。
 
-展示图统一按资产、收益日历、股票、年度收入、币种分布、到期提醒、资产预测、加密货币排序。`scripts/app_store/screenshots.json` 维护三语标题与说明，`screenshot.html` 负责手机/iPad版式。使用完整真实界面等比例排版，不重绘行情或功能。仓库保留48张 WebP，两份 README 各引用六张对应语言的手机图；其他 Markdown 不嵌图。
+展示图统一按总览、收益日历、资产预测、股票、加密货币、资产排序。`scripts/app_store/screenshots.json` 维护三语标题与说明，`screenshot.html` 负责手机/iPad版式。使用完整真实界面等比例排版，不重绘行情或功能。仓库保留36张排版 WebP 和36张原图 WebP，两份 README 各引用六张对应语言的手机图；除项目根目录的 README 及其译版外，其他 Markdown 不嵌入截图或链接截图文件。验收截图放在本地忽略目录 `output/`。
 
 将手机和 iPad 的采集结果分别保存到 `output/readme-refresh/iphone-17-pro` 和 `output/readme-refresh/ipad-air-13`。两台设备使用同一干净提交，保留各自的 `captures.json`。原图校验需要 Python 3.9+ 和 Pillow。以下命令只更新本地素材，使用原始截图避免重复加标题。
 
@@ -224,7 +224,7 @@ python3 scripts/install_app_store_images.py --source output/aso-source --rendere
 
 渲染默认调用本机 Google Chrome，可用 `CHROME_PATH` 指定可执行文件。PNG、原始图和目视评审图留在 `output/`；`docs/images/manifest.json` 保存完整原始采集与本轮排版的两层来源、源码 SHA、时间、尺寸和校验值。无损检查只比较排版 PNG 与交付 WebP，不把缩放排版说成原始截图像素未变。发布到苹果使用渲染 PNG，按 [ASO 维护说明](../docs/app-store-optimization.md) 核对语言与顺序。
 
-App Store截图设备组必须与平台必需规格一致，不能只核对像素：当前手机使用 `APP_IPHONE_61`，13英寸iPad使用 `APP_IPAD_PRO_3GEN_129`，不能误用旧 `APP_IPAD_PRO_129`。上传后分别回读设备组类型、八张顺序和COMPLETE，再执行送审校验；平台规格变化时以Apple当时要求为准。
+App Store截图设备组必须与平台必需规格一致，不能只核对像素：当前手机使用 `APP_IPHONE_61`，13英寸iPad使用 `APP_IPAD_PRO_3GEN_129`，不能误用旧 `APP_IPAD_PRO_129`。上传后分别回读设备组类型、六张顺序和COMPLETE，再执行送审校验；平台规格变化时以Apple当时要求为准。
 
 年度统计与股息记录的股票分组预览使用独立的 `iAssets Group Card Preview` 模拟器，避免与其他 UI 任务复用设备。命令 `python3 scripts/capture_dividend_groups.py --device <UUID> --output output/dividend-group-review` 采集两页的折叠、展开、筛选和年度统计共十张原图。示例数据固定种子，当前年每个账户保留一笔已登记记录，历史年度保留用于展示同比；此配置仅用于截图测试，不用于发布包。原生 XCTest 可能留下系统通知弹窗，布局采集前冷启动该专用模拟器；截图用例隔离通知通道，不代表系统授权流程已验证。
 

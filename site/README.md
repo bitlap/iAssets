@@ -20,12 +20,12 @@
 
 ## Android 截图复核
 
-正式送审、上架核对和官网部署前，同时核对两端的手机和平板截图。检查三语各八个场景，特别留意股票列表、分析页、图标是否加载、平板分栏和 Android 内测标识。对照 README 对应语言的手机预览、平板链接及官网平台和设备切换。
+正式送审、上架核对和官网部署前，同时核对两端的手机和平板截图。检查三语各六个场景，特别留意股票列表、分析页、图标是否加载、平板分栏和 Android 内测标识。对照 README 对应语言的手机预览、平板链接及官网平台和设备切换。
 
 1. 运行 `python3 site/check_docs.py --release`。共享界面、演示数据、三语文案、采集脚本、iOS 图片清单或 Android 采集记录变化后，旧的复核记录失效。摘要用于提示复核，不能代替目视检查。
 2. 图片过期时，在干净工作区对专用手机和平板模拟器分别运行 `python3 scripts/capture_android.py --device <模拟器编号> --output <新目录> --language all --flavor internal --seed <同一演示种子>`。核对采集记录和实际界面，用原始 PNG 更新 `docs/images/android-beta/` 下的图片和清单，记录真实采集提交、种子、尺寸、路径和 SHA-256。
 3. 确认画面后运行 `python3 site/check_docs.py --review-android "实际重拍范围或画面未受影响的理由"`。复用图片时保留原始采集 SHA。此命令只写入清单中的复核记录，不重拍或更改图片。将清单与相应改动一同提交。
-4. 正式发布运行 `bash scripts/check_release_tools.sh --official`，官网运行 `bash site/check.sh`。两者都检查 Android 手机和平板共 48 张 PNG 的路径、尺寸、摘要与复核记录。部署后由 `site/check_live.py` 对照线上资源。
+4. 正式发布运行 `bash scripts/check_release_tools.sh --official`，官网运行 `bash site/check.sh`。两者都检查 Android 手机和平板共 36 张 PNG 的路径、尺寸、摘要与复核记录。部署后由 `site/check_live.py` 对照线上资源。
 
 ## 本地预览
 
@@ -45,13 +45,13 @@ bash site/check.sh
 
 三种语言分别构建产品首页和隐私政策，共六个静态页面。构建时将 `language.js` 内嵌到页面头部。功能文案在 `copy.tsv` 中维护，页面使用原生折叠面板，展示 iOS 和 Android 的手机与平板原始截图。首尾下载入口和 [Safari 智能横幅](https://developer.apple.com/documentation/webkit/promoting-apps-with-smart-app-banners) 指向同一 App。横幅展示取决于系统和商店可用性。
 
-官网封面并排展示总览和股票，分享预览使用总览。中英文 README 和三语官网依次展示总览、资产预测、收益日历、股票、加密货币和资产。四类设备共 72 张原始界面图，App Store 继续使用独立的八张排版图。
+官网封面并排展示总览和股票，分享预览使用总览。中英文 README 和三语官网依次展示总览、收益日历、资产预测、股票、加密货币和资产。四类设备共 72 张原始界面图，App Store 使用相同顺序的六张排版图。
 
 ### 更新展示图
 
-1. 在同一干净提交上使用相同演示种子，分别运行 [iOS 采集脚本](../scripts/capture_readme.py) 和 [Android 采集脚本](../scripts/capture_android.py)，增加 `--overview-only`。Android 使用 `--language all --flavor internal`。将四组结果分别保存至同一目录下的 `iphone-17-pro`、`ipad-air-13`、`phone` 和 `tablet`。
-2. 运行 `python3 site/showcase.py --captures <总览采集目录>`。更新其他 iOS 场景时再传入 `--source <prepare_readme_images.py 的原图输出目录>`。脚本需要 Pillow。Android 的其他五项直接复用原图库。
-3. [展示图清单](overview.json)记录总览来源与校验值。构建时核对其余场景的原图摘要，按设备和语言切换，保留完整屏幕。
+1. 在同一干净提交上用相同演示种子采集三语六场景。按 [iOS 发布指南](../scripts/README.md)生成海报，安装时同时保留未排版的原图。
+2. Android 按上文采集并复核手机、平板原图。更新 [Android 清单](../docs/images/android-beta/manifest.json)。
+3. 运行 `bash site/check.sh`，核对四类设备的原图摘要、展示顺序和大图链接。
 
 [官网工作流](../.github/workflows/website.yml) 使用相同命令检查 PR 和推送。触发范围包括 `site/`、官网工作流、iPhone 与 Android 展示图及其清单、官网使用的 App 图标。仅改 App 代码时跳过官网流程。仅改官网或官网工作流时跳过 Flutter、iOS 和发布草稿任务。
 

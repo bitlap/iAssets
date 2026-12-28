@@ -3,11 +3,11 @@ iAssets: Varlık ve temettü
 Genel Bakış
 • Hisseler, fonlar, kripto varlıklar ve mevduatlar tek para biriminde. Hesapları karşılaştırın, temettü ve faizi izleyin. Kripto Pro’da salt okunurdur.
 
-Varlık tahmini · Pro
-• Ek veri girmeden geçmiş kayıtlarla 3 ay ile 5 yıl arasındaki varlıklarınızı tahmin edin. On model arasından seçim yapın, aynı anda en fazla beşini karşılaştırın ve geçmiş bakiyelerle hataları ölçün. Yalnızca tahmindir. Geçmiş sonuçlar geleceği garanti etmez.
-
 Gelir takvimi
 • Beklenen temettüleri ve vadeli mevduat faizlerini elle kaydettiğiniz ödemelerle karşılaştırın. Aylık ortalamayı görün ve farklı yılların aynı dönemlerini karşılaştırın. Yıllık istatistikler her hissenin gelir payını, önceki yıla göre değişimleri ve hesap bazında toplamları gösterir; temettü kayıtları her tahsilatı ayrı ayrı gösterir. Aylık geliri inceleyin ve önceki ay ve yılla karşılaştırın.
+
+Varlık tahmini · Pro
+• Ek veri girmeden geçmiş kayıtlarla 3 ay ile 5 yıl arasındaki varlıklarınızı tahmin edin. On model arasından seçim yapın, aynı anda en fazla beşini karşılaştırın ve geçmiş bakiyelerle hataları ölçün. Yalnızca tahmindir. Geçmiş sonuçlar geleceği garanti etmez.
 
 Hisseler, fonlar ve ETF’ler
 • Farklı piyasalarda hisse, fon ve ETF arayın. Alım satımları kaydedin, kâr ve zararı net temettülerden ayrı inceleyin. Hisse bölünmelerini ve birleştirmelerini takip edin. Pozisyonu kapattıktan sonra da işlem ve temettü geçmişini görebilirsiniz. Aynı hisseyi farklı hesaplarda kaydedin ve maliyetleri ve temettüleri hesap bazında karşılaştırın.

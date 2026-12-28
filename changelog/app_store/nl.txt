@@ -3,11 +3,11 @@ iAssets: Vermogen & dividend
 Overzicht
 • Aandelen, fondsen, crypto en deposito’s in één valuta. Vergelijk rekeningen en volg dividend en rente. Crypto is alleen te bekijken met Pro.
 
-Vermogensprognose · Pro
-• Schat uw vermogen voor 3 maanden tot 5 jaar op basis van uw historie zonder extra invoer. Kies uit tien modellen, vergelijk er maximaal vijf tegelijk en toets fouten aan eerdere saldi. Alleen schattingen. Eerdere resultaten bieden geen garantie voor de toekomst.
-
 Inkomstenkalender
 • Vergelijk verwacht dividend en depositorente met de bedragen die je zelf als ontvangen boekt. Bekijk je maandgemiddelde en vergelijk dezelfde periode in verschillende jaren. De jaarstatistieken tonen per aandeel het aandeel in de inkomsten, veranderingen ten opzichte van vorig jaar en totalen per rekening; de dividendhistorie toont elke ontvangst. Bekijk maandinkomsten en vergelijk met de vorige maand en hetzelfde tijdvak vorig jaar.
+
+Vermogensprognose · Pro
+• Schat uw vermogen voor 3 maanden tot 5 jaar op basis van uw historie zonder extra invoer. Kies uit tien modellen, vergelijk er maximaal vijf tegelijk en toets fouten aan eerdere saldi. Alleen schattingen. Eerdere resultaten bieden geen garantie voor de toekomst.
 
 Aandelen, fondsen en ETF’s
 • Zoek aandelen, fondsen en ETF’s op verschillende markten. Leg aan- en verkopen vast, bekijk winst en verlies apart van nettodividend en volg aandelensplitsingen en samenvoegingen. Ook na verkoop kun je je transacties en dividend terugzien. Houd hetzelfde aandeel bij op verschillende rekeningen en vergelijk kosten en dividend per rekening.

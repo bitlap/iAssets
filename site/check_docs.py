@@ -8,7 +8,7 @@ import subprocess
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from showcase import images as showcase_images
+from showcase import SCENES, images as showcase_images
 
 ROOT = Path(__file__).resolve().parents[1]
 LINK = re.compile(r'\]\(<?([^\s)>]+)|<(?:img|a)\s+[^>]*?\b(?:src|href)="([^"]+)"')
@@ -63,7 +63,20 @@ def check(*, release=False, review_android=None):
     errors = []
     for name in docs:
         doc = ROOT / name
-        for md, html in LINK.findall(doc.read_text(encoding='utf-8')):
+        content = doc.read_text(encoding='utf-8')
+        if name in ('README.md', 'README.zh-CN.md'):
+            lang = 'zh' if name == 'README.zh-CN.md' else 'en'
+            actual = re.findall(r'<img src="(docs/images/[^"]+-light-[^"]+)"', content)
+            expected = [f'docs/images/{device}/{lang}-light-{scene}.{ext}'
+                        for device, ext in [('iphone-17-pro/showcase', 'webp'),
+                                            ('android-beta/phone', 'png')]
+                        for scene in SCENES]
+            if actual != expected:
+                errors.append(f'{name}: screenshot order must match the website and store')
+        elif re.search(
+                r'!\[[^\]]*\]\s*[([]|<img\b|\]\([^)]*\.(?:webp|png|jpe?g)\b', content, re.I):
+            errors.append(f'{name}: keep screenshots in the root READMEs only')
+        for md, html in LINK.findall(content):
             url = urlsplit(md or html)
             if url.scheme or url.netloc or not url.path:
                 continue
@@ -87,8 +100,8 @@ def check(*, release=False, review_android=None):
             errors.append(f'Screenshot checksum mismatch: {name}')
     android = json.loads(ANDROID.read_text())
     scenes = json.loads((ROOT / 'scripts/app_store/screenshots.json').read_text())['order']
-    if len(set(scenes)) != 8 or manifest['order'] != scenes:
-        errors.append('Expected the eight shared screenshot scenes in display order')
+    if tuple(scenes) != SCENES or manifest['order'] != scenes:
+        errors.append('Expected the six shared screenshot scenes in display order')
     if (android.get('status') != 'beta' or android.get('captureFlavor') != 'internal'
             or not re.fullmatch('[0-9a-f]{40}', android.get('sourceSHA', ''))):
         errors.append('Android screenshots require beta status, internal flavor and capture SHA')
@@ -96,7 +109,7 @@ def check(*, release=False, review_android=None):
                         for device in ('phone', 'tablet') for lang in ('en', 'zh', 'zh-hant')
                         for scene in manifest['order']}
     if len(android['files']) != len(expected_android) or {img['path'] for img in android['files']} != expected_android:
-        errors.append('Android screenshots must cover both devices, three languages and eight scenes')
+        errors.append('Android screenshots must cover both devices, three languages and six scenes')
     for image in android['files']:
         name = image['path']
         if name not in expected_android or name not in tracked or not (ROOT / name).is_file():
@@ -116,7 +129,7 @@ def check(*, release=False, review_android=None):
             android['review'] = dict(inputs, reason=review_android.strip())
             ANDROID.write_text(json.dumps(android, ensure_ascii=False, indent=2) + '\n')
         check_review(inputs, android.get('review', {}))
-        print('Android beta screenshot review verified: phone + tablet, 3 languages, 8 scenes')
+        print('Android beta screenshot review verified: phone + tablet, 3 languages, 6 scenes')
     print(f'Checked local links in {len(docs)} Markdown files and {len(images) + len(android["files"])} screenshots')
 
 

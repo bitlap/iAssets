@@ -3,11 +3,11 @@ iAssets: Varojen seuranta
 Yleiskatsaus
 • Osakkeet, rahastot, kryptovarat ja talletukset yhdessä valuutassa. Vertaa tilejä ja seuraa osinkoja ja korkoja. Kryptovarat näkyvät Prossa vain lukutilassa.
 
-Varallisuusennuste · Pro
-• Arvioi varallisuutesi 3 kuukaudesta 5 vuoteen historian avulla ilman lisätietoja. Valitse kymmenestä mallista, vertaa enintään viittä kerrallaan ja tarkista virheet aiemmista saldoista. Vain arvioita. Aiemmat tulokset eivät takaa tulevia tuloksia.
-
 Tulokalenteri
 • Vertaa odotettuja osinkoja ja määräaikaistalletusten korkoja itse kirjaamiisi maksuihin. Katso kuukausikeskiarvo ja vertaa samaa jaksoa eri vuosina. Vuositilastot näyttävät kunkin osakkeen osuuden tuloista, muutokset edellisvuoteen ja tilikohtaiset summat; osinkohistoria näyttää yksittäiset maksut. Tarkastele kuukausituloja ja vertaa edelliseen kuukauteen ja vuoteen.
+
+Varallisuusennuste · Pro
+• Arvioi varallisuutesi 3 kuukaudesta 5 vuoteen historian avulla ilman lisätietoja. Valitse kymmenestä mallista, vertaa enintään viittä kerrallaan ja tarkista virheet aiemmista saldoista. Vain arvioita. Aiemmat tulokset eivät takaa tulevia tuloksia.
 
 Osakkeet, rahastot ja ETF:t
 • Hae osakkeita, rahastoja ja ETF:iä eri markkinoilta. Kirjaa ostot ja myynnit, tarkastele voittoja ja tappioita erillään netto-osingoista ja seuraa osakkeiden jakamisia ja yhdistämisiä. Kaupat ja osingot näkyvät historiassa myös myynnin jälkeen. Kirjaa sama osake eri tileille ja vertaa kuluja ja osinkoja tileittäin.

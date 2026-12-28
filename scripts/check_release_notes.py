@@ -138,10 +138,10 @@ def validate(version):
         if re.search(r'\{\w+\}|ZXQ|\bTODO\b|\bTBD\b', copy):
             raise ValueError(f'{product.relative_to(ROOT)}: unresolved placeholder')
         blocks = copy.split('\n\n')
-        # Overview, forecast, calendar, stocks, crypto, assets and AI Explore precede privacy and plans.
-        if len(blocks) < 12 or 'Pro' in blocks[1].splitlines()[0]:
+        # Overview, calendar, forecast, stocks, crypto, assets and AI Explore precede privacy and plans.
+        if len(blocks) < 12 or any('Pro' in block.splitlines()[0] for block in blocks[1:3]):
             raise ValueError(f'{code}: expected core features before Pro')
-        for index in (2, 5, 7):
+        for index in (3, 5, 7):
             if 'Pro' not in blocks[index].splitlines()[0]:
                 raise ValueError(f'{code}: missing Pro label on feature {index}')
     validate_store_metadata()

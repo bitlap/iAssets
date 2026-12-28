@@ -3,11 +3,11 @@ iAssets: Vermögen & Dividenden
 Übersicht
 • Aktien, Fonds, Krypto und Einlagen in einer Währung. Vergleichen Sie Depots und verfolgen Sie Dividenden und Zinsen. Krypto mit Pro nur lesbar.
 
-Vermögensprognose · Pro
-• Schätzen Sie Ihr Vermögen für 3 Monate bis 5 Jahre anhand des Verlaufs ohne weitere Eingaben. Wählen Sie aus zehn Modellen, vergleichen Sie bis zu fünf gleichzeitig und prüfen Sie Prognosefehler anhand früherer Kontostände. Schätzwerte. Frühere Ergebnisse garantieren keine künftigen Ergebnisse.
-
 Einnahmenkalender
 • Gleichen Sie erwartete Dividenden und Festgeldzinsen mit manuell erfassten Zahlungen ab. Vergleichen Sie Monatsdurchschnitte und dieselben Zeiträume mehrerer Jahre. Die Jahresstatistik zeigt für jede Aktie den Anteil an den Einnahmen, Veränderungen zum Vorjahr und Summen je Konto; die Dividendenhistorie zeigt einzelne Zahlungen. Prüfe Monatseinnahmen im Vergleich zum Vormonat und Vorjahr.
+
+Vermögensprognose · Pro
+• Schätzen Sie Ihr Vermögen für 3 Monate bis 5 Jahre anhand des Verlaufs ohne weitere Eingaben. Wählen Sie aus zehn Modellen, vergleichen Sie bis zu fünf gleichzeitig und prüfen Sie Prognosefehler anhand früherer Kontostände. Schätzwerte. Frühere Ergebnisse garantieren keine künftigen Ergebnisse.
 
 Aktien, Fonds und ETFs
 • Suchen Sie Aktien, Fonds und ETFs an verschiedenen Märkten. Erfassen Sie Käufe und Verkäufe, sehen Sie Gewinne und Verluste getrennt von Nettodividenden und prüfen Sie Hinweise zu Aktiensplits und Zusammenlegungen. Auch nach dem Verkauf bleiben Käufe, Verkäufe und Dividenden einsehbar. Erfassen Sie dieselbe Aktie in mehreren Depots und vergleichen Sie Kosten und Dividenden je Depot.

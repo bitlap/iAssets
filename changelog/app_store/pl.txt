@@ -3,11 +3,11 @@ iAssets: Twój portfel
 Przegląd
 • Akcje, fundusze, kryptowaluty i lokaty w jednej walucie. Porównuj rachunki i sprawdzaj dywidendy oraz odsetki. Kryptowaluty w Pro tylko do odczytu.
 
-Prognoza aktywów · Pro
-• Oszacuj aktywa na okres od 3 miesięcy do 5 lat na podstawie historii bez dodatkowych danych. Wybierz spośród dziesięciu modeli, porównuj do pięciu naraz i sprawdź błędy na wcześniejszych saldach. Tylko szacunki. Wyniki historyczne nie gwarantują przyszłych.
-
 Kalendarz dochodów
 • Porównuj planowane dywidendy i odsetki z lokat z ręcznie wpisanymi wpływami. Sprawdź średni miesięczny dochód i porównaj te same okresy w różnych latach. Statystyki roczne pokazują udział każdej akcji w dochodzie, zmiany rok do roku i sumy według kont; historia dywidend pokazuje każdy wpływ osobno. Przeglądaj miesięczne dochody i porównuj je z poprzednim miesiącem i rokiem.
+
+Prognoza aktywów · Pro
+• Oszacuj aktywa na okres od 3 miesięcy do 5 lat na podstawie historii bez dodatkowych danych. Wybierz spośród dziesięciu modeli, porównuj do pięciu naraz i sprawdź błędy na wcześniejszych saldach. Tylko szacunki. Wyniki historyczne nie gwarantują przyszłych.
 
 Akcje, fundusze i ETF-y
 • Wyszukuj akcje, fundusze i ETF-y na różnych rynkach. Zapisuj zakupy i sprzedaż, przeglądaj zyski i straty oddzielnie od dywidend netto i sprawdzaj informacje o podziałach i scaleniach akcji. Historia transakcji i dywidend pozostaje dostępna po zamknięciu pozycji. Zapisuj akcje tej samej spółki na różnych rachunkach i porównuj koszty oraz dywidendy dla każdego z nich.

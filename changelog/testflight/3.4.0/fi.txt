@@ -1,5 +1,5 @@
-• Päivitä koontiversiosta 138 poistamatta sovellusta ja tarkista agenttien mallit. Version 133 tai aiempien versioiden tutkimukset eivät siirry.
-• Vaihda näkymää tai agenttia yhteenveto-, uutis- tai trendiraportin luonnin aikana. Palaa tarkistamaan edistyminen ja kulunut aika, peruuta tehtävä tai avaa sillä välin valmistunut raportti.
+• Päivitä koontiversiosta 139 poistamatta sovellusta ja tarkista agenttien mallit. Version 133 tai aiempien versioiden tutkimukset eivät siirry.
+• Napauta + ja luo agentti alusta, mallista tai kopioimalla. Tarkista, että asetukset kopioituvat ilman raportteja ja muistiinpanoja.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 
