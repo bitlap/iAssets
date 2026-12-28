@@ -45,6 +45,7 @@ extension SourceMatchType on SourceMatch {
 class CompanySources {
   CompanySources._(this._feeds);
   final Map<String, FeedSpec> _feeds;
+  String companyName(String listing) => _byListing[listing]!["query"] as String;
   final _byListing = <String, Json>{};
   final _resolved = <Json, List<({FeedSpec feed, MatchKind kind})>>{};
   static CompanySources? _cached;

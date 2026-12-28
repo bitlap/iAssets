@@ -16,7 +16,7 @@ abstract interface class ResearchStore {
   Future<List<ModelProfile>> loadModels();
   Future<bool> isModelReady(ModelProfile model);
   Future<FeedLibrary> loadLibrary(List<ResearchAgent> agents);
-  Future<List<ResearchAgent>> load({List<ResearchAgent> presets = const []});
+  Future<List<ResearchAgent>> load();
   Future<void> save(
     List<ResearchAgent> agents, {
     FeedLibrary? library,
@@ -121,36 +121,30 @@ class SqliteResearchStore implements ResearchStore {
   }
 
   @override
-  Future<List<ResearchAgent>> load({List<ResearchAgent> presets = const []}) =>
-      _db
-          .run((db) {
-            if (db.select('SELECT 1 FROM settings WHERE key=?', [
-              'initialized',
-            ]).isEmpty) {
-              return [...presets];
-            }
-            return [
-              for (final r in db.select(
-                'SELECT * FROM researchers ORDER BY ordinal',
-              ))
-                _restore(
-                  jsonDecode(r['preferences']),
-                  db.select(
-                    'SELECT id,code,name,alias FROM agent_stocks WHERE agent=? ORDER BY ordinal',
-                    [r['agent']],
-                  ),
-                  db.select(
-                    'SELECT branch,address,purpose FROM feeds WHERE agent=? ORDER BY ordinal',
-                    [r['agent']],
-                  ),
-                  db.select(
-                    'SELECT content,created,note_id,revision,origin,remember FROM notes WHERE agent=? ORDER BY ordinal',
-                    [r['agent']],
-                  ),
-                ),
-            ];
-          })
-          .then(localizedAgents);
+  Future<List<ResearchAgent>> load() => _db
+      .run((db) {
+        return [
+          for (final r in db.select(
+            'SELECT * FROM researchers ORDER BY ordinal',
+          ))
+            _restore(
+              jsonDecode(r['preferences']),
+              db.select(
+                'SELECT id,code,name,alias FROM agent_stocks WHERE agent=? ORDER BY ordinal',
+                [r['agent']],
+              ),
+              db.select(
+                'SELECT branch,address,purpose FROM feeds WHERE agent=? ORDER BY ordinal',
+                [r['agent']],
+              ),
+              db.select(
+                'SELECT content,created,note_id,revision,origin,remember FROM notes WHERE agent=? ORDER BY ordinal',
+                [r['agent']],
+              ),
+            ),
+        ];
+      })
+      .then(localizedAgents);
 
   static ResearchAgent _restore(
     Json data,
@@ -263,7 +257,7 @@ class SqliteResearchStore implements ResearchStore {
 
 /// Demo navigation must never load or modify the real research store.
 class MemoryResearchStore implements ResearchStore {
-  List<ResearchAgent>? _agents;
+  List<ResearchAgent> _agents = const [];
   FeedLibrary? _library;
   List<ModelProfile> _models = const [];
   @override
@@ -275,9 +269,7 @@ class MemoryResearchStore implements ResearchStore {
   Future<FeedLibrary> loadLibrary(List<ResearchAgent> agents) async =>
       _library ?? initialLibrary(agents);
   @override
-  Future<List<ResearchAgent>> load({
-    List<ResearchAgent> presets = const [],
-  }) async => localizedAgents(_agents ?? presets);
+  Future<List<ResearchAgent>> load() async => localizedAgents(_agents);
   @override
   Future<void> save(
     List<ResearchAgent> agents, {

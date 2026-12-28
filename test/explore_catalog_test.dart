@@ -194,6 +194,7 @@ void main() {
       await t.runAsync(CatalogFeed.load);
       L10n.applyLanguage('zh');
       final store = MemoryResearchStore();
+      await store.save(researchPresets(L10n.t));
       await t.pumpWidget(
         MaterialApp(
           theme: AppTheme.data(Brightness.light),

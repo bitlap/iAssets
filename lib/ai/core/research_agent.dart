@@ -91,8 +91,12 @@ enum AgentPreset {
 
 /// Keep only overrides so restored defaults continue to follow the app language.
 class AgentPrompts {
-  const AgentPrompts({this.template = '', this.overrides = const {}});
-  final String template;
+  const AgentPrompts({
+    this.template = '',
+    this.focus = '',
+    this.overrides = const {},
+  });
+  final String template, focus;
   final Map<PromptKind, String> overrides;
 
   String preset(PromptKind kind) {
@@ -100,6 +104,10 @@ class AgentPrompts {
     return [
       L10n.t(kind.preset),
       if (kind == PromptKind.role && task != null) L10n.t(task),
+      if (kind == PromptKind.role && focus.isNotEmpty) ...[
+        L10n.t('researchCompanyDesc'),
+        focus,
+      ],
     ].join(' ');
   }
 
@@ -108,6 +116,7 @@ class AgentPrompts {
   // screening, cache keys and any source reports used by the final summary.
   AgentPrompts resolved() => AgentPrompts(
     template: template,
+    focus: focus,
     overrides: Map.unmodifiable({
       for (final kind in PromptKind.values) kind: this[kind],
     }),
@@ -123,17 +132,23 @@ class AgentPrompts {
     } else {
       next[kind] = value.trim();
     }
-    return AgentPrompts(template: template, overrides: Map.unmodifiable(next));
+    return AgentPrompts(
+      template: template,
+      focus: focus,
+      overrides: Map.unmodifiable(next),
+    );
   }
 
   bool get valid => overrides.values.every((value) => value.trim().isNotEmpty);
   Json toJson() => {
     'template': template,
+    if (focus.isNotEmpty) 'focus': focus,
     for (final kind in PromptKind.values)
       if (overrides.containsKey(kind)) kind.name: overrides[kind],
   };
   factory AgentPrompts.fromJson(Json data) => AgentPrompts(
     template: data['template'] ?? '',
+    focus: data['focus'] ?? '',
     overrides: Map.unmodifiable({
       for (final kind in PromptKind.values)
         if (data[kind.name] is String) kind: data[kind.name] as String,

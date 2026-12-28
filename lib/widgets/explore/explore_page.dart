@@ -22,6 +22,7 @@ import '../../ai/feeds/feed_rights.dart';
 import '../../ai/models/model_calls.dart';
 import '../../ai/models/model_capabilities.dart';
 import '../../ai/core/research_agent.dart';
+import '../../ai/feeds/company_agents.dart';
 import '../../ai/core/research_limits.dart';
 import '../../ai/storage/research_credential.dart';
 import '../../ai/research/research_desk.dart';
@@ -56,6 +57,7 @@ import '../common/confirm_delete_dialog.dart';
 import '../common/detail_panel.dart';
 import '../common/sensitive_text.dart';
 
+part 'agent_directory.dart';
 part 'explore_feedback.dart';
 part 'explore_style.dart';
 part 'explore_editor.dart';
@@ -266,18 +268,12 @@ class _ExplorePageState extends State<ExplorePage>
       await desk.refresh(current, onOpen: true);
     } catch (error) {
       _visited.remove(current.id);
-      if (mounted && _agent.id == current.id) {
+      if (mounted && _agents!.isNotEmpty && _agent.id == current.id) {
         CenterToast.error(context, _problem(error));
       }
     }
   }
 
-  bool _initialAlerts = false;
-  ResearchAgent get _defaultAgent => ResearchAgent(
-    id: 'default',
-    name: 'iAssets',
-    plan: ResearchPlan(alerts: _initialAlerts),
-  );
   ResearchAgent get _agent => _agents![_index];
 
   @override
@@ -303,17 +299,14 @@ class _ExplorePageState extends State<ExplorePage>
       await desk.load();
       models = await widget.store.loadModels();
       await _refreshReady();
-      _initialAlerts =
-          !desk.transient && await NotificationAccess.defaultAlerts();
-      final presets = researchPresets(L10n.t, alerts: _initialAlerts);
       final loaded = switch (desk) {
-        DemoResearchDesk demo => await demo.samples(presets),
-        _ => await widget.store.load(presets: presets),
+        DemoResearchDesk demo => await demo.samples(researchPresets(L10n.t)),
+        _ => await widget.store.load(),
       };
       library = await widget.store.loadLibrary(loaded);
       if (mounted) {
         setState(() {
-          _agents = loaded.isEmpty ? [_defaultAgent] : localizedAgents(loaded);
+          _agents = localizedAgents(loaded);
           final ongoing = _agents!.indexWhere(
             (a) => desk.generatingReport(a.id),
           );
@@ -326,7 +319,7 @@ class _ExplorePageState extends State<ExplorePage>
               ? pending
               : 0;
         });
-        unawaited(_refreshOnOpen(_agent));
+        if (loaded.isNotEmpty) unawaited(_refreshOnOpen(_agent));
       }
     } catch (_) {
       if (mounted) setState(() => _error = true);
@@ -430,15 +423,18 @@ class _ExplorePageState extends State<ExplorePage>
 
   Future<void> _edit(
     _Section section, {
+    ResearchAgent? template,
     ResearchNote? note,
     ResearchReport? report,
     ModelProfile? initial,
     ModelProfile? replacing,
   }) async {
-    final agent = _agent;
     final original = _agents!;
-    final position = original.indexOf(agent);
-    if (position < 0) return;
+    final position = _index;
+    // Global settings and creation also work with an empty workspace.
+    final agent = original.isEmpty
+        ? ResearchAgent(id: 'draft', name: 'iAssets')
+        : _agent;
     final creating = section == _Section.create;
     final initialPlan = creating
         ? ResearchPlan(
@@ -522,10 +518,12 @@ class _ExplorePageState extends State<ExplorePage>
       }
       if (mounted) {
         setState(() {
-          _agents = next.isEmpty ? [_defaultAgent] : localizedAgents(next);
+          _agents = localizedAgents(next);
           if (section != _Section.model) {
             _index = updated == null
-                ? position.clamp(0, _agents!.length - 1)
+                ? next.isEmpty
+                      ? 0
+                      : position.clamp(0, next.length - 1)
                 : next.indexOf(updated);
           }
         });
@@ -538,7 +536,7 @@ class _ExplorePageState extends State<ExplorePage>
           valueListenable: L10n.notifier,
           builder: (_, _, _) {
             final localized = localizedAgents(original);
-            final current = localized[position];
+            final current = localized.isEmpty ? agent : localized[position];
             return _Editor(
               initialPlan: creating ? initialPlan : current.plan,
               section: section,
@@ -548,9 +546,9 @@ class _ExplorePageState extends State<ExplorePage>
                   ? ModelCalls(desk.archive.db, agent.id)
                   : null,
               original: current,
-              templates: section == _Section.create
-                  ? researchTemplates(localized, L10n.t)
-                  : const [],
+              template: template != null
+                  ? localizedAgents([template]).single
+                  : template,
               chooseModel: _openModels,
               ready: _ready,
               initialModel: initial,
@@ -637,6 +635,24 @@ class _ExplorePageState extends State<ExplorePage>
             : const Center(child: CircularProgressIndicator()),
       );
     }
+    if (_agents!.isEmpty) {
+      return _frame(
+        context,
+        L10n.t('exploreTitle'),
+        _emptyResults(
+          icon: Icons.smart_toy_outlined,
+          title: L10n.t('profitNoData'),
+          footer: Padding(
+            padding: _pagePadding,
+            child: AppActionButton(
+              text: L10n.t('exploreNew'),
+              onTap: () => _browse(create: true),
+            ),
+          ),
+        ),
+        actions: _actions(),
+      );
+    }
     return LayoutBuilder(
       builder: (context, constraints) {
         final safe = MediaQuery.paddingOf(context);
@@ -660,7 +676,16 @@ class _ExplorePageState extends State<ExplorePage>
     final overview = <Widget>[
       DetailPanel(
         children: [
-          _sectionHeading(Icons.smart_toy_outlined, L10n.t('exploreAgents')),
+          _sectionHeading(
+            Icons.smart_toy_outlined,
+            L10n.t('exploreAgents'),
+            trailing: _sectionAction(
+              Icons.search,
+              L10n.t('exploreAgents'),
+              () => _browse(create: false),
+              key: const ValueKey('find-agent'),
+            ),
+          ),
           _AgentStrip(
             agents: _agents!,
             selectedId: agent.id,
@@ -773,48 +798,38 @@ class _ExplorePageState extends State<ExplorePage>
             )
           : panes,
       maxWidth: split ? 1240 : 720,
-      actions: widget.preview
-          ? null
-          : [
-              _settingsMenu(),
-              IconButton(
-                key: const ValueKey('new-researcher'),
-                tooltip: L10n.t('exploreNew'),
-                onPressed: () => _edit(_Section.create),
-                icon: Icon(Icons.add, color: AppColors.accent),
-              ),
-            ],
+      actions: widget.preview ? null : _actions(),
     );
   }
-}
 
-class _AgentStrip extends StatelessWidget {
-  const _AgentStrip({
-    required this.agents,
-    required this.selectedId,
-    required this.onPick,
-    this.templates = false,
-  });
-  final List<ResearchAgent> agents;
-  final String? selectedId;
-  final ValueChanged<int> onPick;
-  final bool templates;
+  List<Widget> _actions() => [
+    _settingsMenu(),
+    IconButton(
+      key: const ValueKey('new-researcher'),
+      tooltip: L10n.t('exploreNew'),
+      onPressed: () => _browse(create: true),
+      icon: Icon(Icons.add, color: AppColors.accent),
+    ),
+  ];
 
-  @override
-  Widget build(BuildContext context) => Wrap(
-    spacing: AppLayout.sectionGap,
-    runSpacing: AppLayout.listItemGap,
-    children: [
-      for (final (i, a) in agents.indexed)
-        appChoiceChip(
-          embedded: true,
-          key: ValueKey(
-            '${templates ? "agent-template" : "agent-choice"}-${a.id}',
-          ),
-          label: Text(a.name, maxLines: 1, overflow: TextOverflow.ellipsis),
-          selected: a.id == selectedId,
-          onSelected: (_) => onPick(i),
-        ),
-    ],
-  );
+  Future<void> _browse({required bool create}) async {
+    final choice = await Navigator.push<_AgentEntry>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => _AgentDirectory(_agents!, create: create),
+      ),
+    );
+    if (!mounted || choice == null) return;
+    if (!create) {
+      _selectAgent(_agents!.indexWhere((a) => a.id == choice.agent!.id));
+      return;
+    }
+    ResearchAgent? template = choice.agent;
+    if (choice.company case final company?) {
+      template = company.build(await CompanySources.load(), library);
+    } else if (template != null && !template.id.startsWith('saved.')) {
+      template = resolveTemplate(template, library);
+    }
+    if (mounted) await _edit(_Section.create, template: template);
+  }
 }

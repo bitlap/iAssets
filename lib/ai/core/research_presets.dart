@@ -2,7 +2,7 @@ import '../../l10n/l10n.dart';
 import 'research_agent.dart';
 import 'research_plan.dart';
 
-/// The three built-in agents use deep research only when generating reports.
+/// Seed examples for the demo. The live workspace only loads saved agents.
 List<ResearchAgent> researchPresets(
   String Function(String) translate, {
   bool alerts = false,
@@ -134,7 +134,23 @@ bool _defaultText(String key, String text) =>
     L10n.translations.values.any((strings) => strings[key] == text);
 
 ResearchAgent _localized(ResearchAgent agent, String Function(String) t) {
-  final preset = AgentPreset.byId(agent.id);
+  final preset = AgentPreset.byId(agent.prompts.template);
+  final focus = agent.prompts.focus;
+  if (focus.isNotEmpty) {
+    final description = agent.plan.description;
+    final prefix = '$focus\n';
+    if (!description.startsWith(prefix) ||
+        !_defaultText(
+          'researchCompanyDesc',
+          description.substring(prefix.length),
+        )) {
+      return agent;
+    }
+    final localized = '$prefix${t("researchCompanyDesc")}';
+    return localized == description
+        ? agent
+        : agent.copyWith(plan: agent.plan.copyWith(description: localized));
+  }
   if (preset == null) return agent;
   final name = _defaultText(preset.nameKey, agent.name)
       ? t(preset.nameKey)
@@ -155,7 +171,7 @@ List<ResearchAgent> localizedAgents(List<ResearchAgent> agents) => [
 ];
 
 bool _matchesLanguage(ResearchAgent agent) {
-  final preset = AgentPreset.byId(agent.id);
+  final preset = AgentPreset.byId(agent.prompts.template);
   if (preset != null &&
       _defaultText(preset.nameKey, agent.name) &&
       _defaultText(preset.descriptionKey, agent.plan.description)) {
@@ -175,7 +191,7 @@ bool _matchesLanguage(ResearchAgent agent) {
   );
 }
 
-/// Prefer saved settings over a duplicate built-in template.
+/// Personal copies never displace the original entries in the catalog.
 List<ResearchAgent> researchTemplates(
   List<ResearchAgent> agents,
   String Function(String) translate,
@@ -184,8 +200,6 @@ List<ResearchAgent> researchTemplates(
     for (final agent in agents)
       if (_matchesLanguage(agent)) _localized(agent, translate),
   ];
-  final ids = saved.map((a) => a.id).toSet();
-  final names = saved.map((a) => a.name.toLowerCase()).toSet();
   return [
     for (final a in saved)
       ResearchAgent(
@@ -198,9 +212,5 @@ List<ResearchAgent> researchTemplates(
         reading: a.reading,
         webResearch: a.webResearch,
       ),
-    for (final preset in researchPresets(translate))
-      if (!ids.contains(preset.id) &&
-          !names.contains(preset.name.toLowerCase()))
-        preset,
   ];
 }

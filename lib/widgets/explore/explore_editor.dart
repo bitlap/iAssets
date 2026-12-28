@@ -15,7 +15,7 @@ class _Editor extends StatefulWidget {
   const _Editor({
     required this.original,
     required this.initialPlan,
-    required this.templates,
+    this.template,
     required this.chooseModel,
     required this.ready,
     required this.demo,
@@ -38,7 +38,7 @@ class _Editor extends StatefulWidget {
   final ModelProfile? initialModel, replacing;
   final ResearchAgent original;
   final ResearchPlan initialPlan;
-  final List<ResearchAgent> templates;
+  final ResearchAgent? template;
   final Future<ModelProfile?> Function(ModelProfile) chooseModel;
   final _Section section;
   final ResearchNote? note;
@@ -57,23 +57,20 @@ class _EditorState extends State<_Editor> {
   @override
   void didUpdateWidget(_Editor oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (section == _Section.agent) {
-      if (name == oldWidget.original.name) name = agent.name;
-      if (description == oldWidget.original.plan.description) {
-        description = agent.plan.description;
-      }
-    } else if (section == _Section.create && template != null) {
-      final previous = template!;
-      final next = widget.templates
-          .where((a) => a.id == previous.id)
-          .firstOrNull;
-      template = next;
-      if (next == null) return;
+    final previous = oldWidget.template;
+    final next = widget.template;
+    if (previous != null && next != null) {
       if (name == _availableName(previous.name, oldWidget.names)) {
         name = _availableName(next.name, widget.names);
       }
       if (description == previous.plan.description) {
         description = next.plan.description;
+      }
+    }
+    if (section == _Section.agent) {
+      if (name == oldWidget.original.name) name = agent.name;
+      if (description == oldWidget.original.plan.description) {
+        description = agent.plan.description;
       }
     }
   }
@@ -89,37 +86,26 @@ class _EditorState extends State<_Editor> {
       : ResearchLimits.reading;
   late bool webResearch = section == _Section.agent && agent.webResearch;
   late ModelProtocol protocol = seed.protocol;
-  ResearchAgent? template;
-  ModelProfile? manualModel;
+  ResearchAgent? get template => widget.template;
 
-  void _pickTemplate(int index) => setState(() {
-    final source = widget.templates[index];
-    template = source.id == template?.id
-        ? null
-        : resolveTemplate(source, widget.library);
-    final next = template?.plan ?? const ResearchPlan();
-    final profile = template?.profile;
-    selectedModel =
-        manualModel ??
-        (profile != null && widget.ready(profile)
-            ? profile
-            : const ModelProfile());
-    webResearch = template?.webResearch ?? false;
-    reading = template?.reading ?? ResearchLimits.reading;
-    prompts = template?.prompts ?? const AgentPrompts();
+  @override
+  void initState() {
+    super.initState();
+    final source = template;
+    if (source == null) return;
+    final next = source.plan;
+    if (widget.ready(source.profile)) selectedModel = source.profile;
+    webResearch = source.webResearch;
+    reading = source.reading;
+    prompts = source.prompts;
     description = next.description;
     hours = next.hours;
-    // Templates cannot grant permission for recurring paid calls.
-    schedules.clear();
-    alerts = initial.alerts;
+    // The new plan keeps its own notification defaults and no paid schedules.
     paused = next.paused;
-    discovered.clear();
-    replaceStocks(next.stocks);
-    selectedFeeds
-      ..clear()
-      ..addAll(next.sources);
-    name = _availableName(template?.name ?? '', widget.names);
-  });
+    stocks.addAll(next.stocks);
+    selectedFeeds.addAll(next.sources);
+    name = _availableName(source.name, widget.names);
+  }
 
   String _availableName(String base, Set<String> names) {
     var candidate = base;
@@ -910,7 +896,6 @@ class _EditorState extends State<_Editor> {
                 if (mounted && next != null) {
                   setState(() {
                     selectedModel = next;
-                    manualModel = next;
                   });
                 }
               },
@@ -948,20 +933,6 @@ class _EditorState extends State<_Editor> {
             ),
           ),
           _formCard([
-            if (section == _Section.create)
-              _sectionHeading(
-                Icons.dashboard_outlined,
-                L10n.t('researchTemplate'),
-              ),
-            if (section == _Section.create)
-              _explanation('researchTemplateHint'),
-            if (section == _Section.create)
-              _AgentStrip(
-                agents: widget.templates,
-                selectedId: template?.id,
-                onPick: _pickTemplate,
-                templates: true,
-              ),
             KeyedSubtree(
               key: ValueKey(template?.id),
               child: field(L10n.t('agentName'), name, (s) => name = s),

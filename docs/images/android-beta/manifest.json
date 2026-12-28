@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "81494339875534fde163dff2aa878385828f72595fa1bc1f83efe7565efc8ef2",
+    "uiSha256": "d3532363c678e9d59e775a783ee66c8ff5679105902ea0cfa0ebb44756a6d693",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "手动报告在切换页面后保留任务进度，三语手机和平板八个展示场景不变。"
+    "reason": "复核三语手机和平板各八个场景。改动仅在进入 AI 探索后的智能体目录、选择和编辑，展示图中股票页入口及其他场景均未变，沿用原图。"
   }
 }

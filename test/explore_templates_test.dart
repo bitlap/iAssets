@@ -81,10 +81,7 @@ void main() {
       expect(loaded[1].plan.description, '我的说明');
       expect(
         researchTemplates(loaded, L10n.t).map((a) => a.name),
-        unorderedEquals([
-          'My equities',
-          ...researchPresets(L10n.t).map((a) => a.name),
-        ]),
+        unorderedEquals(['My equities', L10n.t('exploreAIChips')]),
       );
       L10n.applyLanguage('zh');
       expect(researchTemplates(loaded, L10n.t).map((a) => a.name), [
@@ -150,7 +147,7 @@ void main() {
         "DELETE FROM settings WHERE key LIKE 'library-starters-%'",
       ),
     );
-    final agents = await store.load(presets: presets);
+    final agents = await store.load();
     final upgraded = await store.loadLibrary(agents);
     expect(upgraded, hasLength(180));
     expect(upgraded[removed], isNull);
