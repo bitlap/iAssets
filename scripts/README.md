@@ -203,7 +203,7 @@ StoreKit 2 交易在设备端验证，应用启动、回到前台、收到交易
 
 ## 展示图维护
 
-单独重拍简体中文时，给两台设备的 `capture_readme.py`、原图校验 `prepare_readme_images.py` 和安装 `install_app_store_images.py` 都加上 `--language zh`。渲染命令保持不变。此模式使用中文示例账户名，只替换两台设备的 16 张简体图。也可指定 `en` 或 `zh-hant`。清单中单独更新的语言以 `renderingByLanguage` 的排版记录为准，其余沿用 `rendering`。
+单独重拍简体中文时，给两台设备的 `capture_readme.py`、原图校验 `prepare_readme_images.py` 和安装 `install_app_store_images.py` 都加上 `--language zh`。渲染命令保持不变。此模式使用中文示例账户名，只替换两台设备的 12 张简体图。也可指定 `en` 或 `zh-hant`。单语言排版记录写入本地渲染目录的 `manifest-<语言>.json`。
 
 原始界面仍使用 `python3 scripts/capture_readme.py --device <专用模拟器 UUID> --output output/readme-refresh/<设备>` 采集，只允许专用 UI／README 模拟器；每台设备采集三语六场景共18张，使用演示数据，不使用真实凭证。原始采集顺序不代表展示顺序。
 
@@ -211,7 +211,7 @@ StoreKit 2 交易在设备端验证，应用启动、回到前台、收到交易
 
 只复查股票时使用 `--stock-pages`，保持所有股票卡片收起。复查更多页面时使用 `--review`，额外截取币种余额、合约仓位和股息记录。窄屏再单独截平仓和资产变更记录，宽屏在主页右侧展示。两种复查模式互斥，请单独指定输出目录，正式排版仍用标准六场景。
 
-展示图统一按总览、收益日历、资产预测、股票、加密货币、资产排序。`scripts/app_store/screenshots.json` 维护三语标题与说明，`screenshot.html` 负责手机/iPad版式。使用完整真实界面等比例排版，不重绘行情或功能。仓库保留36张排版 WebP 和36张原图 WebP，两份 README 各引用六张对应语言的手机图；除项目根目录的 README 及其译版外，其他 Markdown 不嵌入截图或链接截图文件。验收截图放在本地忽略目录 `output/`。
+展示图统一按总览、收益日历、资产预测、股票、加密货币、资产排序。`scripts/app_store/screenshots.json` 维护三语标题与说明，`screenshot.html` 负责手机/iPad版式。使用完整真实界面等比例排版，不重绘行情或功能。仓库只保留官网和根目录 README 共用的 36 张 iOS 原图 WebP 与 36 张 Android 原图 PNG；除项目根目录的 README 及其译版外，其他 Markdown 不嵌入截图或链接截图文件。验收截图放在本地忽略目录 `output/`。
 
 将手机和 iPad 的采集结果分别保存到 `output/readme-refresh/iphone-17-pro` 和 `output/readme-refresh/ipad-air-13`。两台设备使用同一干净提交，保留各自的 `captures.json`。原图校验需要 Python 3.9+ 和 Pillow。以下命令只更新本地素材，使用原始截图避免重复加标题。
 
@@ -222,7 +222,7 @@ node scripts/render_app_store_screenshots.mjs output/aso-source output/aso-rende
 python3 scripts/install_app_store_images.py --source output/aso-source --rendered output/aso-rendered
 ```
 
-渲染默认调用本机 Google Chrome，可用 `CHROME_PATH` 指定可执行文件。PNG、原始图和目视评审图留在 `output/`；`docs/images/manifest.json` 保存完整原始采集与本轮排版的两层来源、源码 SHA、时间、尺寸和校验值。无损检查只比较排版 PNG 与交付 WebP，不把缩放排版说成原始截图像素未变。发布到苹果使用渲染 PNG，按 [ASO 维护说明](../docs/app-store-optimization.md) 核对语言与顺序。
+渲染默认调用本机 Google Chrome，可用 `CHROME_PATH` 指定可执行文件。仓库中的 `docs/images/manifest.json` 只记录 iOS 展示原图的路径、采集来源、尺寸和哈希。商店排版 PNG、无损 WebP 和排版清单保存在 `output/aso-rendered/`。发布到苹果使用渲染 PNG，按 [ASO 维护说明](../docs/app-store-optimization.md) 核对语言与顺序。
 
 App Store截图设备组必须与平台必需规格一致，不能只核对像素：当前手机使用 `APP_IPHONE_61`，13英寸iPad使用 `APP_IPAD_PRO_3GEN_129`，不能误用旧 `APP_IPAD_PRO_129`。上传后分别回读设备组类型、六张顺序和COMPLETE，再执行送审校验；平台规格变化时以Apple当时要求为准。
 

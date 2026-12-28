@@ -44,7 +44,7 @@
 
 [产品描述](../changelog/README.md#产品描述)先列基础功能，再列 Pro 功能。商店、官网和根目录 README 的截图依次展示总览、收益日历、资产预测、股票、加密货币和资产。[产品官网](https://bitlap.org/iAssets/zh-hans/)使用真实手机与 iPad 界面展示功能和下载入口，构建与部署见[网站维护说明](../site/README.md)。
 
-[展示图清单](images/manifest.json)覆盖简体中文、繁体中文和英文，每种语言包含 iPhone 与 iPad 各六张浅色主题展示图。图片由模拟器演示数据截图和功能标题组成。清单中每项的校验值对应最终 WebP，`originalCapture` 记录原始截图来源。官网与 README 使用各设备 showcase 目录下的原图。临时评审图只存放在忽略版本控制的 `output/` 下。模拟器截图无法替代其他语言和真机的验收。
+仓库只保存官网和根目录 README 使用的 72 张界面原图。三种语言、四类设备各有六张，来源与校验值见 [iOS 清单](images/manifest.json)和 [Android 清单](images/android-beta/manifest.json)。商店排版图和验收截图保存在本地 `output/`。
 
 [Android 内测截图清单](images/android-beta/manifest.json)记录简中、繁中、英文，两种设备各六个场景，共 36 张原始 PNG 的源码提交、设备尺寸、演示种子和 SHA-256。截图由 internal 配置在干净工作区实际采集，保留 Test Pro 标识；不声明为已发布 APK 实拍。手机图用于 README 与官网，平板图通过链接查看。原始采集日志保留在忽略目录。
 

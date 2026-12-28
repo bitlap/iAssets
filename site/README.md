@@ -49,7 +49,7 @@ bash site/check.sh
 
 ### 更新展示图
 
-1. 在同一干净提交上用相同演示种子采集三语六场景。按 [iOS 发布指南](../scripts/README.md)生成海报，安装时同时保留未排版的原图。
+1. 在同一干净提交上用相同演示种子采集三语六场景。按 [iOS 发布指南](../scripts/README.md)生成商店排版图和展示原图。只提交展示原图与清单，排版图保留在 `output/`。
 2. Android 按上文采集并复核手机、平板原图。更新 [Android 清单](../docs/images/android-beta/manifest.json)。
 3. 运行 `bash site/check.sh`，核对四类设备的原图摘要、展示顺序和大图链接。
 

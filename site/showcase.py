@@ -17,8 +17,7 @@ def images():
     base = ROOT / 'docs/images'
     ios = json.loads((base / 'manifest.json').read_text())
     android = json.loads((base / 'android-beta/manifest.json').read_text())
-    # Match iOS pixels to the original capture, before the store layout.
-    hashes = {row['path']: row['originalCapture']['webpSha256'] for row in ios['files']}
+    hashes = {row['path']: row['webpSha256'] for row in ios['files']}
     hashes.update({row['path']: row['sha256'] for row in android['files']})
     for device, (prefix, ext) in DEVICES.items():
         for lang in ('en', 'zh', 'zh-hant'):
@@ -26,7 +25,6 @@ def images():
                 name = f'{lang}-light-{scene}.{ext}'
                 folder = f'docs/images/{device}'
                 path = f'{folder}/showcase/{name}' if ext == 'webp' else f'{folder}/{name}'
-                key = f'{folder}/{name}'
-                if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != hashes[key]:
+                if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != hashes[path]:
                     raise ValueError(f'Unexpected screenshot content: {path}')
                 yield path, prefix + name

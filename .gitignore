@@ -51,3 +51,16 @@ app.*.map.json
 # 本机 App Store Connect 发布凭证
 /scripts/release_ios.env
 *.p8
+
+# docs 仅保留官网和根目录 README 使用的图片
+/docs/**/*.png
+/docs/**/*.webp
+/docs/**/*.jpg
+/docs/**/*.jpeg
+/docs/**/*.gif
+/docs/**/*.avif
+!/docs/images/iphone-17-pro/showcase/*-light-*.webp
+!/docs/images/ipad-air-13/showcase/*-light-*.webp
+!/docs/images/android-beta/phone/*-light-*.png
+!/docs/images/android-beta/tablet/*-light-*.png
+!/docs/images/community/wechat-admin.jpg

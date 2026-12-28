@@ -61,10 +61,12 @@ def check(*, release=False, review_android=None):
         ['git', 'ls-files', '-z'], cwd=ROOT, text=True).strip('\0').split('\0'))
     docs = sorted(name for name in tracked if name.endswith('.md'))
     errors = []
+    readme_images = set()
     for name in docs:
         doc = ROOT / name
         content = doc.read_text(encoding='utf-8')
         if name in ('README.md', 'README.zh-CN.md'):
+            readme_images.update(re.findall(r'<img src="(docs/[^"]+)"', content))
             lang = 'zh' if name == 'README.zh-CN.md' else 'en'
             actual = re.findall(r'<img src="(docs/images/[^"]+-light-[^"]+)"', content)
             expected = [f'docs/images/{device}/{lang}-light-{scene}.{ext}'
@@ -86,18 +88,12 @@ def check(*, release=False, review_android=None):
                 errors.append(f'{name}: missing local target {url.path}')
 
     manifest = json.loads((ROOT / 'docs/images/manifest.json').read_text())
-    expected = {f'docs/images/{device}/{lang}-light-{scene}.webp'
+    expected = {f'docs/images/{device}/showcase/{lang}-light-{scene}.webp'
                 for device in ('iphone-17-pro', 'ipad-air-13')
-                for lang in ('zh', 'zh-hant', 'en') for scene in manifest['order']}
+                for lang in ('zh', 'zh-hant', 'en') for scene in SCENES}
     images = manifest['files']
     if len(images) != len(expected) or {img['path'] for img in images} != expected:
         errors.append('Screenshot manifest does not cover each device, language and scene once')
-    for img in images:
-        name = img['path']
-        if name not in expected or name not in tracked or not (ROOT / name).is_file():
-            errors.append(f'Missing or unexpected screenshot: {name}')
-        elif hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != img['webpSha256']:
-            errors.append(f'Screenshot checksum mismatch: {name}')
     android = json.loads(ANDROID.read_text())
     scenes = json.loads((ROOT / 'scripts/app_store/screenshots.json').read_text())['order']
     if tuple(scenes) != SCENES or manifest['order'] != scenes:
@@ -116,11 +112,16 @@ def check(*, release=False, review_android=None):
             errors.append(f'Missing Android screenshot: {name}')
         elif error := check_android_png(image, (ROOT / name).read_bytes()):
             errors.append(error)
+    allowed = expected | expected_android | readme_images
+    for name in sorted(tracked - allowed):
+        if name.startswith('docs/') and Path(name).suffix.lower() in {
+                '.png', '.webp', '.jpg', '.jpeg', '.gif', '.avif', '.heic', '.bmp', '.tiff'}:
+            errors.append(f'Unused documentation image, keep in output/ instead: {name}')
     if errors:
         raise SystemExit('\n'.join(errors))
     for path, _ in showcase_images():
         if path not in tracked:
-            errors.append(f'Untracked showcase image: {path}')
+            raise SystemExit(f'Untracked showcase image: {path}')
     if release or review_android is not None:
         inputs = review_inputs(ROOT, tracked, android)
         if review_android is not None:

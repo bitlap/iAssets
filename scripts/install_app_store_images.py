@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""将已渲染 PNG 无损编码为展示 WebP，保留原始采集与排版的两层来源。"""
+"""官网与 README 只安装原图，商店排版图和排版清单保留在本地。"""
 import argparse
 from datetime import datetime, timezone
 import hashlib
@@ -18,12 +18,21 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def showcase(path):
+    relative = Path(path)
+    return str(relative.parent / 'showcase' / relative.name)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', required=True, type=Path, help='带 manifest.json 的原始截图根目录')
     parser.add_argument('--rendered', required=True, type=Path, help='HTML 渲染 PNG 根目录')
     parser.add_argument('--language', choices=LANGUAGES, help='只替换指定语言，保留其他图片及来源')
     args = parser.parse_args()
+    if not args.rendered.resolve().is_relative_to((ROOT / 'output').resolve()):
+        parser.error('商店排版图只能保存在 output/ 下')
+    if args.rendered.resolve() == args.source.resolve():
+        parser.error('原图与排版图目录必须分离')
     original = json.loads((args.source / 'manifest.json').read_text())
     timestamp = datetime.now(timezone.utc).isoformat()
     revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
@@ -40,15 +49,19 @@ def main():
             or {row['path'] for row in original['files']} != targets
             or any(row['language'] != expected[row['path']] for row in original['files'])):
         parser.error('原图清单与指定的语言、设备或场景不一致')
+    captures = {}
     if selected:
         previous = json.loads(manifest_path.read_text())
         if (previous['order'] != order or previous['captureTarget'] != original['captureTarget']
                 or len(previous['files']) != len(expected)
-                or {row['path'] for row in previous['files']} != expected.keys()):
+                or {row['path'] for row in previous['files']} != {showcase(path) for path in expected}):
             parser.error('展示清单已变化，请重新生成全部语言')
+        replaced = {showcase(path) for path in targets}
         for row in previous['files']:
-            if row['path'] not in targets and sha(ROOT / row['path']) != row['webpSha256']:
-                parser.error(f"保留图片与清单不符：{row['path']}")
+            if row['path'] not in replaced:
+                if sha(ROOT / row['path']) != row['webpSha256']:
+                    parser.error(f"保留图片与清单不符：{row['path']}")
+                captures[row['path']] = row
     rows = []
     for source in original['files']:
         relative = Path(source['path'])
@@ -58,7 +71,7 @@ def main():
         if sha(raw) != source['webpSha256']:
             raise ValueError(f'原始截图哈希不匹配：{relative}')
         png = args.rendered / relative.with_suffix('.png')
-        target = ROOT / relative
+        target = args.rendered / relative
         with Image.open(png) as image:
             rgb = image.convert('RGB')
             if rgb.size != (source['width'], source['height']):
@@ -68,9 +81,8 @@ def main():
         with Image.open(target) as installed:
             if hashlib.sha256(installed.convert('RGB').tobytes()).hexdigest() != pixels:
                 raise ValueError(f'无损编码像素不匹配：{relative}')
-        showcase = target.parent / 'showcase'
-        showcase.mkdir(exist_ok=True)
-        shutil.copyfile(raw, showcase / target.name)
+        path = showcase(relative)
+        captures[path] = dict(source, path=path)
         rows.append({
             'path': str(relative), 'scene': source['scene'],
             'language': source['language'], 'theme': 'light',
@@ -83,7 +95,7 @@ def main():
         })
     rows.sort(key=lambda r: (r['device'], r['language'], r['order']))
     manifest = {
-        'description': f'{len(expected)}张真实界面展示图，三语、手机与iPad、{len(order)}个场景。',
+        'description': f'{len(rows)} 张商店排版图，手机与 iPad 各 {len(order)} 个场景。',
         'captureTarget': original['captureTarget'],
         'order': order,
         'rendering': {
@@ -95,12 +107,15 @@ def main():
         },
         'files': rows,
     }
-    if selected:
-        replacements = {row['path']: row for row in rows}
-        previous['files'] = [replacements.get(row['path'], row) for row in previous['files']]
-        previous.setdefault('renderingByLanguage', {})[selected] = manifest['rendering']
-        manifest = previous
-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
+    local = args.rendered / (f'manifest-{args.language}.json' if selected else 'manifest.json')
+    local.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
+    for source in original['files']:
+        dest = ROOT / showcase(source['path'])
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(args.source / source['path'], dest)
+    installed = sorted(captures.values(), key=lambda r: (r['device'], r['language'], order.index(r['scene'])))
+    shared = {'captureTarget': original['captureTarget'], 'order': order, 'files': installed}
+    manifest_path.write_text(json.dumps(shared, ensure_ascii=False, indent=2) + '\n')
     print(f'已更新 {len(rows)} 张 WebP；无损编码、尺寸和来源哈希检查通过。')
 
 

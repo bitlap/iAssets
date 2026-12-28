@@ -56,7 +56,7 @@
 
 ## 图片维护与复现
 
-每次从专用模拟器重新采集，再用 `scripts/prepare_readme_images.py` 校验原图。三语标题与说明维护在 `scripts/app_store/screenshots.json`，版式见 `scripts/app_store/screenshot.html`。清单的 `originalCapture` 记录原图来源，`rendering` 记录排版来源。无损校验分别比较采集 PNG 和原图 WebP、排版 PNG 和最终 WebP。
+每次从专用模拟器重新采集，再用 `scripts/prepare_readme_images.py` 校验原图。三语标题与说明维护在 `scripts/app_store/screenshots.json`，版式见 `scripts/app_store/screenshot.html`。[iOS 清单](images/manifest.json)只记录官网和 README 的原图。商店排版图及其来源清单留在本地 `output/aso-rendered/`。无损校验分别比较采集 PNG 和原图 WebP、排版 PNG 和最终 WebP。
 
 iPad 状态栏的日期跟随模拟器系统语言，应用内日期跟随 App 语言。重拍前记录专用模拟器的语言和地区，检查原图的状态栏、日历和操作记录。若状态栏语言不符，切换系统语言后用同一提交和演示种子重拍对应语言。完成后恢复设备设置，并核对各语言的采集时间和来源。
 
