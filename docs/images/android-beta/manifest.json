@@ -49,9 +49,8 @@
       "scene": "stocks",
       "width": 1080,
       "height": 2424,
-      "sha256": "523c3cd9e4c2bf23b46c67bc47bc7b727daa090a7ac0cd6407fb22b333462e2f",
-      "originalCapture": "output/android/phone/en-light-stocks.png",
-      "sourceSHA": "ee0f15afd6e7524372e8e9a2160162b36c6f0fff",
+      "sha256": "c7b15adfb617f70b3f78b2ee2cc12725ab7f5cdf086dff00c66a1a9d0f620cab",
+      "sourceSHA": "9dfa2c403a13e2809a949d1f826068fa8a5df3a0",
       "demoSeed": "20261226"
     },
     {
@@ -112,9 +111,8 @@
       "scene": "stocks",
       "width": 1080,
       "height": 2424,
-      "sha256": "1a25df93f17985f4d19de369f3a44642a0a236a86c07ebabf1bcd8d6a77a8874",
-      "originalCapture": "output/android/phone/zh-light-stocks.png",
-      "sourceSHA": "15bc7e7d0528ad2151577e7e25366504ccde1bfb",
+      "sha256": "ba6db10a1c82661b410cb969b1eb09b9d146efc2b5447f043d9512ce04c7644d",
+      "sourceSHA": "9dfa2c403a13e2809a949d1f826068fa8a5df3a0",
       "demoSeed": "20261226"
     },
     {
@@ -175,9 +173,8 @@
       "scene": "stocks",
       "width": 1080,
       "height": 2424,
-      "sha256": "542464e20983158cd1ec69c91bdbf5dce4287ae0d72c9384b3a48aa682b5a99c",
-      "originalCapture": "output/android/phone/zh-hant-light-stocks.png",
-      "sourceSHA": "ee0f15afd6e7524372e8e9a2160162b36c6f0fff",
+      "sha256": "527d089d2969234bbacfa9d4e73a60495de8812761f23c6ef506b722902e7367",
+      "sourceSHA": "9dfa2c403a13e2809a949d1f826068fa8a5df3a0",
       "demoSeed": "20261226"
     },
     {
@@ -238,9 +235,8 @@
       "scene": "stocks",
       "width": 2560,
       "height": 1600,
-      "sha256": "cc546a94cc91a3e5ab1d90ffce7a25de0a4fde3d883d241d142b7eed6993c45f",
-      "originalCapture": "output/android/tablet/en-light-stocks.png",
-      "sourceSHA": "ee0f15afd6e7524372e8e9a2160162b36c6f0fff",
+      "sha256": "67d2157b858f266cf61415c0d6faf6b54242c0a6f0a746d2d8548f334cb4317d",
+      "sourceSHA": "9dfa2c403a13e2809a949d1f826068fa8a5df3a0",
       "demoSeed": "20261226"
     },
     {
@@ -301,9 +297,8 @@
       "scene": "stocks",
       "width": 2560,
       "height": 1600,
-      "sha256": "6eb601c093cb42fcb252a819b50185efe93def541658bed09eae5bf91432d660",
-      "originalCapture": "output/android/tablet/zh-light-stocks.png",
-      "sourceSHA": "15bc7e7d0528ad2151577e7e25366504ccde1bfb",
+      "sha256": "392f86b6d39aa8f7b43051c2275b463815346f084073afd86b6ade41a721d335",
+      "sourceSHA": "9dfa2c403a13e2809a949d1f826068fa8a5df3a0",
       "demoSeed": "20261226"
     },
     {
@@ -364,9 +359,8 @@
       "scene": "stocks",
       "width": 2560,
       "height": 1600,
-      "sha256": "79f9799bc9793c2685a969e3da1d7afa594ab7d02ccacf5e83fec358cba8f6b3",
-      "originalCapture": "output/android/tablet/zh-hant-light-stocks.png",
-      "sourceSHA": "ee0f15afd6e7524372e8e9a2160162b36c6f0fff",
+      "sha256": "42f5dc72639cbd1fd5a1099ba95361468185d2518d8e85e0853cc16f6d978385",
+      "sourceSHA": "9dfa2c403a13e2809a949d1f826068fa8a5df3a0",
       "demoSeed": "20261226"
     },
     {
@@ -391,9 +385,9 @@
     }
   ],
   "review": {
-    "uiSha256": "ca8008a1a56aa537a81d6ee2079e7332aeb52a4a65e83a1219cb4b1c0959b7d9",
-    "iosManifestSha256": "92e62497e15cbc2382164e986fa3c30ca4973ae03b44a92ede334744382dbfef",
-    "androidCaptureSha256": "8be4e80e19f1cfb2b1320bb221499701d7ff84cfbfac7d5b394f47fa324c55a9",
-    "reason": "已复核三语手机和平板共 72 张展示图。3.4.0（149）只调整投研刷新设置与系统通知，六个展示场景、平板分栏和 Android 内测标识未变。"
+    "uiSha256": "063d9002f46fba83b8bb878d9d633b86bbf5cd0298092533a416aa9863fdb7ac",
+    "iosManifestSha256": "cbd66a0c3c96da1ff4d2d7157f8bf233ab5f7567ae3f2150063f21d2d13ca070",
+    "androidCaptureSha256": "067d6b939b5b37cbe3fa601d5bf3b5b6e9f46496d30d0ab0ffd4ebb6abd51ae0",
+    "reason": "复核三语手机与平板六个展示场景，更新 12 张股票页展示图。AI 投研图标和文字与总资产及金额垂直居中，未读为零时隐藏角标。"
   }
 }
