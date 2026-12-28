@@ -1,5 +1,5 @@
-• Uppdatera från bygge 142 utan att radera appen och kontrollera varje agents modell. Analyser från bygge 133 eller äldre överförs inte.
-• Kontrollera när nyheterna uppdaterades. Vid för många förfrågningar visas bara tiden för nästa försök. Nya artiklar räknas även om vissa källor inte svarar.
+• Uppdatera från bygge 143 utan att radera appen och kontrollera varje agents modell. Analyser från bygge 133 eller äldre överförs inte.
+• Skapa en agent från en företagsmall och kontrollera SEC-rapporterna. Agenter ska dela nyheter från samma källa. Andra webbplatser ska kunna uppdateras när GDELT begränsar antalet anrop.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

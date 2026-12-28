@@ -1,11 +1,10 @@
 import 'dart:io';
-
-import 'article_files.dart';
-
 import 'dart:isolate';
 
 import 'package:path_provider/path_provider.dart';
 import 'package:sqlite3/sqlite3.dart';
+
+import 'article_files.dart';
 
 /// Serialized operations from the shared Flutter engine. Each transaction runs
 /// off the UI isolate and releases the protected file when finished.
@@ -23,43 +22,60 @@ class ResearchDatabase {
     return task;
   }
 
-  static Future<T> _run<T>(String path, T Function(Database) action) =>
-      Isolate.run(() {
-        Directory(path).createSync(recursive: true);
-        final db = sqlite3.open('$path/research.sqlite');
-        try {
-          db.execute('PRAGMA busy_timeout = 4000');
-          db.execute('PRAGMA foreign_keys = ON');
-          db.execute('BEGIN IMMEDIATE');
-          if (db.userVersion == 0) {
-            db.execute(_schema);
-            db.userVersion = 4;
-          } else if (db.userVersion != 4) {
-            throw const FormatException('Unsupported research database');
-          }
-          if (db
-              .select(
-                "SELECT 1 FROM pragma_table_info('checkpoints') WHERE name='manual_at'",
-              )
-              .isEmpty) {
-            db.execute('ALTER TABLE checkpoints ADD COLUMN manual_at INTEGER');
-          }
-          db.execute(
-            'CREATE INDEX IF NOT EXISTS feed_recent ON evidence(agent,origin,latest,published DESC,event)',
-          );
-          // Additive to v4. Keep all local history and keychain identities.
-          db.execute('''CREATE TABLE IF NOT EXISTS report_jobs(
+  static Future<T> _run<T>(
+    String path,
+    T Function(Database) action,
+  ) => Isolate.run(() {
+    Directory(path).createSync(recursive: true);
+    final db = sqlite3.open('$path/research.sqlite');
+    try {
+      db.execute('PRAGMA busy_timeout = 4000');
+      db.execute('PRAGMA foreign_keys = ON');
+      db.execute('BEGIN IMMEDIATE');
+      if (db.userVersion == 0) {
+        db.execute(_schema);
+        db.userVersion = 4;
+      } else if (db.userVersion != 4) {
+        throw const FormatException('Unsupported research database');
+      }
+      if (db
+          .select(
+            "SELECT 1 FROM pragma_table_info('checkpoints') WHERE name='manual_at'",
+          )
+          .isEmpty) {
+        db.execute('ALTER TABLE checkpoints ADD COLUMN manual_at INTEGER');
+      }
+      db.execute(
+        'CREATE INDEX IF NOT EXISTS feed_recent ON evidence(agent,origin,latest,published DESC,event)',
+      );
+      // Additive to v4. Keep all local history and keychain identities.
+      db.execute('''CREATE TABLE IF NOT EXISTS report_jobs(
             agent TEXT REFERENCES researchers(agent) ON DELETE CASCADE,
             kind TEXT, scope TEXT, slot INTEGER, digest TEXT,
             PRIMARY KEY(agent,kind,scope))''');
-          ArticleFiles.install(db);
-          final result = action(db);
-          db.execute('COMMIT');
-          return result;
-        } finally {
-          db.close();
-        }
-      });
+      db.execute(
+        '''CREATE TABLE IF NOT EXISTS feed_throttle(
+            host TEXT PRIMARY KEY, next_start INTEGER NOT NULL DEFAULT 0,
+            retry INTEGER NOT NULL DEFAULT 0, status INTEGER, strikes INTEGER NOT NULL DEFAULT 0)''',
+      );
+      if (db
+          .select(
+            "SELECT 1 FROM pragma_table_info('checkpoints') WHERE name='batch'",
+          )
+          .isEmpty) {
+        db.execute('ALTER TABLE checkpoints ADD COLUMN batch TEXT');
+      }
+      db.execute(
+        'CREATE INDEX IF NOT EXISTS shared_feed_time ON checkpoints(origin,checked DESC)',
+      );
+      ArticleFiles.install(db);
+      final result = action(db);
+      db.execute('COMMIT');
+      return result;
+    } finally {
+      db.close();
+    }
+  });
 
   static void remove(Database db, String id) {
     for (final table in [

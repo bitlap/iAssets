@@ -8,8 +8,10 @@ import 'package:html/parser.dart' as html;
 import 'company_search.dart';
 import 'feed_catalog.dart';
 import 'feed_pacer.dart';
+import 'feed_throttle.dart';
 import 'feed_rights.dart';
 import 'protocols/feed_protocols.dart';
+import 'sec_filings.dart';
 import '../core/research_agent.dart';
 import '../core/research_failure.dart';
 import '../core/research_plan.dart';
@@ -30,6 +32,10 @@ Future<String> researchRequest(
 }) async {
   final transport = client ?? http.Client();
   request.followRedirects = false;
+  if (request.method == 'GET' && request.url.host == 'www.sec.gov') {
+    // Identify both feed and filing page requests using the public support contact.
+    request.headers['User-Agent'] = 'iAssets dreamylost@outlook.com';
+  }
   Future<String> send() async {
     final response = await transport.send(request);
     if (response.statusCode != 200) {
@@ -49,6 +55,13 @@ Future<String> researchRequest(
         throw const FormatException('Size');
       }
       bytes.addAll(chunk);
+    }
+    if (SecFilings.matches(request.url) &&
+        latin1
+            .decode(bytes.take(100).toList())
+            .toLowerCase()
+            .contains('iso-8859-1')) {
+      return latin1.decode(bytes);
     }
     return utf8.decode(bytes);
   }
@@ -71,8 +84,10 @@ class FeedSource implements ResearchSource {
     this.address,
     this.branch, {
     this.client,
+    this.throttle,
     this.protocols = FeedProtocols.standard,
   });
+  final FeedThrottle? throttle;
   final FeedProtocols protocols;
   final String address;
   late final bool isSearch = Uri.parse(address).host == CompanySearch.host;
@@ -93,29 +108,41 @@ class FeedSource implements ResearchSource {
       throw ArgumentError('Feed');
     }
     final uri = Uri.parse(address);
-    feedCooldown.check(uri.origin);
-    final body = await FeedPacer.shared.run(
+    if (throttle == null) feedCooldown.check(uri.origin);
+    Future<SourcePage> send() async {
+      final timeout = Duration(seconds: isSearch ? 20 : 8);
+      final remaining = deadline?.difference(DateTime.now());
+      if (remaining != null && remaining <= Duration.zero) {
+        throw const HttpException('Refresh expired');
+      }
+      final request = http.Request('GET', uri);
+      final body = await researchRequest(
+        request,
+        client: client,
+        timeout: remaining != null && remaining < timeout ? remaining : timeout,
+      );
+      if (isSearch &&
+          body.trimLeft().toLowerCase().startsWith('please limit requests')) {
+        throw ResearchFailure.httpStatus(429);
+      }
+      return (
+        events: parse(body, catalog: await CatalogFeed.contains(address)),
+        nextCursor: null,
+      );
+    }
+
+    return FeedPacer.shared.run(
       uri.host,
-      () {
-        final timeout = Duration(seconds: isSearch ? 20 : 8);
-        final remaining = deadline?.difference(DateTime.now());
-        if (remaining != null && remaining <= Duration.zero) {
-          throw const HttpException('Refresh expired');
-        }
-        return researchRequest(
-          http.Request('GET', uri),
-          client: client,
-          timeout: remaining != null && remaining < timeout
-              ? remaining
-              : timeout,
-        );
-      },
+      () =>
+          throttle?.run(
+            uri.host,
+            send,
+            deadline: deadline,
+            stillLinked: stillLinked,
+          ) ??
+          send(),
       deadline: deadline,
       stillLinked: stillLinked,
-    );
-    return (
-      events: parse(body, catalog: await CatalogFeed.contains(address)),
-      nextCursor: null,
     );
   }
 
@@ -160,6 +187,10 @@ class FeedSource implements ResearchSource {
     feedTitle = name.isNotEmpty && name.length <= 48 ? name : null;
     final origin = Uri.parse(address);
     final publisher = FeedRights.forFeed(origin);
+    final filing = SecFilings.matches(origin);
+    if (filing && !name.contains('(${origin.queryParameters['CIK']})')) {
+      throw const FormatException('Unexpected SEC issuer');
+    }
     if (publisher != null && document.notice) {
       throw const FormatException('Check publisher notice');
     }
@@ -177,6 +208,7 @@ class FeedSource implements ResearchSource {
       if (parsed == null) continue;
       final uri = origin.resolveUri(parsed);
       if (!ResearchPlan.accepts(uri.toString())) continue;
+      if (filing && !SecFilings.validLink(uri)) continue;
       if (isSearch && (!CompanySearch.permits(uri.host) || e.notice)) {
         continue;
       }
@@ -197,7 +229,7 @@ class FeedSource implements ResearchSource {
       final guid = e.guid.isEmpty ? uri.toString() : e.guid;
       final key = researchId('$id|$guid');
       // Keep bundled feeds headline-only even without a publisher-specific policy.
-      final raw = catalog || isSearch || publisher != null
+      final raw = catalog || isSearch || filing || publisher != null
           ? ''
           : e.readExcerpt?.call() ?? '';
       if (raw.isNotEmpty) {
@@ -218,7 +250,9 @@ class FeedSource implements ResearchSource {
         branch: branch,
         publishedAt: published.toLocal(),
         source: uri,
-        fact: title,
+        fact: filing && name.isNotEmpty && name.length + title.length < 596
+            ? '$name · $title'
+            : title,
       ));
     }
     if (result.isEmpty && hasEntries) {

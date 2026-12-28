@@ -16,6 +16,7 @@ import '../core/research_limits.dart';
 import '../core/research_plan.dart';
 import '../core/research_runtime.dart';
 import '../feeds/feed_source.dart';
+import '../feeds/feed_throttle.dart';
 import '../feeds/protocols/feed_protocols.dart';
 import '../models/model_calls.dart';
 import '../models/model_capabilities.dart';
@@ -47,7 +48,7 @@ class _SubscriptionChanged implements Exception {
   const _SubscriptionChanged();
 }
 
-typedef _FeedBatch = ({
+typedef FeedBatch = ({
   List<PublicEvidence> events,
   Map<String, String> bodies,
   int fetched,
@@ -121,10 +122,10 @@ class ResearchDesk extends ChangeNotifier {
     }
   }
 
-  final _requests = <String, Future<_FeedBatch>>{};
-  // The durable cache is each journal's SQLite checkpoint and evidence.
+  final _requests = <String, Future<FeedBatch>>{};
+  late final _throttle = FeedThrottle(archive.db);
   // Keep a small window of public responses for agents sharing a source.
-  final _recent = <String, _FeedBatch>{};
+  final _recent = <String, FeedBatch>{};
   Future<void>? _ready;
   int _epoch = 0;
   int _revision = 0;
@@ -234,7 +235,7 @@ class ResearchDesk extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<_FeedBatch> _fetch(
+  Future<FeedBatch> _fetch(
     FeedSource feed,
     bool Function() stillLinked,
     DateTime? deadline,
@@ -288,7 +289,12 @@ class ResearchDesk extends ChangeNotifier {
       final issues = _failures.putIfAbsent(a.id, () => {});
       final feeds = [
         for (final e in a.plan.sources)
-          FeedSource(e.address, e.branch, protocols: protocols),
+          FeedSource(
+            e.address,
+            e.branch,
+            protocols: protocols,
+            throttle: _throttle,
+          ),
       ];
       bool fresh(int? time, int ttl) {
         if (time == null) return false;
@@ -318,7 +324,7 @@ class ResearchDesk extends ChangeNotifier {
       if (foreground) record();
       notifyListeners();
       feeds.sort((x, y) {
-        if (foreground && x.isSearch != y.isSearch) return x.isSearch ? 1 : -1;
+        if (x.isSearch != y.isSearch) return x.isSearch ? 1 : -1;
         return (j.attempts[x.id] ?? 0).compareTo(j.attempts[y.id] ?? 0);
       });
       final updates = Stopwatch()..start();
@@ -333,20 +339,30 @@ class ResearchDesk extends ChangeNotifier {
           notifyListeners();
         }
         j.attempts[feed.id] = DateTime.now().millisecondsSinceEpoch;
+        Future<FeedBatch>? owned;
         try {
-          final cached = _recent[feed.id];
-          final items =
+          final recent = _recent[feed.id];
+          final checked = j.checked[feed.id] ?? 0;
+          final cached =
               !manual &&
-                  cached != null &&
-                  fresh(cached.fetched, interval) &&
-                  cached.fetched > (j.checked[feed.id] ?? 0)
-              ? cached
-              : await _requests.putIfAbsent(
+                  recent != null &&
+                  fresh(recent.fetched, interval) &&
+                  recent.fetched > checked
+              ? recent
+              : await archive.sharedBatch(
+                  a.id,
                   feed.id,
-                  () => _fetch(feed, valid, deadline).whenComplete(() {
-                    _requests.remove(feed.id);
-                  }),
+                  checked,
+                  manual: manual,
+                  interval: interval,
                 );
+          if (!valid()) return;
+          final items =
+              cached ??
+              await _requests.putIfAbsent(
+                feed.id,
+                () => owned = _fetch(feed, valid, deadline),
+              );
           final now = items.fetched;
           if (!valid()) return;
           final committed = await archive.ingest(
@@ -388,6 +404,10 @@ class ResearchDesk extends ChangeNotifier {
           if (!valid()) return;
           issues[feed.id] = ResearchFailure.from(error);
         } finally {
+          // Keep the response in flight until its checkpoint is visible.
+          if (owned != null && identical(_requests[feed.id], owned)) {
+            _requests.remove(feed.id);
+          }
           if (retry) _retrying.remove(a.id);
         }
         completed++;

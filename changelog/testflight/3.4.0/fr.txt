@@ -1,5 +1,5 @@
-• Mettez à jour depuis le build 142 sans supprimer l’app et vérifiez le modèle de chaque agent. Les recherches du build 133 ou antérieur ne seront pas importées.
-• Vérifiez l’heure de mise à jour des actualités. En cas de limitation des requêtes, seule l’heure du prochain essai apparaît. Les nouveaux articles sont comptés même si certaines sources échouent.
+• Mettez à jour depuis le build 143 sans supprimer l’app et vérifiez le modèle de chaque agent. Les recherches du build 133 ou antérieur ne seront pas importées.
+• Créez un agent à partir d’un modèle d’entreprise et vérifiez les dépôts auprès de la SEC. Les agents doivent partager les actualités d’une même source. Les autres sites doivent s’actualiser même si GDELT limite les requêtes.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

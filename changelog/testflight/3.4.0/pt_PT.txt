@@ -1,5 +1,5 @@
-• Atualize a partir da compilação 142 sem apagar a aplicação e verifique o modelo de cada agente. As pesquisas da 133 ou anteriores não serão importadas.
-• Confirme a hora de atualização das notícias. Se atingir o limite de pedidos, só aparece a hora da próxima tentativa. As notícias novas são contadas mesmo que algumas fontes falhem.
+• Atualize a partir da compilação 143 sem apagar a aplicação e verifique o modelo de cada agente. As pesquisas da 133 ou anteriores não serão importadas.
+• Crie um agente a partir de um modelo de empresa e verifique os documentos entregues à SEC. Os agentes devem partilhar notícias da mesma fonte. Os restantes sites devem atualizar-se mesmo quando o GDELT limitar os pedidos.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

@@ -391,9 +391,9 @@
     }
   ],
   "review": {
-    "uiSha256": "306b1a43896f23475f395accfccca2e6be52e1c0b85588b4819d0d33780f80ba",
+    "uiSha256": "1e5c34f6fd46d12475d2b4b329b578de52db36a721b4710828279342e3bc3dca",
     "iosManifestSha256": "772af86898a5514e6886f3e0b4fe5e8fe216673c9d044e8dbec14e70b512cede",
     "androidCaptureSha256": "8be4e80e19f1cfb2b1320bb221499701d7ff84cfbfac7d5b394f47fa324c55a9",
-    "reason": "三语手机和平板六场景已复核。仅调整 AI 投研内研究资讯刷新失败时的提示，股票入口与展示图均未改变。"
+    "reason": "复核三语手机和平板六个场景。投研预置订阅、限流及共享缓存仅影响进入投研后的内容，股票入口和其他展示场景不变。"
   }
 }

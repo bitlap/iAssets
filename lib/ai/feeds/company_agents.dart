@@ -75,7 +75,8 @@ class CompanyAgent {
     final matches = index.suggest([stock], library);
     final feeds = [
       for (final match in matches)
-        if (match.kind != MatchKind.market) match.feed,
+        if (match.kind != MatchKind.market && match.kind != MatchKind.search)
+          match.feed,
     ];
     final topic = '$displayName (${stock.code}) · $focus';
     return ResearchAgent(

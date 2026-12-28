@@ -74,6 +74,10 @@ void main() {
       age(23);
       await restarted.refresh(a, onOpen: true);
       expect(calls, 1);
+      // Age both agents, otherwise the second one still has a fresh response.
+      await restarted.archive.db.run(
+        (db) => db.execute('UPDATE checkpoints SET checked=0'),
+      );
       await restarted.refresh(agent, onOpen: true);
       expect(calls, 2);
       await restarted.refresh(a, manual: true);
@@ -221,16 +225,18 @@ void main() {
       addTearDown(() => dir.delete(recursive: true));
       var calls = 0;
       final wait = Completer<List<PublicEvidence>>();
+      final started = Completer<void>();
       final d = ResearchDesk(
         directory: dir,
         fetcher: (_) async {
           calls++;
+          if (!started.isCompleted) started.complete();
           return wait.future;
         },
       );
       await d.load();
       final run = d.refresh(agent);
-      await Future<void>.delayed(Duration.zero);
+      await started.future;
       await d.refresh(agent);
       await d.edited(agent, null);
       wait.complete([event]);

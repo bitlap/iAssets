@@ -1,5 +1,5 @@
-• Aktualisiere von Build 142, ohne die App zu löschen, und prüfe die Modelle der Agenten. Analysen aus Build 133 oder älter werden nicht übernommen.
-• Prüfe die Aktualisierungszeit der Nachrichten. Bei zu vielen Anfragen erscheint nur der Zeitpunkt für den nächsten Versuch. Neue Artikel werden auch bei Ausfall einzelner Quellen gezählt.
+• Aktualisiere von Build 143, ohne die App zu löschen, und prüfe die Modelle der Agenten. Analysen aus Build 133 oder älter werden nicht übernommen.
+• Erstelle einen Agenten aus einer Unternehmensvorlage und prüfe die SEC-Meldungen. Agenten sollten Nachrichten derselben Quelle gemeinsam nutzen. Andere Websites sollten auch bei einem GDELT-Limit aktualisiert werden.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

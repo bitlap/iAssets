@@ -1,5 +1,5 @@
-• Kemas kini daripada binaan 142 tanpa memadamkan aplikasi dan semak model setiap ejen. Penyelidikan daripada binaan 133 atau lebih awal tidak diimport.
-• Semak masa kemas kini berita. Apabila permintaan dihadkan, hanya masa untuk mencuba semula dipaparkan. Berita baharu tetap dikira jika sesetengah sumber gagal.
+• Kemas kini daripada binaan 143 tanpa memadamkan aplikasi dan semak model setiap ejen. Penyelidikan daripada binaan 133 atau lebih awal tidak diimport.
+• Cipta ejen daripada templat syarikat dan semak pemfailan SEC. Ejen perlu berkongsi berita daripada sumber yang sama. Laman lain perlu terus dikemas kini apabila GDELT mengehadkan permintaan.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

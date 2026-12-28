@@ -933,7 +933,9 @@ class _ExplorePageState extends State<ExplorePage>
     if (choice.company case final company?) {
       template = company.build(await CompanySources.load(), library);
     } else if (template != null) {
-      template = resolveTemplate(template, library);
+      template = mode == _AgentList.presets
+          ? sectorTemplate(template, library)
+          : resolveTemplate(template, library);
     }
     if (mounted) await _edit(_Section.create, template: template);
   }

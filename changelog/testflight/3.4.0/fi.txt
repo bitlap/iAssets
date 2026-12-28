@@ -1,5 +1,5 @@
-• Päivitä koontiversiosta 142 poistamatta sovellusta ja tarkista agenttien mallit. Version 133 tai aiempien versioiden tutkimukset eivät siirry.
-• Tarkista uutisten päivitysaika. Jos pyyntöjä rajoitetaan, näkyy vain uuden yrityksen ajankohta. Uudet uutiset lasketaan, vaikka osa lähteistä ei vastaisi.
+• Päivitä koontiversiosta 143 poistamatta sovellusta ja tarkista agenttien mallit. Version 133 tai aiempien versioiden tutkimukset eivät siirry.
+• Luo agentti yritysmallista ja tarkista SEC-ilmoitukset. Agenttien tulee jakaa saman lähteen uutiset. Muiden sivustojen tulee päivittyä, vaikka GDELT rajoittaisi pyyntöjä.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

@@ -1,8 +1,6 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'company_search.dart';
-
 /// Share the start rate across simultaneous agent refreshes in this engine.
 class FeedPacer {
   static final shared = FeedPacer();
@@ -42,11 +40,8 @@ class FeedPacer {
     final start = _clock.elapsed;
     _next = start + const Duration(milliseconds: 350);
     _nextHost.removeWhere((_, until) => until <= start);
-    _nextHost[host] =
-        start +
-        (host == CompanySearch.host
-            ? const Duration(seconds: 6)
-            : const Duration(milliseconds: 1500));
+    // GDELT also reserves a longer, randomized window in SQLite.
+    _nextHost[host] = start + const Duration(milliseconds: 1500);
     final done = _active[host] = Completer<void>();
     try {
       return await send();

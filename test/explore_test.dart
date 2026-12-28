@@ -167,6 +167,14 @@ void main() {
         final a = ResearchAgent.fromJson(c.build(index, {}).toJson());
         expect(a.plan.stocks.single.code, c.stock.code);
         expect(
+          a.plan.sources.any((s) => s.address.contains('gdeltproject.org')),
+          isFalse,
+        );
+        expect(
+          a.plan.sources.where((s) => s.purpose.startsWith('SEC EDGAR')),
+          hasLength(1),
+        );
+        expect(
           a.plan.sources.length,
           greaterThanOrEqualTo(2),
           reason: c.stock.code,
@@ -244,6 +252,17 @@ void main() {
       expect(a.webResearch, isTrue);
     }
     for (final a in agents.skip(1)) {
+      expect(
+        a.plan.sources.any((s) => s.address.contains('gdeltproject.org')),
+        isFalse,
+      );
+      expect(
+        a.plan.sources.where((s) => s.purpose.startsWith('SEC EDGAR')).length,
+        a.plan.stocks.length,
+      );
+      final fromOldLibrary = sectorTemplate(a, {});
+      expect(fromOldLibrary.plan.sources.length, a.plan.stocks.length);
+      expect(resolveTemplate(a, {}).plan.sources, isEmpty);
       expect(a.plan.stocks.length, greaterThanOrEqualTo(2));
       expect(a.plan.stocks.every((s) => s.id.startsWith('105.')), isTrue);
     }

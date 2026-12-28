@@ -24,6 +24,14 @@ import 'package:material_ui/material_ui.dart';
 class _Archive extends ResearchArchive {
   _Archive() : super(const ResearchDatabase(null));
   @override
+  Future<FeedBatch?> sharedBatch(
+    String agent,
+    String origin,
+    int checked, {
+    required bool manual,
+    required int interval,
+  }) async => null;
+  @override
   Future<ArticleIndex> articleIndex(
     String id,
     List<PublicEvidence> events,

@@ -75,6 +75,20 @@ void main() {
             ]),
             reason: key,
           );
+          expect(matches.last.kind, MatchKind.search);
+          if (region == 'US') {
+            final filing = matches.singleWhere(
+              (m) => m.kind == MatchKind.filing,
+            );
+            final url = Uri.parse(filing.feed.address);
+            expect(url.host, 'www.sec.gov');
+            expect(url.queryParameters['CIK'], row['cik']);
+            expect(filing.publisherLabel, 'sourceRegulator');
+            expect(
+              matches.first.kind,
+              row['issuer'] == null ? MatchKind.filing : MatchKind.issuer,
+            );
+          }
           final picks = matches.map((m) => m.feed).toList();
           expect(ResearchPlan(subscriptions: picks).valid, isTrue, reason: key);
           expect(picks.map((f) => f.address).toSet(), hasLength(picks.length));
@@ -87,7 +101,9 @@ void main() {
           );
           expect(query.address, isNot(contains('private')));
           expect(queries.add(query.address), isTrue, reason: key);
-          for (final m in matches.where((m) => m.kind != MatchKind.search)) {
+          for (final m in matches.where(
+            (m) => m.kind != MatchKind.search && m.kind != MatchKind.filing,
+          )) {
             expect(byName[m.feed.purpose], m.feed);
           }
           for (final kind in ['issuer', 'topic']) {
@@ -152,6 +168,14 @@ void main() {
         picks(pair.$2).map((p) => p.feed),
       );
     }
+    expect(
+      picks('105.MARA').first.feed.address,
+      startsWith('https://ir.mara.com/'),
+    );
+    expect(
+      Uri.parse(picks('105.PEP').first.feed.address).queryParameters['CIK'],
+      '0000077476',
+    );
     expect(picks('176.7203').first.kind, MatchKind.issuer);
     final old = picks('105.NVDA')
         .singleWhere((m) => m.kind == MatchKind.industry)
@@ -173,10 +197,11 @@ void main() {
     expect(shared.publisherLabel, 'sourceIndustryMedia');
     expect(matches.where((m) => m.inLibrary), hasLength(1));
     expect(picks('105.NVDA').map((m) => m.publisherLabel), [
+      'sourceRegulator',
       'sourceGovernment',
-      'sourceNewsSearch',
       'sourceIndustryMedia',
       'sourceRegulator',
+      'sourceNewsSearch',
     ]);
     expect(picks('105.AAPL').first.publisherLabel, 'sourceRegulator');
     expect(CompanySources.extend(library, [shared.feed]), library);

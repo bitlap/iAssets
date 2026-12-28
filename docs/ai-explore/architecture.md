@@ -16,9 +16,11 @@ flowchart LR
     I -->|否| G["展示快讯"]
     I -->|是| J{"有可复用的公开响应？"}
     J -->|有| D
-    J -->|无| B["合并请求，按站点排队"]
+    J -->|无| L{"站点冷却中？"}
+    L -->|是| F
+    L -->|否| B["合并请求，按站点排队"]
     M["手动刷新"] --> K{"上次手动成功已满 1 小时、失败或未请求？"}
-    K -->|是且不在冷却期| B
+    K -->|是| J
     K -->|否| G
     B --> C["HTTPS 获取并解析"]
     C -->|成功| D["复核配置和任务期限"]
@@ -30,8 +32,9 @@ flowchart LR
 
 - 全局库从预置目录中选取标记为 `starter` 的 180 个来源。SQLite 用 `library-starters-v1` 标记本次补充，保留原有订阅和自定义来源，不恢复已删除的原始模板来源。后续启动不重复添加。
 - 打开投研时按智能体和来源检查 SQLite 成功时间，默认有效期 24 小时。选定刷新间隔后使用该间隔。失败保留旧数据，本次运行中自动重试至少间隔 10 分钟。示例、已暂停或无来源时不自动请求。刷新不调用模型。
-- 同一智能体串行刷新。相同来源合并在途请求，另保留最近 16 份成功响应供其他智能体复用，沿用原获取时间。进度只统计本次需处理的来源。手动刷新跳过自动缓存，按智能体和来源在 `checkpoints.manual_at` 记录手动成功时间。1 小时内跳过成功项，单源和批量刷新共用记录。失败项在站点冷却结束后可重试。
-- [请求限速](../../lib/ai/feeds/feed_pacer.dart)在每个运行引擎内最多同时请求两个站点，启动间隔至少 350 毫秒。同一主机串行，启动间隔至少 1.5 秒，GDELT 为 6 秒。遇到 429 或带 Retry-After 的 503 按站点冷却，手动刷新也受限。
+- 资讯源以分类和地址识别。同一引擎合并在途请求，内存最多留 16 份自动刷新可用的响应。SQLite 的 `checkpoints.batch` 只记最近成功批次的事件 ID。其他智能体可按这些 ID 从 `evidence` 还原公开资讯，不复制整份历史、笔记或报告。沿用原获取时间，删除最后一份关联归档后不再复用。手动刷新只复用 1 小时内的手动成功批次。
+- [请求队列](../../lib/ai/feeds/feed_pacer.dart)每个引擎最多并发两个站点，启动间隔至少 350 毫秒。同一主机串行，至少间隔 1.5 秒。GDELT 排在普通来源之后。[共享限流](../../lib/ai/feeds/feed_throttle.dart)通过 SQLite 事务为不同引擎的 GDELT 请求预留 15～20 秒随机间隔。等待和联网都在事务外。
+- 按主机共享 429 和带 Retry-After 的 503 冷却期，重启后仍有效。GDELT 返回限流文本也按 429 处理，连续限流分别等待 5、15、30、60 分钟，后续保持 60 分钟。服务端要求更久时取更长时间。成功获取并解析后重置次数。冷却期间可读缓存，不阻塞其他来源，不会自动调用付费模型替代资讯源。
 - [ResearchDesk](../../lib/ai/research/research_desk.dart)在前台补跑到期任务。后台由 [iOS BGAppRefreshTask](../../ios/Runner/ExploreBridge.swift) 或 [Android WorkManager](../../lib/task/profit_task.dart) 调度。关闭自动刷新不影响手动刷新、报告计划或通知。
 - [FeedSource](../../lib/ai/feeds/feed_source.dart) 仅请求公开 HTTPS 地址，拒绝重定向。超时 8 秒，GDELT 为 20 秒。响应上限 1,500,000 字节，最多解析 200 条，支持 RSS、RDF、Atom 和 JSON Feed。
 - [归档](../../lib/ai/research/research_memory.dart)按来源 ID 和 GUID 识别事件，缺少 GUID 时用原文链接。内容变化保留修订。研究资讯按智能体和来源各保留最近 250 条，刷新与重启均按发布时间降序、事件 ID 升序排列。列表只加载资讯元数据，打开详情时从 SQLite 读取摘要和修订。历史检索使用完整归档。
@@ -223,7 +226,7 @@ flowchart TD
 | 智能体 | `researchers`、`agent_stocks`、`feeds` | 研究设置、有序股票列表和订阅 |
 | 原文缓存 | `article_cache`、`article_refs` | 文件索引、冷却、在途请求和资讯修订关联 |
 | 自动任务 | `report_jobs` | 最近执行时段及各来源或主题的输入摘要 |
-| 采集与检索 | `checkpoints`、`evidence`、`watches`、`search_index` | 刷新进度、资讯修订、跟踪词和全文检索 |
+| 采集与检索 | `feed_throttle`、`checkpoints`、`evidence`、`watches`、`search_index` | 站点冷却、刷新批次、资讯修订、跟踪词和全文检索 |
 | 研究记录 | `reports`、`report_prompts`、`report_feedback`、`report_evidence`、`report_relations`、`notes` | 报告、提示词、评价、引文、来源关系和笔记 |
 | 用量与缓存 | `model_usage`、`model_tokens`、`model_cache` | 按模型统计次数和 Token，按智能体隔离模型请求结果 |
 

@@ -20,6 +20,48 @@ class ResearchArchive {
   const ResearchArchive(this.db);
   final ResearchDatabase db;
 
+  /// Store only the identifiers in the last successful response. Reconstruct
+  /// that exact batch from public evidence; never copy an agent's whole archive.
+  Future<FeedBatch?> sharedBatch(
+    String agent,
+    String origin,
+    int checked, {
+    required bool manual,
+    required int interval,
+  }) {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final cutoff =
+        now - (manual ? const Duration(hours: 1).inMilliseconds : interval);
+    return db.run((d) {
+      final row = d
+          .select(
+            '''SELECT agent,checked,batch FROM checkpoints
+        WHERE agent<>? AND origin=? AND checked>? AND checked>? AND checked<=?
+        AND batch IS NOT NULL AND (?=0 OR manual_at=checked)
+        ORDER BY checked DESC LIMIT 1''',
+            [agent, origin, checked, cutoff, now, manual ? 1 : 0],
+          )
+          .firstOrNull;
+      if (row == null) return null;
+      final events = <PublicEvidence>[];
+      final bodies = <String, String>{};
+      for (final r in d.select(
+        '''SELECT e.* FROM json_each(?) b
+        JOIN evidence e ON e.agent=? AND e.origin=? AND e.latest=1 AND e.event=b.value
+        ORDER BY b.key''',
+        [row['batch'], row['agent'], origin],
+      )) {
+        final event = _evidence(r);
+        events.add(event);
+        if (r['body'] != '') bodies[event.id] = r['body'];
+      }
+      if (events.length != (jsonDecode(row['batch']) as List).length) {
+        return null;
+      }
+      return (events: events, bodies: bodies, fetched: row['checked'] as int);
+    });
+  }
+
   Future<ArticleIndex> articleIndex(String id, List<PublicEvidence> events) =>
       ArticleCache(db).index(id, events);
 
@@ -27,7 +69,9 @@ class ResearchArchive {
     d,
   ) {
     final journals = <String, Journal>{};
-    for (final r in d.select('SELECT * FROM checkpoints')) {
+    for (final r in d.select(
+      'SELECT agent,origin,checked,manual_at,attempted,alert FROM checkpoints',
+    )) {
       final j = journals.putIfAbsent(r['agent'], Journal.new);
       j.checked[r['origin']] = r['checked'];
       if (r['manual_at'] case final int time) j.manualAt[r['origin']] = time;
@@ -208,11 +252,19 @@ class ResearchArchive {
         agent.plan.alerts &&
         now - lastAlert > const Duration(hours: 8).inMilliseconds;
     d.execute(
-      '''INSERT INTO checkpoints(agent,origin,checked,attempted,alert,manual_at)
-      VALUES(?,?,?,?,?,?) ON CONFLICT(agent,origin) DO UPDATE SET
-      checked=excluded.checked, attempted=excluded.attempted, alert=excluded.alert,
+      '''INSERT INTO checkpoints(agent,origin,checked,attempted,alert,manual_at,batch)
+      VALUES(?,?,?,?,?,?,?) ON CONFLICT(agent,origin) DO UPDATE SET
+      batch=excluded.batch,checked=excluded.checked, attempted=excluded.attempted, alert=excluded.alert,
       manual_at=COALESCE(excluded.manual_at,checkpoints.manual_at)''',
-      [id, origin, now, now, alert ? now : lastAlert, manual ? now : null],
+      [
+        id,
+        origin,
+        now,
+        now,
+        alert ? now : lastAlert,
+        manual ? now : null,
+        jsonEncode([for (final e in accepted) e.id]),
+      ],
     );
     return (alert: alert, updates: updates, added: added, accepted: accepted);
   });

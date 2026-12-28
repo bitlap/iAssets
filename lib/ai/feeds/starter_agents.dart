@@ -3,6 +3,7 @@ import '../core/research_agent.dart';
 import '../core/research_plan.dart';
 import '../core/research_presets.dart';
 import 'company_sources.dart';
+import 'sec_filings.dart';
 
 /// Build from the local source directory. No model requests or scheduled reports.
 Future<List<ResearchAgent>> starterAgents({bool alerts = false}) async {
@@ -14,13 +15,13 @@ Future<List<ResearchAgent>> starterAgents({bool alerts = false}) async {
     ];
     final matches = index.suggest(stocks, {});
     final feeds = [
-      for (final match in matches)
-        if (match.kind == MatchKind.industry || match.kind == MatchKind.search)
-          match.feed,
-      ...matches
-          .where((m) => m.kind == MatchKind.issuer)
-          .take(2)
-          .map((m) => m.feed),
+      for (final kind in [
+        MatchKind.issuer,
+        MatchKind.filing,
+        MatchKind.industry,
+      ])
+        for (final match in matches)
+          if (match.kind == kind) match.feed,
     ];
     return ResearchAgent(
       id: preset.id,
@@ -37,8 +38,28 @@ Future<List<ResearchAgent>> starterAgents({bool alerts = false}) async {
 
   return [
     for (final a in researchPresets(L10n.t, alerts: alerts))
-      if (a.id != AgentPreset.company.id) a,
+      if (a.id == AgentPreset.macro.id)
+        a
+      else if (a.id == AgentPreset.chips.id)
+        a.copyWith(
+          plan: a.plan.withSources([
+            for (final match in index.suggest(a.plan.stocks, {}))
+              if (match.kind == MatchKind.issuer ||
+                  match.kind == MatchKind.filing)
+                match.feed,
+            ...a.plan.sources,
+          ]),
+        ),
     for (final preset in AgentPreset.values)
       if (preset.codes.isNotEmpty) sector(preset),
   ];
+}
+
+/// A user explicitly choosing a sector preset can review its new filings
+/// before saving. Existing agents, copies and the global library are untouched.
+ResearchAgent sectorTemplate(ResearchAgent template, FeedLibrary library) {
+  final filings = template.plan.sources.where(
+    (f) => SecFilings.matches(Uri.parse(f.address)),
+  );
+  return resolveTemplate(template, CompanySources.extend(library, filings));
 }

@@ -4,11 +4,12 @@ import 'package:flutter/services.dart';
 
 import 'feed_catalog.dart';
 import 'company_search.dart';
+import 'sec_filings.dart';
 import '../core/research_agent.dart';
 import '../core/research_plan.dart';
 import '../core/research_presets.dart';
 
-enum MatchKind { issuer, topic, search, industry, market }
+enum MatchKind { issuer, filing, topic, industry, market, search }
 
 typedef SourceMatch = ({
   FeedSpec feed,
@@ -106,6 +107,7 @@ class CompanySources {
         }
       }
       final region = entry.key.split(':').first;
+      if (region == 'US') data['ticker'] = entry.key.substring(3);
       for (final key in [
         entry.key,
         for (final alias in data['aliases'] ?? []) '$region:$alias',
@@ -124,6 +126,19 @@ class CompanySources {
   List<({FeedSpec feed, MatchKind kind})> _resolve(Json data) {
     final choices = <({FeedSpec feed, MatchKind kind})>[];
     for (final kind in MatchKind.values) {
+      if (kind == MatchKind.filing) {
+        if (data['cik'] case final String cik) {
+          choices.add((
+            kind: kind,
+            feed: (
+              branch: ResearchBranch.company,
+              address: SecFilings.url(cik).toString(),
+              purpose: 'SEC EDGAR · ${data["ticker"]}',
+            ),
+          ));
+        }
+        continue;
+      }
       if (kind == MatchKind.search) {
         final query = data['query'] as String;
         final uri = CompanySearch.url(query);
@@ -204,7 +219,7 @@ class CompanySources {
     final covered = <String>{};
     final first = <SourceMatch>[], rest = <SourceMatch>[];
     for (final match in ordered) {
-      if (covered.containsAll(match.codes)) {
+      if (match.kind == MatchKind.search || covered.containsAll(match.codes)) {
         rest.add(match);
       } else {
         first.add(match);

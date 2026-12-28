@@ -1,5 +1,5 @@
-• Cập nhật từ bản 142 mà không xóa ứng dụng và kiểm tra mô hình của từng tác nhân. Nghiên cứu từ bản 133 trở về trước sẽ không được nhập.
-• Kiểm tra thời gian cập nhật tin tức. Khi yêu cầu bị giới hạn, chỉ thời gian thử lại được hiển thị. Tin mới vẫn được tính nếu một số nguồn không cập nhật được.
+• Cập nhật từ bản 143 mà không xóa ứng dụng và kiểm tra mô hình của từng tác nhân. Nghiên cứu từ bản 133 trở về trước sẽ không được nhập.
+• Tạo tác nhân từ mẫu công ty và kiểm tra hồ sơ nộp cho SEC. Các tác nhân cần dùng chung tin từ cùng một nguồn. Các trang khác vẫn phải làm mới được khi GDELT giới hạn yêu cầu.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 
