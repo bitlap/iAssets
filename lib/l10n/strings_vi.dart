@@ -11,7 +11,7 @@ const Map<String, String> stringsVi = {
   "viewCached": "Xem báo cáo đã lưu",
   "cacheFree": "Không gọi mô hình",
   "generateCombined": "Tạo báo cáo tổng hợp",
-  "updateCombined": "Cập nhật báo cáo tổng hợp",
+  "updateReport": "Cập nhật báo cáo",
   "generateSource": "Tạo báo cáo tin tức",
   "limitedEvidence": "Bằng chứng hạn chế",
   "weakEvidence": "Thiếu bằng chứng",

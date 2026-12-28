@@ -10,7 +10,7 @@ const Map<String, String> stringsNb = {
   "viewCached": "Vis lagret rapport",
   "cacheFree": "Ingen modellkall",
   "generateCombined": "Lag samlet rapport",
-  "updateCombined": "Oppdater samlet rapport",
+  "updateReport": "Oppdater rapport",
   "generateSource": "Analyser nyheter",
   "limitedEvidence": "Begrenset grunnlag",
   "weakEvidence": "For lite grunnlag",

@@ -11,7 +11,7 @@ const Map<String, String> stringsTh = {
   "viewCached": "ดูรายงานที่บันทึก",
   "cacheFree": "ไม่เรียกใช้โมเดล",
   "generateCombined": "สร้างรายงานรวม",
-  "updateCombined": "อัปเดตรายงานรวม",
+  "updateReport": "อัปเดตรายงาน",
   "generateSource": "วิเคราะห์ข่าว",
   "limitedEvidence": "หลักฐานจำกัด",
   "weakEvidence": "หลักฐานไม่เพียงพอ",

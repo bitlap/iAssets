@@ -1,5 +1,5 @@
-• Werk bij vanaf build 144 zonder de app te verwijderen en controleer het model van elke agent. Onderzoek uit build 133 of ouder wordt niet overgenomen.
-• Vergroot de systeemtekst. Controleer of de knoppen voor het toevoegen en bekijken van nieuwsbronnen dezelfde lettergrootte hebben en voeg een bron toe per categorie.
+• Werk bij vanaf build 145 zonder de app te verwijderen en controleer het model van elke agent. Onderzoek uit build 133 of ouder wordt niet overgenomen.
+• Vernieuw het nieuws en controleer de aantallen nieuwe en gecorrigeerde berichten in alle drie de rapporttypen. Een opgeslagen rapport openen roept het model niet aan. Bijwerken kan geld kosten.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

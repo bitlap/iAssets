@@ -354,6 +354,32 @@ class ResearchArchive {
     ArticleFiles.prune(d);
   });
 
+  // Compare observation times, not publication times or selected citations.
+  // A late arrival and a correction each count once per candidate story.
+  Future<({int added, int corrected})> updatedCandidates(
+    String agent,
+    List<PublicEvidence> items,
+    DateTime since,
+  ) {
+    final ids = jsonEncode(items.map((e) => e.id).toSet().toList());
+    final cutoff = since.millisecondsSinceEpoch;
+    return db.run((d) {
+      final row = d
+          .select(
+            '''
+        SELECT count(*) AS total, count(*) FILTER (WHERE corrected=1 AND EXISTS (
+          SELECT 1 FROM evidence old WHERE old.agent=e.agent AND old.event=e.event AND old.observed<=?
+        )) AS revisions FROM evidence e
+        WHERE agent=? AND latest=1 AND observed>? AND event IN (SELECT value FROM json_each(?))
+      ''',
+            [cutoff, agent, cutoff, ids],
+          )
+          .single;
+      final corrected = row['revisions'] as int;
+      return (added: (row['total'] as int) - corrected, corrected: corrected);
+    });
+  }
+
   Future<MemoryReview> review(
     ResearchAgent agent, {
     String query = '',

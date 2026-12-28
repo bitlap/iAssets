@@ -10,7 +10,7 @@ const Map<String, String> stringsKo = {
   "viewCached": "저장된 보고서 보기",
   "cacheFree": "모델 호출 없음",
   "generateCombined": "종합 보고서 생성",
-  "updateCombined": "종합 보고서 업데이트",
+  "updateReport": "보고서 업데이트",
   "generateSource": "뉴스 보고서 생성",
   "limitedEvidence": "제한된 근거",
   "weakEvidence": "근거 부족",

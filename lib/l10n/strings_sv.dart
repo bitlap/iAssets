@@ -10,7 +10,7 @@ const Map<String, String> stringsSv = {
   "viewCached": "Visa sparad rapport",
   "cacheFree": "Inget modellanrop",
   "generateCombined": "Skapa sammanställning",
-  "updateCombined": "Uppdatera sammanställning",
+  "updateReport": "Uppdatera rapport",
   "generateSource": "Analysera nyheter",
   "limitedEvidence": "Begränsat underlag",
   "weakEvidence": "Otillräckligt underlag",

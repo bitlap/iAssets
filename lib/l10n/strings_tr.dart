@@ -10,7 +10,7 @@ const Map<String, String> stringsTr = {
   "viewCached": "Kayıtlı raporu aç",
   "cacheFree": "Model çağrılmaz",
   "generateCombined": "Özet oluştur",
-  "updateCombined": "Özeti güncelle",
+  "updateReport": "Raporu güncelle",
   "generateSource": "Haber analizi",
   "limitedEvidence": "Sınırlı kanıt",
   "weakEvidence": "Yetersiz kanıt",

@@ -1,5 +1,5 @@
-• Atualize a partir da compilação 144 sem apagar o app e confira o modelo de cada agente. Pesquisas da 133 ou anteriores não serão importadas.
-• Aumente o texto do sistema. Confira se os botões para adicionar e explorar fontes de notícias usam o mesmo tamanho de fonte e adicione uma fonte por categoria.
+• Atualize a partir da compilação 145 sem apagar o app e confira o modelo de cada agente. Pesquisas da 133 ou anteriores não serão importadas.
+• Atualize as notícias e confira os totais de notícias novas e corrigidas nos três tipos de relatório. Abrir um relatório salvo não aciona o modelo. A atualização pode gerar cobranças.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

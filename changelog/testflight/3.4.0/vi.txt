@@ -1,5 +1,5 @@
-• Cập nhật từ bản 144 mà không xóa ứng dụng và kiểm tra mô hình của từng tác nhân. Nghiên cứu từ bản 133 trở về trước sẽ không được nhập.
-• Tăng cỡ chữ hệ thống. Kiểm tra xem nút thêm và nút duyệt nguồn tin có cùng cỡ chữ không, rồi chọn danh mục để thêm nguồn tin.
+• Cập nhật từ bản 145 mà không xóa ứng dụng và kiểm tra mô hình của từng tác nhân. Nghiên cứu từ bản 133 trở về trước sẽ không được nhập.
+• Làm mới tin tức và kiểm tra số tin mới và tin được đính chính trong cả ba loại báo cáo. Xem báo cáo đã lưu không gọi mô hình. Cập nhật báo cáo có thể mất phí.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

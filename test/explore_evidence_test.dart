@@ -917,7 +917,7 @@ void main() {
       );
       await store.save([agent]);
       final report = ResearchReport(
-        DateTime(2026),
+        DateTime(2026, 1, 1, 1),
         'model',
         [desk.archive.row.event],
         [
@@ -1072,6 +1072,13 @@ void main() {
       expect(related, findsOneWidget);
       expect(t.getTopLeft(published).dy, greaterThan(t.getTopLeft(related).dy));
       if (entry == 'open-news') {
+        expect(
+          find.descendant(
+            of: find.byKey(const ValueKey('view-original')),
+            matching: find.text(AppDateTime.timestamp(report.time)),
+          ),
+          findsOneWidget,
+        );
         expect(find.textContaining('公司行动'), findsOneWidget);
         expect(find.text('关联报告 · 1'), findsOneWidget);
         expect(find.textContaining('example.org'), findsOneWidget);

@@ -11,7 +11,7 @@ const Map<String, String> stringsNl = {
   "viewCached": "Opgeslagen rapport openen",
   "cacheFree": "Geen modelaanroep",
   "generateCombined": "Overzicht maken",
-  "updateCombined": "Overzicht bijwerken",
+  "updateReport": "Rapport bijwerken",
   "generateSource": "Nieuws analyseren",
   "limitedEvidence": "Beperkte onderbouwing",
   "weakEvidence": "Onvoldoende onderbouwing",

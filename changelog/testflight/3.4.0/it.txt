@@ -1,5 +1,5 @@
-• Aggiorna dalla build 144 senza eliminare l’app e verifica il modello di ciascun agente. Le ricerche della build 133 o precedenti non vengono importate.
-• Ingrandisci il testo di sistema. Verifica che i pulsanti per aggiungere e sfogliare le fonti di notizie usino caratteri della stessa dimensione e aggiungi una fonte per categoria.
+• Aggiorna dalla build 145 senza eliminare l’app e verifica il modello di ciascun agente. Le ricerche della build 133 o precedenti non vengono importate.
+• Aggiorna le notizie e verifica il numero di novità e correzioni in tutti e tre i tipi di rapporto. Aprire un rapporto salvato non richiama il modello. L’aggiornamento può comportare costi.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

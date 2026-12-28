@@ -10,7 +10,7 @@ const Map<String, String> stringsHi = {
   "viewCached": "सहेजी रिपोर्ट देखें",
   "cacheFree": "मॉडल कॉल नहीं होगी",
   "generateCombined": "समग्र रिपोर्ट बनाएँ",
-  "updateCombined": "समग्र रिपोर्ट अपडेट करें",
+  "updateReport": "रिपोर्ट अपडेट करें",
   "generateSource": "समाचार विश्लेषण",
   "limitedEvidence": "सीमित साक्ष्य",
   "weakEvidence": "अपर्याप्त साक्ष्य",

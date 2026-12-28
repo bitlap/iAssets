@@ -1,5 +1,5 @@
-• Perbarui dari build 144 tanpa menghapus aplikasi dan periksa model setiap agen. Riset dari build 133 atau lebih lama tidak diimpor.
-• Perbesar teks sistem. Pastikan ukuran huruf pada tombol untuk menambah dan menelusuri sumber berita sama, lalu tambahkan sumber berdasarkan kategori.
+• Perbarui dari build 145 tanpa menghapus aplikasi dan periksa model setiap agen. Riset dari build 133 atau lebih lama tidak diimpor.
+• Segarkan berita dan periksa jumlah berita baru dan yang dikoreksi di ketiga jenis laporan. Membuka laporan tersimpan tidak memanggil model. Pembaruan mungkin dikenai biaya.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

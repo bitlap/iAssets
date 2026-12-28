@@ -10,7 +10,7 @@ const Map<String, String> stringsPl = {
   "viewCached": "Zobacz zapisany raport",
   "cacheFree": "Bez wywołania modelu",
   "generateCombined": "Utwórz raport zbiorczy",
-  "updateCombined": "Aktualizuj raport zbiorczy",
+  "updateReport": "Aktualizuj raport",
   "generateSource": "Analizuj wiadomości",
   "limitedEvidence": "Ograniczone dane",
   "weakEvidence": "Za mało danych",

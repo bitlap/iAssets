@@ -10,7 +10,7 @@ const Map<String, String> stringsRo = {
   "viewCached": "Vezi raportul salvat",
   "cacheFree": "Fără apel la model",
   "generateCombined": "Generează sinteza",
-  "updateCombined": "Actualizează sinteza",
+  "updateReport": "Actualizează raportul",
   "generateSource": "Analizează știrile",
   "limitedEvidence": "Date limitate",
   "weakEvidence": "Date insuficiente",

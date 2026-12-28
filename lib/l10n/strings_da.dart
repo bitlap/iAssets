@@ -10,7 +10,7 @@ const Map<String, String> stringsDa = {
   "viewCached": "Vis gemt rapport",
   "cacheFree": "Intet modelkald",
   "generateCombined": "Opret samlet rapport",
-  "updateCombined": "Opdater samlet rapport",
+  "updateReport": "Opdater rapport",
   "generateSource": "Analysér nyheder",
   "limitedEvidence": "Begrænset grundlag",
   "weakEvidence": "Utilstrækkeligt grundlag",

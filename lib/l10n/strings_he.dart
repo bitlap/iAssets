@@ -11,7 +11,7 @@ const Map<String, String> stringsHe = {
   "viewCached": "הצגת דוח שמור",
   "cacheFree": "ללא פנייה למודל",
   "generateCombined": "יצירת דוח משולב",
-  "updateCombined": "עדכון דוח משולב",
+  "updateReport": "עדכון הדוח",
   "generateSource": "ניתוח חדשות",
   "limitedEvidence": "ראיות מוגבלות",
   "weakEvidence": "אין מספיק ראיות",

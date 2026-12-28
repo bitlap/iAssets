@@ -391,9 +391,9 @@
     }
   ],
   "review": {
-    "uiSha256": "56b6576b2cfe309389aa6c84d77492c4f9b8dd7538332fffc80cd26aa72d9600",
+    "uiSha256": "0a1185441c5242a30fcff70be49719074acacb94103da3efa01ee5c812dbba99",
     "iosManifestSha256": "772af86898a5514e6886f3e0b4fe5e8fe216673c9d044e8dbec14e70b512cede",
     "androidCaptureSha256": "8be4e80e19f1cfb2b1320bb221499701d7ff84cfbfac7d5b394f47fa324c55a9",
-    "reason": "复核三语手机和平板六个场景。仅调整 AI 投研的资讯源添加按钮和分类菜单，展示图不涉及该页。"
+    "reason": "复核手机和平板三语六个展示场景。三类报告的查看和更新入口仅出现在 AI 投研内，现有展示图不受影响。"
   }
 }

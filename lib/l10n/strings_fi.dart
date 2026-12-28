@@ -10,7 +10,7 @@ const Map<String, String> stringsFi = {
   "viewCached": "Näytä tallennettu raportti",
   "cacheFree": "Ei mallikutsua",
   "generateCombined": "Luo yhteenveto",
-  "updateCombined": "Päivitä yhteenveto",
+  "updateReport": "Päivitä raportti",
   "generateSource": "Analysoi uutiset",
   "limitedEvidence": "Rajallinen aineisto",
   "weakEvidence": "Riittämätön aineisto",

@@ -10,7 +10,7 @@ const Map<String, String> stringsAr = {
   "viewCached": "عرض التقرير المحفوظ",
   "cacheFree": "دون استدعاء النموذج",
   "generateCombined": "إنشاء تقرير موحد",
-  "updateCombined": "تحديث التقرير الموحد",
+  "updateReport": "تحديث التقرير",
   "generateSource": "تحليل الأخبار",
   "limitedEvidence": "أدلة محدودة",
   "weakEvidence": "أدلة غير كافية",

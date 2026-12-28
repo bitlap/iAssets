@@ -10,7 +10,7 @@ const Map<String, String> stringsPtBr = {
   "viewCached": "Ver relatório salvo",
   "cacheFree": "Sem chamar o modelo",
   "generateCombined": "Gerar relatório geral",
-  "updateCombined": "Atualizar relatório geral",
+  "updateReport": "Atualizar relatório",
   "generateSource": "Analisar notícias",
   "limitedEvidence": "Evidência limitada",
   "weakEvidence": "Evidência insuficiente",

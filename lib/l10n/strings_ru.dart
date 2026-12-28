@@ -10,7 +10,7 @@ const Map<String, String> stringsRu = {
   "viewCached": "Открыть сохранённый отчёт",
   "cacheFree": "Без вызова модели",
   "generateCombined": "Создать сводку",
-  "updateCombined": "Обновить сводку",
+  "updateReport": "Обновить отчёт",
   "generateSource": "Анализ новостей",
   "limitedEvidence": "Данные ограничены",
   "weakEvidence": "Недостаточно данных",

@@ -10,7 +10,7 @@ const Map<String, String> stringsMs = {
   "viewCached": "Lihat laporan tersimpan",
   "cacheFree": "Tiada panggilan model",
   "generateCombined": "Jana laporan gabungan",
-  "updateCombined": "Kemas kini laporan",
+  "updateReport": "Kemas kini laporan",
   "generateSource": "Analisis berita",
   "limitedEvidence": "Bukti terhad",
   "weakEvidence": "Bukti tidak mencukupi",

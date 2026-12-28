@@ -544,6 +544,26 @@ void main() {
     await next.load();
     final result = await next.archive.review(agent, query: 'chip', now: date);
     expect(result.sinceReport, 2);
+    expect(
+      await next.archive.updatedCandidates(agent.id, result.packet, date),
+      (added: 1, corrected: 1),
+    );
+    expect(
+      await next.archive.updatedCandidates(agent.id, [item(1), item(1)], date),
+      (added: 1, corrected: 0),
+    );
+    expect(await next.archive.updatedCandidates('other', result.packet, date), (
+      added: 0,
+      corrected: 0,
+    ));
+    expect(
+      await next.archive.updatedCandidates(
+        agent.id,
+        result.packet,
+        date.add(const Duration(seconds: 1)),
+      ),
+      (added: 0, corrected: 0),
+    );
     expect(result.revisions, 1);
     expect(result.tracking.single.unread, 2);
     expect(await archive.current(agent.id, initial.packet), isFalse);

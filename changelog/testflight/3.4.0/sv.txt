@@ -1,5 +1,5 @@
-• Uppdatera från bygge 144 utan att radera appen och kontrollera varje agents modell. Analyser från bygge 133 eller äldre överförs inte.
-• Öka systemets textstorlek. Kontrollera att knapparna för att lägga till och bläddra bland nyhetskällor har samma textstorlek. Lägg till en källa efter kategori.
+• Uppdatera från bygge 145 utan att radera appen och kontrollera varje agents modell. Analyser från bygge 133 eller äldre överförs inte.
+• Uppdatera nyheterna och kontrollera antalet nya och rättade nyheter i alla tre rapporttyper. Att öppna en sparad rapport anropar inte modellen. Uppdatering kan kosta pengar.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

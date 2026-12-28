@@ -105,7 +105,7 @@ class _ReportInputs extends StatelessWidget {
 class _ReportButton extends StatefulWidget {
   const _ReportButton({
     required this.onPressed,
-    this.refresh = false,
+    this.previous,
     this.retryAt,
     this.history,
     required this.action,
@@ -116,7 +116,7 @@ class _ReportButton extends StatefulWidget {
   final _ReportAction action;
   final _ReportInputs inputs;
   final Widget? progress;
-  final bool refresh;
+  final ResearchReport? previous;
   final DateTime? retryAt;
   final Widget? history;
 
@@ -126,13 +126,16 @@ class _ReportButton extends StatefulWidget {
 
 class _ReportButtonState extends State<_ReportButton> {
   Future<ResearchReport?>? lookup;
+  Future<({int added, int corrected})>? updates;
   Object? signature;
   @override
   Widget build(BuildContext context) {
     final x = widget.inputs;
     final j = x.journal;
     final v = x.view;
+    final prior = widget.previous;
     final next = (
+      prior,
       x.agent,
       x.sourceId,
       x.topic,
@@ -151,6 +154,9 @@ class _ReportButtonState extends State<_ReportButton> {
     );
     if (next != signature) {
       signature = next;
+      updates = prior == null || x.desk.transient || x.items.isEmpty
+          ? null
+          : x.desk.archive.updatedCandidates(x.agent.id, x.items, prior.time);
       lookup =
           widget.onPressed == null ||
               widget.progress != null ||
@@ -170,12 +176,14 @@ class _ReportButtonState extends State<_ReportButton> {
         final hit = snapshot.connectionState == ConnectionState.done
             ? snapshot.data
             : null;
+        final checking =
+            lookup != null && snapshot.connectionState != ConnectionState.done;
         final label =
             x.overrideLabel ??
             (hit != null
                 ? 'viewCached'
-                : widget.refresh
-                ? 'updateCombined'
+                : prior != null
+                ? 'updateReport'
                 : widget.action.label);
         return _RetryWindow(
           until: hit == null ? widget.retryAt : null,
@@ -183,7 +191,49 @@ class _ReportButtonState extends State<_ReportButton> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: AppLayout.listItemGap,
             children: [
+              if (prior != null && hit == null)
+                TextButton.icon(
+                  key: const ValueKey('view-original'),
+                  icon: const Icon(Icons.description_outlined, size: 18),
+                  onPressed: () => x.open(prior),
+                  label: Wrap(
+                    spacing: AppLayout.sectionGap,
+                    alignment: WrapAlignment.center,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(L10n.t('viewCached')),
+                      Text(
+                        AppDateTime.timestamp(prior.time),
+                        style: _ExploreText.detail,
+                      ),
+                    ],
+                  ),
+                ),
               x,
+              if (hit == null && updates != null)
+                FutureBuilder(
+                  future: updates,
+                  builder: (_, result) {
+                    final changes = result.data;
+                    if (result.connectionState != ConnectionState.done ||
+                        changes == null ||
+                        changes.added + changes.corrected == 0) {
+                      return const SizedBox.shrink();
+                    }
+                    return Text(
+                      [
+                        L10n.t('memorySince'),
+                        if (changes.added > 0)
+                          '${L10n.t("reportNews")} +${_count(changes.added)}',
+                        if (changes.corrected > 0)
+                          '${L10n.t("memoryCorrections")} ${_count(changes.corrected)}',
+                      ].join(' · '),
+                      style: TextStyles.body13Bold.copyWith(
+                        color: AppColors.accent,
+                      ),
+                    );
+                  },
+                ),
               const SizedBox(height: AppLayout.listItemGap),
               if (widget.progress case final running?)
                 running
@@ -194,7 +244,7 @@ class _ReportButtonState extends State<_ReportButton> {
                       child: FilledButton(
                         key: const ValueKey('get-report'),
                         style: AppButtonStyle.filled(),
-                        onPressed: until != null
+                        onPressed: until != null || checking
                             ? null
                             : hit != null
                             ? () => x.open(hit)
@@ -208,7 +258,7 @@ class _ReportButtonState extends State<_ReportButton> {
                                   ? Icons.schedule
                                   : hit != null
                                   ? Icons.description_outlined
-                                  : widget.refresh
+                                  : prior != null
                                   ? Icons.refresh
                                   : Icons.auto_awesome,
                               size: 18,
@@ -230,13 +280,13 @@ class _ReportButtonState extends State<_ReportButton> {
                 ),
               if (x.overrideLabel != 'selectModelAction')
                 Text(
-                  L10n.t(
-                    hit != null
-                        ? 'cacheFree'
-                        : x.overrideLabel != null
-                        ? 'newsRefreshHint'
-                        : widget.action.hint,
-                  ),
+                  hit != null
+                      ? '${AppDateTime.timestamp(hit.time)} · ${L10n.t("cacheFree")}'
+                      : L10n.t(
+                          x.overrideLabel != null
+                              ? 'newsRefreshHint'
+                              : widget.action.hint,
+                        ),
                   textAlign: TextAlign.center,
                   style: _ExploreText.detail,
                 ),
@@ -692,7 +742,9 @@ class _NewsState extends State<_News>
                       children: [
                         Expanded(
                           child: Text(
-                            '${_modelName(latest)}\n${AppDateTime.timestamp(latest.time)}',
+                            preview
+                                ? '${_modelName(latest)}\n${AppDateTime.timestamp(latest.time)}'
+                                : _modelName(latest),
                             style: _ExploreText.detail,
                           ),
                         ),
@@ -736,7 +788,7 @@ class _NewsState extends State<_News>
                           agent.plan.sources.isNotEmpty
                     ? () => _refresh()
                     : () => _request(events),
-                refresh: latest != null,
+                previous: latest,
               ),
             ],
           ],
@@ -946,6 +998,15 @@ class _NewsState extends State<_News>
                       ? _taskStatus(task!)
                       : null,
                   action: _ReportAction.source,
+                  previous: journal.reports
+                      .where(
+                        (r) =>
+                            r.sourceId == id &&
+                            r.review == null &&
+                            r.claims.isNotEmpty &&
+                            r.locale == L10n.currentLocale.toLanguageTag(),
+                      )
+                      .firstOrNull,
                   inputs: _ReportInputs(
                     agent: agent,
                     journal: journal,

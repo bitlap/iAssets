@@ -11,7 +11,7 @@ const Map<String, String> stringsEl = {
   "viewCached": "Δείτε την αποθηκευμένη αναφορά",
   "cacheFree": "Χωρίς κλήση μοντέλου",
   "generateCombined": "Δημιουργία σύνοψης",
-  "updateCombined": "Ενημέρωση σύνοψης",
+  "updateReport": "Ενημέρωση αναφοράς",
   "generateSource": "Ανάλυση ειδήσεων",
   "limitedEvidence": "Περιορισμένα στοιχεία",
   "weakEvidence": "Ανεπαρκή στοιχεία",

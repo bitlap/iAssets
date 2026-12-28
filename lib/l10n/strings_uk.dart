@@ -10,7 +10,7 @@ const Map<String, String> stringsUk = {
   "viewCached": "Відкрити збережений звіт",
   "cacheFree": "Без виклику моделі",
   "generateCombined": "Створити зведення",
-  "updateCombined": "Оновити зведення",
+  "updateReport": "Оновити звіт",
   "generateSource": "Аналіз новин",
   "limitedEvidence": "Обмежені дані",
   "weakEvidence": "Недостатньо даних",

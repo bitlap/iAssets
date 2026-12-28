@@ -677,6 +677,11 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    expect(find.text('更新报告'), findsOneWidget);
+    await tap(find.byKey(const ValueKey('view-original')));
+    expect(find.text('供需尚待验证'), findsOneWidget);
+    await tap(find.byIcon(Icons.arrow_back_ios_new));
+    expect(desk.journal(agent.id).reports, hasLength(2));
     await tap(find.byKey(const ValueKey('latest-report')));
     expect(find.text('[1] Chip supply & demand'), findsNothing);
     expect(find.text('供需尚待验证'), findsOneWidget);

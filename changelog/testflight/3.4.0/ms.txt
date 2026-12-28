@@ -1,5 +1,5 @@
-• Kemas kini daripada binaan 144 tanpa memadamkan aplikasi dan semak model setiap ejen. Penyelidikan daripada binaan 133 atau lebih awal tidak diimport.
-• Besarkan teks sistem. Semak saiz teks pada butang untuk menambah dan menyemak imbas sumber berita. Pastikan saiznya sama dan tambah sumber mengikut kategori.
+• Kemas kini daripada binaan 145 tanpa memadamkan aplikasi dan semak model setiap ejen. Penyelidikan daripada binaan 133 atau lebih awal tidak diimport.
+• Muat semula berita dan semak bilangan berita baharu dan yang dibetulkan dalam ketiga-tiga jenis laporan. Membuka laporan tersimpan tidak memanggil model. Kemas kini mungkin dikenakan bayaran.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

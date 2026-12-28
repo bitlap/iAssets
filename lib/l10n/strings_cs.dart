@@ -10,7 +10,7 @@ const Map<String, String> stringsCs = {
   "viewCached": "Zobrazit uloženou analýzu",
   "cacheFree": "Bez volání modelu",
   "generateCombined": "Vytvořit souhrn",
-  "updateCombined": "Aktualizovat souhrn",
+  "updateReport": "Aktualizovat zprávu",
   "generateSource": "Analyzovat zprávy",
   "limitedEvidence": "Omezené podklady",
   "weakEvidence": "Nedostatek podkladů",

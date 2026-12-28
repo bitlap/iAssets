@@ -9,7 +9,7 @@ const Map<String, String> stringsEn = {
   "viewCached": "View saved report",
   "cacheFree": "Opens locally without calling the model",
   "generateCombined": "Generate combined report",
-  "updateCombined": "Update combined report",
+  "updateReport": "Update report",
   "generateSource": "Generate news report",
   "limitedEvidence": "Limited evidence",
   "weakEvidence": "Insufficient evidence",

@@ -10,7 +10,7 @@ const Map<String, String> stringsJa = {
   "viewCached": "保存済みレポートを見る",
   "cacheFree": "モデルを呼び出しません",
   "generateCombined": "総合レポートを作成",
-  "updateCombined": "総合レポートを更新",
+  "updateReport": "レポートを更新",
   "generateSource": "ニュースレポートを作成",
   "limitedEvidence": "根拠は限定的",
   "weakEvidence": "根拠不足",

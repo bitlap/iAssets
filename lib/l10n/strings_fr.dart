@@ -10,7 +10,7 @@ const Map<String, String> stringsFr = {
   "viewCached": "Voir le rapport enregistré",
   "cacheFree": "Aucun appel au modèle",
   "generateCombined": "Créer la synthèse",
-  "updateCombined": "Actualiser la synthèse",
+  "updateReport": "Mettre à jour le rapport",
   "generateSource": "Analyser les actualités",
   "limitedEvidence": "Données limitées",
   "weakEvidence": "Données insuffisantes",

@@ -11,7 +11,7 @@ const Map<String, String> stringsDe = {
   "viewCached": "Gespeicherten Bericht öffnen",
   "cacheFree": "Kein Modellaufruf",
   "generateCombined": "Gesamtbericht erstellen",
-  "updateCombined": "Gesamtbericht aktualisieren",
+  "updateReport": "Bericht aktualisieren",
   "generateSource": "Nachrichten analysieren",
   "limitedEvidence": "Begrenzte Belege",
   "weakEvidence": "Zu wenige Belege",

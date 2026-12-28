@@ -201,13 +201,6 @@ class _MemoryPageState extends State<_MemoryPage>
             ],
           ),
         ],
-        if (v.sinceReport != null) ...[
-          const AppDivider(),
-          Text(
-            '${L10n.t("memorySince")}   +${v.sinceReport}',
-            style: TextStyles.body13Bold.copyWith(color: AppColors.accent),
-          ),
-        ],
       ],
     );
   }
@@ -216,14 +209,20 @@ class _MemoryPageState extends State<_MemoryPage>
     final selected = v.tracking
         .where((w) => w.term.toLowerCase() == term.toLowerCase())
         .firstOrNull;
-    final last = journal.reports
-        .where(
-          (r) =>
-              r.review?.days == v.days &&
-              r.claims.isNotEmpty &&
-              r.topic == term.toLowerCase(),
-        )
+    final reports = journal.reports.where(
+      (r) =>
+          r.review?.days == v.days &&
+          r.claims.isNotEmpty &&
+          r.topic == term.toLowerCase(),
+    );
+    final previous = reports
+        .where((r) => r.locale == L10n.currentLocale.toLanguageTag())
         .firstOrNull;
+    final last = previous ?? reports.firstOrNull;
+    final showAction =
+        (!generating || task?.kind == ReportKind.trend) &&
+        v.packet.isNotEmpty &&
+        agent.profile.service != ModelService.rules;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -275,7 +274,7 @@ class _MemoryPageState extends State<_MemoryPage>
           ),
 
         _gap,
-        if (last != null) ...[
+        if (last != null && (!showAction || previous == null)) ...[
           _options([
             appOptionTile(
               leading: Icon(
@@ -305,13 +304,12 @@ class _MemoryPageState extends State<_MemoryPage>
                     v.packet.isEmpty ||
                     agent.profile.service == ModelService.rules))
           _taskStatus(job),
-        if ((!generating || task?.kind == ReportKind.trend) &&
-            v.packet.isNotEmpty &&
-            agent.profile.service != ModelService.rules)
+        if (showAction)
           DetailPanel(
             children: [
               _ReportButton(
                 action: _ReportAction.review,
+                previous: previous,
                 progress: task?.kind == ReportKind.trend && task!.running
                     ? _taskStatus(task!)
                     : null,
