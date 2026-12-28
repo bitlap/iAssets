@@ -81,6 +81,8 @@ const Map<String, String> stringsSv = {
   "agentName": "Agentnamn",
   "researchTemplateHint":
       "Bara inställningarna kopieras. Rapporter och minne hålls åtskilda.",
+  "createFromPreset": "Skapa från mall",
+  "copyAgent": "Kopiera befintlig agent",
   "researchTemplate": "Agentmallar",
   "exploreNotes": "Anteckningar",
   "exploreEmpty": "Inga anteckningar än.",

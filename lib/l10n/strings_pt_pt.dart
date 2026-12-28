@@ -78,6 +78,8 @@ const Map<String, String> stringsPtPt = {
   "defaultTrend": "Descreva as principais alterações ao longo do tempo. Distinga tendências persistentes de oscilações passageiras. Compare os períodos indicados. Apresente dados a favor e contra, limitações e indicadores a acompanhar.",
   "agentName": "Nome do agente",
   "researchTemplateHint": "Apenas as definições são copiadas. Os relatórios e a memória ficam separados.",
+  "createFromPreset": "Criar a partir de um modelo",
+  "copyAgent": "Copiar agente existente",
   "researchTemplate": "Modelos de agente",
   "exploreNotes": "Notas de investigação",
   "exploreEmpty": "Ainda não há notas.",

@@ -80,6 +80,8 @@ const Map<String, String> stringsFr = {
   "defaultTrend": "Retracez les principaux changements. Distinguez les tendances durables des fluctuations passagères. Comparez les périodes indiquées. Citez les éléments qui confortent ou contredisent l’analyse, ses limites et les indicateurs à suivre.",
   "agentName": "Nom de l’agent",
   "researchTemplateHint": "Seuls les réglages sont copiés. Les rapports et la mémoire restent séparés.",
+  "createFromPreset": "Créer à partir d’un modèle",
+  "copyAgent": "Copier un agent existant",
   "researchTemplate": "Modèles d’agents",
   "exploreNotes": "Notes de recherche",
   "exploreEmpty": "Aucune note pour le moment.",

@@ -80,6 +80,8 @@ const Map<String, String> stringsHi = {
   "agentName": "एजेंट का नाम",
   "researchTemplateHint":
       "सिर्फ़ सेटिंग्स कॉपी होती हैं। रिपोर्ट और मेमोरी अलग रहती हैं।",
+  "createFromPreset": "टेम्पलेट से बनाएँ",
+  "copyAgent": "मौजूदा एजेंट कॉपी करें",
   "researchTemplate": "एजेंट टेम्पलेट",
   "exploreNotes": "शोध नोट्स",
   "exploreEmpty": "अभी कोई नोट नहीं है।",

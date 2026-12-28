@@ -79,6 +79,8 @@ const Map<String, String> stringsRo = {
   "agentName": "Nume agent",
   "researchTemplateHint":
       "Se copiază doar setările. Rapoartele și memoria rămân separate.",
+  "createFromPreset": "Creează din șablon",
+  "copyAgent": "Copiază un agent existent",
   "researchTemplate": "Șabloane de agenți",
   "exploreNotes": "Note de cercetare",
   "exploreEmpty": "Nicio notiță încă.",

@@ -75,7 +75,9 @@ const Map<String, String> stringsZhHant = {
   "defaultTrend":
       "依時間整理關鍵變化，區分持續趨勢與短期波動。分期時比較本期與上期，指出支持與反駁判斷的證據。證據不足時說明限制，並列出後續值得追蹤的指標。",
   "agentName": "智慧代理名稱",
-  "researchTemplateHint": "只沿用範本設定，報告和長期記憶各自獨立。",
+  "researchTemplateHint": "只複製設定，不複製報告、筆記和長期記憶。",
+  "createFromPreset": "從預設範本建立",
+  "copyAgent": "複製現有智慧代理",
   "researchTemplate": "智慧代理範本",
   "exploreNotes": "研究筆記",
   "exploreEmpty": "暫無研究筆記",

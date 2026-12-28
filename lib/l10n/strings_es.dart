@@ -78,6 +78,8 @@ const Map<String, String> stringsEs = {
   "defaultTrend": "Describe los cambios clave en el tiempo. Distingue tendencias sostenidas de fluctuaciones pasajeras. Compara los periodos si se indican. Cita pruebas a favor y en contra, explica las lagunas y señala qué indicadores seguir.",
   "agentName": "Nombre del agente",
   "researchTemplateHint": "Solo se copian los ajustes. Los informes y la memoria se mantienen separados.",
+  "createFromPreset": "Crear desde una plantilla",
+  "copyAgent": "Copiar un agente existente",
   "researchTemplate": "Plantillas de agentes",
   "exploreNotes": "Notas de investigación",
   "exploreEmpty": "Aún no hay notas.",

@@ -80,6 +80,8 @@ const Map<String, String> stringsId = {
   "agentName": "Nama agen",
   "researchTemplateHint":
       "Hanya pengaturan yang disalin. Laporan dan memori tetap terpisah.",
+  "createFromPreset": "Buat dari templat",
+  "copyAgent": "Salin agen yang ada",
   "researchTemplate": "Templat agen",
   "exploreNotes": "Catatan riset",
   "exploreEmpty": "Belum ada catatan.",

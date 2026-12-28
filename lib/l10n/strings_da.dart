@@ -79,6 +79,8 @@ const Map<String, String> stringsDa = {
   "agentName": "Agentnavn",
   "researchTemplateHint":
       "Kun indstillinger kopieres. Rapporter og hukommelse holdes adskilt.",
+  "createFromPreset": "Opret fra skabelon",
+  "copyAgent": "Kopiér eksisterende agent",
   "researchTemplate": "Agentskabeloner",
   "exploreNotes": "Noter",
   "exploreEmpty": "Ingen noter endnu.",

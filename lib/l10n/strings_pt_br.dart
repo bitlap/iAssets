@@ -79,6 +79,8 @@ const Map<String, String> stringsPtBr = {
   "agentName": "Nome do agente",
   "researchTemplateHint":
       "Apenas os ajustes são copiados. Relatórios e memória ficam separados.",
+  "createFromPreset": "Criar a partir de um modelo",
+  "copyAgent": "Copiar agente existente",
   "researchTemplate": "Modelos de agente",
   "exploreNotes": "Notas de pesquisa",
   "exploreEmpty": "Nenhuma nota ainda.",

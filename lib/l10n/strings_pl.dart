@@ -82,6 +82,8 @@ const Map<String, String> stringsPl = {
   "agentName": "Nazwa agenta",
   "researchTemplateHint":
       "Kopiowane są tylko ustawienia. Raporty i pamięć pozostają oddzielne.",
+  "createFromPreset": "Utwórz z szablonu",
+  "copyAgent": "Skopiuj istniejącego agenta",
   "researchTemplate": "Szablony agentów",
   "exploreNotes": "Notatki badawcze",
   "exploreEmpty": "Brak notatek.",

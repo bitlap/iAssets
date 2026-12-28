@@ -16,7 +16,6 @@ class _Editor extends StatefulWidget {
     required this.original,
     required this.initialPlan,
     this.template,
-    this.copies = const [],
     required this.chooseModel,
     required this.ready,
     required this.demo,
@@ -40,7 +39,6 @@ class _Editor extends StatefulWidget {
   final ResearchAgent original;
   final ResearchPlan initialPlan;
   final ResearchAgent? template;
-  final List<ResearchAgent> copies;
   final Future<ModelProfile?> Function(ModelProfile) chooseModel;
   final _Section section;
   final ResearchNote? note;
@@ -59,13 +57,8 @@ class _EditorState extends State<_Editor> {
   @override
   void didUpdateWidget(_Editor oldWidget) {
     super.didUpdateWidget(oldWidget);
-    final previous = template;
-    final next = previous != null && previous.id.startsWith('saved.')
-        ? widget.copies.where((a) => a.id == previous.id).firstOrNull
-        : previous == null
-        ? null
-        : widget.template;
-    template = next;
+    final previous = oldWidget.template;
+    final next = widget.template;
     if (previous != null && next != null) {
       if (name == _availableName(previous.name, oldWidget.names)) {
         name = _availableName(next.name, widget.names);
@@ -93,41 +86,23 @@ class _EditorState extends State<_Editor> {
       : ResearchLimits.reading;
   late bool webResearch = section == _Section.agent && agent.webResearch;
   late ModelProtocol protocol = seed.protocol;
-  ResearchAgent? template;
-  ModelProfile? manualModel;
-
   @override
   void initState() {
     super.initState();
-    if (widget.template case final source?) _applyTemplate(source);
-  }
-
-  void _applyTemplate(ResearchAgent? source) {
-    template = source != null && source.id.startsWith('saved.')
-        ? resolveTemplate(source, widget.library)
-        : source;
-    final next = template?.plan ?? const ResearchPlan();
-    final profile = template?.profile;
-    selectedModel =
-        manualModel ??
-        (profile != null && widget.ready(profile)
-            ? profile
-            : const ModelProfile());
-    webResearch = template?.webResearch ?? false;
-    reading = template?.reading ?? ResearchLimits.reading;
-    prompts = template?.prompts ?? const AgentPrompts();
+    final source = widget.template;
+    if (source == null) return;
+    if (widget.ready(source.profile)) selectedModel = source.profile;
+    webResearch = source.webResearch;
+    reading = source.reading;
+    prompts = source.prompts;
+    final next = source.plan;
     description = next.description;
     hours = next.hours;
-    // Templates cannot grant permission for recurring paid calls.
-    schedules.clear();
-    alerts = initial.alerts;
+    // Keep the new agent's alert defaults and never inherit paid schedules.
     paused = next.paused;
-    discovered.clear();
-    replaceStocks(next.stocks);
-    selectedFeeds
-      ..clear()
-      ..addAll(next.sources);
-    name = _availableName(template?.name ?? '', widget.names);
+    stocks.addAll(next.stocks);
+    selectedFeeds.addAll(next.sources);
+    name = _availableName(source.name, widget.names);
   }
 
   String _availableName(String base, Set<String> names) {
@@ -919,7 +894,6 @@ class _EditorState extends State<_Editor> {
                 if (mounted && next != null) {
                   setState(() {
                     selectedModel = next;
-                    manualModel = next;
                   });
                 }
               },
@@ -957,34 +931,13 @@ class _EditorState extends State<_Editor> {
             ),
           ),
           _formCard([
-            if (widget.copies.isNotEmpty) ...[
-              _sectionHeading(
-                Icons.dashboard_outlined,
-                L10n.t('researchTemplate'),
-              ),
-              _AgentStrip(
-                agents: widget.copies,
-                selectedId: template?.id,
-                templates: true,
-                onPick: (i) => setState(() {
-                  final source = widget.copies[i];
-                  _applyTemplate(source.id == template?.id ? null : source);
-                }),
-              ),
-            ],
-            KeyedSubtree(
-              key: ValueKey(template?.id),
-              child: field(L10n.t('agentName'), name, (s) => name = s),
-            ),
-            KeyedSubtree(
-              key: ValueKey('desc-${template?.id}'),
-              child: field(
-                L10n.t('researchDescription'),
-                description,
-                (v) => description = v,
-                limit: 512,
-                multi: true,
-              ),
+            field(L10n.t('agentName'), name, (s) => name = s),
+            field(
+              L10n.t('researchDescription'),
+              description,
+              (v) => description = v,
+              limit: 512,
+              multi: true,
             ),
           ]),
           _formCard([
@@ -1119,7 +1072,6 @@ class _EditorState extends State<_Editor> {
             ),
           _formCard([
             _PromptFields(
-              key: ValueKey('prompts-${template?.id}'),
               prompts: prompts,
               onChanged: (value) => setState(() => prompts = value),
             ),
@@ -1244,11 +1196,7 @@ class _FeedDraft {
 }
 
 class _PromptFields extends StatefulWidget {
-  const _PromptFields({
-    super.key,
-    required this.prompts,
-    required this.onChanged,
-  });
+  const _PromptFields({required this.prompts, required this.onChanged});
   final AgentPrompts prompts;
   final ValueChanged<AgentPrompts> onChanged;
   @override

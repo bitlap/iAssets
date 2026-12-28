@@ -82,6 +82,8 @@ const Map<String, String> stringsUk = {
   "agentName": "Назва агента",
   "researchTemplateHint":
       "Копіюються лише налаштування. Звіти й пам’ять зберігаються окремо.",
+  "createFromPreset": "Створити за шаблоном",
+  "copyAgent": "Скопіювати агента",
   "researchTemplate": "Шаблони агентів",
   "exploreNotes": "Нотатки",
   "exploreEmpty": "Нотаток ще немає.",

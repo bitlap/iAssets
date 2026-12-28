@@ -566,11 +566,6 @@ class _ExplorePageState extends State<ExplorePage>
               template: template != null
                   ? localizedAgents([template]).single
                   : template,
-              copies:
-                  creating &&
-                      (template == null || template.id.startsWith('saved.'))
-                  ? researchTemplates(localized, L10n.t)
-                  : const [],
               chooseModel: _openModels,
               ready: _ready,
               initialModel: initial,
@@ -666,9 +661,12 @@ class _ExplorePageState extends State<ExplorePage>
           title: L10n.t('profitNoData'),
           footer: Padding(
             padding: _pagePadding,
-            child: AppActionButton(
-              text: L10n.t('exploreNew'),
-              onTap: () => _browse(create: true),
+            child: Builder(
+              builder: (anchor) => AppActionButton(
+                text: L10n.t('exploreNew'),
+                autoLoading: false,
+                onTap: () => _create(anchor, above: true),
+              ),
             ),
           ),
         ),
@@ -704,7 +702,7 @@ class _ExplorePageState extends State<ExplorePage>
             trailing: _sectionAction(
               Icons.search,
               L10n.t('exploreAgents'),
-              () => _browse(create: false),
+              () => _browse(_AgentList.mine),
               key: const ValueKey('find-agent'),
             ),
           ),
@@ -826,30 +824,89 @@ class _ExplorePageState extends State<ExplorePage>
 
   List<Widget> _actions() => [
     _settingsMenu(),
-    IconButton(
-      key: const ValueKey('new-researcher'),
-      tooltip: L10n.t('exploreNew'),
-      onPressed: () => _browse(create: true),
-      icon: Icon(Icons.add, color: AppColors.accent),
+    Builder(
+      builder: (anchor) => IconButton(
+        key: const ValueKey('new-researcher'),
+        tooltip: L10n.t('exploreNew'),
+        onPressed: () => _create(anchor),
+        icon: Icon(Icons.add, color: AppColors.accent),
+      ),
     ),
   ];
 
-  Future<void> _browse({required bool create}) async {
-    final choice = await Navigator.push<_AgentEntry>(
-      context,
-      MaterialPageRoute(
-        builder: (_) => _AgentDirectory(_agents!, create: create),
+  Future<void> _create(BuildContext anchor, {bool above = false}) async {
+    final canCopy = researchTemplates(_agents!, L10n.t).isNotEmpty;
+    PopupMenuItem<VoidCallback> option(
+      String key,
+      String label,
+      IconData icon,
+      VoidCallback action, {
+      bool enabled = true,
+    }) => PopupMenuItem<VoidCallback>(
+      key: ValueKey(key),
+      value: action,
+      enabled: enabled,
+      child: Row(
+        spacing: 12,
+        children: [
+          Icon(
+            icon,
+            size: 20,
+            color: enabled ? AppColors.accent : AppColors.iconMuted,
+          ),
+          Expanded(
+            child: Text(
+              L10n.t(label),
+              style: enabled ? _ExploreText.title : _ExploreText.detail,
+            ),
+          ),
+        ],
       ),
     );
+    final action = await showAppMenu<VoidCallback>(
+      context: anchor,
+      preferAbove: above,
+      alignEnd: !above,
+      constraints: const BoxConstraints(minWidth: 208, maxWidth: 300),
+      items: [
+        option(
+          'agent-entry-blank',
+          'marketCustom',
+          Icons.edit_outlined,
+          () => _edit(_Section.create),
+        ),
+        option(
+          'agent-from-preset',
+          'createFromPreset',
+          Icons.dashboard_outlined,
+          () => _browse(_AgentList.presets),
+        ),
+        option(
+          'agent-copy',
+          'copyAgent',
+          Icons.copy_outlined,
+          () => _browse(_AgentList.copies),
+          enabled: canCopy,
+        ),
+      ],
+    );
+    if (mounted) action?.call();
+  }
+
+  Future<void> _browse(_AgentList mode) async {
+    final choice = await Navigator.push<_AgentEntry>(
+      context,
+      MaterialPageRoute(builder: (_) => _AgentDirectory(_agents!, mode)),
+    );
     if (!mounted || choice == null) return;
-    if (!create) {
+    if (mode == _AgentList.mine) {
       _selectAgent(_agents!.indexWhere((a) => a.id == choice.agent!.id));
       return;
     }
     ResearchAgent? template = choice.agent;
     if (choice.company case final company?) {
       template = company.build(await CompanySources.load(), library);
-    } else if (template != null && !template.id.startsWith('saved.')) {
+    } else if (template != null) {
       template = resolveTemplate(template, library);
     }
     if (mounted) await _edit(_Section.create, template: template);

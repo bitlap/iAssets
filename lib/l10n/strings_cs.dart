@@ -81,6 +81,8 @@ const Map<String, String> stringsCs = {
   "agentName": "Název agenta",
   "researchTemplateHint":
       "Zkopíruje se jen nastavení. Zprávy a paměť zůstanou oddělené.",
+  "createFromPreset": "Vytvořit ze šablony",
+  "copyAgent": "Zkopírovat agenta",
   "researchTemplate": "Šablony agentů",
   "exploreNotes": "Poznámky",
   "exploreEmpty": "Zatím žádné poznámky.",

@@ -78,6 +78,8 @@ const Map<String, String> stringsEn = {
   "agentName": "Agent name",
   "researchTemplateHint":
       "Only settings are copied. Reports and memory stay separate.",
+  "createFromPreset": "Create from a template",
+  "copyAgent": "Copy an existing agent",
   "researchTemplate": "Agent templates",
   "exploreNotes": "Research notes",
   "exploreEmpty": "No notes yet.",

@@ -79,6 +79,8 @@ const Map<String, String> stringsVi = {
   "agentName": "Tên tác nhân",
   "researchTemplateHint":
       "Chỉ sao chép cài đặt. Báo cáo và bộ nhớ được lưu riêng.",
+  "createFromPreset": "Tạo từ mẫu",
+  "copyAgent": "Sao chép tác nhân hiện có",
   "researchTemplate": "Mẫu tác nhân",
   "exploreNotes": "Ghi chú nghiên cứu",
   "exploreEmpty": "Chưa có ghi chú.",

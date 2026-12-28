@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "828d5c2d653c8732b71606076f176128f520ec3ce5743aa7831219a2a390144b",
+    "uiSha256": "c663b87ea7ed389ab874c98ee8e52e2a17756a4bdcafaabf62100fa971583a0a",
     "iosManifestSha256": "dfb672212fafc9f778233fcd1638896501a3003dc23e5df6efbe93c2a1da0f57",
     "androidCaptureSha256": "386a4cbb35ac234894e79a0bdd8c7fd1b6e9fa828ee2a6514f394dc2b6ca9e76",
-    "reason": "复核三语手机和平板展示图，首次创建智能体只影响股票页进入 AI 探索后的内容。股票入口、示例数据和八个展示场景均未改变，保留原图。"
+    "reason": "复核三语手机及平板各八个场景。智能体创建菜单、选择目录和编辑页均在进入 AI 探索之后，展示图未包含这些页面，沿用原图。"
   }
 }

@@ -80,6 +80,8 @@ const Map<String, String> stringsKo = {
   "defaultTrend": "주요 변화를 시간순으로 정리하고 지속적인 추세와 단기 변동을 구분하세요. 기간이 나뉘어 있으면 직전 기간과 비교하세요. 판단을 뒷받침하거나 반박하는 근거와 자료의 한계, 앞으로 살펴볼 지표를 제시하세요.",
   "agentName": "에이전트 이름",
   "researchTemplateHint": "설정만 복사됩니다. 보고서와 메모리는 별도로 관리됩니다.",
+  "createFromPreset": "템플릿으로 만들기",
+  "copyAgent": "기존 에이전트 복사",
   "researchTemplate": "에이전트 템플릿",
   "exploreNotes": "연구 메모",
   "exploreEmpty": "아직 메모가 없습니다.",

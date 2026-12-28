@@ -78,6 +78,8 @@ const Map<String, String> stringsHe = {
   "defaultTrend": "תארו את השינויים העיקריים לאורך זמן. הבחינו בין מגמות מתמשכות לתנודות זמניות. השוו בין התקופות אם צוינו. הציגו ראיות בעד ונגד, פערי מידע ומדדים להמשך מעקב.",
   "agentName": "שם הסוכן",
   "researchTemplateHint": "רק ההגדרות מועתקות. הדוחות והזיכרון נשארים נפרדים.",
+  "createFromPreset": "יצירה מתבנית",
+  "copyAgent": "העתקת סוכן קיים",
   "researchTemplate": "תבניות סוכנים",
   "exploreNotes": "הערות מחקר",
   "exploreEmpty": "אין עדיין הערות.",

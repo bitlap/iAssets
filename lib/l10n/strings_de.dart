@@ -81,6 +81,8 @@ const Map<String, String> stringsDe = {
   "defaultTrend": "Beschreibe die wichtigsten Veränderungen im Zeitverlauf. Trenne anhaltende Trends von kurzfristigen Schwankungen. Vergleiche die angegebenen Zeiträume. Nenne Belege und Gegenbelege, Datenlücken und künftig relevante Kennzahlen.",
   "agentName": "Agentenname",
   "researchTemplateHint": "Nur Einstellungen werden kopiert. Berichte und Gedächtnis bleiben getrennt.",
+  "createFromPreset": "Aus Vorlage erstellen",
+  "copyAgent": "Bestehenden Agenten kopieren",
   "researchTemplate": "Agentenvorlagen",
   "exploreNotes": "Notizen",
   "exploreEmpty": "Noch keine Notizen.",

@@ -80,6 +80,8 @@ const Map<String, String> stringsMs = {
   "agentName": "Nama ejen",
   "researchTemplateHint":
       "Hanya tetapan disalin. Laporan dan memori kekal berasingan.",
+  "createFromPreset": "Cipta daripada templat",
+  "copyAgent": "Salin ejen sedia ada",
   "researchTemplate": "Templat ejen",
   "exploreNotes": "Nota kajian",
   "exploreEmpty": "Belum ada nota.",

@@ -80,6 +80,8 @@ const Map<String, String> stringsRu = {
   "agentName": "Имя агента",
   "researchTemplateHint":
       "Копируются только настройки. Отчёты и память хранятся отдельно.",
+  "createFromPreset": "Создать по шаблону",
+  "copyAgent": "Скопировать агента",
   "researchTemplate": "Шаблоны агентов",
   "exploreNotes": "Заметки",
   "exploreEmpty": "Пока нет заметок.",

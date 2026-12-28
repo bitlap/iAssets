@@ -130,6 +130,12 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('new-researcher')));
       await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('agent-from-preset')));
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('agent-entry-saved.preset.us-macro')),
+        findsNothing,
+      );
       expect(find.text('US Market Macro'), findsWidgets);
       expect(find.text('中文跟踪'), findsNothing);
       await tester.tap(
@@ -289,6 +295,14 @@ void main() {
     await store.save([]);
     await open();
     expect(find.text('美股宏观'), findsNothing);
+    await t.tap(find.text('新建智能体'));
+    await t.pumpAndSettle();
+    expect(find.text('从预置模板创建'), findsOneWidget);
+    expect(find.text('复制已有智能体'), findsOneWidget);
+    await t.tap(find.text('自定义'));
+    await t.pumpAndSettle();
+    expect(find.text('智能体名称'), findsOneWidget);
+    expect(find.text('智能体模板'), findsNothing);
     expect(await store.load(), isEmpty);
   });
 
@@ -319,11 +333,17 @@ void main() {
         expect(key('agent-settings'), findsNothing);
         expect(find.text('美股宏观'), findsNothing);
         await tap(key('new-researcher'));
+        expect(
+          t.widget<PopupMenuItem<VoidCallback>>(key('agent-copy')).enabled,
+          isFalse,
+        );
+        await tap(key('agent-from-preset'));
         await tap(key('agent-group-marketUS'));
         await t.enterText(key('agent-search'), '英伟达');
         await t.pumpAndSettle();
         expect(key('agent-entry-AAPL'), findsNothing);
         await tap(key('agent-entry-NVDA'));
+        expect(find.text(L10n.t('researchTemplate')), findsNothing);
         expect(
           find.descendant(of: key('智能体名称'), matching: find.text('Nvidia')),
           findsOneWidget,
@@ -392,13 +412,45 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('new-researcher')));
     await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('agent-from-preset')));
+    await t.pumpAndSettle();
     for (final lang in L10n.languages.keys) {
       L10n.applyLanguage(lang);
       await t.pumpAndSettle();
-      expect(find.text(L10n.t('exploreNew')), findsWidgets, reason: lang);
+      expect(find.text(L10n.t('researchTemplate')), findsWidgets, reason: lang);
       expect(t.takeException(), isNull, reason: lang);
     }
     expect(await store.load(), hasLength(5));
+  });
+
+  testWidgets('creation menu fits narrow screens in every language', (t) async {
+    await t.binding.setSurfaceSize(const Size(320, 568));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    final store = await seeded();
+    await t.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.data(Brightness.dark),
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: const TextScaler.linear(1.4)),
+          child: child!,
+        ),
+        home: ExplorePage(store: store),
+      ),
+    );
+    await t.pumpAndSettle();
+    for (final lang in L10n.languages.keys) {
+      L10n.applyLanguage(lang);
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('new-researcher')));
+      await t.pumpAndSettle();
+      for (final key in ['marketCustom', 'createFromPreset', 'copyAgent']) {
+        expect(find.text(L10n.t(key)), findsOneWidget, reason: lang);
+      }
+      expect(t.takeException(), isNull, reason: lang);
+      await t.tapAt(const Offset(1, 550));
+      await t.pumpAndSettle();
+    }
   });
 
   test('researcher has no portfolio scope', () {
@@ -1068,6 +1120,7 @@ void main() {
       expect((await store.load()).first.plan.alerts, isFalse);
       await tap(find.byKey(const ValueKey('new-researcher')));
       await tap(find.byKey(const ValueKey('agent-entry-blank')));
+      expect(find.text(L10n.t('researchTemplate')), findsNothing);
       await t.enterText(find.byKey(ValueKey(L10n.t('agentName'))), '未绑定模型');
       await t.pumpAndSettle();
       await tap(find.text(L10n.t('btnSave')));
@@ -1144,6 +1197,12 @@ void main() {
       expect(find.byKey(const ValueKey('researcher-custom')), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('new-researcher')));
       await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('agent-copy')));
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('agent-entry-preset.us-macro')),
+        findsNothing,
+      );
       expect(find.text(L10n.t('researchTemplateHint')), findsOneWidget);
       await tester.enterText(
         find.byKey(const ValueKey('agent-search')),
@@ -1156,6 +1215,7 @@ void main() {
       await tester.tap(chip);
       await tester.pumpAndSettle();
       expect(find.text('芯片跟踪 2'), findsOneWidget);
+      expect(find.text(L10n.t('researchTemplate')), findsNothing);
       final save = find.text('保存');
       await tester.scrollUntilVisible(
         save,
@@ -1285,16 +1345,11 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
     await tap(find.byKey(const ValueKey('new-researcher')));
-    await tap(find.byKey(const ValueKey('agent-entry-blank')));
+    await tap(find.byKey(const ValueKey('agent-copy')));
+    await tap(find.byKey(const ValueKey('agent-entry-saved.preset.company')));
+    expect(find.text(L10n.t('researchTemplate')), findsNothing);
     await tap(find.text('使用模型'));
     await tap(find.text('gpt-test'));
-    final source = find.byKey(
-      const ValueKey('agent-template-saved.preset.company'),
-    );
-    await tap(source);
-    await tap(source);
-    expect(find.text('公司分析 2'), findsNothing);
-    await tap(source);
     expect(find.text('公司分析 2'), findsOneWidget);
     await tester.enterText(find.byKey(const ValueKey('智能体名称')), 'second');
     await tester.pump();

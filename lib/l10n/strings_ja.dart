@@ -78,6 +78,8 @@ const Map<String, String> stringsJa = {
   "defaultTrend": "主な変化を時系列で整理し、継続的な傾向と短期的な変動を区別してください。期間の区分があれば前期と今期を比較し、判断を裏付ける根拠と反証、不足している情報、今後注目すべき指標を示してください。",
   "agentName": "エージェント名",
   "researchTemplateHint": "設定のみを引き継ぎます。レポートと記憶は共有されません。",
+  "createFromPreset": "テンプレートから作成",
+  "copyAgent": "既存のエージェントを複製",
   "researchTemplate": "エージェントテンプレート",
   "exploreNotes": "調査メモ",
   "exploreEmpty": "まだメモはありません。",

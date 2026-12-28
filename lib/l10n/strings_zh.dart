@@ -75,7 +75,9 @@ const Map<String, String> stringsZh = {
   "defaultTrend":
       "按时间梳理关键变化，区分持续趋势与短期波动。分期时对比本期与上期，指出支持和反驳判断的证据。证据不足时说明局限，并列出下一步值得跟踪的指标。",
   "agentName": "智能体名称",
-  "researchTemplateHint": "只沿用模板设置，报告和长期记忆保持独立。",
+  "researchTemplateHint": "只复制设置，不复制报告、笔记和长期记忆。",
+  "createFromPreset": "从预置模板创建",
+  "copyAgent": "复制已有智能体",
   "researchTemplate": "智能体模板",
   "exploreNotes": "研究笔记",
   "exploreEmpty": "暂无研究笔记",

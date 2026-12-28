@@ -83,6 +83,8 @@ const Map<String, String> stringsTr = {
   "agentName": "Ajan adı",
   "researchTemplateHint":
       "Yalnızca ayarlar kopyalanır. Raporlar ve bellek ayrı tutulur.",
+  "createFromPreset": "Şablondan oluştur",
+  "copyAgent": "Mevcut ajanı kopyala",
   "researchTemplate": "Ajan şablonları",
   "exploreNotes": "Araştırma notları",
   "exploreEmpty": "Henüz not yok.",

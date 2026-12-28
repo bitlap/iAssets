@@ -81,6 +81,8 @@ const Map<String, String> stringsFi = {
   "agentName": "Agentin nimi",
   "researchTemplateHint":
       "Vain asetukset kopioidaan. Raportit ja muisti pysyvät erillään.",
+  "createFromPreset": "Luo mallista",
+  "copyAgent": "Kopioi nykyinen agentti",
   "researchTemplate": "Agenttimallit",
   "exploreNotes": "Muistiinpanot",
   "exploreEmpty": "Ei vielä muistiinpanoja.",

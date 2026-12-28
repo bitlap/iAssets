@@ -80,6 +80,8 @@ const Map<String, String> stringsNl = {
   "defaultTrend": "Beschrijf de belangrijkste veranderingen in de tijd. Onderscheid aanhoudende trends van tijdelijke schommelingen. Vergelijk de opgegeven perioden. Benoem bewijs voor en tegen, ontbrekende gegevens en indicatoren om te volgen.",
   "agentName": "Agentnaam",
   "researchTemplateHint": "Alleen instellingen worden gekopieerd. Rapporten en geheugen blijven gescheiden.",
+  "createFromPreset": "Maken met sjabloon",
+  "copyAgent": "Bestaande agent kopiëren",
   "researchTemplate": "Agentsjablonen",
   "exploreNotes": "Onderzoeksnotities",
   "exploreEmpty": "Nog geen notities.",

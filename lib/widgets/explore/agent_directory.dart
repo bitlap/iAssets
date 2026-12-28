@@ -1,5 +1,14 @@
 part of 'explore_page.dart';
 
+enum _AgentList {
+  mine('exploreAgents'),
+  presets('researchTemplate'),
+  copies('copyAgent');
+
+  const _AgentList(this.title);
+  final String title;
+}
+
 class _AgentEntry {
   const _AgentEntry({
     this.agent,
@@ -12,18 +21,27 @@ class _AgentEntry {
   final String group;
   final String? alias;
 
-  String get title =>
-      agent?.name ?? company?.stock.name ?? L10n.t('marketCustom');
+  String get title => agent?.name ?? company!.stock.name;
   String get detail {
     if (company case final c?) return '${c.stock.code} · ${c.focus}';
     if (agent case final a?) {
+      final description = a.plan.description;
+      final stocks = a.plan.stocks;
+      if (stocks.length == 1 &&
+          a.prompts.focus.isNotEmpty &&
+          description.startsWith('${a.prompts.focus}\n')) {
+        final stock = stocks.single;
+        final prefix = '${stock.name} (${stock.code}) · ';
+        if (a.prompts.focus.startsWith(prefix)) {
+          return '${stock.code} · ${a.prompts.focus.substring(prefix.length)}';
+        }
+      }
       return [
-        if (a.id.startsWith('saved.')) L10n.t('marketCustom'),
-        ...a.plan.stocks.map((s) => s.code),
-        if (a.plan.description.isNotEmpty) a.plan.description,
+        ...stocks.map((s) => s.code),
+        if (description.isNotEmpty) description,
       ].join(' · ');
     }
-    return L10n.t('exploreNew');
+    return '';
   }
 
   bool matches(String query) =>
@@ -33,15 +51,17 @@ class _AgentEntry {
         detail,
         L10n.t(group),
         company?.alias ?? alias ?? '',
+        if (agent case final a?) a.plan.description,
         if (agent case final a?)
           for (final s in a.plan.stocks) '${s.name} ${s.alias}',
       ].any((text) => text.toLowerCase().contains(query));
 }
 
 class _AgentDirectory extends StatefulWidget {
-  const _AgentDirectory(this.agents, {required this.create});
+  const _AgentDirectory(this.agents, this.mode);
   final List<ResearchAgent> agents;
-  final bool create;
+  final _AgentList mode;
+  bool get presets => mode == _AgentList.presets;
   @override
   State<_AgentDirectory> createState() => _AgentDirectoryState();
 }
@@ -52,7 +72,7 @@ class _AgentDirectoryState extends State<_AgentDirectory> {
   List<ResearchAgent> starters = const [];
   Future<List<CompanyAgent>> loadDirectory() async {
     final companies = await CompanyAgent.load();
-    if (widget.create) starters = await starterAgents();
+    if (widget.presets) starters = await starterAgents();
     return companies;
   }
 
@@ -82,15 +102,15 @@ class _AgentDirectoryState extends State<_AgentDirectory> {
       return _AgentEntry(agent: a, group: group, alias: company?.alias);
     }
 
-    if (!widget.create) {
-      return localizedAgents(widget.agents).map(personal).toList();
+    if (!widget.presets) {
+      final agents = widget.mode == _AgentList.copies
+          ? researchTemplates(widget.agents, L10n.t)
+          : localizedAgents(widget.agents);
+      return agents.map(personal).toList();
     }
     return [
-      const _AgentEntry(group: 'marketCustom'),
       for (final a in localizedAgents(starters))
         _AgentEntry(agent: a, group: AgentPreset.byId(a.id)!.category),
-      for (final a in researchTemplates(widget.agents, L10n.t))
-        _AgentEntry(agent: a, group: 'marketCustom'),
       for (final c in companies) _AgentEntry(company: c, group: c.sector.label),
     ];
   }
@@ -98,7 +118,7 @@ class _AgentDirectoryState extends State<_AgentDirectory> {
   @override
   Widget build(BuildContext context) => _frame(
     context,
-    L10n.t(widget.create ? 'exploreNew' : 'exploreAgents'),
+    L10n.t(widget.mode.title),
     FutureBuilder<List<CompanyAgent>>(
       future: companies,
       builder: (context, snapshot) {
@@ -114,7 +134,7 @@ class _AgentDirectoryState extends State<_AgentDirectory> {
         final all = entries(snapshot.requireData);
         final options = {
           'marketAll',
-          if (widget.create) 'marketUS',
+          if (widget.presets) 'marketUS',
           ...all.map((e) => e.group),
         }.toList();
         final results = all
@@ -137,17 +157,18 @@ class _AgentDirectoryState extends State<_AgentDirectory> {
                 fieldKey: const ValueKey('agent-search'),
               ),
               _gap,
-              _ExploreFilterTabs<String>(
-                prefix: 'agent-group',
-                options: options,
-                value: group,
-                label: (key) => key == 'marketUS'
-                    ? '${L10n.t(key)} · ${_count(snapshot.requireData.length)}'
-                    : L10n.t(key),
-                onChanged: (key) => setState(() => group = key),
-              ),
+              if (options.length > 1)
+                _ExploreFilterTabs<String>(
+                  prefix: 'agent-group',
+                  options: options,
+                  value: group,
+                  label: (key) => key == 'marketUS'
+                      ? '${L10n.t(key)} · ${_count(snapshot.requireData.length)}'
+                      : L10n.t(key),
+                  onChanged: (key) => setState(() => group = key),
+                ),
               _gap,
-              if (widget.create &&
+              if (widget.mode == _AgentList.copies &&
                   MediaQuery.viewInsetsOf(context).bottom == 0 &&
                   MediaQuery.sizeOf(context).height > 500) ...[
                 _explanation('researchTemplateHint'),
@@ -166,7 +187,7 @@ class _AgentDirectoryState extends State<_AgentDirectory> {
                           final e = results[i];
                           return appOptionTile(
                             key: ValueKey(
-                              'agent-entry-${e.company?.stock.code ?? e.agent?.id ?? "blank"}',
+                              'agent-entry-${e.company?.stock.code ?? e.agent!.id}',
                             ),
                             title: Text(e.title, style: _ExploreText.title),
                             subtitle: e.detail.isEmpty
@@ -196,11 +217,9 @@ class _AgentStrip extends StatefulWidget {
     required this.agents,
     required this.selectedId,
     required this.onPick,
-    this.templates = false,
   });
   final List<ResearchAgent> agents;
-  final String? selectedId;
-  final bool templates;
+  final String selectedId;
   final ValueChanged<int> onPick;
   @override
   State<_AgentStrip> createState() => _AgentStripState();
@@ -233,9 +252,7 @@ class _AgentStripState extends State<_AgentStrip> {
             key: a.id == widget.selectedId ? selected : null,
             child: appChoiceChip(
               embedded: true,
-              key: ValueKey(
-                '${widget.templates ? "agent-template" : "agent-choice"}-${a.id}',
-              ),
+              key: ValueKey('agent-choice-${a.id}'),
               label: Text(a.name, maxLines: 1, overflow: TextOverflow.ellipsis),
               selected: a.id == widget.selectedId,
               onSelected: (_) => widget.onPick(i),
