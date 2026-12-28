@@ -1,5 +1,5 @@
-• Opdater fra build 143 uden at slette appen, og tjek agenternes modeller. Analyser fra build 133 og tidligere overføres ikke.
-• Opret en agent fra en virksomhedsskabelon, og tjek SEC-indberetninger. Agenter skal genbruge nyheder fra samme kilde. Andre websteder skal kunne opdateres, når GDELT begrænser forespørgsler.
+• Opdater fra build 144 uden at slette appen, og tjek agenternes modeller. Analyser fra build 133 og tidligere overføres ikke.
+• Forstør systemteksten. Tjek, at knapperne til at tilføje og gennemse nyhedskilder har samme skriftstørrelse. Tilføj en kilde efter kategori.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

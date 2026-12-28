@@ -1,5 +1,5 @@
-• Aggiorna dalla build 143 senza eliminare l’app e verifica il modello di ciascun agente. Le ricerche della build 133 o precedenti non vengono importate.
-• Crea un agente da un modello aziendale e verifica i documenti depositati presso la SEC. Gli agenti devono condividere le notizie della stessa fonte. Gli altri siti devono aggiornarsi anche se GDELT limita le richieste.
+• Aggiorna dalla build 144 senza eliminare l’app e verifica il modello di ciascun agente. Le ricerche della build 133 o precedenti non vengono importate.
+• Ingrandisci il testo di sistema. Verifica che i pulsanti per aggiungere e sfogliare le fonti di notizie usino caratteri della stessa dimensione e aggiungi una fonte per categoria.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

@@ -1,5 +1,5 @@
-• Werk bij vanaf build 143 zonder de app te verwijderen en controleer het model van elke agent. Onderzoek uit build 133 of ouder wordt niet overgenomen.
-• Maak een agent met een bedrijfssjabloon en controleer de SEC-meldingen. Agenten moeten nieuws uit dezelfde bron delen. Andere sites moeten ook bij een verzoeklimiet van GDELT kunnen vernieuwen.
+• Werk bij vanaf build 144 zonder de app te verwijderen en controleer het model van elke agent. Onderzoek uit build 133 of ouder wordt niet overgenomen.
+• Vergroot de systeemtekst. Controleer of de knoppen voor het toevoegen en bekijken van nieuwsbronnen dezelfde lettergrootte hebben en voeg een bron toe per categorie.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

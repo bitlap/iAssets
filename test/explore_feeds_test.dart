@@ -608,7 +608,14 @@ void main() {
     expect(find.text('资讯源'), findsNothing);
     await tap(find.byKey(const ValueKey('explore-settings')));
     await tap(find.text('资讯源'));
-    await tap(find.byKey(const ValueKey('feed-manual')));
+    final manual = find.byKey(const ValueKey('feed-manual'));
+    final catalog = find.byKey(const ValueKey('feed-catalog'));
+    for (final button in [manual, catalog]) {
+      expect(tester.widget(button), isA<TextButton>());
+      expect(tester.getSize(button).height, greaterThanOrEqualTo(44));
+    }
+    expect(tester.getSize(manual).height, tester.getSize(catalog).height);
+    await tap(manual);
     await tap(find.widgetWithText(PopupMenuItem<ResearchBranch>, '工业与建设'));
     await tester.enterText(
       find.byKey(const ValueKey('feed-industry')).last,

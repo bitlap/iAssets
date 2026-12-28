@@ -391,9 +391,9 @@
     }
   ],
   "review": {
-    "uiSha256": "1e5c34f6fd46d12475d2b4b329b578de52db36a721b4710828279342e3bc3dca",
+    "uiSha256": "56b6576b2cfe309389aa6c84d77492c4f9b8dd7538332fffc80cd26aa72d9600",
     "iosManifestSha256": "772af86898a5514e6886f3e0b4fe5e8fe216673c9d044e8dbec14e70b512cede",
     "androidCaptureSha256": "8be4e80e19f1cfb2b1320bb221499701d7ff84cfbfac7d5b394f47fa324c55a9",
-    "reason": "复核三语手机和平板六个场景。投研预置订阅、限流及共享缓存仅影响进入投研后的内容，股票入口和其他展示场景不变。"
+    "reason": "复核三语手机和平板六个场景。仅调整 AI 投研的资讯源添加按钮和分类菜单，展示图不涉及该页。"
   }
 }

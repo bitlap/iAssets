@@ -1,5 +1,5 @@
-• Atualize a partir da compilação 143 sem apagar o app e confira o modelo de cada agente. Pesquisas da 133 ou anteriores não serão importadas.
-• Crie um agente com um modelo de empresa e confira os documentos enviados à SEC. Os agentes devem compartilhar notícias da mesma fonte. Outros sites devem ser atualizados mesmo quando o GDELT limitar as solicitações.
+• Atualize a partir da compilação 144 sem apagar o app e confira o modelo de cada agente. Pesquisas da 133 ou anteriores não serão importadas.
+• Aumente o texto do sistema. Confira se os botões para adicionar e explorar fontes de notícias usam o mesmo tamanho de fonte e adicione uma fonte por categoria.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

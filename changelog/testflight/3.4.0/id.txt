@@ -1,5 +1,5 @@
-• Perbarui dari build 143 tanpa menghapus aplikasi dan periksa model setiap agen. Riset dari build 133 atau lebih lama tidak diimpor.
-• Buat agen dari templat perusahaan dan periksa laporan ke SEC. Agen harus berbagi berita dari sumber yang sama. Situs lain harus tetap bisa diperbarui saat GDELT membatasi permintaan.
+• Perbarui dari build 144 tanpa menghapus aplikasi dan periksa model setiap agen. Riset dari build 133 atau lebih lama tidak diimpor.
+• Perbesar teks sistem. Pastikan ukuran huruf pada tombol untuk menambah dan menelusuri sumber berita sama, lalu tambahkan sumber berdasarkan kategori.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

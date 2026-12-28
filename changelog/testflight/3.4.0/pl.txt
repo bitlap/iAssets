@@ -1,5 +1,5 @@
-• Zaktualizuj aplikację z kompilacji 143 bez jej usuwania i sprawdź modele agentów. Analizy z kompilacji 133 i starszych nie zostaną przeniesione.
-• Utwórz agenta z szablonu firmy i sprawdź zgłoszenia do SEC. Agenci powinni współdzielić wiadomości z tego samego źródła. Inne witryny powinny się odświeżać, gdy GDELT ogranicza żądania.
+• Zaktualizuj aplikację z kompilacji 144 bez jej usuwania i sprawdź modele agentów. Analizy z kompilacji 133 i starszych nie zostaną przeniesione.
+• Powiększ tekst systemowy. Sprawdź, czy przyciski dodawania i przeglądania źródeł wiadomości mają ten sam rozmiar czcionki. Wybierz kategorię i dodaj źródło.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

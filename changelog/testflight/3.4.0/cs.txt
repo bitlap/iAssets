@@ -1,5 +1,5 @@
-• Aktualizujte ze sestavení 143 bez smazání aplikace a ověřte modely agentů. Výzkum ze sestavení 133 a starších se nepřenese.
-• Vytvořte agenta ze šablony firmy a zkontrolujte podání SEC. Agenti mají sdílet zprávy ze stejného zdroje. Omezení požadavků na GDELT nemá bránit aktualizaci ostatních webů.
+• Aktualizujte ze sestavení 144 bez smazání aplikace a ověřte modely agentů. Výzkum ze sestavení 133 a starších se nepřenese.
+• Zvětšete systémové písmo. Zkontrolujte stejnou velikost písma na tlačítkách pro přidání a procházení zdrojů zpráv a přidejte zdroj podle kategorie.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

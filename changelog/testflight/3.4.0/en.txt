@@ -1,5 +1,5 @@
-• Update from build 143 without deleting the app and check each agent’s linked model. Research from build 133 or earlier won’t transfer.
-• Create an agent from a company template and check SEC filings. Agents should reuse news from the same source. Other sites should refresh even when GDELT limits requests.
+• Update from build 144 without deleting the app and check each agent’s linked model. Research from build 133 or earlier won’t transfer.
+• Increase the system text size. In AI Research, check that the buttons for adding and browsing news sources use the same font size, then add a source by category.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

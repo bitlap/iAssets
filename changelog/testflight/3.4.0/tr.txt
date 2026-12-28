@@ -1,5 +1,5 @@
-• Uygulamayı silmeden 143 numaralı derlemeden güncelleyin ve her ajanın modelini kontrol edin. 133 ve önceki derlemelerdeki araştırmalar aktarılmaz.
-• Şirket şablonundan bir aracı oluşturup SEC bildirimlerini kontrol edin. Aracılar aynı kaynağın haberlerini paylaşmalı. GDELT istekleri sınırladığında diğer siteler yenilenebilmeli.
+• Uygulamayı silmeden 144 numaralı derlemeden güncelleyin ve her ajanın modelini kontrol edin. 133 ve önceki derlemelerdeki araştırmalar aktarılmaz.
+• Sistem yazı boyutunu büyütün. Haber kaynağı ekleme ve kaynaklara göz atma düğmelerinin yazı boyutlarının aynı olduğunu kontrol edin. Kategori seçip kaynak ekleyin.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler hesap verilerini içeren biçim 4 yedeklerini içe aktaramaz. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

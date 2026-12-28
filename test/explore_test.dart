@@ -974,6 +974,11 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.data(Brightness.light),
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: const TextScaler.linear(1.4)),
+          child: child!,
+        ),
         home: ExplorePage(store: await seeded()),
       ),
     );

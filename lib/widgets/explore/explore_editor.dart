@@ -608,6 +608,42 @@ class _EditorState extends State<_Editor> {
     });
   }
 
+  Future<void> _addNewsSource(BuildContext anchor) async {
+    FocusScope.of(anchor).unfocus();
+    final category = await showAppMenu<ResearchBranch>(
+      context: anchor,
+      alignEnd: true,
+      constraints: const BoxConstraints(
+        minWidth: 164,
+        maxWidth: 280,
+        maxHeight: 360,
+      ),
+      items: [
+        for (final category in ResearchBranch.values)
+          PopupMenuItem(
+            value: category,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            child: Text(L10n.t(category.label), style: TextStyles.body13),
+          ),
+      ],
+    );
+    if (!mounted || category == null) return;
+    setState(() {
+      _expandedGroups.add(category);
+      final items = feeds[category]!;
+      if (items.every((f) => f.address.trim().isNotEmpty)) {
+        items.insert(0, _FeedDraft('', ''));
+      }
+      final draft = items.firstWhere((f) => f.address.trim().isEmpty);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final target = draft.anchor.currentContext;
+        if (target != null) {
+          Scrollable.ensureVisible(target, alignment: 0.3);
+        }
+      });
+    });
+  }
+
   Widget _catalogEntry() => TextButton.icon(
     key: const ValueKey('feed-catalog'),
     icon: const Icon(Icons.search_rounded, size: 19),
@@ -701,67 +737,18 @@ class _EditorState extends State<_Editor> {
             children: [
               Text(L10n.t('sourceInLibrary'), style: _ExploreText.title),
               _catalogEntry(),
-              AppPopupMenuButton<ResearchBranch>(
-                key: const ValueKey('feed-manual'),
-                tooltip: L10n.t('addNewsSource'),
-                constraints: const BoxConstraints(
-                  minWidth: 164,
-                  maxWidth: 280,
-                  maxHeight: 360,
-                ),
-                onOpened: () => FocusScope.of(context).unfocus(),
-                onSelected: (category) => setState(() {
-                  _expandedGroups.add(category);
-                  final items = feeds[category]!;
-                  if (items.every((f) => f.address.trim().isNotEmpty)) {
-                    items.insert(0, _FeedDraft('', ''));
-                  }
-                  final draft = items.firstWhere(
-                    (f) => f.address.trim().isEmpty,
-                  );
-                  WidgetsBinding.instance.addPostFrameCallback((_) {
-                    final target = draft.anchor.currentContext;
-                    if (target != null) {
-                      Scrollable.ensureVisible(target, alignment: 0.3);
-                    }
-                  });
-                }),
-                itemBuilder: (_) => [
-                  for (final category in ResearchBranch.values)
-                    PopupMenuItem(
-                      value: category,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 10,
-                      ),
-                      child: Text(
-                        L10n.t(category.label),
-                        style: TextStyles.body13,
-                      ),
-                    ),
-                ],
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(minHeight: 44),
-                  child: Row(
+              Builder(
+                builder: (anchor) => TextButton.icon(
+                  key: const ValueKey('feed-manual'),
+                  icon: const Icon(Icons.add, size: 19),
+                  label: Row(
                     mainAxisSize: MainAxisSize.min,
-                    spacing: AppLayout.listItemGap,
                     children: [
-                      Icon(Icons.add, size: 18, color: AppColors.accent),
-                      Flexible(
-                        child: Text(
-                          L10n.t('addNewsSource'),
-                          style: TextStyles.body13Bold.copyWith(
-                            color: AppColors.accent,
-                          ),
-                        ),
-                      ),
-                      Icon(
-                        Icons.arrow_drop_down,
-                        size: 18,
-                        color: AppColors.accent,
-                      ),
+                      Flexible(child: Text(L10n.t('addNewsSource'))),
+                      const Icon(Icons.arrow_drop_down, size: 18),
                     ],
                   ),
+                  onPressed: () => _addNewsSource(anchor),
                 ),
               ),
             ],
