@@ -684,7 +684,7 @@ const Map<String, String> stringsNb = {
   "recordsEmptyDivHint":
       "Åpne et aksjekort og velg {action} for å legge til utbytte",
   "profitResetToday": "Nullstill dagens graf",
-  "profitResetTodayHint": "Slett dagens grafpunkter og behold fullstendige verdier for sammenligning i morgen. Endringen synkroniseres.",
+  "profitResetTodayHint": "Skjul dagens punkter uten å endre resultatet. Endringen synkroniseres mellom enheter.",
   "profitSelectPointHint":
       "Trykk eller dra på diagrammet for å velge et punkt du vil slette",
   "profitRemovePoint": "Slett valgt punkt",
@@ -1247,6 +1247,7 @@ const Map<String, String> stringsNb = {
   "backfillUnavailable":
       "Synkronisering pågår eller beholdningen er endret. Prøv igjen senere.",
   "todayProfitRateHelp": "Endringen i gevinst eller tap beregnes i USD og regnes om til visningsvalutaen med den siste tilgjengelige valutakursen.",
+  "stockSessionHelp": "Hvert marked bruker forrige sluttkurs. Resultatet vises til neste åpning. Med egendefinerte aksjer brukes gårsdagens siste fullstendige verdsettelse.",
   "dailyComparisonTimeHelp": "Døgnet følger enhetens lokale dato og skifter ved midnatt. Siste fullstendige måling i går brukes som referanse. Endringen vises når en fullstendig måling fra i går er tilgjengelig.",
   "dashboardDailyHelp": "Grafen lagrer den siste fullstendige verdsettingen av eiendelene hver dag.\n\nDagens endring inkluderer innskudd, uttak og valutaeffekten. Den er forskjellen mellom gårsdagens saldoer omregnet med dagens og gårsdagens valutakurser.",
   "dashboardDaily": "Dagens endring",

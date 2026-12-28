@@ -1,5 +1,5 @@
-• Päivitä koontiversiosta 149 poistamatta sovellusta ja tarkista agenttien mallit. Version 133 tai aiempien versioiden tutkimukset eivät siirry.
-• Päivitä osakkeet vetämällä alas. Tarkista kokonaisvarojen sijainti ja yhdysvaltalaisten osakkeiden päivän voitto tai tappio. Sama syöte eri luokissa lasketaan vain kerran.
+• Päivitä koontiversiosta 150 poistamatta sovellusta ja tarkista agenttien mallit. Version 133 tai aiempien versioiden tutkimukset eivät siirry.
+• Tarkista Yhdysvaltain osakkeet keskiyöllä ja viikonloppuna sekä kaupat, kulut, suljetut positiot ja kaavio.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

@@ -1,5 +1,5 @@
-• Aggiorna dalla build 149 senza eliminare l’app e verifica il modello di ciascun agente. Le ricerche della build 133 o precedenti non vengono importate.
-• Scorri verso il basso per aggiornare le azioni. Controlla la posizione del totale delle attività e i profitti o le perdite odierni delle azioni USA. Lo stesso feed in più categorie va contato una sola volta.
+• Aggiorna dalla build 150 senza eliminare l’app e verifica il modello di ciascun agente. Le ricerche della build 133 o precedenti non vengono importate.
+• Verifica le azioni USA a mezzanotte e nel fine settimana, le operazioni, le commissioni, le posizioni chiuse e il grafico.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

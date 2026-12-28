@@ -687,7 +687,7 @@ const Map<String, String> stringsSv = {
   "recordsEmptyDivHint":
       "Öppna ett aktiekort och välj {action} för att lägga till utdelning",
   "profitResetToday": "Återställ dagens diagram",
-  "profitResetTodayHint": "Rensa dagens grafpunkter och behåll fullständiga värderingar för morgondagens jämförelse. Ändringen synkroniseras.",
+  "profitResetTodayHint": "Dölj dagens punkter utan att ändra resultatet. Ändringen synkroniseras mellan enheter.",
   "profitSelectPointHint":
       "Tryck eller dra på diagrammet för att välja en punkt att ta bort",
   "profitRemovePoint": "Ta bort markerad punkt",
@@ -1244,6 +1244,7 @@ const Map<String, String> stringsSv = {
   "backfillUnavailable":
       "Synkronisering pågår eller innehavet har ändrats. Försök senare.",
   "todayProfitRateHelp": "Förändringen i vinst eller förlust beräknas i USD och räknas om till visningsvalutan med den senaste tillgängliga växelkursen.",
+  "stockSessionHelp": "Varje marknad använder föregående stängningskurs. Resultatet visas till nästa öppning. Med egna aktier används gårdagens sista fullständiga värdering.",
   "dailyComparisonTimeHelp": "Dygnet följer enhetens lokala datum och skiftar vid midnatt. Gårdagens sista fullständiga mätning används som referens. Förändringen visas när det finns en fullständig mätning från i går.",
   "dashboardDailyHelp": "Diagrammet sparar dagens sista fullständiga värdering av tillgångarna varje dag.\n\nDagens förändring inkluderar insättningar, uttag och valutaeffekten. Den är skillnaden mellan gårdagens saldon omräknade med dagens och gårdagens växelkurser.",
   "dashboardDaily": "Dagens förändring",

@@ -666,7 +666,7 @@ const Map<String, String> stringsJa = {
   "recordsEmptyDiv": "まだ配当はありません",
   "recordsEmptyDivHint": "銘柄カードを開き「{action}」から配当を追加",
   "profitResetToday": "本日のグラフをリセット",
-  "profitResetTodayHint": "本日のチャートの点を消去し、翌日の比較に使う完全な評価額は保持します。同期済みの端末にも反映されます。",
+  "profitResetTodayHint": "損益額を変えずに今日のグラフの点を非表示にします。他の端末にも反映されます。",
   "profitSelectPointHint": "グラフをタップまたはドラッグして削除する点を選択",
   "profitRemovePoint": "選択した点を削除",
   "profitRemovePointHint": "この時刻の点だけを削除します。本日の基準値とほかの点は残ります。同期中の端末にも反映されます。",
@@ -1208,6 +1208,8 @@ const Map<String, String> stringsJa = {
   "backfillResult": "補完 {added} 日 · 除外 {skipped} 日 · 失敗 {failed} 日",
   "backfillUnavailable": "同期が未完了か、保有状況が変わりました。後でもう一度お試しください。",
   "todayProfitRateHelp": "損益の変化額を米ドルで計算し、利用可能な最新の為替レートで表示通貨に換算します。",
+  "stockSessionHelp":
+      "市場ごとの前日終値を基準に、次の取引開始まで直近の損益を表示します。カスタム銘柄を含む場合は、昨日最後に取得した完全な評価額と比較します。",
   "dailyComparisonTimeHelp":
       "端末の現地日付に従い、午前0時に日付が切り替わります。基準は昨日の最後の完全な計測値です。昨日の完全な計測値が揃うまで、変動は表示されません。",
   "dashboardDailyHelp": "総資産のグラフには、各日の最後の完全な評価額を記録します。\n\n今日の増減には入出金と為替差額が含まれます。為替差額は、昨日の残高を今日と昨日のレートで換算した差です。",

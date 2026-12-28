@@ -682,7 +682,7 @@ const Map<String, String> stringsCs = {
   "recordsEmptyDivHint":
       "Otevřete kartu akcie a výběrem {action} přidejte dividendu",
   "profitResetToday": "Vynulovat dnešní graf",
-  "profitResetTodayHint": "Vymažte dnešní body grafu a zachovejte úplná ocenění pro zítřejší srovnání. Změna se synchronizuje.",
+  "profitResetTodayHint": "Skrýt dnešní body grafu beze změny výsledku. Změna se synchronizuje mezi zařízeními.",
   "profitSelectPointHint":
       "Klepnutím nebo tažením v grafu vyberte bod, který chcete smazat",
   "profitRemovePoint": "Smazat vybraný bod",
@@ -1241,6 +1241,7 @@ const Map<String, String> stringsCs = {
   "backfillUnavailable":
       "Synchronizace není dokončena nebo se pozice změnily. Zkuste to později.",
   "todayProfitRateHelp": "Změnu zisku nebo ztráty vypočítáme v USD a poté převedeme do měny zobrazení podle posledního dostupného kurzu.",
+  "stockSessionHelp": "Základem je předchozí závěrečná cena na každém trhu. Výsledek zůstává do dalšího otevření. U portfolií s vlastními akciemi platí poslední úplné včerejší ocenění.",
   "dailyComparisonTimeHelp": "Den se řídí místním datem zařízení a mění se o půlnoci. Základem je poslední úplná včerejší hodnota. Změna se zobrazí, jakmile je k dispozici úplná včerejší hodnota.",
   "dashboardDailyHelp": "Graf uchovává poslední úplné ocenění aktiv za každý den.\n\nDnešní změna zahrnuje vklady, výběry a kurzový rozdíl. Ten získáme porovnáním včerejších zůstatků přepočtených dnešními a včerejšími kurzy.",
   "dashboardDaily": "Denní změna",

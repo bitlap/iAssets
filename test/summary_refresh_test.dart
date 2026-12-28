@@ -1078,10 +1078,7 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(findTooltip(StockConfig.assetTodayProfitHelp));
         await tester.pumpAndSettle();
-        expect(
-          find.textContaining(L10n.t('dailyComparisonTimeHelp')),
-          findsOneWidget,
-        );
+        expect(find.textContaining(L10n.t('stockSessionHelp')), findsOneWidget);
         expect(
           find.textContaining(L10n.t('todayProfitRateHelp')),
           findsOneWidget,

@@ -683,7 +683,7 @@ const Map<String, String> stringsFr = {
   "recordsEmptyDiv": "Pas encore de dividendes",
   "recordsEmptyDivHint": "Ouvrez une fiche d’action et choisissez {action} pour ajouter un dividende",
   "profitResetToday": "Réinitialiser le graphique du jour",
-  "profitResetTodayHint": "Effacer les points du jour et conserver les évaluations complètes pour la comparaison de demain. Cette modification est synchronisée.",
+  "profitResetTodayHint": "Masquer les points du jour sans modifier le résultat. Ce changement est synchronisé.",
   "profitSelectPointHint": "Touchez le graphique ou faites glisser le doigt pour choisir un point à supprimer",
   "profitRemovePoint": "Supprimer le point sélectionné",
   "profitRemovePointHint": "Seul ce point sera supprimé. La valeur de départ et les autres points seront conservés. La modification sera synchronisée.",
@@ -1237,6 +1237,7 @@ const Map<String, String> stringsFr = {
   "backfillUnavailable":
       "Synchronisation en attente ou positions modifiées. Réessayez plus tard.",
   "todayProfitRateHelp": "La variation du résultat est calculée en dollars américains, puis convertie dans la devise d’affichage au dernier taux disponible.",
+  "stockSessionHelp": "Chaque marché utilise la clôture précédente. Le résultat reste affiché jusqu’à la prochaine ouverture. Avec des actions personnalisées, la dernière valorisation complète d’hier sert de référence.",
   "dailyComparisonTimeHelp": "Le jour suit la date locale de l’appareil et commence à minuit. Le dernier relevé complet d’hier sert de référence. La variation s’affiche lorsqu’un relevé complet d’hier est disponible.",
   "dashboardDailyHelp": "Le graphique conserve la dernière évaluation complète du patrimoine de chaque jour.\n\nLa variation du jour inclut les entrées et sorties de fonds et l’effet du change. Cet effet correspond à l’écart entre les soldes d’hier convertis aux taux d’aujourd’hui et à ceux d’hier.",
   "dashboardDaily": "Variation du jour",

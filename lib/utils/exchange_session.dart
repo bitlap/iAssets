@@ -80,3 +80,48 @@ abstract final class ExchangeSession {
     return zone == null ? time : boundary(zone, time, forward: true);
   }
 }
+
+/// The most recently opened session remains visible until the next open.
+class StockSession {
+  final DateTime previousClose, open, nextOpen;
+  const StockSession(this.previousClose, this.open, this.nextOpen);
+
+  static StockSession at(String zone, DateTime now) {
+    final location = CorporateAction.location(zone);
+    final local = tz.TZDateTime.from(now, location);
+    var day = DateTime.utc(local.year, local.month, local.day);
+    DateTime? opening(DateTime date) {
+      if (zone == 'America/New_York') {
+        return UsEquitySession.forDate(date)?.open;
+      }
+      if (ExchangeSession.closeOn(zone, date) == null) return null;
+      final (hour, minute) = switch (zone) {
+        'Asia/Hong_Kong' || 'Asia/Shanghai' => (9, 30),
+        'Europe/London' => (8, 0),
+        _ => (9, 0),
+      };
+      return tz.TZDateTime(
+        location,
+        date.year,
+        date.month,
+        date.day,
+        hour,
+        minute,
+      ).toUtc();
+    }
+
+    const step = Duration(days: 1);
+    var start = opening(day);
+    while (start == null || start.isAfter(now)) {
+      day = day.subtract(step);
+      start = opening(day);
+    }
+    final previous = ExchangeSession.boundary(zone, start, forward: false);
+    DateTime? next;
+    do {
+      day = day.add(step);
+      next = opening(day);
+    } while (next == null);
+    return StockSession(previous, start, next);
+  }
+}

@@ -664,8 +664,7 @@ const Map<String, String> stringsKo = {
   "recordsEmptyDiv": "아직 배당금이 없습니다",
   "recordsEmptyDivHint": "종목 카드를 열고 {action}에서 배당 추가",
   "profitResetToday": "오늘 차트 초기화",
-  "profitResetTodayHint":
-      "오늘의 차트 점을 지우고 내일 비교에 쓸 완전한 평가값은 남깁니다. 변경 사항은 동기화됩니다.",
+  "profitResetTodayHint": "손익은 유지하고 오늘의 차트 점을 숨깁니다. 다른 기기에도 동기화됩니다.",
   "profitSelectPointHint": "차트를 탭하거나 드래그하여 삭제할 지점을 선택하세요",
   "profitRemovePoint": "선택한 점 삭제",
   "profitRemovePointHint":
@@ -1205,6 +1204,7 @@ const Map<String, String> stringsKo = {
   "backfillResult": "추가 {added}일 · 건너뜀 {skipped}일 · 실패 {failed}일",
   "backfillUnavailable": "동기화가 끝나지 않았거나 보유 내역이 변경되었습니다. 나중에 다시 시도하세요.",
   "todayProfitRateHelp": "손익 변동액을 미국 달러로 계산한 다음 이용 가능한 최신 환율로 표시 통화로 환산합니다.",
+  "stockSessionHelp": "시장별 전 거래일 종가를 기준으로 다음 개장 전까지 최근 손익을 표시합니다. 사용자 지정 주식이 있으면 어제의 마지막 전체 평가액과 비교합니다.",
   "dailyComparisonTimeHelp": "기기의 현지 날짜를 기준으로 자정에 날짜가 바뀝니다. 어제 마지막으로 수집한 완전한 값이 비교 기준입니다. 어제의 완전한 측정값이 있어야 변동이 표시됩니다.",
   "dashboardDailyHelp": "총자산 차트에는 매일 모든 자산의 평가가 완료된 마지막 금액이 기록됩니다.\n\n오늘의 변동에는 입출금과 환율 변동분이 포함됩니다. 환율 변동분은 어제 잔액을 오늘과 어제 환율로 각각 환산한 금액의 차이입니다.",
   "dashboardDaily": "일간 등락률",

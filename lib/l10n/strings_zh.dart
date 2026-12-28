@@ -681,7 +681,7 @@ const Map<String, String> stringsZh = {
   'recordsEmptyDiv': '暂无派息记录',
   'recordsEmptyDivHint': '展开股票卡片，点按「{action}」',
   "profitResetToday": "重置今日曲线",
-  "profitResetTodayHint": "清除今天的曲线点，保留完整估值供次日比较。此操作会同步到其他设备。",
+  "profitResetTodayHint": "隐藏今天的曲线点，保留盈亏金额。此操作会同步到其他设备。",
   "profitSelectPointHint": "轻点或拖动曲线，选中要删除的数据",
   "profitRemovePoint": "删除选中数据",
   "profitRemovePointHint": "只删除该时刻的数据，保留今日起点和其他记录。此操作会随数据同步。",
@@ -1227,6 +1227,7 @@ const Map<String, String> stringsZh = {
   "backfillResult": "已补 {added} 天 · 跳过 {skipped} 天 · 失败 {failed} 天",
   "backfillUnavailable": "数据尚未同步或持仓已变化，请稍后重试。",
   "todayProfitRateHelp": "先用美元计算盈亏变化，再按当前可用汇率换算为显示币种。",
+  "stockSessionHelp": "按各市场前收盘价计算，休市期间保留最近交易日的盈亏。含自定义股票的组合仍与昨天最后一次完整估值比较。",
   "dailyComparisonTimeHelp": "按设备本地时间在午夜换日。与昨天最后一次完整记录比较，昨天无完整记录时不显示涨跌。",
   "dashboardDailyHelp":
       "今日涨跌含资金进出和汇率变动。汇率涨跌是昨天的余额按今、昨两天汇率换算的差额。\n\n总资产曲线每天保留最后一次完整估值。",

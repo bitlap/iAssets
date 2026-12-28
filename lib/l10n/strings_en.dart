@@ -704,7 +704,7 @@ const Map<String, String> stringsEn = {
   'recordsEmptyDivHint':
       'Open a stock card and choose {action} to add a dividend',
   "profitResetToday": "Reset today’s chart",
-  "profitResetTodayHint": "Clear today’s chart points and keep complete valuations for tomorrow’s comparison. This change syncs across devices.",
+  "profitResetTodayHint": "Hide today’s chart points without changing P&L. This syncs across devices.",
   "profitSelectPointHint":
       "Tap or drag on the chart to select a point to delete",
   "profitRemovePoint": "Delete selected point",
@@ -1275,6 +1275,7 @@ const Map<String, String> stringsEn = {
   "backfillUnavailable":
       "Sync is pending or holdings changed. Try again later.",
   "todayProfitRateHelp": "The change in P&L is calculated in USD, then converted to your display currency at the latest available rate.",
+  "stockSessionHelp": "Each market uses its previous close. The latest session stays visible until the next open. Portfolios with custom stocks use yesterday’s last complete valuation.",
   "dailyComparisonTimeHelp": "The day resets at local midnight. Change is measured from yesterday’s last complete record. Without it, the change is unavailable.",
   "dashboardDailyHelp": "Daily change includes cash flows and exchange rate changes. The FX effect compares yesterday’s balances at today’s and yesterday’s rates.\n\nThe chart keeps the last complete valuation each day.",
   "dashboardDaily": "Daily change",

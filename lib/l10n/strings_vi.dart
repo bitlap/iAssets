@@ -684,7 +684,7 @@ const Map<String, String> stringsVi = {
   "recordsEmptyDiv": "Chưa có cổ tức",
   "recordsEmptyDivHint": "Mở thẻ cổ phiếu và chọn {action} để thêm cổ tức",
   "profitResetToday": "Đặt lại biểu đồ hôm nay",
-  "profitResetTodayHint": "Xóa các điểm biểu đồ hôm nay và giữ định giá đầy đủ để so sánh ngày mai. Thay đổi sẽ được đồng bộ.",
+  "profitResetTodayHint": "Ẩn các điểm hôm nay trên biểu đồ mà không đổi lãi lỗ. Thay đổi được đồng bộ giữa các thiết bị.",
   "profitSelectPointHint": "Chạm hoặc kéo trên biểu đồ để chọn điểm cần xóa",
   "profitRemovePoint": "Xóa điểm đã chọn",
   "profitRemovePointHint": "Chỉ xóa điểm này. Giữ nguyên giá trị đầu ngày và các điểm khác. Thay đổi sẽ được đồng bộ.",
@@ -1239,6 +1239,7 @@ const Map<String, String> stringsVi = {
   "backfillUnavailable":
       "Đang chờ đồng bộ hoặc danh mục đã thay đổi. Hãy thử lại sau.",
   "todayProfitRateHelp": "Mức thay đổi lãi lỗ được tính bằng USD, sau đó quy đổi sang đồng tiền hiển thị theo tỷ giá mới nhất hiện có.",
+  "stockSessionHelp": "Mỗi thị trường dùng giá đóng cửa phiên trước. Kết quả giữ đến khi mở cửa lại. Nếu có cổ phiếu tùy chỉnh, dùng lần định giá đầy đủ cuối cùng hôm qua.",
   "dailyComparisonTimeHelp": "Ngày được tính theo giờ địa phương của thiết bị và đổi lúc nửa đêm. Mẫu đầy đủ cuối cùng của hôm qua được dùng làm mốc so sánh. Thay đổi được hiển thị khi có mẫu đầy đủ của hôm qua.",
   "dashboardDailyHelp": "Biểu đồ lưu lần định giá đầy đủ cuối cùng của mỗi ngày.\n\nBiến động hôm nay bao gồm tiền vào, tiền ra và chênh lệch tỷ giá. Chênh lệch này là phần chênh giữa số dư hôm qua quy đổi theo tỷ giá hôm nay và hôm qua.",
   "dashboardDaily": "Thay đổi trong ngày",

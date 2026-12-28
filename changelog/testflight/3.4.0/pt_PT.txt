@@ -1,5 +1,5 @@
-• Atualize a partir da compilação 149 sem apagar a aplicação e verifique o modelo de cada agente. As pesquisas da 133 ou anteriores não serão importadas.
-• Puxe para baixo para atualizar as ações. Verifique a posição do total de ativos e os ganhos ou perdas de hoje nas ações dos EUA. A mesma fonte em duas categorias só deve contar uma vez.
+• Atualize a partir da compilação 150 sem apagar a aplicação e verifique o modelo de cada agente. As pesquisas da 133 ou anteriores não serão importadas.
+• Verifique as ações dos EUA à meia-noite e no fim de semana, as operações, comissões, posições fechadas e o gráfico.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

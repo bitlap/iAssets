@@ -14,18 +14,23 @@ import 'circuit_breaker.dart';
 /// 为伦敦证券提供带币种的报价，并作为日、韩和场外市场的备用源。
 class YahooQuoteService {
   final CircuitBreaker _breaker = CircuitBreaker.yahoo;
-  bool supports(String market) => const {
-    MarketUtil.exchangeJPX,
-    MarketUtil.exchangeKRX,
-    MarketUtil.exchangeLSE,
-    MarketUtil.exchangeOTCBB,
-    MarketUtil.searchMarketJP,
-    MarketUtil.searchMarketKR,
-    MarketUtil.searchMarketUK,
-    MarketUtil.searchMarketPink,
-  }.contains(market);
+  bool supports(String market) =>
+      MarketUtil.isUSMarket(market) ||
+      const {
+        MarketUtil.exchangeJPX,
+        MarketUtil.exchangeKRX,
+        MarketUtil.exchangeLSE,
+        MarketUtil.exchangeOTCBB,
+        MarketUtil.searchMarketJP,
+        MarketUtil.searchMarketKR,
+        MarketUtil.searchMarketUK,
+        MarketUtil.searchMarketPink,
+      }.contains(market);
 
   List<String> _symbols(StockSearchResult stock) {
+    if (MarketUtil.isUSMarket(stock.market)) {
+      return [stock.code.replaceAll('.', '-')];
+    }
     switch (stock.market) {
       case MarketUtil.exchangeJPX:
       case MarketUtil.searchMarketJP:
@@ -128,6 +133,7 @@ class YahooQuoteService {
             secid: stock.secid,
           ).firstOrNull,
           currentPrice: inPence ? price / 100 : price,
+          previousClose: inPence ? previous / 100 : previous,
           currency: inPence ? 'GBP' : currency as String,
           changePercent: (price / previous - 1) * 100,
           fromProvider: true,

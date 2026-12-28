@@ -686,7 +686,7 @@ const Map<String, String> stringsEs = {
   "recordsEmptyDivHint":
       "Abre una tarjeta de acciones y elige {action} para añadir un dividendo",
   "profitResetToday": "Reiniciar el gráfico de hoy",
-  "profitResetTodayHint": "Borrar los puntos de hoy y conservar las valoraciones completas para la comparación de mañana. El cambio se sincroniza.",
+  "profitResetTodayHint": "Oculta los puntos de hoy sin cambiar el resultado. Se sincroniza entre dispositivos.",
   "profitSelectPointHint": "Toca o desliza el dedo sobre el gráfico para elegir el punto que quieres eliminar",
   "profitRemovePoint": "Eliminar el punto seleccionado",
   "profitRemovePointHint": "Solo se eliminará este punto. Se conservarán el valor inicial de hoy y los demás puntos. El cambio se sincronizará.",
@@ -1244,6 +1244,7 @@ const Map<String, String> stringsEs = {
   "backfillUnavailable":
       "Sincronización pendiente o posiciones modificadas. Inténtalo más tarde.",
   "todayProfitRateHelp": "La variación de las ganancias y pérdidas se calcula en USD y se convierte a la moneda de visualización al último tipo de cambio disponible.",
+  "stockSessionHelp": "Cada mercado usa el cierre anterior. El resultado se mantiene hasta la próxima apertura. Con acciones personalizadas se usa la última valoración completa de ayer.",
   "dailyComparisonTimeHelp": "Se usa la fecha local del dispositivo y el día cambia a medianoche. La referencia es la última muestra completa de ayer. La variación se muestra cuando hay una muestra completa de ayer.",
   "dashboardDailyHelp": "El gráfico guarda la última valoración completa de los activos de cada día.\n\nLa variación de hoy incluye los movimientos de fondos y el efecto del tipo de cambio. Este se calcula comparando los saldos de ayer convertidos a los tipos de hoy y de ayer.",
   "dashboardDaily": "Variación diaria",

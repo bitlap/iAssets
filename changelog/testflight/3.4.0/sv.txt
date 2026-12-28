@@ -1,5 +1,5 @@
-• Uppdatera från bygge 149 utan att radera appen och kontrollera varje agents modell. Analyser från bygge 133 eller äldre överförs inte.
-• Dra nedåt för att uppdatera aktier. Kontrollera placeringen av totala tillgångar och dagens vinst eller förlust för amerikanska aktier. Samma källa i två kategorier ska bara räknas en gång.
+• Uppdatera från bygge 150 utan att radera appen och kontrollera varje agents modell. Analyser från bygge 133 eller äldre överförs inte.
+• Kontrollera amerikanska aktier vid midnatt och på helgen, affärer, avgifter, stängda positioner och diagrammet.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

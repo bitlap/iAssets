@@ -171,6 +171,7 @@ class StockDataManager {
     bool forceQuotes = false,
     void Function(String secid)? onTimeout,
     void Function(QuoteBatch)? onBatch,
+    void Function(Map<String, StockQuote?>)? onFreshQuotes,
     bool Function()? isCurrent,
   }) async {
     if (stocks.isEmpty) {
@@ -224,6 +225,7 @@ class StockDataManager {
       final ready = canSample(stocks, fresh, allowEmpty: true);
       // 组合刷新允许展示整批缓存，但不把缺价或新旧混合的持仓写到本地和 iCloud。
       if (ready) {
+        onFreshQuotes?.call(fresh);
         onBatch!(QuoteBatch.fresh);
       } else if (!stocks.any(
             (s) => !s.isCustom && s.shares > 0 && fresh.containsKey(s.secid),

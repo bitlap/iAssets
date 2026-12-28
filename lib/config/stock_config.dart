@@ -13,7 +13,7 @@ class StockConfig {
   static String get assetTotalAssets => L10n.t('assetTotalAssets');
   static String get assetTodayProfit => L10n.t('assetTodayProfit');
   static String get assetTodayProfitHelp =>
-      "${L10n.dailyComparisonHelp('assetTodayProfitHelp')}\n\n"
+      "${L10n.t('stockSessionHelp')}\n\n${L10n.t('assetTodayProfitHelp')}\n\n"
       "${L10n.t('todayProfitRateHelp')}";
   static String get assetTotalCost => L10n.t('assetTotalCost');
   static String get assetTotalProfit => L10n.t('assetTotalProfit');

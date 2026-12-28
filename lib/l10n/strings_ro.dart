@@ -678,7 +678,7 @@ const Map<String, String> stringsRo = {
   "recordsEmptyDiv": "Încă nu există dividende",
   "recordsEmptyDivHint": "Deschideți cardul acțiunii și alegeți {action} pentru a adăuga un dividend",
   "profitResetToday": "Resetează graficul de azi",
-  "profitResetTodayHint": "Șterge punctele de azi și păstrează evaluările complete pentru comparația de mâine. Modificarea se sincronizează.",
+  "profitResetTodayHint": "Ascunde punctele de azi fără a schimba rezultatul. Modificarea se sincronizează între dispozitive.",
   "profitSelectPointHint":
       "Atinge sau glisează pe grafic pentru a selecta un punct de șters",
   "profitRemovePoint": "Șterge punctul selectat",
@@ -1235,6 +1235,7 @@ const Map<String, String> stringsRo = {
   "backfillUnavailable":
       "Sincronizare în așteptare sau poziții modificate. Încearcă mai târziu.",
   "todayProfitRateHelp": "Variația profitului sau a pierderii se calculează în USD, apoi se convertește în moneda de afișare la ultimul curs disponibil.",
+  "stockSessionHelp": "Fiecare piață folosește închiderea anterioară. Rezultatul rămâne până la următoarea deschidere. Cu acțiuni personalizate se folosește ultima evaluare completă de ieri.",
   "dailyComparisonTimeHelp": "Se folosește data locală a dispozitivului, care se schimbă la miezul nopții. Ultima valoare completă de ieri este referința. Variația apare când este disponibilă o măsurătoare completă de ieri.",
   "dashboardDailyHelp": "Graficul păstrează ultima evaluare completă a activelor din fiecare zi.\n\nVariația de azi include intrările și ieșirile de bani și diferența de curs. Aceasta rezultă din compararea soldurilor de ieri convertite la cursurile de azi și de ieri.",
   "dashboardDaily": "Variație zilnică",

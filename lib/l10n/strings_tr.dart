@@ -690,7 +690,7 @@ const Map<String, String> stringsTr = {
   "recordsEmptyDivHint":
       "Hisse kartını açın ve temettü eklemek için {action} seçin",
   "profitResetToday": "Bugünkü grafiği sıfırla",
-  "profitResetTodayHint": "Bugünün grafik noktalarını sil ve yarınki karşılaştırma için tam değerlemeleri koru. Değişiklik eşitlenir.",
+  "profitResetTodayHint": "Sonucu değiştirmeden bugünkü grafik noktalarını gizleyin. Değişiklik cihazlar arasında eşitlenir.",
   "profitSelectPointHint":
       "Silinecek noktayı seçmek için grafiğe dokunun veya parmağınızı kaydırın",
   "profitRemovePoint": "Seçili noktayı sil",
@@ -1246,6 +1246,7 @@ const Map<String, String> stringsTr = {
       "Eklenen gün: {added} · Atlanan: {skipped} · Başarısız: {failed}",
   "backfillUnavailable": "Senkronizasyon bekliyor veya pozisyonlar değişti. Daha sonra tekrar deneyin.",
   "todayProfitRateHelp": "Kâr veya zarar değişimi önce ABD doları cinsinden hesaplanır, ardından mevcut en son kurla görüntüleme para birimine çevrilir.",
+  "stockSessionHelp": "Her piyasada önceki kapanış esas alınır. Sonuç bir sonraki açılışa kadar görünür. Özel hisse içeren portföylerde dünkü son tam değerleme kullanılır.",
   "dailyComparisonTimeHelp": "Gün, cihazın yerel tarihine göre gece yarısında değişir. Karşılaştırmada dünün son eksiksiz ölçümü esas alınır. Düne ait eksiksiz bir ölçüm olduğunda değişim gösterilir.",
   "dashboardDailyHelp": "Grafik her gün varlıkların son eksiksiz değerlemesini saklar.\n\nBugünkü değişim para girişlerini, çıkışlarını ve kur farkını içerir. Kur farkı, dünkü bakiyelerin bugünkü ve dünkü kurlarla hesaplanan değerleri arasındaki farktır.",
   "dashboardDaily": "Günlük değişim",

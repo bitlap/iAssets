@@ -42,6 +42,8 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../../models/stock_model.dart';
+import '../../models/stock_search_models.dart';
+import '../../utils/exchange_session.dart';
 import '../../models/calculator_models.dart';
 import '../../config/app_config.dart';
 import '../common/app_colors.dart';
@@ -535,8 +537,12 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   bool _correctingProfit = false;
   DateTime _profitNow() => widget.profitClock?.call() ?? DateTime.now();
 
-  TodayProfitSeries? get _currentSeries =>
-      _today?.day == localPortfolioDay(_profitNow()) ? _today : null;
+  TodayProfitSeries? get _currentSeries {
+    final session = _today?.latest?.session;
+    final now = _profitNow();
+    if (session != null) return session.contains(now) ? _today : null;
+    return _today?.day == localPortfolioDay(now) ? _today : null;
+  }
 
   // 排序状态
   String _sortColumn = 'holdings'; // 排序字段：name（代码）、holdings（持仓价值）。
@@ -1075,15 +1081,24 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     // keep alternating between fresh and cached across automatic refreshes.
     final lastFullRequest = _lastFullQuoteRequest;
     final hasListedHoldings = original.any((s) => s.shares > 0 && !s.isCustom);
+    // A pre-open cache cannot supply the new session's previous close.
+    bool marketOpened(DateTime last) => original
+        .where((s) => s.shares > 0)
+        .map(ExchangeSession.exchangeZone)
+        .whereType<String>()
+        .toSet()
+        .any((zone) => StockSession.at(zone, startedAt).open.isAfter(last));
     final fetchFullBatch =
         forceQuotes ||
         (hasListedHoldings &&
             (lastFullRequest == null ||
+                marketOpened(lastFullRequest) ||
                 localPortfolioDay(lastFullRequest) !=
                     localPortfolioDay(startedAt) ||
                 startedAt.difference(lastFullRequest) >=
                     const Duration(minutes: AppConfig.quoteCacheTTLMin)));
     if (fetchFullBatch && hasListedHoldings) _lastFullQuoteRequest = startedAt;
+    var quotes = <String, StockQuote?>{};
     var batch = QuoteBatch.incomplete;
     var timedOut = false;
     final updated = await StockDataManager.fetchQuotesAndSave(
@@ -1100,6 +1115,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         }
       },
       onBatch: (value) => batch = value,
+      onFreshQuotes: (value) => quotes = value,
       isCurrent: () => isCurrent() && identical(stocks, original),
     );
     if (!isCurrent() || !identical(stocks, original)) return false;
@@ -1141,10 +1157,16 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         holdingDividends: summary.holdingDividends.total,
         finalClose: finalClose,
         stockSource: source,
+        sessionQuotes: quotes,
+        quoteService: _quoteService,
+        valuationStocks: updated,
         startedAt: startedAt,
         localDay: true,
         isCurrent: () => isCurrent() && identical(stocks, updated),
       );
+      if (!_lastProfitWrite.accepted) {
+        _lastFullQuoteRequest = null;
+      }
       debugPrint('[ProfitHistory] ${_lastProfitWrite.name}');
     } else {
       _lastProfitWrite = SampleWriteResult.skippedIncomplete;
@@ -1294,6 +1316,10 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
 
   /// 还原今日已移出持仓的平仓净额，避免清仓后分母变为零。
   double get todayProfitPercent {
+    final session = _currentSeries?.latest?.session;
+    if (session != null) {
+      return session.capital > 0 ? session.amount / session.capital * 100 : 0;
+    }
     final baseAssets =
         totalAssets +
         ClosedProfitTimeline.todayNet(
@@ -1367,6 +1393,8 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       holdingDividends: 0,
       finalClose: true,
       stockSource: snapshot,
+      sessionQuotes: const {},
+      quoteService: _quoteService,
       startedAt: startedAt,
       localDay: true,
       isCurrent: () => mounted && identical(_storageBase, snapshot),

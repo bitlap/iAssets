@@ -30,6 +30,7 @@ class _PendingNews extends ResearchDesk {
 
 class _Quotes implements StockQuoteService {
   double price = 13;
+  double? previousClose;
   bool returnsCached = false;
   bool fails = false;
   final forced = <bool>[];
@@ -54,6 +55,9 @@ class _Quotes implements StockQuoteService {
           code: s.code,
           name: s.name,
           currentPrice: price,
+          previousClose: previousClose,
+          marketTime: previousClose == null ? null : time,
+          fromProvider: previousClose != null,
           changePercent: 1,
           market: s.market,
           currency: 'USD',
@@ -150,7 +154,7 @@ void main() {
 
   testWidgets('缓存和失败刷新都不会推进今日盈亏或曲线', (tester) async {
     final actions = _Actions()..pending.complete(CorporateActionResult([]));
-    final quotes = _Quotes();
+    final quotes = _Quotes()..previousClose = 12;
     final key = GlobalKey<StockPortfolioPageState>();
     await tester.pumpWidget(
       MaterialApp(
@@ -178,34 +182,36 @@ void main() {
     }
 
     expect(await refresh(), isTrue);
+    expect(key.currentState!.todayProfit, 10);
+    expect(key.currentState!.todayProfitPercent, closeTo(100 / 12, .00001));
     quotes.returnsCached = true;
     quotes.price = 16;
     expect(await refresh(), isFalse);
     expect(key.currentState!.stocks.single.currentPrice, 16);
-    expect(key.currentState!.todayProfit, 0);
+    expect(key.currentState!.todayProfit, 10);
 
     expect(key.currentState!.quoteRefreshFailed, isFalse);
     quotes.fails = true;
     expect(await refresh(), isFalse);
     expect(key.currentState!.stocks.single.currentPrice, 16);
-    expect(key.currentState!.todayProfit, 0);
+    expect(key.currentState!.todayProfit, 10);
     expect(key.currentState!.quoteTimedOut, isTrue);
     expect(find.textContaining(L10n.t('operationTimeout')), findsOneWidget);
     await tester.runAsync(() async {
       final series = await IcloudStorage.loadLocalTodayProfit();
-      expect(series.baseline, isNull);
-      expect(series.points.map((point) => point.totalProfit), [30]);
+      expect(series.baseline, 0);
+      expect(series.points.map((point) => point.totalProfit), [10]);
     });
 
     quotes.returnsCached = false;
     quotes.fails = false;
     quotes.price = 14;
     expect(await refresh(), isTrue);
-    expect(key.currentState!.todayProfit, 0);
+    expect(key.currentState!.todayProfit, 20);
     expect(find.textContaining(L10n.t('operationTimeout')), findsNothing);
     await tester.runAsync(() async {
       final series = await IcloudStorage.loadLocalTodayProfit();
-      expect(series.points.map((point) => point.totalProfit), [30, 40]);
+      expect(series.points.map((point) => point.totalProfit), [10, 20]);
     });
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 5));

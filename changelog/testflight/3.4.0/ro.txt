@@ -1,5 +1,5 @@
-• Actualizează de la versiunea 149 fără a șterge aplicația și verifică modelul fiecărui agent. Cercetările din 133 sau mai vechi nu se transferă.
-• Trage în jos pentru a actualiza acțiunile. Verifică poziția activelor totale și profitul sau pierderea de azi pentru acțiunile din SUA. Aceeași sursă în două categorii se numără o singură dată.
+• Actualizează de la versiunea 150 fără a șterge aplicația și verifică modelul fiecărui agent. Cercetările din 133 sau mai vechi nu se transferă.
+• Verifică acțiunile SUA la miezul nopții și în weekend, tranzacțiile, comisioanele, pozițiile închise și graficul.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

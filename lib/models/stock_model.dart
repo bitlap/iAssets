@@ -339,7 +339,40 @@ class DividendRecord {
 }
 
 /// 收益快照（用于收益曲线）
+/// Exchange-session result kept separately from the cumulative ledger value.
+class SessionProfit {
+  final DateTime start, end;
+  final double amount, capital;
+  const SessionProfit(this.start, this.end, this.amount, this.capital);
+  bool contains(DateTime t) => !t.isBefore(start) && t.isBefore(end);
+  Map<String, dynamic> toJson() => {
+    'start': start.toUtc().toIso8601String(),
+    'end': end.toUtc().toIso8601String(),
+    'amount': amount,
+    'capital': capital,
+  };
+  factory SessionProfit.fromJson(Map json) {
+    final s = SessionProfit(
+      DateTime.parse(json['start'] as String),
+      DateTime.parse(json['end'] as String),
+      (json['amount'] as num).toDouble(),
+      (json['capital'] as num).toDouble(),
+    );
+    if (!s.start.isUtc ||
+        !s.end.isUtc ||
+        !s.end.isAfter(s.start) ||
+        !s.amount.isFinite ||
+        !s.capital.isFinite ||
+        s.capital < 0) {
+      throw const FormatException('Invalid market session');
+    }
+    return s;
+  }
+}
+
 class ProfitSnapshot {
+  final SessionProfit? session;
+  final bool awaitingClose;
   final DateTime time;
   final double totalProfit;
 
@@ -375,6 +408,8 @@ class ProfitSnapshot {
     this.regularSessionSample = false,
     this.localDaySample = false,
     this.chartHidden = false,
+    this.session,
+    this.awaitingClose = false,
   });
 
   double holdingAmount(bool includeDividends) {
@@ -397,6 +432,8 @@ class ProfitSnapshot {
     if (regularSessionSample) 'regularSessionSample': true,
     if (localDaySample) 'localDaySample': true,
     if (chartHidden) 'chartHidden': true,
+    if (awaitingClose) 'awaitingClose': true,
+    if (session != null) 'session': session!.toJson(),
   };
 
   factory ProfitSnapshot.fromJson(Map<String, dynamic> json) => ProfitSnapshot(
@@ -408,6 +445,10 @@ class ProfitSnapshot {
     regularSessionSample: json['regularSessionSample'] == true,
     localDaySample: json['localDaySample'] == true,
     chartHidden: json['chartHidden'] == true,
+    awaitingClose: json['awaitingClose'] == true,
+    session: json['session'] == null
+        ? null
+        : SessionProfit.fromJson(json['session'] as Map),
     cycleProfits: json['cycleProfits'] == null
         ? null
         : Map.unmodifiable({

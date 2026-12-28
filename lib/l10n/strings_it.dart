@@ -682,7 +682,7 @@ const Map<String, String> stringsIt = {
   "recordsEmptyDiv": "Nessun dividendo ancora",
   "recordsEmptyDivHint": "Apri una scheda del titolo e scegli {action} per aggiungere un dividendo",
   "profitResetToday": "Reimposta il grafico di oggi",
-  "profitResetTodayHint": "Cancella i punti odierni e conserva le valutazioni complete per il confronto di domani. La modifica viene sincronizzata.",
+  "profitResetTodayHint": "Nascondi i punti di oggi senza modificare il risultato. La modifica viene sincronizzata.",
   "profitSelectPointHint":
       "Tocca o trascina sul grafico per selezionare un punto da eliminare",
   "profitRemovePoint": "Elimina il punto selezionato",
@@ -1236,6 +1236,7 @@ const Map<String, String> stringsIt = {
   "backfillUnavailable":
       "Sincronizzazione in sospeso o posizioni modificate. Riprova più tardi.",
   "todayProfitRateHelp": "La variazione di profitti e perdite è calcolata in USD e convertita nella valuta di visualizzazione all’ultimo tasso disponibile.",
+  "stockSessionHelp": "Ogni mercato usa la chiusura precedente. Il risultato resta visibile fino alla prossima apertura. Con azioni personalizzate si usa l’ultima valutazione completa di ieri.",
   "dailyComparisonTimeHelp": "Si usa la data locale del dispositivo, che cambia a mezzanotte. L’ultimo campione completo di ieri è il riferimento. La variazione appare quando è disponibile un campione completo di ieri.",
   "dashboardDailyHelp": "Il grafico conserva l’ultima valutazione completa del patrimonio di ogni giorno.\n\nLa variazione di oggi include entrate, uscite ed effetto del cambio. Quest’ultimo è la differenza tra i saldi di ieri convertiti ai tassi di oggi e a quelli di ieri.",
   "dashboardDaily": "Variazione giornaliera",

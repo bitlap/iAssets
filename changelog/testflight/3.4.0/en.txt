@@ -1,5 +1,5 @@
-• Update from build 149 without deleting the app and check each agent’s linked model. Research from build 133 or earlier won’t transfer.
-• Pull to refresh Stocks. Check the total assets layout and today’s US stock P&L. A feed in two categories should count once in the unread badge.
+• Update from build 150 without deleting the app and check each agent’s linked model. Research from build 133 or earlier won’t transfer.
+• Check US stock P&L across midnight and weekends. Verify trades, fees, closed positions and the chart.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

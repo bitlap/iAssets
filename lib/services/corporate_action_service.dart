@@ -1,5 +1,5 @@
 import '../utils/corporate_action_policy.dart';
-import '../utils/trading_day_util.dart';
+import '../utils/exchange_session.dart';
 import '../models/stock_search_models.dart';
 
 import 'dart:convert';
@@ -271,15 +271,7 @@ class CorporateActionService {
         stamp.isAfter(now.add(const Duration(minutes: 2)))) {
       return false;
     }
-    final eastern = TradingDayUtil.toEastern(now);
-    var session = DateTime.utc(eastern.year, eastern.month, eastern.day, 9, 30);
-    if (eastern.isBefore(session)) {
-      session = session.subtract(const Duration(days: 1));
-    }
-    while (session.weekday > DateTime.friday) {
-      session = session.subtract(const Duration(days: 1));
-    }
-    return !TradingDayUtil.toEastern(stamp).isBefore(session);
+    return !stamp.isBefore(StockSession.at('America/New_York', now).open);
   }
 
   static List<CorporateAction> parseYahoo(

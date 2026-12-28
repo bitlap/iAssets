@@ -687,7 +687,7 @@ const Map<String, String> stringsPl = {
   "recordsEmptyDivHint":
       "Otwórz kartę akcji i wybierz {action}, aby dodać dywidendę",
   "profitResetToday": "Wyzeruj dzisiejszy wykres",
-  "profitResetTodayHint": "Usuń dzisiejsze punkty wykresu i zachowaj kompletne wyceny do jutrzejszego porównania. Zmiana jest synchronizowana.",
+  "profitResetTodayHint": "Ukryj dzisiejsze punkty wykresu bez zmiany wyniku. Zmiana jest synchronizowana.",
   "profitSelectPointHint": "Stuknij wykres lub przeciągnij po nim palcem, aby wybrać punkt do usunięcia",
   "profitRemovePoint": "Usuń wybrany punkt",
   "profitRemovePointHint": "Zostanie usunięty tylko ten punkt. Wartość początkowa dnia i pozostałe punkty zostaną zachowane. Zmiana zostanie zsynchronizowana.",
@@ -1242,6 +1242,7 @@ const Map<String, String> stringsPl = {
   "backfillUnavailable":
       "Trwa synchronizacja lub zmieniły się pozycje. Spróbuj później.",
   "todayProfitRateHelp": "Zmianę zysku lub straty obliczamy w USD, a następnie przeliczamy na walutę wyświetlania po ostatnim dostępnym kursie.",
+  "stockSessionHelp": "Podstawą jest poprzedni kurs zamknięcia każdego rynku. Wynik pozostaje do kolejnego otwarcia. Dla portfeli z własnymi akcjami obowiązuje ostatnia pełna wycena z wczoraj.",
   "dailyComparisonTimeHelp": "Dzień jest wyznaczany według lokalnej daty urządzenia i zmienia się o północy. Podstawą porównania jest ostatni pełny pomiar z wczoraj. Zmiana pojawia się, gdy dostępny jest pełny pomiar z wczoraj.",
   "dashboardDailyHelp": "Wykres zachowuje ostatnią pełną wycenę aktywów z każdego dnia.\n\nDzisiejsza zmiana obejmuje wpłaty, wypłaty i różnicę kursową. To różnica między wczorajszymi saldami przeliczonymi po dzisiejszych i wczorajszych kursach.",
   "dashboardDaily": "Zmiana dzienna",

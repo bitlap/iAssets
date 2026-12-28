@@ -1,0 +1,182 @@
+import 'package:assets/config/stock_config.dart';
+import 'package:assets/models/stock_model.dart';
+import 'package:assets/models/stock_search_models.dart';
+import 'package:assets/services/icloud_storage.dart';
+import 'package:assets/services/serde/closed_position.dart';
+import 'package:assets/services/serde/stock_snapshot.dart';
+import 'package:assets/services/settings_service.dart';
+import 'package:assets/services/stock_session_profit.dart';
+import 'package:assets/services/stock_quote_service.dart';
+import 'package:assets/utils/exchange_session.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../support/core_fixtures.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() async {
+    final dir = await initializeTestStorage();
+    addTearDown(() => dir.deleteSync(recursive: true));
+  });
+  final now = DateTime.utc(2026, 12, 28, 16, 13);
+  final before = DateTime.utc(2026, 12, 28, 15, 59);
+  StockQuote quote(DateTime t, {double? previous = 10, double price = 12}) =>
+      StockQuote(
+        code: 'TEST',
+        name: 'TEST',
+        currentPrice: price,
+        changePercent: 0,
+        market: 'NYSE',
+        fromProvider: true,
+        marketTime: t,
+        previousClose: previous,
+        currency: 'USD',
+      );
+  Future<SessionProfit?> calc(StockSnapshot data, {StockQuote? q}) =>
+      StockSessionProfit.calculate(
+        ledger: data,
+        stocks: data.stocks,
+        quotes: {'105.TEST': q ?? quote(now)},
+        service: StockQuoteService(),
+        now: now,
+      );
+  test('交易日基准跨圣诞、周末、美东夏令时和上海午夜', () {
+    StockSession at(DateTime time) => StockSession.at('America/New_York', time);
+    expect(at(now).open, at(before).open);
+    expect(at(now).previousClose, DateTime.utc(2026, 12, 24, 18));
+    expect(at(now).nextOpen, DateTime.utc(2026, 12, 29, 14, 30));
+    expect(
+      at(DateTime.utc(2026, 12, 27)).open,
+      DateTime.utc(2026, 12, 24, 14, 30),
+    );
+    expect(
+      at(DateTime.utc(2026, 3, 9, 14)).previousClose,
+      DateTime.utc(2026, 3, 6, 21),
+    );
+    expect(
+      at(DateTime.utc(2026, 3, 9, 14)).open,
+      DateTime.utc(2026, 3, 9, 13, 30),
+    );
+    expect(
+      StockSession.at('Asia/Hong_Kong', now).open,
+      DateTime.utc(2026, 12, 28, 1, 30),
+    );
+  });
+  test('同一证券多个账户、碎股、当日买卖和手续费独立核算', () async {
+    final a = stock(shares: 8).openIn('a'), b = stock(shares: .5).openIn('b');
+    final result = await calc(
+      StockSnapshot(
+        [a, b],
+        {
+          a.positionKey: [
+            trade(
+              type: StockConfig.opSellType,
+              price: 11,
+              shares: 2,
+              fee: 1,
+            ).copyWith(date: before),
+            trade(),
+          ],
+          b.positionKey: [
+            trade(shares: .5, price: 9, fee: .25).copyWith(date: before),
+          ],
+        },
+        {},
+      ),
+    );
+    expect(result!.amount, 18.25);
+    expect(result.capital, 104.75);
+  });
+  test('平仓只计算前收后变化，扣卖出费，重新买入另计', () async {
+    final close = ClosedPosition(
+      stock: stock(shares: 0),
+      operations: [
+        OperationRecord(
+          date: before,
+          type: StockConfig.opSellType,
+          description: '',
+          amount: 11,
+          shares: 10,
+          fee: 1,
+          action: TradeAction.close,
+        ),
+        trade(price: 5),
+      ],
+      dividends: [],
+    );
+    final data = StockSnapshot(
+      [stock()],
+      {
+        'TEST': [trade(price: 11).copyWith(date: now)],
+      },
+      {},
+      closed: [close],
+    );
+    expect((await calc(data))!.amount, 19);
+    final flat = StockSnapshot([], {}, {}, closed: [close]);
+    expect((await calc(flat))!.amount, 9);
+    expect(flat.hasConfirmedFinalClose(now), isTrue);
+    expect(flat.hasConfirmedFinalClose(DateTime.utc(2026, 12, 29, 12)), isTrue);
+    expect(
+      flat.hasConfirmedFinalClose(DateTime.utc(2026, 12, 29, 14, 30)),
+      isFalse,
+    );
+  });
+  test('拒绝缺失的前收或过期行情，不据百分比估算', () async {
+    final data = StockSnapshot(
+      [stock()],
+      {
+        'TEST': [trade()],
+      },
+      {},
+    );
+    for (final q in [
+      quote(now, previous: null),
+      quote(now, previous: 0),
+      quote(now.subtract(const Duration(days: 4))),
+    ]) {
+      await expectLater(calc(data, q: q), throwsFormatException);
+    }
+  });
+  test('未打开过 App 也能以交易日前收计盈亏，跨午夜、重读和重置保持口径', () async {
+    await SettingsService.setSyncSettings(false);
+    await IcloudStorage.saveStocks(
+      [stock()],
+      {
+        'TEST': [trade()],
+      },
+      {},
+    );
+    final ledger = await IcloudStorage.loadStockSnapshot();
+    for (final (time, price) in [(before, 11.0), (now, 12.0)]) {
+      final result = await IcloudStorage.recordProfitIfNeeded(
+        (price - 10) * 10,
+        'USD',
+        localDay: true,
+        clock: () => time,
+        startedAt: time,
+        stockSource: ledger,
+        valuationStocks: [stock(price: price)],
+        sessionQuotes: {'105.TEST': quote(time, price: price)},
+      );
+      expect(result.accepted, isTrue);
+    }
+    final series = await IcloudStorage.loadLocalTodayProfit(now: now);
+    expect(series.points.map((p) => p.totalProfit), [10, 20]);
+    expect(series.baseline, 0);
+    expect(series.latest!.session!.capital, 100);
+    final hidden = await IcloudStorage.clearLocalTodayProfit(
+      series.day,
+      0,
+      at: now,
+    );
+    expect(hidden.points, isEmpty);
+    expect(hidden.latest!.totalProfit, 20);
+    expect(
+      (await IcloudStorage.loadLocalTodayProfit(
+        now: now.add(const Duration(days: 1)),
+      )).latest,
+      isNull,
+    );
+  });
+}

@@ -1,6 +1,7 @@
 import '../utils/market_util.dart';
 import '../utils/stock_name.dart';
 import '../utils/trading_day_util.dart';
+import '../utils/us_equity_session.dart';
 
 /// 股票搜索结果模型
 class StockSearchResult {
@@ -27,6 +28,7 @@ class StockQuote {
   final String name;
   final double currentPrice;
   final double changePercent;
+  final double? previousClose;
   final String market;
   final String? logoUrl;
   final DateTime? marketTime;
@@ -39,6 +41,7 @@ class StockQuote {
     required this.currentPrice,
     required this.changePercent,
     required this.market,
+    this.previousClose,
     this.logoUrl,
     this.marketTime,
     this.regularSession,
@@ -91,6 +94,12 @@ class StockQuote {
       return false;
     }
 
+    if (MarketUtil.isUSMarket(market)) {
+      final current = UsEquitySession.forInstant(now);
+      if (current == null || now.isBefore(current.open)) return true;
+      if (time.isBefore(current.open)) return false;
+      return !now.isBefore(current.close) || age <= const Duration(minutes: 45);
+    }
     final session = regularSession;
     final trading =
         session == null ||

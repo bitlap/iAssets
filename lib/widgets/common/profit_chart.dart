@@ -198,7 +198,10 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
     final base = series.baseline;
     final day = localPortfolioDay(demo?.now ?? DateTime.now());
     final intraday =
-        base == null || (widget.todaySeries == null && series.day != day)
+        base == null ||
+            (widget.todaySeries == null &&
+                series.latest?.session == null &&
+                series.day != day)
         ? <ProfitSnapshot>[]
         : await convertProfitHistory(
             series.points,
@@ -482,6 +485,8 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
           iconColor: AppColors.accent,
           content: Text(
             [
+              if (_selectedRange == ChartPeriod.today)
+                L10n.t('stockSessionHelp'),
               L10n.t('profitChartSourceHelp'),
               L10n.t('profitChartCarryHelp'),
               if (_demo == null)

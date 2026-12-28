@@ -385,9 +385,9 @@
     }
   ],
   "review": {
-    "uiSha256": "063d9002f46fba83b8bb878d9d633b86bbf5cd0298092533a416aa9863fdb7ac",
+    "uiSha256": "0dd8fc0800fac372ddf24eef2137e4ad382a7547693e52e72ff7d9b5766fcd4b",
     "iosManifestSha256": "cbd66a0c3c96da1ff4d2d7157f8bf233ab5f7567ae3f2150063f21d2d13ca070",
     "androidCaptureSha256": "067d6b939b5b37cbe3fa601d5bf3b5b6e9f46496d30d0ab0ffd4ebb6abd51ae0",
-    "reason": "复核三语手机与平板六个展示场景，更新 12 张股票页展示图。AI 投研图标和文字与总资产及金额垂直居中，未读为零时隐藏角标。"
+    "reason": "核对四端三语六场景。交易日计算和说明弹窗未改变演示组合及展示页布局，72 张展示图与构建 150 复核结果相同。"
   }
 }

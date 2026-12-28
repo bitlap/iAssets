@@ -682,7 +682,7 @@ const Map<String, String> stringsMs = {
   "recordsEmptyDivHint":
       "Buka kad saham dan pilih {action} untuk menambah dividen",
   "profitResetToday": "Tetapkan semula carta hari ini",
-  "profitResetTodayHint": "Kosongkan titik carta hari ini dan simpan penilaian lengkap untuk perbandingan esok. Perubahan disegerakkan.",
+  "profitResetTodayHint": "Sembunyikan titik carta hari ini tanpa mengubah untung rugi. Perubahan disegerakkan antara peranti.",
   "profitSelectPointHint":
       "Ketik atau seret pada carta untuk memilih titik yang ingin dipadamkan",
   "profitRemovePoint": "Padam titik yang dipilih",
@@ -1236,6 +1236,7 @@ const Map<String, String> stringsMs = {
   "backfillUnavailable":
       "Penyegerakan belum selesai atau pegangan berubah. Cuba lagi kemudian.",
   "todayProfitRateHelp": "Perubahan untung rugi dikira dalam USD, kemudian ditukar kepada mata wang paparan mengikut kadar pertukaran terkini yang tersedia.",
+  "stockSessionHelp": "Setiap pasaran menggunakan harga tutup sebelumnya. Hasil kekal sehingga pasaran dibuka semula. Jika ada saham tersuai, penilaian penuh terakhir semalam digunakan.",
   "dailyComparisonTimeHelp": "Tarikh mengikut waktu setempat peranti dan bertukar pada tengah malam. Sampel lengkap terakhir semalam menjadi rujukan. Perubahan dipaparkan apabila ada sampel lengkap dari semalam.",
   "dashboardDailyHelp": "Carta menyimpan penilaian aset lengkap yang terakhir setiap hari.\n\nPerubahan hari ini merangkumi aliran wang masuk dan keluar serta kesan kadar tukaran. Kesan ini ialah perbezaan nilai baki semalam apabila ditukar pada kadar hari ini dan semalam.",
   "dashboardDaily": "Perubahan harian",

@@ -681,7 +681,7 @@ const Map<String, String> stringsFi = {
   "recordsEmptyDivHint":
       "Avaa osakekortti ja lisää osinko valitsemalla {action}",
   "profitResetToday": "Nollaa tämän päivän kaavio",
-  "profitResetTodayHint": "Poista päivän kuvaajapisteet ja säilytä täydet arvostukset huomista vertailua varten. Muutos synkronoidaan.",
+  "profitResetTodayHint": "Piilota tämän päivän pisteet muuttamatta tulosta. Muutos synkronoidaan laitteiden välillä.",
   "profitSelectPointHint":
       "Valitse poistettava piste napauttamalla tai vetämällä kaaviota",
   "profitRemovePoint": "Poista valittu piste",
@@ -1232,6 +1232,7 @@ const Map<String, String> stringsFi = {
       "Lisätyt päivät: {added} · Ohitetut: {skipped} · Virheet: {failed}",
   "backfillUnavailable": "Synkronointi on kesken tai omistukset ovat muuttuneet. Yritä myöhemmin uudelleen.",
   "todayProfitRateHelp": "Voiton tai tappion muutos lasketaan Yhdysvaltain dollareina ja muunnetaan näyttövaluuttaan viimeisimmällä saatavilla olevalla kurssilla.",
+  "stockSessionHelp": "Vertailukohta on kunkin markkinan edellinen päätöskurssi. Tulos näkyy seuraavaan avaukseen. Omia osakkeita sisältävä salkku käyttää eilistä viimeistä täydellistä arvoa.",
   "dailyComparisonTimeHelp": "Vuorokausi vaihtuu keskiyöllä laitteen paikallisen päivämäärän mukaan. Vertailukohtana on eilisen viimeinen kattava näyte. Muutos näkyy, kun eiliseltä on saatavilla kattava näyte.",
   "dashboardDailyHelp": "Kaavio tallentaa kunkin päivän viimeisen kattavan arvion varojen arvosta.\n\nTämän päivän muutos sisältää talletukset, nostot ja valuuttakurssien vaikutuksen. Vaikutus saadaan vertaamalla eilisiä saldoja muunnettuina tämän päivän ja eilisen kursseilla.",
   "dashboardDaily": "Päivämuutos",

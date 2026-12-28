@@ -683,7 +683,7 @@ const Map<String, String> stringsId = {
   "recordsEmptyDivHint":
       "Buka kartu saham dan pilih {action} untuk menambah dividen",
   "profitResetToday": "Atur ulang grafik hari ini",
-  "profitResetTodayHint": "Hapus titik grafik hari ini dan simpan valuasi lengkap untuk perbandingan besok. Perubahan disinkronkan.",
+  "profitResetTodayHint": "Sembunyikan titik grafik hari ini tanpa mengubah laba rugi. Perubahan disinkronkan antarperangkat.",
   "profitSelectPointHint":
       "Ketuk atau seret pada grafik untuk memilih titik yang ingin dihapus",
   "profitRemovePoint": "Hapus titik terpilih",
@@ -1238,6 +1238,7 @@ const Map<String, String> stringsId = {
   "backfillUnavailable":
       "Sinkronisasi tertunda atau posisi berubah. Coba lagi nanti.",
   "todayProfitRateHelp": "Perubahan laba rugi dihitung dalam USD, lalu dikonversi ke mata uang tampilan dengan kurs terbaru yang tersedia.",
+  "stockSessionHelp": "Acuannya harga penutupan sebelumnya di tiap pasar. Hasil tetap tampil hingga pasar buka kembali. Jika ada saham khusus, acuannya valuasi lengkap terakhir kemarin.",
   "dailyComparisonTimeHelp": "Tanggal mengikuti waktu lokal perangkat dan berganti pada tengah malam. Sampel lengkap terakhir kemarin menjadi acuan. Perubahan ditampilkan jika ada sampel lengkap dari kemarin.",
   "dashboardDailyHelp": "Grafik menyimpan penilaian aset lengkap terakhir setiap hari.\n\nPerubahan hari ini mencakup dana masuk, dana keluar, dan selisih kurs. Selisih kurs dihitung dengan membandingkan saldo kemarin yang dikonversi memakai kurs hari ini dan kemarin.",
   "dashboardDaily": "Perubahan harian",

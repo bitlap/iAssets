@@ -685,7 +685,7 @@ const Map<String, String> stringsDa = {
   "recordsEmptyDivHint":
       "Åbn et aktiekort, og vælg {action} for at tilføje udbytte",
   "profitResetToday": "Nulstil dagens graf",
-  "profitResetTodayHint": "Ryd dagens grafpunkter og behold fulde værdiansættelser til sammenligning i morgen. Ændringen synkroniseres.",
+  "profitResetTodayHint": "Skjul dagens punkter uden at ændre resultatet. Synkroniseres på tværs af enheder.",
   "profitSelectPointHint":
       "Tryk eller træk på diagrammet for at vælge et punkt, der skal slettes",
   "profitRemovePoint": "Slet det valgte punkt",
@@ -1241,6 +1241,7 @@ const Map<String, String> stringsDa = {
   "backfillResult": "Tilføjede dage: {added} · Sprunget over: {skipped} · Mislykket: {failed}",
   "backfillUnavailable": "Synkronisering afventer, eller beholdningen er ændret. Prøv igen senere.",
   "todayProfitRateHelp": "Ændringen i gevinst eller tab beregnes i USD og omregnes til visningsvalutaen med den senest tilgængelige kurs.",
+  "stockSessionHelp": "Hvert marked bruger forrige lukkekurs. Resultatet vises indtil næste åbning. Med egne aktier bruges gårsdagens sidste fulde værdiansættelse.",
   "dailyComparisonTimeHelp": "Dagen følger enhedens lokale dato og skifter ved midnat. Gårsdagens sidste fulde måling bruges som reference. Ændringen vises, når der findes en fuld måling fra i går.",
   "dashboardDailyHelp": "Grafen gemmer den sidste fulde værdiansættelse af aktiverne hver dag.\n\nDagens ændring omfatter indbetalinger, udbetalinger og valutaeffekten. Den er forskellen mellem gårsdagens saldi omregnet med dagens og gårsdagens valutakurser.",
   "dashboardDaily": "Dagens ændring",

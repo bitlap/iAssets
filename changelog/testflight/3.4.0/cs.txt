@@ -1,5 +1,5 @@
-• Aktualizujte ze sestavení 149 bez smazání aplikace a ověřte modely agentů. Výzkum ze sestavení 133 a starších se nepřenese.
-• Stažením obnovte akcie. Zkontrolujte polohu celkových aktiv a dnešní zisk či ztrátu u amerických akcií. Stejný zdroj ve více kategoriích se má počítat jen jednou.
+• Aktualizujte ze sestavení 150 bez smazání aplikace a ověřte modely agentů. Výzkum ze sestavení 133 a starších se nepřenese.
+• Ověřte výsledek amerických akcií přes půlnoc a víkend, obchody, poplatky, uzavřené pozice a graf.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

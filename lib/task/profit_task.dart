@@ -9,6 +9,7 @@ import '../ai/research/research_desk.dart';
 import '../config/app_config.dart';
 import '../l10n/l10n.dart';
 import '../models/stock_model.dart';
+import '../models/stock_search_models.dart';
 import '../services/asset_data_manager.dart';
 import '../services/asset_history.dart';
 import '../services/corporate_action_service.dart';
@@ -384,6 +385,8 @@ Future<(List<StockModel>?, _SampleResult)> _refreshStockProfit(
             await _recordStockProfit(
               data,
               refreshed,
+              quotes,
+              quoteService,
               startedAt,
               finalClose: finalClose,
               clock: clock,
@@ -398,6 +401,8 @@ Future<(List<StockModel>?, _SampleResult)> _refreshStockProfit(
 Future<SampleWriteResult> _recordStockProfit(
   StockSnapshot data,
   List<StockModel> stocks,
+  Map<String, StockQuote?> quotes,
+  StockQuoteService? quoteService,
   DateTime startedAt, {
   required bool finalClose,
   required DateTime Function() clock,
@@ -415,6 +420,9 @@ Future<SampleWriteResult> _recordStockProfit(
         StockCalculator.performanceAdjustment(stocks, records, currency),
     currency,
     stockSource: data,
+    sessionQuotes: quotes,
+    quoteService: quoteService,
+    valuationStocks: stocks,
     holdingProfit: summary.totalProfit,
     holdingDividends: summary.holdingDividends.total,
     startedAt: startedAt,

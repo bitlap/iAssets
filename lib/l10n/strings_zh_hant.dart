@@ -682,7 +682,7 @@ const Map<String, String> stringsZhHant = {
   'recordsEmptyDiv': '尚無派息記錄',
   'recordsEmptyDivHint': '展開股票卡片，點按「{action}」',
   "profitResetToday": "重設今日曲線",
-  "profitResetTodayHint": "清除今天的曲線點，保留完整估值供次日比較。這項操作會同步到其他裝置。",
+  "profitResetTodayHint": "隱藏今天的曲線點，保留損益金額。此操作會同步到其他裝置。",
   "profitSelectPointHint": "點一下或拖曳曲線，選取要刪除的資料",
   "profitRemovePoint": "刪除所選資料",
   "profitRemovePointHint": "只刪除該時間的資料，保留今日起點和其他紀錄。此操作會隨資料同步。",
@@ -1228,6 +1228,7 @@ const Map<String, String> stringsZhHant = {
   "backfillResult": "已補 {added} 天 · 略過 {skipped} 天 · 失敗 {failed} 天",
   "backfillUnavailable": "資料尚未同步或持倉已變更，請稍後再試。",
   "todayProfitRateHelp": "先用美元計算損益變化，再按目前可用的匯率換算為顯示幣別。",
+  "stockSessionHelp": "依各市場前一交易日收盤價計算，休市時保留最近交易日的損益。含自訂股票的投資組合仍與昨天最後一次完整估值比較。",
   "dailyComparisonTimeHelp": "依裝置當地時間在午夜換日。與昨天最後一筆完整紀錄比較，昨天無完整紀錄時不顯示漲跌。",
   "dashboardDailyHelp":
       "今日漲跌含資金進出與匯率變動。匯率漲跌是昨天的餘額按今、昨兩天匯率換算的差額。\n\n總資產曲線每天保留最後一筆完整估值。",

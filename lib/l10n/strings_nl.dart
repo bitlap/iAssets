@@ -680,7 +680,7 @@ const Map<String, String> stringsNl = {
   "recordsEmptyDivHint":
       "Open een aandelenkaart en kies {action} om een dividend toe te voegen",
   "profitResetToday": "Grafiek van vandaag resetten",
-  "profitResetTodayHint": "Wis de grafiekpunten van vandaag en behoud volledige waarderingen voor de vergelijking van morgen. De wijziging wordt gesynchroniseerd.",
+  "profitResetTodayHint": "Verberg de punten van vandaag zonder het resultaat te wijzigen. Dit wordt gesynchroniseerd.",
   "profitSelectPointHint": "Tik of sleep op de grafiek om een punt te selecteren dat je wilt verwijderen",
   "profitRemovePoint": "Geselecteerd punt verwijderen",
   "profitRemovePointHint": "Alleen dit punt wordt verwijderd. De beginwaarde van vandaag en andere punten blijven behouden. De wijziging wordt gesynchroniseerd.",
@@ -1231,6 +1231,7 @@ const Map<String, String> stringsNl = {
       "Dagen toegevoegd: {added} · Overgeslagen: {skipped} · Mislukt: {failed}",
   "backfillUnavailable": "Synchronisatie loopt of posities zijn gewijzigd. Probeer het later opnieuw.",
   "todayProfitRateHelp": "De verandering in winst of verlies wordt berekend in USD en tegen de laatst beschikbare koers omgerekend naar de weergavevaluta.",
+  "stockSessionHelp": "Elke markt gebruikt de vorige slotkoers. Het resultaat blijft staan tot de volgende opening. Bij aangepaste aandelen geldt de laatste volledige waardering van gisteren.",
   "dailyComparisonTimeHelp": "De lokale datum van het apparaat bepaalt de dag, die om middernacht begint. De laatste volledige meting van gisteren is de referentie. De verandering verschijnt zodra er een volledige meting van gisteren is.",
   "dashboardDailyHelp": "De grafiek bewaart per dag de laatste volledige waardering van het vermogen.\n\nDe verandering van vandaag omvat stortingen, opnames en het wisselkoerseffect. Dat is het verschil tussen de saldi van gisteren omgerekend tegen de koersen van vandaag en die van gisteren.",
   "dashboardDaily": "Dagverschil",

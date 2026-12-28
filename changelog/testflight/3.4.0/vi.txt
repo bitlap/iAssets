@@ -1,5 +1,5 @@
-• Cập nhật từ bản 149 mà không xóa ứng dụng và kiểm tra mô hình của từng tác nhân. Nghiên cứu từ bản 133 trở về trước sẽ không được nhập.
-• Kéo xuống để làm mới cổ phiếu. Kiểm tra vị trí tổng tài sản và lãi lỗ hôm nay của cổ phiếu Mỹ. Cùng một nguồn tin trong hai danh mục chỉ được tính một lần.
+• Cập nhật từ bản 150 mà không xóa ứng dụng và kiểm tra mô hình của từng tác nhân. Nghiên cứu từ bản 133 trở về trước sẽ không được nhập.
+• Kiểm tra cổ phiếu Mỹ qua nửa đêm và cuối tuần, giao dịch, phí, vị thế đã đóng và biểu đồ.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 
