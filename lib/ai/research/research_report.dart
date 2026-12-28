@@ -101,6 +101,8 @@ class ResearchReport {
     this.claims, {
     this.review,
     this.feedbackCount = 0,
+    List<ResearchStock> stocks = const [],
+    Iterable<String>? stockIds,
     this.originalCount,
     this.coverage,
     this.generationTime,
@@ -112,11 +114,16 @@ class ResearchReport {
     this.topic,
     this.cached = false,
     String? locale,
-  }) : _sourceReportKeys = List.unmodifiable(sourceReportKeys),
+  }) : stockIds = Set.unmodifiable(
+         stockIds ?? _stockScope(stocks, events, claims),
+       ),
+       _sourceReportKeys = List.unmodifiable(sourceReportKeys),
        noteVersions = Map.unmodifiable(noteVersions),
        locale = locale ?? L10n.currentLocale.toLanguageTag();
   final String locale;
   final Duration? generationTime;
+  // Local market-qualified identifiers at generation, never model input.
+  final Set<String> stockIds;
   final int feedbackCount;
   final int? originalCount;
 
@@ -210,6 +217,7 @@ class ResearchReport {
       'elapsedMs': duration.inMilliseconds,
     'noteVersions': noteVersions,
     'feedbackCount': feedbackCount,
+    if (stockIds.isNotEmpty) 'stockIds': stockIds.toList(),
     if (coverage != null) 'coverage': coverage,
     if (originalCount != null) 'originalCount': originalCount,
     'sourceId': sourceId,
@@ -258,6 +266,7 @@ class ResearchReport {
           noteVersions:
               (j['noteVersions'] as Map?)?.cast<String, int>() ?? const {},
           feedbackCount: j['feedbackCount'] ?? 0,
+          stockIds: (j['stockIds'] as List?)?.cast<String>() ?? const [],
           originalCount: j['originalCount'],
           coverage: j['coverage'],
           generationTime: j['elapsedMs'] == null

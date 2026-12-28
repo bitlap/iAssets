@@ -1,5 +1,5 @@
-• Actualizează de la versiunea 148 fără a șterge aplicația și verifică modelul fiecărui agent. Cercetările din 133 sau mai vechi nu se transferă.
-• Verifică dacă agenții noi au un interval de 3 ore și dacă intervalele existente s-au păstrat. Permite notificările. Prima sincronizare nu trimite alerte. Verifică actualizările ulterioare în centrul de notificări.
+• Actualizează de la versiunea 149 fără a șterge aplicația și verifică modelul fiecărui agent. Cercetările din 133 sau mai vechi nu se transferă.
+• Trage în jos pentru a actualiza acțiunile. Verifică poziția activelor totale și profitul sau pierderea de azi pentru acțiunile din SUA. Aceeași sursă în două categorii se numără o singură dată.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

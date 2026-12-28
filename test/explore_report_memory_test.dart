@@ -98,6 +98,206 @@ void main() {
         updated: now.add(Duration(minutes: n)),
         rememberFor: profile,
       );
+  const msft = ResearchStock('105.MSFT', 'MSFT', '微软', 'Microsoft');
+  const amd = ResearchStock('105.AMD', 'AMD', 'AMD');
+  ResearchAgent linked(List<ResearchStock> stocks) => agent.copyWith(
+    plan: ResearchPlan(
+      stocks: stocks,
+      subscriptions: agent.plan.sources,
+      paused: true,
+      reports: agent.plan.reports,
+    ),
+  );
+
+  test(
+    'trend keeps historical stock identity across edits, markets and restarts',
+    () async {
+      final prior = ResearchReport(
+        now,
+        'model',
+        [other],
+        [
+          (text: 'Operating margins fell', evidenceIds: {other.id}),
+        ],
+        sourceId: id,
+        stocks: [msft],
+      );
+      await desk.report(agent.id, prior);
+      await desk.setFeedback(agent.id, prior, rating(1));
+      final note = ResearchNote('Check next quarter', now, origin: prior.key);
+      final reopened = ResearchDesk(directory: root);
+      await reopened.load();
+      final j = reopened.journal(agent.id);
+      expect(j.reports.single.stockIds, {msft.id});
+      ReportMemory memory(List<ResearchStock> stocks, String topic) =>
+          j.memoryFor(
+            linked(stocks).copyWith(notes: [note]),
+            trendTopic: topic,
+            samples: packet,
+          );
+      for (final topic in ['', 'msft', '微软', 'Microsoft']) {
+        final hit = memory([amd, msft], topic);
+        expect(hit.notes.single, note);
+        expect(hit.feedback.single['comment'], 'comment 1');
+        expect(
+          BriefProvider.prompt(packet, 'en', trend: true, memory: hit),
+          isNot(contains(msft.id)),
+        );
+      }
+      for (final miss in [
+        memory([amd, msft], 'AMD'),
+        memory([amd, msft], 'energy'),
+        memory([amd], ''),
+        memory([const ResearchStock('other.MSFT', 'MSFT', 'Other')], ''),
+        memory([], ''),
+      ]) {
+        expect(miss.digest, isEmpty);
+      }
+    },
+  );
+
+  test('multi-stock snapshots use findings and cited headlines, not candidates or ticker fragments', () {
+    const arm = ResearchStock('105.ARM', 'ARM', 'Arm Holdings');
+    final headline = (
+      id: 'unused',
+      version: 1,
+      branch: feed.branch,
+      publishedAt: now,
+      source: other.source,
+      fact: 'AMD revenue',
+    );
+    ResearchReport make(String finding, String cited) => ResearchReport(
+      now,
+      'model',
+      [other, headline],
+      [
+        (text: finding, evidenceIds: {cited}),
+      ],
+      stocks: [msft, amd, arm],
+    );
+    expect(make('Microsoft expands its server farm', other.id).stockIds, {
+      msft.id,
+    });
+    expect(make('微软', headline.id).stockIds, {msft.id, amd.id});
+    expect(make('No attribution', other.id).stockIds, isEmpty);
+  });
+
+  test('topic matches original findings, actual headlines and individual shared notes or comments', () {
+    final j = desk.journal(agent.id);
+    final one = report(1, origin: id, related: false);
+    final two = report(2, related: false);
+    final three = ResearchReport(
+      now,
+      'model',
+      [other],
+      [
+        (text: 'Azure revenue grew', evidenceIds: {other.id}),
+      ],
+    );
+    j.reports.addAll([one, two, three]);
+    j.updateFeedback(one, rating(1));
+    j.updateFeedback(
+      two,
+      ReportFeedback(
+        rating: 4,
+        comment: 'Azure 毛利率',
+        updated: now,
+        rememberFor: model,
+      ),
+    );
+    j.updateFeedback(three, rating(3));
+    final a = agent.copyWith(
+      notes: [
+        ResearchNote('毛利率与 Azure 增速', now, origin: one.key),
+        ResearchNote('unrelated', now, origin: one.key),
+        ResearchNote('paid', now, origin: two.key),
+        ResearchNote(
+          'private Azure 毛利率',
+          now,
+          origin: two.key,
+          remember: false,
+        ),
+        ResearchNote('watch revenue', now, origin: three.key),
+      ],
+    );
+    ReportMemory lookup(String topic) => j.memoryFor(a, trendTopic: topic);
+    final m = lookup('  AZURE   毛利率 ');
+    expect(m.notes.single.text, '毛利率与 Azure 增速');
+    expect(m.feedback.single['comment'], 'Azure 毛利率');
+    expect(lookup('Azure revenue').notes.single.text, 'watch revenue');
+    expect(lookup('Azure revenue').feedback.single['comment'], 'comment 3');
+    expect(lookup('other item').feedback, hasLength(3));
+    expect(lookup('public headline').digest, isEmpty);
+    expect(lookup('AI').digest, isEmpty);
+    expect(lookup('').digest, isEmpty);
+    expect(j.memoryFor(a, sourceId: 'unrelated').digest, isEmpty);
+  });
+
+  for (final byStock in [true, false]) {
+    test(
+      'scheduled trends recheck shared ${byStock ? "stock" : "topic"} memory outside the sample',
+      () async {
+        if (!byStock) await desk.archive.follow(agent.id, 'Public', 0);
+        final prior = ResearchReport(
+          now.subtract(const Duration(days: 365)),
+          'model',
+          [other],
+          [
+            (text: 'Earlier report', evidenceIds: {other.id}),
+          ],
+          sourceId: 'old',
+          stocks: [msft],
+        );
+        await desk.report(agent.id, prior);
+        final note = ResearchNote('Check costs', now, origin: prior.key);
+        Future<void> run(int day, ResearchNote current, bool due) async {
+          final a = linked(byStock ? [msft] : []).copyWith(notes: [current]);
+          await store.save([a]);
+          final reopened = ResearchDesk(directory: root);
+          var trends = 0;
+          await reopened.runDueReports(
+            a,
+            eligible: () => true,
+            now: now.add(Duration(days: day)),
+            generate: (input) async {
+              if (input.kind == ReportKind.trend) trends++;
+              return prior;
+            },
+          );
+          expect(reopened.automationErrors, isEmpty);
+          expect(trends, due ? 1 : 0, reason: 'day $day');
+        }
+
+        await run(0, note, true);
+        await run(1, note, false);
+        final changed = note.edited('Check public cash flow');
+        await run(2, changed, true);
+        Future<void> comment(String text, {bool shared = true}) =>
+            desk.setFeedback(
+              agent.id,
+              prior,
+              ReportFeedback(
+                rating: 4,
+                comment: text,
+                updated: now,
+                rememberFor: shared ? model : null,
+              ),
+            );
+        await comment('Public spending');
+        await run(3, changed, true);
+        await run(4, changed, false);
+        await comment('Public demand');
+        await run(5, changed, true);
+        await comment('Public demand', shared: false);
+        await run(6, changed, true);
+        await comment('Private', shared: false);
+        await run(7, changed, false);
+        final private = changed.edited('Public sample', remember: false);
+        await run(8, private, true);
+        await run(9, private.edited('Public update'), false);
+      },
+    );
+  }
   test('scope is resolved before top three, never inherited from downstream note use', () async {
     final j = desk.journal(agent.id);
     final view = ReportReview(await desk.archive.review(agent, now: now));
@@ -238,73 +438,91 @@ void main() {
       'callsFull',
     );
   });
-  test('trend remembers related feedback across restarts but ignores unrelated edits', () async {
-    final calls = ModelCalls(
-      desk.archive.db,
-      agent.id,
-      budget: ResearchCredential(agent).budget,
-    );
-    final j = desk.journal(agent.id);
-    final source = ResearchReport(now, 'source', packet, [
-      (text: 'A related finding.', evidenceIds: {event.id}),
-    ], sourceId: id);
-    await desk.report(agent.id, source);
-    final unrelated = report(30, origin: 'elsewhere', related: false);
-    await desk.report(agent.id, unrelated);
-    final note = ResearchNote('Trend question', now, origin: source.key);
-    final a = agent.copyWith(notes: [note]);
-    await desk.setFeedback(agent.id, source, rating(1));
-    final view = await desk.archive.review(a, now: now);
-    final memory = j.memoryFor(a, trendTopic: '', samples: view.packet);
-    await calls.run(
-      ModelRequest(
-        model,
-        view.packet,
-        L10n.currentLocale.toLanguageTag(),
-        view.boundary,
-        memory: memory,
-        trend: true,
-        trendDays: view.days,
-        prompts: a.prompts.resolved(),
-      ),
-      () async => [
-        (
-          text: 'The current period suggests a change in demand.',
-          evidenceIds: {event.id},
-        ),
-      ],
-      authorize: () async => true,
-    );
-    await calls.configure(CallLimit.total, 1);
-    Future<ManualReportTask?> trend(ResearchDesk d, ResearchAgent current) =>
-        d.requestReport(
+  for (final byStock in [false, true]) {
+    test(
+      'trend cache across restarts by ${byStock ? "stock" : "citation"} ignores unrelated edits',
+      () async {
+        final calls = ModelCalls(
+          desk.archive.db,
+          agent.id,
+          budget: ResearchCredential(agent).budget,
+        );
+        final j = desk.journal(agent.id);
+        final prior = byStock ? [other] : packet;
+        final stocks = byStock ? [msft] : <ResearchStock>[];
+        final source = ResearchReport(
+          now,
+          'source',
+          prior,
+          [
+            (text: 'A related finding.', evidenceIds: {prior.first.id}),
+          ],
+          stocks: stocks,
+          sourceId: id,
+        );
+        await desk.report(agent.id, source);
+        final unrelated = report(30, origin: 'elsewhere', related: false);
+        await desk.report(agent.id, unrelated);
+        final note = ResearchNote('Trend question', now, origin: source.key);
+        final a = linked(stocks).copyWith(notes: [note]);
+        await desk.setFeedback(agent.id, source, rating(1));
+        final view = await desk.archive.review(a, now: now);
+        final memory = j.memoryFor(a, trendTopic: '', samples: view.packet);
+        await calls.run(
+          ModelRequest(
+            model,
+            view.packet,
+            L10n.currentLocale.toLanguageTag(),
+            view.boundary,
+            memory: memory,
+            stocks: stocks,
+            trend: true,
+            trendDays: view.days,
+            prompts: a.prompts.resolved(),
+          ),
+          () async => [
+            (
+              text: 'The current period suggests a change in demand.',
+              evidenceIds: {event.id},
+            ),
+          ],
+          authorize: () async => true,
+        );
+        await calls.configure(CallLimit.total, 1);
+        Future<ManualReportTask?> trend(
+          ResearchDesk d,
+          ResearchAgent current,
+        ) => d.requestReport(
           current,
           view.packet,
           topic: '',
           boundary: view.boundary,
           review: ReportReview(view),
         );
-    final result = (await trend(desk, a))!.result!;
-    expect(result.noteVersions, {note.id: 1});
-    expect(result.feedbackCount, 1);
-    await desk.setFeedback(a.id, unrelated, rating(2));
-    final reopened = ResearchDesk(directory: root);
-    await reopened.load();
-    expect((await trend(reopened, a))!.result!.key, result.key);
-    expect(
-      (await trend(
-        reopened,
-        a.copyWith(notes: [note.edited('Changed question')]),
-      ))!.failure?.key,
-      'callsFull',
+        final result = (await trend(desk, a))!.result!;
+        expect(result.noteVersions, {note.id: 1});
+        expect(result.feedbackCount, 1);
+        expect(result.stockIds, source.stockIds);
+        await desk.setFeedback(a.id, unrelated, rating(2));
+        final reopened = ResearchDesk(directory: root);
+        await reopened.load();
+        expect((await trend(reopened, a))!.result!.key, result.key);
+        expect(
+          (await trend(
+            reopened,
+            a.copyWith(notes: [note.edited('Changed question')]),
+          ))!.failure?.key,
+          'callsFull',
+        );
+        await reopened.setFeedback(
+          a.id,
+          reopened.journal(a.id).reports.firstWhere((r) => r.key == source.key),
+          null,
+        );
+        expect((await trend(reopened, a))!.failure?.key, 'callsFull');
+      },
     );
-    await reopened.setFeedback(
-      a.id,
-      reopened.journal(a.id).reports.firstWhere((r) => r.key == source.key),
-      null,
-    );
-    expect((await trend(reopened, a))!.failure?.key, 'callsFull');
-  });
+  }
   test(
     'saving shared feedback and notes keeps the in-flight feed refresh',
     () async {

@@ -314,6 +314,7 @@ extension ReportGeneration on ResearchDesk {
         title,
         packet,
         claims,
+        stocks: snapshot.plan.stocks,
         feedbackCount: synthesis?.feedback.length ?? memory.feedback.length,
         noteVersions: versions,
         sourceReportKeys: sourceKeys,

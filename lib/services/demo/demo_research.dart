@@ -79,6 +79,7 @@ class DemoResearchDesk extends ResearchDesk {
         label,
         items,
         [(text: text, evidenceIds: items.map((e) => e.id).toSet())],
+        stocks: a.plan.stocks,
         noteVersions: source == null && time == now
             ? ResearchNote.versions([note])
             : const {},

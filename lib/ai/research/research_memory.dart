@@ -24,32 +24,35 @@ class ResearchArchive {
   /// that exact batch from public evidence; never copy an agent's whole archive.
   Future<FeedBatch?> sharedBatch(
     String agent,
-    String origin,
+    FeedSource feed,
     int checked, {
     required bool manual,
     required int interval,
   }) {
+    final feedKey = feed.cacheKey, origin = feed.id;
     final now = DateTime.now().millisecondsSinceEpoch;
     final cutoff =
         now - (manual ? const Duration(hours: 1).inMilliseconds : interval);
     return db.run((d) {
       final row = d
           .select(
-            '''SELECT agent,checked,batch FROM checkpoints
-        WHERE agent<>? AND origin=? AND checked>? AND checked>? AND checked<=?
+            '''SELECT agent,origin,checked,batch,publisher_ids FROM checkpoints
+        WHERE feed_key=? AND (agent<>? OR origin<>?) AND checked>? AND checked>? AND checked<=?
         AND batch IS NOT NULL AND (?=0 OR manual_at=checked)
         ORDER BY checked DESC LIMIT 1''',
-            [agent, origin, checked, cutoff, now, manual ? 1 : 0],
+            [feedKey, agent, origin, checked, cutoff, now, manual ? 1 : 0],
           )
           .firstOrNull;
       if (row == null) return null;
       final events = <PublicEvidence>[];
+      final guids = (jsonDecode(row['publisher_ids'] ?? '{}') as Map)
+          .cast<String, String>();
       final bodies = <String, String>{};
       for (final r in d.select(
         '''SELECT e.* FROM json_each(?) b
         JOIN evidence e ON e.agent=? AND e.origin=? AND e.latest=1 AND e.event=b.value
         ORDER BY b.key''',
-        [row['batch'], row['agent'], origin],
+        [row['batch'], row['agent'], row['origin']],
       )) {
         final event = _evidence(r);
         events.add(event);
@@ -58,22 +61,36 @@ class ResearchArchive {
       if (events.length != (jsonDecode(row['batch']) as List).length) {
         return null;
       }
-      return (events: events, bodies: bodies, fetched: row['checked'] as int);
+      return (
+        events: events,
+        bodies: bodies,
+        guids: guids,
+        fetched: row['checked'] as int,
+      );
     });
   }
 
   Future<ArticleIndex> articleIndex(String id, List<PublicEvidence> events) =>
       ArticleCache(db).index(id, events);
 
+  Future<void> markRead(String agent, String origin, int stamp) => db.run((d) {
+    d.execute(
+      'UPDATE checkpoints SET unread_at=NULL WHERE agent=? AND origin=? AND unread_at=?',
+      [agent, origin, stamp],
+    );
+  });
+
   Future<Map<String, Journal>> load({bool includeReports = true}) => db.run((
     d,
   ) {
     final journals = <String, Journal>{};
     for (final r in d.select(
-      'SELECT agent,origin,checked,manual_at,attempted,alert FROM checkpoints',
+      'SELECT agent,origin,checked,manual_at,feed_key,unread_at,attempted,alert FROM checkpoints',
     )) {
       final j = journals.putIfAbsent(r['agent'], Journal.new);
       j.checked[r['origin']] = r['checked'];
+      if (r['feed_key'] case final String key) j.feedKeys[r['origin']] = key;
+      if (r['unread_at'] case final int time) j.unread[r['origin']] = time;
       if (r['manual_at'] case final int time) j.manualAt[r['origin']] = time;
       j.attempts[r['origin']] = r['attempted'];
       if (j.lastAlert < r['alert']) j.lastAlert = r['alert'];
@@ -163,6 +180,8 @@ class ResearchArchive {
     int now,
     int lastAlert, {
     FeedSource? scheduledFeed,
+    String? feedKey,
+    Map<String, String> guids = const {},
     bool manual = false,
   }) => db.run((d) {
     final id = agent.id;
@@ -252,9 +271,10 @@ class ResearchArchive {
         agent.plan.alerts &&
         now - lastAlert > const Duration(hours: 8).inMilliseconds;
     d.execute(
-      '''INSERT INTO checkpoints(agent,origin,checked,attempted,alert,manual_at,batch)
-      VALUES(?,?,?,?,?,?,?) ON CONFLICT(agent,origin) DO UPDATE SET
-      batch=excluded.batch,checked=excluded.checked, attempted=excluded.attempted, alert=excluded.alert,
+      '''INSERT INTO checkpoints(agent,origin,checked,attempted,alert,manual_at,batch,unread_at,feed_key,publisher_ids)
+      VALUES(?,?,?,?,?,?,?,?,?,?) ON CONFLICT(agent,origin) DO UPDATE SET
+      feed_key=excluded.feed_key,publisher_ids=excluded.publisher_ids,batch=excluded.batch,checked=excluded.checked, attempted=excluded.attempted, alert=excluded.alert,
+      unread_at=COALESCE(excluded.unread_at,checkpoints.unread_at),
       manual_at=COALESCE(excluded.manual_at,checkpoints.manual_at)''',
       [
         id,
@@ -264,6 +284,9 @@ class ResearchArchive {
         alert ? now : lastAlert,
         manual ? now : null,
         jsonEncode([for (final e in accepted) e.id]),
+        updates > 0 ? now : null,
+        feedKey,
+        jsonEncode({for (final e in accepted) e.id: ?guids[e.id]}),
       ],
     );
     return (alert: alert, updates: updates, added: added, accepted: accepted);

@@ -217,15 +217,21 @@ class ExplorePage extends StatefulWidget {
     super.key,
     required this.store,
     this.desk,
+    this.initialNews,
+    this.newsOnly = false,
     this.holdingName,
   }) : canStart = false;
 
   ExplorePage.preview({super.key, this.holdingName, this.canStart = false})
-    : store = MemoryResearchStore(),
+    : newsOnly = false,
+      initialNews = null,
+      store = MemoryResearchStore(),
       desk = DemoResearchDesk();
 
   bool get preview => desk is DemoResearchDesk;
   final bool canStart;
+  final bool newsOnly;
+  final ({String agentId, String sourceId})? initialNews;
   final ResearchDesk? desk;
   final String? Function(ResearchStock)? holdingName;
   final ResearchStore store;
@@ -359,6 +365,18 @@ class _ExplorePageState extends State<ExplorePage>
       };
       library = await widget.store.loadLibrary(loaded);
       if (mounted) {
+        final target = widget.initialNews;
+        final destination = target == null
+            ? -1
+            : loaded.indexWhere(
+                (a) =>
+                    a.id == target.agentId &&
+                    desk.journal(a.id).unread.containsKey(target.sourceId) &&
+                    a.plan.sources.any(
+                      (f) =>
+                          FeedSource(f.address, f.branch).id == target.sourceId,
+                    ),
+              );
         setState(() {
           _agents = _localized(loaded);
           final ongoing = _agents!.indexWhere(
@@ -367,12 +385,33 @@ class _ExplorePageState extends State<ExplorePage>
           final pending = _agents!.indexWhere(
             (a) => desk.manualReport(a.id) != null,
           );
-          _index = ongoing >= 0
+          _index = destination >= 0
+              ? destination
+              : ongoing >= 0
               ? ongoing
               : pending >= 0
               ? pending
               : 0;
         });
+        if (!widget.newsOnly && destination >= 0 && target != null) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (!mounted ||
+                ModalRoute.isCurrentOf(context) != true ||
+                _agents!.isEmpty ||
+                _agent.id != target.agentId) {
+              return;
+            }
+            _openNews(
+              context,
+              agent: _agent,
+              desk: desk,
+              notebook: _notebook,
+              needsModel: !desk.transient && !_ready(_agent.profile),
+              edit: () => _edit(_Section.agent),
+              initialSource: target.sourceId,
+            );
+          });
+        }
         if (loaded.isNotEmpty) unawaited(_refreshOnOpen(_agent));
       }
     } catch (_) {
@@ -722,6 +761,23 @@ class _ExplorePageState extends State<ExplorePage>
           ),
         ),
         actions: _actions(),
+      );
+    }
+    // A split pane already has its own workspace below this route.
+    final target = widget.initialNews;
+    if (widget.newsOnly && target != null && _agent.id == target.agentId) {
+      return _frame(
+        context,
+        L10n.t('exploreNews'),
+        _News(
+          agent: _agent,
+          desk: desk,
+          detail: true,
+          initialSource: target.sourceId,
+          notebook: _notebook,
+          needsModel: !desk.transient && !_ready(_agent.profile),
+          edit: () => _edit(_Section.agent),
+        ),
       );
     }
     return LayoutBuilder(

@@ -1,5 +1,5 @@
-• Aktualisiere von Build 148, ohne die App zu löschen, und prüfe die Modelle der Agenten. Analysen aus Build 133 oder älter werden nicht übernommen.
-• Prüfe, ob neue Agenten alle 3 Stunden aktualisiert werden und bestehende Intervalle erhalten bleiben. Erlaube Mitteilungen. Die erste Synchronisierung bleibt still. Prüfe spätere Hinweise in der Mitteilungszentrale.
+• Aktualisiere von Build 149, ohne die App zu löschen, und prüfe die Modelle der Agenten. Analysen aus Build 133 oder älter werden nicht übernommen.
+• Aktien durch Herunterziehen aktualisieren. Position des Gesamtvermögens und heutigen Gewinn oder Verlust bei US-Aktien prüfen. Derselbe Feed in mehreren Kategorien darf nur einmal zählen.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

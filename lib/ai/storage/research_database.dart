@@ -65,8 +65,24 @@ class ResearchDatabase {
           .isEmpty) {
         db.execute('ALTER TABLE checkpoints ADD COLUMN batch TEXT');
       }
+      if (db
+          .select(
+            "SELECT 1 FROM pragma_table_info('checkpoints') WHERE name='unread_at'",
+          )
+          .isEmpty) {
+        db.execute('ALTER TABLE checkpoints ADD COLUMN unread_at INTEGER');
+      }
+      if (db
+          .select(
+            "SELECT 1 FROM pragma_table_info('checkpoints') WHERE name='feed_key'",
+          )
+          .isEmpty) {
+        db.execute('ALTER TABLE checkpoints ADD COLUMN feed_key TEXT');
+        db.execute('ALTER TABLE checkpoints ADD COLUMN publisher_ids TEXT');
+        db.execute('DROP INDEX IF EXISTS shared_feed_time');
+      }
       db.execute(
-        'CREATE INDEX IF NOT EXISTS shared_feed_time ON checkpoints(origin,checked DESC)',
+        'CREATE INDEX IF NOT EXISTS feed_url_time ON checkpoints(feed_key,checked DESC)',
       );
       ArticleFiles.install(db);
       final result = action(db);

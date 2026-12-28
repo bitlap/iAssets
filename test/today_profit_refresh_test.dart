@@ -1,3 +1,5 @@
+import 'package:assets/ai/research/research_desk.dart';
+import 'package:assets/widgets/common/portfolio_panes.dart';
 import 'package:assets/l10n/l10n.dart';
 
 import 'dart:async';
@@ -15,6 +17,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support/core_fixtures.dart';
+
+class _PendingNews extends ResearchDesk {
+  final pending = Completer<void>();
+  int checks = 0;
+  @override
+  Future<void> checkStockNews() {
+    checks++;
+    return pending.future;
+  }
+}
 
 class _Quotes implements StockQuoteService {
   double price = 13;
@@ -94,6 +106,47 @@ void main() {
       {},
     );
   });
+
+  testWidgets(
+    '股票下拉刷新不等待资讯，普通行情刷新不触发资讯',
+    (tester) async {
+      final desk = _PendingNews();
+      final actions = _Actions()..pending.complete(CorporateActionResult([]));
+      final key = GlobalKey<StockPortfolioPageState>();
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: StockPortfolioPage(
+              key: key,
+              quoteService: _Quotes(),
+              corporateActionService: actions,
+              researchDesk: desk,
+            ),
+          ),
+        ),
+      );
+      await _wait(tester, () => key.currentState?.isLoaded == true);
+      final pull = tester
+          .widget<PortfolioPanes>(find.byType(PortfolioPanes).first)
+          .onRefresh;
+      for (final refresh in [key.currentState!.refreshData, pull]) {
+        var done = false;
+        await tester.runAsync(() async {
+          unawaited(refresh().whenComplete(() => done = true));
+        });
+        await _wait(tester, () => done);
+        expect(desk.checks, refresh == pull ? 1 : 0);
+      }
+      expect(desk.pending.isCompleted, isFalse);
+      desk.pending.complete();
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 5));
+    },
+    variant: const TargetPlatformVariant({
+      TargetPlatform.iOS,
+      TargetPlatform.android,
+    }),
+  );
 
   testWidgets('缓存和失败刷新都不会推进今日盈亏或曲线', (tester) async {
     final actions = _Actions()..pending.complete(CorporateActionResult([]));
@@ -198,7 +251,10 @@ void main() {
             key.currentState!.stocks.single.currentPrice == 13,
       );
       expect(done, isFalse);
-      expect(find.text(L10n.t('dataRefreshing')), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('summary-refresh-indicator')),
+        findsOneWidget,
+      );
       await tester.runAsync(() async {
         expect((await IcloudStorage.loadLocalTodayProfit()).baseline, isNull);
       });
@@ -235,7 +291,10 @@ void main() {
       await _wait(tester, () => done && (blocksSample || queuedDone));
       await tester.runAsync(() => refresh);
       await tester.pump();
-      expect(find.text(L10n.t('dataRefreshing')), findsNothing);
+      expect(
+        find.byKey(const ValueKey('summary-refresh-indicator')),
+        findsNothing,
+      );
       expect(quotes.forced, everyElement(isTrue));
       if (blocksSample) {
         await tester.runAsync(() async {

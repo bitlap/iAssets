@@ -1,5 +1,5 @@
-• Atualize a partir da compilação 148 sem apagar o app e confira o modelo de cada agente. Pesquisas da 133 ou anteriores não serão importadas.
-• Confira se os novos agentes usam o intervalo de 3 horas e os anteriores mantêm suas configurações. Permita notificações. A primeira sincronização deve ser silenciosa. Confira os avisos seguintes na Central de Notificações.
+• Atualize a partir da compilação 149 sem apagar o app e confira o modelo de cada agente. Pesquisas da 133 ou anteriores não serão importadas.
+• Puxe para baixo para atualizar as ações. Confira a posição do total de ativos e o lucro ou prejuízo de hoje nas ações dos EUA. A mesma fonte em duas categorias deve contar apenas uma vez.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

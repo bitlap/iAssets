@@ -1,5 +1,5 @@
-• Uygulamayı silmeden 148 numaralı derlemeden güncelleyin ve her ajanın modelini kontrol edin. 133 ve önceki derlemelerdeki araştırmalar aktarılmaz.
-• Yeni temsilcilerin 3 saatlik aralık kullandığını ve mevcut aralıkların korunduğunu doğrulayın. Bildirimlere izin verin. İlk eşzamanlama sessiz olmalı. Sonraki güncellemeleri Bildirim Merkezi’nde kontrol edin.
+• Uygulamayı silmeden 149 numaralı derlemeden güncelleyin ve her ajanın modelini kontrol edin. 133 ve önceki derlemelerdeki araştırmalar aktarılmaz.
+• Hisseleri yenilemek için aşağı çekin. Toplam varlıkların konumunu ve ABD hisselerinin bugünkü kâr veya zararını kontrol edin. İki kategorideki aynı kaynak yalnızca bir kez sayılmalı.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler hesap verilerini içeren biçim 4 yedeklerini içe aktaramaz. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

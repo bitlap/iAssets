@@ -65,6 +65,13 @@ class ResearchPlan {
     this.paused = false,
   }) : sources = subscriptions;
 
+  /// Match the HTTPS request target. Query ordering, repeated parameters,
+  /// path case and non-root trailing slashes can carry publisher semantics.
+  static String canonicalFeedUrl(String address) {
+    final uri = Uri.parse(address).normalizePath();
+    return (uri.path.isEmpty ? uri.replace(path: '/') : uri).toString();
+  }
+
   static bool accepts(String s) {
     final uri = Uri.tryParse(s);
     return s.length <= 512 &&

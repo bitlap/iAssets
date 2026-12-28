@@ -1,5 +1,5 @@
-• Aktualizujte ze sestavení 148 bez smazání aplikace a ověřte modely agentů. Výzkum ze sestavení 133 a starších se nepřenese.
-• Ověřte, že noví agenti mají interval 3 hodiny a původní nastavení zůstala zachována. Povolte oznámení. První synchronizace má být tichá, další změny najdete v Oznamovacím centru.
+• Aktualizujte ze sestavení 149 bez smazání aplikace a ověřte modely agentů. Výzkum ze sestavení 133 a starších se nepřenese.
+• Stažením obnovte akcie. Zkontrolujte polohu celkových aktiv a dnešní zisk či ztrátu u amerických akcií. Stejný zdroj ve více kategoriích se má počítat jen jednou.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

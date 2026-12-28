@@ -52,6 +52,7 @@ class _SubscriptionChanged implements Exception {
 typedef FeedBatch = ({
   List<PublicEvidence> events,
   Map<String, String> bodies,
+  Map<String, String> guids,
   int fetched,
 });
 
@@ -165,6 +166,36 @@ class ResearchDesk extends ChangeNotifier {
   Future<void> _load() async {
     if (transient) return;
     _journals.addAll(await archive.load());
+    _loaded = true;
+    _syncBadge();
+    if (latestUnread != null) notifyListeners();
+  }
+
+  ({String agentId, String sourceId})? get latestUnread {
+    ({String agentId, String sourceId})? target;
+    var latest = 0;
+    for (final agent in _journals.entries) {
+      for (final source in agent.value.unread.entries) {
+        if (source.value <= latest) continue;
+        latest = source.value;
+        target = (agentId: agent.key, sourceId: source.key);
+      }
+    }
+    return target;
+  }
+
+  Future<void> markSourceRead(String agent, String source, int stamp) async {
+    final unread = _journals[agent]?.unread;
+    if (unread == null || unread[source] != stamp) return;
+    try {
+      if (!transient) await archive.markRead(agent, source, stamp);
+    } catch (_) {
+      // Keep the indicator until the acknowledgement can be persisted.
+      return;
+    }
+    if (unread[source] != stamp) return;
+    unread.remove(source);
+    notifyListeners();
   }
 
   Future<void> setFeedback(
@@ -216,13 +247,15 @@ class ResearchDesk extends ChangeNotifier {
     for (final f in before.plan.sources) {
       final key = FeedSource(f.address, f.branch).id;
       if (active.contains(key)) continue;
-      _recent.remove(key);
+      _recent.remove(FeedSource(f.address, f.branch).cacheKey);
       if (after == null || j == null) continue;
       j.events.removeWhere(
         (id, e) => e.branch == f.branch && (j.origins[id] ?? key) == key,
       );
       j.checked.remove(key);
       j.manualAt.remove(key);
+      j.unread.remove(key);
+      j.feedKeys.remove(key);
       j.attempts.remove(key);
     }
     if (after != null && j != null) {
@@ -244,7 +277,8 @@ class ResearchDesk extends ChangeNotifier {
     if (fetcher != null) {
       return (
         events: await fetcher!(feed),
-        bodies: <String, String>{},
+        guids: feed.guids,
+        bodies: feed.excerpts,
         fetched: DateTime.now().millisecondsSinceEpoch,
       );
     }
@@ -256,7 +290,34 @@ class ResearchDesk extends ChangeNotifier {
     return (
       events: result.events,
       bodies: feed.excerpts,
+      guids: feed.guids,
       fetched: DateTime.now().millisecondsSinceEpoch,
+    );
+  }
+
+  FeedBatch _forSubscription(FeedBatch batch, FeedSource feed) {
+    if (identical(batch.guids, feed.guids)) return batch;
+    final events = <PublicEvidence>[];
+    final bodies = <String, String>{}, guids = <String, String>{};
+    for (final e in batch.events) {
+      final guid = batch.guids[e.id];
+      final id = guid == null ? e.id : feed.eventId(guid);
+      if (guid != null) guids[id] = guid;
+      if (batch.bodies[e.id] case final body?) bodies[id] = body;
+      events.add((
+        id: id,
+        branch: feed.branch,
+        version: e.version,
+        source: e.source,
+        fact: e.fact,
+        publishedAt: e.publishedAt,
+      ));
+    }
+    return (
+      events: events,
+      bodies: bodies,
+      guids: guids,
+      fetched: batch.fetched,
     );
   }
 
@@ -342,7 +403,8 @@ class ResearchDesk extends ChangeNotifier {
         j.attempts[feed.id] = DateTime.now().millisecondsSinceEpoch;
         Future<FeedBatch>? owned;
         try {
-          final recent = _recent[feed.id];
+          final key = feed.cacheKey;
+          final recent = _recent[key];
           final checked = j.checked[feed.id] ?? 0;
           final cached =
               !manual &&
@@ -352,7 +414,7 @@ class ResearchDesk extends ChangeNotifier {
               ? recent
               : await archive.sharedBatch(
                   a.id,
-                  feed.id,
+                  feed,
                   checked,
                   manual: manual,
                   interval: interval,
@@ -361,25 +423,28 @@ class ResearchDesk extends ChangeNotifier {
           final items =
               cached ??
               await _requests.putIfAbsent(
-                feed.id,
+                key,
                 () => owned = _fetch(feed, valid, deadline),
               );
+          final local = _forSubscription(items, feed);
           final now = items.fetched;
           if (!valid()) return;
           final committed = await archive.ingest(
             a,
             feed.id,
-            items.events,
-            items.bodies,
+            local.events,
+            local.bodies,
             now,
             j.lastAlert,
+            feedKey: key,
+            guids: local.guids,
             manual: manual,
             scheduledFeed: Platform.isAndroid && !foreground ? feed : null,
           );
           if (!valid()) return;
-          if ((_recent[feed.id]?.fetched ?? 0) < now) {
-            _recent.remove(feed.id);
-            _recent[feed.id] = items;
+          if ((_recent[key]?.fetched ?? 0) < now) {
+            _recent.remove(key);
+            _recent[key] = items;
             if (_recent.length > 16) _recent.remove(_recent.keys.first);
           }
           // SQLite retains excerpts. Read them when the story is opened.
@@ -389,6 +454,7 @@ class ResearchDesk extends ChangeNotifier {
             committed.accepted,
             DateTime.fromMillisecondsSinceEpoch(now),
           );
+          j.feedKeys[feed.id] = key;
           if (manual) j.manualAt[feed.id] = now;
           added += committed.added;
           final alert = committed.alert;
@@ -398,6 +464,7 @@ class ResearchDesk extends ChangeNotifier {
             reservedAlert = j.lastAlert = now;
           }
           if (committed.updates > 0) {
+            j.unread[feed.id] = now;
             changedFeeds++;
             changedItems += committed.updates;
           }
@@ -408,8 +475,8 @@ class ResearchDesk extends ChangeNotifier {
           issues[feed.id] = ResearchFailure.from(error);
         } finally {
           // Keep the response in flight until its checkpoint is visible.
-          if (owned != null && identical(_requests[feed.id], owned)) {
-            _requests.remove(feed.id);
+          if (owned != null && identical(_requests[feed.cacheKey], owned)) {
+            _requests.remove(feed.cacheKey);
           }
           if (retry) _retrying.remove(a.id);
         }
@@ -515,6 +582,52 @@ class ResearchDesk extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void>? _stockCheck;
+
+  // A pull on Stocks must never enter report automation or bypass feed TTLs.
+  Future<void> checkStockNews() {
+    if (transient || !ProService.instance.isPro) return Future.value();
+    return _stockCheck ??= _checkStockNews().whenComplete(
+      () => _stockCheck = null,
+    );
+  }
+
+  Future<void> _checkStockNews() async {
+    final epoch = _epoch, revision = _revision;
+    bool eligible() =>
+        epoch == _epoch && revision == _revision && ProService.instance.isPro;
+    try {
+      final agents = await SqliteResearchStore(directory: directory).load();
+      if (!eligible() || agents.isEmpty) return;
+      await load();
+      await _refreshDueFeeds(agents, eligible: eligible);
+    } catch (_) {
+      // Source errors are recorded by refresh. Storage failures can wait for
+      // the next check and must not change the stock refresh result.
+    }
+  }
+
+  Future<bool> _refreshDueFeeds(
+    List<ResearchAgent> agents, {
+    required bool Function() eligible,
+    DateTime? deadline,
+  }) async {
+    final active = agents
+        .where((a) => a.plan.hours > 0 && !a.plan.paused)
+        .toList();
+    int last(ResearchAgent a) =>
+        journal(a.id).attempts.values.fold(0, (a, b) => a > b ? a : b);
+    active.sort((a, b) => last(a).compareTo(last(b)));
+    for (final a in active) {
+      if (!eligible() ||
+          (deadline != null && DateTime.now().isAfter(deadline))) {
+        break;
+      }
+      await refresh(a, deadline: deadline);
+    }
+    return !active.any((a) => failed.contains(a.id));
+  }
+
   Future<bool> catchUp({
     bool background = false,
     bool reschedule = true,
@@ -524,6 +637,8 @@ class ResearchDesk extends ChangeNotifier {
     try {
       final agents = await const SqliteResearchStore().load();
       if (agents.isEmpty) {
+        _loaded = true;
+        _syncBadge();
         if (Platform.isAndroid &&
             !background &&
             reschedule &&
@@ -583,20 +698,11 @@ class ResearchDesk extends ChangeNotifier {
       final deadline = background
           ? DateTime.now().add(Duration(seconds: Platform.isIOS ? 23 : 90))
           : null;
-      final active = agents
-          .where((a) => a.plan.hours > 0 && !a.plan.paused)
-          .toList();
-      int last(ResearchAgent a) =>
-          journal(a.id).attempts.values.fold(0, (a, b) => a > b ? a : b);
-      active.sort((a, b) => last(a).compareTo(last(b)));
-      for (final a in active) {
-        if (epoch != _epoch ||
-            revision != _revision ||
-            (deadline != null && DateTime.now().isAfter(deadline))) {
-          break;
-        }
-        await refresh(a, deadline: deadline);
-      }
+      final feedsOk = await _refreshDueFeeds(
+        agents,
+        eligible: () => epoch == _epoch && revision == _revision,
+        deadline: deadline,
+      );
       if (agents.any((a) => a.plan.hasReports)) {
         final pro = ProService.instance;
         if (background && !pro.isPro) await pro.refresh();
@@ -609,20 +715,60 @@ class ResearchDesk extends ChangeNotifier {
           );
         }
       }
-      return epoch == _epoch && !active.any((a) => failed.contains(a.id));
+      return epoch == _epoch && feedsOk;
     } catch (_) {
       return false;
     }
   }
 
+  int get unreadSourceCount => {
+    for (final journal in _journals.values)
+      for (final source in journal.unread.keys)
+        journal.feedKeys[source] ?? source,
+  }.length;
+
+  bool _loaded = false, _badgeEnabled = false;
+  int? _badgeCount;
+  Future<void> _badgeWrites = Future.value();
+
+  void _syncBadge() {
+    if (!_badgeEnabled) return;
+    final pro = ProService.instance;
+    if (pro.loading || (pro.isPro && !_loaded)) return;
+    final count = pro.isPro ? unreadSourceCount : 0;
+    if (_badgeCount == count) return;
+    _badgeCount = count;
+    // Serialize writes so a delayed update cannot undo a later read.
+    _badgeWrites = _badgeWrites.then((_) async {
+      if (_badgeCount != count) return;
+      try {
+        await exploreChannel.invokeMethod<void>('newsBadge', {'count': count});
+      } on PlatformException {
+        if (_badgeCount == count) _badgeCount = null;
+      } on MissingPluginException {
+        _badgeEnabled = false;
+      }
+    });
+  }
+
   Future<void> install() async {
     if (!Platform.isIOS) return;
+    if (!_badgeEnabled && identical(this, shared)) {
+      _badgeEnabled = true;
+      addListener(_syncBadge);
+      ProService.instance.addListener(_syncBadge);
+      _syncBadge();
+    }
     exploreChannel.setMethodCallHandler((call) async {
       if (call.method == 'expired') {
         _epoch++;
         return null;
       }
-      if (call.method == 'refresh') return catchUp(background: true);
+      if (call.method == 'refresh') {
+        final ok = await catchUp(background: true);
+        await _badgeWrites;
+        return ok;
+      }
       throw MissingPluginException();
     });
     try {

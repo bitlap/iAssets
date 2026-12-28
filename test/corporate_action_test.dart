@@ -56,6 +56,58 @@ class _DueSplitService extends CorporateActionService {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test('US calendar outage permits verified current history only, including two accounts and fractional shares', () async {
+    final now = DateTime.utc(2026, 12, 28, 16);
+    var stamp = now;
+    var calls = 0, calendarCalls = 0;
+    final service = CorporateActionService(
+      clock: () => now,
+      client: MockClient((req) async {
+        if (req.url.host == 'api.nasdaq.com') {
+          calendarCalls++;
+          return http.Response('timeout', 503);
+        }
+        calls++;
+        final seconds = stamp.millisecondsSinceEpoch ~/ 1000;
+        return http.Response(
+          jsonEncode({
+            'chart': {
+              'result': [
+                {
+                  'meta': {
+                    'symbol': 'TEST',
+                    'exchangeTimezoneName': 'America/New_York',
+                    'regularMarketTime': seconds,
+                  },
+                  'timestamp': [seconds],
+                },
+              ],
+            },
+          }),
+          200,
+        );
+      }),
+    );
+    addTearDown(service.dispose);
+    final first = stock(shares: 0.0184), second = first.openIn('Broker');
+    final positions = [first, second];
+    expect(
+      await service.performanceStatus(positions, {}),
+      CorporatePerformanceStatus.ready,
+    );
+    expect(calls, 1);
+    stamp = now.subtract(const Duration(days: 3));
+    expect(
+      await service.performanceStatus(positions, {}),
+      CorporatePerformanceStatus.unavailable,
+    );
+    expect(calendarCalls, 1);
+    expect(
+      const CorporateActionResult([], partial: true).canVerifyHistory,
+      isFalse,
+    );
+  });
+
   test('同一拆股逐账户确认，全部处理后才能继续记录收益', () async {
     final first = stock(), other = stock().openIn('IBKR');
     final service = _DueSplitService();

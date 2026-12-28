@@ -1,3 +1,4 @@
+import '../../ai/research/research_desk.dart';
 import '../../services/closed_profit.dart';
 import '../common/data_load_status.dart';
 import '../asset/institution_picker.dart';
@@ -77,6 +78,7 @@ class StockPortfolioPage extends StatefulWidget {
   final String selectedCurrency;
   final CorporateActionService? corporateActionService;
   final StockQuoteService? quoteService;
+  final ResearchDesk? researchDesk;
   final DividendAnnouncementService? dividendService;
   final FutureOr<void> Function(String)? onCurrencyChanged;
   final VoidCallback? onHeaderChanged;
@@ -92,6 +94,7 @@ class StockPortfolioPage extends StatefulWidget {
     super.key,
     this.corporateActionService,
     this.quoteService,
+    this.researchDesk,
     this.onGuide,
     this.onFirstTrade,
     this.dividendService,
@@ -155,17 +158,21 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     _filterMarket = null;
     _expandedPositionKey = null;
   });
+  final _exploreNavigator = GlobalKey<NavigatorState>();
   Widget? _explore;
   bool _canSplitExplore = false;
 
   bool _openingExplore = false;
 
   Future<void> openExplore() async {
-    if (_explore != null || _openingExplore || !widget.active) return;
+    if (_openingExplore || !widget.active) return;
+    final existingPane = _exploreNavigator.currentState;
+    if (_explore != null && existingPane == null) return;
     setState(() => _openingExplore = true);
     try {
       await StockExploreAction(stocks).openExplore(
         context,
+        existingPane: existingPane,
         isActive: () => widget.active,
         present: (page) {
           if (!_canSplitExplore) return false;
@@ -335,9 +342,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
           final result = await _corporateService.fetch(stock, force: force);
           if (!mounted) return;
           final key = _security(stock);
-          if (result.unavailable ||
-              result.partial ||
-              result.conflictingIds.isNotEmpty) {
+          if (!result.canVerifyHistory) {
             _verifiedCorporate.remove(key);
           } else {
             _verifiedCorporate.add(key);
@@ -891,26 +896,85 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     );
   }
 
+  Future<void> _pullToRefresh() {
+    final quotes = _manualRefresh();
+    if (_demo == null && StockExploreAction.supported) {
+      unawaited((widget.researchDesk ?? ResearchDesk.shared).checkStockNews());
+    }
+    return quotes;
+  }
+
   Future<void> _manualRefresh() async {
     setState(() => _manualRefreshes++);
     try {
       final complete = await refreshQuotes();
       if (!mounted) return;
-      if (complete &&
-          (_lastProfitWrite.accepted ||
-              !stocks.any((stock) => stock.shares > 0))) {
+      if (_demo != null ||
+          (complete &&
+              (_lastProfitWrite.accepted ||
+                  !stocks.any((stock) => stock.shares > 0)))) {
         CenterToast.success(context, L10n.t('operationCompleted'));
       } else {
-        CenterToast.warning(
-          context,
-          L10n.t(_quoteTimedOut ? 'operationTimeout' : 'analysisUnavailable'),
-        );
+        CenterToast.warning(context, _refreshProblem());
       }
     } catch (error) {
       if (mounted) CenterToast.failure(context, error);
     } finally {
       if (mounted) setState(() => _manualRefreshes--);
     }
+  }
+
+  String _refreshProblem() {
+    if (_quoteTimedOut) return L10n.t('operationTimeout');
+    if (stocks.any((s) => s.hasTradeConflict)) {
+      return L10n.t('syncTradeConflict');
+    }
+    if (!StockDataManager.hasCompletePositionHistory(
+      stocks,
+      _operationRecords,
+    )) {
+      return L10n.t('corporateReview');
+    }
+    if (_quoteRefreshFailed) {
+      if (!_exchangeRateService.canSample &&
+          stocks.any(
+            (s) =>
+                s.shares > 0 &&
+                ExchangeRateService.requiresExchangeRate(
+                  s.currency,
+                  AppConfig.defaultCurrency,
+                ),
+          )) {
+        return L10n.t('exchangeRateIncomplete');
+      }
+      return L10n.t('analysisCached');
+    }
+    if (!_canRecordCorporatePerformance) {
+      final missing = stocks.where(
+        (s) =>
+            !s.isCustom &&
+            s.shares > 0 &&
+            !_verifiedCorporate.contains(_security(s)),
+      );
+      if (missing.any(
+        (s) => _corporateConflicts[_security(s)]?.isNotEmpty == true,
+      )) {
+        return L10n.t('corporateSourceConflict');
+      }
+      return [
+        L10n.t('corporateActions'),
+        if (missing.isEmpty)
+          L10n.t('corporateDue')
+        else ...[
+          L10n.t('aiRefreshFailed'),
+          ...missing.map((s) => s.symbol).toSet().take(3),
+        ],
+      ].join(' · ');
+    }
+    if (_lastProfitWrite == SampleWriteResult.failed) {
+      return L10n.t('operationStorageError');
+    }
+    return [L10n.t('assetTodayProfit'), L10n.t('aiRefreshFailed')].join(' · ');
   }
 
   Future<bool> _refreshAll({
@@ -2100,6 +2164,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                 start: split ? (constraints.maxWidth + 1) / 2 : 0,
                 end: 0,
                 child: StockExplorePane(
+                  navigator: _exploreNavigator,
                   active: widget.active,
                   page: page,
                   onClose: () => setState(() => _explore = null),
@@ -2116,7 +2181,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     if (!_stocksLoaded) {
       return PortfolioPanes(
         history: split ? const SizedBox.shrink() : null,
-        onRefresh: _manualRefresh,
+        onRefresh: _pullToRefresh,
         slivers: [
           SliverEmptyState(
             bottomInset: FloatingBottomBar.contentInset(context),
@@ -2144,7 +2209,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       behavior: HitTestBehavior.deferToChild,
       onTap: collapseExpandedStock,
       child: PortfolioPanes(
-        onRefresh: _manualRefresh,
+        onRefresh: _pullToRefresh,
         controller: _scrollController,
         history: wide
             ? Offstage(offstage: split, child: _historyPage(embedded: true))

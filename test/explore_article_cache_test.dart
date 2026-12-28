@@ -64,6 +64,48 @@ void main() {
     }
   });
   tearDown(() async => root.delete(recursive: true));
+  test('unread survives no-op refresh and restart, acknowledgements are scoped and versioned', () async {
+    await desk.load();
+    expect(desk.latestUnread, isNull);
+    final stamp = date.millisecondsSinceEpoch;
+    for (final agent in agents) {
+      final time = stamp + (agent.id == 'a' ? 1 : 2);
+      for (final offset in [0, 10]) {
+        await desk.archive.ingest(
+          agent,
+          origin,
+          [event(4)],
+          {},
+          time + offset,
+          0,
+        );
+      }
+    }
+    final restored = ResearchDesk(directory: root);
+    await restored.load();
+    expect(restored.unreadSourceCount, 1);
+    expect(restored.latestUnread, (agentId: 'b', sourceId: origin));
+    await restored.archive.ingest(
+      agents.last,
+      origin,
+      [event(5)],
+      {},
+      stamp + 30,
+      0,
+    );
+    await restored.markSourceRead('b', origin, stamp + 2);
+    final newer = ResearchDesk(directory: root);
+    await newer.load();
+    expect(newer.journal('b').unread[origin], stamp + 30);
+    await newer.markSourceRead('b', origin, stamp + 30);
+    expect(newer.unreadSourceCount, 1);
+    expect(newer.latestUnread, (agentId: 'a', sourceId: origin));
+    await newer.clearMemory('a');
+    final last = ResearchDesk(directory: root);
+    await last.load();
+    expect(last.latestUnread, isNull);
+    expect(last.unreadSourceCount, 0);
+  });
   Future<Map<int, ArticleContext>> read(
     String agent,
     SearchArticles? fetch, {

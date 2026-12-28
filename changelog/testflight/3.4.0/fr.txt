@@ -1,5 +1,5 @@
-• Mettez à jour depuis le build 148 sans supprimer l’app et vérifiez le modèle de chaque agent. Les recherches du build 133 ou antérieur ne seront pas importées.
-• Vérifiez que les nouveaux agents utilisent un intervalle de 3 h et que les anciens réglages sont conservés. Autorisez les notifications. La première synchronisation reste silencieuse. Consultez les alertes suivantes dans le centre de notifications.
+• Mettez à jour depuis le build 149 sans supprimer l’app et vérifiez le modèle de chaque agent. Les recherches du build 133 ou antérieur ne seront pas importées.
+• Tirez vers le bas pour actualiser les actions. Vérifiez la position du total des actifs et les gains ou pertes du jour sur les actions américaines. Un flux dans deux catégories ne doit compter qu’une fois.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

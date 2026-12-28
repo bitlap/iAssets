@@ -61,8 +61,27 @@ class PortfolioSummaryContent extends StatelessWidget {
             children: [
               Flexible(child: heading),
               const SizedBox(width: 6),
-              Icon(Icons.help_outline, size: 14, color: AppColors.warning),
-              if (status != null) ...[
+              // Keep the title and amount stationary while refreshing stocks.
+              if (trailing != null && status != null)
+                Semantics(
+                  liveRegion: true,
+                  label: L10n.t(
+                    dataPhase == DataLoadPhase.refreshing
+                        ? 'dataRefreshing'
+                        : 'dataReading',
+                  ),
+                  child: SizedBox.square(
+                    key: const ValueKey('summary-refresh-indicator'),
+                    dimension: 14,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 1.5,
+                      color: AppColors.accent,
+                    ),
+                  ),
+                )
+              else
+                Icon(Icons.help_outline, size: 14, color: AppColors.warning),
+              if (trailing == null && status != null) ...[
                 const SizedBox(width: 6),
                 Flexible(child: status),
               ],

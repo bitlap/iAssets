@@ -92,6 +92,13 @@ class FeedSource implements ResearchSource {
   final String address;
   late final bool isSearch = Uri.parse(address).host == CompanySearch.host;
   String? feedTitle;
+  // Retain publisher identities so a shared batch can reconstruct the exact
+  // event IDs used by each existing subscription.
+  final guids = <String, String>{};
+  late final String cacheKey = researchId(
+    ResearchPlan.canonicalFeedUrl(address),
+  );
+  String eventId(String guid) => researchId('$id|$guid');
   final excerpts = <String, String>{};
   final ResearchBranch branch;
   final http.Client? client;
@@ -182,6 +189,7 @@ class FeedSource implements ResearchSource {
   List<PublicEvidence> parse(String body, {bool catalog = false}) {
     feedTitle = null;
     excerpts.clear();
+    guids.clear();
     final document = protocols.decode(body);
     final name = document.title.replaceAll(RegExp(r'\s+'), ' ').trim();
     feedTitle = name.isNotEmpty && name.length <= 48 ? name : null;
@@ -227,7 +235,8 @@ class FeedSource implements ResearchSource {
         continue;
       }
       final guid = e.guid.isEmpty ? uri.toString() : e.guid;
-      final key = researchId('$id|$guid');
+      final key = eventId(guid);
+      guids[key] = guid;
       // Keep bundled feeds headline-only even without a publisher-specific policy.
       final raw = catalog || isSearch || filing || publisher != null
           ? ''

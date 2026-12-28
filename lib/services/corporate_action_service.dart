@@ -1,4 +1,6 @@
 import '../utils/corporate_action_policy.dart';
+import '../utils/trading_day_util.dart';
+import '../models/stock_search_models.dart';
 
 import 'dart:convert';
 
@@ -14,6 +16,12 @@ import 'nasdaq_client.dart';
 class CorporateActionResult {
   final List<CorporateAction> events;
   final bool unavailable, cached, partial;
+  // A future calendar outage alone cannot invalidate current split history.
+  final bool calendarMissingOnly;
+  bool get canVerifyHistory =>
+      !unavailable &&
+      (!partial || calendarMissingOnly) &&
+      conflictingIds.isEmpty;
   final DateTime? requestedAt;
   final Set<String> conflictingIds;
   const CorporateActionResult(
@@ -21,6 +29,7 @@ class CorporateActionResult {
     this.unavailable = false,
     this.cached = false,
     this.partial = false,
+    this.calendarMissingOnly = false,
     this.requestedAt,
     this.conflictingIds = const {},
   });
@@ -37,7 +46,7 @@ class CorporateActionService {
   final _pending = <String, Future<CorporateActionResult>>{};
   late final _nasdaq = NasdaqClient(_client, _clock);
   Future<Map<String, dynamic>>? _calendar;
-  DateTime? _calendarTime;
+  DateTime? _calendarTime, _calendarRetryAt;
   CorporateActionService({http.Client? client, DateTime Function()? clock})
     : _client = client ?? http.Client(),
       _clock = clock ?? DateTime.now;
@@ -66,6 +75,7 @@ class CorporateActionService {
     if (_pending[key] case final pending?) return pending;
     final previous = _cache[key];
     if (!force &&
+        previous?.partial == false &&
         previous?.requestedAt != null &&
         _clock().difference(previous!.requestedAt!) <
             const Duration(hours: 6)) {
@@ -93,8 +103,20 @@ class CorporateActionService {
           merged.values.toList()
             ..sort((a, b) => a.effectiveAt.compareTo(b.effectiveAt)),
           partial: true,
+          calendarMissingOnly: result.calendarMissingOnly,
+          conflictingIds: {
+            ...previous.conflictingIds,
+            for (final e in result.events)
+              if (previous.events.any(
+                (old) =>
+                    old.id == e.id && (old.factor - e.factor).abs() > 1e-10,
+              ))
+                e.id,
+          },
           cached: true,
-          requestedAt: previous.requestedAt,
+          requestedAt: result.calendarMissingOnly
+              ? result.requestedAt
+              : previous.requestedAt,
         );
         _cache[key] = retained;
         return retained;
@@ -111,7 +133,7 @@ class CorporateActionService {
   }
 
   /// Background work must not persist P&L while share units are uncertain.
-  /// Source outages skip this sample rather than overwrite it with an estimate.
+  /// Unverified history and unresolved splits block sampling.
   Future<bool> canRecordPerformance(
     List<StockModel> stocks,
     Map<String, List<OperationRecord>> records, {
@@ -132,7 +154,7 @@ class CorporateActionService {
       while (queue.isNotEmpty && !needsReview && !unavailable) {
         final positions = queue.removeLast();
         final result = await fetch(positions.first);
-        unavailable |= result.unavailable || result.partial;
+        unavailable |= !result.canVerifyHistory;
         needsReview |=
             result.conflictingIds.isNotEmpty ||
             positions.any(
@@ -164,6 +186,7 @@ class CorporateActionService {
     final time = _clock();
     final rows = <CorporateAction>[];
     var success = false;
+    var currentHistory = false;
     var symbols = DividendAnnouncementService.yahooSymbols(stock);
     if (stock.marketType == MarketUtil.exchangeSH) {
       symbols = ['${stock.symbol}.SS'];
@@ -182,6 +205,8 @@ class CorporateActionService {
         );
         rows.addAll(parseYahoo(data, stock: stock, providerSymbol: symbol));
         success = true;
+        final chart = (data['chart']['result'] as List).single as Map;
+        currentHistory = _coversUsSession(chart, time);
         break;
       } catch (_) {
         /* Try the next explicit market-qualified symbol. */
@@ -191,6 +216,9 @@ class CorporateActionService {
     if (MarketUtil.isUSMarket(stock.marketType) &&
         stock.marketType != MarketUtil.exchangeOTCBB) {
       try {
+        if (_calendarRetryAt?.isAfter(time) == true) {
+          throw const FormatException('Calendar cooling down');
+        }
         if (_calendar == null ||
             _calendarTime == null ||
             time.difference(_calendarTime!) >= const Duration(hours: 6)) {
@@ -201,6 +229,9 @@ class CorporateActionService {
         success = true;
       } catch (_) {
         _calendar = null;
+        if (_calendarRetryAt?.isAfter(time) != true) {
+          _calendarRetryAt = _clock().add(const Duration(minutes: 5));
+        }
         partial = true;
       }
     }
@@ -220,9 +251,35 @@ class CorporateActionService {
         ..sort((a, b) => a.effectiveAt.compareTo(b.effectiveAt)),
       unavailable: !success,
       partial: partial,
+      calendarMissingOnly: partial && currentHistory,
       conflictingIds: conflicts,
       requestedAt: success ? time : null,
     );
+  }
+
+  // A calendar lists upcoming actions. Only rely on the security's own
+  // history without that calendar if it covers the latest US session.
+  static bool _coversUsSession(Map chart, DateTime now) {
+    final meta = chart['meta'] as Map;
+    final stamp = StockQuote.epochTime(meta['regularMarketTime']);
+    final timestamps = chart['timestamp'];
+    if (stamp == null ||
+        meta['exchangeTimezoneName'] != 'America/New_York' ||
+        timestamps is! List ||
+        timestamps.isEmpty ||
+        StockQuote.epochTime(timestamps.last) == null ||
+        stamp.isAfter(now.add(const Duration(minutes: 2)))) {
+      return false;
+    }
+    final eastern = TradingDayUtil.toEastern(now);
+    var session = DateTime.utc(eastern.year, eastern.month, eastern.day, 9, 30);
+    if (eastern.isBefore(session)) {
+      session = session.subtract(const Duration(days: 1));
+    }
+    while (session.weekday > DateTime.friday) {
+      session = session.subtract(const Duration(days: 1));
+    }
+    return !TradingDayUtil.toEastern(stamp).isBefore(session);
   }
 
   static List<CorporateAction> parseYahoo(

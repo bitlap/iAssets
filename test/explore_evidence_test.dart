@@ -26,7 +26,7 @@ class _Archive extends ResearchArchive {
   @override
   Future<FeedBatch?> sharedBatch(
     String agent,
-    String origin,
+    FeedSource feed,
     int checked, {
     required bool manual,
     required int interval,
@@ -48,6 +48,8 @@ class _Archive extends ResearchArchive {
     int now,
     int lastAlert, {
     FeedSource? scheduledFeed,
+    String? feedKey,
+    Map<String, String> guids = const {},
     bool manual = false,
   }) async => (alert: false, updates: 0, added: batch.length, accepted: batch);
 
@@ -138,6 +140,63 @@ class _Desk extends ResearchDesk {
 }
 
 void main() {
+  for (final newsOnly in [true, false]) {
+    testWidgets(
+      'stock shortcut (existing pane: $newsOnly) selects the owning agent and expands only the latest unread source',
+      (t) async {
+        final store = MemoryResearchStore();
+        final desk = ResearchDesk(transient: true);
+        const first = (
+          address: 'https://example.org/a',
+          branch: ResearchBranch.company,
+          purpose: 'First source',
+        );
+        const second = (
+          address: 'https://example.org/b',
+          branch: ResearchBranch.company,
+          purpose: 'Second source',
+        );
+        final one = FeedSource(first.address, first.branch).id;
+        final two = FeedSource(second.address, second.branch).id;
+        await store.save([
+          ResearchAgent(
+            id: 'other',
+            name: 'Other',
+            plan: const ResearchPlan(paused: true, subscriptions: [first]),
+          ),
+          ResearchAgent(
+            id: 'target',
+            name: 'Target',
+            plan: const ResearchPlan(
+              paused: true,
+              subscriptions: [first, second],
+            ),
+          ),
+        ]);
+        desk.journal('target').unread.addAll({one: 1, two: 2});
+        await t.pumpWidget(
+          MaterialApp(
+            home: ExplorePage(
+              store: store,
+              desk: desk,
+              initialNews: desk.latestUnread,
+              newsOnly: newsOnly,
+            ),
+          ),
+        );
+        await t.pumpAndSettle();
+        expect(find.text('Second source'), findsOneWidget);
+        final tiles = t.widgetList<ExpansionTile>(find.byType(ExpansionTile));
+        expect(tiles.first.key, PageStorageKey(two));
+        expect(tiles.first.initiallyExpanded, isTrue);
+        expect(desk.latestUnread, (agentId: 'target', sourceId: one));
+        await t.ensureVisible(find.text('First source'));
+        await t.tap(find.text('First source'));
+        await t.pumpAndSettle();
+        expect(desk.latestUnread, isNull);
+      },
+    );
+  }
   testWidgets('new feedback remembers by default, opt-out survives reopening', (
     t,
   ) async {

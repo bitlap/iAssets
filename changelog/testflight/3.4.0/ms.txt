@@ -1,5 +1,5 @@
-• Kemas kini daripada binaan 148 tanpa memadamkan aplikasi dan semak model setiap ejen. Penyelidikan daripada binaan 133 atau lebih awal tidak diimport.
-• Semak bahawa ejen baharu menggunakan selang 3 jam dan selang lama dikekalkan. Benarkan pemberitahuan. Penyegerakan pertama tidak menghantar notis. Semak kemas kini seterusnya di Pusat Pemberitahuan.
+• Kemas kini daripada binaan 149 tanpa memadamkan aplikasi dan semak model setiap ejen. Penyelidikan daripada binaan 133 atau lebih awal tidak diimport.
+• Tarik ke bawah untuk memuat semula saham. Semak kedudukan jumlah aset dan untung rugi saham AS hari ini. Sumber yang sama dalam dua kategori hanya dikira sekali.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

@@ -25,9 +25,9 @@ class CatalogFeed {
   static Set<String>? _addresses;
   static Future<bool> contains(String address) async {
     final addresses = _addresses ??= (await load())
-        .map((entry) => entry.source.address)
+        .map((entry) => ResearchPlan.canonicalFeedUrl(entry.source.address))
         .toSet();
-    return addresses.contains(address);
+    return addresses.contains(ResearchPlan.canonicalFeedUrl(address));
   }
 
   static Future<List<CatalogFeed>> _read() async {

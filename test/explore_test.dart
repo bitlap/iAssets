@@ -1,3 +1,5 @@
+import 'package:assets/ai/research/research_desk.dart';
+
 import 'dart:async';
 import 'dart:io';
 
@@ -693,6 +695,66 @@ void main() {
     expect(await run(false), isEmpty);
     expect(provider.calls, 1);
     expect(await run(true), isEmpty);
+  });
+
+  testWidgets('stock research badge and destination follow Pro access', (
+    t,
+  ) async {
+    final desk = ResearchDesk.shared;
+    desk.journal('test').unread['feed'] = 1;
+    addTearDown(() async {
+      desk.journal('test').unread.clear();
+      await setTestPro(enabled: false);
+    });
+    await setTestPro(enabled: false);
+    const entry = StockExploreAction([]);
+    await t.pumpWidget(const MaterialApp(home: Scaffold(body: entry)));
+    final dot = find.byKey(const ValueKey('stock-explore-unread'));
+    expect(dot, findsNothing);
+    await setTestPro();
+    await t.pump();
+    expect(dot, findsOneWidget);
+    expect(find.descendant(of: dot, matching: find.text('1')), findsOneWidget);
+    expect(
+      t.getSize(find.byKey(const ValueKey('stock-explore'))).height,
+      greaterThanOrEqualTo(56),
+    );
+    await entry.openExplore(
+      t.element(find.byType(StockExploreAction)),
+      present: (page) {
+        expect((page as ExplorePage).initialNews, (
+          agentId: 'test',
+          sourceId: 'feed',
+        ));
+        return true;
+      },
+    );
+  });
+
+  testWidgets('stock shortcut fits narrow cards with a large unread count', (
+    t,
+  ) async {
+    await setTestPro();
+    final unread = ResearchDesk.shared.journal('many').unread;
+    addTearDown(() async {
+      unread.clear();
+      await setTestPro(enabled: false);
+    });
+    for (var i = 0; i < 100; i++) {
+      unread['feed-$i'] = i + 1;
+    }
+    await t.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: MediaQuery(
+            data: MediaQueryData(textScaler: TextScaler.linear(1.5)),
+            child: SizedBox(width: 78, child: StockExploreAction([])),
+          ),
+        ),
+      ),
+    );
+    expect(find.text('99+'), findsOneWidget);
+    expect(t.takeException(), isNull);
   });
 
   for (final result in ['lifetime', 'free', 'left']) {

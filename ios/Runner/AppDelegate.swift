@@ -880,7 +880,7 @@ private enum MaturityNotifications {
         let status = await center.notificationSettings().authorizationStatus
         result(status == .authorized || status == .provisional || status == .ephemeral)
       case "request":
-        result(try await center.requestAuthorization(options: [.alert, .sound]))
+        result(try await center.requestAuthorization(options: [.alert, .sound, .badge]))
       case "settings":
         result(await UIApplication.shared.open(URL(string: UIApplication.openNotificationSettingsURLString)!))
       case "schedule":

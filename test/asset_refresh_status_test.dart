@@ -1,3 +1,6 @@
+import 'package:assets/widgets/common/data_load_status.dart';
+import 'package:assets/widgets/explore/stock_explore_action.dart';
+
 import 'dart:async';
 import 'dart:io';
 
@@ -16,6 +19,46 @@ void main() {
   late Directory storage;
   setUpAll(() async => storage = await initializeTestStorage());
   tearDownAll(() => storage.deleteSync(recursive: true));
+
+  testWidgets('股票摘要刷新前后标题与金额位置不变', (tester) async {
+    const label = '全部账户 · 总资产';
+    const amount = r'$125.00';
+    for (final width in [260.0, 310.0, 374.0]) {
+      Future<void> show(bool loading) => tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SizedBox(
+              width: width,
+              child: PortfolioSummaryContent(
+                titleLabel: label,
+                amount: amount,
+                fitAmount: true,
+                usesExchangeRates: false,
+                metrics: const SizedBox(),
+                onHelp: () {},
+                trailing: const StockExploreAction([]),
+                dataPhase: loading ? DataLoadPhase.refreshing : null,
+              ),
+            ),
+          ),
+        ),
+      );
+      await show(false);
+      final a = tester.getRect(find.text(label));
+      final b = tester.getRect(find.text(amount));
+      await show(true);
+      expect(tester.getRect(find.text(label)), a);
+      expect(tester.getRect(find.text(amount)), b);
+      if (width == 260) {
+        expect(
+          find.byKey(const ValueKey('summary-refresh-indicator')),
+          findsOneWidget,
+        );
+      }
+      expect(tester.takeException(), isNull);
+    }
+    await tester.pumpWidget(const SizedBox());
+  }, variant: const TargetPlatformVariant({TargetPlatform.iOS}));
 
   testWidgets('资产首次读取和后台刷新使用统一状态并保留已有金额', (tester) async {
     await tester.runAsync(() async {

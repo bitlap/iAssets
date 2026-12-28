@@ -1,5 +1,5 @@
-• Opdater fra build 148 uden at slette appen, og tjek agenternes modeller. Analyser fra build 133 og tidligere overføres ikke.
-• Kontrollér, at nye agenter har et interval på 3 timer, og at tidligere valg bevares. Tillad notifikationer. Første synkronisering skal være lydløs. Se senere opdateringer i Notifikationscenter.
+• Opdater fra build 149 uden at slette appen, og tjek agenternes modeller. Analyser fra build 133 og tidligere overføres ikke.
+• Træk ned for at opdatere aktier. Tjek placeringen af de samlede aktiver og dagens gevinst eller tab på amerikanske aktier. Samme feed i flere kategorier skal kun tælle én gang.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

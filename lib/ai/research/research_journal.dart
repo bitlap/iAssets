@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart' show listEquals;
 
 import '../../l10n/l10n.dart';
 import '../core/research_limits.dart';
+import '../core/research_plan.dart' show ResearchStock;
 import '../feeds/feed_source.dart';
 import '../core/research_runtime.dart';
 import '../core/research_agent.dart';
@@ -37,6 +38,8 @@ class Journal {
     attempts.clear();
     checked.clear();
     manualAt.clear();
+    unread.clear();
+    feedKeys.clear();
     changes.clear();
     lastAlert = 0;
   }
@@ -83,6 +86,8 @@ class Journal {
   }
 
   final events = <String, PublicEvidence>{};
+  final feedKeys = <String, String>{};
+  final unread = <String, int>{};
   final manualAt = <String, int>{};
   final checked = <String, int>{};
   final attempts = <String, int>{};

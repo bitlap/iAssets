@@ -1,3 +1,9 @@
+import 'dart:async';
+
+import 'package:assets/ai/storage/research_store.dart';
+
+import 'support/pro_fixtures.dart';
+
 import 'dart:io';
 import 'dart:math';
 
@@ -28,6 +34,171 @@ void main() {
   });
   tearDown(() async {
     await dir.delete(recursive: true);
+  });
+
+  test('URL keys preserve query, path and port semantics', () {
+    String key(String url) => FeedSource(url, ResearchBranch.macro).cacheKey;
+    expect(key('https://EXAMPLE.org:443'), key('https://example.org/'));
+    expect(
+      key('https://example.org/a/../feed'),
+      key('https://example.org/feed'),
+    );
+    for (final url in [
+      'feed/',
+      'Feed',
+      'feed?q=1',
+      'feed?q=2',
+      'feed?x=1&x=2',
+      'feed?x=2&x=1',
+    ]) {
+      expect(
+        key('https://example.org/$url'),
+        isNot(key('https://example.org/feed')),
+      );
+    }
+    expect(
+      key('https://example.org:8443/feed'),
+      isNot(key('https://example.org/feed')),
+    );
+  });
+
+  test('shared URL keeps local event IDs, excerpts, branches and one unread count across restarts', () async {
+    const url = 'https://example.org/feed';
+    const alias = 'https://EXAMPLE.org:443/dir/../feed';
+    final a = (branch: ResearchBranch.macro, address: url, purpose: 'A');
+    final b = (branch: ResearchBranch.company, address: alias, purpose: 'B');
+    ResearchAgent agent(String id, List<FeedSpec> feeds) => ResearchAgent(
+      id: id,
+      name: id,
+      plan: ResearchPlan(subscriptions: feeds),
+    );
+    final one = agent('one', [a]),
+        two = agent('two', [b]),
+        both = agent('both', [a, b]);
+    final gate = Completer<void>();
+    var requests = 0;
+    ResearchDesk open() => ResearchDesk(
+      directory: dir,
+      fetcher: (feed) async {
+        requests++;
+        await gate.future;
+        return feed.parse(
+          '<rss version="2.0"><channel><title>Demo</title><item><guid>stable</guid><link>https://example.org/story</link><title>Story $requests</title><description>Summary</description><pubDate>Mon, 01 Jun 2026 10:00:00 GMT</pubDate></item></channel></rss>',
+        );
+      },
+    );
+    final desk = open();
+    final first = desk.refresh(one), second = desk.refresh(two);
+    gate.complete();
+    await Future.wait([first, second]);
+    expect(requests, 1);
+    final restored = open();
+    await restored.refresh(both);
+    expect(requests, 1);
+    for (final spec in [a, b]) {
+      final feed = FeedSource(spec.address, spec.branch);
+      final event = restored.journal('both').events[feed.eventId('stable')]!;
+      expect(event.branch, spec.branch);
+      expect(restored.journal('both').origins[event.id], feed.id);
+    }
+    await restored.refresh(both, manual: true);
+    expect(requests, 2);
+    await open().refresh(two, manual: true);
+    expect(requests, 2);
+    final last = open();
+    await last.load();
+    expect(last.journal('both').unread, hasLength(2));
+    expect(last.unreadSourceCount, 1);
+    final saved = await last.archive.db.run(
+      (d) =>
+          d
+                  .select(
+                    "SELECT COUNT(*) AS n FROM evidence WHERE agent='both' AND body='Summary' AND latest=1",
+                  )
+                  .single['n']
+              as int,
+    );
+    expect(saved, 2);
+    expect(last.journal('two').events.values.single.fact, 'Story 2');
+    expect(last.journal('one').events.values.single.fact, 'Story 1');
+  });
+
+  test('stock pulls merge, respect Pro, intervals and cooldown, and update unread only for new items', () async {
+    await setTestPro(enabled: false);
+    addTearDown(() => setTestPro(enabled: false));
+    ResearchAgent agent(String id, {bool paused = false, int hours = 3}) =>
+        ResearchAgent(
+          id: id,
+          name: id,
+          plan: ResearchPlan(
+            hours: hours,
+            paused: paused,
+            subscriptions: [
+              (
+                branch: ResearchBranch.company,
+                address: 'https://example.org/$id',
+                purpose: id,
+              ),
+            ],
+          ),
+        );
+    final active = agent('active');
+    await SqliteResearchStore(directory: dir).save([
+      active,
+      agent('paused', paused: true),
+      agent('open', hours: 0),
+      agent('blocked'),
+    ]);
+    final requests = <String>[];
+    final gate = Completer<void>();
+    final desk = ResearchDesk(
+      directory: dir,
+      fetcher: (f) async {
+        requests.add(f.address);
+        await gate.future;
+        if (f.address.endsWith('blocked')) {
+          throw ResearchFailure.httpStatus(429, now: now, retryAfter: '7200');
+        }
+        return [
+          (
+            id: 'new',
+            fact: 'News',
+            branch: f.branch,
+            version: 1,
+            publishedAt: now,
+            source: Uri.parse('https://example.org/new'),
+          ),
+        ];
+      },
+    );
+    final feed = active.plan.sources.single;
+    final origin = FeedSource(feed.address, feed.branch).id;
+    await desk.archive.ingest(
+      active,
+      origin,
+      [],
+      {},
+      now.subtract(const Duration(hours: 4)).millisecondsSinceEpoch,
+      0,
+    );
+    await desk.checkStockNews();
+    expect(requests, isEmpty);
+    await setTestPro();
+    final first = desk.checkStockNews();
+    expect(desk.checkStockNews(), same(first));
+    gate.complete();
+    await first;
+    await desk.checkStockNews();
+    expect(
+      requests,
+      unorderedEquals([
+        'https://example.org/active',
+        'https://example.org/blocked',
+      ]),
+    );
+    expect(desk.latestUnread, (agentId: 'active', sourceId: origin));
+    expect(desk.journal('active').manualAt, isEmpty);
+    expect(desk.failed, contains('blocked'));
   });
 
   test('GDELT serializes starts across engines and persists exponential cooldown until success', () async {

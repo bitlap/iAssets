@@ -149,6 +149,12 @@ final class ExploreBridge {
       values.isExcludedFromBackup = true
       try dir.setResourceValues(values)
       result(nil)
+    case "newsBadge":
+      guard let count = args["count"] as? Int, count >= 0 else {
+        throw CocoaError(.coderInvalidValue)
+      }
+      try await center.setBadgeCount(count)
+      result(nil)
     case "schedule":
       let hours = args["hours"] as? Int ?? 0
       let defaults = UserDefaults.standard

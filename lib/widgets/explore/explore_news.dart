@@ -392,6 +392,55 @@ class _SourceRetry extends StatelessWidget {
   );
 }
 
+class ExploreUnreadDot extends StatelessWidget {
+  const ExploreUnreadDot({super.key});
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: L10n.t('exploreUpdate'),
+    child: const SizedBox.square(
+      dimension: 8,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: AppColors.danger,
+          shape: BoxShape.circle,
+        ),
+      ),
+    ),
+  );
+}
+
+void _openNews(
+  BuildContext context, {
+  required ResearchAgent agent,
+  required ResearchDesk desk,
+  required _ReportNotebook notebook,
+  required bool needsModel,
+  required VoidCallback edit,
+  String? initialSource,
+}) {
+  Navigator.push<void>(
+    context,
+    MaterialPageRoute(
+      builder: (_) => _frame(
+        context,
+        L10n.t('exploreNews'),
+        _News(
+          agent: agent,
+          desk: desk,
+          detail: true,
+          initialSource: initialSource,
+          notebook: notebook,
+          needsModel: needsModel,
+          edit: () {
+            Navigator.pop(context);
+            edit();
+          },
+        ),
+      ),
+    ),
+  );
+}
+
 class _News extends StatefulWidget {
   const _News({
     super.key,
@@ -400,11 +449,13 @@ class _News extends StatefulWidget {
     required this.needsModel,
     required this.edit,
     required this.notebook,
+    this.initialSource,
     this.detail = false,
     this.showHistory = true,
   });
   final VoidCallback edit;
   final _ReportNotebook notebook;
+  final String? initialSource;
   final bool detail, showHistory, needsModel;
   final ResearchAgent agent;
   final ResearchDesk desk;
@@ -595,25 +646,14 @@ class _NewsState extends State<_News>
   @override
   ResearchDesk get desk => widget.desk;
 
-  void _list() {
-    Navigator.push<void>(
-      context,
-      MaterialPageRoute(
-        builder: (_) => _frame(
-          context,
-          L10n.t('exploreNews'),
-          _News(
-            agent: agent,
-            desk: desk,
-            detail: true,
-            notebook: notebook,
-            needsModel: widget.needsModel,
-            edit: widget.edit,
-          ),
-        ),
-      ),
-    );
-  }
+  void _list() => _openNews(
+    context,
+    agent: agent,
+    desk: desk,
+    notebook: notebook,
+    needsModel: widget.needsModel,
+    edit: widget.edit,
+  );
 
   Future<void> _refresh([String? id]) async {
     if (generating || desk.busy(agent.id)) return;
@@ -653,7 +693,6 @@ class _NewsState extends State<_News>
     if (widget.needsModel ||
         agent.profile.service == ModelService.rules ||
         agent.plan.sources.isEmpty) {
-      if (widget.detail) Navigator.pop(context);
       widget.edit();
       return;
     }
@@ -886,7 +925,24 @@ class _NewsState extends State<_News>
   }
 
   // Only pin a resumed source when opening the list, never move a tapped row.
-  late final String? _resumedSource = task?.sourceId;
+  late final String? _resumedSource = widget.initialSource ?? task?.sourceId;
+  @override
+  void initState() {
+    super.initState();
+    if (widget.detail) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || ModalRoute.isCurrentOf(context) != true) return;
+        final id = _resumedSource;
+        if (id != null) _read(id);
+      });
+    }
+  }
+
+  void _read(String id) {
+    final stamp = journal.unread[id];
+    if (stamp != null) unawaited(desk.markSourceRead(agent.id, id, stamp));
+  }
+
   final limits = <String, int>{};
   int days = 0;
   ReportLinkFilter linkFilter = ReportLinkFilter.all;
@@ -914,6 +970,9 @@ class _NewsState extends State<_News>
         child: ExpansionTile(
           key: PageStorageKey(id),
           initiallyExpanded: id == _resumedSource,
+          onExpansionChanged: (open) {
+            if (open) _read(id);
+          },
           tilePadding: EdgeInsets.zero,
           childrenPadding: const EdgeInsets.only(bottom: 12),
           shape: const Border(),
@@ -921,9 +980,18 @@ class _NewsState extends State<_News>
           title: _sectionHeading(
             Icons.rss_feed_rounded,
             title,
-            trailing: Text(
-              _count(items.length),
-              style: TextStyles.body13Bold.copyWith(color: AppColors.accent),
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              spacing: 6,
+              children: [
+                if (journal.unread.containsKey(id)) const ExploreUnreadDot(),
+                Text(
+                  _count(items.length),
+                  style: TextStyles.body13Bold.copyWith(
+                    color: AppColors.accent,
+                  ),
+                ),
+              ],
             ),
           ),
           subtitle: _tileDetail(
@@ -1160,10 +1228,7 @@ class _NewsState extends State<_News>
           ),
           if (feeds.isEmpty)
             TextButton.icon(
-              onPressed: () {
-                Navigator.pop(context);
-                widget.edit();
-              },
+              onPressed: widget.edit,
               icon: const Icon(Icons.add),
               label: Text(L10n.t('researchSources')),
             ),
