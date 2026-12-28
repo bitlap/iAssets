@@ -41,7 +41,7 @@ void main() {
   }
 
   testWidgets(
-    '演示组合从股票卡片打开 AI 探索，返回仍在股票页',
+    '演示组合从股票卡片打开 AI 投研，返回仍在股票页',
     (tester) async {
       final sample = DemoPortfolio(DateTime(2026, 12, 23));
       addTearDown(sample.crypto.dispose);
@@ -66,7 +66,7 @@ void main() {
     }),
   );
 
-  testWidgets('iPad 股票左栏保留，AI 探索在右栏打开并独立返回', (tester) async {
+  testWidgets('iPad 股票左栏保留，AI 投研在右栏打开并独立返回', (tester) async {
     final sample = DemoPortfolio(DateTime(2026, 12, 23));
     addTearDown(sample.crypto.dispose);
     addTearDown(sample.dividendEstimatesRevision.dispose);

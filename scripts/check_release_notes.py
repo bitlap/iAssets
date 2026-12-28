@@ -138,7 +138,7 @@ def validate(version):
         if re.search(r'\{\w+\}|ZXQ|\bTODO\b|\bTBD\b', copy):
             raise ValueError(f'{product.relative_to(ROOT)}: unresolved placeholder')
         blocks = copy.split('\n\n')
-        # Overview, calendar, forecast, stocks, crypto, assets and AI Explore precede privacy and plans.
+        # Overview, calendar, forecast, stocks, crypto, assets and AI Research precede privacy and plans.
         if len(blocks) < 12 or any('Pro' in block.splitlines()[0] for block in blocks[1:3]):
             raise ValueError(f'{code}: expected core features before Pro')
         for index in (3, 5, 7):

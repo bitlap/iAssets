@@ -28,10 +28,30 @@ class ReportInput {
   String get fingerprint => researchId(
     jsonEncode(
       existing?.map((r) => r.key).toList() ??
-          (events
-              .map((e) => '${e.id}:${e.version}:${e.fact}:${e.source}')
-              .toList()
-            ..sort()),
+          [
+            if (review case final v?) ...[
+              v.days,
+              v.current,
+              v.previous,
+              v.revisions,
+              for (final host in v.sources.keys.toList()..sort())
+                [host, v.sources[host]],
+            ],
+            ...(events
+                .map(
+                  (e) => jsonEncode([
+                    e.id,
+                    e.version,
+                    e.publishedAt.millisecondsSinceEpoch,
+                    e.fact,
+                    e.source.toString(),
+                    if (review != null && review!.days > 0)
+                      e.publishedAt.isBefore(review!.boundary),
+                  ]),
+                )
+                .toList()
+              ..sort()),
+          ],
     ),
   );
 }
@@ -73,17 +93,25 @@ extension ReportAutomation on ResearchDesk {
           for (final f in agent.plan.sources)
             FeedSource(f.address, f.branch).id,
         };
-        final latest = <ResearchReport>[];
+        final remaining = {...allowed};
+        final expectedRole = agent.analysisPrompts[PromptKind.role];
+        final latest = <String, ResearchReport>{};
         for (final r in j.reports) {
           if (r.sourceId == null ||
               r.claims.isEmpty ||
-              !allowed.remove(r.sourceId)) {
+              !remaining.remove(r.sourceId)) {
             continue;
           }
-          if (await archive.current(agent.id, r.events)) latest.add(r);
-          if (allowed.isEmpty) break;
+          // A scheduled synthesis must not revive a previous research goal.
+          if (r.prompts case final p? when p.role != expectedRole) continue;
+          if (await archive.current(agent.id, r.events)) {
+            latest[r.sourceId!] = r;
+          }
+          if (remaining.isEmpty) break;
         }
-        if (latest.isNotEmpty) yield ReportInput.combined(latest);
+        if (latest.isNotEmpty) {
+          yield ReportInput.combined([for (final id in allowed) ?latest[id]]);
+        }
       case ReportKind.trend:
         final full = await archive.review(agent, now: now);
         if (full.tracking.isEmpty) {
@@ -109,6 +137,7 @@ extension ReportAutomation on ResearchDesk {
     final id = agent.id,
         epoch = _epoch,
         revision = _revision,
+        memoryRevision = _memoryRevision[id],
         generation = _generation[id];
     final time = now ?? DateTime.now();
     bool active() =>
@@ -116,6 +145,7 @@ extension ReportAutomation on ResearchDesk {
         _epoch == epoch &&
         _revision == revision &&
         _generation[id] == generation &&
+        _memoryRevision[id] == memoryRevision &&
         (deadline == null || DateTime.now().isBefore(deadline));
     if (transient ||
         !agent.plan.hasReports ||
@@ -171,7 +201,44 @@ extension ReportAutomation on ResearchDesk {
               break;
             }
             final scope = researchId(input.scope);
-            final digest = input.fingerprint;
+            final summaries = input.existing != null
+                ? ''
+                : ArticleCache.signature(
+                    await archive.articleIndex(id, input.events),
+                    input.events,
+                  );
+            final memory = journal(id)
+                .memoryFor(
+                  agent,
+                  sourceId: kind == ReportKind.news ? input.scope : null,
+                  trendTopic: kind == ReportKind.trend ? input.scope : null,
+                  samples: kind == ReportKind.trend ? input.events : const [],
+                )
+                .digest;
+            final prompts = agent.analysisPrompts;
+            final digest = researchId(
+              jsonEncode([
+                input.fingerprint,
+                summaries,
+                memory,
+                L10n.currentLocale.toLanguageTag(),
+                agent.profile.toJson(),
+                prompts[PromptKind.role],
+                prompts[switch (kind) {
+                  ReportKind.news => PromptKind.source,
+                  ReportKind.trend => PromptKind.trend,
+                  ReportKind.combined => PromptKind.combined,
+                }],
+                for (final s in agent.plan.stocks) [s.name, s.code],
+                if (kind != ReportKind.combined) ...[
+                  agent.webResearch,
+                  if (agent.webResearch) ...[
+                    agent.reading.articles,
+                    agent.reading.characters,
+                  ],
+                ],
+              ]),
+            );
             if (previous[scope] == digest) continue;
             final view = input.review;
             final old = journal(id).reports.firstOrNull;
@@ -187,12 +254,6 @@ extension ReportAutomation on ResearchDesk {
                           ? {input.scope: input.events}
                           : null,
                       existing: input.existing,
-                      notes: kind == ReportKind.combined
-                          ? const ResearchRuntime().reportNotes(agent)
-                          : const [],
-                      feedback: kind == ReportKind.combined
-                          ? journal(id).feedbackFor(agent.profile)
-                          : const [],
                       review: view == null ? null : ReportReview(view),
                       topic: view == null ? null : input.scope,
                       boundary: view?.boundary,

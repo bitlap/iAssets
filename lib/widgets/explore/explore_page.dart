@@ -373,6 +373,15 @@ class _ExplorePageState extends State<ExplorePage>
 
   _ReportNotebook get _notebook => (
     read: () => _agent,
+    stopSharing: () async {
+      final updated = await desk.stopSharing(_agent);
+      if (!mounted) return;
+      setState(
+        () => _agents = [
+          for (final a in _agents!) a.id == updated.id ? updated : a,
+        ],
+      );
+    },
     edit: (report, note) => _edit(_Section.note, note: note, report: report),
     removed: (report) {
       if (!mounted) return;
@@ -541,7 +550,11 @@ class _ExplorePageState extends State<ExplorePage>
       await widget.store.save(next, library: updatedLibrary);
       library = updatedLibrary;
       try {
-        if (section != _Section.create) await desk.edited(agent, updated);
+        if (section == _Section.note && updated != null) {
+          desk.notesEdited(agent, updated);
+        } else if (section != _Section.create) {
+          await desk.edited(agent, updated);
+        }
         await desk.schedule(next);
       } catch (_) {
         if (mounted) {
@@ -653,7 +666,7 @@ class _ExplorePageState extends State<ExplorePage>
             setup
                 ? L10n.t('selectTestedModel')
                 : [
-                    agent.name,
+                    agent.profile.model,
                     if (agent.plan.stocks.isNotEmpty)
                       agent.plan.stocks.map((s) => s.code).join(' · '),
                     _countLabel('exploreFeed', agent.plan.sources.length),
@@ -723,24 +736,30 @@ class _ExplorePageState extends State<ExplorePage>
     final agent = _agent;
     final setup = !desk.transient && !_ready(agent.profile);
     final overview = <Widget>[
-      DetailPanel(
-        children: [
-          _sectionHeading(
-            Icons.smart_toy_outlined,
-            L10n.t('exploreAgents'),
-            trailing: _sectionAction(
-              Icons.search,
+      _interactivePanel(
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _sectionHeading(
+              Icons.smart_toy_outlined,
               L10n.t('exploreAgents'),
-              () => _browse(_AgentList.mine),
-              key: const ValueKey('find-agent'),
+              trailing: _sectionAction(
+                Icons.search,
+                L10n.t('exploreAgents'),
+                () => _browse(_AgentList.mine),
+                key: const ValueKey('find-agent'),
+              ),
             ),
-          ),
-          _AgentStrip(
-            agents: _agents!,
-            selectedId: agent.id,
-            onPick: _selectAgent,
-          ),
-        ],
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppLayout.sectionGap),
+              child: _AgentStrip(
+                agents: _agents!,
+                selectedId: agent.id,
+                onPick: _selectAgent,
+              ),
+            ),
+          ],
+        ),
       ),
       _gap,
       if (setup) ...[
@@ -756,31 +775,9 @@ class _ExplorePageState extends State<ExplorePage>
         needsModel: setup,
         edit: () => _edit(_Section.agent),
       ),
-      if (!widget.preview) ...[
+      if (!widget.preview && !setup) ...[
         _gap,
-        _options([
-          if (!desk.transient)
-            appOptionTile(
-              key: const ValueKey('research-memory'),
-              leading: Icon(
-                Icons.history_rounded,
-                size: 20,
-                color: AppColors.accent,
-              ),
-              title: Text(L10n.t('memoryTitle'), style: _ExploreText.title),
-              subtitle: _tileDetail(
-                Text(L10n.t('memoryHint'), style: _ExploreText.detail),
-              ),
-              trailing: _disclosure,
-              onTap: () => Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => _MemoryPage(agent, desk, _notebook),
-                ),
-              ),
-            ),
-          if (!setup) _agentSettings(agent, setup: false),
-        ]),
+        _options([_agentSettings(agent, setup: false)]),
       ],
     ];
     final privacy = DetailPanel(

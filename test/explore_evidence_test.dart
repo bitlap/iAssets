@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:assets/ai/storage/article_cache.dart';
+
 import 'package:assets/ai/core/research_agent.dart';
 import 'package:assets/ai/core/research_failure.dart';
 import 'package:assets/ai/core/research_runtime.dart';
@@ -21,6 +23,13 @@ import 'package:material_ui/material_ui.dart';
 
 class _Archive extends ResearchArchive {
   _Archive() : super(const ResearchDatabase(null));
+  @override
+  Future<ArticleIndex> articleIndex(
+    String id,
+    List<PublicEvidence> events,
+  ) async => {};
+  @override
+  Future<Map<String, String>> reportIndex(String id) async => {};
   @override
   Future<({bool alert, int updates, int added, List<PublicEvidence> accepted})>
   ingest(
@@ -69,8 +78,11 @@ class _Archive extends ResearchArchive {
   Completer<bool>? pending;
   Completer<MemoryReview>? pendingSearch;
   @override
-  Future<bool> current(String id, List<PublicEvidence> packet) =>
-      pending?.future ?? Future.value(true);
+  Future<bool> current(
+    String id,
+    List<PublicEvidence> packet, {
+    bool ignoreMissing = false,
+  }) => pending?.future ?? Future.value(true);
   @override
   Future<MemoryReview> review(
     ResearchAgent agent, {
@@ -417,14 +429,15 @@ void main() {
         profile: const ModelProfile(service: ModelService.apple),
       );
       await store.save([a]);
-      final review = await desk.archive.review(a, days: 0);
+      final review = await desk.archive.review(a, days: 90);
       final snapshot = ReportReview(review);
       final request = ModelRequest(
         a.profile,
         review.packet,
         L10n.currentLocale.toLanguageTag(),
-        null,
+        review.boundary,
         trend: true,
+        trendDays: 90,
       );
       final cached = ResearchReport(
         DateTime.now(),
@@ -565,12 +578,40 @@ void main() {
         await t.pageBack();
         await t.pumpAndSettle();
       }
+      final preview = find.byKey(const ValueKey('report-input-preview'));
+      expect(preview, findsOneWidget);
+      expect(
+        find.descendant(
+          of: preview,
+          matching: find.text(
+            entry == 'research-memory' ? '取样资讯 · 1' : '候选资讯 · 1',
+          ),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: preview,
+          matching: find.text(
+            L10n.t(entry == 'home' ? 'combinedInput' : 'reportBasicData'),
+          ),
+        ),
+        findsOneWidget,
+      );
+      if (entry == 'home') {
+        expect(
+          find.descendant(of: preview, matching: find.text('资讯源 · 1')),
+          findsOneWidget,
+        );
+      }
       final top = t.getTopLeft(button).dy;
+      expect(t.getBottomLeft(preview).dy, lessThan(top));
       final pending = desk.archive.pending = Completer<bool>();
       await t.tap(button);
       await t.pump();
       final progress = find.byType(ReportProgress);
       expect(progress, findsOneWidget);
+      expect(preview, findsOneWidget);
       expect(t.getTopLeft(progress).dy, closeTo(top, 2));
       if (entry == 'open-news') {
         expect(find.descendant(of: group, matching: progress), findsOneWidget);
@@ -897,7 +938,14 @@ void main() {
       expect(
         t
             .widget<Semantics>(
-              find.ancestor(of: all, matching: find.byType(Semantics)).first,
+              find
+                  .ancestor(
+                    of: entry == 'research-memory'
+                        ? find.byKey(const ValueKey('memory-range-90'))
+                        : all,
+                    matching: find.byType(Semantics),
+                  )
+                  .first,
             )
             .properties
             .selected,
@@ -962,6 +1010,8 @@ void main() {
 
         checkMetric('memoryCurrent', TextAlign.start);
         checkMetric('memoryCorrections', TextAlign.end);
+        checkMetric('memoryPrevious', TextAlign.center);
+        await tap(all);
         expect(find.text(L10n.t('memoryPrevious')), findsNothing);
         await tap(find.byKey(const ValueKey('memory-range-7')));
         checkMetric('memoryCurrent', TextAlign.start);

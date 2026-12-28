@@ -8,6 +8,7 @@ import '../feeds/article_reader.dart';
 import 'model_capabilities.dart';
 
 enum ArticleKind {
+  summary('feed summary'),
   page('provider page summary'),
   excerpt('publisher excerpt'),
   citation('search citation only');
@@ -186,7 +187,6 @@ class WebResearch {
     SearchArticles? search,
     ReadingLimits reading = ResearchLimits.reading,
   }) async {
-    final result = <int, ArticleContext>{};
     if (!reading.valid) throw ArgumentError.value(reading);
     // Preserve the model's ranking and original citation numbers, including
     // gaps caused by restricted URLs. Both paths share one per-source limit.
@@ -196,6 +196,25 @@ class WebResearch {
       eligible[i + 1] = item;
       if (eligible.length == reading.articles) break;
     }
+    return gatherSelected(
+      profile,
+      eligible,
+      active: active,
+      search: search,
+      reading: reading,
+    );
+  }
+
+  Future<Map<int, ArticleContext>> gatherSelected(
+    ModelProfile profile,
+    Map<int, PublicEvidence> items, {
+    required bool Function() active,
+    SearchArticles? search,
+    required ReadingLimits reading,
+  }) async {
+    final eligible = Map.of(items)
+      ..removeWhere((_, e) => !ArticleReader.eligible(e));
+    final result = <int, ArticleContext>{};
     if (eligible.isEmpty || !active()) return result;
     if (profile.webTools && search != null) {
       try {

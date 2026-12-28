@@ -45,6 +45,31 @@ void main() {
     secid: '177.$code',
   );
 
+  test('英文界面搜索微软，核对前占位，再次搜索首帧使用缓存，失败时保留原名', () async {
+    final service = StockNameService();
+    final msft = StockSearchResult(
+      code: 'MSFT',
+      name: '微软',
+      market: 'NASDAQ',
+      secid: '105.MSFT',
+    );
+    await http.runWithClient(
+      () async {
+        expect(service.searchLabel(msft), '…');
+        await service.resolve(msft);
+        expect(service.searchLabel(msft), 'Microsoft Corporation');
+        await service.resolve(apple());
+        expect(service.searchLabel(apple()), '苹果');
+        L10n.applyLanguage(L10n.langZh);
+        expect(service.searchLabel(msft), '微软');
+      },
+      () => MockClient(
+        (_) async =>
+            response([row(symbol: 'MSFT', name: 'Microsoft Corporation')]),
+      ),
+    );
+  });
+
   test('简体中文不请求也不缓存空结果，切换繁体后可立即查询', () async {
     final service = StockNameService();
     var requests = 0;

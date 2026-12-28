@@ -19,7 +19,7 @@ Patrimonio en varias divisas
 • Agrupa efectivo, depósitos e inversiones en categorías propias. Activa recordatorios de vencimiento y simula cómo afectarían los cambios de divisa a tu patrimonio total. Registra aumentos y reducciones de saldo y traspasos entre cuentas de activos en la misma divisa. Revísalos en el historial de cambios.
 Toca o desliza el dedo por la gráfica de resumen para ver el valor total de los activos por fecha. Al cambiar de moneda se usan los tipos de cambio guardados ese día.
 
-Explorar con IA · Pro
+Investigación IA · Pro
 • Sigue noticias y genera informes de análisis. El uso del modelo puede tener un coste adicional. Programa por separado los informes de noticias, los consolidados y los de tendencias. La generación automática está desactivada por defecto.
 
 Privacidad y seguridad

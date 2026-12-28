@@ -405,9 +405,9 @@ void main() {
     final reminders = find.byKey(const ValueKey('refresh-reminders'));
     expect(find.text(L10n.t('exploreAuto')), findsOneWidget);
     final prompts = find.byKey(const ValueKey('agent-prompts'));
-    expect(t.getRect(sources).bottom, lessThan(t.getRect(reminders).top));
-    expect(t.getRect(reminders).bottom, lessThan(t.getRect(toggle).top));
-    expect(t.getRect(toggle).bottom, lessThan(t.getRect(prompts).top));
+    expect(t.getRect(sources).bottom, lessThan(t.getRect(toggle).top));
+    expect(t.getRect(toggle).bottom, lessThan(t.getRect(reminders).top));
+    expect(t.getRect(reminders).bottom, lessThan(t.getRect(prompts).top));
     Future<void> reveal(Finder item) async {
       await Scrollable.ensureVisible(t.element(item), alignment: .4);
       await t.pumpAndSettle();
@@ -425,7 +425,22 @@ void main() {
     expect(find.text(L10n.t('webArticleHint')), findsOneWidget);
     final articles = find.byKey(const ValueKey('webArticleLimit'));
     final excerpt = find.byKey(const ValueKey('webExcerptLimit'));
-    for (final (control, option) in [(articles, '20'), (excerpt, '12,000')]) {
+    final reuse = find.byKey(const ValueKey('reuse-reports'));
+    await reveal(reuse);
+    expect(t.widget<SwitchListTile>(reuse).value, isTrue);
+    await t.tap(reuse);
+    await t.pumpAndSettle();
+    expect(t.widget<SwitchListTile>(reuse).value, isFalse);
+    final trends = find.byKey(const ValueKey('trendCount'));
+    expect(
+      find.descendant(of: trends, matching: find.text('50')),
+      findsOneWidget,
+    );
+    for (final (control, option) in [
+      (articles, '20'),
+      (excerpt, '12,000'),
+      (trends, '200'),
+    ]) {
       await reveal(control);
       await t.tap(control);
       await t.pumpAndSettle();
@@ -465,6 +480,10 @@ void main() {
     expect(find.text(L10n.t('webResearchOff')), findsOneWidget);
     expect(articles, findsNothing);
     expect(excerpt, findsNothing);
+    expect(
+      find.descendant(of: trends, matching: find.text('200')),
+      findsOneWidget,
+    );
     await t.tap(toggle);
     await t.pumpAndSettle();
     expect(

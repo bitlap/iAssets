@@ -19,7 +19,7 @@ Aset dalam pelbagai mata wang
 • Susun tunai, deposit dan pelaburan mengikut kategori sendiri. Tetapkan peringatan tarikh matang dan anggarkan kesan perubahan kadar tukaran terhadap jumlah aset. Rekod kenaikan dan pengurangan baki serta pindahan antara akaun aset dalam mata wang yang sama. Semak dalam sejarah perubahan.
 Ketik atau seret pada carta ringkasan untuk melihat jumlah nilai aset mengikut tarikh. Apabila mata wang ditukar, kadar yang disimpan bagi setiap hari digunakan.
 
-Teroka AI · Pro
+Kajian AI · Pro
 • Ikuti berita dan jana laporan penyelidikan. Penggunaan model mungkin dikenakan caj tambahan. Jadualkan laporan berita, gabungan dan trend secara berasingan. Penjanaan automatik dimatikan secara lalai.
 
 Privasi dan keselamatan

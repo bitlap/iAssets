@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart' show listEquals;
+
 import '../../l10n/l10n.dart';
 import '../core/research_limits.dart';
 import '../feeds/feed_source.dart';
@@ -8,11 +10,13 @@ import '../core/research_agent.dart';
 
 part 'research_report.dart';
 part 'memory_review.dart';
+part 'report_memory.dart';
+part 'report_audit.dart';
 
 class Journal {
   Journal();
 
-  void clearMemory() {
+  void stopSharing() {
     for (final report in reports) {
       final f = report.feedback;
       if (f != null && f._profile != null) {
@@ -24,6 +28,9 @@ class Journal {
         );
       }
     }
+  }
+
+  void clearMemory() {
     events.clear();
     origins.clear();
     excerpts.clear();
@@ -39,15 +46,20 @@ class Journal {
       if (report.links(note)) report,
   ];
 
-  /// Count once per list build, across all revisions of each story.
+  List<ResearchReport> _indexedReports = const [];
+  Map<String, int> _counts = const {};
+
+  /// Progress and filter rebuilds reuse counts across all revisions of each story.
   Map<String, int> citationCounts() {
+    if (listEquals(_indexedReports, reports)) return _counts;
     final counts = <String, int>{};
     for (final report in reports) {
       for (final id in report.citations.map((e) => e.id).toSet()) {
         counts[id] = (counts[id] ?? 0) + 1;
       }
     }
-    return counts;
+    _indexedReports = List.of(reports, growable: false);
+    return _counts = Map.unmodifiable(counts);
   }
 
   /// A candidate in the report packet is not necessarily a cited source.
@@ -78,6 +90,8 @@ class Journal {
 
   void removeReport(ResearchReport removed) {
     reports.remove(removed);
+    _indexedReports = const [];
+    _counts = const {};
     for (final report in reports) {
       if (report.sourceReportKeys.contains(removed.key)) {
         report._sourceReportKeys = List.unmodifiable(
@@ -88,13 +102,17 @@ class Journal {
   }
 
   // Export only explicitly selected fields. Never send a complete report snapshot.
-  List<Json> feedbackFor(ModelProfile profile) {
+  List<Json> feedbackFor(
+    ModelProfile profile, {
+    bool Function(ResearchReport)? matches,
+  }) {
     final selected =
         reports
             .where(
               (r) =>
                   r.claims.isNotEmpty &&
-                  r.feedback?.sharedWith(profile) == true,
+                  r.feedback?.sharedWith(profile) == true &&
+                  (matches == null || matches(r)),
             )
             .toList()
           ..sort((a, b) => b.feedback!.updated.compareTo(a.feedback!.updated));
@@ -130,7 +148,10 @@ class Journal {
                   (origin == null || origin == origins[e.id]),
             )
             .toList()
-          ..sort((a, b) => b.publishedAt.compareTo(a.publishedAt));
+          ..sort((a, b) {
+            final time = b.publishedAt.compareTo(a.publishedAt);
+            return time != 0 ? time : a.id.compareTo(b.id);
+          });
     final seen = <(String?, Uri, String)>{};
     return ordered
         .where(
@@ -183,7 +204,12 @@ class Journal {
       origins[e.id] = feed.id;
       final old = events[e.id];
       if (old == null || old.version <= e.version) {
-        excerpts[e.id] = bodies[e.id] ?? '';
+        final body = bodies[e.id];
+        if (body == null || body.isEmpty) {
+          excerpts.remove(e.id);
+        } else {
+          excerpts[e.id] = body;
+        }
       }
       if (old != null &&
           (old.version > e.version ||
@@ -200,10 +226,14 @@ class Journal {
       events[e.id] = e;
     }
     checked[feed.id] = now.millisecondsSinceEpoch;
-    if (events.length > ResearchLimits.recentEvents) {
-      final sorted = events.values.toList()
-        ..sort((a, b) => b.publishedAt.compareTo(a.publishedAt));
-      for (final e in sorted.skip(ResearchLimits.recentEvents)) {
+    if (events.length > ResearchLimits.recentEventsPerSource) {
+      final sorted =
+          events.values.where((e) => origins[e.id] == feed.id).toList()
+            ..sort((a, b) {
+              final time = b.publishedAt.compareTo(a.publishedAt);
+              return time != 0 ? time : a.id.compareTo(b.id);
+            });
+      for (final e in sorted.skip(ResearchLimits.recentEventsPerSource)) {
         excerpts.remove(e.id);
         events.remove(e.id);
         origins.remove(e.id);

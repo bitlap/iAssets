@@ -1,5 +1,5 @@
-• Zaktualizuj aplikację z kompilacji 140 bez jej usuwania i sprawdź modele agentów. Analizy z kompilacji 133 i starszych nie zostaną przeniesione.
-• Zmień język i skopiuj agenta spółki. Sprawdź nazwy akcji i domyślne instrukcje w nowym języku. Własne zmiany powinny zostać zachowane.
+• Zaktualizuj aplikację z kompilacji 141 bez jej usuwania i sprawdź modele agentów. Analizy z kompilacji 133 i starszych nie zostaną przeniesione.
+• Sprawdź źródła i ponowne użycie raportu przy tych samych danych. Zmień cel badania lub udostępnioną notatkę i spróbuj ponownie. Nowe raporty mogą być płatne.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

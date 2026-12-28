@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:sqlite3/sqlite3.dart';
@@ -8,11 +9,16 @@ import '../core/research_agent.dart';
 import '../core/research_failure.dart';
 import '../storage/research_database.dart';
 import 'research_models.dart';
+import '../research/research_journal.dart' show ReportMemory;
 import 'model_tokens.dart';
 import '../core/research_plan.dart';
 import '../core/research_runtime.dart';
 
 enum CallLimit { unlimited, daily, total }
+
+class _CancelledCall implements Exception {
+  const _CancelledCall();
+}
 
 class LimitReached implements Exception {
   const LimitReached();
@@ -173,9 +179,15 @@ class ModelCalls {
   });
 
   // Commit before dispatch. A timeout may already have incurred a charge.
-  Future<void> reserve({DateTime? now}) => db.run((d) {
+  Future<void> reserve({DateTime? now}) => _charge(now: now);
+
+  Future<void> _charge({DateTime? now, bool optional = false}) => db.run((d) {
     final day = _day(now ?? DateTime.now());
     final state = _read(d, day);
+    if (optional && state.mode != CallLimit.unlimited) {
+      final used = state.mode == CallLimit.daily ? state.today : state.total;
+      if (state.cap - used < 2) throw const LimitReached();
+    }
     if (state.exhausted) throw const LimitReached();
     d.execute(
       'INSERT INTO model_usage(agent,day,today,total) VALUES(?,?,?,?) ON CONFLICT(agent) DO UPDATE SET day=excluded.day,today=excluded.today,total=excluded.total',
@@ -192,18 +204,52 @@ class ModelCalls {
       _verified[_scope] == _proof(profile, token);
 
   static final _cooldown = ResearchCooldown<(String?, String)>();
-  Future<T> _dispatch<T>(Future<T> Function() send) =>
-      _cooldown.run(_scope, () async {
-        await reserve();
+  // All agents using this configuration share one FIFO in this engine.
+  // Cache hits stay outside it. Recheck authorization and cooldown at the head.
+  static final _queues = <(String?, String), Completer<void>>{};
+  static final _clock = Stopwatch()..start();
+  static final _next = <(String?, String), Duration>{};
+
+  Future<T> _dispatch<T>(
+    Future<T> Function() send, {
+    Future<bool> Function()? authorize,
+    bool optional = false,
+  }) async {
+    final scope = _scope;
+    _cooldown.check(scope);
+    final prior = _queues[scope];
+    final done = _queues[scope] = Completer<void>();
+    try {
+      if (prior != null) await prior.future;
+      _cooldown.check(scope);
+      final wait = (_next[scope] ?? Duration.zero) - _clock.elapsed;
+      if (wait > Duration.zero) await Future<void>.delayed(wait);
+      return await _cooldown.run(scope, () async {
+        if (authorize != null && !await authorize()) {
+          throw const _CancelledCall();
+        }
+        await _charge(optional: optional);
+        final start = _clock.elapsed;
+        _next.removeWhere((_, until) => until <= start);
+        _next[scope] = start + const Duration(milliseconds: 350);
         return send();
       });
+    } finally {
+      if (identical(_queues[scope], done)) _queues.remove(scope);
+      done.complete();
+    }
+  }
 
-  /// A hosted search is a separately metered call. Keep the last call for analysis.
-  Future<T?> lookup<T>(Future<T> Function() send) async {
-    final u = await usage();
-    final used = u.mode == CallLimit.daily ? u.today : u.total;
-    if (u.mode != CallLimit.unlimited && u.cap - used < 2) return null;
-    return _dispatch(send);
+  /// Check the last slot inside the same transaction that debits the search.
+  Future<T?> lookup<T>(
+    Future<T> Function() send, {
+    Future<bool> Function()? authorize,
+  }) async {
+    try {
+      return await _dispatch(send, optional: true, authorize: authorize);
+    } on LimitReached {
+      return null;
+    }
   }
 
   Future<bool> test(ModelProfile profile, BriefProvider provider) async {
@@ -249,13 +295,15 @@ class ModelCalls {
     );
     final pending = (db.directory?.path, agent, key);
     Future<List<int>> run() async {
-      final cached = await _lookup(key, DateTime.now().millisecondsSinceEpoch);
+      final cached = await _lookup(key);
       if (cached != null) {
         return BriefProvider.selection(cached, batch.length, limit: limit);
       }
-      if (!await authorize()) throw StateError('Screening cancelled');
+      if (!profile.remote && !await authorize()) {
+        throw StateError('Screening cancelled');
+      }
       final encoded = jsonEncode(
-        await (profile.remote ? _dispatch(send) : send()),
+        await (profile.remote ? _dispatch(send, authorize: authorize) : send()),
       );
       final ids = BriefProvider.selection(encoded, batch.length, limit: limit);
       await _save(key, encoded);
@@ -277,14 +325,17 @@ class ModelCalls {
     ModelRequest request,
     Future<List<ResearchClaim>> Function() send, {
     Future<void> Function()? beforeSend,
+    bool regenerate = false,
     required Future<bool> Function() authorize,
   }) {
     final key = (db.directory?.path, agent, request.fingerprint);
     return _pending.putIfAbsent(
       key,
-      () => _run(request, send, authorize, beforeSend).whenComplete(() {
-        _pending.remove(key);
-      }),
+      () => _run(request, send, authorize, beforeSend, regenerate).whenComplete(
+        () {
+          _pending.remove(key);
+        },
+      ),
     );
   }
 
@@ -293,16 +344,24 @@ class ModelCalls {
     Future<List<ResearchClaim>> Function() send,
     Future<bool> Function() authorize,
     Future<void> Function()? beforeSend,
+    bool regenerate,
   ) async {
-    final hit = await cached(request);
+    final hit = regenerate ? null : await cached(request);
     if (hit != null) return hit;
-    if (!await authorize()) return const [];
     // Share article retrieval as well as analysis across identical requests.
     if (beforeSend != null) {
-      await beforeSend();
       if (!await authorize()) return const [];
+      await beforeSend();
     }
-    final claims = await _dispatch(send);
+    final List<ResearchClaim> claims;
+    try {
+      if (!request.remote && !await authorize()) return const [];
+      claims = await (request.remote
+          ? _dispatch(send, authorize: authorize)
+          : send());
+    } on _CancelledCall {
+      return const [];
+    }
     if (claims.isEmpty) return claims;
     final indices = {
       for (final (i, event) in request.events.indexed) event.id: i + 1,
@@ -317,36 +376,34 @@ class ModelCalls {
     final encoded = encode(claims);
     final checked = BriefProvider.decode(encoded, request.events);
     if (checked.isNotEmpty) {
+      final data = checked.length == claims.length ? encoded : encode(checked);
       await _save(
         request.fingerprint,
-        checked.length == claims.length ? encoded : encode(checked),
+        request.coverage == null
+            ? data
+            : jsonEncode({'claims': data, 'coverage': request.coverage}),
       );
     }
     return checked;
   }
 
-  Future<List<ResearchClaim>?> cached(
-    ModelRequest request, {
-    DateTime? now,
-  }) async {
-    final encoded = await _lookup(
-      request.fingerprint,
-      (now ?? DateTime.now()).millisecondsSinceEpoch,
-    );
+  Future<List<ResearchClaim>?> cached(ModelRequest request) async {
+    final encoded = await _lookup(request.fingerprint);
     if (encoded == null) return null;
     try {
-      final claims = BriefProvider.decode(encoded, request.events);
+      final payload = encoded.startsWith('{') ? jsonDecode(encoded) : null;
+      if (payload is Json) request.coverage = payload['coverage'];
+      final claims = BriefProvider.decode(
+        payload == null ? encoded : payload['claims'],
+        request.events,
+      );
       return claims.isEmpty ? null : claims;
     } catch (_) {
       return null;
     }
   }
 
-  Future<String?> _lookup(String key, int time) => db.run((d) {
-    d.execute(
-      'DELETE FROM model_cache WHERE agent=? AND (created<=? OR created>?)',
-      [agent, time - ResearchLimits.cacheLifetime.inMilliseconds, time],
-    );
+  Future<String?> _lookup(String key) => db.run((d) {
     return d.select(
           'SELECT result FROM model_cache WHERE agent=? AND fingerprint=?',
           [agent, key],
@@ -361,9 +418,14 @@ class ModelCalls {
       DateTime.now().millisecondsSinceEpoch,
       encoded,
     ]);
+    // Independent capacity limits. A clock change never invalidates a result.
+    final batch = key.startsWith('batch:');
+    final scope = batch
+        ? "fingerprint GLOB 'batch:*'"
+        : "fingerprint NOT GLOB 'report:*' AND fingerprint NOT GLOB 'batch:*'";
     d.execute(
-      'DELETE FROM model_cache WHERE rowid IN (SELECT rowid FROM model_cache WHERE agent=? ORDER BY created DESC,rowid DESC LIMIT -1 OFFSET 64)',
-      [agent],
+      "DELETE FROM model_cache WHERE rowid IN (SELECT rowid FROM model_cache WHERE agent=? AND $scope ORDER BY rowid DESC LIMIT -1 OFFSET ?)",
+      [agent, batch ? 256 : 64],
     );
   });
 }
@@ -375,21 +437,28 @@ class ModelRequest {
     String language,
     DateTime? boundary, {
     bool trend = false,
+    int? trendDays,
     ReportSynthesis? synthesis,
+    this.memory = const ReportMemory(),
+    String summarySignature = "",
     bool webResearch = false,
     ReadingLimits reading = ResearchLimits.reading,
     AgentPrompts prompts = const AgentPrompts(),
     List<ResearchStock> stocks = const [],
-  }) : promptSnapshot = prompts.snapshot(
+  }) : remote = profile.remote,
+       intermediate = synthesis?.intermediate ?? false,
+       promptSnapshot = prompts.snapshot(
          synthesis != null
              ? PromptKind.combined
              : trend || boundary != null
              ? PromptKind.trend
              : PromptKind.source,
        ),
-       fingerprint = researchId(
+       _digest = researchId(
          jsonEncode([
            profile.toJson(),
+           if (memory.notes.isNotEmpty) ResearchNote.versions(memory.notes),
+           if (summarySignature.isNotEmpty) summarySignature,
            if (webResearch)
              [
                'web-v3',
@@ -403,7 +472,9 @@ class ModelRequest {
              language,
              boundary: boundary,
              trend: trend,
+             trendDays: trendDays,
              synthesis: synthesis,
+             memory: memory,
              prompts: prompts,
              stocks: stocks,
            ),
@@ -411,6 +482,10 @@ class ModelRequest {
          ]),
        );
   final List<PublicEvidence> events;
+  final ReportMemory memory;
   final ReportPrompts promptSnapshot;
-  final String fingerprint;
+  String? coverage;
+  final bool remote, intermediate;
+  final String _digest;
+  String get fingerprint => intermediate ? 'batch:$_digest' : _digest;
 }

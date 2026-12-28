@@ -57,7 +57,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
       widget.nameService ?? StockNameService.instance;
   final _viewport = GlobalKey();
   final _rowKeys = <String, GlobalKey>{};
-  final _attempted = <String>{};
+  final _resolvedNames = <String>{};
   int? _resultsGeneration;
   int? _resolvingGeneration;
   bool _scanScheduled = false;
@@ -160,7 +160,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
 
       setState(() {
         _resultsGeneration = generation;
-        _attempted.clear();
+        _resolvedNames.clear();
         _rowKeys.clear();
         _allResults = results;
         _results = _applyMarketFilter(results);
@@ -189,7 +189,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
 
   void _onLanguageChanged() {
     setState(() {
-      if (!usesEnglishStockNames) _attempted.clear();
+      if (!usesEnglishStockNames) _resolvedNames.clear();
     });
   }
 
@@ -217,7 +217,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
     if (viewport == null || !viewport.hasSize) return;
     final visible = _results
         .where((stock) {
-          if (_attempted.contains(stock.secid)) return false;
+          if (_resolvedNames.contains(stock.secid)) return false;
           final row =
               _rowKeys[stock.secid]?.currentContext?.findRenderObject()
                   as RenderBox?;
@@ -229,10 +229,10 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
         .toList();
     if (visible.isEmpty) return;
     _resolvingGeneration = generation;
-    _attempted.addAll(visible.map((stock) => stock.secid));
     final named = await Future.wait(visible.map(_names.resolve));
     if (!mounted || generation != _searchGeneration) return;
     _resolvingGeneration = null;
+    _resolvedNames.addAll(named.map((stock) => stock.secid));
     final byId = {for (final stock in named) stock.secid: stock};
     setState(() {
       _allResults = [
@@ -668,7 +668,10 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
                   ),
                   const SizedBox(height: 3),
                   Text(
-                    stock.name,
+                    _names.searchLabel(
+                      stock,
+                      finished: _resolvedNames.contains(stock.secid),
+                    ),
                     style: TextStyles.body13.copyWith(
                       color: AppColors.textSecondary,
                     ),
@@ -754,7 +757,10 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
   }
 
   Widget _buildLogoFallback(StockSearchResult stock) {
-    final firstChar = StockLogoUrls.fallbackText(stock.name, stock.code);
+    final firstChar = StockLogoUrls.fallbackText(
+      usesEnglishStockNames ? stock.code : stock.name,
+      stock.code,
+    );
     return Container(
       color: AppColors.surfaceElevated,
       child: Center(child: Text(firstChar, style: TextStyles.bodyRegular)),

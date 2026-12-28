@@ -1,5 +1,5 @@
-• Kemas kini daripada binaan 140 tanpa memadamkan aplikasi dan semak model setiap ejen. Penyelidikan daripada binaan 133 atau lebih awal tidak diimport.
-• Tukar bahasa dan salin ejen syarikat. Semak nama saham dan arahan lalai dalam bahasa baharu. Suntingan anda sepatutnya dikekalkan.
+• Kemas kini daripada binaan 141 tanpa memadamkan aplikasi dan semak model setiap ejen. Penyelidikan daripada binaan 133 atau lebih awal tidak diimport.
+• Semak rujukan dan penggunaan semula laporan apabila input sama. Ubah matlamat kajian atau nota yang dikongsi dan cuba lagi. Laporan baharu mungkin dikenakan caj.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

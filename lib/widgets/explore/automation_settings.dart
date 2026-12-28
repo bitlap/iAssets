@@ -153,6 +153,7 @@ class _AutomationSettingsState extends State<_AutomationSettings> {
     final schedule = plan.schedule(kind);
     return ExpansionTile(
       key: const ValueKey('refresh-reminders'),
+      childrenPadding: const EdgeInsets.only(bottom: AppFormSpacing.action),
       expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
       title: _sectionHeading(
         Icons.notifications_none_rounded,

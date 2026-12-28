@@ -108,8 +108,8 @@ class ReleaseNotesTests(unittest.TestCase):
             self.assertEqual(texts[locale].count(overview.split('• ')[1]), 1, locale)
         self.assertIn('收益日历', texts['zh-Hans'])
         self.assertIn('资产预测', texts['zh-Hans'])
-        self.assertIn('AI 探索 · Pro', texts['zh-Hans'])
-        self.assertIn('AI Explore · Pro', texts['en-US'])
+        self.assertIn('AI 投研 · Pro', texts['zh-Hans'])
+        self.assertIn('AI Research · Pro', texts['en-US'])
         self.assertNotIn('自动续订', texts['zh-Hans'])
         self.assertNotIn('renews automatically', texts['en-US'])
 

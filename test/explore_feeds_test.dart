@@ -614,11 +614,11 @@ void main() {
     expect(find.text('Chip supply & demand'), findsNothing);
     await tap(find.byKey(const ValueKey('open-news')));
     expect(find.text('Chip supply & demand'), findsNothing);
-    expect(find.text('获取报告'), findsNothing);
+    expect(find.text('生成资讯报告'), findsNothing);
     await tap(find.text('example.com'));
     expect(find.text('Chip supply & demand'), findsOneWidget);
     expect(
-      tester.getTopLeft(find.text('获取报告')).dy,
+      tester.getTopLeft(find.text('生成资讯报告')).dy,
       lessThan(tester.getTopLeft(find.text('Chip supply & demand')).dy),
     );
     expect(find.text(L10n.t('newsRefreshHint')), findsOneWidget);
@@ -627,33 +627,61 @@ void main() {
     expect(desk.journal(agent.id).reports, isEmpty);
     await tap(find.byIcon(Icons.arrow_back_ios_new));
     expect(find.text(L10n.t('combinedFee')), findsOneWidget);
-    await tap(find.text('获取报告'));
+    await tap(find.text('生成综合报告'));
     expect(find.byKey(const ValueKey('choose-model')), findsOneWidget);
     expect(find.byKey(const ValueKey('catalog')), findsNothing);
     expect(desk.journal(agent.id).reports, isEmpty);
     await tap(find.byIcon(Icons.arrow_back_ios_new));
+    final ignored = (
+      id: 'unused',
+      version: 1,
+      branch: event.branch,
+      publishedAt: event.publishedAt,
+      source: Uri.parse('https://example.com/unused'),
+      fact: 'Uncited headline',
+    );
+    final origin = ResearchReport(
+      DateTime.now().subtract(const Duration(minutes: 1)),
+      'Source Model',
+      [event],
+      [
+        (text: '独立资讯分析', evidenceIds: {event.id}),
+      ],
+      sourceId: feed.id,
+    );
+    await desk.report(agent.id, origin);
     await desk.report(
       agent.id,
       ResearchReport(
         DateTime.now(),
         'test',
-        [event],
+        [ignored, event],
         [
           (text: '供需尚待验证', evidenceIds: {event.id}),
         ],
+        coverage: 'SO',
+        sourceReportKeys: [origin.key],
       ),
     );
     await tester.pumpAndSettle();
     await tap(find.byKey(const ValueKey('latest-report')));
     expect(find.text('[1] Chip supply & demand'), findsNothing);
     expect(find.text('供需尚待验证'), findsOneWidget);
+    expect(find.text('原文 · 1'), findsOneWidget);
+    expect(find.text('摘要 · 1'), findsOneWidget);
+    expect(find.text('仅标题 · 0'), findsOneWidget);
     expect(
       tester.getTopLeft(find.text(L10n.t('exploreNotice'))).dy,
       lessThan(tester.getTopLeft(find.text('供需尚待验证')).dy),
     );
     await tap(find.byKey(const ValueKey('report-evidence')));
     expect(find.text('[1] Chip supply & demand'), findsOneWidget);
+    expect(find.textContaining('Uncited headline'), findsNothing);
+    await tap(find.byKey(const ValueKey('report-inputs')));
+    await tap(find.byKey(ValueKey('report-input-${origin.key}')));
+    expect(find.text('独立资讯分析'), findsOneWidget);
     await tap(find.byIcon(Icons.arrow_back_ios_new));
-    expect(desk.journal(agent.id).reports.single.events, [event]);
+    await tap(find.byIcon(Icons.arrow_back_ios_new));
+    expect(desk.journal(agent.id).reports.first.events, [ignored, event]);
   });
 }

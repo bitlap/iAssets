@@ -19,7 +19,7 @@ Vermogen in meerdere valuta’s
 • Deel geld, deposito’s en beleggingen in eigen categorieën in. Stel herinneringen in voor vervaldata en bereken wat een koerswijziging van een valuta voor je totale vermogen betekent. Leg saldotoenames, saldoafnames en overboekingen tussen vermogensrekeningen in dezelfde valuta vast. Bekijk ze in de wijzigingsgeschiedenis.
 Tik of sleep op de overzichtsgrafiek om de totale waarde van je bezittingen per datum te zien. Bij een andere valuta gelden de opgeslagen dagkoersen.
 
-AI-verkenning · Pro
+AI-onderzoek · Pro
 • Volg nieuws en maak onderzoeksrapporten. Het model kan extra kosten met zich meebrengen. Plan nieuwsrapporten, gecombineerde rapporten en trendrapporten afzonderlijk. Automatisch genereren staat standaard uit.
 
 Privacy en beveiliging

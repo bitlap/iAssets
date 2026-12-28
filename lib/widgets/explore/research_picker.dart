@@ -78,14 +78,13 @@ class _EnglishStockName extends StatefulWidget {
 }
 
 class _EnglishStockNameState extends State<_EnglishStockName> {
-  late final result = StockNameService.instance.resolve(
-    StockSearchResult(
-      secid: widget.stock.id,
-      code: widget.stock.code,
-      name: widget.stock.name,
-      market: widget.market ?? _market(widget.stock),
-    ),
+  late final listing = StockSearchResult(
+    secid: widget.stock.id,
+    code: widget.stock.code,
+    name: widget.stock.name,
+    market: widget.market ?? _market(widget.stock),
   );
+  late final result = StockNameService.instance.resolve(listing);
 
   String _market(ResearchStock stock) {
     final region = CompanySources.listing(stock)?.split(':').first;
@@ -110,7 +109,10 @@ class _EnglishStockNameState extends State<_EnglishStockName> {
   Widget build(BuildContext context) => FutureBuilder<StockSearchResult>(
     future: result,
     builder: (_, snapshot) => Text(
-      snapshot.data?.name ?? widget.stock.name,
+      StockNameService.instance.searchLabel(
+        snapshot.data ?? listing,
+        finished: snapshot.connectionState == ConnectionState.done,
+      ),
       style: _ExploreText.detail,
     ),
   );

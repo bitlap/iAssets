@@ -17,11 +17,11 @@ class _MemoryPageState extends State<_MemoryPage>
   @override
   _ReportNotebook get notebook => widget.notebook;
   @override
-  ResearchAgent get agent => widget.agent;
+  ResearchAgent get agent => notebook.read();
   @override
   ResearchDesk get desk => widget.desk;
   final search = TextEditingController();
-  int range = 0, limit = 30;
+  int range = ResearchLimits.defaultTrendDays, limit = 30;
   String term = '';
   Timer? debounce;
   late Future<MemoryReview> result = _query();
@@ -94,6 +94,26 @@ class _MemoryPageState extends State<_MemoryPage>
 
   bool _clearing = false;
   bool get _canClear => !_clearing && !generating && !desk.busy(agent.id);
+
+  Future<void> _stopSharing() async {
+    if (!_canClear ||
+        !await ConfirmDeleteDialog.show(
+          context,
+          title: L10n.t('stopSharing'),
+          content: L10n.t('stopSharingHint'),
+        )) {
+      return;
+    }
+    if (!mounted || !_canClear) return;
+    setState(() => _clearing = true);
+    try {
+      await notebook.stopSharing();
+    } catch (_) {
+      if (mounted) CenterToast.error(context, L10n.t('operationStorageError'));
+    } finally {
+      if (mounted) setState(() => _clearing = false);
+    }
+  }
 
   Future<void> _clear() async {
     if (!_canClear) return;
@@ -199,7 +219,7 @@ class _MemoryPageState extends State<_MemoryPage>
     final last = journal.reports
         .where(
           (r) =>
-              r.review != null &&
+              r.review?.days == v.days &&
               r.claims.isNotEmpty &&
               r.topic == term.toLowerCase(),
         )
@@ -243,6 +263,17 @@ class _MemoryPageState extends State<_MemoryPage>
           ),
         _gap,
         _header(v),
+        if (agent.notes.any((n) => n.remember) ||
+            journal.reports.any((r) => r.feedback?.shared == true))
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: TextButton.icon(
+              onPressed: _canClear ? _stopSharing : null,
+              icon: const Icon(Icons.lock_outline, size: 16),
+              label: Text(L10n.t('stopSharing')),
+            ),
+          ),
+
         _gap,
         if (last != null) ...[
           _options([
@@ -268,20 +299,44 @@ class _MemoryPageState extends State<_MemoryPage>
           ]),
           _gap,
         ],
-        if (task case final job? when job.kind == ReportKind.trend)
+        if (task case final job?
+            when job.kind == ReportKind.trend &&
+                (!job.running ||
+                    v.packet.isEmpty ||
+                    agent.profile.service == ModelService.rules))
           _taskStatus(job),
-        if (!generating &&
+        if ((!generating || task?.kind == ReportKind.trend) &&
             v.packet.isNotEmpty &&
             agent.profile.service != ModelService.rules)
-          _ReportButton(
-            action: _ReportAction.review,
-            history: _historyAction(_ReportType.trend),
-            onPressed: () => _generate(
-              v.packet,
-              review: ReportReview(v),
-              topic: term,
-              boundary: v.days == 0 ? null : v.boundary,
-            ),
+          DetailPanel(
+            children: [
+              _ReportButton(
+                action: _ReportAction.review,
+                progress: task?.kind == ReportKind.trend && task!.running
+                    ? _taskStatus(task!)
+                    : null,
+                inputs: _ReportInputs(
+                  agent: agent,
+                  journal: journal,
+                  items: v.packet,
+                  view: v,
+                  desk: desk,
+                  open: (r) => _report(r, reused: true),
+                  topic: term,
+                  days: v.days,
+                ),
+                retryAt: task?.kind == ReportKind.trend
+                    ? task?.failure?.retryAt
+                    : null,
+                history: _historyAction(_ReportType.trend),
+                onPressed: () => _generate(
+                  v.packet,
+                  review: ReportReview(v),
+                  topic: term,
+                  boundary: v.days == 0 ? null : v.boundary,
+                ),
+              ),
+            ],
           ),
         _gap,
         _sectionHeading(
@@ -406,7 +461,13 @@ class _MemoryPageState extends State<_MemoryPage>
                   _gap,
                   _ExploreFilterTabs<int>(
                     prefix: 'memory-range',
-                    options: const [0, 7, 30, 90, 365],
+                    options: const [
+                      0,
+                      7,
+                      30,
+                      ResearchLimits.defaultTrendDays,
+                      365,
+                    ],
                     value: range,
                     label: (n) => n == 0
                         ? L10n.t('activityAll')

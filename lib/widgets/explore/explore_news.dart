@@ -1,84 +1,263 @@
 part of 'explore_page.dart';
 
 enum _ReportAction {
-  combined('getReport', 'combinedFee'),
-  source('getReport', 'sourceReportFee'),
+  combined('generateCombined', 'combinedFee'),
+  source('generateSource', 'sourceReportFee'),
   review('memoryCompare', 'reviewFee');
 
   const _ReportAction(this.label, this.hint);
   final String label, hint;
 }
 
-class _ReportButton extends StatelessWidget {
+/// Preview the same local packet and memory scope as the request. Keep this
+/// outside the countdown builder and defer it for collapsed source groups.
+class _ReportInputs extends StatelessWidget {
+  const _ReportInputs({
+    required this.agent,
+    required this.journal,
+    required this.items,
+    this.sourceId,
+    this.topic,
+    this.days,
+    this.view,
+    this.overrideLabel,
+    required this.desk,
+    required this.open,
+  });
+  final ResearchAgent agent;
+  final Journal journal;
+  final List<PublicEvidence> items;
+  final String? sourceId, topic;
+  final MemoryReview? view;
+  final ResearchDesk desk;
+  final void Function(ResearchReport) open;
+  final String? overrideLabel;
+  final int? days;
+
+  @override
+  Widget build(BuildContext context) {
+    final trend = topic != null;
+    final combined = !trend && sourceId == null;
+    final packets = combined
+        ? sourcePackets(agent, items, journal.origins)
+        : null;
+    final size = packets == null
+        ? items.length
+        : packets.values.fold<int>(0, (n, batch) => n + batch.length);
+    final memory = journal.memoryFor(
+      agent,
+      sourceId: sourceId,
+      trendTopic: topic,
+      samples: trend ? items : const [],
+    );
+    final fields = [
+      if (packets != null && packets.isNotEmpty)
+        _countLabel('exploreFeed', packets.length),
+      if (days case final period?)
+        period == 0
+            ? L10n.t('activityAllTime')
+            : L10n.t('incomeReviewDays').replaceAll('{days}', _count(period)),
+      if (view case final v? when v.days > 0) ...[
+        _countLabel('memoryCurrent', v.current),
+        _countLabel('memoryPrevious', v.previous),
+      ],
+      _countLabel(trend ? 'reportSample' : 'reportCandidates', size),
+      if (memory.notes.isNotEmpty)
+        _countLabel('exploreNotes', memory.notes.length),
+      if (memory.feedback.isNotEmpty)
+        _countLabel('reportFeedback', memory.feedback.length),
+    ];
+    return Column(
+      key: const ValueKey('report-input-preview'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: AppLayout.listItemGap,
+      children: [
+        if (view case final v?
+            when v.days > 0 &&
+                (v.previous == 0 ||
+                    v.current == 0 ||
+                    !items.any((e) => e.publishedAt.isBefore(v.boundary)) ||
+                    !items.any((e) => !e.publishedAt.isBefore(v.boundary))))
+          Text(
+            L10n.t('noComparison'),
+            style: _ExploreText.detail.copyWith(color: AppColors.warningText),
+          ),
+        Wrap(
+          spacing: AppLayout.sectionGap * 2,
+          runSpacing: AppLayout.listItemGap,
+          children: [
+            for (final field in fields) Text(field, style: _ExploreText.detail),
+          ],
+        ),
+        Text(
+          combined
+              ? L10n.t('combinedInput')
+              : L10n.t(
+                  agent.webResearch ? 'reportDeepData' : 'reportBasicData',
+                ),
+          style: _ExploreText.detail,
+        ),
+      ],
+    );
+  }
+}
+
+class _ReportButton extends StatefulWidget {
   const _ReportButton({
     required this.onPressed,
     this.refresh = false,
+    this.retryAt,
     this.history,
     required this.action,
+    required this.inputs,
+    this.progress,
   });
   final VoidCallback? onPressed;
   final _ReportAction action;
+  final _ReportInputs inputs;
+  final Widget? progress;
   final bool refresh;
+  final DateTime? retryAt;
   final Widget? history;
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    spacing: AppLayout.listItemGap,
-    children: [
-      Row(
-        children: [
-          Expanded(
-            child: FilledButton(
-              key: const ValueKey('get-report'),
-              style: AppButtonStyle.filled(),
-              onPressed: onPressed,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                spacing: AppLayout.sectionGap,
-                children: [
-                  Icon(refresh ? Icons.refresh : Icons.auto_awesome, size: 18),
-                  Flexible(
-                    child: Text(
-                      L10n.t(action.label),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          ?history,
-        ],
-      ),
-      Text(
-        L10n.t(action.hint),
-        textAlign: TextAlign.center,
-        style: _ExploreText.detail,
-      ),
-    ],
-  );
+  State<_ReportButton> createState() => _ReportButtonState();
 }
 
-/// Tick only the expanded retry button, never the article list.
-class _SourceRetry extends StatefulWidget {
-  const _SourceRetry({
-    required this.id,
-    required this.until,
-    required this.running,
-    required this.onPressed,
-  });
-
-  final String id;
-  final DateTime? until;
-  final bool running;
-  final VoidCallback? onPressed;
-
+class _ReportButtonState extends State<_ReportButton> {
+  Future<ResearchReport?>? lookup;
+  Object? signature;
   @override
-  State<_SourceRetry> createState() => _SourceRetryState();
+  Widget build(BuildContext context) {
+    final x = widget.inputs;
+    final j = x.journal;
+    final v = x.view;
+    final next = (
+      x.agent,
+      x.sourceId,
+      x.topic,
+      x.days,
+      v?.current,
+      v?.previous,
+      v?.revisions,
+      Object.hashAll(x.items),
+      j.reports.firstOrNull,
+      j.reports.length,
+      Object.hashAll(j.reports.map((r) => r.feedback)),
+      L10n.currentLocale.toLanguageTag(),
+      widget.onPressed != null,
+      widget.progress != null,
+      x.overrideLabel,
+    );
+    if (next != signature) {
+      signature = next;
+      lookup =
+          widget.onPressed == null ||
+              widget.progress != null ||
+              x.overrideLabel != null
+          ? null
+          : x.desk.cachedReport(
+              x.agent,
+              x.items,
+              sourceId: x.sourceId,
+              trend: v,
+              topic: x.topic,
+            );
+    }
+    return FutureBuilder<ResearchReport?>(
+      future: lookup,
+      builder: (context, snapshot) {
+        final hit = snapshot.connectionState == ConnectionState.done
+            ? snapshot.data
+            : null;
+        final label =
+            x.overrideLabel ??
+            (hit != null
+                ? 'viewCached'
+                : widget.refresh
+                ? 'updateCombined'
+                : widget.action.label);
+        return _RetryWindow(
+          until: hit == null ? widget.retryAt : null,
+          builder: (until) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: AppLayout.listItemGap,
+            children: [
+              x,
+              const SizedBox(height: AppLayout.listItemGap),
+              if (widget.progress case final running?)
+                running
+              else
+                Row(
+                  children: [
+                    Expanded(
+                      child: FilledButton(
+                        key: const ValueKey('get-report'),
+                        style: AppButtonStyle.filled(),
+                        onPressed: until != null
+                            ? null
+                            : hit != null
+                            ? () => x.open(hit)
+                            : widget.onPressed,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          spacing: AppLayout.sectionGap,
+                          children: [
+                            Icon(
+                              until != null
+                                  ? Icons.schedule
+                                  : hit != null
+                                  ? Icons.description_outlined
+                                  : widget.refresh
+                                  ? Icons.refresh
+                                  : Icons.auto_awesome,
+                              size: 18,
+                            ),
+                            Flexible(
+                              child: Text(
+                                until == null
+                                    ? L10n.t(label)
+                                    : _retryLabel(until, persistent: false),
+                                textAlign: TextAlign.center,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    ?widget.history,
+                  ],
+                ),
+              if (x.overrideLabel != 'selectModelAction')
+                Text(
+                  L10n.t(
+                    hit != null
+                        ? 'cacheFree'
+                        : x.overrideLabel != null
+                        ? 'newsRefreshHint'
+                        : widget.action.hint,
+                  ),
+                  textAlign: TextAlign.center,
+                  style: _ExploreText.detail,
+                ),
+            ],
+          ),
+        );
+      },
+    );
+  }
 }
 
-class _SourceRetryState extends State<_SourceRetry> {
+/// Only rebuild the visible action during a cooldown, never its article list.
+class _RetryWindow extends StatefulWidget {
+  const _RetryWindow({required this.until, required this.builder});
+  final DateTime? until;
+  final Widget Function(DateTime?) builder;
+  @override
+  State<_RetryWindow> createState() => _RetryWindowState();
+}
+
+class _RetryWindowState extends State<_RetryWindow> {
   Timer? _tick;
 
   @override
@@ -88,7 +267,7 @@ class _SourceRetryState extends State<_SourceRetry> {
   }
 
   @override
-  void didUpdateWidget(_SourceRetry oldWidget) {
+  void didUpdateWidget(_RetryWindow oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.until != oldWidget.until) _schedule();
   }
@@ -111,31 +290,52 @@ class _SourceRetryState extends State<_SourceRetry> {
 
   @override
   Widget build(BuildContext context) {
-    final running = widget.running;
     final until = widget.until;
-    final waiting = until != null && until.isAfter(DateTime.now());
-    return TextButton.icon(
-      key: ValueKey('retry-${widget.id}'),
-      onPressed: waiting || running ? null : widget.onPressed,
-      icon: running
-          ? SizedBox.square(
-              key: ValueKey('retry-progress-${widget.id}'),
-              dimension: 18,
-              child: CircularProgressIndicator(
-                strokeWidth: 2,
-                color: AppColors.accent,
-              ),
-            )
-          : Icon(waiting ? Icons.schedule : Icons.refresh, size: 18),
-      label: Text(
-        running
-            ? L10n.t('dataRefreshing')
-            : waiting
-            ? _retryLabel(until, persistent: false)
-            : L10n.t('analysisRetry'),
-      ),
+    return widget.builder(
+      until != null && until.isAfter(DateTime.now()) ? until : null,
     );
   }
+}
+
+class _SourceRetry extends StatelessWidget {
+  const _SourceRetry({
+    required this.id,
+    required this.until,
+    required this.running,
+    required this.onPressed,
+  });
+  final String id;
+  final DateTime? until;
+  final bool running;
+  final VoidCallback? onPressed;
+  @override
+  Widget build(BuildContext context) => _RetryWindow(
+    until: until,
+    builder: (deadline) {
+      final waiting = deadline != null;
+      return TextButton.icon(
+        key: ValueKey('retry-$id'),
+        onPressed: waiting || running ? null : onPressed,
+        icon: running
+            ? SizedBox.square(
+                key: ValueKey('retry-progress-$id'),
+                dimension: 18,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: AppColors.accent,
+                ),
+              )
+            : Icon(waiting ? Icons.schedule : Icons.refresh, size: 18),
+        label: Text(
+          running
+              ? L10n.t('dataRefreshing')
+              : waiting
+              ? _retryLabel(deadline, persistent: false)
+              : L10n.t('analysisRetry'),
+        ),
+      );
+    },
+  );
 }
 
 class _News extends StatefulWidget {
@@ -161,12 +361,19 @@ class _News extends StatefulWidget {
 String _summary(ResearchReport r) {
   final v = r.review;
   if (v == null) {
-    if (r.events.isEmpty) return L10n.t('exploreEmptyFeed');
-    final times = r.events.map((event) => event.publishedAt.toLocal()).toList()
-      ..sort();
-    final dates = {AppDateTime.date(times.first), AppDateTime.date(times.last)};
+    if (r.citations.isEmpty) return L10n.t('exploreEmptyFeed');
+    var first = r.citations.first.publishedAt;
+    var last = first;
+    for (final event in r.citations.skip(1)) {
+      if (event.publishedAt.isBefore(first)) first = event.publishedAt;
+      if (event.publishedAt.isAfter(last)) last = event.publishedAt;
+    }
+    final dates = {
+      AppDateTime.date(first.toLocal()),
+      AppDateTime.date(last.toLocal()),
+    };
     return L10n.t('reportCoverage')
-        .replaceAll('{count}', _count(times.length))
+        .replaceAll('{count}', _count(r.citations.length))
         .replaceAll('{dates}', dates.join(' – '));
   }
   return [
@@ -187,13 +394,13 @@ String _summary(ResearchReport r) {
       '${L10n.t("memoryCorrections")} ${_count(v.revisions)}',
     if (v.sinceReport != null)
       '${L10n.t("memorySince")} +${_count(v.sinceReport!)}',
-    for (final source in v.sources.entries)
-      '${source.key}  ·  ${_count(source.value)}',
   ].join('\n');
 }
 
-String _modelName(ResearchReport report) =>
-    [report.model, if (report.cached) L10n.t('exchangeRateCached')].join(' · ');
+String _modelName(ResearchReport report, {bool reused = false}) => [
+  report.model,
+  if (reused || report.cached) L10n.t('exchangeRateCached'),
+].join(' · ');
 
 mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
   ManualReportTask? get task => desk.manualReport(agent.id);
@@ -221,6 +428,13 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
     final failure = job.failure!;
     if (failure.key == 'exploreEmptyFeed') return L10n.t(failure.key);
     if (failure.key == 'aiRefreshFailed') return _failures();
+    // The report button already counts down to the next attempt.
+    if (failure.retryAt != null) {
+      return [
+        L10n.t(failure.key),
+        if (job.source.isNotEmpty) job.source,
+      ].join(' · ');
+    }
     return [
       L10n.t(job.stage),
       reportDuration(job.elapsed),
@@ -246,11 +460,15 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
       return TextButton.icon(
         key: const ValueKey('completed-report'),
         icon: const Icon(Icons.description_outlined),
-        label: Text('${scopeName(result)} · ${L10n.t("exploreReport")}'),
-        onPressed: () {
-          desk.acknowledgeReport(agent.id, job);
-          _report(result);
-        },
+        label: Text(
+          [
+            scopeName(result),
+            if (job.reused || result.cached) L10n.t('exchangeRateCached'),
+            AppDateTime.timestamp(result.time),
+          ].join(' · '),
+          textAlign: TextAlign.center,
+        ),
+        onPressed: () => _openResult(job, result),
       );
     }
     return Row(
@@ -267,6 +485,15 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
           onPressed: () => desk.acknowledgeReport(agent.id, job),
         ),
       ],
+    );
+  }
+
+  Future<void> _openResult(ManualReportTask job, ResearchReport result) {
+    final owner = agent.id;
+    return _report(
+      result,
+      reused: job.reused,
+      onOpened: () => desk.acknowledgeReport(owner, job),
     );
   }
 
@@ -299,12 +526,9 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
     }
     if (task != job || job.cancelled) return;
     if (job.result case final result?) {
-      await _report(result, automatic: true);
-      if (mounted) desk.acknowledgeReport(owner, job);
-    } else if (job.failure != null) {
-      CenterToast.warning(context, _failure(job));
-      desk.acknowledgeReport(owner, job);
+      await _openResult(job, result);
     }
+    // Errors remain next to the request until dismissed or retried.
   }
 }
 
@@ -398,6 +622,12 @@ class _NewsState extends State<_News>
         fraction,
       ] else
         _countLabel('exploreFeed', agent.plan.sources.length),
+      if (!busy && journal.checked.isNotEmpty)
+        AppDateTime.timestamp(
+          DateTime.fromMillisecondsSinceEpoch(
+            journal.checked.values.reduce((a, b) => a > b ? a : b),
+          ),
+        ),
       if (!busy && progress != null)
         '${L10n.t("reportNews")} +${_count(progress.added)}',
     ].join(' · ');
@@ -412,8 +642,6 @@ class _NewsState extends State<_News>
 
   Widget _top(List<PublicEvidence> events, bool busy) {
     final reports = journal.reports.where((r) => r.claims.isNotEmpty).toList();
-    final visibleNotes = const ResearchRuntime().reportNotes(agent);
-    final feedback = journal.feedbackFor(agent.profile);
 
     final latest = reports
         .where(
@@ -464,7 +692,7 @@ class _NewsState extends State<_News>
                       children: [
                         Expanded(
                           child: Text(
-                            '${latest.model}\n${AppDateTime.timestamp(latest.time)}',
+                            '${_modelName(latest)}\n${AppDateTime.timestamp(latest.time)}',
                             style: _ExploreText.detail,
                           ),
                         ),
@@ -474,24 +702,43 @@ class _NewsState extends State<_News>
                   ],
                 ),
               ),
-            if (feedback.isNotEmpty || visibleNotes.isNotEmpty)
-              Text(
-                [
-                  if (feedback.isNotEmpty)
-                    _countLabel('reportFeedback', feedback.length),
-                  if (visibleNotes.isNotEmpty)
-                    "${L10n.t('noteMemory')} · ${_countLabel('exploreNotes', visibleNotes.length)}",
-                ].join(' · '),
-                style: _ExploreText.detail,
-              ),
-            if (task case final job? when job.kind == ReportKind.combined)
+            if (task case final job?
+                when job.kind == ReportKind.combined && !job.running)
               _taskStatus(job),
-            if (!preview && !(generating && task?.kind == ReportKind.combined))
+            if (!preview) ...[
+              const AppDivider(height: 1),
               _ReportButton(
+                inputs: _ReportInputs(
+                  agent: agent,
+                  journal: journal,
+                  items: events,
+                  desk: desk,
+                  open: (r) => _report(r, reused: true),
+                  overrideLabel: widget.needsModel
+                      ? 'selectModelAction'
+                      : agent.plan.sources.isEmpty
+                      ? 'researchSources'
+                      : events.isEmpty
+                      ? 'cryptoRefresh'
+                      : null,
+                ),
                 action: _ReportAction.combined,
-                onPressed: busy || generating ? null : () => _request(events),
+                progress: task?.kind == ReportKind.combined && task!.running
+                    ? _taskStatus(task!)
+                    : null,
+                retryAt: task?.kind == ReportKind.combined
+                    ? task?.failure?.retryAt
+                    : null,
+                onPressed: busy || generating
+                    ? null
+                    : events.isEmpty &&
+                          !widget.needsModel &&
+                          agent.plan.sources.isNotEmpty
+                    ? () => _refresh()
+                    : () => _request(events),
                 refresh: latest != null,
               ),
+            ],
           ],
         ),
         _gap,
@@ -539,6 +786,26 @@ class _NewsState extends State<_News>
               ],
             ),
           ),
+          if (!desk.transient)
+            appOptionTile(
+              key: const ValueKey('research-memory'),
+              leading: Icon(
+                Icons.trending_up,
+                size: 20,
+                color: AppColors.accent,
+              ),
+              title: Text(L10n.t('memoryTitle'), style: _ExploreText.title),
+              subtitle: _tileDetail(
+                Text(L10n.t('memoryHint'), style: _ExploreText.detail),
+              ),
+              trailing: _disclosure,
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => _MemoryPage(agent, desk, notebook),
+                ),
+              ),
+            ),
           if (widget.showHistory)
             appOptionTile(
               key: const ValueKey('report-history'),
@@ -611,6 +878,8 @@ class _NewsState extends State<_News>
                 Text(
                   [
                     L10n.t(feed.branch.label),
+                    if (CompanySources.publisher(uri) case final type?)
+                      L10n.t(type),
                     if (!preview)
                       title.toLowerCase() == uri.host ? uri.path : uri.host,
                   ].join(' · '),
@@ -649,13 +918,15 @@ class _NewsState extends State<_News>
                 running: retrying,
                 onPressed: busy || generating ? null : () => _refresh(id),
               ),
-            if (task case final job? when job.sourceId == id) _taskStatus(job),
+            if (task case final job?
+                when job.sourceId == id && (!job.running || items.isEmpty))
+              _taskStatus(job),
             if (items.isEmpty && issue == null && task?.sourceId != id)
               EmptyStateWidget(
                 icon: Icons.article_outlined,
                 title: L10n.t('exploreEmptyFeed'),
               ),
-            if (items.isNotEmpty) ...[
+            if (sourceItems.isNotEmpty) ...[
               if (preview)
                 TextButton.icon(
                   icon: const Icon(Icons.article_outlined),
@@ -667,15 +938,33 @@ class _NewsState extends State<_News>
                     if (report != null) _report(report);
                   },
                 )
-              else if (!generating || task?.sourceId != id)
+              else ...[
+                const AppDivider(height: 1),
+                _gap,
                 _ReportButton(
+                  progress: task?.sourceId == id && task!.running
+                      ? _taskStatus(task!)
+                      : null,
                   action: _ReportAction.source,
+                  inputs: _ReportInputs(
+                    agent: agent,
+                    journal: journal,
+                    items: sourceItems,
+                    desk: desk,
+                    open: (r) => _report(r, reused: true),
+                    overrideLabel: widget.needsModel
+                        ? 'selectModelAction'
+                        : null,
+                    sourceId: id,
+                  ),
+                  retryAt: task?.sourceId == id ? task?.failure?.retryAt : null,
                   history: _historyAction(_ReportType.news),
                   onPressed: busy || generating
                       ? null
                       : () => _request(sourceItems, sourceId: id),
                 ),
-              _gap,
+              ],
+              const AppDivider(),
               AppOptionList(
                 children: [
                   for (final item in items.take(limit))

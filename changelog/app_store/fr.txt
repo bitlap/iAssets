@@ -19,7 +19,7 @@ Patrimoine en plusieurs devises
 • Classez vos liquidités, dépôts et placements. Programmez des rappels d’échéance et simulez l’effet des variations de change sur la valeur de votre patrimoine. Consignez les hausses et baisses de solde et les virements entre comptes d’actifs dans la même devise. Retrouvez-les dans l’historique des modifications.
 Touchez la courbe de synthèse ou faites glisser le doigt pour voir la valeur totale des actifs par date. Le changement de devise utilise les taux enregistrés ce jour-là.
 
-Exploration IA · Pro
+Recherche IA · Pro
 • Suivez l’actualité et générez des rapports d’analyse. Le modèle peut entraîner des frais supplémentaires. Planifiez séparément les rapports d’actualité, de synthèse et de tendances. La génération automatique est désactivée par défaut.
 
 Confidentialité et sécurité

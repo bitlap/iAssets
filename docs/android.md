@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | 云同步 | 原有 iCloud Documents | Google Identity + Drive appDataFolder | CRDT、冲突、删除标记、换号确认 |
 | Pro | 原有 StoreKit 2 / AppTransaction | Play Billing + 服务端验证 | 免费限制、期限、方案与恢复入口 |
-| [AI 探索](ai-explore/architecture.md) | 本机钥匙串、BGAppRefreshTask | Keystore 加密、WorkManager | 独立 SQLite 研究库，不参与资产同步或导出 |
+| [AI 投研](ai-explore/architecture.md) | 本机钥匙串、BGAppRefreshTask | Keystore 加密、WorkManager | 独立 SQLite 研究库，不参与资产同步或导出 |
 | 交易所凭证 | 可同步 Keychain | 本机 AndroidKeyStore AES-GCM | 只读查询、排除导出 |
 | 应用锁 | LocalAuthentication | local_auth_android + FlutterFragmentActivity | 前后台锁定状态与解锁界面 |
 | 到期提醒 | UserNotifications | 通知权限、非精确 AlarmManager、开机及时间变化重排 | 日期规则、账户覆盖、最多 60 组 |

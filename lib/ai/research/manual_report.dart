@@ -14,6 +14,7 @@ class ManualReportTask extends ChangeNotifier {
   bool _cancelled = false;
   bool get cancelled => _cancelled;
   ResearchReport? result;
+  bool reused = false;
   ResearchFailure? failure;
 
   void cancel() {
@@ -61,10 +62,12 @@ extension ManualReports on ResearchDesk {
     final task = ManualReportTask._(kind, sourceId, topic, review?.days ?? 0);
     final language = L10n.currentLocale.toLanguageTag();
     final generation = _generation[id];
+    final memoryRevision = _memoryRevision[id];
     bool active() =>
         !task.cancelled &&
         identical(_manual[id], task) &&
         generation == _generation[id] &&
+        _memoryRevision[id] == memoryRevision &&
         language == L10n.currentLocale.toLanguageTag();
     _manual[id] = task;
     _reportStateChanged();
@@ -94,6 +97,7 @@ extension ManualReports on ResearchDesk {
         agent,
         events,
         isActive: active,
+        regenerate: !agent.reuseReports,
         progress: task._update,
         onSource: (value) => task.source = value,
         onEmpty: () => task.failure = const ResearchFailure('exploreEmptyFeed'),
@@ -103,15 +107,14 @@ extension ManualReports on ResearchDesk {
         sources: packets,
         combine: combined,
         started: task._clock,
-        notes: combined ? const ResearchRuntime().reportNotes(agent) : const [],
-        feedback: combined ? j.feedbackFor(agent.profile) : const [],
       );
       if (!active()) return task;
       if (result == null) {
         task.failure ??= const ResearchFailure('exploreFailure');
       } else {
         task.result = result;
-        if (previous != result && j.reports.firstOrNull == result) {
+        task.reused = previous == result || j.reports.firstOrNull != result;
+        if (!task.reused) {
           await reportAlert(agent, kind, 1);
         }
       }

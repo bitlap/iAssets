@@ -1,0 +1,383 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:assets/ai/core/research_agent.dart';
+import 'package:assets/ai/core/research_plan.dart';
+import 'package:assets/ai/core/research_runtime.dart';
+import 'package:assets/ai/feeds/feed_source.dart';
+import 'package:assets/ai/models/model_calls.dart';
+import 'package:assets/ai/models/research_models.dart';
+import 'package:assets/ai/models/web_research.dart';
+import 'package:assets/ai/research/research_desk.dart';
+import 'package:assets/ai/storage/research_store.dart';
+import 'package:assets/ai/storage/research_credential.dart';
+import 'package:assets/l10n/l10n.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  const model = ModelProfile(service: ModelService.openAI, model: 'gpt-4o');
+  const feed = (
+    address: 'https://example.org/feed',
+    branch: ResearchBranch.company,
+    purpose: '',
+  );
+  final id = FeedSource(feed.address, feed.branch).id;
+  final now = DateTime(2026, 12, 28, 12);
+  final event = (
+    id: 'story',
+    version: 1,
+    branch: feed.branch,
+    publishedAt: now.subtract(const Duration(hours: 2)),
+    source: Uri.parse('https://example.org/news'),
+    fact: 'Public headline',
+  );
+  final other = (
+    id: 'other',
+    version: 1,
+    branch: feed.branch,
+    publishedAt: now,
+    source: Uri.parse('https://example.org/item'),
+    fact: 'Other item',
+  );
+  final agent = ResearchAgent(
+    id: 'agent',
+    name: 'Example',
+    profile: model,
+    plan: ResearchPlan(
+      paused: true,
+      subscriptions: const [feed],
+      reports: {
+        for (final kind in ReportKind.values)
+          kind: const ReportSchedule(enabledSince: 1),
+      },
+    ),
+  );
+  late Directory root;
+  late SqliteResearchStore store;
+  late ResearchDesk desk;
+  late List<PublicEvidence> packet;
+  setUp(() async {
+    root = await Directory.systemTemp.createTemp('memory-scope-');
+    store = SqliteResearchStore(directory: root);
+    await store.save([agent]);
+    desk = ResearchDesk(directory: root);
+    await desk.archive.ingest(
+      agent,
+      id,
+      [event],
+      {},
+      now.millisecondsSinceEpoch,
+      0,
+    );
+    await desk.load();
+    packet = desk.journal(agent.id).events.values.toList();
+  });
+  tearDown(() async => root.delete(recursive: true));
+  ResearchReport report(
+    int n, {
+    String? origin,
+    ReportReview? review,
+    String? topic,
+    bool related = true,
+  }) => ResearchReport(
+    now.subtract(Duration(minutes: n)),
+    'model',
+    [event, other],
+    [
+      (text: 'Finding $n', evidenceIds: {related ? event.id : other.id}),
+    ],
+    sourceId: origin,
+    review: review,
+    topic: topic,
+  );
+  ReportFeedback rating(int n, {ModelProfile profile = model}) =>
+      ReportFeedback(
+        rating: 4,
+        comment: 'comment $n',
+        updated: now.add(Duration(minutes: n)),
+        rememberFor: profile,
+      );
+  test('scope is resolved before top three, never inherited from downstream note use', () async {
+    final j = desk.journal(agent.id);
+    final view = ReportReview(await desk.archive.review(agent, now: now));
+    final history = [
+      report(1, origin: id),
+      report(2, origin: 'other-feed', related: false),
+      report(3, review: view, topic: 'Chips', related: false),
+      report(4, review: view, topic: 'Energy', related: false),
+      report(5),
+      report(6, origin: id, related: false),
+      report(7, origin: 'other-feed', related: false),
+    ];
+    j.reports.addAll(history);
+    for (final (i, r) in history.indexed) {
+      j.updateFeedback(
+        r,
+        rating(
+          i + 1,
+          profile: i == 5
+              ? const ModelProfile(service: ModelService.apple)
+              : model,
+        ),
+      );
+    }
+    final a = agent.copyWith(
+      notes: [
+        for (final (i, r) in history.indexed)
+          ResearchNote(
+            'private ${i + 1}',
+            now.subtract(Duration(minutes: i)),
+            origin: r.key,
+            remember: i != 5,
+          ),
+      ],
+    );
+    final source = j.memoryFor(a, sourceId: id);
+    expect(source.notes.map((n) => n.text), ['private 1']);
+    expect(source.feedback.single['comment'], 'comment 1');
+    final trend = j.memoryFor(a, trendTopic: ' chips ', samples: packet);
+    expect(trend.notes.map((n) => n.text), [
+      'private 1',
+      'private 3',
+      'private 5',
+    ]);
+    expect(trend.feedback.map((e) => e['comment']), [
+      'comment 5',
+      'comment 3',
+      'comment 1',
+    ]);
+    expect(j.memoryFor(a).notes, hasLength(6));
+    expect(j.memoryFor(a).feedback.map((e) => e['comment']), [
+      'comment 7',
+      'comment 5',
+      'comment 4',
+    ]);
+    for (final m in [source, trend]) {
+      final text = BriefProvider.prompt(
+        packet,
+        'en',
+        memory: m,
+        trend: m == trend,
+      );
+      expect(text, contains('private 1'));
+      expect(text, contains('comment 1'));
+      expect(text, isNot(contains('private 2')));
+      expect(text, isNot(contains(a.notes.first.id)));
+    }
+    for (final s in [
+      BriefProvider.screeningPrompt(packet, []),
+      WebResearch.input({1: event}),
+    ]) {
+      expect(s, isNot(contains('private')));
+      expect(s, isNot(contains('comment 1')));
+    }
+  });
+  test('memory-only source edit reuses selected packet after screening eviction and invalidates analysis', () async {
+    final calls = ModelCalls(
+      desk.archive.db,
+      agent.id,
+      budget: ResearchCredential(agent).budget,
+    );
+    final lang = L10n.currentLocale.toLanguageTag();
+    Future<bool> allow() async => true;
+    Future<void> seed(ReportMemory memory, String text) async {
+      await calls.run(
+        ModelRequest(
+          model,
+          packet,
+          lang,
+          null,
+          memory: memory,
+          prompts: agent.prompts.resolved(),
+        ),
+        () async => [
+          (text: text, evidenceIds: {event.id}),
+        ],
+        authorize: allow,
+      );
+    }
+
+    await calls.screen(
+      model,
+      packet,
+      [],
+      () async => [1],
+      authorize: allow,
+      prompts: agent.prompts.resolved(),
+    );
+    await seed(const ReportMemory(), 'Initial analysis.');
+    final first = (await desk.requestReport(
+      agent,
+      packet,
+      sourceId: id,
+    ))!.result!;
+    final note = ResearchNote('Check margins', now, origin: first.key);
+    final edited = agent.copyWith(notes: [note]);
+    await desk.setFeedback(agent.id, first, rating(1));
+    await calls.db.run(
+      (d) => d.execute(
+        "DELETE FROM model_cache WHERE fingerprint NOT GLOB 'report:*'",
+      ),
+    );
+    await seed(
+      desk.journal(agent.id).memoryFor(edited, sourceId: id),
+      'Updated analysis.',
+    );
+    await calls.configure(CallLimit.total, (await calls.usage()).total);
+    final job = await desk.requestReport(edited, packet, sourceId: id);
+    expect(job!.failure, isNull);
+    expect(job.result!.claims.single.text, 'Updated analysis.');
+    expect(job.result!.feedbackCount, 1);
+    expect(job.result!.noteVersions, {note.id: 1});
+    final repeat = await desk.requestReport(edited, packet, sourceId: id);
+    expect(repeat!.result!.key, job.result!.key);
+    await desk.setFeedback(agent.id, first, null);
+    expect(
+      (await desk.requestReport(edited, packet, sourceId: id))!.failure?.key,
+      'callsFull',
+    );
+  });
+  test('trend remembers related feedback across restarts but ignores unrelated edits', () async {
+    final calls = ModelCalls(
+      desk.archive.db,
+      agent.id,
+      budget: ResearchCredential(agent).budget,
+    );
+    final j = desk.journal(agent.id);
+    final source = ResearchReport(now, 'source', packet, [
+      (text: 'A related finding.', evidenceIds: {event.id}),
+    ], sourceId: id);
+    await desk.report(agent.id, source);
+    final unrelated = report(30, origin: 'elsewhere', related: false);
+    await desk.report(agent.id, unrelated);
+    final note = ResearchNote('Trend question', now, origin: source.key);
+    final a = agent.copyWith(notes: [note]);
+    await desk.setFeedback(agent.id, source, rating(1));
+    final view = await desk.archive.review(a, now: now);
+    final memory = j.memoryFor(a, trendTopic: '', samples: view.packet);
+    await calls.run(
+      ModelRequest(
+        model,
+        view.packet,
+        L10n.currentLocale.toLanguageTag(),
+        view.boundary,
+        memory: memory,
+        trend: true,
+        trendDays: view.days,
+        prompts: a.prompts.resolved(),
+      ),
+      () async => [
+        (
+          text: 'The current period suggests a change in demand.',
+          evidenceIds: {event.id},
+        ),
+      ],
+      authorize: () async => true,
+    );
+    await calls.configure(CallLimit.total, 1);
+    Future<ManualReportTask?> trend(ResearchDesk d, ResearchAgent current) =>
+        d.requestReport(
+          current,
+          view.packet,
+          topic: '',
+          boundary: view.boundary,
+          review: ReportReview(view),
+        );
+    final result = (await trend(desk, a))!.result!;
+    expect(result.noteVersions, {note.id: 1});
+    expect(result.feedbackCount, 1);
+    await desk.setFeedback(a.id, unrelated, rating(2));
+    final reopened = ResearchDesk(directory: root);
+    await reopened.load();
+    expect((await trend(reopened, a))!.result!.key, result.key);
+    expect(
+      (await trend(
+        reopened,
+        a.copyWith(notes: [note.edited('Changed question')]),
+      ))!.failure?.key,
+      'callsFull',
+    );
+    await reopened.setFeedback(
+      a.id,
+      reopened.journal(a.id).reports.firstWhere((r) => r.key == source.key),
+      null,
+    );
+    expect((await trend(reopened, a))!.failure?.key, 'callsFull');
+  });
+  test(
+    'saving shared feedback and notes keeps the in-flight feed refresh',
+    () async {
+      final started = Completer<void>();
+      final fetched = Completer<List<PublicEvidence>>();
+      final worker = ResearchDesk(
+        directory: root,
+        fetcher: (_) {
+          started.complete();
+          return fetched.future;
+        },
+      );
+      await worker.load();
+      final r = report(1, origin: id);
+      await worker.report(agent.id, r);
+      final refresh = worker.refresh(agent, manual: true);
+      await started.future.timeout(const Duration(seconds: 3));
+      await worker.setFeedback(agent.id, r, rating(1));
+      worker.notesEdited(
+        agent,
+        agent.copyWith(
+          notes: [ResearchNote('Check costs', now, origin: r.key)],
+        ),
+      );
+      fetched.complete([other]);
+      await refresh;
+      expect(worker.journal(agent.id).events, contains(other.id));
+    },
+  );
+  test('scheduled runs recheck sharing changes for news, trend and combined across restart', () async {
+    final original = ResearchReport(now, 'model', packet, [
+      (text: 'First finding', evidenceIds: {event.id}),
+    ], sourceId: id);
+    await desk.report(agent.id, original);
+    Future<void> run(
+      int day,
+      ResearchAgent a,
+      List<ReportKind> expected,
+    ) async {
+      await store.save([a]);
+      final reopened = ResearchDesk(directory: root);
+      final kinds = <ReportKind>[];
+      await reopened.runDueReports(
+        a,
+        eligible: () => true,
+        now: now.add(Duration(days: day)),
+        generate: (input) async {
+          kinds.add(input.kind);
+          return original;
+        },
+      );
+      expect(reopened.automationErrors, isEmpty);
+      expect(kinds, expected, reason: 'day $day');
+    }
+
+    final note = ResearchNote('Check costs', now, origin: original.key);
+    final edited = agent.copyWith(notes: [note]);
+    await run(0, agent, ReportKind.values);
+    await run(1, edited, ReportKind.values);
+    await run(2, edited, []);
+    await desk.setFeedback(agent.id, original, rating(1));
+    await run(3, edited, ReportKind.values);
+    await desk.setFeedback(agent.id, original, null);
+    await run(4, edited, ReportKind.values);
+    await run(
+      5,
+      agent.copyWith(notes: [note.edited('local', remember: false)]),
+      ReportKind.values,
+    );
+    await run(
+      6,
+      agent.copyWith(notes: [note.edited('local edit', remember: false)]),
+      [],
+    );
+  });
+}

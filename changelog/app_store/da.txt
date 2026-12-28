@@ -19,7 +19,7 @@ Formue i flere valutaer
 • Inddel kontanter, indskud og investeringer i egne kategorier. Få påmindelser før udløb, og se, hvad ændrede valutakurser kan betyde for din samlede formue. Registrér stigninger, fald og overførsler mellem aktivkonti i samme valuta, og se dem i ændringshistorikken.
 Tryk eller træk på oversigtsgrafen for at se aktivernes samlede værdi pr. dato. Ved valutaskift bruges de gemte dagskurser.
 
-AI-oversigt · Pro
+AI-analyse · Pro
 • Følg nyheder og opret analyser. Brug af modellen kan koste ekstra. Planlæg nyhedsrapporter, samlede rapporter og trendrapporter hver for sig. Automatisk oprettelse er slået fra som standard.
 
 Privatliv og sikkerhed

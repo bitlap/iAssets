@@ -218,6 +218,8 @@ List<ResearchAgent> researchTemplates(
         plan: a.plan,
         prompts: a.prompts,
         reading: a.reading,
+        trendCount: a.trendCount,
+        reuseReports: a.reuseReports,
         webResearch: a.webResearch,
       ),
   ];

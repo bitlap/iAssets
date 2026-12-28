@@ -70,6 +70,25 @@ class StockNameService {
     }
   }
 
+  static final _han = RegExp(r'\p{Script=Han}', unicode: true);
+
+  /// Search rows keep their height while the exchange-checked name is pending.
+  /// Reading this during build never enqueues a request.
+  String searchLabel(StockSearchResult stock, {bool finished = false}) {
+    if (!usesEnglishStockNames ||
+        stock.englishName?.trim().isNotEmpty == true) {
+      return stock.name;
+    }
+    final cached = _cached(stock.secid);
+    if (cached != null) return cached.$2 ?? stock.originalName;
+    if (finished ||
+        !_han.hasMatch(stock.originalName) ||
+        _identities(stock).isEmpty) {
+      return stock.originalName;
+    }
+    return '…';
+  }
+
   Future<StockSearchResult> resolve(StockSearchResult stock) async {
     if (!usesEnglishStockNames) return stock;
     final english = stock.englishName?.trim().isNotEmpty == true

@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:assets/ai/models/model_calls.dart';
 import 'package:assets/ai/models/model_capabilities.dart';
 import 'package:assets/ai/models/model_tokens.dart';
+import 'package:assets/ai/core/research_failure.dart';
 import 'package:assets/ai/core/research_plan.dart';
 import 'package:assets/ai/core/research_agent.dart';
 import 'package:assets/ai/storage/research_database.dart';
@@ -36,6 +38,39 @@ void main() {
   Future<List<ResearchClaim>> result() async => [
     (text: 'Update', evidenceIds: {'id1'}),
   ];
+
+  test(
+    'trend requests accept 200 headlines and resolve citation 200',
+    () async {
+      final packet = List.generate(200, (i) => event(i, 'Headline $i'));
+      final provider = BriefProvider(
+        profile.service,
+        token: 'test',
+        trend: true,
+        client: MockClient((req) async {
+          expect(req.body, contains('Headline 199'));
+          return http.Response(
+            jsonEncode({
+              'choices': [
+                {
+                  'message': {
+                    'content': '[{"ids":[200],"text":"Demand shifted across the period."}]',
+                  },
+                },
+              ],
+            }),
+            200,
+          );
+        }),
+      );
+      final claims = await provider.summarize(profile, packet);
+      expect(claims.single.evidenceIds, {'id199'});
+      await expectLater(
+        provider.summarize(profile, [...packet, event(201, 'Extra')]),
+        throwsArgumentError,
+      );
+    },
+  );
 
   setUp(() async {
     directory = await Directory.systemTemp.createTemp('model-tests');
@@ -353,7 +388,89 @@ void main() {
     ));
   });
 
-  test('cache keyed by researcher, period, input version, provider and language, expires and clears', () async {
+  test('manual regeneration bypasses cached claims and replaces them only on success', () async {
+    await calls.run(request, result, authorize: allow);
+    await expectLater(
+      calls.run(
+        request,
+        () async => throw const FormatException('invalid'),
+        authorize: allow,
+        regenerate: true,
+      ),
+      throwsFormatException,
+    );
+    expect((await calls.cached(request))!.single.text, 'Update');
+    await calls.run(
+      request,
+      () async => [
+        (text: 'Fresh result', evidenceIds: {'id1'}),
+      ],
+      authorize: allow,
+      regenerate: true,
+    );
+    expect(
+      (await calls.run(request, result, authorize: allow)).single.text,
+      'Fresh result',
+    );
+    expect((await calls.usage()).total, 3);
+  });
+
+  ModelCalls peer() => ModelCalls(calls.db, 'other', budget: calls.budget);
+  test(
+    'queued agents respect a shared 429 without spending another call',
+    () async {
+      final started = Completer<void>(), finish = Completer<void>();
+      var sends = 0;
+      final failure = ResearchFailure.httpStatus(429, retryAfter: '60');
+      final first = calls.run(request, () async {
+        sends++;
+        started.complete();
+        await finish.future;
+        throw failure;
+      }, authorize: allow);
+      final check1 = expectLater(first, throwsA(same(failure)));
+      await started.future;
+      final second = peer().run(request, () async {
+        sends++;
+        return result();
+      }, authorize: allow);
+      final check2 = expectLater(second, throwsA(same(failure)));
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      finish.complete();
+      await Future.wait([check1, check2]);
+      expect(sends, 1);
+      expect((await calls.usage()).total, 1);
+    },
+  );
+  test('concurrent optional searches leave one call for analysis', () async {
+    await calls.configure(CallLimit.total, 2);
+    final values = await Future.wait([
+      calls.lookup(() async => 1),
+      peer().lookup(() async => 2),
+    ]);
+    expect(values.whereType<int>(), hasLength(1));
+    expect((await calls.usage()).total, 1);
+    await peer().run(request, result, authorize: allow);
+    expect((await calls.usage()).total, 2);
+  });
+  test('cancellation while queued skips dispatch and accounting', () async {
+    final started = Completer<void>(), finish = Completer<void>();
+    var active = true;
+    final first = calls.run(request, () async {
+      started.complete();
+      await finish.future;
+      return result();
+    }, authorize: allow);
+    await started.future;
+    final second = peer().run(request, result, authorize: () async => active);
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    active = false;
+    finish.complete();
+    await first;
+    expect(await second, isEmpty);
+    expect((await calls.usage()).total, 1);
+  });
+  test('cache keyed by researcher, period, input version, provider and language, survives time changes and clears', () async {
     await calls.run(request, result, authorize: allow);
     expect(await calls.cached(request), isNotNull);
     expect(await ModelCalls(calls.db, 'other').cached(request), isNull);
@@ -375,17 +492,12 @@ void main() {
     ]) {
       expect(await calls.cached(changed), isNull);
     }
-    expect(
-      await calls.cached(
-        request,
-        now: DateTime.now().add(const Duration(hours: 25)),
-      ),
-      isNull,
-    );
+    await calls.db.run((d) => d.execute('UPDATE model_cache SET created=0'));
+    expect(await calls.cached(request), isNotNull);
     await calls.run(request, result, authorize: allow);
     await ResearchArchive(calls.db).clear('one');
     expect(await calls.cached(request), isNull);
-    expect((await calls.usage()).total, 2);
+    expect((await calls.usage()).total, 1);
     await calls.db.run((d) => ResearchDatabase.remove(d, 'one'));
     expect((await calls.usage()).total, 0);
   });

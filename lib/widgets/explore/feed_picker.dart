@@ -142,6 +142,11 @@ class _FeedPickerState extends State<_FeedPicker> {
                                         : 'sourceNotInLibrary',
                                   ),
                                 L10n.t(f.branch.label),
+                                if (CompanySources.publisher(
+                                      Uri.parse(f.address),
+                                    )
+                                    case final type?)
+                                  L10n.t(type),
                                 Uri.parse(f.address).host,
                               ].join(' · '),
                               style: _ExploreText.detail,

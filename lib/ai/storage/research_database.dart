@@ -1,4 +1,7 @@
 import 'dart:io';
+
+import 'article_files.dart';
+
 import 'dart:isolate';
 
 import 'package:path_provider/path_provider.dart';
@@ -41,11 +44,15 @@ class ResearchDatabase {
               .isEmpty) {
             db.execute('ALTER TABLE checkpoints ADD COLUMN manual_at INTEGER');
           }
+          db.execute(
+            'CREATE INDEX IF NOT EXISTS feed_recent ON evidence(agent,origin,latest,published DESC,event)',
+          );
           // Additive to v4. Keep all local history and keychain identities.
           db.execute('''CREATE TABLE IF NOT EXISTS report_jobs(
             agent TEXT REFERENCES researchers(agent) ON DELETE CASCADE,
             kind TEXT, scope TEXT, slot INTEGER, digest TEXT,
             PRIMARY KEY(agent,kind,scope))''');
+          ArticleFiles.install(db);
           final result = action(db);
           db.execute('COMMIT');
           return result;
@@ -66,13 +73,18 @@ class ResearchDatabase {
     ]) {
       db.execute('DELETE FROM $table WHERE agent=?', [id]);
     }
+    ArticleFiles.prune(db);
   }
 
   static void forgetSource(Database db, String id, String origin) {
-    db.execute('DELETE FROM model_cache WHERE agent=?', [id]);
+    db.execute(
+      "DELETE FROM model_cache WHERE agent=? AND (fingerprint NOT GLOB 'report:source:*' OR fingerprint GLOB ?)",
+      [id, 'report:source:$origin:*'],
+    );
     for (final table in ['evidence', 'checkpoints']) {
       db.execute('DELETE FROM $table WHERE agent=? AND origin=?', [id, origin]);
     }
+    ArticleFiles.prune(db);
   }
 }
 

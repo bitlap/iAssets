@@ -176,6 +176,7 @@ void main() {
   testWidgets('英文搜索只查询可见行，滚动后补齐新显示的名称', (tester) async {
     L10n.applyLanguage(L10n.langEn);
     final requests = <String>[];
+    final namesReady = Completer<void>();
     await http.runWithClient(
       () async {
         await tester.pumpWidget(
@@ -200,6 +201,12 @@ void main() {
           }
         }
 
+        await tester.pumpAndSettle();
+        expect(requests, contains('VIS0'));
+        expect(find.text('VIS0'), findsOneWidget);
+        expect(find.text('公司0'), findsNothing);
+        expect(find.text('…'), findsWidgets);
+        namesReady.complete();
         await settleNames();
         expect(requests, contains('VIS0'));
         expect(requests, isNot(contains('VIS19')));
@@ -240,6 +247,7 @@ void main() {
         if (request.url.path == '/v1/finance/search') {
           final code = request.url.queryParameters['q']!;
           requests.add(code);
+          await namesReady.future;
           return http.Response(
             jsonEncode({
               'quotes': [

@@ -49,6 +49,35 @@ class CompanySources {
   final _byListing = <String, Json>{};
   final _resolved = <Json, List<({FeedSpec feed, MatchKind kind})>>{};
   static CompanySources? _cached;
+  final _types = <String, String>{};
+
+  // Match the exact catalog feed. A company mentioned in the title does
+  // not imply that the publisher is that company.
+  static String? publisher(Uri url) {
+    final host = url.host;
+    if (host == 'api.gdeltproject.org') return 'sourceNewsSearch';
+    if ({
+          'sec.gov',
+          'www.sec.gov',
+          'www.fca.org.uk',
+          'www.esma.europa.eu',
+        }.contains(host) ||
+        host == 'www.gov.uk' && url.path == '/cma-cases.atom') {
+      return 'sourceRegulator';
+    }
+    if (host.endsWith('.gov') ||
+        {
+          'www.gov.uk',
+          'www.ecb.europa.eu',
+          'www.bankofengland.co.uk',
+          'www.rba.gov.au',
+          'www.bis.org',
+        }.contains(host)) {
+      return 'sourceGovernment';
+    }
+    return _cached?._types[url.toString()];
+  }
+
   static Future<CompanySources> load() async => _cached ??= await _read();
 
   static Future<CompanySources> _read() async {
@@ -62,6 +91,20 @@ class CompanySources {
     final result = CompanySources._(feeds);
     for (final entry in rows.entries) {
       final data = entry.value as Json;
+      for (final type in {
+        'market': 'sourceMarketNews',
+        'industry': 'sourceIndustryMedia',
+        'issuer': 'issuerNews',
+      }.entries) {
+        final names = data[type.key];
+        if (names == null) continue;
+        for (final name in names is List ? names : [names]) {
+          final feed = feeds[name];
+          if (feed != null && result._types[feed.address] != 'issuerNews') {
+            result._types[feed.address] = type.value;
+          }
+        }
+      }
       final region = entry.key.split(':').first;
       for (final key in [
         entry.key,

@@ -82,6 +82,17 @@ class DemoResearchDesk extends ResearchDesk {
         noteVersions: source == null && time == now
             ? ResearchNote.versions([note])
             : const {},
+        coverage: items
+            .map((item) => item.id == events.first.id ? 'O' : 'S')
+            .join(),
+        sourceReportKeys: time == now
+            ? [
+                for (var i = 0; i < events.length; i++)
+                  now
+                      .subtract(Duration(minutes: 10 + i))
+                      .microsecondsSinceEpoch,
+              ]
+            : const [],
         sourceId: source,
         review: review,
         prompts: a.prompts.snapshot(

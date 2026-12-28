@@ -5,6 +5,7 @@ import 'package:assets/ai/storage/research_database.dart';
 import 'package:assets/ai/storage/research_credential.dart';
 import 'package:assets/ai/feeds/feed_source.dart';
 import 'package:assets/ai/core/research_agent.dart';
+import 'package:assets/ai/core/research_presets.dart';
 import 'package:assets/ai/research/research_desk.dart';
 import 'package:assets/ai/models/research_models.dart';
 import 'package:assets/ai/core/research_plan.dart';
@@ -321,6 +322,76 @@ void main() {
   });
 
   test(
+    'news window is per feed and trend sampling spans sources and periods',
+    () async {
+      final other = FeedSource('https://other.example/rss', feed.branch);
+      final a = agent.copyWith(
+        plan: agent.plan.copyWith(
+          sources: [
+            ...agent.plan.sources,
+            (address: other.address, branch: other.branch, purpose: ''),
+          ],
+        ),
+        trendCount: 200,
+        reuseReports: false,
+      );
+      await store.save([a]);
+      final saved = (await store.load()).single;
+      expect(saved.trendCount, 200);
+      expect(saved.reuseReports, isFalse);
+      expect(
+        researchTemplates([saved], (key) => key).single.reuseReports,
+        isFalse,
+      );
+      expect(() => a.copyWith(trendCount: 0), throwsFormatException);
+      final j = desk.journal(a.id);
+      for (final f in [feed, other]) {
+        final batch = List.generate(
+          300,
+          (i) => item(i + (f == feed ? 0 : 300)),
+        );
+        j.merge(a, f, batch, date);
+        await desk.archive.ingest(
+          a,
+          f.id,
+          batch,
+          {},
+          date.millisecondsSinceEpoch,
+          0,
+        );
+      }
+      final reopened = (await desk.archive.load())[a.id]!;
+      for (final view in [j, reopened]) {
+        expect(view.events, hasLength(500));
+        for (final source in [feed, other]) {
+          expect(view.visible(a, origin: source.id), hasLength(250));
+        }
+      }
+      expect(reopened.events.keys.toSet(), j.events.keys.toSet());
+      for (final cap in [20, 50, 100, 200]) {
+        final review = await desk.archive.review(
+          a.copyWith(trendCount: cap),
+          days: 0,
+          now: date,
+          limit: 1,
+        );
+        expect(review.entries, hasLength(1));
+        expect(review.packet, hasLength(cap));
+        expect(
+          review.packet.where(
+            (e) => date.difference(e.publishedAt).inDays >= 300,
+          ),
+          hasLength(cap ~/ 2),
+        );
+        expect(
+          review.packet.any((e) => date.difference(e.publishedAt).inDays > 420),
+          isTrue,
+        );
+      }
+    },
+  );
+
+  test(
     'archive beyond the 250-entry view, FTS and equal previous window',
     () async {
       final events = List.generate(360, (i) => item(i));
@@ -328,18 +399,23 @@ void main() {
         agent,
         feed.id,
         events,
-        {'event-351': '芯片产量 Advanced Packaging'},
+        {'event-351': '芯片产量 Advanced Packaging', 'event-1': 'Visible excerpt'},
         date.millisecondsSinceEpoch,
         0,
       );
       final reopened = ResearchDesk(directory: root);
       await reopened.load();
       expect(reopened.journal(agent.id).events, hasLength(250));
+      expect(reopened.journal(agent.id).excerpts, isEmpty);
+      expect(
+        (await reopened.archive.versions(agent.id, 'event-1')).single.body,
+        'Visible excerpt',
+      );
       final summary = await reopened.archive.review(agent, days: 30, now: date);
       expect(summary.current, 31);
       expect(summary.previous, 30);
       expect(summary.bins.reduce((a, b) => a + b), summary.current);
-      expect(summary.packet, hasLength(8));
+      expect(summary.packet, hasLength(50));
       final prompt = BriefProvider.prompt(
         summary.packet,
         'en',
@@ -370,6 +446,71 @@ void main() {
         (await reopened.archive.review(other, query: 'chip', days: 0)).current,
         0,
       );
+    },
+  );
+
+  test(
+    'archive clearing preserves notes until the separate sharing reset',
+    () async {
+      final event = item(2);
+      final r = ResearchReport(
+        date,
+        'example',
+        [event],
+        [
+          (text: 'Review', evidenceIds: {event.id}),
+        ],
+      );
+      await desk.report(agent.id, r);
+      final a = agent.copyWith(
+        notes: [ResearchNote('memo', date, origin: r.key)],
+      );
+      await store.save([a]);
+      await desk.clearMemory(agent.id);
+      expect((await store.load()).single.notes.single.remember, isTrue);
+      final updated = await desk.stopSharing(a);
+      expect(updated.notes.single.remember, isFalse);
+      final saved = (await SqliteResearchStore(directory: root).load()).single;
+      expect(saved.notes.single.remember, isFalse);
+      expect(saved.notes.single.text, 'memo');
+      expect(saved.notes.single.revision, a.notes.single.revision);
+    },
+  );
+
+  test(
+    'audit compares citations within scope and counts only cited material',
+    () {
+      final old = ResearchReport(
+        date,
+        'm',
+        [item(1), item(2)],
+        [
+          (text: 'old', evidenceIds: {'event-1', 'event-2'}),
+        ],
+        sourceId: 'a',
+      );
+      final other = ResearchReport(
+        date,
+        'm',
+        [item(1)],
+        [
+          (text: 'other', evidenceIds: {'event-1'}),
+        ],
+        sourceId: 'b',
+      );
+      final current = ResearchReport(
+        date.add(const Duration(hours: 1)),
+        'm',
+        [item(1, edition: 2), item(3), item(4)],
+        [
+          (text: 'new', evidenceIds: {'event-1', 'event-3'}),
+        ],
+        sourceId: 'a',
+        coverage: 'TTO',
+      );
+      expect(current.previousIn([other, old]), same(old));
+      expect(current.changesFrom(old), (added: 1, removed: 1, revised: 1));
+      expect(ReportAudit(current, stale: false).label, 'weakEvidence');
     },
   );
 
@@ -413,6 +554,11 @@ void main() {
     await archive.follow(agent.id, 'chip', result.cursor);
     expect((await archive.review(agent)).tracking.single.unread, 0);
     await next.clearMemory(agent.id);
+    expect(await archive.current(agent.id, initial.packet), isFalse);
+    expect(
+      await archive.current(agent.id, initial.packet, ignoreMissing: true),
+      isTrue,
+    );
     expect((await archive.review(agent, days: 0)).current, 0);
     expect((await archive.review(agent)).tracking, isEmpty);
     final saved = ResearchDesk(directory: root);
@@ -551,6 +697,8 @@ void main() {
     await reopened.report(agent.id, source, remove: true);
     expect((await reopened.archive.load())[agent.id]!.reports, hasLength(4));
     await reopened.clearMemory(agent.id);
+    expect(history.feedbackFor(profile), isNotEmpty);
+    await reopened.stopSharing(agent);
     expect(history.feedbackFor(profile), isEmpty);
     final cleared = (await reopened.archive.load())[agent.id]!;
     expect(cleared.feedbackFor(profile), isEmpty);

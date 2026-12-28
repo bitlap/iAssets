@@ -1,5 +1,5 @@
-• Update from build 140 without deleting the app and check each agent’s linked model. Research from build 133 or earlier won’t transfer.
-• Switch languages and copy a company agent. Check stock names and default prompts in the new language. Your edits should stay unchanged.
+• Update from build 141 without deleting the app and check each agent’s linked model. Research from build 133 or earlier won’t transfer.
+• Check citations and evidence coverage. Confirm unchanged inputs reuse a report, then edit the research goal or a shared note and retry. New reports may incur fees.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

@@ -1,14 +1,15 @@
 part of 'research_desk.dart';
 
+PublicEvidence _evidence(Row r) => (
+  id: r['event'] as String,
+  version: r['version'] as int,
+  branch: ResearchBranch.values.byName(r['branch']),
+  publishedAt: DateTime.fromMillisecondsSinceEpoch(r['published']),
+  source: Uri.parse(r['link']),
+  fact: r['headline'] as String,
+);
 MemoryEntry _entry(Row r) => (
-  event: (
-    id: r['event'] as String,
-    version: r['version'] as int,
-    branch: ResearchBranch.values.byName(r['branch']),
-    publishedAt: DateTime.fromMillisecondsSinceEpoch(r['published']),
-    source: Uri.parse(r['link']),
-    fact: r['headline'] as String,
-  ),
+  event: _evidence(r),
   body: r['body'] as String,
   sequence: r['seq'] as int,
   corrected: r['corrected'] == 1,
@@ -18,6 +19,9 @@ MemoryEntry _entry(Row r) => (
 class ResearchArchive {
   const ResearchArchive(this.db);
   final ResearchDatabase db;
+
+  Future<ArticleIndex> articleIndex(String id, List<PublicEvidence> events) =>
+      ArticleCache(db).index(id, events);
 
   Future<Map<String, Journal>> load({bool includeReports = true}) => db.run((
     d,
@@ -32,15 +36,16 @@ class ResearchArchive {
     }
     for (final pair in journals.entries) {
       final j = pair.value;
-      for (final r in d.select(
-        'SELECT * FROM evidence WHERE agent=? AND latest=1 ORDER BY published DESC,seq DESC LIMIT ${ResearchLimits.recentEvents}',
-        [pair.key],
-      )) {
-        final item = _entry(r);
-        j.events[item.event.id] = item.event;
-        j.excerpts[item.event.id] = item.body;
-        j.origins[item.event.id] = r['origin'];
-        if (item.corrected) j.changes.add(item.event.id);
+      for (final origin in j.checked.keys) {
+        for (final r in d.select(
+          'SELECT event,version,branch,published,link,headline,corrected FROM evidence WHERE agent=? AND origin=? AND latest=1 ORDER BY published DESC,event LIMIT ?',
+          [pair.key, origin, ResearchLimits.recentEventsPerSource],
+        )) {
+          final event = _evidence(r);
+          j.events[event.id] = event;
+          j.origins[event.id] = origin;
+          if (r['corrected'] == 1) j.changes.add(event.id);
+        }
       }
     }
     if (!includeReports) return journals;
@@ -54,16 +59,40 @@ class ResearchArchive {
     ReportFeedback? feedback,
   ) => db.run((d) => ReportStore.setFeedback(d, id, report.key, feedback));
 
-  Future<void> report(String id, ResearchReport report, bool remove) =>
-      db.run((d) {
-        if (remove) {
-          final key = [id, report.key];
-          d.execute('DELETE FROM notes WHERE agent=? AND origin=?', key);
-          d.execute('DELETE FROM reports WHERE agent=? AND created=?', key);
-        } else {
-          ReportStore.insert(d, id, report);
-        }
-      });
+  Future<Map<String, String>> reportIndex(String id) => db.run(
+    (d) => {
+      for (final row in d.select(
+        "SELECT fingerprint,result FROM model_cache WHERE agent=? AND fingerprint GLOB 'report:*'",
+        [id],
+      ))
+        row['fingerprint'] as String: row['result'] as String,
+    },
+  );
+
+  Future<void> indexSelection(String id, String key, ResearchReport? report) =>
+      db.run((d) => _ReportCache.store(d, id, key, report));
+
+  Future<void> report(
+    String id,
+    ResearchReport report,
+    bool remove, {
+    String? cacheKey,
+  }) => db.run((d) {
+    if (remove) {
+      final key = [id, report.key];
+      d.execute('DELETE FROM notes WHERE agent=? AND origin=?', key);
+      d.execute('DELETE FROM reports WHERE agent=? AND created=?', key);
+      d.execute(
+        "DELETE FROM model_cache WHERE agent=? AND fingerprint GLOB 'report:*' AND result=?",
+        [id, report.key.toString()],
+      );
+    } else {
+      ReportStore.insert(d, id, report);
+      if (cacheKey != null) {
+        _ReportCache.store(d, id, cacheKey, report);
+      }
+    }
+  });
 
   Future<void> edited(String id, bool delete, Set<String> active) =>
       db.run((d) {
@@ -213,22 +242,54 @@ class ResearchArchive {
     ],
   );
 
-  Future<bool> current(String id, List<PublicEvidence> packet) => db.run(
-    (d) => packet.every((e) {
-      final r = d.select(
-        'SELECT * FROM evidence WHERE agent=? AND event=? AND latest=1',
-        [id, e.id],
-      ).firstOrNull;
-      return r != null && _entry(r).event == e;
-    }),
-  );
+  Future<bool> current(
+    String id,
+    List<PublicEvidence> packet, {
+    bool ignoreMissing = false,
+  }) => db.run((d) {
+    // Avoid reading article bodies or issuing one SQL statement per headline.
+    const size = 250;
+    for (var start = 0; start < packet.length; start += size) {
+      final chunk = packet.sublist(
+        start,
+        (start + size).clamp(0, packet.length),
+      );
+      final ids = chunk.map((e) => e.id).toSet();
+      final placeholders = List.filled(ids.length, '?').join(',');
+      final rows = d.select(
+        'SELECT event,version,branch,published,link,headline FROM evidence WHERE agent=? AND latest=1 AND event IN ($placeholders)',
+        [id, ...ids],
+      );
+      final latest = {for (final row in rows) row['event']: _evidence(row)};
+      for (final event in chunk) {
+        final row = latest[event.id];
+        if (row == null) {
+          if (ignoreMissing) continue;
+          return false;
+        }
+        if (row.version != event.version ||
+            row.fact != event.fact ||
+            row.source != event.source ||
+            row.branch != event.branch ||
+            row.publishedAt.millisecondsSinceEpoch !=
+                event.publishedAt.millisecondsSinceEpoch) {
+          return false;
+        }
+      }
+    }
+    return true;
+  });
 
-  Future<void> clear(String id) => db.run((d) {
+  Future<void> stopSharing(String id) => db.run((d) {
+    d.execute('UPDATE notes SET remember=0 WHERE agent=? AND remember=1', [id]);
     // Retain saved evaluations but revoke their use in future prompts.
     d.execute(
       'UPDATE report_feedback SET profile=NULL WHERE agent=? AND profile IS NOT NULL',
       [id],
     );
+  });
+
+  Future<void> clear(String id) => db.run((d) {
     for (final t in [
       'evidence',
       'watches',
@@ -238,12 +299,13 @@ class ResearchArchive {
     ]) {
       d.execute('DELETE FROM $t WHERE agent=?', [id]);
     }
+    ArticleFiles.prune(d);
   });
 
   Future<MemoryReview> review(
     ResearchAgent agent, {
     String query = '',
-    int days = 90,
+    int days = ResearchLimits.defaultTrendDays,
     int limit = 40,
     ReportLinkFilter filterBy = ReportLinkFilter.all,
     DateTime? now,
@@ -343,19 +405,35 @@ class ResearchArchive {
     ];
     final entries = page(linkClause, limit);
     // Browsing filters and pagination must not alter the model's evidence.
-    final candidates =
-        linkClause.isEmpty && limit >= ResearchLimits.storiesPerSource
-        ? entries
-        : page('', ResearchLimits.storiesPerSource);
-    final past = previous == 0
-        ? <PublicEvidence>[]
-        : [
-            for (final r in d.select(
-              'SELECT * FROM evidence WHERE $prior ORDER BY published DESC,seq DESC LIMIT 4',
-              earlier,
-            ))
-              _entry(r).event,
-          ];
+    // Rank within each source and time slice, then alternate sources.
+    // Only fetch bodies for the timeline page, not the full archive.
+    final cap = agent.trendCount;
+    List<PublicEvidence> sample(String predicate, List<Object?> args) {
+      final width =
+          Duration(days: days == 0 ? 30 : days).inMilliseconds ~/
+          (days == 0 ? 1 : 12);
+      final rows = d.select(
+        '''
+        WITH slices AS (
+          SELECT seq,origin,published,row_number() OVER (
+            PARTITION BY origin, published / ? ORDER BY published DESC,seq DESC
+          ) AS position FROM evidence WHERE $predicate
+        ), ranked AS (
+          SELECT seq,published,row_number() OVER (
+            PARTITION BY origin ORDER BY position,published DESC,seq DESC
+          ) AS priority FROM slices
+        )
+        SELECT e.event,e.version,e.branch,e.published,e.link,e.headline
+        FROM ranked r JOIN evidence e ON e.seq=r.seq
+        ORDER BY r.priority,r.published DESC,r.seq DESC LIMIT ?
+      ''',
+        [width, ...args, cap],
+      );
+      return [for (final row in rows) _evidence(row)];
+    }
+
+    final candidates = sample('$where$span', active);
+    final past = previous == 0 ? <PublicEvidence>[] : sample(prior, earlier);
     final sources = <String, int>{};
     for (final r in d.select(
       'SELECT origin, count(*) n FROM evidence WHERE $where$span GROUP BY origin',
@@ -373,8 +451,8 @@ class ResearchArchive {
     // in a model request.
     final last =
         d.select(
-              'SELECT created FROM reports WHERE agent=? AND topic=? ORDER BY created DESC LIMIT 1',
-              [agent.id, query.toLowerCase()],
+              "SELECT created FROM reports WHERE agent=? AND topic=? AND json_extract(snapshot,'\$.review.days')=? ORDER BY created DESC LIMIT 1",
+              [agent.id, query.toLowerCase(), days],
             ).firstOrNull?['created']
             as int?;
     final recalled = <PublicEvidence>[
@@ -392,14 +470,14 @@ class ResearchArchive {
     ];
     final packet = <String, PublicEvidence>{};
     for (final e in [
-      ...candidates.take(3).map((r) => r.event),
-      ...past.take(2),
       ...recalled,
-      ...candidates.map((r) => r.event),
-      ...past,
+      for (var i = 0; i < cap; i++) ...[
+        if (i < candidates.length) candidates[i],
+        if (i < past.length) past[i],
+      ],
     ]) {
       packet[e.id] = e;
-      if (packet.length == ResearchLimits.storiesPerSource) break;
+      if (packet.length == cap) break;
     }
     final bins = List<int>.filled(12, 0);
     if (days > 0) {
@@ -432,7 +510,10 @@ class ResearchArchive {
       cursor: cursor,
       tracking: tracking,
       packet: packet.values.toList()
-        ..sort((a, b) => b.publishedAt.compareTo(a.publishedAt)),
+        ..sort((a, b) {
+          final time = b.publishedAt.compareTo(a.publishedAt);
+          return time != 0 ? time : a.id.compareTo(b.id);
+        }),
       sources: sources,
       days: days,
       boundary: boundary,

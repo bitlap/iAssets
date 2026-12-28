@@ -141,6 +141,39 @@ void main() {
     );
   }
 
+  test('long findings split by size and multi-level reductions preserve primary citations', () async {
+    for (final count in [6, 72]) {
+      final levels = <int>{};
+      final reports = List.generate(
+        count,
+        (i) => report(
+          i,
+          text: count == 6 ? 'Long assessment. ' * 400 : 'Assessment $i',
+        ),
+      );
+      final result = await ReportSynthesis.reduce(
+        reports,
+        summarize: (batch, level, index, total) async {
+          levels.add(level);
+          expect(batch.inputs.length, inInclusiveRange(2, 8));
+          expect(index, inInclusiveRange(1, total));
+          return [
+            (
+              text: 'Digest',
+              evidenceIds: batch.events.map((e) => e.id).toSet(),
+            ),
+          ];
+        },
+      );
+      expect(levels.length, count == 6 ? 1 : 2);
+      expect(result!.inputs.length, lessThanOrEqualTo(8));
+      expect(result.sourceReportKeys, hasLength(count));
+      expect(
+        result.events.map((e) => e.id),
+        List.generate(count, (i) => 'id${i * 2 + 1}'),
+      );
+    }
+  });
   test('synthesis uses only cited findings and maps every citation to the original', () {
     final reports = List.generate(9, (i) => report(i));
     final first = ResearchReport.fromJson(

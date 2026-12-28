@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math';
 
 import '../../l10n/l10n.dart';
@@ -197,6 +198,8 @@ class ResearchAgent {
     this.profile = const ModelProfile(),
     this.webResearch = false,
     this.reading = ResearchLimits.reading,
+    this.trendCount = ResearchLimits.defaultTrendCount,
+    this.reuseReports = true,
     List<ResearchNote> notes = const [],
   }) : language =
            language ?? (AgentPreset.byId(id) == null ? L10n.currentLang : ''),
@@ -208,6 +211,7 @@ class ResearchAgent {
         name.trim().isEmpty ||
         notes.map((n) => n.id).toSet().length != notes.length ||
         !reading.valid ||
+        !ResearchLimits.trendCounts.contains(trendCount) ||
         !this.prompts.valid ||
         !plan.valid ||
         !profile.valid) {
@@ -221,9 +225,27 @@ class ResearchAgent {
   final String language;
   final ResearchPlan plan;
   final AgentPrompts prompts;
+
+  // Only the objective, never the private display name, enters the model context.
+  AgentPrompts get analysisPrompts {
+    final resolved = prompts.resolved();
+    final goal = plan.description.trim();
+    if (goal.isEmpty) return resolved;
+    // The preset subject already lives in the editable objective. Do not
+    // resurrect the old topic when a user repurposes a template.
+    final base =
+        prompts.overrides[PromptKind.role] ?? L10n.t(PromptKind.role.preset);
+    return resolved.change(
+      PromptKind.role,
+      '$base\n${L10n.t("researchDescription")} · ${jsonEncode(goal)}',
+    );
+  }
+
   final ModelProfile profile;
   final bool webResearch;
   final ReadingLimits reading;
+  final int trendCount;
+  final bool reuseReports;
   final List<ResearchNote> notes;
   ResearchAgent copyWith({
     String? name,
@@ -233,6 +255,8 @@ class ResearchAgent {
     ModelProfile? profile,
     bool? webResearch,
     ReadingLimits? reading,
+    int? trendCount,
+    bool? reuseReports,
     List<ResearchNote>? notes,
   }) => ResearchAgent(
     id: id,
@@ -243,6 +267,8 @@ class ResearchAgent {
     profile: profile ?? this.profile,
     webResearch: webResearch ?? this.webResearch,
     reading: reading ?? this.reading,
+    trendCount: trendCount ?? this.trendCount,
+    reuseReports: reuseReports ?? this.reuseReports,
     notes: profile != null && !profile.matches(this.profile)
         ? [
             for (final n in notes ?? this.notes)
@@ -260,6 +286,8 @@ class ResearchAgent {
     'profile': profile.toJson(),
     'webResearch': webResearch,
     'articleLimit': reading.articles,
+    'trendCount': trendCount,
+    'reuseReports': reuseReports,
     'excerptLimit': reading.characters,
     'notes': notes.map((n) => n.toJson()).toList(),
   };
@@ -271,6 +299,8 @@ class ResearchAgent {
     prompts: j['prompts'] is Json ? AgentPrompts.fromJson(j['prompts']) : null,
     profile: ModelProfile.fromJson(j['profile']),
     webResearch: j['webResearch'] == true,
+    trendCount: j['trendCount'] as int? ?? ResearchLimits.defaultTrendCount,
+    reuseReports: j['reuseReports'] != false,
     reading: (
       articles: j['articleLimit'] as int? ?? ResearchLimits.reading.articles,
       characters:

@@ -49,8 +49,10 @@
       "scene": "stocks",
       "width": 1080,
       "height": 2424,
-      "sha256": "af40a4b42687c2ff807a6dd07d01d0a5ea8cef3b7460d51e37b229de3425cd43",
-      "originalCapture": "output/android/phone/en-light-stocks.png"
+      "sha256": "523c3cd9e4c2bf23b46c67bc47bc7b727daa090a7ac0cd6407fb22b333462e2f",
+      "originalCapture": "output/android/phone/en-light-stocks.png",
+      "sourceSHA": "ee0f15afd6e7524372e8e9a2160162b36c6f0fff",
+      "demoSeed": "20261226"
     },
     {
       "path": "docs/images/android-beta/phone/en-light-crypto.png",
@@ -110,8 +112,10 @@
       "scene": "stocks",
       "width": 1080,
       "height": 2424,
-      "sha256": "e97be06c2e33aa09f5a45248ae5fd8c6f996537bab18da100289a0e3c5923b3f",
-      "originalCapture": "output/android/phone/zh-light-stocks.png"
+      "sha256": "1a25df93f17985f4d19de369f3a44642a0a236a86c07ebabf1bcd8d6a77a8874",
+      "originalCapture": "output/android/phone/zh-light-stocks.png",
+      "sourceSHA": "15bc7e7d0528ad2151577e7e25366504ccde1bfb",
+      "demoSeed": "20261226"
     },
     {
       "path": "docs/images/android-beta/phone/zh-light-crypto.png",
@@ -171,8 +175,10 @@
       "scene": "stocks",
       "width": 1080,
       "height": 2424,
-      "sha256": "181484200b23b539d19d0e645b23318690d9dc86610754624b1d1b61bdf9f99c",
-      "originalCapture": "output/android/phone/zh-hant-light-stocks.png"
+      "sha256": "542464e20983158cd1ec69c91bdbf5dce4287ae0d72c9384b3a48aa682b5a99c",
+      "originalCapture": "output/android/phone/zh-hant-light-stocks.png",
+      "sourceSHA": "ee0f15afd6e7524372e8e9a2160162b36c6f0fff",
+      "demoSeed": "20261226"
     },
     {
       "path": "docs/images/android-beta/phone/zh-hant-light-crypto.png",
@@ -232,8 +238,10 @@
       "scene": "stocks",
       "width": 2560,
       "height": 1600,
-      "sha256": "d42774d34373899cd4c7ee5b33e0519bd2c6054d52b2eac4f4f618fb61a086ed",
-      "originalCapture": "output/android/tablet/en-light-stocks.png"
+      "sha256": "cc546a94cc91a3e5ab1d90ffce7a25de0a4fde3d883d241d142b7eed6993c45f",
+      "originalCapture": "output/android/tablet/en-light-stocks.png",
+      "sourceSHA": "ee0f15afd6e7524372e8e9a2160162b36c6f0fff",
+      "demoSeed": "20261226"
     },
     {
       "path": "docs/images/android-beta/tablet/en-light-crypto.png",
@@ -293,8 +301,10 @@
       "scene": "stocks",
       "width": 2560,
       "height": 1600,
-      "sha256": "0c8b6da65a61adda0bd8a7463c6cea9d9819ad73a1a021f79a20735c46c6c75a",
-      "originalCapture": "output/android/tablet/zh-light-stocks.png"
+      "sha256": "6eb601c093cb42fcb252a819b50185efe93def541658bed09eae5bf91432d660",
+      "originalCapture": "output/android/tablet/zh-light-stocks.png",
+      "sourceSHA": "15bc7e7d0528ad2151577e7e25366504ccde1bfb",
+      "demoSeed": "20261226"
     },
     {
       "path": "docs/images/android-beta/tablet/zh-light-crypto.png",
@@ -354,8 +364,10 @@
       "scene": "stocks",
       "width": 2560,
       "height": 1600,
-      "sha256": "2acd6b41a7b33579a40ecbd5a8aedd250fb3a590d95729e350e0c57fc30c0148",
-      "originalCapture": "output/android/tablet/zh-hant-light-stocks.png"
+      "sha256": "79f9799bc9793c2685a969e3da1d7afa594ab7d02ccacf5e83fec358cba8f6b3",
+      "originalCapture": "output/android/tablet/zh-hant-light-stocks.png",
+      "sourceSHA": "ee0f15afd6e7524372e8e9a2160162b36c6f0fff",
+      "demoSeed": "20261226"
     },
     {
       "path": "docs/images/android-beta/tablet/zh-hant-light-crypto.png",
@@ -379,9 +391,9 @@
     }
   ],
   "review": {
-    "uiSha256": "db71ffa19c03bb97317239bc331241ce173c564f263937a8ee39e7c46417b474",
-    "iosManifestSha256": "50b446a1c9a58f7dc20931777579638c1703b37999caa356c795fc03f4b06621",
-    "androidCaptureSha256": "e39ca1e878db3c87965a7a332f3f1dfb56bbaf0de8acca9014853e2e2a434c2e",
-    "reason": "复核三语手机、平板六项展示图。AI 探索设置与复制列表跟随语言，关联股票复用持仓名称，股票页入口和六项主图未变。"
+    "uiSha256": "d9b93817a57d7b1e588eaab4f1360f204e7e42f97f96fa1388c098b2303550c2",
+    "iosManifestSha256": "772af86898a5514e6886f3e0b4fe5e8fe216673c9d044e8dbec14e70b512cede",
+    "androidCaptureSha256": "8be4e80e19f1cfb2b1320bb221499701d7ff84cfbfac7d5b394f47fa324c55a9",
+    "reason": "复核三语手机和平板六场景、内测标识及股票入口。股票页已重拍，后续改动仅影响进入 AI 投研后的排版，展示图不变。"
   }
 }

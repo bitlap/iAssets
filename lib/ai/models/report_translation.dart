@@ -7,7 +7,7 @@ Future<Map<String, String>> reportTranslations(
   String target,
 ) async {
   final lines = <String>{
-    for (final event in report.events) event.fact,
+    for (final event in report.citations) event.fact,
     for (final claim in report.claims) claim.text,
   };
   if (lines.isEmpty) return const {};

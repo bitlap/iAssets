@@ -302,7 +302,7 @@ void main() {
     await store.save([]);
     await open();
     expect(find.text('美股宏观'), findsNothing);
-    await t.tap(find.text('新建智能体'));
+    await t.tap(find.text('添加智能体'));
     await t.pumpAndSettle();
     expect(find.text('从预置模板创建'), findsOneWidget);
     expect(find.text('复制已有智能体'), findsOneWidget);
@@ -735,7 +735,7 @@ void main() {
         ),
       );
       expect(find.byKey(const ValueKey('stock-explore')), findsOneWidget);
-      await tester.tap(find.text('AI 探索'));
+      await tester.tap(find.text('AI 投研'));
       await tester.pump();
       await tester.pumpAndSettle();
       expect(find.byType(ExplorePage), findsOneWidget);
@@ -1013,7 +1013,7 @@ void main() {
       await tester.tap(settings);
       await tester.pumpAndSettle();
       final sources = find.text('关联资讯源');
-      for (final name in ['智能体名称', '研究说明']) {
+      for (final name in ['智能体名称', '研究目标']) {
         final input = find.descendant(
           of: find.byKey(ValueKey(name)),
           matching: find.byType(TextField),
@@ -1053,7 +1053,7 @@ void main() {
         lessThan(tester.getTopLeft(sources).dy),
       );
       expect(
-        tester.getTopLeft(find.byKey(const ValueKey('研究说明'))).dy,
+        tester.getTopLeft(find.byKey(const ValueKey('研究目标'))).dy,
         lessThan(tester.getTopLeft(stocks).dy),
       );
       final model = find.byKey(const ValueKey('choose-model'));
@@ -1068,7 +1068,9 @@ void main() {
         tester.getTopLeft(model).dy,
         lessThan(tester.getTopLeft(find.byKey(const ValueKey('智能体名称'))).dy),
       );
-      expect(find.byType(Switch), findsNothing);
+      final reuse = find.byKey(const ValueKey('reuse-reports'));
+      expect(tester.widget<SwitchListTile>(reuse).value, isTrue);
+      expect(find.byType(Switch), findsOneWidget);
       expect(find.text('Federal Reserve'), findsNothing);
       final sourceHint = find.text(L10n.t('researchSourcesHint'));
       expect(sourceHint, findsOneWidget);
@@ -1093,7 +1095,8 @@ void main() {
       await tester.tap(find.text('AI 与半导体 · 3'));
       await tester.pumpAndSettle();
       expect(find.text('DSIT · NVIDIA'), findsOneWidget);
-      expect(find.byType(Switch), findsNothing);
+      expect(find.byType(Switch), findsOneWidget);
+      expect(tester.widget<SwitchListTile>(reuse).value, isTrue);
       expect(find.text('自动刷新资讯'), findsNothing);
       await tester.ensureVisible(refresh);
       await tester.pumpAndSettle();
@@ -1387,7 +1390,7 @@ void main() {
       expect(find.text(name), findsOneWidget);
     }
     expect(find.text('数据权限'), findsNothing);
-    expect(find.text('智能体'), findsOneWidget);
+    expect(find.text('我的智能体'), findsOneWidget);
     await tap(find.text('智能体设置'));
     final promptGroup = find.byKey(const ValueKey('agent-prompts'));
     await tap(promptGroup);
@@ -1440,7 +1443,7 @@ void main() {
     await tap(find.text('AI 模型'));
     expect(find.byKey(const ValueKey('catalog')), findsOneWidget);
     expect(find.text('搜索并添加模型'), findsOneWidget);
-    expect(find.text('智能体'), findsNothing);
+    expect(find.text('我的智能体'), findsNothing);
     expect(find.textContaining('已配置模型'), findsOneWidget);
     await tap(find.byIcon(Icons.arrow_back_ios_new));
     expect(find.byKey(const ValueKey('add-note')), findsNothing);
@@ -1480,7 +1483,7 @@ void main() {
       'KO',
     ]);
     await tester.scrollUntilVisible(
-      find.text('数据隐私说明'),
+      find.text('数据与隐私'),
       200,
       scrollable: find.byType(Scrollable).first,
     );

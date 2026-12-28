@@ -1,5 +1,5 @@
-• Päivitä koontiversiosta 140 poistamatta sovellusta ja tarkista agenttien mallit. Version 133 tai aiempien versioiden tutkimukset eivät siirry.
-• Vaihda kieltä ja kopioi yritysagentti. Tarkista osakkeiden nimet ja oletusohjeet uudella kielellä. Omien muutostesi tulee säilyä.
+• Päivitä koontiversiosta 141 poistamatta sovellusta ja tarkista agenttien mallit. Version 133 tai aiempien versioiden tutkimukset eivät siirry.
+• Tarkista lähteet ja raportin uudelleenkäyttö samoilla tiedoilla. Muuta tavoitetta tai jaettua muistiinpanoa ja kokeile uudelleen. Uudet raportit voivat olla maksullisia.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

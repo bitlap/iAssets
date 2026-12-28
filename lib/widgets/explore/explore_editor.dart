@@ -83,6 +83,10 @@ class _EditorState extends State<_Editor> {
       ? const ModelProfile()
       : agent.profile;
 
+  late bool reuseReports = section != _Section.agent || agent.reuseReports;
+  late int trendCount = section == _Section.agent
+      ? agent.trendCount
+      : ResearchLimits.defaultTrendCount;
   late ReadingLimits reading = section == _Section.agent
       ? agent.reading
       : ResearchLimits.reading;
@@ -96,6 +100,8 @@ class _EditorState extends State<_Editor> {
     if (widget.ready(source.profile)) selectedModel = source.profile;
     webResearch = source.webResearch;
     reading = source.reading;
+    trendCount = source.trendCount;
+    reuseReports = source.reuseReports;
     prompts = source.prompts;
     final next = source.plan;
     description = next.description;
@@ -316,6 +322,8 @@ class _EditorState extends State<_Editor> {
           (section == _Section.create ||
               webResearch != agent.webResearch ||
               reading != agent.reading ||
+              trendCount != agent.trendCount ||
+              reuseReports != agent.reuseReports ||
               !selectedModel.matches(agent.profile) ||
               name != agent.name ||
               !mapEquals(prompts.overrides, agent.prompts.overrides) ||
@@ -337,6 +345,8 @@ class _EditorState extends State<_Editor> {
           profile: selectedModel,
           webResearch: webResearch,
           reading: reading,
+          trendCount: trendCount,
+          reuseReports: reuseReports,
           prompts: prompts,
           plan: plan,
           id: DateTime.now().microsecondsSinceEpoch.toString(),
@@ -353,6 +363,8 @@ class _EditorState extends State<_Editor> {
                 profile: selectedModel,
                 webResearch: webResearch,
                 reading: reading,
+                trendCount: trendCount,
+                reuseReports: reuseReports,
                 plan: plan,
                 prompts: prompts,
               );
@@ -811,6 +823,13 @@ class _EditorState extends State<_Editor> {
                                       ),
                                     ],
                                   ),
+                                  if (Uri.tryParse(f.address) case final uri?)
+                                    if (CompanySources.publisher(uri)
+                                        case final type?)
+                                      Text(
+                                        L10n.t(type),
+                                        style: _ExploreText.detail,
+                                      ),
                                   Text(
                                     f.address,
                                     style: _ExploreText.detail,
@@ -941,6 +960,7 @@ class _EditorState extends State<_Editor> {
               limit: 512,
               multi: true,
             ),
+            _explanation('goalPrivacy'),
           ]),
           _formCard([
             _sectionHeading(Icons.show_chart_rounded, L10n.t('researchStocks')),
@@ -980,9 +1000,12 @@ class _EditorState extends State<_Editor> {
               },
             ),
           ]),
-          _formCard([
+          _interactivePanel(
             ExpansionTile(
               key: const ValueKey('agent-sources'),
+              childrenPadding: const EdgeInsets.only(
+                bottom: AppFormSpacing.action,
+              ),
               tilePadding: EdgeInsets.zero,
               shape: const Border(),
               collapsedShape: const Border(),
@@ -1002,21 +1025,7 @@ class _EditorState extends State<_Editor> {
                 ),
               ],
             ),
-          ]),
-          _formCard([
-            _AutomationSettings(
-              plan: plan,
-              demo: widget.demo,
-              modelReady: widget.ready(selectedModel),
-              onFeed: (refresh, h, notify) => setState(() {
-                paused = !refresh;
-                hours = h;
-                alerts = notify;
-              }),
-              onReport: (kind, value) =>
-                  setState(() => schedules[kind] = value),
-            ),
-          ]),
+          ),
           if (widget.ready(selectedModel) && !widget.demo)
             DetailPanel.list(
               child: Material(
@@ -1043,7 +1052,7 @@ class _EditorState extends State<_Editor> {
                                     L10n.t('webReadHint'),
                                   L10n.t('webArticleHint'),
                                 ].join(' '),
-                          style: _ExploreText.detail.copyWith(height: 1.4),
+                          style: _ExploreText.detail,
                         ),
                       ),
                       value: webResearch,
@@ -1077,12 +1086,59 @@ class _EditorState extends State<_Editor> {
                 ),
               ),
             ),
-          _formCard([
+          _interactivePanel(
+            Column(
+              children: [
+                SwitchListTile.adaptive(
+                  key: const ValueKey('reuse-reports'),
+                  contentPadding: const EdgeInsets.symmetric(
+                    vertical: AppLayout.listItemGap,
+                  ),
+                  title: _sectionHeading(
+                    Icons.cached_rounded,
+                    L10n.t('reuseReports'),
+                  ),
+                  subtitle: _tileDetail(
+                    Text(
+                      L10n.t('reuseReportsHint'),
+                      style: _ExploreText.detail,
+                    ),
+                  ),
+                  value: reuseReports,
+                  onChanged: saving
+                      ? null
+                      : (value) => setState(() => reuseReports = value),
+                ),
+                const AppDivider(height: 1),
+                _readingLimit(
+                  'trendCount',
+                  trendCount,
+                  ResearchLimits.trendCounts,
+                  (value) => trendCount = value,
+                ),
+              ],
+            ),
+          ),
+          _interactivePanel(
+            _AutomationSettings(
+              plan: plan,
+              demo: widget.demo,
+              modelReady: widget.ready(selectedModel),
+              onFeed: (refresh, h, notify) => setState(() {
+                paused = !refresh;
+                hours = h;
+                alerts = notify;
+              }),
+              onReport: (kind, value) =>
+                  setState(() => schedules[kind] = value),
+            ),
+          ),
+          _interactivePanel(
             _PromptFields(
               prompts: prompts,
               onChanged: (value) => setState(() => prompts = value),
             ),
-          ]),
+          ),
         ];
       case _Section.note:
         return [
@@ -1254,6 +1310,7 @@ class _PromptFieldsState extends State<_PromptFields> {
   @override
   Widget build(BuildContext context) => ExpansionTile(
     key: const ValueKey('agent-prompts'),
+    childrenPadding: const EdgeInsets.only(bottom: AppFormSpacing.action),
     tilePadding: EdgeInsets.zero,
     shape: const Border(),
     collapsedShape: const Border(),

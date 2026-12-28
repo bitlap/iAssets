@@ -16,12 +16,11 @@ extension ReportGeneration on ResearchDesk {
     DateTime? boundary,
     Map<String, List<PublicEvidence>>? sources,
     bool combine = false,
+    bool regenerate = false,
     Stopwatch? started,
-    List<ResearchNote> notes = const [],
-    List<Json> feedback = const [],
   }) async {
     final desk = this;
-    final prompts = snapshot.prompts.resolved();
+    final prompts = snapshot.analysisPrompts;
     final config = snapshot.profile;
     final service = config.service;
     if (service == ModelService.rules) return null;
@@ -42,6 +41,13 @@ extension ReportGeneration on ResearchDesk {
     bool active() =>
         isActive() && language == L10n.currentLocale.toLanguageTag();
     final journal = desk.journal(snapshot.id);
+    final articlesCache = ArticleCache(desk.archive.db);
+    final cache = _ReportCache(snapshot, language, prompts);
+    // Regeneration applies only to the requested report. Preserve source
+    // analyses and intermediate summaries when rewriting a combined report.
+    final reuseSources = !regenerate || combine;
+    await cache.load(desk, journal);
+    if (!active()) return null;
     final format = NumberFormat.decimalPattern(L10n.intlLocale);
     String count(int n) => format.format(n);
     void stage(String key, String detail) => progress?.call(key, detail);
@@ -82,12 +88,7 @@ extension ReportGeneration on ResearchDesk {
     var source = '';
     var sourceStart = Duration.zero;
     String stories(String n) => '${L10n.t("reportNews")} $n';
-    final headlineLimit =
-        snapshot.webResearch &&
-            !desk.transient &&
-            snapshot.reading.articles > ResearchLimits.storiesPerSource
-        ? snapshot.reading.articles
-        : ResearchLimits.storiesPerSource;
+    final headlineLimit = cache.headlineLimit(desk.transient);
     Future<List<int>> screen(List<PublicEvidence> batch) async {
       Future<List<int>> send() => BriefProvider(
         service,
@@ -112,9 +113,44 @@ extension ReportGeneration on ResearchDesk {
       );
     }
 
+    Future<List<ResearchClaim>> send(
+      List<PublicEvidence> packet,
+      ReportSynthesis? synthesis,
+      Map<int, ArticleContext> articles, [
+      ReportMemory memory = const ReportMemory(),
+    ]) async {
+      final runtime = PublicResearch(
+        providers: [
+          BriefProvider(
+            service,
+            token: token ?? '',
+            onTokens: remote ? calls.recordTokens : null,
+            onCapabilities: recordFeatures,
+            stocks: snapshot.plan.stocks,
+            prompts: prompts,
+            language: language,
+            articles: articles,
+            memory: memory,
+            boundary: boundary,
+            trend: review != null,
+            trendDays: review?.days,
+            synthesis: synthesis,
+          ),
+        ],
+      );
+      return runtime.summarize(
+        profile: config,
+        events: packet,
+        authorize: (_, items) => valid(items),
+      );
+    }
+
     Future<ResearchReport?> analyze(
       List<PublicEvidence> packet, {
       String? origin,
+      ArticleIndex? metadata,
+      List<ResearchReport>? inputs,
+      String? inputKey,
       ReportSynthesis? synthesis,
     }) async {
       if (!await valid(packet)) return null;
@@ -126,30 +162,46 @@ extension ReportGeneration on ResearchDesk {
       String description([int? originals]) => [
         if (source.isNotEmpty) source,
         if (synthesis != null)
-          '${L10n.t("exploreFeed")} ${count(synthesis.inputs.length)}',
+          '${L10n.t("exploreFeed")} ${count(synthesis.sourceReportKeys.length)}',
         stories(count(packet.length)),
         if (originals != null) '${L10n.t("originalsRead")} ${count(originals)}',
       ].join(' · ');
-      stage(writing, description());
+      final direct = synthesis == null && !desk.transient;
       final online =
-          snapshot.webResearch &&
-          origin != null &&
-          synthesis == null &&
-          review == null &&
-          !desk.transient;
-      final request = ModelRequest(
-        config,
+          direct && snapshot.webResearch && (origin != null || review != null);
+      final index =
+          metadata ??
+          (direct
+              ? await desk.archive.articleIndex(snapshot.id, packet)
+              : <String, ArticleMeta>{});
+      final request = cache.request(
+        journal,
         packet,
-        language,
-        boundary,
-        trend: review != null,
-        webResearch: online,
-        reading: snapshot.reading,
-        stocks: snapshot.plan.stocks,
-        prompts: prompts,
+        index,
+        online: online,
+        origin: origin,
+        review: review,
+        topic: topic,
+        boundary: boundary,
         synthesis: synthesis,
       );
-      final versions = ResearchNote.versions(synthesis?.notes ?? const []);
+      final memory = request.memory;
+      final cacheKey =
+          inputKey ?? _ReportCache.analysis(request, review, topic);
+      final reuse = origin != null ? reuseSources : !regenerate;
+      if (reuse && origin == null) {
+        if (cache[cacheKey] case final hit?) return hit;
+      }
+      if (reuse && origin != null && inputKey != null) {
+        final same = cache.matchingSelection(origin, request);
+        if (same != null) {
+          if (cache[inputKey] != same) {
+            await desk.archive.indexSelection(snapshot.id, inputKey, same);
+          }
+          return active() ? same : null;
+        }
+      }
+      final versions = ResearchNote.versions(synthesis?.notes ?? memory.notes);
       final sourceKeys = synthesis?.sourceReportKeys ?? const <int>[];
       final previous = journal.reports
           .where(
@@ -164,90 +216,78 @@ extension ReportGeneration on ResearchDesk {
                 jsonEncode(r.review?.toJson()) == jsonEncode(review?.toJson()),
           )
           .firstOrNull;
-      final age = previous == null
-          ? null
-          : DateTime.now().difference(previous.time);
-      if (!remote &&
-          previous != null &&
-          age != null &&
-          !age.isNegative &&
-          age < ResearchLimits.cacheLifetime) {
-        return previous;
-      }
-      final cached = remote ? await calls.cached(request) : null;
+      if (reuse && !remote && previous != null) return previous;
+      final cached = reuse && remote ? await calls.cached(request) : null;
       if (!active()) return null;
       int? originalCount = previous?.originalCount;
+      if (inputs != null) {
+        request.coverage = ResearchReport.combinedCoverage(inputs, packet);
+      }
       List<ResearchClaim> claims;
       if (cached != null) {
         claims = cached;
       } else {
+        stage(writing, description());
         if (!await prepare(packet)) return null;
         var articles = <int, ArticleContext>{};
         Future<void> enrich() async {
-          stage('reportReading', description());
-          articles = await WebResearch().gather(
-            config,
+          if (online) stage('reportReading', description());
+          articles = await articlesCache.context(
             packet,
-            active: active,
+            index,
             reading: snapshot.reading,
-            search: remote
-                ? (items) async {
-                    if (!await valid(packet)) return {};
-                    return await calls.lookup(
-                          () => BriefProvider(
-                            service,
-                            token: token!,
-                            onTokens: calls.recordTokens,
-                            onCapabilities: recordFeatures,
-                          ).search(config, items),
-                        ) ??
-                        {};
-                  }
-                : null,
+            trend: review != null,
+            active: active,
+            fetch: !online
+                ? null
+                : (unread) => WebResearch().gatherSelected(
+                    config,
+                    unread,
+                    active: active,
+                    reading: snapshot.reading,
+                    search: remote
+                        ? (items) async {
+                            if (!await valid(packet)) return {};
+                            return await calls.lookup(
+                                  () => BriefProvider(
+                                    service,
+                                    token: token!,
+                                    onTokens: calls.recordTokens,
+                                    onCapabilities: recordFeatures,
+                                  ).search(config, items),
+                                  authorize: () => valid(packet),
+                                ) ??
+                                {};
+                          }
+                        : null,
+                  ),
           );
           if (!await valid(packet)) return;
-          originalCount = articles.values
-              .where((e) => e.kind != ArticleKind.citation)
-              .length;
+          final levels = List.generate(
+            packet.length,
+            (i) => switch (articles[i + 1]?.kind) {
+              ArticleKind.page || ArticleKind.excerpt => 'O',
+              ArticleKind.summary => 'S',
+              _ => 'T',
+            },
+          ).join();
+          request.coverage = levels;
+          originalCount = 'O'.allMatches(levels).length;
           stage(writing, description(originalCount));
-        }
-
-        Future<List<ResearchClaim>> send() async {
-          final runtime = PublicResearch(
-            providers: [
-              BriefProvider(
-                service,
-                token: token ?? '',
-                onTokens: remote ? calls.recordTokens : null,
-                onCapabilities: recordFeatures,
-                stocks: snapshot.plan.stocks,
-                prompts: prompts,
-                language: language,
-                articles: articles,
-                boundary: boundary,
-                trend: review != null,
-                synthesis: synthesis,
-              ),
-            ],
-          );
-          return runtime.summarize(
-            profile: config,
-            events: packet,
-            authorize: (_, items) => valid(items),
-          );
         }
 
         if (remote) {
           claims = await calls.run(
             request,
-            send,
+            () => send(packet, synthesis, articles, memory),
             authorize: () => valid(packet),
-            beforeSend: online ? enrich : null,
+            beforeSend: direct ? enrich : null,
+            regenerate: !reuse,
           );
         } else {
-          if (online) await enrich();
+          if (direct) await enrich();
           if (!await valid(packet)) return null;
-          claims = await send();
+          claims = await send(packet, synthesis, articles, memory);
         }
       }
       if (!await valid(packet)) return null;
@@ -271,11 +311,14 @@ extension ReportGeneration on ResearchDesk {
         title,
         packet,
         claims,
-        feedbackCount: synthesis?.feedback.length ?? 0,
+        feedbackCount: synthesis?.feedback.length ?? memory.feedback.length,
         noteVersions: versions,
         sourceReportKeys: sourceKeys,
         sourceId: origin,
-        originalCount: originalCount,
+        coverage: request.coverage ?? previous?.coverage,
+        originalCount: request.coverage == null
+            ? originalCount
+            : 'O'.allMatches(request.coverage!).length,
         generationTime:
             clock.elapsed - (origin == null ? Duration.zero : sourceStart),
         requestKey: request.fingerprint,
@@ -285,21 +328,71 @@ extension ReportGeneration on ResearchDesk {
         review: review,
         topic: topic,
       );
-      await desk.report(snapshot.id, result);
+      await desk.report(snapshot.id, result, cacheKey: cacheKey);
       return result;
+    }
+
+    Future<ResearchReport?> summarizeReports(
+      List<ResearchReport> reports,
+    ) async {
+      final evidence = reports.expand((r) => r.events).toList();
+      if (!await valid(evidence)) return null;
+      final memory = journal.memoryFor(snapshot);
+      final notes = memory.notes, feedback = memory.feedback;
+      final key = cache.combined(reports, notes, feedback);
+      if (!regenerate) {
+        if (cache[key] case final hit?) return hit;
+      }
+      source = '';
+      final synthesis = await ReportSynthesis.reduce(
+        reports,
+        notes: notes,
+        feedback: feedback,
+        summarize: (batch, level, index, total) async {
+          if (!active()) return null;
+          stage(
+            'reportCombining',
+            '${count(index)}/${count(total)} · ${L10n.t("exploreFeed")} ${count(batch.inputs.length)} · ${stories(count(batch.events.length))}',
+          );
+          final request = ModelRequest(
+            config,
+            batch.events,
+            language,
+            null,
+            stocks: snapshot.plan.stocks,
+            prompts: prompts,
+            synthesis: batch,
+          );
+          final claims = await calls.run(
+            request,
+            () => send(batch.events, batch, const {}),
+            authorize: () => prepare(batch.events),
+          );
+          if (!active() || !await valid(batch.events)) return null;
+          return claims;
+        },
+      );
+      if (synthesis == null || !await valid(evidence)) return null;
+      return analyze(
+        synthesis.events,
+        synthesis: synthesis,
+        inputKey: key,
+        inputs: reports,
+      );
     }
 
     ResearchReport? result;
     if (existing != null) {
-      final synthesis = ReportSynthesis(
-        existing,
-        notes: notes,
-        feedback: feedback,
-      );
-      result = await analyze(synthesis.events, synthesis: synthesis);
+      result = await summarizeReports(existing);
     } else if (sources == null) {
       result = await analyze(
-        events.take(ResearchLimits.storiesPerSource).toList(),
+        events
+            .take(
+              review == null
+                  ? ResearchLimits.storiesPerSource
+                  : snapshot.trendCount,
+            )
+            .toList(),
       );
     } else {
       final reports = <ResearchReport>[];
@@ -319,25 +412,49 @@ extension ReportGeneration on ResearchDesk {
         ].join(' · ');
         onSource?.call(source);
         if (!await valid(entry.value)) return null;
+        final metadata = desk.transient
+            ? <String, ArticleMeta>{}
+            : await desk.archive.articleIndex(snapshot.id, entry.value);
+        final input = cache.source(
+          entry.key,
+          entry.value,
+          headlineLimit,
+          ArticleCache.signature(metadata, entry.value),
+        );
+        if (cache.noMatches(input)) continue;
+        // Ranking is public-only. Keep the selected packet even when memory
+        // changes or a manual request bypasses the final analysis cache.
         final List<PublicEvidence> selected;
         try {
-          selected = await screenHeadlines(
-            entry.value,
-            screen,
-            limit: headlineLimit,
-            onBatch: (first, last, total) {
-              final range = total == 1
-                  ? count(total)
-                  : '${count(first)}–${count(last)}/${count(total)}';
-              stage('reportScreening', '$source · ${stories(range)}');
-            },
-          );
+          selected =
+              cache[input]?.events ??
+              await screenHeadlines(
+                entry.value,
+                screen,
+                limit: headlineLimit,
+                onBatch: (first, last, total) {
+                  final range = total == 1
+                      ? count(total)
+                      : '${count(first)}–${count(last)}/${count(total)}';
+                  stage('reportScreening', '$source · ${stories(range)}');
+                },
+              );
         } on FormatException {
           throw const ResearchFailure('aiSelectionInvalid');
         }
         if (!await valid(entry.value)) return null;
-        if (selected.isEmpty) continue;
-        final report = await analyze(selected, origin: entry.key);
+        if (selected.isEmpty) {
+          if (!desk.transient) {
+            await desk.archive.indexSelection(snapshot.id, input, null);
+          }
+          continue;
+        }
+        final report = await analyze(
+          selected,
+          origin: entry.key,
+          metadata: metadata,
+          inputKey: input,
+        );
         if (report == null || !active()) return null;
         reports.add(report);
       }
@@ -348,15 +465,7 @@ extension ReportGeneration on ResearchDesk {
       if (!combine && reports.length == 1) {
         result = reports.single;
       } else {
-        if (!await valid(reports.expand((r) => r.events).toList())) return null;
-        if (!active()) return null;
-        source = '';
-        final synthesis = ReportSynthesis(
-          reports,
-          notes: notes,
-          feedback: feedback,
-        );
-        result = await analyze(synthesis.events, synthesis: synthesis);
+        result = await summarizeReports(reports);
       }
     }
 

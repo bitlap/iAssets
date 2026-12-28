@@ -5,7 +5,7 @@
 | 层级 | 文件 | 重点场景 |
 | --- | --- | --- |
 | Flutter 权益与配额 | `test/services/pro_service_test.dart` | 免费上限、永久权益、验证失败、到期锁定、导入导出拦截 |
-| AI 探索 | `test/explore_test.dart` | 从股票页进入时核对 Pro 权益，免费示例不要求购买 |
+| AI 投研 | `test/explore_test.dart` | 从股票页进入时核对 Pro 权益，免费示例不要求购买 |
 | Flutter 购买流程 | `test/services/pro_purchase_test.dart` | 月/年/买断商品、重复点击、取消、待批准、异常重试、恢复失败、续订、精确到期、交易更新并发、当地价格及配置校验 |
 | 试用与续费展示 | `test/pro_trial_page_test.dart` | 符合资格默认月付、手动选择不被刷新覆盖、试用资格变化、恢复失败后撤下旧试用且禁用购买、取消续费后的有效期、31 种语言的手机/iPad 布局 |
 | 购买页交互 | `test/pro_purchase_page_test.dart` | 无试用默认年付、选择月付/买断后实际商品 ID、商品缺失与身份未验证时禁用付款、订阅转买断确认与取消 |

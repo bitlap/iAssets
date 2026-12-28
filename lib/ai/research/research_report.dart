@@ -75,6 +75,7 @@ class ReportFeedback {
   final DateTime updated;
   final String? _profile;
   static String _key(ModelProfile p) => researchId(jsonEncode(p.toJson()));
+  bool get shared => _profile != null;
   bool sharedWith(ModelProfile p) =>
       p.service != ModelService.rules && _profile == _key(p);
 
@@ -101,6 +102,7 @@ class ResearchReport {
     this.review,
     this.feedbackCount = 0,
     this.originalCount,
+    this.coverage,
     this.generationTime,
     Map<String, int> noteVersions = const {},
     this.sourceId,
@@ -117,6 +119,39 @@ class ResearchReport {
   final Duration? generationTime;
   final int feedbackCount;
   final int? originalCount;
+
+  /// One input level per event in packet order, never the article text.
+  final String? coverage;
+  static String? combinedCoverage(
+    List<ResearchReport> reports,
+    List<PublicEvidence> packet,
+  ) {
+    final levels = <String, String>{};
+    for (final r in reports) {
+      final codes = r.coverage;
+      if (codes == null || codes.length != r.events.length) continue;
+      for (final (i, event) in r.events.indexed) {
+        levels[event.id] = codes[i];
+      }
+    }
+    if (packet.any((e) => !levels.containsKey(e.id))) return null;
+    return packet.map((e) => levels[e.id]).join();
+  }
+
+  ({int originals, int summaries, int titles})? get inputCounts {
+    final codes = coverage;
+    if (codes == null ||
+        codes.length != events.length ||
+        !RegExp(r'^[OST]+$').hasMatch(codes)) {
+      return null;
+    }
+    return (
+      originals: 'O'.allMatches(codes).length,
+      summaries: 'S'.allMatches(codes).length,
+      titles: 'T'.allMatches(codes).length,
+    );
+  }
+
   final Map<String, int> noteVersions;
   bool get isCombined => review == null && sourceId == null;
   int get noteCount => noteVersions.length;
@@ -126,9 +161,11 @@ class ResearchReport {
   Iterable<ResearchNote> linkedNotes(ResearchAgent agent) =>
       agent.notes.where(links);
 
-  Iterable<PublicEvidence> get citations {
+  late final List<PublicEvidence> citations = _citations();
+
+  List<PublicEvidence> _citations() {
     final used = claims.expand((c) => c.evidenceIds).toSet();
-    return events.where((event) => used.contains(event.id));
+    return List.unmodifiable(events.where((event) => used.contains(event.id)));
   }
 
   ReportFeedback? _feedback;
@@ -145,7 +182,7 @@ class ResearchReport {
       topic ?? '',
       _feedback?.comment ?? '',
       for (final claim in claims) claim.text,
-      for (final item in events) ...[item.fact, item.source.host],
+      for (final item in citations) ...[item.fact, item.source.host],
     ].join(' ').toLowerCase();
     return words.every(text.contains);
   }
@@ -173,6 +210,7 @@ class ResearchReport {
       'elapsedMs': duration.inMilliseconds,
     'noteVersions': noteVersions,
     'feedbackCount': feedbackCount,
+    if (coverage != null) 'coverage': coverage,
     if (originalCount != null) 'originalCount': originalCount,
     'sourceId': sourceId,
     'requestKey': requestKey,
@@ -221,6 +259,7 @@ class ResearchReport {
               (j['noteVersions'] as Map?)?.cast<String, int>() ?? const {},
           feedbackCount: j['feedbackCount'] ?? 0,
           originalCount: j['originalCount'],
+          coverage: j['coverage'],
           generationTime: j['elapsedMs'] == null
               ? null
               : Duration(milliseconds: j['elapsedMs']),

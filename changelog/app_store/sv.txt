@@ -19,7 +19,7 @@ Tillgångar i flera valutor
 • Ordna kontanter, sparande och investeringar i egna kategorier. Få påminnelser inför förfallodagar och se hur ändrade valutakurser skulle påverka totalen. Registrera saldoökningar, saldominskningar och överföringar mellan tillgångskonton i samma valuta. Se dem i ändringshistoriken.
 Tryck eller dra på översiktsdiagrammet för att se tillgångarnas totala värde per datum. Vid valutabyte används de sparade dagskurserna.
 
-Utforska AI · Pro
+AI-analys · Pro
 • Följ nyheter och skapa analyser. Det kan kosta extra att använda modellen. Schemalägg nyhetsrapporter, samlade rapporter och trendrapporter separat. Automatisk generering är avstängd som standard.
 
 Integritet och säkerhet

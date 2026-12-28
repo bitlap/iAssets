@@ -21,10 +21,14 @@ abstract final class ResearchLimits {
     12000,
   ];
   static const screeningBatch = 32;
-  static const recentEvents = 250;
+  static const recentEventsPerSource = 250;
+  static const trendCounts = [20, 50, 100, 200];
+  static const defaultTrendCount = 50;
+  static const synthesisBatch = 8;
+  static const synthesisCharacters = 24000;
   static const feedbackEntries = 3;
   static const modelTimeout = Duration(seconds: 45);
-  static const cacheLifetime = Duration(days: 1);
+  static const defaultTrendDays = 90;
 }
 
 typedef ReadingLimits = ({int articles, int characters});

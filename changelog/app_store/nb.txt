@@ -19,7 +19,7 @@ Formue i flere valutaer
 • Sorter kontanter, innskudd og investeringer i egne kategorier. Få påminnelser før forfall og se hvordan endrede valutakurser kan påvirke totalen. Registrer økninger, reduksjoner og overføringer mellom aktivakontoer i samme valuta. Se dem i endringshistorikken.
 Trykk eller dra på oversiktsgrafen for å se den samlede verdien av eiendelene per dato. Ved valutabytte brukes de lagrede dagskursene.
 
-Utforsk KI · Pro
+KI-analyse · Pro
 • Følg nyheter og lag analyser. Bruk av modellen kan koste ekstra. Planlegg nyhetsrapporter, samlerapporter og trendrapporter hver for seg. Automatisk generering er slått av som standard.
 
 Personvern og sikkerhet

@@ -212,7 +212,7 @@ void main() {
       await tap(find.text('智能体设置'));
       await tap(find.byKey(const ValueKey('agent-sources')));
       expect(find.text('公司行动 · 108'), findsNothing);
-      expect(find.text('股票推荐'), findsNothing);
+      expect(find.text('推荐资讯源'), findsNothing);
       expect(find.text('CMA · Apple'), findsNothing);
       expect(
         t.getTopLeft(find.text('Federal Reserve')).dy,

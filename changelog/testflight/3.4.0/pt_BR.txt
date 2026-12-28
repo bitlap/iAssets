@@ -1,5 +1,5 @@
-• Atualize a partir da compilação 140 sem apagar o app e confira o modelo de cada agente. Pesquisas da 133 ou anteriores não serão importadas.
-• Mude o idioma e copie um agente de empresa. Confira os nomes das ações e as instruções padrão no novo idioma. Suas alterações devem ser mantidas.
+• Atualize a partir da compilação 141 sem apagar o app e confira o modelo de cada agente. Pesquisas da 133 ou anteriores não serão importadas.
+• Confira as fontes e a reutilização do relatório com os mesmos dados. Altere o objetivo ou uma nota compartilhada e tente novamente. Novos relatórios podem gerar cobranças.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

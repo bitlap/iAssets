@@ -236,5 +236,16 @@ void main() {
       generate: generate,
     );
     expect(calls.skip(3), [ReportKind.news, ReportKind.trend]);
+    final refocused = a.copyWith(
+      plan: a.plan.copyWith(description: 'Cash flow risks'),
+    );
+    await store.save([refocused]);
+    await ResearchDesk(directory: dir).runDueReports(
+      refocused,
+      eligible: () => true,
+      now: next.add(const Duration(days: 1)),
+      generate: generate,
+    );
+    expect(calls.skip(5), ReportKind.values);
   });
 }

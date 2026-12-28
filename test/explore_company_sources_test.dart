@@ -350,7 +350,7 @@ void main() {
       await tap(find.text('智能体设置'));
       final sources = find.byKey(const ValueKey('agent-sources'));
       await tap(sources);
-      expect(find.text('股票推荐'), findsOneWidget);
+      expect(find.text('推荐资讯源'), findsOneWidget);
       await tap(find.byKey(const ValueKey('discover-feeds')));
       expect(find.text(L10n.t('discoveryHint')), findsOneWidget);
       await t.enterText(

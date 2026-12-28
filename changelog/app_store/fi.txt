@@ -19,7 +19,7 @@ Varat eri valuutoissa
 • Ryhmittele käteinen, talletukset ja sijoitukset omiin luokkiin. Aseta eräpäivämuistutuksia ja arvioi valuuttakurssien muutosten vaikutusta kokonaisarvoon. Kirjaa saldon lisäykset ja vähennykset sekä siirrot saman valuutan varallisuustilien välillä. Tarkista ne muutoshistoriasta.
 Näet päivän varojen kokonaisarvon napauttamalla yleiskuvan käyrää tai vetämällä sitä pitkin. Valuutan vaihto käyttää kullekin päivälle tallennettuja kursseja.
 
-Tekoälyhaku · Pro
+Tekoälytutkimus · Pro
 • Seuraa uutisia ja luo tutkimusraportteja. Mallin käytöstä voi aiheutua lisäkuluja. Ajasta uutis-, kooste- ja trendiraportit erikseen. Automaattinen luonti on oletuksena pois päältä.
 
 Tietosuoja ja turvallisuus

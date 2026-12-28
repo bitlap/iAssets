@@ -5,7 +5,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
-import 'package:sqlite3/sqlite3.dart' show Row;
+import 'package:sqlite3/sqlite3.dart' show Database, Row;
 import 'package:workmanager/workmanager.dart';
 
 import '../../l10n/l10n.dart';
@@ -24,6 +24,8 @@ import '../models/web_research.dart';
 import '../platform/research_channel.dart';
 import '../storage/automation_ledger.dart';
 import '../storage/report_store.dart';
+import '../storage/article_cache.dart';
+import '../storage/article_files.dart';
 import '../storage/research_credential.dart';
 import '../storage/research_database.dart';
 import '../storage/research_store.dart';
@@ -34,6 +36,7 @@ export 'research_journal.dart';
 
 part 'research_memory.dart';
 part 'report_generation.dart';
+part 'report_cache.dart';
 part 'manual_report.dart';
 part 'report_automation.dart';
 
@@ -102,6 +105,22 @@ class ResearchDesk extends ChangeNotifier {
   }
 
   final _generation = <String, int>{};
+  // Memory edits invalidate queued report authorizations, never news refreshes.
+  final _memoryRevision = <String, int>{};
+  void _memoryChanged(String id) {
+    _memoryRevision[id] = (_memoryRevision[id] ?? 0) + 1;
+  }
+
+  void notesEdited(ResearchAgent before, ResearchAgent after) {
+    const runtime = ResearchRuntime();
+    if (!mapEquals(
+      ResearchNote.versions(runtime.reportNotes(before)),
+      ResearchNote.versions(runtime.reportNotes(after)),
+    )) {
+      _memoryChanged(before.id);
+    }
+  }
+
   final _requests = <String, Future<_FeedBatch>>{};
   // The durable cache is each journal's SQLite checkpoint and evidence.
   // Keep a small window of public responses for agents sharing a source.
@@ -110,6 +129,21 @@ class ResearchDesk extends ChangeNotifier {
   int _epoch = 0;
   int _revision = 0;
   late final archive = ResearchArchive(ResearchDatabase(directory));
+  Future<ResearchAgent> stopSharing(ResearchAgent agent) async {
+    final id = agent.id;
+    _memoryChanged(id);
+    if (!transient) await archive.stopSharing(id);
+    journal(id).stopSharing();
+    final updated = agent.copyWith(
+      notes: [
+        for (final n in agent.notes)
+          n.remember ? n.edited(n.text, remember: false) : n,
+      ],
+    );
+    notifyListeners();
+    return updated;
+  }
+
   Future<void> clearMemory(String id) async {
     _generation[id] = (_generation[id] ?? 0) + 1;
     _recent.clear();
@@ -139,6 +173,9 @@ class ResearchDesk extends ChangeNotifier {
     if (!journal(id).reports.contains(report)) {
       throw StateError('Report not found');
     }
+    if (report.feedback?.shared == true || feedback?.shared == true) {
+      _memoryChanged(id);
+    }
     if (!transient) await archive.setFeedback(id, report, feedback);
     journal(id).updateFeedback(report, feedback);
     notifyListeners();
@@ -148,10 +185,14 @@ class ResearchDesk extends ChangeNotifier {
     String id,
     ResearchReport report, {
     bool remove = false,
+    String? cacheKey,
   }) async {
-    if (!transient) await archive.report(id, report, remove);
+    if (!transient) {
+      await archive.report(id, report, remove, cacheKey: cacheKey);
+    }
     final history = journal(id).reports;
     if (remove) {
+      _memoryChanged(id);
       journal(id).removeReport(report);
       if (_manual[id]?.result == report) _manual.remove(id);
     } else {
@@ -324,12 +365,12 @@ class ResearchDesk extends ChangeNotifier {
             _recent[feed.id] = items;
             if (_recent.length > 16) _recent.remove(_recent.keys.first);
           }
+          // SQLite retains excerpts. Read them when the story is opened.
           j.merge(
             a,
             feed,
             committed.accepted,
             DateTime.fromMillisecondsSinceEpoch(now),
-            bodies: items.bodies,
           );
           if (manual) j.manualAt[feed.id] = now;
           added += committed.added;
