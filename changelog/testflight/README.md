@@ -4,6 +4,8 @@
 
 3.4.0 草稿和 TestFlight 共享介绍已完成[各 32 个地区的回读](../../docs/release-checks/3.4.0-pro-copy.md)。
 
+[3.4.0（147）](../../docs/release-checks/3.4.0-147-testflight.md) 仅供内测。启动后立即打开 AI 投研，核对 Pro 用户直接进入和免费用户的权益提示。
+
 [3.4.0（146）](../../docs/release-checks/3.4.0-146-testflight.md) 仅供内测。核对三类报告的原报告入口、更新提示和资讯变化。
 
 [3.4.0（145）](../../docs/release-checks/3.4.0-145-testflight.md) 仅供内测。核对大字体下的资讯源按钮与分类菜单。
