@@ -391,9 +391,9 @@
     }
   ],
   "review": {
-    "uiSha256": "0a1185441c5242a30fcff70be49719074acacb94103da3efa01ee5c812dbba99",
+    "uiSha256": "df6d7b1cd5b2a8fc497844086f01dc2d5989db1e45afd8338463d97ef29c85bb",
     "iosManifestSha256": "92e62497e15cbc2382164e986fa3c30ca4973ae03b44a92ede334744382dbfef",
     "androidCaptureSha256": "8be4e80e19f1cfb2b1320bb221499701d7ff84cfbfac7d5b394f47fa324c55a9",
-    "reason": "复核三语手机和平板原图。仅将商店排版图移至本地，官网与 README 的 72 张截图内容及顺序未变。"
+    "reason": "复核三语手机和平板六个展示场景。投研入口只在点按后等待权益时显示进度，静态展示原图未变。"
   }
 }

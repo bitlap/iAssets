@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:assets/ai/feeds/company_agents.dart';
@@ -11,6 +12,7 @@ import 'package:assets/ai/core/research_presets.dart';
 import 'package:assets/ai/storage/research_store.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/services/privacy_service.dart';
+import 'package:assets/services/pro_service.dart';
 import 'package:assets/widgets/explore/stock_explore_action.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
@@ -691,6 +693,61 @@ void main() {
     expect(provider.calls, 1);
     expect(await run(true), isEmpty);
   });
+
+  for (final result in ['lifetime', 'free', 'left']) {
+    testWidgets('research waits for pending Pro verification: $result', (
+      tester,
+    ) async {
+      await setTestPro(enabled: false);
+      final reply = Completer<Map<String, dynamic>>();
+      var requests = 0;
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(ProService.channel, (call) {
+            requests++;
+            return reply.future;
+          });
+      addTearDown(() => setTestPro(enabled: false));
+      final refresh = ProService.instance.refresh();
+      var active = true;
+      final opened = <Widget>[];
+      const entry = StockExploreAction([]);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          home: const Scaffold(body: entry),
+        ),
+      );
+      final opening = entry.openExplore(
+        tester.element(find.byType(StockExploreAction)),
+        isActive: () => active,
+        present: (page) {
+          opened.add(page);
+          return true;
+        },
+      );
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byType(ProPage), findsNothing);
+      expect(opened, isEmpty);
+      expect(requests, 1);
+      active = result != 'left';
+      reply.complete({
+        'kind': result == 'free' ? 'free' : 'lifetime',
+        'legacyVerified': true,
+      });
+      await tester.pumpAndSettle();
+      await refresh;
+      if (result == 'free') {
+        expect(find.byType(ProPage), findsOneWidget);
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+      } else {
+        expect(find.byType(ProPage), findsNothing);
+        expect(requests, 1);
+      }
+      await opening;
+      expect(opened, result == 'lifetime' ? [isA<ExplorePage>()] : isEmpty);
+    }, variant: const TargetPlatformVariant({TargetPlatform.iOS}));
+  }
 
   testWidgets(
     'free users see Pro before research and can dismiss it',

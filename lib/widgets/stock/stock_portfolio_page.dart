@@ -158,16 +158,24 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   Widget? _explore;
   bool _canSplitExplore = false;
 
-  void openExplore() {
-    if (_explore != null) return;
-    StockExploreAction(stocks).openExplore(
-      context,
-      present: (page) {
-        if (!_canSplitExplore) return false;
-        if (_explore == null) setState(() => _explore = page);
-        return true;
-      },
-    );
+  bool _openingExplore = false;
+
+  Future<void> openExplore() async {
+    if (_explore != null || _openingExplore || !widget.active) return;
+    setState(() => _openingExplore = true);
+    try {
+      await StockExploreAction(stocks).openExplore(
+        context,
+        isActive: () => widget.active,
+        present: (page) {
+          if (!_canSplitExplore) return false;
+          if (_explore == null) setState(() => _explore = page);
+          return true;
+        },
+      );
+    } finally {
+      if (mounted) setState(() => _openingExplore = false);
+    }
   }
 
   List<StockModel> get stocks => _stocks;
@@ -2150,7 +2158,11 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
               children: [
                 StockHeaderCard(
                   trailing: StockExploreAction.supported
-                      ? StockExploreAction(stocks, onOpen: openExplore)
+                      ? StockExploreAction(
+                          stocks,
+                          onOpen: openExplore,
+                          checking: _openingExplore,
+                        )
                       : null,
                   wide: wide || split,
                   dataPhase: _manualRefreshing || _refreshInFlight != null

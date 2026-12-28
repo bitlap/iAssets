@@ -133,6 +133,18 @@ class ProService extends ChangeNotifier {
     await refresh();
   }
 
+  /// Startup and resume refreshes can still be running when a feature opens.
+  /// A provisional free state must not trigger a purchase prompt.
+  Future<void> resolveAccess() async {
+    if (isPro) return;
+    final pending = _refreshing;
+    if (pending != null) {
+      await pending;
+    } else if (!portfolioAccessKnown) {
+      await refresh();
+    }
+  }
+
   Future<void> refresh() {
     if (_refreshing != null) return _refreshing!;
     final future = _load();

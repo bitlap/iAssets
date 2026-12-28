@@ -1,5 +1,5 @@
-• Oppdater fra bygg 145 uten å slette appen, og sjekk modellen til hver agent. Analyser fra bygg 133 eller eldre overføres ikke.
-• Oppdater nyhetene og sjekk antall nye og korrigerte saker i alle tre rapporttypene. Åpning av en lagret rapport kaller ikke modellen. Oppdatering kan koste penger.
+• Oppdater fra bygg 146 uten å slette appen, og sjekk modellen til hver agent. Analyser fra bygg 133 eller eldre overføres ikke.
+• Start appen på nytt og trykk straks på KI-analyse. Med aktiv Pro-tilgang skal du komme direkte inn etter bekreftelsen uten å trykke igjen.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

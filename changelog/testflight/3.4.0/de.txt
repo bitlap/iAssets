@@ -1,5 +1,5 @@
-• Aktualisiere von Build 145, ohne die App zu löschen, und prüfe die Modelle der Agenten. Analysen aus Build 133 oder älter werden nicht übernommen.
-• Aktualisiere die Nachrichten und prüfe die Anzahl neuer und korrigierter Meldungen in allen drei Berichtstypen. Gespeicherte Berichte öffnen sich ohne Modellaufruf. Aktualisierungen können kostenpflichtig sein.
+• Aktualisiere von Build 146, ohne die App zu löschen, und prüfe die Modelle der Agenten. Analysen aus Build 133 oder älter werden nicht übernommen.
+• Starte die App neu und tippe sofort auf KI-Research. Mit aktivem Pro-Zugang solltest du nach der Prüfung direkt hineingelangen, ohne erneut tippen zu müssen.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

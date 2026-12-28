@@ -1,5 +1,5 @@
-• Update from build 145 without deleting the app and check each agent’s linked model. Research from build 133 or earlier won’t transfer.
-• Refresh news and check new and corrected item counts for combined, news and trend reports. Viewing a saved report makes no model call. Updating may incur fees.
+• Update from build 146 without deleting the app and check each agent’s linked model. Research from build 133 or earlier won’t transfer.
+• Restart the app and immediately tap AI Research. With active Pro access, you should enter directly after verification without tapping Continue.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

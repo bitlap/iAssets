@@ -1,5 +1,5 @@
-• Zaktualizuj aplikację z kompilacji 145 bez jej usuwania i sprawdź modele agentów. Analizy z kompilacji 133 i starszych nie zostaną przeniesione.
-• Odśwież wiadomości i sprawdź liczbę nowych i poprawionych pozycji we wszystkich trzech typach raportów. Otwarcie zapisanego raportu nie wywołuje modelu. Aktualizacja może być płatna.
+• Zaktualizuj aplikację z kompilacji 146 bez jej usuwania i sprawdź modele agentów. Analizy z kompilacji 133 i starszych nie zostaną przeniesione.
+• Uruchom aplikację ponownie i od razu otwórz analizę AI. Jeśli masz aktywny dostęp Pro, po weryfikacji strona powinna otworzyć się bez dodatkowego stuknięcia.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

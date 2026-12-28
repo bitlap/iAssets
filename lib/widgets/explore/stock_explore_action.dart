@@ -15,23 +15,38 @@ import '../pro/pro_page.dart';
 import 'explore_page.dart';
 
 class StockExploreAction extends StatelessWidget {
-  const StockExploreAction(this.stocks, {super.key, this.onOpen});
+  const StockExploreAction(
+    this.stocks, {
+    super.key,
+    this.onOpen,
+    this.checking = false,
+  });
   static bool get supported =>
       defaultTargetPlatform == TargetPlatform.iOS ||
       defaultTargetPlatform == TargetPlatform.android;
   final List<StockModel> stocks;
   final VoidCallback? onOpen;
+  final bool checking;
   @override
   Widget build(BuildContext context) => !supported
       ? const SizedBox.shrink()
       : AppTapSurface(
           key: const ValueKey('stock-explore'),
           minimumSize: const Size(44, 24),
-          onTap: onOpen ?? () => openExplore(context),
+          onTap: checking ? null : onOpen ?? () => openExplore(context),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.auto_awesome, size: 16, color: AppColors.accent),
+              if (checking)
+                SizedBox.square(
+                  dimension: 16,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: AppColors.accent,
+                  ),
+                )
+              else
+                Icon(Icons.auto_awesome, size: 16, color: AppColors.accent),
               const SizedBox(width: 5),
               Flexible(
                 child: Text(
@@ -48,11 +63,14 @@ class StockExploreAction extends StatelessWidget {
   Future<void> openExplore(
     BuildContext context, {
     bool Function(Widget)? present,
+    bool Function()? isActive,
   }) async {
     if (!supported) return;
     final demo = DemoScope.read(context) != null;
-    final allowed = demo || await ensurePro(context, reason: ProReason.explore);
-    if (!allowed || !context.mounted) return;
+    final allowed =
+        demo ||
+        await ensurePro(context, reason: ProReason.explore, isActive: isActive);
+    if (!allowed || !context.mounted || isActive?.call() == false) return;
 
     String? holdingName(ResearchStock s) => stocks
         .where(

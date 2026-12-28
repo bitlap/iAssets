@@ -1,5 +1,5 @@
-• Kemas kini daripada binaan 145 tanpa memadamkan aplikasi dan semak model setiap ejen. Penyelidikan daripada binaan 133 atau lebih awal tidak diimport.
-• Muat semula berita dan semak bilangan berita baharu dan yang dibetulkan dalam ketiga-tiga jenis laporan. Membuka laporan tersimpan tidak memanggil model. Kemas kini mungkin dikenakan bayaran.
+• Kemas kini daripada binaan 146 tanpa memadamkan aplikasi dan semak model setiap ejen. Penyelidikan daripada binaan 133 atau lebih awal tidak diimport.
+• Mulakan semula aplikasi dan terus ketik Kajian AI. Jika Pro aktif, halaman sepatutnya dibuka selepas pengesahan tanpa perlu mengetik lagi.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

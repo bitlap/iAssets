@@ -1,5 +1,5 @@
-• Mettez à jour depuis le build 145 sans supprimer l’app et vérifiez le modèle de chaque agent. Les recherches du build 133 ou antérieur ne seront pas importées.
-• Actualisez les actualités et vérifiez le nombre de nouveautés et de corrections dans les trois types de rapports. Ouvrir un rapport enregistré ne sollicite pas le modèle. Sa mise à jour peut être facturée.
+• Mettez à jour depuis le build 146 sans supprimer l’app et vérifiez le modèle de chaque agent. Les recherches du build 133 ou antérieur ne seront pas importées.
+• Relancez l’app et ouvrez immédiatement la recherche IA. Si vous avez Pro, la page devrait s’ouvrir directement après vérification, sans autre action.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

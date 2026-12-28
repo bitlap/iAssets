@@ -1,5 +1,5 @@
-• Aktualizujte ze sestavení 145 bez smazání aplikace a ověřte modely agentů. Výzkum ze sestavení 133 a starších se nepřenese.
-• Obnovte zprávy a zkontrolujte počty nových a opravených položek ve všech třech typech zpráv. Otevření uložené zprávy nevolá model. Aktualizace může být zpoplatněna.
+• Aktualizujte ze sestavení 146 bez smazání aplikace a ověřte modely agentů. Výzkum ze sestavení 133 a starších se nepřenese.
+• Po restartu aplikace hned otevřete analýzu AI. S aktivním přístupem Pro by se měla po ověření otevřít přímo bez dalšího klepnutí.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

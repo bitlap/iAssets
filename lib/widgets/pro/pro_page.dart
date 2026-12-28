@@ -49,11 +49,20 @@ Future<void> showProPage(
 
 Future<bool> ensurePro(
   BuildContext context, {
+  bool Function()? isActive,
   ProReason reason = ProReason.general,
 }) async {
-  if (ProService.instance.isPro) return true;
+  final service = ProService.instance;
+  if (service.isPro) return true;
+  await service.resolveAccess();
+  if (!context.mounted ||
+      ModalRoute.of(context)?.isCurrent == false ||
+      isActive?.call() == false) {
+    return false;
+  }
+  if (service.isPro) return true;
   await showProPage(context, reason: reason);
-  return ProService.instance.isPro;
+  return service.isPro;
 }
 
 const _gold = Color(0xFFE5C286);

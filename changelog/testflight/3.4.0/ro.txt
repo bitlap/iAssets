@@ -1,5 +1,5 @@
-• Actualizează de la versiunea 145 fără a șterge aplicația și verifică modelul fiecărui agent. Cercetările din 133 sau mai vechi nu se transferă.
-• Reîmprospătați știrile și verificați numărul de știri noi și corectate în toate cele trei tipuri de rapoarte. Deschiderea unui raport salvat nu apelează modelul. Actualizarea poate implica taxe.
+• Actualizează de la versiunea 146 fără a șterge aplicația și verifică modelul fiecărui agent. Cercetările din 133 sau mai vechi nu se transferă.
+• Reporniți aplicația și deschideți imediat analiza IA. Cu acces Pro activ, pagina ar trebui să se deschidă direct după verificare, fără altă atingere.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 
