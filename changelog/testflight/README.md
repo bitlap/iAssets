@@ -2,6 +2,8 @@
 
 用 `python3 scripts/testflight_description.py` 生成 32 个地区的共享测试介绍。开头使用当地推广文本，正文沿用产品功能、使用限制和隐私链接，去掉商店购买方案。共享介绍会影响旧构建，更新前须核对影响范围。各构建的 What to Test 仍单独生成。
 
+[3.4.0（146）](../../docs/release-checks/3.4.0-146-testflight.md) 仅供内测。核对三类报告的原报告入口、更新提示和资讯变化。
+
 [3.4.0（145）](../../docs/release-checks/3.4.0-145-testflight.md) 仅供内测。核对大字体下的资讯源按钮与分类菜单。
 
 [3.4.0（144）](../../docs/release-checks/3.4.0-144-testflight.md) 仅供内测。核对公司模板中的 SEC 公告、跨智能体缓存与限流。
