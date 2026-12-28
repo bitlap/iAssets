@@ -549,6 +549,11 @@ class _ExplorePageState extends State<ExplorePage>
               template: template != null
                   ? localizedAgents([template]).single
                   : template,
+              copies:
+                  creating &&
+                      (template == null || template.id.startsWith('saved.'))
+                  ? researchTemplates(localized, L10n.t)
+                  : const [],
               chooseModel: _openModels,
               ready: _ready,
               initialModel: initial,

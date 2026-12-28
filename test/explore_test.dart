@@ -1017,6 +1017,11 @@ void main() {
           stocks: plan.stocks,
           subscriptions: plan.sources,
           description: '测试说明',
+          hours: 6,
+          alerts: true,
+          reports: const {
+            ReportKind.combined: ReportSchedule(enabledSince: 1, notify: true),
+          },
           paused: true,
         ),
       );
@@ -1079,7 +1084,14 @@ void main() {
       expect(agents, hasLength(8));
       final copy = agents.last;
       expect(copy.id, isNot(source.id));
-      expect(copy.plan.toJson(), source.plan.toJson());
+      expect(copy.plan.sources, source.plan.sources);
+      expect(copy.plan.description, source.plan.description);
+      expect(copy.plan.stocks, source.plan.stocks);
+      expect(copy.plan.hours, 6);
+      expect(copy.plan.paused, isTrue);
+      expect(copy.plan.alerts, isFalse);
+      expect(copy.plan.reports, isEmpty);
+      expect(agents[6].plan.hasReports, isTrue);
       expect(copy.profile.matches(model), isTrue);
       expect(copy.webResearch, isTrue);
       expect(copy.prompts[PromptKind.role], '芯片研究员');
@@ -1188,19 +1200,23 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
     await tap(find.byKey(const ValueKey('new-researcher')));
-    await tester.enterText(find.byKey(const ValueKey('agent-search')), '公司分析');
-    await tester.pumpAndSettle();
-    await tap(find.byKey(const ValueKey('agent-entry-saved.preset.company')));
-    await tester.tap(find.text('使用模型'));
-    await tester.pumpAndSettle();
+    await tap(find.byKey(const ValueKey('agent-entry-blank')));
+    await tap(find.text('使用模型'));
     await tap(find.text('gpt-test'));
-
+    final source = find.byKey(
+      const ValueKey('agent-template-saved.preset.company'),
+    );
+    await tap(source);
+    await tap(source);
+    expect(find.text('公司分析 2'), findsNothing);
+    await tap(source);
     expect(find.text('公司分析 2'), findsOneWidget);
     await tester.enterText(find.byKey(const ValueKey('智能体名称')), 'second');
     await tester.pump();
     await save();
     expect(find.text('secret'), findsNothing);
     expect(find.text('my note'), findsNothing);
+    expect((await store.load()).last.profile.matches(model), isTrue);
     expect((await store.load()).last.plan.stocks.map((s) => s.code), [
       'AAPL',
       'MSFT',

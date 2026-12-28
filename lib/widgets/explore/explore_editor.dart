@@ -16,6 +16,7 @@ class _Editor extends StatefulWidget {
     required this.original,
     required this.initialPlan,
     this.template,
+    this.copies = const [],
     required this.chooseModel,
     required this.ready,
     required this.demo,
@@ -39,6 +40,7 @@ class _Editor extends StatefulWidget {
   final ResearchAgent original;
   final ResearchPlan initialPlan;
   final ResearchAgent? template;
+  final List<ResearchAgent> copies;
   final Future<ModelProfile?> Function(ModelProfile) chooseModel;
   final _Section section;
   final ResearchNote? note;
@@ -57,8 +59,13 @@ class _EditorState extends State<_Editor> {
   @override
   void didUpdateWidget(_Editor oldWidget) {
     super.didUpdateWidget(oldWidget);
-    final previous = oldWidget.template;
-    final next = widget.template;
+    final previous = template;
+    final next = previous != null && previous.id.startsWith('saved.')
+        ? widget.copies.where((a) => a.id == previous.id).firstOrNull
+        : previous == null
+        ? null
+        : widget.template;
+    template = next;
     if (previous != null && next != null) {
       if (name == _availableName(previous.name, oldWidget.names)) {
         name = _availableName(next.name, widget.names);
@@ -86,25 +93,41 @@ class _EditorState extends State<_Editor> {
       : ResearchLimits.reading;
   late bool webResearch = section == _Section.agent && agent.webResearch;
   late ModelProtocol protocol = seed.protocol;
-  ResearchAgent? get template => widget.template;
+  ResearchAgent? template;
+  ModelProfile? manualModel;
 
   @override
   void initState() {
     super.initState();
-    final source = template;
-    if (source == null) return;
-    final next = source.plan;
-    if (widget.ready(source.profile)) selectedModel = source.profile;
-    webResearch = source.webResearch;
-    reading = source.reading;
-    prompts = source.prompts;
+    if (widget.template case final source?) _applyTemplate(source);
+  }
+
+  void _applyTemplate(ResearchAgent? source) {
+    template = source != null && source.id.startsWith('saved.')
+        ? resolveTemplate(source, widget.library)
+        : source;
+    final next = template?.plan ?? const ResearchPlan();
+    final profile = template?.profile;
+    selectedModel =
+        manualModel ??
+        (profile != null && widget.ready(profile)
+            ? profile
+            : const ModelProfile());
+    webResearch = template?.webResearch ?? false;
+    reading = template?.reading ?? ResearchLimits.reading;
+    prompts = template?.prompts ?? const AgentPrompts();
     description = next.description;
     hours = next.hours;
-    // The new plan keeps its own notification defaults and no paid schedules.
+    // Templates cannot grant permission for recurring paid calls.
+    schedules.clear();
+    alerts = initial.alerts;
     paused = next.paused;
-    stocks.addAll(next.stocks);
-    selectedFeeds.addAll(next.sources);
-    name = _availableName(source.name, widget.names);
+    discovered.clear();
+    replaceStocks(next.stocks);
+    selectedFeeds
+      ..clear()
+      ..addAll(next.sources);
+    name = _availableName(template?.name ?? '', widget.names);
   }
 
   String _availableName(String base, Set<String> names) {
@@ -896,6 +919,7 @@ class _EditorState extends State<_Editor> {
                 if (mounted && next != null) {
                   setState(() {
                     selectedModel = next;
+                    manualModel = next;
                   });
                 }
               },
@@ -933,6 +957,21 @@ class _EditorState extends State<_Editor> {
             ),
           ),
           _formCard([
+            if (widget.copies.isNotEmpty) ...[
+              _sectionHeading(
+                Icons.dashboard_outlined,
+                L10n.t('researchTemplate'),
+              ),
+              _AgentStrip(
+                agents: widget.copies,
+                selectedId: template?.id,
+                templates: true,
+                onPick: (i) => setState(() {
+                  final source = widget.copies[i];
+                  _applyTemplate(source.id == template?.id ? null : source);
+                }),
+              ),
+            ],
             KeyedSubtree(
               key: ValueKey(template?.id),
               child: field(L10n.t('agentName'), name, (s) => name = s),

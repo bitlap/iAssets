@@ -195,9 +195,11 @@ class _AgentStrip extends StatefulWidget {
     required this.agents,
     required this.selectedId,
     required this.onPick,
+    this.templates = false,
   });
   final List<ResearchAgent> agents;
-  final String selectedId;
+  final String? selectedId;
+  final bool templates;
   final ValueChanged<int> onPick;
   @override
   State<_AgentStrip> createState() => _AgentStripState();
@@ -230,7 +232,9 @@ class _AgentStripState extends State<_AgentStrip> {
             key: a.id == widget.selectedId ? selected : null,
             child: appChoiceChip(
               embedded: true,
-              key: ValueKey('agent-choice-${a.id}'),
+              key: ValueKey(
+                '${widget.templates ? "agent-template" : "agent-choice"}-${a.id}',
+              ),
               label: Text(a.name, maxLines: 1, overflow: TextOverflow.ellipsis),
               selected: a.id == widget.selectedId,
               onSelected: (_) => widget.onPick(i),
