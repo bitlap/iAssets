@@ -1,5 +1,5 @@
-• Kemas kini daripada binaan 152 tanpa memadamkan aplikasi dan semak model setiap ejen. Penyelidikan daripada binaan 133 atau lebih awal tidak diimport.
-• Semak pemberitahuan berita dan laporan terkumpul, kiraan belum dibaca setiap ejen dan kesinambungan carta untung rugi saham AS selepas tengah malam.
+• Kemas kini daripada binaan 153 tanpa memadamkan aplikasi dan semak model setiap ejen. Penyelidikan daripada binaan 133 atau lebih awal tidak diimport.
+• Semak untung rugi harian selepas pasaran AS ditutup dan perubahan hari ini dalam ringkasan. Ketik tanda sempang untuk melihat data yang tiada.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

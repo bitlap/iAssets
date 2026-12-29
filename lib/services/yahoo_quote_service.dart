@@ -7,6 +7,7 @@ import 'package:http/http.dart';
 import '../config/app_config.dart';
 import '../models/stock_search_models.dart';
 import '../utils/market_util.dart';
+import '../utils/exchange_session.dart';
 import '../utils/stock_logo_urls.dart';
 import 'exchange_rate_service.dart';
 import 'circuit_breaker.dart';
@@ -48,6 +49,46 @@ class YahooQuoteService {
       default:
         return [];
     }
+  }
+
+  /// A late provider timestamp alone never proves a closing price. For the
+  /// one-day chart, require an independent regular-session bar at that price.
+  static DateTime? verifiedMarketTime({
+    required DateTime now,
+    required String market,
+    required DateTime? time,
+    required double price,
+    required Map chart,
+  }) {
+    if (time == null || !MarketUtil.isUSMarket(market)) return time;
+    final w = StockSession.at('America/New_York', now, official: true);
+    if (now.isBefore(w.close) ||
+        !time.isAfter(w.close) ||
+        time.isAfter(now) ||
+        time.difference(w.close) > const Duration(hours: 6)) {
+      return time;
+    }
+    final times = chart['timestamp'];
+    final indicators = chart['indicators'];
+    final quotes = indicators is Map ? indicators['quote'] : null;
+    if (times is! List ||
+        times.length != 1 ||
+        quotes is! List ||
+        quotes.length != 1 ||
+        quotes.single is! Map) {
+      return time;
+    }
+    final values = quotes.single['close'];
+    final stamp = StockQuote.epochTime(times.single);
+    if (stamp == null ||
+        stamp.isBefore(w.open) ||
+        stamp.isAfter(w.close) ||
+        values is! List ||
+        values.length != 1 ||
+        values.single != price) {
+      return time;
+    }
+    return w.close;
   }
 
   Future<StockQuote?> fetchQuote(
@@ -137,7 +178,13 @@ class YahooQuoteService {
           currency: inPence ? 'GBP' : currency as String,
           changePercent: (price / previous - 1) * 100,
           fromProvider: true,
-          marketTime: StockQuote.epochTime(meta['regularMarketTime']),
+          marketTime: verifiedMarketTime(
+            now: DateTime.now(),
+            market: stock.market,
+            time: StockQuote.epochTime(meta['regularMarketTime']),
+            price: price,
+            chart: results.first as Map,
+          ),
           regularSession: start != null && end != null && start.isBefore(end)
               ? (start: start, end: end)
               : null,

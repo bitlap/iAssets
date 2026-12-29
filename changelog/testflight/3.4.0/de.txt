@@ -1,5 +1,5 @@
-• Aktualisiere von Build 152, ohne die App zu löschen, und prüfe die Modelle der Agenten. Analysen aus Build 133 oder älter werden nicht übernommen.
-• Prüfe gebündelte Nachrichten- und Berichtsmeldungen, getrennte Zähler je Agent und die Gewinn- und Verlustkurve für US-Aktien über Mitternacht.
+• Aktualisiere von Build 153, ohne die App zu löschen, und prüfe die Modelle der Agenten. Analysen aus Build 133 oder älter werden nicht übernommen.
+• Prüfe nach US-Börsenschluss das Tagesergebnis und die Tagesänderung in der Übersicht. Tippe auf einen Strich, um fehlende Daten anzuzeigen.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

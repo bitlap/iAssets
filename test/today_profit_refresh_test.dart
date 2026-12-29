@@ -199,6 +199,11 @@ void main() {
     expect(await refresh(), isFalse);
     expect(key.currentState!.stocks.single.currentPrice, 16);
     expect(key.currentState!.todayProfit, 10);
+    expect(
+      key.currentState!.valuationIssue,
+      contains(L10n.t('quoteUnavailable')),
+    );
+    expect(key.currentState!.valuationIssue, contains('TEST'));
     expect(key.currentState!.quoteTimedOut, isTrue);
     expect(find.textContaining(L10n.t('operationTimeout')), findsOneWidget);
     await tester.runAsync(() async {

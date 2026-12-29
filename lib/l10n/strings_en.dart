@@ -540,7 +540,8 @@ const Map<String, String> stringsEn = {
   // 股票顶部汇总卡片文案
   'assetTotalAssets': "Total assets",
   'assetTodayProfit': "Today's P&L",
-  "assetTodayProfitHelp": "Includes gains and losses on closing trades. Excludes accounting changes from position adjustments.",
+  "assetTodayProfitHelp":
+      "Includes closed trades and excludes position corrections.",
   'assetTotalCost': "Market value",
   "profitWithDividends": "With dividends",
   "profitWithoutDividends": "Without dividends",
@@ -1273,8 +1274,13 @@ const Map<String, String> stringsEn = {
       "Days added: {added} · Skipped: {skipped} · Failed: {failed}",
   "backfillUnavailable":
       "Sync is pending or holdings changed. Try again later.",
-  "todayProfitRateHelp": "The change in P&L is calculated in USD, then converted to your display currency at the latest available rate.",
-  "stockSessionHelp": "Each market starts a new day at its own opening bell and measures P&L from the previous close. The last valid P&L stays visible overnight and through holidays until the next open. Portfolios with custom stocks use yesterday’s last complete valuation.",
+  "todayProfitRateHelp": "USD P&L is converted at the latest available rate.",
+  "valuationMissing": "No complete valuation",
+  "quoteUnavailable": "No valid quote",
+  "previousCloseMissing": "Previous close unavailable",
+  "recentQuoteUsed": "Using recent quotes",
+  "stockSessionHelp": "P&L is measured from the previous close. Each market rolls over at its next open, even after weekends and holidays.",
+  "customStockSessionHelp": "With custom stocks, P&L is measured from yesterday’s last complete valuation.",
   "stockTradingHours": "Trading hours (device time)",
   "stockNextOpen": "Next open",
   "marketDeviceTime": "Device time",
@@ -1297,8 +1303,9 @@ const Map<String, String> stringsEn = {
   "dashboardDailyPercent": "Change %",
   "dashboardDailyFx": "FX impact",
   "profitChartCarryHelp": "On market holidays or confirmed full-day suspensions, the previous close is used.",
-  "profitChartSourceHelp": "Daily P&L uses that day’s holdings and each market’s closing prices. If an exchange rate is missing, the latest available rate is used as an estimate.",
-  "profitChartBackfillHelp": "The app checks the last 30 days automatically. Tap ⋯ → {action} to fill gaps up to a year back. Closing values take precedence without deleting older records. Days with incomplete holdings or closing prices are skipped.",
+  "profitChartSourceHelp":
+      "Daily P&L uses that day’s holdings and closing prices.",
+  "profitChartBackfillHelp": "The last 30 days are checked automatically. Use ⋯ → {action} to fill gaps up to a year back.",
   "profitChartRateHelp": "The P&L chart uses each day’s recorded exchange rate. For today or when a historical rate is missing, it uses the latest available rate.",
   "profitTrendHint": "The chart appears after two data points.",
   "dashboardHistory": "Trend available after two days of data",

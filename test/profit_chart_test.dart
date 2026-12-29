@@ -215,6 +215,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('profit-chart-help')));
       await tester.pumpAndSettle();
       expect(find.textContaining('自动检查近 30 天'), findsOneWidget);
+      expect(find.textContaining(L10n.t('stockSessionHelp')), findsNothing);
       expect(find.textContaining(L10n.t('backfillTitle')), findsOneWidget);
       expect(find.textContaining(L10n.t('assetTodayProfitHelp')), findsNothing);
       expect(
@@ -309,8 +310,11 @@ void main() {
       );
       expect(
         find.textContaining(L10n.t('profitChartSourceHelp')),
-        findsOneWidget,
+        findsNothing,
       );
+      expect(find.textContaining(L10n.t('stockSessionHelp')), findsOneWidget);
+      expect(find.textContaining(L10n.t('backfillTitle')), findsNothing);
+      expect(find.textContaining(L10n.t('marketCalendarHint')), findsNothing);
       tester.state<NavigatorState>(find.byType(Navigator).first).pop();
       await tester.pumpAndSettle();
       for (final range in ChartPeriod.values.skip(1)) {

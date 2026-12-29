@@ -1,5 +1,5 @@
-• Perbarui dari build 152 tanpa menghapus aplikasi dan periksa model setiap agen. Riset dari build 133 atau lebih lama tidak diimpor.
-• Periksa notifikasi gabungan berita dan laporan, jumlah belum dibaca per agen, dan grafik laba rugi saham AS saat lewat tengah malam.
+• Perbarui dari build 153 tanpa menghapus aplikasi dan periksa model setiap agen. Riset dari build 133 atau lebih lama tidak diimpor.
+• Periksa laba rugi harian setelah pasar AS tutup dan perubahan hari ini di ringkasan. Ketuk tanda pisah untuk melihat data yang belum tersedia.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

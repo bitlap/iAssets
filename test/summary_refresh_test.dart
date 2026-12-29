@@ -946,6 +946,24 @@ void main() {
     });
   }
 
+  test('today help follows active holdings and display currency', () {
+    final standard = StockConfig.todayProfitHelp([
+      stock(),
+      stock(custom: true, shares: 0),
+    ], 'USD');
+    expect(standard, contains(L10n.t('stockSessionHelp')));
+    expect(standard, isNot(contains(L10n.t('customStockSessionHelp'))));
+    expect(standard, isNot(contains(L10n.t('marketCalendarHint'))));
+    expect(standard, isNot(contains(L10n.t('todayProfitRateHelp'))));
+    final custom = StockConfig.todayProfitHelp([
+      stock(),
+      stock(custom: true),
+    ], 'EUR');
+    expect(custom, contains(L10n.t('customStockSessionHelp')));
+    expect(custom, isNot(contains(L10n.t('stockSessionHelp'))));
+    expect(custom, contains(L10n.t('todayProfitRateHelp')));
+  });
+
   testWidgets('today profit icons and amount follow the market color setting', (
     tester,
   ) async {
@@ -981,7 +999,7 @@ void main() {
     Color? todayHelpColor() => tester
         .widget<Icon>(
           find.descendant(
-            of: findTooltip(StockConfig.assetTodayProfitHelp),
+            of: findTooltip(StockConfig.todayProfitHelp(const [], 'USD')),
             matching: find.byIcon(Icons.help_outline),
           ),
         )
@@ -1081,15 +1099,19 @@ void main() {
         expect(tester.takeException(), isNull);
         Navigator.of(tester.element(find.byType(AppFormSheet))).pop();
         await tester.pumpAndSettle();
-        await tester.tap(findTooltip(StockConfig.assetTodayProfitHelp));
+        await tester.tap(
+          findTooltip(StockConfig.todayProfitHelp(const [], 'USD')),
+        );
         await tester.pumpAndSettle();
         expect(find.textContaining(L10n.t('stockSessionHelp')), findsOneWidget);
         expect(
           find.textContaining(L10n.t('todayProfitRateHelp')),
-          findsOneWidget,
+          findsNothing,
         );
         Navigator.of(
-          tester.element(find.text(StockConfig.assetTodayProfitHelp)),
+          tester.element(
+            find.text(StockConfig.todayProfitHelp(const [], 'USD')),
+          ),
         ).pop();
         await tester.pumpAndSettle();
         await tester.pumpWidget(

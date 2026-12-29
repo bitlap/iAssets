@@ -1,5 +1,5 @@
-• Update from build 152 without deleting the app and check each agent’s linked model. Research from build 133 or earlier won’t transfer.
-• Check grouped news and report alerts, separate unread badges for each agent and the US stock P&L chart across midnight.
+• Update from build 153 without deleting the app and check each agent’s linked model. Research from build 133 or earlier won’t transfer.
+• Check daily P&L after the US market closes and today’s change in Overview. Tap a dash to see which data is missing.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

@@ -47,6 +47,84 @@ void main() {
         },
       });
 
+  test('缺前收价继续查询备用源，保留现价和前收价配对', () async {
+    final s = stock('ALTUS', market: 'NASDAQ', id: '105');
+    final now = DateTime.now().toUtc();
+    final w = StockSession.at('America/New_York', now, official: true);
+    final at = now.isBefore(w.close) ? now : w.close;
+    var yahoo = true;
+    await http.runWithClient(
+      () async {
+        final service = StockQuoteService();
+        Future<StockQuote?> load() async => (await service.getStockQuotesBatch(
+          [s],
+          force: true,
+          forSampling: true,
+        ))[s.secid];
+        final complete = await load();
+        expect(complete?.currentPrice, 110);
+        expect(complete?.previousClose, 100);
+        yahoo = false;
+        final priceOnly = await load();
+        expect(priceOnly?.currentPrice, .86);
+        expect(priceOnly?.hasPreviousClose, isFalse);
+      },
+      () => MockClient((request) async {
+        if (request.url.host == 'push2.eastmoney.com') {
+          return http.Response(em(s, marketTime: at), 200);
+        }
+        if (request.url.host == 'query1.finance.yahoo.com' && yahoo) {
+          return http.Response(
+            jsonEncode({
+              'chart': {
+                'result': [
+                  {
+                    'meta': {
+                      'currency': 'USD',
+                      'symbol': s.code,
+                      'regularMarketTime': at.millisecondsSinceEpoch ~/ 1000,
+                      'regularMarketPrice': 110,
+                      'chartPreviousClose': 100,
+                    },
+                  },
+                ],
+              },
+            }),
+            200,
+          );
+        }
+        return http.Response('{}', 404);
+      }),
+    );
+  });
+
+  test('盘后时间只在当日常规交易日线与价格吻合时采用收盘价', () {
+    final now = DateTime.utc(2026, 12, 29, 2, 36);
+    final w = StockSession.at('America/New_York', now, official: true);
+    final late = w.close.add(const Duration(seconds: 1));
+    DateTime? check(DateTime day, num price) =>
+        YahooQuoteService.verifiedMarketTime(
+          now: now,
+          market: 'NASDAQ',
+          time: late,
+          price: 100,
+          chart: {
+            'timestamp': [day.millisecondsSinceEpoch ~/ 1000],
+            'indicators': {
+              'quote': [
+                {
+                  'close': [price],
+                },
+              ],
+            },
+          },
+        );
+    expect(check(w.open, 100), w.close);
+    expect(check(w.open, 101), late);
+    expect(check(w.previousClose, 100), late);
+    expect(check(late, 100), late);
+  });
+
   test('可展示无行情时间的价格，采样则回退到带时间的来源并拒绝倒退', () async {
     final s = stock('TIME_SAMPLE', market: 'NASDAQ', id: '105');
     final now = DateTime.now().toUtc();

@@ -59,6 +59,7 @@ extension _DashboardPage on AnalysisPageState {
     rows.sort((a, b) => a.date.compareTo(b.date));
     return _Dashboard(
       input: widget.dashboard!,
+      stockValuationIssue: widget.stockValuationIssue,
       currency: widget.currency,
       stocks: widget.stocks,
       active: widget.active && _visibleTab == -_offset,
@@ -98,6 +99,7 @@ extension _DashboardPage on AnalysisPageState {
 class _Dashboard extends StatefulWidget {
   const _Dashboard({
     required this.input,
+    required this.stockValuationIssue,
     required this.currency,
     required this.stocks,
     required this.active,
@@ -119,6 +121,7 @@ class _Dashboard extends StatefulWidget {
     required this.holding,
   });
   final DashboardInput input;
+  final String? Function()? stockValuationIssue;
   final String currency;
   final List<StockModel> stocks;
   final bool active;
@@ -663,6 +666,32 @@ class _DashboardState extends State<_Dashboard>
     showPositiveSign: true,
   );
 
+  String _dailyIssue(PortfolioDay? today) {
+    if (historyError) return t('operationStorageError');
+    final now = widget.stats.today;
+    final yesterday = DateTime(now.year, now.month, now.day - 1);
+    final prior = days
+        .where((d) => DateUtils.isSameDay(d.date, yesterday))
+        .firstOrNull;
+    final missing = <DateTime>[
+      if (prior == null || prior.legacy != null) yesterday,
+      if (today == null || today.legacy != null) now,
+    ];
+    if (missing.isNotEmpty) {
+      final format = DateFormat.yMd(L10n.intlLocale);
+      final issue =
+          widget.stockValuationIssue?.call() ?? widget.input.status.warning;
+      return [
+        if (issue != null && today == null) issue,
+        '${t("valuationMissing")} · ${missing.map(format.format).join(" / ")}',
+      ].join('\n');
+    }
+    if (value(prior!) == null || value(today!) == null) {
+      return t('exchangeRateIncomplete');
+    }
+    return '${t("cryptoTitle")} · ${t("incomeNoComparison")}';
+  }
+
   void showDailyChange(DailyAssetChange? change, PortfolioDay? today) {
     (String, Color) display(double? value, {bool percentage = false}) {
       if (value == null || !value.isFinite) {
@@ -719,7 +748,11 @@ class _DashboardState extends State<_Dashboard>
           showNoteWhenEmpty: true,
           empty: EmptyStateWidget(
             icon: Icons.show_chart,
-            title: hidden ? '••••' : t('profitNoData'),
+            title: hidden
+                ? '••••'
+                : change == null
+                ? _dailyIssue(today)
+                : t('profitNoData'),
           ),
           itemCount: hidden ? 0 : rows.length,
           itemBuilder: (_, index) {

@@ -32,12 +32,19 @@ class StockQuoteService {
   }) async {
     final result = <String, StockQuote?>{};
     final needFetch = <StockSearchResult>[];
+    // A usable current price can value assets even if no provider has the
+    // previous close. Give other sources a chance to supply both first.
+    final partial = <String, (StockQuote, DateTime)>{};
     bool accept(String secid, StockQuote quote, DateTime requestedAt) {
       final previous = _latestMarketTime[secid];
       final time = quote.marketTime;
       final eligible = quote.canSampleAt(DateTime.now());
       if ((forSampling && !eligible) ||
           (time != null && previous != null && time.isBefore(previous))) {
+        return false;
+      }
+      if (forSampling && !quote.hasPreviousClose) {
+        partial.putIfAbsent(secid, () => (quote, requestedAt));
         return false;
       }
       if (eligible && time != null) _latestMarketTime[secid] = time;
@@ -58,7 +65,8 @@ class StockQuoteService {
       if (!force &&
           cachedValue != null &&
           cachedTime != null &&
-          (!forSampling || cachedValue.canSampleAt(now)) &&
+          (!forSampling ||
+              (cachedValue.canSampleAt(now) && cachedValue.hasPreviousClose)) &&
           !now.isBefore(cachedTime) &&
           now.difference(cachedTime) < _cacheTTL) {
         result[stock.secid] = cachedValue;
@@ -118,6 +126,21 @@ class StockQuoteService {
             }
           }),
     );
+
+    for (final entry in partial.entries) {
+      final (quote, requestedAt) = entry.value;
+      final id = entry.key;
+      final time = quote.marketTime;
+      if (result.containsKey(id) ||
+          time == null ||
+          !quote.canSampleAt(DateTime.now()) ||
+          (_latestMarketTime[id]?.isAfter(time) ?? false)) {
+        continue;
+      }
+      _latestMarketTime[id] = time;
+      _setCache(id, quote, requestedAt);
+      result[id] = quote;
+    }
 
     // 备用源补齐的报价无需提示最初的超时。
     for (final secid in timedOut) {

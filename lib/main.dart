@@ -1024,6 +1024,8 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                           children: [
                             AnalysisPage(
                               key: _analysisKey,
+                              stockValuationIssue: () =>
+                                  _stockKey.currentState?.valuationIssue,
                               dashboard: (
                                 load:
                                     _demo?.loadCategoryState ??

@@ -1204,7 +1204,13 @@ const Map<String, String> stringsKo = {
   "backfillResult": "추가 {added}일 · 건너뜀 {skipped}일 · 실패 {failed}일",
   "backfillUnavailable": "동기화가 끝나지 않았거나 보유 내역이 변경되었습니다. 나중에 다시 시도하세요.",
   "todayProfitRateHelp": "손익 변동액을 미국 달러로 계산한 다음 이용 가능한 최신 환율로 표시 통화로 환산합니다.",
-  "stockSessionHelp": "시장별 개장 시 거래일이 바뀝니다. 전 거래일 종가 기준 손익은 현지 자정이 지나도 다음 개장까지 유지됩니다. 사용자 지정 주식이 있으면 어제의 마지막 전체 평가액과 비교합니다.",
+  "valuationMissing": "전체 평가액 없음",
+  "quoteUnavailable": "유효한 시세 없음",
+  "previousCloseMissing": "직전 종가 없음",
+  "recentQuoteUsed": "최근 시세 사용",
+  "stockSessionHelp":
+      "시장별 개장 시 거래일이 바뀝니다. 전 거래일 종가 기준 손익은 현지 자정이 지나도 다음 개장까지 유지됩니다.",
+  "customStockSessionHelp": "사용자 지정 주식이 있으면 어제의 마지막 전체 평가액과 비교합니다.",
   "stockTradingHours": "거래 시간(기기 시간)",
   "stockNextOpen": "다음 개장",
   "marketDeviceTime": "기기 시간",
@@ -1227,9 +1233,9 @@ const Map<String, String> stringsKo = {
   "dashboardDailyPercent": "등락률",
   "dashboardDailyFx": "환율 영향",
   "profitChartCarryHelp": "휴장일이나 종일 거래 정지가 확인된 날에는 직전 종가를 사용합니다.",
-  "profitChartSourceHelp":
-      "일별 손익은 해당일의 보유 내역과 각 시장의 종가로 계산합니다. 당일 환율이 없으면 최신 환율로 추정합니다.",
-  "profitChartBackfillHelp": "최근 30일은 자동으로 확인합니다. ⋯ → {action}에서 최대 1년 전까지 누락된 값을 채울 수 있습니다. 기존 기록은 유지하며 보유 내역이나 종가가 불완전한 날은 건너뜁니다.",
+  "profitChartSourceHelp": "일별 손익은 해당일의 보유 내역과 각 시장의 종가로 계산합니다.",
+  "profitChartBackfillHelp":
+      "최근 30일은 자동으로 확인합니다. ⋯ → {action}에서 최대 1년 전까지 누락된 값을 채울 수 있습니다.",
   "profitChartRateHelp":
       "손익 차트는 날짜별로 기록된 환율을 적용합니다. 오늘 또는 과거 환율이 없는 날에는 사용 가능한 최신 환율을 적용합니다.",
   "profitTrendHint": "기록이 두 개 쌓이면 추이가 표시됩니다",

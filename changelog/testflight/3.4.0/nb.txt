@@ -1,5 +1,5 @@
-• Oppdater fra bygg 152 uten å slette appen, og sjekk modellen til hver agent. Analyser fra bygg 133 eller eldre overføres ikke.
-• Sjekk samlevarsler for nyheter og rapporter, egne ulest-tellere for hver agent og grafen for gevinst og tap på amerikanske aksjer ved midnatt.
+• Oppdater fra bygg 153 uten å slette appen, og sjekk modellen til hver agent. Analyser fra bygg 133 eller eldre overføres ikke.
+• Sjekk dagens gevinst og tap etter børsslutt i USA og dagens endring i oversikten. Trykk på en strek for å se hvilke data som mangler.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

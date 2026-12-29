@@ -86,6 +86,9 @@ class StockQuote {
     return date.subtract(const Duration(hours: 8));
   }
 
+  bool get hasPreviousClose =>
+      previousClose != null && previousClose!.isFinite && previousClose! > 0;
+
   bool canSampleAt(DateTime now) {
     final time = marketTime;
     if (time == null) return !fromProvider;

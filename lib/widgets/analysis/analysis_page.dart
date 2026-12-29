@@ -167,6 +167,7 @@ bool _hasValuation(PortfolioDay day, bool includeCrypto) =>
 /// 资产总览、收益日历、实际到账统计和持仓分析。公告从不写入资产或实际股息记录。
 class AnalysisPage extends StatefulWidget {
   final DashboardInput? dashboard;
+  final String? Function()? stockValuationIssue;
   final StockSnapshot? stockLedger;
   final Future<List<ProfitSnapshot>> Function({required String targetCurrency})?
   loadAnnualCloses;
@@ -190,6 +191,7 @@ class AnalysisPage extends StatefulWidget {
   const AnalysisPage({
     super.key,
     this.dashboard,
+    this.stockValuationIssue,
     this.stockLedger,
     this.loadAnnualCloses,
     this.closed = const [],

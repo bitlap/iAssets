@@ -1,5 +1,5 @@
-• Atualize a partir da compilação 152 sem apagar o app e confira o modelo de cada agente. Pesquisas da 133 ou anteriores não serão importadas.
-• Confira os avisos agrupados de notícias e relatórios, os contadores por agente e a continuidade do gráfico de lucros e perdas das ações dos EUA à meia-noite.
+• Atualize a partir da compilação 153 sem apagar o app e confira o modelo de cada agente. Pesquisas da 133 ou anteriores não serão importadas.
+• Confira os lucros e prejuízos do dia após o fechamento do mercado dos EUA e a variação diária na visão geral. Toque no traço para ver quais dados faltam.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

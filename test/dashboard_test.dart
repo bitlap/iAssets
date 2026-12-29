@@ -545,6 +545,13 @@ void main() {
       expect(chart, findsNothing);
       expect(noTrend, findsOneWidget);
 
+      await tester.ensureVisible(inCard(metrics, L10n.t('dashboardDaily')));
+      await tester.tap(inCard(metrics, L10n.t('dashboardDaily')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining(L10n.t('valuationMissing')), findsOneWidget);
+      Navigator.pop(tester.element(find.byType(DetailListSheet)));
+      await tester.pumpAndSettle();
+
       history = Completer<List<PortfolioDay>>();
       await tester.pumpWidget(shell(loading: false, revision: 3));
       history.complete([sample(1, 90), sample(0, 90.002)]);

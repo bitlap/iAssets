@@ -46,6 +46,7 @@ class StockHeaderCard extends StatefulWidget {
   final ValueChanged<ProfitSnapshot>? onRemovePoint;
   final double todayProfit;
   final bool todayProfitAvailable;
+  final String? todayProfitNote;
   final double todayProfitPercent;
   final HoldingDividends holdingDividends;
   final double totalSellAmount;
@@ -72,6 +73,7 @@ class StockHeaderCard extends StatefulWidget {
     this.onRemovePoint,
     required this.todayProfit,
     this.todayProfitAvailable = true,
+    this.todayProfitNote,
     required this.todayProfitPercent,
     this.holdingDividends = const HoldingDividends(),
     required this.totalSellAmount,
@@ -190,7 +192,7 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
               percent: widget.todayProfitAvailable
                   ? ProfitUtil.percent(widget.todayProfitPercent)
                   : '—',
-              help: StockConfig.assetTodayProfitHelp,
+              help: _todayProfitHelp,
               onTap: _showTodayProfitHelpDialog,
             ),
             _metric(
@@ -254,6 +256,11 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
     );
   }
 
+  String get _todayProfitHelp => StockConfig.todayProfitHelp(
+    widget.ledger?.stocks ?? const [],
+    widget.selectedCurrency,
+  );
+
   void _showTodayProfitHelpDialog() {
     _helpDialogFrame(
       title: StockConfig.assetTodayProfit,
@@ -261,8 +268,16 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
       icon: Icons.today,
       iconColor: ProfitUtil.colorOf(widget.todayProfit),
       children: [
+        if (widget.todayProfitNote case final note?) ...[
+          Text(
+            note,
+            key: const ValueKey('today-profit-note'),
+            style: TextStyles.body13Bold,
+          ),
+          const SizedBox(height: 8),
+        ],
         Text(
-          StockConfig.assetTodayProfitHelp,
+          _todayProfitHelp,
           style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
         ),
         StockTradingHours(widget.ledger?.stocks ?? const []),

@@ -958,6 +958,49 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     }
   }
 
+  Set<String> _missingQuotes = {}, _missingPrevious = {}, _reusedQuotes = {};
+
+  String _quoteNote(String key, Set<String> symbols) =>
+      [L10n.t(key), ...symbols.take(3)].join(' · ');
+
+  String? get valuationIssue {
+    if (_demo != null || _refreshInFlight != null || !_stocksLoaded) {
+      return null;
+    }
+    if (_missingQuotes.isNotEmpty) {
+      return _quoteNote('quoteUnavailable', _missingQuotes);
+    }
+    if (_quoteRefreshFailed || !_canRecordCorporatePerformance) {
+      return _refreshProblem();
+    }
+    return null;
+  }
+
+  String? get _todayNote {
+    if (_demo != null || _refreshInFlight != null) return null;
+    if (valuationIssue case final problem?) return problem;
+    if (_missingPrevious.isNotEmpty && !_usesLocalBaseline) {
+      return _quoteNote('previousCloseMissing', _missingPrevious);
+    }
+    if (_currentSeries?.baseline == null || _currentSeries?.latest == null) {
+      if (_lastProfitWrite == SampleWriteResult.failed) {
+        return L10n.t('operationStorageError');
+      }
+      final now = _profitNow();
+      final prior = _usesLocalBaseline && _currentSeries?.baseline == null;
+      final date = prior ? DateTime(now.year, now.month, now.day - 1) : now;
+      return '${AppDateTime.date(date)} · ${L10n.t("valuationMissing")}';
+    }
+    if (_reusedQuotes.isNotEmpty) {
+      return _quoteNote('recentQuoteUsed', _reusedQuotes);
+    }
+    return null;
+  }
+
+  bool get _usesLocalBaseline => stocks.any(
+    (s) => s.shares > 0 && ExchangeSession.exchangeZone(s) == null,
+  );
+
   String _refreshProblem() {
     if (_quoteTimedOut) return L10n.t('operationTimeout');
     if (stocks.any((s) => s.hasTradeConflict)) {
@@ -1128,6 +1171,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     if (fetchFullBatch && hasListedHoldings) _lastFullQuoteRequest = startedAt;
     var quotes = <String, StockQuote?>{};
     var batch = QuoteBatch.incomplete;
+    Set<String> missing = {}, previous = {}, reused = {};
     var timedOut = false;
     final updated = await StockDataManager.fetchQuotesAndSave(
       _quoteService,
@@ -1143,15 +1187,23 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         }
       },
       onBatch: (value) => batch = value,
+      onQuoteStatus: (m, p, r) {
+        missing = m;
+        previous = p;
+        reused = r;
+      },
       onFreshQuotes: (value) => quotes = value,
       isCurrent: () => isCurrent() && identical(stocks, original),
     );
     if (!isCurrent() || !identical(stocks, original)) return false;
+    _missingQuotes = missing;
+    _missingPrevious = previous;
+    _reusedQuotes = reused;
     var ready = batch == QuoteBatch.fresh;
     _quoteRefreshFailed = batch == QuoteBatch.incomplete;
     _quoteTimedOut = _quoteRefreshFailed && timedOut;
-    // 下轮重取整批，避免复用失败批次中个别成功的报价。
-    if (_quoteRefreshFailed) _lastFullQuoteRequest = null;
+    // A recovered price keeps its original expiry. Retry on the next pass.
+    if (_quoteRefreshFailed || reused.isNotEmpty) _lastFullQuoteRequest = null;
     setState(() => stocks = updated);
     // 公司行动查询与行情并行；查询完成后再采样，避免一直错过今日基线。
     await _corporateLoad;
@@ -1235,6 +1287,22 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         now.difference(started) >=
             const Duration(minutes: AppConfig.quoteCacheTTLMin)) {
       return null;
+    }
+    if (_reusedQuotes.isNotEmpty) {
+      for (final stock in stocks) {
+        if (stock.shares <= 0 ||
+            stock.isCustom ||
+            !_reusedQuotes.contains(stock.symbol)) {
+          continue;
+        }
+        final quote = _quoteService.getCachedQuote(stock.secid);
+        final at = _quoteService.requestedAt(stock.secid);
+        if (quote == null ||
+            at == null ||
+            !StockDataManager.reusableQuote(stock, quote, at, now)) {
+          return null;
+        }
+      }
     }
     return started;
   }
@@ -2332,6 +2400,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                       ? (point) => _correctToday(point: point)
                       : null,
                   todayProfit: todayProfit,
+                  todayProfitNote: _todayNote,
                   todayProfitAvailable:
                       _demo != null ||
                       (_currentSeries?.baseline != null &&

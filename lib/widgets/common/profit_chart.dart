@@ -237,7 +237,7 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
     _incomplete = false;
     _flatPoints.clear();
     if (_selectedRange == ChartPeriod.today) {
-      // The chart and stock card share yesterday's final local valuation.
+      // The card and intraday curve share the same valuation baseline.
       _snapshots = List.of(_intradaySnapshots);
     } else {
       final now = _demo?.now ?? DateTime.now();
@@ -492,26 +492,27 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
             children: [
               if (_selectedRange == ChartPeriod.today) ...[
                 Text(
-                  StockConfig.sessionHelp,
+                  StockConfig.sessionHelp(widget.ledger?.stocks ?? const []),
                   style: TextStyles.body13.copyWith(
                     color: AppColors.textSecondary,
                   ),
                 ),
                 StockTradingHours(widget.ledger?.stocks ?? const []),
-                const SizedBox(height: 12),
-              ],
-              Text(
-                [
-                  L10n.t('profitChartSourceHelp'),
-                  L10n.t('profitChartCarryHelp'),
-                  if (_demo == null)
-                    L10n.t('profitChartBackfillHelp')
-                        .replaceAll('{action}', L10n.t('backfillTitle')),
-                ].join('\n\n'),
-                style: TextStyles.body13.copyWith(
-                  color: AppColors.textSecondary,
+              ] else
+                Text(
+                  [
+                    L10n.t('profitChartSourceHelp'),
+                    L10n.t('profitChartCarryHelp'),
+                    if (widget.targetCurrency != AppConfig.defaultCurrency)
+                      L10n.t('profitChartRateHelp'),
+                    if (_demo == null)
+                      L10n.t('profitChartBackfillHelp')
+                          .replaceAll('{action}', L10n.t('backfillTitle')),
+                  ].join('\n'),
+                  style: TextStyles.body13.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
                 ),
-              ),
             ],
           ),
         ),
