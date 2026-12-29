@@ -1,3 +1,5 @@
+import '../../utils/exchange_session.dart';
+import '../../utils/market_hours.dart';
 import '../closed_profit.dart';
 import 'stock_snapshot.dart';
 
@@ -131,6 +133,7 @@ class ReliableProfitStore {
         throw const FormatException('Invalid closing sample');
       }
       for (final key in [
+        'awaitingClose',
         'regularSessionSample',
         'localDaySample',
         'chartHidden',
@@ -317,6 +320,12 @@ class ReliableProfitStore {
         }
         final row = _parseHistory([value]).single;
         if (e.key != _pointId(kind, row.time) ||
+            (row.awaitingClose &&
+                (!row.localDaySample ||
+                    !row.finalClose ||
+                    row.session != null)) ||
+            (row.session != null &&
+                (!row.localDaySample || !row.session!.contains(row.time))) ||
             (row.closeBackfilled && kind != 'daily') ||
             (row.verifiedIntraday && kind != 'intraday') ||
             (row.chartHidden && !row.verifiedIntraday) ||
@@ -478,6 +487,72 @@ class ReliableProfitStore {
     StockSnapshot? stocks,
   ]) {
     final day = localPortfolioDay(now);
+    final recent = history.reversed.where(
+      (p) => p.verifiedIntraday && !p.time.isAfter(now),
+    );
+    var last = recent.firstOrNull;
+    // A synced cumulative valuation without session metadata must not
+    // replace an exchange curve with a device-midnight delta.
+    if (last != null &&
+        last.session == null &&
+        !last.finalClose &&
+        !last.awaitingClose &&
+        stocks != null) {
+      final zones = stocks.stocks
+          .where((s) => s.shares > 0)
+          .map(ExchangeSession.exchangeZone)
+          .toSet();
+      if (zones.isNotEmpty && !zones.contains(null)) {
+        final prior = recent
+            .where((p) => p.session != null || p.finalClose || p.awaitingClose)
+            .firstOrNull;
+        if (prior?.session?.schedule ==
+            MarketHours.signature(zones.cast<String>())) {
+          last = prior;
+        }
+      }
+    }
+    if (last?.awaitingClose == true) {
+      return (
+        day: day,
+        baseline: null,
+        latest: last,
+        points: [if (!last!.chartHidden) last],
+      );
+    }
+    final active = last?.session;
+    if (active != null) {
+      if (!StockSession.isCurrent(active, now)) {
+        return (
+          day: day,
+          baseline: null,
+          latest: null,
+          points: <ProfitSnapshot>[],
+        );
+      }
+      ProfitSnapshot project(ProfitSnapshot p) => ProfitSnapshot(
+        time: p.time,
+        totalProfit: p.session!.amount,
+        localDaySample: true,
+        session: p.session,
+        chartHidden: p.chartHidden,
+        finalClose: p.finalClose,
+      );
+      return (
+        day: active.start.toIso8601String(),
+        baseline: 0.0,
+        latest: project(last!),
+        points: [
+          for (final p in history)
+            if (!p.chartHidden &&
+                !p.time.isAfter(now) &&
+                p.session?.schedule == active.schedule &&
+                p.session?.start == active.start &&
+                p.session?.end == active.end)
+              project(p),
+        ],
+      );
+    }
     final yesterday = previousLocalPortfolioDay(now);
     ProfitSnapshot? prior, latest;
     final points = <ProfitSnapshot>[];
@@ -541,6 +616,8 @@ class ReliableProfitStore {
   // The transaction gate also serializes foreground and background isolates.
   Future<TodayProfitSeries> record(
     double amount, {
+    SessionProfit? session,
+    bool awaitingClose = false,
     DateTime? startedAt,
     bool localDay = false,
     DateTime Function()? clock,
@@ -555,6 +632,10 @@ class ReliableProfitStore {
     if (!amount.isFinite) throw const FormatException('Invalid profit');
     final state = await _store.read();
     final now = clock?.call() ?? DateTime.now();
+    if (session != null && (!localDay || !session.contains(now))) {
+      onResult?.call(SampleWriteResult.skippedIncomplete);
+      return _localSeries(_history(state.visible, 'intraday'), now);
+    }
     final day = localDay
         ? localPortfolioDay(now)
         : TradingDayUtil.tradingDayKey(now);
@@ -575,21 +656,31 @@ class ReliableProfitStore {
             (now.isBefore(startedAt) ||
                 now.difference(startedAt) >=
                     const Duration(minutes: AppConfig.quoteCacheTTLMin) ||
-                (localDay
-                        ? localPortfolioDay(startedAt)
-                        : TradingDayUtil.tradingDayKey(startedAt)) !=
-                    day ||
+                (session != null
+                    ? !session.contains(startedAt)
+                    : (localDay
+                              ? localPortfolioDay(startedAt)
+                              : TradingDayUtil.tradingDayKey(startedAt)) !=
+                          day) ||
                 (latest != null && latest.time.isAfter(startedAt))))) {
       onResult?.call(SampleWriteResult.skippedIncomplete);
       return series;
     }
+    final sameSession =
+        (latest?.awaitingClose ?? false) == awaitingClose &&
+        latest?.session?.schedule == session?.schedule &&
+        latest?.session?.start == session?.start &&
+        latest?.session?.end == session?.end &&
+        latest?.session?.amount == session?.amount &&
+        latest?.session?.capital == session?.capital;
     if (finalClose) {
       // New local samples store an empty holding. The archive supplies the
       // realized return at read time. Older session-based clients carry forward.
       amount = localDay ? 0 : latest?.totalProfit ?? series.baseline ?? amount;
       holdingProfit = 0;
       holdingDividends = 0;
-      if (latest?.finalClose == true &&
+      if (sameSession &&
+          latest?.finalClose == true &&
           latest?.chartHidden != true &&
           (lastCloseAt == null || !lastCloseAt.isAfter(latest!.time))) {
         onResult?.call(SampleWriteResult.deduplicated);
@@ -601,7 +692,11 @@ class ReliableProfitStore {
       if (localDay || point.verifiedIntraday) {
         // UTC identities keep the same points usable in different time zones.
         // Retain enough days for yesterday after a time-zone change.
-        if (point.time.isBefore(now.subtract(const Duration(days: 4)))) {
+        // Preserve the entire active chart through a long exchange closure.
+        if (point.session?.contains(now) != true &&
+            !(point.session != null &&
+                point.session!.start == series.latest?.session?.start) &&
+            point.time.isBefore(now.subtract(const Duration(days: 4)))) {
           remove.add(_pointId('intraday', point.time));
         }
         continue;
@@ -622,10 +717,13 @@ class ReliableProfitStore {
         reset == null &&
         last != null &&
         !last.finalClose &&
+        sameSession &&
         (lastCloseAt == null || !lastCloseAt.isAfter(last.time)) &&
         (!now.isAfter(last.time) ||
-            (last.totalProfit == amount &&
-                now.difference(last.time) < const Duration(minutes: 10)));
+            ((session != null || last.totalProfit == amount) &&
+                now.difference(last.time) < const Duration(minutes: 10)) ||
+            (session != null &&
+                StockSession.allClosedAt(session.schedule, last.time)));
     // Dividend-only changes must not insert a flat point into Today's chart.
     // Refresh only the holding breakdown on the deduplicated sample.
     final refreshBreakdown =
@@ -659,6 +757,8 @@ class ReliableProfitStore {
               holdingDividends: holdingDividends,
               finalClose: finalClose,
               localDaySample: localDay,
+              session: session,
+              awaitingClose: awaitingClose,
             ),
           ]),
         );

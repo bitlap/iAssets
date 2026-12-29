@@ -1,5 +1,5 @@
-• V rozložení majetku klepněte na „Jiné“ a zkontrolujte částky pod grafem. Dalším klepnutím je skryjete.
-• Zobrazte a skryjte čas poslední aktualizace. Zkontrolujte názvosloví v části s kryptoměnami.
+• Aktualizujte ze sestavení 154 bez smazání aplikace a ověřte modely agentů. Výzkum ze sestavení 133 a starších se nepřenese.
+• Obnovte přehled a přejděte na akcie. Ověřte, že se dnešní výsledek a graf aktualizují i při pomalém načítání kryptoměn.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

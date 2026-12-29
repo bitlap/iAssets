@@ -8,7 +8,6 @@ import '../test/support/material_finders.dart';
 
 import 'package:assets/services/crypto/crypto_store.dart';
 import 'package:assets/widgets/crypto/add_exchange_sheet.dart';
-import 'package:assets/widgets/settings_page.dart';
 import 'package:assets/widgets/records/records_div_tab.dart';
 import 'package:assets/widgets/common/change_preview.dart';
 import 'package:assets/widgets/stock/add_stock_sheet.dart';
@@ -521,45 +520,6 @@ void main() {
         EnginePhase.sendSemanticsUpdate,
         const Duration(seconds: 30),
       );
-      Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => SettingsPage(
-            currentCurrency: 'USD',
-            onCurrencyChanged: (_) {},
-            onSortChanged: (_) {},
-            onSortDirectionChanged: (_) {},
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      for (final entry in [(SettingsConfig.openSourceLabel, 'open-source')]) {
-        final scroll = find
-            .descendant(
-              of: find.byType(SettingsPage),
-              matching: find.byType(Scrollable),
-            )
-            .first;
-        await tester.scrollUntilVisible(
-          find.text(entry.$1),
-          250,
-          scrollable: scroll,
-        );
-        await tester.ensureVisible(find.text(entry.$1));
-        await tester.pumpAndSettle();
-        await tester.tap(find.text(entry.$1));
-        await tester.pumpAndSettle();
-        expect(find.byType(Dialog), findsOneWidget);
-        await capture('$theme-${entry.$2}');
-        await tester.tap(
-          find.descendant(
-            of: find.byType(Dialog),
-            matching: find.text(AppConfig.btnClose),
-          ),
-        );
-        await tester.pumpAndSettle();
-      }
-      Navigator.of(tester.element(find.byType(SettingsPage))).pop();
-      await tester.pumpAndSettle();
       tester
           .widget<FloatingBottomBar>(find.byType(FloatingBottomBar))
           .onSelected(0);

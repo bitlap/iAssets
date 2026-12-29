@@ -1,5 +1,5 @@
-• Ketuk “Lainnya” di alokasi aset dan periksa nominal di bawah grafik. Ketuk lagi untuk menyembunyikannya.
-• Tampilkan dan sembunyikan waktu pembaruan terakhir. Periksa istilah di halaman kripto.
+• Perbarui dari build 154 tanpa menghapus aplikasi dan periksa model setiap agen. Riset dari build 133 atau lebih lama tidak diimpor.
+• Segarkan ringkasan lalu kembali ke saham. Pastikan laba rugi hari ini dan grafik diperbarui meski pembaruan kripto lambat.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

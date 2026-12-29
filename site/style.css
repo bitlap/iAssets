@@ -43,12 +43,11 @@ small {display:block;font-size:.8rem;margin-top:12px}
 .art {position:relative;aspect-ratio:1/1.07;isolation:isolate}
 .art::before,.art::after {position:absolute;content:"";inset:5% 0;z-index:-1;border-radius:50%;background:radial-gradient(ellipse, var(--glow) 15%,transparent 71%)}
 .art::after {inset:13% 10%;background:none;border:1px solid var(--ring);box-shadow:0 0 0 40px var(--soft)}
-/* The UI occupies 78.3% of the poster width and starts below its caption. */
 .device {position:relative;aspect-ratio:1206/2622;overflow:hidden;border-radius:14% / 6.44%;background:white;
   box-shadow:0 0 0 4px #131c21,0 0 0 6px #80898b,0 25px 40px #0b3a4630}
-.device img {position:absolute;height:auto;width:calc(100% / .783);top:calc(-18.4% / .783);left:50%;transform:translateX(-50%)}
-.art .device {position:absolute;width:40%;left:10%;top:5%;transform:rotate(-8deg)}
-.art .device + .device {width:44%;left:45%;top:9%;transform:rotate(6deg)}
+.device img {display:block;width:100%;height:100%;object-fit:contain}
+.art .device {position:absolute;width:44%;left:4%;top:3%;transform:rotate(-4deg);z-index:1}
+.art .device + .device {width:42%;left:53%;top:10%;transform:rotate(4deg);z-index:0}
 .workflow {padding:54px 0;border-top:1px solid var(--line)}
 .section-heading {display:grid;grid-template-columns:1.15fr 1fr;align-items:end;gap:40px;margin-bottom:28px}
 .eyebrow {font-size:.78rem;font-weight:600;color:var(--accent);margin-bottom:10px;letter-spacing:.04em}
@@ -189,7 +188,6 @@ footer {border-top:1px solid var(--line);font-size:.9rem}
 .platform-switch button[aria-selected=true] {background:var(--ink);color:var(--paper)}
 button:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
 .device.android {aspect-ratio:1080/2424}
-.device.android img {width:100%;top:0;left:0;transform:none}
 .tablet-link {display:block;text-align:center;color:var(--quiet);font-size:.76rem;text-decoration:underline;text-underline-offset:4px;margin-top:16px}
 .tablet-link[hidden] {display:none}
 .closing-downloads {display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -223,8 +221,8 @@ button:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
 /* iPad uses its own portrait screen ratio and never inherits the phone frame. */
 .device.ipad {aspect-ratio:2048/2732;border-radius:5% / 3.75%}
 .art:has(.ipad) {aspect-ratio:.9}
-.art .device.ipad:first-child {display:none}
-.art .device.ipad + .device.ipad {width:78%;left:11%;top:3%;transform:rotate(2deg)}
+.art .device.ipad:first-child {width:56%;left:2%;top:3%;z-index:0}
+.art .device.ipad + .device.ipad {width:53%;left:45%;top:30%;transform:rotate(3deg)}
 .example .device.ipad {width:min(84%,350px)}
 .ipad-feature-link {border:0;background:none;cursor:pointer;font-family:inherit;padding:0;text-align:start}
 @media(max-width:760px) {
@@ -237,7 +235,10 @@ button:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
 .device-switch button {font:inherit;font-size:.78rem;cursor:pointer;color:var(--quiet);border:0;border-bottom:2px solid transparent;background:transparent;padding:8px 16px}
 .device-switch button[aria-selected=true] {color:var(--accent);border-color:var(--accent);font-weight:600}
 .device.android-tablet {aspect-ratio:2560/1600;border-radius:4% / 6.4%}
-.art:has(.android-tablet) {aspect-ratio:1/.7}
-.art .device.android-tablet:first-child {display:none}
-.art .device.android-tablet + .device.android-tablet {width:94%;left:3%;top:15%;transform:rotate(2deg)}
+.art:has(.android-tablet) {aspect-ratio:1/.95}
+.art .device.android-tablet:first-child {width:78%;left:3%;top:2%;z-index:0}
+.art .device.android-tablet + .device.android-tablet {width:76%;left:21%;top:47%;transform:rotate(3deg)}
 .example .device.android-tablet {width:min(90%,440px)}
+.explore-preview {padding:clamp(20px,4vw,40px);background:var(--soft);border-radius:24px}
+.explore-preview p {max-width:68ch;line-height:1.7;margin:12px 0}
+.explore-preview a {text-decoration:underline;text-underline-offset:3px}

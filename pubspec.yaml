@@ -11,7 +11,7 @@ publish_to: 'none' # 如需发布到 pub.dev，可删除本行
 # iOS 版本说明：
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # Windows 使用版本号作为产品和文件版本的前三段，构建号作为后缀。
-version: 3.4.0+131
+version: 3.4.0+155
 
 environment:
   sdk: ^3.14.3
@@ -45,6 +45,7 @@ dependencies:
   archive: ^4.0.7
   xml: ^7.0.1
   html: ^0.15.7
+  sqlite3: ^3.5.2
   google_sign_in_android: ^7.2.20
   google_sign_in_platform_interface: ^3.1.0
   in_app_purchase_android: ^0.5.5
@@ -71,3 +72,4 @@ flutter:
   uses-material-design: true
   assets:
     - assets/institutions/
+    - assets/explore/

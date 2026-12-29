@@ -1,3 +1,5 @@
+import 'services/market_calendar_service.dart';
+import 'ai/research/research_desk.dart';
 import 'widgets/common/app_system_bars.dart';
 import 'widgets/common/app_glass.dart';
 
@@ -6,6 +8,8 @@ import 'package:cupertino_ui/cupertino_ui.dart'
 
 import 'services/asset_history.dart';
 import 'services/stock_close_backfill.dart';
+import 'services/overview_diagnostics.dart';
+import 'services/overview_refresh.dart';
 import 'services/sample_write_result.dart';
 import 'services/icloud_storage.dart';
 import 'services/deposit_reminders.dart';
@@ -14,6 +18,7 @@ import 'services/app_review.dart';
 import 'services/demo/demo_portfolio.dart';
 import 'services/demo/demo_sources.dart';
 import 'widgets/usage_guide.dart';
+import 'widgets/explore/explore_page.dart';
 import 'widgets/common/demo_scope.dart';
 import 'utils/center_toast.dart';
 import 'widgets/common/operation_feedback_anchor.dart';
@@ -61,6 +66,7 @@ void main() async {
   if (Platform.isIOS) await AppGlass.bindTransparency();
   final fresh = await FirstUse.claim();
   await LogoCacher.ensureInit();
+  await MarketCalendarService.shared.restore();
   final info = await PackageInfo.fromPlatform();
   AppConfig.appVersion = info.version;
 
@@ -72,6 +78,7 @@ void main() async {
     await SettingsService.getRedUpGreenDown(deviceLocale: L10n.deviceLocale),
   );
   await PrivacyService.instance.initialize();
+  await ResearchDesk.shared.install();
 
   await Workmanager().initialize(callbackDispatcher);
   await Workmanager().registerPeriodicTask(
@@ -292,6 +299,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       var done = false;
       try {
         done = await _closeBackfill.check();
+        if (done && mounted) setState(() => _portfolioHistoryRevision++);
       } catch (error) {
         debugPrint('[CloseBackfill] ${error.runtimeType}');
       }
@@ -337,9 +345,19 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     if (_demo != null) {
       _selectedCurrency = widget.demoCurrency ?? AppConfig.defaultCurrency;
       unawaited(_refreshCrypto());
+      // Mount the stock page once so the overview receives the demo snapshot.
+      if (widget.demoCurrency != null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted && _tabTransition == 0) unawaited(_onTabChanged(0));
+        });
+      }
       return;
     }
     _loadDefaultCurrency();
+    unawaited(MarketCalendarService.shared.refresh());
+    if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+      unawaited(ResearchDesk.shared.catchUp());
+    }
     _lastProScope = _showCrypto;
     WidgetsBinding.instance.addObserver(this);
     ProService.instance.addListener(_onProChanged);
@@ -357,7 +375,12 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     unawaited(_refreshCrypto());
     _cryptoTimer = Timer.periodic(
       const Duration(seconds: AppConfig.refreshIntervalSec),
-      (_) => _refreshCryptoIfDue(),
+      (_) {
+        _refreshCryptoIfDue();
+        if (_foreground) {
+          unawaited(ResearchDesk.shared.catchUp(reschedule: false));
+        }
+      },
     );
   }
 
@@ -422,6 +445,11 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       first: first,
     );
     if (!mounted || choice == null) return;
+    if (choice.action == GuideAction.explore) {
+      final start = await showResearchPreview(context);
+      if (mounted && start) await _openExplore();
+      return;
+    }
     if (choice.action == GuideAction.demo) {
       await Navigator.push<void>(
         context,
@@ -483,7 +511,11 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     final future =
         () async {
           final complete = await _crypto.refresh(force: force || _demo != null);
-          if (_demo == null) await ExchangeRateService().fetchRates();
+          if (_demo == null &&
+              _crypto.connections.isNotEmpty &&
+              _selectedCurrency != 'USD') {
+            await ExchangeRateService().fetchRates();
+          }
           return complete;
         }().whenComplete(() {
           _cryptoRefresh = null;
@@ -502,6 +534,10 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     AppReview.instance.cancel();
     _foreground = state == AppLifecycleState.resumed;
     if (_foreground) {
+      if (_demo == null) {
+        unawaited(MarketCalendarService.shared.refresh());
+        unawaited(ResearchDesk.shared.catchUp());
+      }
       setState(() => _portfolioHistoryRevision++);
       _incomeChanged();
       unawaited(ProService.instance.refresh());
@@ -530,12 +566,30 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     });
   }
 
+  Future<void> _openExplore() async {
+    await _onTabChanged(1);
+    await WidgetsBinding.instance.endOfFrame;
+    if (mounted && _currentIndex == 1) _stockKey.currentState?.openExplore();
+  }
+
   Future<void> _consumeWidgetDestination() async {
     try {
       final destination = await _widgetNavigation.invokeMethod<String>(
         'consumePendingDestination',
       );
       if (destination == 'assets') _openAssetsFromWidget();
+      if (destination == 'explore') {
+        _widgetDestination = true;
+        WidgetsBinding.instance.addPostFrameCallback((_) async {
+          if (!mounted ||
+              _demo != null ||
+              ModalRoute.of(context)?.isCurrent != true) {
+            return;
+          }
+          await _openExplore();
+        });
+        WidgetsBinding.instance.scheduleFrame();
+      }
       if (destination != null && destination.startsWith('income:')) {
         _widgetDestination = true;
         final targets = destination.substring(7).split(',').toSet();
@@ -592,22 +646,51 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     );
   }
 
-  Future<bool> _refreshOverview() async {
-    if (_valuationStatus == ValuationStatus.accessFailed) {
-      await ProService.instance.refresh();
-      if (!mounted || _valuationStatus == ValuationStatus.accessFailed) {
-        return false;
-      }
-    }
+  Future<bool> _refreshOverview() => _refreshAndSampleOverview(
+    forceStocks: true,
+    forceCrypto: true,
+    reuseStocks: false,
+  );
+
+  Future<bool> _refreshAndSampleOverview({
+    required bool forceStocks,
+    required bool forceCrypto,
+    required bool reuseStocks,
+  }) async {
+    if (!mounted || !_foreground) return false;
     final stock = _stockKey.currentState;
-    if (stock == null || !await stock.refreshQuotes(publishOverview: false)) {
+    final failure = await refreshOverviewInputs(
+      refreshStocks: () async =>
+          stock != null &&
+          await stock.refreshForOverview(
+            force: forceStocks,
+            reuseFresh: reuseStocks,
+          ),
+      resolveAccess: () async {
+        if (_demo != null) return true;
+        final pro = ProService.instance;
+        if (pro.loading || !pro.portfolioAccessKnown) await pro.refresh();
+        return mounted && _foreground && pro.portfolioAccessKnown;
+      },
+      includeCrypto: () => _showCrypto,
+      refreshCrypto: () => _refreshCrypto(force: forceCrypto),
+    );
+    if (failure != null ||
+        !mounted ||
+        !_foreground ||
+        stock != _stockKey.currentState) {
+      if (_demo == null) {
+        unawaited(
+          OverviewDiagnostics.record(failure?.name ?? 'revisionChanged'),
+        );
+      }
       return false;
     }
-    if (_demo != null) return _refreshCrypto();
-    return (await _recordOverview(forceCrypto: true)).accepted;
+    if (_demo != null) return true;
+    return (await _recordOverview(cryptoReady: true)).accepted;
   }
 
-  Future<void>? _coupledOverview;
+  Future<void>? _automaticOverview;
 
   Future<void> _refreshCryptoAndOverview() =>
       _sampleOverviewFromCurrentInputs(refreshCrypto: true, forceCrypto: true);
@@ -619,84 +702,90 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     if (_demo != null) {
       return _refreshCrypto().then<void>((_) {});
     }
-    if (_coupledOverview case final running?) return running;
+    if (_automaticOverview case final running?) return running;
     if (!mounted || !_foreground) return Future.value();
     setState(() => _automaticSamplesInFlight++);
     final future =
         () async {
           try {
-            if (refreshCrypto && !await _refreshCrypto(force: forceCrypto)) {
-              debugPrint('[AssetHistory] crypto refresh: skippedIncomplete');
-              return;
-            }
-            final stock = _stockKey.currentState;
-            if (stock == null || !mounted || !_foreground) return;
-            if (stock.lastFreshValuationStartedAt == null &&
-                !await stock.refreshQuotes(
-                  publishOverview: false,
-                  forceQuotes: !refreshCrypto || forceCrypto,
-                )) {
-              return;
-            }
-            final result = await _recordOverview(cryptoReady: refreshCrypto);
-            debugPrint('[AssetHistory] portfolio refresh: ${result.name}');
+            await _refreshAndSampleOverview(
+              forceStocks: !refreshCrypto || forceCrypto,
+              forceCrypto: forceCrypto,
+              reuseStocks: true,
+            );
           } catch (error) {
+            unawaited(OverviewDiagnostics.record('failed'));
             debugPrint(
               '[AssetHistory] portfolio refresh: failed (${error.runtimeType})',
             );
           }
         }().whenComplete(() {
-          _coupledOverview = null;
+          _automaticOverview = null;
           _finishAutomaticSample();
         });
-    return _coupledOverview = future;
+    return _automaticOverview = future;
   }
 
-  Future<SampleWriteResult> _recordOverview({
-    bool cryptoReady = false,
-    bool forceCrypto = false,
-  }) async {
+  Future<SampleWriteResult> _recordOverview({bool cryptoReady = false}) async {
     try {
-      return await _writeOverview(
-        cryptoReady: cryptoReady,
-        forceCrypto: forceCrypto,
-      );
+      return await _writeOverview(cryptoReady: cryptoReady);
     } catch (error) {
+      unawaited(OverviewDiagnostics.record("failed"));
       return IcloudStorage.classifySampleFailure(error);
     }
   }
 
-  Future<SampleWriteResult> _writeOverview({
-    required bool cryptoReady,
-    required bool forceCrypto,
-  }) async {
+  Future<SampleWriteResult> _writeOverview({required bool cryptoReady}) async {
+    SampleWriteResult skip(String reason) {
+      unawaited(OverviewDiagnostics.record(reason));
+      return SampleWriteResult.skippedIncomplete;
+    }
+
     final stock = _stockKey.currentState;
     if (stock == null || !mounted || !_foreground) {
-      return SampleWriteResult.skippedIncomplete;
+      return skip('notActive');
     }
     final positions = stock.stocks;
     final startedAt = DateTime.now();
     final quoteStartedAt = stock.lastFreshValuationStartedAt;
     final stockSource = stock.lastFreshStockSource;
     if (quoteStartedAt == null || stockSource == null) {
-      return SampleWriteResult.skippedIncomplete;
+      return skip('quotesUnavailable');
     }
     final dataRevision = IcloudStorage.dataRevision.value;
+    final requestedScope = _showCrypto;
     final pro = ProService.instance;
     // 复用启动中的权益查询，避免先按免费版采样，或错过本轮有效行情。
     if (pro.loading) await pro.refresh();
     if (!mounted || !_foreground || !pro.portfolioAccessKnown) {
-      return SampleWriteResult.skippedIncomplete;
+      return skip('accessFailed');
     }
     final includeCrypto = _showCrypto;
-    if (!cryptoReady && !await _refreshCrypto(force: forceCrypto)) {
-      return SampleWriteResult.skippedIncomplete;
+    if (cryptoReady && requestedScope != includeCrypto) {
+      return skip('revisionChanged');
+    }
+    if (!cryptoReady && !await _refreshCrypto()) {
+      return skip('cryptoUnavailable');
     }
     final cryptoCoverage = includeCrypto ? _crypto.valuationCoverage : null;
     final cryptoUsd = includeCrypto ? _crypto.totalUsd.toDouble() : 0.0;
 
     final assetRevision = IcloudStorage.assetRevision.value;
     final (assets, categories, _) = await AssetDataManager.loadCategoryState();
+    final fx = ExchangeRateService();
+    if (!fx.canSample &&
+        (assets.any(
+              (asset) => ExchangeRateService.requiresExchangeRate(
+                asset.currency,
+                'USD',
+              ),
+            ) ||
+            ExchangeRateService.requiresExchangeRate(
+              _selectedCurrency,
+              'USD',
+            ))) {
+      await fx.fetchRates();
+    }
     final now = DateTime.now();
     final observation = PortfolioDay.current(
       assets,
@@ -710,9 +799,8 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     );
     final assetSource = IcloudStorage.assetSnapshotFor(assets);
     if (observation == null || assetSource == null) {
-      return SampleWriteResult.skippedIncomplete;
+      return skip('ledgerUnavailable');
     }
-    final fx = ExchangeRateService();
     final needsRates = observation.amounts.keys.any(
       (key) => ExchangeRateService.requiresExchangeRate(key.currency, 'USD'),
     );
@@ -720,6 +808,8 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         mounted &&
         _foreground &&
         identical(stock.stocks, positions) &&
+        stock.lastFreshValuationStartedAt == quoteStartedAt &&
+        identical(stock.lastFreshStockSource, stockSource) &&
         _showCrypto == includeCrypto &&
         _valuationStatus == ValuationStatus.ready &&
         (!includeCrypto ||
@@ -735,7 +825,15 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         isCurrentPortfolioSample(quoteStartedAt, DateTime.now()) &&
         IcloudStorage.assetRevision.value == assetRevision &&
         IcloudStorage.dataRevision.value == dataRevision;
-    if (!isCurrent()) return SampleWriteResult.skippedIncomplete;
+    if (!isCurrent()) {
+      return skip(
+        needsRates && !fx.canSample
+            ? 'ratesUnavailable'
+            : _valuationStatus != ValuationStatus.ready
+            ? _valuationStatus.name
+            : 'revisionChanged',
+      );
+    }
     final result = await IcloudStorage.recordPortfolioSample(
       observation,
       startedAt,
@@ -744,6 +842,13 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       stockSource: stockSource,
       isCurrent: isCurrent,
     );
+    if (!result.accepted) {
+      unawaited(
+        OverviewDiagnostics.record(
+          result == SampleWriteResult.failed ? 'failed' : 'cloudOrRevision',
+        ),
+      );
+    }
     if (mounted && result.accepted) setState(() => _portfolioHistoryRevision++);
     return result;
   }
@@ -810,7 +915,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         _syncStockTotalValue();
       });
       _scheduleWidgetSnapshot();
-      if (notify) CenterToast.saved(context);
+      if (notify && _demo == null) CenterToast.saved(context);
     } catch (error) {
       if (!notify) rethrow;
       if (mounted) CenterToast.failure(context, error);
@@ -977,6 +1082,8 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                           children: [
                             AnalysisPage(
                               key: _analysisKey,
+                              stockValuationIssue: () =>
+                                  _stockKey.currentState?.valuationIssue,
                               dashboard: (
                                 load:
                                     _demo?.loadCategoryState ??
@@ -1050,6 +1157,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                                   ?.showDividendEntry(stock, initial),
                             ),
                             StockPortfolioPage(
+                              active: _currentIndex == 1,
                               key: _stockKey,
                               corporateActionService: _demo == null
                                   ? null

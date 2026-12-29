@@ -1,0 +1,633 @@
+part of 'explore_page.dart';
+
+typedef _ReportNotebook = ({
+  ResearchAgent Function() read,
+  Future<void> Function() stopSharing,
+  Future<void> Function(ResearchReport, ResearchNote?) edit,
+  ValueChanged<ResearchReport> removed,
+});
+
+mixin _ReportReader<T extends StatefulWidget> on State<T> {
+  ResearchAgent get agent;
+  _ReportNotebook? get notebook => null;
+  ResearchDesk get desk;
+  Journal get journal => desk.journal(agent.id);
+  void _history([_ReportType type = _ReportType.all]) {
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => _History(
+          desk,
+          journal,
+          scopeName,
+          _openHistorical,
+          notebook!,
+          initialFilter: type,
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openHistorical(ResearchReport report) =>
+      _report(report, fromHistory: true);
+
+  Widget _historyAction(_ReportType type) => IconButton(
+    key: ValueKey('history-${type.name}'),
+    icon: const Icon(Icons.history_rounded, size: 20),
+    color: AppColors.accent,
+    tooltip: '${L10n.t("reportHistory")} · ${L10n.t(type.label)}',
+    onPressed: () => _history(type),
+  );
+
+  ResearchPlan? indexedPlan;
+  Map<String, String> sourceNames = {};
+  String scopeName(ResearchReport report) {
+    if (report.review != null) return L10n.t('researchReview');
+    if (report.sourceId == null) {
+      return [
+        L10n.t('combinedReport'),
+        if (report.feedbackCount > 0)
+          _countLabel('reportFeedback', report.feedbackCount),
+      ].join(' · ');
+    }
+    if (indexedPlan != agent.plan) {
+      indexedPlan = agent.plan;
+      sourceNames = {
+        for (final f in agent.plan.sources)
+          FeedSource(f.address, f.branch).id: f.purpose.isEmpty
+              ? Uri.parse(f.address).host
+              : f.purpose,
+      };
+    }
+    return sourceNames[report.sourceId] ??
+        report.events.firstOrNull?.source.host ??
+        L10n.t('exploreFeed');
+  }
+
+  bool get preview => desk is DemoResearchDesk;
+
+  Future<void> _open(PublicEvidence e) async {
+    if (preview) {
+      await InfoDialog.show(
+        context,
+        title: Text(L10n.t('demoResearch'), style: TextStyles.dialogTitle),
+        content: Text(e.fact, style: TextStyles.bodyRegular),
+        closeText: MaterialLocalizations.of(context).closeButtonLabel,
+      );
+      return;
+    }
+    try {
+      if (await launchUrl(e.source, mode: LaunchMode.externalApplication)) {
+        return;
+      }
+    } catch (_) {}
+    if (mounted) CenterToast.error(context, L10n.t('proLinkError'));
+  }
+
+  Widget _row(
+    PublicEvidence e, {
+    int? number,
+    int? reportCount,
+    ({String host, ResearchBranch branch})? group,
+    String? translation,
+    VoidCallback? onTap,
+  }) {
+    final metadata = [
+      if (!preview &&
+          e.source.host != group?.host &&
+          CompanySources.publisher(e.source) != null)
+        L10n.t(CompanySources.publisher(e.source)!),
+
+      if (e.branch != group?.branch) L10n.t(e.branch.label),
+      ?_relatedReports(reportCount),
+      if (journal.changes.contains(e.id)) L10n.t('exploreRevised'),
+    ];
+    // Publisher credits remain visible even when the feed host matches.
+    final credit = preview
+        ? L10n.t('demoResearch')
+        : switch (e.source.host) {
+            'www.rba.gov.au' => 'Source: RBA ${e.publishedAt.toUtc().year}',
+            'www.eia.gov' => 'U.S. Energy Information Administration',
+            'www.bis.org' => 'Bank for International Settlements (BIS)',
+            _ => e.source.host == group?.host ? null : e.source.host,
+          };
+    return appOptionTile(
+      title: Text(
+        '${number == null ? '' : '[$number] '}${translation ?? e.fact}',
+        style: _ExploreText.title,
+      ),
+      subtitle: _tileDetail(
+        Column(
+          spacing: AppLayout.listItemGap,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (translation != null) Text(e.fact, style: _ExploreText.detail),
+            if (metadata.isNotEmpty)
+              Text(metadata.join(' · '), style: _ExploreText.detail),
+            if (credit != null)
+              Text(
+                credit,
+                style: _ExploreText.detail.copyWith(color: AppColors.accent),
+              ),
+            _publishedAt(e),
+          ],
+        ),
+      ),
+      trailing: onTap != null
+          ? _disclosure
+          : Icon(
+              preview ? Icons.article_outlined : Icons.open_in_new,
+              size: 18,
+              color: AppColors.accent,
+            ),
+      onTap: onTap ?? () => _open(e),
+    );
+  }
+
+  Widget _reportPrompts(ResearchReport report) {
+    final title = _sectionHeading(Icons.tune_rounded, L10n.t('reportPrompts'));
+    final saved = report.prompts;
+    if (saved == null) {
+      return DetailPanel(children: [title, _explanation('promptsNotRecorded')]);
+    }
+    return DetailPanel.list(
+      child: ExpansionTile(
+        key: const ValueKey('report-prompts'),
+        tilePadding: EdgeInsets.zero,
+        shape: const Border(),
+        collapsedShape: const Border(),
+        expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+        childrenPadding: const EdgeInsets.only(bottom: AppFormSpacing.action),
+        title: title,
+        children: [
+          for (final (kind, text) in [
+            (PromptKind.role, saved.role),
+            (report.promptKind, saved.task),
+          ]) ...[
+            _gap,
+            Text(L10n.t(kind.label), style: _ExploreText.title),
+            _tileDetail(SelectableText(text, style: _ExploreText.body)),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _audit(ResearchReport r, bool stale, ResearchReport? prior) {
+    final audit = ReportAudit(r, stale: stale);
+    final delta = prior == null ? null : r.changesFrom(prior);
+    final domains = audit.hosts.toList()..sort();
+    return ExpansionTile(
+      key: ValueKey('audit-${r.key}'),
+      tilePadding: EdgeInsets.zero,
+      childrenPadding: const EdgeInsets.only(bottom: 12),
+      shape: const Border(),
+      collapsedShape: const Border(),
+      title: _sectionHeading(Icons.fact_check_outlined, L10n.t(audit.label)),
+      subtitle: _tileDetail(
+        Text(
+          '${_countLabel("citedStories", r.citations.length)} · ${_countLabel("publisherDomains", domains.length)}',
+          style: _ExploreText.detail,
+        ),
+      ),
+      expandedCrossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(L10n.t('evidenceHint'), style: _ExploreText.detail),
+        if (!audit.comparable) ...[
+          const SizedBox(height: AppLayout.listItemGap),
+          Text(
+            L10n.t('noComparison'),
+            style: _ExploreText.detail.copyWith(color: AppColors.warningText),
+          ),
+        ],
+        if (domains.isNotEmpty) ...[
+          const SizedBox(height: AppLayout.listItemGap),
+          Text(domains.join(' · '), style: _ExploreText.detail),
+        ],
+        if (delta != null && prior != null) ...[
+          const AppDivider(),
+          Text(L10n.t('citationChanges'), style: _ExploreText.title),
+          const SizedBox(height: AppLayout.listItemGap),
+          Text(
+            '+${_count(delta.added)}   −${_count(delta.removed)}   ${_countLabel("memoryCorrections", delta.revised)}',
+            style: _ExploreText.body,
+          ),
+          const SizedBox(height: AppLayout.sectionGap),
+          Text(
+            '${L10n.t("memoryLast")} · ${AppDateTime.timestamp(prior.time)}',
+            style: _ExploreText.detail,
+          ),
+          const SizedBox(height: AppLayout.listItemGap),
+          Text(
+            prior.claims.first.text,
+            style: _ExploreText.body,
+            maxLines: 4,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ],
+      ],
+    );
+  }
+
+  Future<void> _report(
+    ResearchReport r, {
+    VoidCallback? onOpened,
+    bool reused = false,
+    bool fromNote = false,
+    bool fromHistory = false,
+  }) async {
+    final owner = agent.id;
+    final cited = r.citations;
+    final prior = r.previousIn(journal.reports);
+    final sourceCounts = r.review?.sources.entries.toList(growable: false);
+    final related = <int, ResearchReport>{};
+    if (r.sourceReportKeys.isNotEmpty) {
+      final keys = r.sourceReportKeys.toSet();
+      for (final item in journal.reports) {
+        if (item.sourceId != null && keys.remove(item.key)) {
+          related[item.key] = item;
+        }
+        if (keys.isEmpty) break;
+      }
+    }
+    final inputs = [for (final key in r.sourceReportKeys) ?related[key]];
+    final stale = !desk.transient
+        ? !await desk.archive.current(owner, cited, ignoreMissing: true)
+        : cited.any((e) {
+            final latest = journal.events[e.id];
+            return latest != null &&
+                (latest.version != e.version || latest.fact != e.fact);
+          });
+    if (!mounted || agent.id != owner) return;
+    if (onOpened != null &&
+        (ModalRoute.of(context)?.isCurrent != true ||
+            !TickerMode.valuesOf(context).enabled)) {
+      return;
+    }
+    final target = L10n.currentLocale.toLanguageTag();
+    final translations = !preview && Platform.isIOS
+        ? reportTranslations(r, target)
+        : null;
+    final closed = Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (ctx) => _frame(
+          ctx,
+          L10n.t('exploreReport'),
+          FutureBuilder<Map<String, String>>(
+            future: translations,
+            builder: (_, snapshot) {
+              final translated = snapshot.data ?? const <String, String>{};
+              final insights = r.claims;
+              return ListView(
+                padding: _pagePadding,
+                children: [
+                  DetailPanel(
+                    children: [
+                      _sectionHeading(Icons.article_outlined, scopeName(r)),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: AppLayout.listItemGap,
+                        children: [
+                          Text(
+                            [
+                              _modelName(r, reused: reused),
+                              if (r.claims.isNotEmpty && target != r.locale)
+                                r.locale,
+                            ].join(' · '),
+                            style: _ExploreText.detail,
+                          ),
+                          Text(
+                            [
+                              AppDateTime.timestamp(r.time),
+                              if (r.generationTime case final duration?)
+                                '${L10n.t("reportElapsed")} ${reportDuration(duration)}',
+                            ].join(' · '),
+                            style: _ExploreText.detail,
+                          ),
+                          if (r.review != null)
+                            Text(_summary(r), style: _ExploreText.detail),
+                          if (r.inputCounts case final counts?)
+                            Wrap(
+                              key: const ValueKey('report-input-counts'),
+                              spacing: AppLayout.sectionGap,
+                              runSpacing: AppLayout.listItemGap,
+                              children: [
+                                for (final (label, n) in [
+                                  ('inputOriginal', counts.originals),
+                                  ('inputSummary', counts.summaries),
+                                  ('inputHeadline', counts.titles),
+                                ])
+                                  Text(
+                                    '${L10n.t(label)} · ${_count(n)}',
+                                    style: _ExploreText.detail,
+                                  ),
+                              ],
+                            )
+                          else if (r.originalCount case final n?)
+                            Text(
+                              '${L10n.t("originalsRead")} · ${_count(n)} / ${_count(r.events.length)}',
+                              style: _ExploreText.detail,
+                            ),
+                        ],
+                      ),
+                      if (insights.isNotEmpty) const AppDivider(height: 1),
+                      if (stale)
+                        Text(
+                          L10n.t('exploreRevised'),
+                          style: _ExploreText.title.copyWith(
+                            color: AppColors.warningText,
+                          ),
+                        ),
+
+                      if (insights.isNotEmpty) _explanation('exploreNotice'),
+                      for (final (i, c) in insights.indexed) ...[
+                        if (i > 0) const AppDivider(height: 1),
+                        SelectionArea(
+                          child: Text(
+                            translated[c.text] ?? c.text,
+                            style:
+                                (i == 0
+                                        ? _ExploreText.title
+                                        : _ExploreText.body)
+                                    .copyWith(height: 1.48),
+                          ),
+                        ),
+                        Wrap(
+                          spacing: AppLayout.sectionGap,
+                          children: [
+                            for (final (index, event) in cited.indexed)
+                              if (c.evidenceIds.contains(event.id))
+                                ActionChip(
+                                  backgroundColor: AppColors.surfaceMuted,
+                                  surfaceTintColor: Colors.transparent,
+                                  side: BorderSide.none,
+                                  labelStyle: TextStyles.filterLabel.copyWith(
+                                    color: AppColors.textPrimary,
+                                  ),
+                                  label: Text(
+                                    '[${index + 1}]',
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                  tooltip: translated[event.fact] ?? event.fact,
+                                  visualDensity: VisualDensity.compact,
+                                  onPressed: () => _open(event),
+                                ),
+                          ],
+                        ),
+                      ],
+                    ],
+                  ),
+                  _gap,
+                  if (!preview && r.claims.isNotEmpty) ...[
+                    _interactivePanel(_audit(r, stale, prior)),
+                    _gap,
+                  ],
+                  if (cited.isNotEmpty) ...[
+                    _ReportItems(
+                      sectionKey: 'report-evidence',
+                      title: L10n.t('analysisSource'),
+                      icon: Icons.library_books_outlined,
+                      subtitle: r.review == null ? _summary(r) : null,
+                      count: cited.length,
+                      item: (i) => _row(
+                        cited[i],
+                        number: i + 1,
+                        translation: translated[cited[i].fact],
+                      ),
+                    ),
+                    _gap,
+                  ],
+                  if (inputs.isNotEmpty) ...[
+                    _ReportItems(
+                      sectionKey: 'report-inputs',
+                      title: L10n.t('relatedReports'),
+                      icon: Icons.description_outlined,
+                      count: inputs.length,
+                      item: (i) {
+                        final input = inputs[i];
+                        return appOptionTile(
+                          key: ValueKey('report-input-${input.key}'),
+                          title: Text(
+                            scopeName(input),
+                            style: _ExploreText.title,
+                          ),
+                          subtitle: _tileDetail(
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              spacing: AppLayout.listItemGap,
+                              children: [
+                                if (input.claims.isNotEmpty)
+                                  Text(
+                                    input.claims.first.text,
+                                    style: _ExploreText.body,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                Text(
+                                  AppDateTime.timestamp(input.time),
+                                  style: _ExploreText.detail,
+                                ),
+                              ],
+                            ),
+                          ),
+                          trailing: _disclosure,
+                          onTap: () => _report(input),
+                        );
+                      },
+                    ),
+                    _gap,
+                  ],
+                  if (sourceCounts != null && sourceCounts.isNotEmpty) ...[
+                    _ReportItems(
+                      sectionKey: 'report-review-sources',
+                      title: L10n.t('exploreFeed'),
+                      icon: Icons.rss_feed_rounded,
+                      count: sourceCounts.length,
+                      item: (i) {
+                        final e = sourceCounts[i];
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(
+                            vertical: AppLayout.sectionGap,
+                          ),
+                          child: Text(
+                            '${e.key} · ${_count(e.value)}',
+                            style: _ExploreText.body,
+                          ),
+                        );
+                      },
+                    ),
+                    _gap,
+                  ],
+                  _reportPrompts(r),
+                  _gap,
+                  if (!fromNote && notebook != null)
+                    StatefulBuilder(
+                      builder: (context, rebuild) {
+                        final book = notebook!;
+                        final current = book.read();
+                        final notes = r.linkedNotes(current);
+                        Future<void> edit(ResearchNote? note) async {
+                          await book.edit(r, note);
+                          if (context.mounted) rebuild(() {});
+                        }
+
+                        return Column(
+                          children: [
+                            _sectionHeading(
+                              Icons.edit_note_rounded,
+                              L10n.t('exploreNotes'),
+                              trailing: _sectionAction(
+                                Icons.add_circle_outline,
+                                L10n.t('btnAdd'),
+                                () => edit(null),
+                                key: const ValueKey('add-note'),
+                              ),
+                            ),
+                            _gap,
+                            if (notes.isEmpty)
+                              EmptyStateWidget(
+                                icon: Icons.edit_note_rounded,
+                                title: L10n.t('exploreEmpty'),
+                              )
+                            else
+                              _options([
+                                for (final n in notes)
+                                  _noteTile(
+                                    n,
+                                    () async {
+                                      final change = await _openNote(
+                                        ctx,
+                                        current,
+                                        desk,
+                                        n,
+                                        editable: true,
+                                      );
+                                      if (change && context.mounted) {
+                                        await edit(n);
+                                      }
+                                    },
+                                    origin: n.origin == r.key,
+                                    version: r.noteVersions[n.id],
+                                  ),
+                              ]),
+                            _gap,
+                          ],
+                        );
+                      },
+                    ),
+                  _FeedbackPanel(desk, agent, r),
+                  if (!preview) _gap,
+                  if (!preview && !fromNote)
+                    AppActionButton(
+                      text: L10n.t('btnDelete'),
+                      background: AppColors.destructiveButton,
+                      onTap: () async {
+                        final attached = notebook!
+                            .read()
+                            .notes
+                            .where((n) => n.origin == r.key)
+                            .length;
+                        if (!await ConfirmDeleteDialog.show(
+                          ctx,
+                          title: L10n.t('btnDelete'),
+                          content: L10n.t('deleteConfirm').replaceAll(
+                            '{name}',
+                            [
+                              L10n.t('exploreReport'),
+                              if (attached > 0)
+                                _countLabel('exploreNotes', attached),
+                            ].join(' + '),
+                          ),
+                        )) {
+                          return;
+                        }
+                        if (!ctx.mounted) return;
+                        try {
+                          await desk.report(agent.id, r, remove: true);
+                          notebook!.removed(r);
+                          if (ctx.mounted) Navigator.pop(ctx);
+                        } catch (_) {
+                          if (ctx.mounted) {
+                            CenterToast.error(
+                              ctx,
+                              L10n.t('operationStorageError'),
+                            );
+                          }
+                        }
+                      },
+                    ),
+                ],
+              );
+            },
+          ),
+          actions: !fromHistory && !r.isCombined && notebook != null
+              ? [_historyAction(_ReportType.of(r))]
+              : null,
+        ),
+      ),
+    );
+    onOpened?.call();
+    await closed;
+  }
+}
+
+/// Only construct the first page when the reader expands a section.
+class _ReportItems extends StatefulWidget {
+  const _ReportItems({
+    required this.sectionKey,
+    required this.icon,
+    required this.title,
+    required this.count,
+    required this.item,
+    this.subtitle,
+  });
+  final String sectionKey, title;
+  final String? subtitle;
+  final IconData icon;
+  final int count;
+  final Widget Function(int) item;
+
+  @override
+  State<_ReportItems> createState() => _ReportItemsState();
+}
+
+class _ReportItemsState extends State<_ReportItems> {
+  static const page = 12;
+  int limit = page;
+  @override
+  Widget build(BuildContext context) => DetailPanel.list(
+    child: Material(
+      type: MaterialType.transparency,
+      child: ExpansionTile(
+        key: ValueKey(widget.sectionKey),
+        tilePadding: const EdgeInsets.symmetric(
+          vertical: AppLayout.listItemGap,
+        ),
+        shape: const Border(),
+        collapsedShape: const Border(),
+        title: _sectionHeading(
+          widget.icon,
+          '${widget.title} · ${_count(widget.count)}',
+        ),
+        subtitle: widget.subtitle == null
+            ? null
+            : _tileDetail(Text(widget.subtitle!, style: _ExploreText.detail)),
+        children: [
+          Builder(
+            builder: (_) => AppOptionList(
+              children: [
+                for (var i = 0; i < limit && i < widget.count; i++)
+                  widget.item(i),
+              ],
+            ),
+          ),
+          if (widget.count > limit)
+            TextButton(
+              onPressed: () => setState(() => limit += page),
+              child: Text(L10n.t('profitExpand')),
+            ),
+        ],
+      ),
+    ),
+  );
+}

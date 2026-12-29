@@ -1,5 +1,5 @@
-• Napauta varojen jakaumassa kohtaa ”muu” ja tarkista summat kaavion alta. Piilota ne napauttamalla uudelleen.
-• Näytä ja piilota viimeisin päivitysaika. Tarkista kryptovaluuttaosion sanasto.
+• Päivitä koontiversiosta 154 poistamatta sovellusta ja tarkista agenttien mallit. Version 133 tai aiempien versioiden tutkimukset eivät siirry.
+• Päivitä yhteenveto ja siirry osakkeisiin. Tarkista, että päivän tulos ja kaavio päivittyvät, vaikka kryptovaluuttojen lataus kestää.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

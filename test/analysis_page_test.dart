@@ -1,3 +1,4 @@
+import 'package:assets/widgets/common/data_load_status.dart';
 import 'package:assets/l10n/hong_kong_dates.dart';
 import 'package:assets/utils/market_util.dart';
 import 'package:assets/widgets/asset/institution_picker.dart';
@@ -1623,8 +1624,10 @@ void main() {
         .controller!;
     for (var index = 0; index < 4; index++) {
       pager.jumpToPage(index);
-      await tester.pumpAndSettle();
-      expect(find.text(L10n.t('dataReading')), findsOneWidget);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byType(DataLoadStatus), findsOneWidget);
+      expect(find.text(L10n.t('dataReading')), findsNothing);
       expect(find.byType(EmptyStateWidget), findsNothing);
     }
 

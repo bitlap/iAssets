@@ -95,7 +95,13 @@ class ProService extends ChangeNotifier {
       (!_store.requiresAppleLegacyCheck ||
           DateTime.tryParse(legacyCutoffDate)?.isUtc == true);
   bool get isInternal => _store is InternalStoreBackend;
+  bool get isSimulatorPro =>
+      kDebugMode &&
+      _store is AppleStoreBackend &&
+      _kind == 'simulator' &&
+      appTransactionEnvironment == 'simulator';
   bool get isPro =>
+      isSimulatorPro ||
       (isInternal && _kind == 'internal') ||
       _kind == 'legacy' ||
       _kind == 'lifetime' ||
@@ -108,6 +114,7 @@ class ProService extends ChangeNotifier {
   ProAccess get access => ProAccess(isPro: isPro);
   bool get canPurchase =>
       !isInternal &&
+      !isSimulatorPro &&
       configured &&
       legacyVerified &&
       error == null &&
@@ -124,6 +131,18 @@ class ProService extends ChangeNotifier {
       await refresh();
     });
     await refresh();
+  }
+
+  /// Startup and resume refreshes can still be running when a feature opens.
+  /// A provisional free state must not trigger a purchase prompt.
+  Future<void> resolveAccess() async {
+    if (isPro) return;
+    final pending = _refreshing;
+    if (pending != null) {
+      await pending;
+    } else if (!portfolioAccessKnown) {
+      await refresh();
+    }
   }
 
   Future<void> refresh() {
@@ -211,7 +230,7 @@ class ProService extends ChangeNotifier {
   }
 
   Future<void> restore() async {
-    if (busy) return;
+    if (busy || isSimulatorPro) return;
     busy = true;
     error = null;
     notifyListeners();

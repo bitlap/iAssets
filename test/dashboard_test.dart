@@ -1,3 +1,5 @@
+import 'package:assets/widgets/common/data_load_status.dart';
+
 import 'dart:async';
 import 'dart:io';
 
@@ -69,6 +71,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('stock-explore')), findsNothing);
+    expect(find.text(L10n.t('assetTotalAssets')), findsNothing);
     final schedule = find
         .ancestor(
           of: find.text(L10n.t('analysisUpcoming')),
@@ -144,7 +148,8 @@ void main() {
       await tester.ensureVisible(button);
       await tester.pumpAndSettle();
       await tester.tap(button);
-      await tester.pumpAndSettle();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 350));
       for (
         int i = 0;
         i < 40 && find.text(L10n.t('forecastCompare')).evaluate().isEmpty;
@@ -156,7 +161,7 @@ void main() {
         await tester.pump();
       }
       await tester.pumpAndSettle();
-      final compare = find.text(L10n.t('forecastCompare'));
+      final compare = find.byKey(const ValueKey('forecast-mode-1'));
       expect(compare, findsOneWidget);
       await tester.drag(compare, const Offset(-200, 0));
       await tester.pumpAndSettle();
@@ -182,7 +187,15 @@ void main() {
       await tester.tap(compare);
       await tester.pumpAndSettle();
       expect(find.text('3 / 5'), findsOneWidget);
-      await tester.tap(find.text(L10n.t('forecastBacktest')));
+      final backtest = find.byKey(const ValueKey('forecast-mode-2'));
+      if (backtest.hitTestable().evaluate().isEmpty) {
+        final rtl =
+            Directionality.of(tester.element(compare)) == TextDirection.rtl;
+        await tester.drag(compare, Offset(rtl ? 180 : -180, 0));
+        await tester.pumpAndSettle();
+        expect(find.text('3 / 5'), findsOneWidget);
+      }
+      await tester.tap(backtest);
       await tester.pumpAndSettle();
       expect(find.text('MAPE'), findsOneWidget);
       PrivacyService.instance.hideAmounts.value = true;
@@ -397,9 +410,7 @@ void main() {
       );
       final chart = find.byKey(const ValueKey('asset-history-chart'));
       final trendLoading = find.byKey(const ValueKey('overview-trend-loading'));
-      final allocationLoading = find.byKey(
-        const ValueKey('overview-allocation-loading'),
-      );
+      final spinner = find.byType(DataLoadStatus);
       final trend = find.byKey(const ValueKey('overview-trend'));
       final allocation = find.byKey(const ValueKey('overview-allocation'));
       Finder inCard(Finder card, String label) =>
@@ -417,20 +428,12 @@ void main() {
           cryptoUsd: 0,
         ),
       );
-      expect(
-        find.byKey(const ValueKey('overview-total-loading')),
-        findsOneWidget,
-      );
-      expect(
-        find.byKey(const ValueKey('overview-daily-loading')),
-        findsOneWidget,
-      );
-      expect(allocationLoading, findsOneWidget);
+      expect(spinner, findsOneWidget);
       balances.complete(const (<AssetBase>[], <AssetCategory>[], <String>[]));
       await tester.pump();
       expect(trendLoading, findsOneWidget);
       expect(historyReads, 1);
-      expect(allocationLoading, findsOneWidget);
+      expect(spinner, findsOneWidget);
       expect(inCard(trend, unavailable), findsNothing);
       expect(inCard(allocation, unavailable), findsNothing);
 
@@ -444,13 +447,9 @@ void main() {
         now: DateTime(now.year, now.month, now.day - offset, 12),
       )!;
       history.complete([sample(1, 90), sample(0, 120)]);
-      await tester.pumpAndSettle();
+      await tester.pump();
       expect(inCard(trend, r'$120.00'), findsNothing);
-      expect(allocationLoading, findsOneWidget);
-      expect(
-        find.byKey(const ValueKey('overview-daily-loading')),
-        findsOneWidget,
-      );
+      expect(spinner, findsOneWidget);
 
       // 权益刚确认时，首个交易所返回的金额不是组合总额。
       await tester.pumpWidget(shell(loading: true, cryptoUsd: 5));
@@ -462,7 +461,7 @@ void main() {
       expect(inCard(allocation, unavailable), findsNothing);
       await tester.pumpWidget(shell(loading: false));
       await tester.pumpAndSettle();
-      expect(allocationLoading, findsNothing);
+      expect(spinner, findsNothing);
 
       expect(chart, findsOneWidget);
       expect(
@@ -481,7 +480,7 @@ void main() {
       await tester.pumpWidget(shell(loading: true));
       expect(chart, findsOneWidget);
       expect(inCard(allocation, '80.00%'), findsWidgets);
-      expect(allocationLoading, findsNothing);
+      expect(spinner, findsNothing);
       expect(inCard(allocation, unavailable), findsNothing);
 
       for (final issue in [
@@ -534,6 +533,13 @@ void main() {
       await tester.pumpAndSettle();
       expect(chart, findsNothing);
       expect(noTrend, findsOneWidget);
+
+      await tester.ensureVisible(inCard(metrics, L10n.t('dashboardDaily')));
+      await tester.tap(inCard(metrics, L10n.t('dashboardDaily')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining(L10n.t('valuationMissing')), findsOneWidget);
+      Navigator.pop(tester.element(find.byType(DetailListSheet)));
+      await tester.pumpAndSettle();
 
       history = Completer<List<PortfolioDay>>();
       await tester.pumpWidget(shell(loading: false, revision: 3));
@@ -607,7 +613,7 @@ void main() {
       }
 
       final closes = [close(0, 90), close(1, 70)];
-      final firstRead = Completer<List<ProfitSnapshot>>();
+      var firstRead = Completer<List<ProfitSnapshot>>();
       Widget shell(String currency, {bool active = true}) => MaterialApp(
         home: Scaffold(
           body: AnalysisPage(
@@ -747,7 +753,8 @@ void main() {
       await tester.pump();
       expect(find.textContaining('150.00'), findsOneWidget);
       expect(find.text('80.00%'), findsWidgets);
-      expect(find.text('读取中…'), findsWidgets);
+      expect(find.text('读取中…'), findsNothing);
+      expect(find.byType(DataLoadStatus), findsNothing);
       expect(find.text('刷新中…'), findsNothing);
       pending.complete(balances);
       await tester.pumpAndSettle();
@@ -756,34 +763,35 @@ void main() {
       await tester.pumpWidget(shell('USD'));
       await tester.pumpAndSettle();
       final revision = CenterToast.revision;
+      firstRead = Completer<List<ProfitSnapshot>>();
       final refreshing = tester
           .widget<PortfolioPanes>(find.byType(PortfolioPanes).first)
           .onRefresh();
-      await tester.pumpAndSettle();
+      await tester.pump();
       expect(CenterToast.revision, revision);
-      final totalStatus = find.byKey(
-        const ValueKey('overview-total-refreshing'),
-      );
+      final spinner = find.byType(DataLoadStatus);
+      expect(spinner, findsOneWidget);
       expect(
-        find.descendant(of: totalStatus, matching: find.text('刷新中…')),
-        findsOneWidget,
+        tester.getCenter(spinner),
+        tester.getCenter(find.byType(PortfolioPanes).first),
       );
+      expect(find.text('刷新中…'), findsNothing);
       final totalCard = find.byKey(const ValueKey('overview-trend'));
       final currencyLabel = find.descendant(
         of: totalCard,
         matching: find.text('USD'),
       );
       final title = find.text(L10n.t('assetTotalAssets'));
-      expect(tester.getRect(totalStatus).left - tester.getRect(title).right, 6);
+      final explore = find.byKey(const ValueKey('stock-explore'));
+      expect(explore, findsNothing);
+      expect(title, findsOneWidget);
       expect(currencyLabel, findsNothing);
       expect(find.text('处理中…'), findsNothing);
-      expect(
-        find.byKey(const ValueKey('overview-allocation-refreshing')),
-        findsOneWidget,
-      );
       expect(find.textContaining('150.00'), findsOneWidget);
       quotes.complete(true);
-      await refreshing;
+      await refreshing.timeout(const Duration(seconds: 3));
+      expect(firstRead.isCompleted, isFalse);
+      firstRead.complete(closes);
       await tester.pumpAndSettle();
       expect(CenterToast.revision, revision + 1);
       expect(find.text('刷新中…'), findsNothing);

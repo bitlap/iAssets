@@ -1,0 +1,265 @@
+import BackgroundTasks
+import Flutter
+import UIKit
+import Security
+import UserNotifications
+#if canImport(Translation)
+import NaturalLanguage
+import Translation
+#endif
+#if canImport(FoundationModels)
+import FoundationModels
+#endif
+
+/// One registered refresh task shares the app's existing Flutter engine and
+/// data writer. No asset sampling, model invocation or credentials in this path.
+@MainActor
+final class ExploreBridge {
+  static let prefix = "iAssets.explore."
+  static let shared = ExploreBridge()
+  private let identifier = "explore-refresh"
+  private let hoursKey = "explore.refreshHours"
+  private var channel: FlutterMethodChannel?
+  private var pending: BGAppRefreshTask?
+  private var ready = false
+  private var running = false
+
+  func install(_ engine: FlutterEngine) {
+    let channel = FlutterMethodChannel(name: "org.bitlap.assets/explore",
+                                       binaryMessenger: engine.binaryMessenger)
+    self.channel = channel
+    channel.setMethodCallHandler { [weak self] call, result in
+      Task { @MainActor in
+        guard let self else { return result(FlutterMethodNotImplemented) }
+        do { try await self.handle(call, result) }
+        catch { result(FlutterError(code: "explore", message: "Unavailable", details: nil)) }
+      }
+    }
+    BGTaskScheduler.shared.register(forTaskWithIdentifier: identifier, using: .main) { [self] task in
+      Task { @MainActor in
+        guard let refresh = task as? BGAppRefreshTask, self.pending == nil else {
+          task.setTaskCompleted(success: false)
+          return
+        }
+        self.pending = refresh
+        refresh.expirationHandler = { [weak self, weak refresh] in
+          Task { @MainActor in
+            guard let self, let refresh, self.pending === refresh else { return }
+            self.channel?.invokeMethod("expired", arguments: nil)
+            self.finish(refresh, false)
+          }
+        }
+        try? self.scheduleNext()
+        self.startIfReady()
+      }
+    }
+  }
+
+  private func startIfReady() {
+    guard ready, !running, let task = pending else { return }
+    running = true
+    channel?.invokeMethod("refresh", arguments: nil) { response in
+      self.finish(task, response as? Bool == true)
+    }
+  }
+
+  private func finish(_ task: BGAppRefreshTask, _ success: Bool) {
+    guard pending === task else { return }
+    pending = nil
+    running = false
+    task.expirationHandler = nil
+    task.setTaskCompleted(success: success)
+  }
+
+  private func scheduleNext() throws {
+    let hours = UserDefaults.standard.integer(forKey: hoursKey)
+    guard hours > 0 else {
+      BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: identifier)
+      return
+    }
+    let request = BGAppRefreshTaskRequest(identifier: identifier)
+    request.earliestBeginDate = Date(timeIntervalSinceNow: Double(hours) * 3600)
+    try BGTaskScheduler.shared.submit(request)
+  }
+
+  #if canImport(Translation)
+  // Only installed language pairs. Never request a download or send text to
+  // a server. A missing pair must not hide the original source or citation.
+  @available(iOS 26.0, *)
+  private static func reportTranslations(_ lines: [String], target tag: String) async -> [String: String] {
+    let target = Locale.Language(identifier: tag)
+    var batches = [String: [TranslationSession.Request]]()
+    for text in Set(lines) where !text.isEmpty {
+      guard let language = NLLanguageRecognizer.dominantLanguage(for: text) else { continue }
+      let source = Locale.Language(identifier: language.rawValue)
+      if source.languageCode == target.languageCode && source.script == target.script { continue }
+      batches[language.rawValue, default: []].append(.init(sourceText: text, clientIdentifier: text))
+    }
+    var translated = [String: String]()
+    let availability = LanguageAvailability()
+    for (identifier, requests) in batches {
+      let source = Locale.Language(identifier: identifier)
+      guard await availability.status(from: source, to: target) == .installed else { continue }
+      let session = TranslationSession(installedSource: source, target: target)
+      guard let responses = try? await session.translations(from: requests) else { continue }
+      for response in responses {
+        if let original = response.clientIdentifier, !response.targetText.isEmpty,
+           original != response.targetText {
+          translated[original] = response.targetText
+        }
+      }
+    }
+    return translated
+  }
+  #endif
+
+  private func handle(_ call: FlutterMethodCall, _ result: @escaping FlutterResult) async throws {
+    let args = call.arguments as? [String: Any] ?? [:]
+    let center = UNUserNotificationCenter.current()
+    switch call.method {
+    case "reportTranslations":
+      #if canImport(Translation)
+      if #available(iOS 26.0, *),
+         let target = args["target"] as? String,
+         let lines = args["lines"] as? [String], lines.count <= 12 {
+        return result(await Self.reportTranslations(lines, target: target))
+      }
+      #endif
+      result([String: String]())
+    case "hasKey", "saveKey", "readKey", "deleteKey":
+      guard let account = args["account"] as? String, account.count == 64 else {
+        throw CocoaError(.coderInvalidValue)
+      }
+      let operation = call.method
+      let value = args["value"] as? String
+      let stored = try await Task.detached {
+        try ExploreCredential.perform(operation, account: account, value: value)
+      }.value
+      if operation == "hasKey" { result(stored != nil) } else { result(stored) }
+    case "ready":
+      ready = true
+      startIfReady()
+      result(nil)
+    case "protect":
+      var dir = try FileManager.default.url(for: .applicationSupportDirectory,
+        in: .userDomainMask, appropriateFor: nil, create: true).appendingPathComponent("explore")
+      try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true,
+        attributes: [.protectionKey: FileProtectionType.complete])
+      var values = URLResourceValues()
+      values.isExcludedFromBackup = true
+      try dir.setResourceValues(values)
+      result(nil)
+    case "newsBadge":
+      guard let count = args["count"] as? Int, count >= 0 else {
+        throw CocoaError(.coderInvalidValue)
+      }
+      try await center.setBadgeCount(count)
+      result(nil)
+    case "schedule":
+      let hours = args["hours"] as? Int ?? 0
+      let defaults = UserDefaults.standard
+      let changed = defaults.integer(forKey: hoursKey) != hours
+      defaults.set(hours, forKey: hoursKey)
+      let prefix = Self.prefix + "daily."
+      let minutes = Set((args["daily"] as? [Int] ?? []).filter { (0..<1440).contains($0) })
+      let ids = Set(minutes.map { prefix + String($0) })
+      let stale = await center.pendingNotificationRequests().map(\.identifier).filter {
+        $0.hasPrefix(prefix) && !ids.contains($0)
+      }
+      center.removePendingNotificationRequests(withIdentifiers: stale)
+      for minute in minutes {
+        let content = UNMutableNotificationContent()
+        content.title = "iAssets"
+        content.body = args["body"] as? String ?? ""
+        content.sound = .default
+        let date = DateComponents(hour: minute / 60, minute: minute % 60)
+        let trigger = UNCalendarNotificationTrigger(dateMatching: date, repeats: true)
+        try await center.add(UNNotificationRequest(identifier: prefix + String(minute),
+                                                   content: content, trigger: trigger))
+      }
+      let queued = await BGTaskScheduler.shared.pendingTaskRequests()
+      if changed || (hours > 0 && !queued.contains(where: { $0.identifier == identifier })) {
+        do { try scheduleNext() }
+        catch {
+          // Scheduling is best-effort. Foreground collection and calendar
+          // reminders must remain available even when iOS denies background work.
+          result((error as NSError).code)
+          return
+        }
+      }
+      result(0)
+    case "alert":
+      let status = await center.notificationSettings().authorizationStatus
+      guard status == .authorized || status == .provisional || status == .ephemeral else {
+        result(FlutterError(code: "notifications_disabled", message: nil, details: nil))
+        return
+      }
+      guard let id = args["id"] as? String else { throw CocoaError(.coderInvalidValue) }
+      let content = UNMutableNotificationContent()
+      content.title = "iAssets"
+      content.body = args["body"] as? String ?? ""
+      content.sound = .default
+      try await center.add(UNNotificationRequest(identifier: Self.prefix + "event." + id,
+                                                 content: content, trigger: nil))
+      result(nil)
+    case "modelAvailable", "summarize":
+      #if canImport(FoundationModels)
+      if #available(iOS 26.0, *), case .available = SystemLanguageModel.default.availability {
+        if call.method == "modelAvailable" { return result(true) }
+        guard let input = call.arguments as? [String: String],
+              let prompt = input["prompt"], let instructions = input["instructions"]
+        else { throw CocoaError(.coderInvalidValue) }
+        let response = try await LanguageModelSession(instructions: instructions).respond(to: prompt)
+        return result(response.content)
+      }
+      #endif
+      result(call.method == "modelAvailable" ? false : nil)
+    default: result(FlutterMethodNotImplemented)
+    }
+  }
+}
+
+
+/// Separate namespace from exchange keys, never synchronized or migrated.
+private enum ExploreCredential {
+  static func perform(_ operation: String, account: String, value: String?) throws -> String? {
+    let query: [String: Any] = [
+      kSecClass as String: kSecClassGenericPassword,
+      kSecAttrService as String: "org.bitlap.assets.explore.models",
+      kSecAttrAccount as String: account,
+      kSecAttrSynchronizable as String: false
+    ]
+    var status: OSStatus
+    switch operation {
+    case "saveKey":
+      guard let value, !value.isEmpty else { throw CocoaError(.coderInvalidValue) }
+      let attributes: [String: Any] = [
+        kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlockedThisDeviceOnly,
+        kSecValueData as String: Data(value.utf8)
+      ]
+      status = SecItemUpdate(query as CFDictionary, attributes as CFDictionary)
+      if status == errSecItemNotFound {
+        status = SecItemAdd(query.merging(attributes) { _, new in new } as CFDictionary, nil)
+      }
+    case "deleteKey":
+      status = SecItemDelete(query as CFDictionary)
+      if status == errSecItemNotFound { return nil }
+    case "readKey", "hasKey":
+      var request = query
+      request[kSecMatchLimit as String] = kSecMatchLimitOne
+      if operation == "readKey" { request[kSecReturnData as String] = true }
+      var item: CFTypeRef?
+      status = SecItemCopyMatching(request as CFDictionary, &item)
+      if status == errSecItemNotFound { return nil }
+      if status == errSecSuccess {
+        if operation == "hasKey" { return "" }
+        guard let data = item as? Data, let key = String(data: data, encoding: .utf8)
+          else { throw CocoaError(.coderInvalidValue) }
+        return key
+      }
+    default: throw CocoaError(.coderInvalidValue)
+    }
+    guard status == errSecSuccess else { throw CocoaError(.fileWriteUnknown) }
+    return nil
+  }
+}

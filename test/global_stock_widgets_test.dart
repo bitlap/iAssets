@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -147,9 +148,35 @@ void main() {
     }
   });
 
+  testWidgets('首次搜索只显示一个居中加载圆环', (tester) async {
+    final response = Completer<http.Response>();
+    await http.runWithClient(() async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: SearchStockDialog(onStockAdded: (_, _) {})),
+        ),
+      );
+      final field = find.byType(TextField);
+      await tester.enterText(field, 'waiting-no-match');
+      await tester.pump(
+        const Duration(milliseconds: AppConfig.searchDebounceMs + 1),
+      );
+      final spinner = find.byType(CircularProgressIndicator);
+      expect(spinner, findsOneWidget);
+      expect(
+        tester.getCenter(spinner).dx,
+        closeTo(tester.getCenter(find.byType(SearchStockDialog)).dx, 1),
+      );
+      response.complete(http.Response('{}', 200));
+      await tester.pumpAndSettle();
+      expect(spinner, findsNothing);
+    }, () => MockClient((_) => response.future));
+  });
+
   testWidgets('英文搜索只查询可见行，滚动后补齐新显示的名称', (tester) async {
     L10n.applyLanguage(L10n.langEn);
     final requests = <String>[];
+    final namesReady = Completer<void>();
     await http.runWithClient(
       () async {
         await tester.pumpWidget(
@@ -174,6 +201,12 @@ void main() {
           }
         }
 
+        await tester.pumpAndSettle();
+        expect(requests, contains('VIS0'));
+        expect(find.text('VIS0'), findsOneWidget);
+        expect(find.text('公司0'), findsNothing);
+        expect(find.text('…'), findsWidgets);
+        namesReady.complete();
         await settleNames();
         expect(requests, contains('VIS0'));
         expect(requests, isNot(contains('VIS19')));
@@ -214,6 +247,7 @@ void main() {
         if (request.url.path == '/v1/finance/search') {
           final code = request.url.queryParameters['q']!;
           requests.add(code);
+          await namesReady.future;
           return http.Response(
             jsonEncode({
               'quotes': [

@@ -1,3 +1,4 @@
+import 'package:assets/widgets/stock/stock_header_card.dart';
 import 'package:assets/widgets/analysis/analysis_tabs.dart';
 
 import 'package:flutter/services.dart' show PlatformException;
@@ -38,6 +39,7 @@ import 'package:assets/utils/logo_cacher.dart';
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
+  const overviewOnly = bool.fromEnvironment('IASSETS_OVERVIEW_ONLY');
   const stockPages = bool.fromEnvironment('IASSETS_STOCK_PAGES');
   const review = bool.fromEnvironment('IASSETS_DEMO_REVIEW');
   testWidgets(stockPages ? '采集未选中股票的持仓和平仓列表' : '采集演示组合与展示页面', (tester) async {
@@ -198,135 +200,179 @@ void main() {
               ),
             );
             await tester.pumpAndSettle();
-            final stockState = tester.state<StockPortfolioPageState>(
-              find.byType(StockPortfolioPage),
-            );
-            final snapshot = await demo.loadStockSnapshot();
-            expect(stockState.stocks, hasLength(snapshot.stocks.length));
-            expect(
-              stockState.closedPositions,
-              hasLength(snapshot.closed.length),
-            );
-            expect(stockState.lastRefreshedAt, now);
-            for (final stock in stockState.stocks.where((s) => !s.isCustom)) {
-              expect(
-                stock.companyName,
-                language == L10n.langZh
-                    ? stock.originalCompanyName
-                    : stock.englishName,
+            if (!overviewOnly) {
+              final stockState = tester.state<StockPortfolioPageState>(
+                find.byType(StockPortfolioPage),
               );
-            }
-            final cards = tester.widgetList<StockCard>(find.byType(StockCard));
-            expect(cards, isNotEmpty);
-            expect(cards.every((c) => !c.isExpanded), isTrue);
-            expect(find.byType(StockDetails), findsNothing);
-            final inlineHistory = find
-                .byType(ClosedPositionsPage)
-                .evaluate()
-                .isNotEmpty;
-            if (inlineHistory) {
+              final snapshot = await demo.loadStockSnapshot();
+              expect(stockState.stocks, hasLength(snapshot.stocks.length));
               expect(
-                find.byKey(const ValueKey('closed-positions')),
-                findsNothing,
+                stockState.closedPositions,
+                hasLength(snapshot.closed.length),
               );
-              expect(find.text(L10n.t('closedPositions')), findsOneWidget);
-              expect(find.text(L10n.t('closedDetails')), findsNothing);
-            }
-            await capture('$prefix-light-stocks', inlineHistory: inlineHistory);
-            if (inlineHistory) debugPrint('STOCK_HISTORY_INLINE');
-            if ((stockPages || review) && !inlineHistory) {
-              await tester.tap(find.byKey(const ValueKey('closed-positions')));
-              await tester.pumpAndSettle();
-              expect(find.byType(ClosedPositionsPage), findsOneWidget);
-              expect(find.text(L10n.t('closedPositions')), findsOneWidget);
-              expect(find.text(L10n.t('closedDetails')), findsNothing);
-              await capture('$prefix-light-closed-positions');
-              Navigator.of(tester.element(find.byType(ClosedPositionsPage)))
-                  .pop();
-              await tester.pumpAndSettle();
-            }
-            if (stockPages) continue;
-            await navigation(1);
-            await capture('$prefix-light-crypto');
-            if (review) {
-              for (final (label, scene) in [
-                ('cryptoSpot', 'crypto-balances'),
-                ('cryptoContracts', 'crypto-positions'),
-              ]) {
-                final tab = find.widgetWithText(FilterPill, L10n.t(label));
-                await tester.tap(tab);
+              expect(stockState.lastRefreshedAt, now);
+              for (final stock in stockState.stocks.where((s) => !s.isCustom)) {
+                expect(
+                  stock.companyName,
+                  language == L10n.langZh
+                      ? stock.originalCompanyName
+                      : stock.englishName,
+                );
+              }
+              final cards = tester.widgetList<StockCard>(
+                find.byType(StockCard),
+              );
+              expect(cards, isNotEmpty);
+              expect(cards.every((c) => !c.isExpanded), isTrue);
+              expect(find.byType(StockDetails), findsNothing);
+              final inlineHistory = find
+                  .byType(ClosedPositionsPage)
+                  .evaluate()
+                  .isNotEmpty;
+              if (inlineHistory) {
+                expect(
+                  find.byKey(const ValueKey('closed-positions')),
+                  findsNothing,
+                );
+                expect(find.text(L10n.t('closedPositions')), findsOneWidget);
+                expect(find.text(L10n.t('closedDetails')), findsNothing);
+              }
+              final explore = find.byKey(const ValueKey('stock-explore'));
+              expect(explore.hitTestable(), findsOneWidget);
+              expect(
+                tester.getCenter(explore).dx,
+                greaterThan(tester.getCenter(find.byType(StockHeaderCard)).dx),
+              );
+              await capture(
+                '$prefix-light-stocks',
+                inlineHistory: inlineHistory,
+              );
+              if (inlineHistory) debugPrint('STOCK_HISTORY_INLINE');
+              if ((stockPages || review) && !inlineHistory) {
+                await tester.tap(
+                  find.byKey(const ValueKey('closed-positions')),
+                );
                 await tester.pumpAndSettle();
-                expect(tester.widget<FilterPill>(tab).selected, isTrue);
-                await capture('$prefix-light-$scene');
+                expect(find.byType(ClosedPositionsPage), findsOneWidget);
+                expect(find.text(L10n.t('closedPositions')), findsOneWidget);
+                expect(find.text(L10n.t('closedDetails')), findsNothing);
+                await capture('$prefix-light-closed-positions');
+                Navigator.of(tester.element(find.byType(ClosedPositionsPage)))
+                    .pop();
+                await tester.pumpAndSettle();
+              }
+              if (stockPages) continue;
+              await navigation(1);
+              await capture('$prefix-light-crypto');
+              if (review) {
+                for (final (label, scene) in [
+                  ('cryptoSpot', 'crypto-balances'),
+                  ('cryptoContracts', 'crypto-positions'),
+                ]) {
+                  final tab = find.widgetWithText(FilterPill, L10n.t(label));
+                  await tester.tap(tab);
+                  await tester.pumpAndSettle();
+                  expect(tester.widget<FilterPill>(tab).selected, isTrue);
+                  await capture('$prefix-light-$scene');
+                }
+              }
+              await navigation(2);
+              final cash = find.byKey(const ValueKey('section_cash'));
+              if (find
+                  .descendant(
+                    of: cash,
+                    matching: find.byIcon(Icons.keyboard_arrow_down),
+                  )
+                  .evaluate()
+                  .isNotEmpty) {
+                await tester.tap(cash);
+                await tester.pumpAndSettle();
+              }
+              // Keep bank, wallet and brokerage examples in the visible cash rows.
+              final visible = tester.widgetList<InstitutionIcon>(
+                find.byType(InstitutionIcon).hitTestable(),
+              );
+              expect(
+                visible.map((icon) => icon.item.id),
+                containsAll(['CHASE', 'WECHATPAY', 'FUTU']),
+              );
+              await capture('$prefix-light-assets');
+              if (review && !inlineHistory) {
+                final history = find.byKey(const ValueKey('asset-activity'));
+                final navigator = Navigator.of(tester.element(cash));
+                await tester.tap(history);
+                await tester.pumpAndSettle();
+                await capture('$prefix-light-asset-activity');
+                navigator.pop();
+                await tester.pumpAndSettle();
+              }
+              if (review) {
+                await tester.tap(
+                  find
+                      .text(StockConfig.assetPositionRatioLabel)
+                      .hitTestable()
+                      .first,
+                );
+                await tester.pumpAndSettle();
+                await tester.tap(find.text(L10n.t('fxCurrency')));
+                await tester.pumpAndSettle();
+                await capture('$prefix-light-currency');
+                Navigator.of(tester.element(find.text(L10n.t('fxCurrency'))))
+                    .pop();
+                await tester.pumpAndSettle();
+                final navigator = Navigator.of(tester.element(cash));
+                navigator.push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => ReminderPage(
+                      loadDeposits: () async => [
+                        for (final term in await demo.loadDepositTerms())
+                          if (term.current && !term.paid) term.deposit,
+                      ],
+                    ),
+                  ),
+                );
+                await tester.pumpAndSettle();
+                expect(find.text(L10n.t('reminderLead')), findsWidgets);
+                await capture('$prefix-light-reminders');
+                navigator.pop();
+                await tester.pumpAndSettle();
               }
             }
-            await navigation(2);
-            final cash = find.byKey(const ValueKey('section_cash'));
-            if (find
-                .descendant(
-                  of: cash,
-                  matching: find.byIcon(Icons.keyboard_arrow_down),
-                )
-                .evaluate()
-                .isNotEmpty) {
-              await tester.tap(cash);
-              await tester.pumpAndSettle();
-            }
-            // Keep bank, wallet and brokerage examples in the visible cash rows.
-            final visible = tester.widgetList<InstitutionIcon>(
-              find.byType(InstitutionIcon).hitTestable(),
-            );
-            expect(
-              visible.map((icon) => icon.item.id),
-              containsAll(['CHASE', 'WECHATPAY', 'FUTU']),
-            );
-            await capture('$prefix-light-assets');
-            if (review && !inlineHistory) {
-              final history = find.byKey(const ValueKey('asset-activity'));
-              final navigator = Navigator.of(tester.element(cash));
-              await tester.tap(history);
-              await tester.pumpAndSettle();
-              await capture('$prefix-light-asset-activity');
-              navigator.pop();
-              await tester.pumpAndSettle();
-            }
-            await tester.tap(
-              find
-                  .text(StockConfig.assetPositionRatioLabel)
-                  .hitTestable()
-                  .first,
-            );
-            await tester.pumpAndSettle();
-            await tester.tap(find.text(L10n.t('fxCurrency')));
-            await tester.pumpAndSettle();
-            await capture('$prefix-light-currency');
-            Navigator.of(tester.element(find.text(L10n.t('fxCurrency')))).pop();
-            await tester.pumpAndSettle();
-            final navigator = Navigator.of(tester.element(cash));
-            navigator.push(
-              MaterialPageRoute<void>(
-                builder: (_) => ReminderPage(
-                  loadDeposits: () async => [
-                    for (final term in await demo.loadDepositTerms())
-                      if (term.current && !term.paid) term.deposit,
-                  ],
-                ),
-              ),
-            );
-            await tester.pumpAndSettle();
-            expect(find.text(L10n.t('reminderLead')), findsWidgets);
-            await capture('$prefix-light-reminders');
-            navigator.pop();
-            await tester.pumpAndSettle();
             tester
                 .widget<FloatingBottomBar>(find.byType(FloatingBottomBar))
                 .onSelected(0);
             await tester.pumpAndSettle();
             await Future<void>.delayed(const Duration(milliseconds: 900));
             await tester.pumpAndSettle();
+            final tab = find.widgetWithText(
+              AnalysisTab,
+              L10n.t('cryptoOverview'),
+            );
+            await tester.tap(tab);
+            await tester.pumpAndSettle();
+            expect(tester.widget<AnalysisTab>(tab).selected, isTrue);
+            final loading = find.byWidgetPredicate(
+              (w) => const [
+                ValueKey('overview-total-loading'),
+                ValueKey('overview-trend-loading'),
+                ValueKey('overview-daily-loading'),
+                ValueKey('overview-allocation-loading'),
+              ].contains(w.key),
+            );
+            for (var i = 0; i < 100 && loading.evaluate().isNotEmpty; i++) {
+              await tester.pump(const Duration(milliseconds: 100));
+            }
+            expect(loading, findsNothing);
+            expect(
+              find.byKey(const ValueKey('overview-trend')),
+              findsOneWidget,
+            );
+            expect(find.byKey(const ValueKey('stock-explore')), findsNothing);
+            await capture('$prefix-light-overview');
+            if (overviewOnly) continue;
             for (final (label, scene) in [
               ('analysisCalendar', 'analysis-calendar'),
-              ('analysisAnnual', 'analysis-annual'),
+              if (review) ('analysisAnnual', 'analysis-annual'),
               ('assetForecast', 'analysis-forecast'),
               if (review) ('dividendOverviewTitle', 'analysis-dividends'),
             ]) {

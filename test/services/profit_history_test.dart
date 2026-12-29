@@ -273,21 +273,21 @@ void main() {
   });
 
   test('same value after ten minutes creates a new snapshot', () async {
+    // 固定在同一交易日，避免回推 11 分钟时跨过美东 09:00。
+    final now = DateTime.utc(2026, 12, 23, 18);
     await IcloudStorage.saveTodayBaseline(
-      TradingDayUtil.tradingDayKey(DateTime.now()),
+      TradingDayUtil.tradingDayKey(now),
       100,
     );
     await IcloudStorage.saveIntradayProfitHistory([
       ProfitSnapshot(
-        time: DateTime.now().subtract(const Duration(minutes: 11)),
+        time: now.subtract(const Duration(minutes: 11)),
         totalProfit: 100,
       ),
     ]);
-    await IcloudStorage.recordProfitIfNeeded(100, 'USD');
-    // 除非测试跨越美东时间上午 9 点，否则两个时刻属于同一交易日。
+    await IcloudStorage.recordProfitIfNeeded(100, 'USD', clock: () => now);
     final intraday = await IcloudStorage.loadIntradayProfitHistory();
-    final daily = await IcloudStorage.loadDailyProfitHistory();
-    expect(intraday.length + daily.length, 2);
+    expect(intraday.length, 2);
     expect(intraday.last.totalProfit, 100);
   });
   test('new trading day retains older daily history without archiving the last intraday value', () async {

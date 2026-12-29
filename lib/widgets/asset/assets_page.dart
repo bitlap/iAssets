@@ -1,4 +1,3 @@
-import '../common/data_load_status.dart';
 import '../common/app_popup_menu.dart';
 import '../../config/institution.dart';
 import 'reminder_page.dart';
@@ -7,7 +6,6 @@ import '../../utils/deposit_income.dart';
 import '../common/demo_scope.dart';
 import '../common/portfolio_panes.dart';
 import '../../services/serde/reliable_asset_store.dart';
-import '../common/app_borders.dart';
 import '../common/portfolio_section_heading.dart';
 import '../common/app_tap_surface.dart';
 import '../common/sliver_empty_state.dart';
@@ -1076,6 +1074,8 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
     if (!_hasLoaded) {
       return PortfolioPanes(
         onRefresh: _refreshAssets,
+        reading: _lastLoadError == null || _loadInFlight != null,
+        showRefreshStatus: _refreshInFlight != null,
         slivers: [
           SliverEmptyState(
             bottomInset: FloatingBottomBar.contentInset(context),
@@ -1084,11 +1084,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                     onPressed: _load,
                     child: Text(L10n.t('activityRetry')),
                   )
-                : DataLoadStatus(
-                    phase: _refreshInFlight == null
-                        ? DataLoadPhase.reading
-                        : DataLoadPhase.refreshing,
-                  ),
+                : const SizedBox.shrink(),
           ),
         ],
       );
@@ -1102,17 +1098,13 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
             if (!wide && detailPane != null) return detailPane;
             return PortfolioPanes(
               onRefresh: _refreshAssets,
+              showRefreshStatus: _refreshInFlight != null,
               history: wide
                   ? detailPane ?? AssetActivityPage(inlineAssets: _assets)
                   : null,
               slivers: [
                 SliverToBoxAdapter(
                   child: AssetHeader(
-                    dataPhase: _refreshInFlight != null
-                        ? DataLoadPhase.refreshing
-                        : _loadInFlight != null
-                        ? DataLoadPhase.reading
-                        : null,
                     usesExchangeRates: _usesExchangeRates,
                     assets: _assets,
                     stocks: widget.stocks,
@@ -1322,19 +1314,9 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       child: Dismissible(
         key: ValueKey('del_${asset.id}'),
         direction: DismissDirection.endToStart,
-        background: Container(
-          margin: const EdgeInsets.fromLTRB(16, AppLayout.listItemGap, 16, 0),
-          decoration: BoxDecoration(
-            color: AppColors.danger.withValues(alpha: 0.2),
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(
-              color: AppColors.danger.withValues(alpha: 0.4),
-              width: AppBorders.width,
-            ),
-          ),
-          alignment: AlignmentDirectional.centerEnd,
-          padding: const EdgeInsetsDirectional.only(end: 20),
-          child: Icon(Icons.delete, color: AppColors.danger, size: 22),
+        background: const AppDeleteBackground(
+          radius: 18,
+          margin: EdgeInsets.fromLTRB(16, AppLayout.listItemGap, 16, 0),
         ),
         confirmDismiss: (_) async {
           if (_isLoading || !await _confirmDelete(asset) || !mounted) {

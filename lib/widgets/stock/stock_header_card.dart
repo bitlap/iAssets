@@ -1,6 +1,6 @@
+import '../common/stock_trading_hours.dart';
 import '../../services/closed_profit.dart';
 import '../../services/serde/stock_snapshot.dart';
-import '../common/data_load_status.dart';
 import '../../models/stock_model.dart';
 import '../../models/calculator_models.dart';
 import '../../services/serde/reliable_profit_store.dart';
@@ -25,10 +25,10 @@ import 'stock_style.dart';
 import '../common/summary_metric.dart';
 
 class StockHeaderCard extends StatefulWidget {
+  final Widget? trailing;
   final bool wide;
   final StockSnapshot? ledger;
   final VoidCallback? onClosedHistory;
-  final DataLoadPhase? dataPhase;
   final String selectedCurrency;
   final double totalAssets;
   final bool usesExchangeRates;
@@ -44,16 +44,17 @@ class StockHeaderCard extends StatefulWidget {
   final ValueChanged<ProfitSnapshot>? onRemovePoint;
   final double todayProfit;
   final bool todayProfitAvailable;
+  final String? todayProfitNote;
   final double todayProfitPercent;
   final HoldingDividends holdingDividends;
   final double totalSellAmount;
 
   const StockHeaderCard({
     super.key,
+    this.trailing,
     this.wide = false,
     this.ledger,
     this.onClosedHistory,
-    this.dataPhase,
     required this.selectedCurrency,
     required this.totalAssets,
     this.usesExchangeRates = false,
@@ -69,6 +70,7 @@ class StockHeaderCard extends StatefulWidget {
     this.onRemovePoint,
     required this.todayProfit,
     this.todayProfitAvailable = true,
+    this.todayProfitNote,
     required this.todayProfitPercent,
     this.holdingDividends = const HoldingDividends(),
     required this.totalSellAmount,
@@ -94,8 +96,8 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
       gradient: StockStyle.summaryGradient,
       borderColor: StockStyle.summaryBorder,
       child: PortfolioSummaryContent(
+        trailing: widget.trailing,
         titleLabel: PortfolioSummaryContent.allStockAccountsTitle,
-        dataPhase: widget.dataPhase,
         usesExchangeRates:
             widget.usesExchangeRates ||
             widget.holdingDividends.usesExchangeRates,
@@ -186,7 +188,7 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
               percent: widget.todayProfitAvailable
                   ? ProfitUtil.percent(widget.todayProfitPercent)
                   : '—',
-              help: StockConfig.assetTodayProfitHelp,
+              help: _todayProfitHelp,
               onTap: _showTodayProfitHelpDialog,
             ),
             _metric(
@@ -250,16 +252,31 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
     );
   }
 
+  String get _todayProfitHelp => StockConfig.todayProfitHelp(
+    widget.ledger?.stocks ?? const [],
+    widget.selectedCurrency,
+  );
+
   void _showTodayProfitHelpDialog() {
     _helpDialogFrame(
       title: StockConfig.assetTodayProfit,
+      pinClose: true,
       icon: Icons.today,
       iconColor: ProfitUtil.colorOf(widget.todayProfit),
       children: [
+        if (widget.todayProfitNote case final note?) ...[
+          Text(
+            note,
+            key: const ValueKey('today-profit-note'),
+            style: TextStyles.body13Bold,
+          ),
+          const SizedBox(height: 8),
+        ],
         Text(
-          StockConfig.assetTodayProfitHelp,
+          _todayProfitHelp,
           style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
         ),
+        StockTradingHours(widget.ledger?.stocks ?? const []),
       ],
     );
   }
@@ -305,10 +322,12 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
     required IconData icon,
     Color? iconColor,
     required List<Widget> children,
+    bool pinClose = false,
   }) {
     showHelpDialog(
       context,
       title: title,
+      pinClose: pinClose,
       icon: icon,
       iconColor: iconColor,
       content: Column(mainAxisSize: MainAxisSize.min, children: children),

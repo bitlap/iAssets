@@ -14,20 +14,7 @@ import javax.crypto.spec.GCMParameterSpec
 
 /** 凭证只在本机保存，不进入系统备份或账本导出。 */
 class SecureCredentialStore(context: Context) {
-    private val preferences = context.getSharedPreferences("exchange_credentials", Context.MODE_PRIVATE)
-    private val alias = "org.bitlap.assets.exchange.v1"
-
-    private fun key(): SecretKey {
-        val store = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-        (store.getKey(alias, null) as? SecretKey)?.let { return it }
-        return KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore").apply {
-            init(KeyGenParameterSpec.Builder(alias, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
-                .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
-                .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
-                .setRandomizedEncryptionRequired(true)
-                .build())
-        }.generateKey()
-    }
+    private val vault = CredentialVault(context, "exchange")
 
     private fun validate(id: String, value: String): JSONObject {
         require(id.isNotBlank() && id.length <= 200)
@@ -44,12 +31,8 @@ class SecureCredentialStore(context: Context) {
 
     @Synchronized fun read(): String {
         val rows = JSONArray()
-        for (id in preferences.all.keys.sorted()) {
-            val raw = JSONObject(requireNotNull(preferences.getString(id, null)))
-            val cipher = Cipher.getInstance("AES/GCM/NoPadding")
-            cipher.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, Base64.decode(raw.getString("iv"), Base64.NO_WRAP)))
-            cipher.updateAAD(id.toByteArray(Charsets.UTF_8))
-            val value = cipher.doFinal(Base64.decode(raw.getString("data"), Base64.NO_WRAP)).toString(Charsets.UTF_8)
+        for (id in vault.ids()) {
+            val value = requireNotNull(vault.read(id))
             rows.put(validate(id, value))
         }
         return rows.toString()
@@ -57,6 +40,40 @@ class SecureCredentialStore(context: Context) {
 
     @Synchronized fun save(id: String, value: String) {
         validate(id, value)
+        vault.save(id, value)
+    }
+
+    @Synchronized fun remove(ids: List<String>) = vault.remove(ids)
+}
+
+internal class CredentialVault(context: Context, namespace: String) {
+    private val preferences = context.getSharedPreferences("${namespace}_credentials", Context.MODE_PRIVATE)
+    private val alias = "org.bitlap.assets.$namespace.v1"
+
+    private fun key(): SecretKey {
+        val store = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
+        (store.getKey(alias, null) as? SecretKey)?.let { return it }
+        return KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore").apply {
+            init(KeyGenParameterSpec.Builder(alias, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
+                .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+                .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+                .setRandomizedEncryptionRequired(true)
+                .build())
+        }.generateKey()
+    }
+
+    fun ids() = preferences.all.keys.sorted()
+    fun contains(id: String) = preferences.contains(id)
+
+    fun read(id: String): String? {
+        val raw = JSONObject(preferences.getString(id, null) ?: return null)
+        val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+        cipher.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, Base64.decode(raw.getString("iv"), Base64.NO_WRAP)))
+        cipher.updateAAD(id.toByteArray(Charsets.UTF_8))
+        return cipher.doFinal(Base64.decode(raw.getString("data"), Base64.NO_WRAP)).toString(Charsets.UTF_8)
+    }
+
+    fun save(id: String, value: String) {
         val cipher = Cipher.getInstance("AES/GCM/NoPadding")
         cipher.init(Cipher.ENCRYPT_MODE, key())
         cipher.updateAAD(id.toByteArray(Charsets.UTF_8))

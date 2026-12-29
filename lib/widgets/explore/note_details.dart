@@ -1,0 +1,176 @@
+part of 'explore_page.dart';
+
+String _revision(int version) => '${L10n.t("versionLabel")} ${_count(version)}';
+
+String _noteStatus(ResearchNote note) =>
+    "${L10n.t('noteMemory')} · ${L10n.t(note.remember ? 'activityEnabled' : 'activityDisabled')}";
+
+Widget _noteTile(
+  ResearchNote note,
+  VoidCallback open, {
+  required bool origin,
+  int? version,
+}) => appOptionTile(
+  key: ValueKey('note-${note.id}'),
+  title: SensitiveText(
+    note.text,
+    style: _ExploreText.title,
+    maxLines: 3,
+    overflow: TextOverflow.ellipsis,
+  ),
+  subtitle: _tileDetail(
+    Text(
+      [
+        AppDateTime.timestamp(note.created),
+        if (origin) L10n.t("noteOrigin"),
+        _noteStatus(note),
+        if (version != null && version != note.revision)
+          '${_revision(version)} → ${_revision(note.revision)}',
+      ].join('  ·  '),
+      style: _ExploreText.detail,
+    ),
+  ),
+  trailing: _disclosure,
+  onTap: open,
+);
+
+Future<bool> _openNote(
+  BuildContext context,
+  ResearchAgent agent,
+  ResearchDesk desk,
+  ResearchNote note, {
+  bool editable = false,
+}) async =>
+    await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => _NoteDetails(agent, desk, note, editable),
+      ),
+    ) ??
+    false;
+
+class _NoteDetails extends StatefulWidget {
+  const _NoteDetails(this.agent, this.desk, this.note, this.editable);
+  final ResearchAgent agent;
+  final ResearchDesk desk;
+  final ResearchNote note;
+  final bool editable;
+  @override
+  State<_NoteDetails> createState() => _NoteDetailsState();
+}
+
+class _NoteDetailsState extends State<_NoteDetails>
+    with _ReportReader<_NoteDetails> {
+  @override
+  ResearchAgent get agent => widget.agent;
+  @override
+  ResearchDesk get desk => widget.desk;
+
+  @override
+  Widget build(BuildContext context) => _frame(
+    context,
+    L10n.t('exploreNotes'),
+    ListenableBuilder(
+      listenable: desk,
+      builder: (_, _) {
+        final note = widget.note;
+        final reports = journal.reportsFor(note);
+        final sources = <(Uri, String), PublicEvidence>{};
+        for (final report in reports) {
+          for (final item in report.citations) {
+            sources.putIfAbsent((item.source, item.fact), () => item);
+          }
+        }
+        final items = sources.values.toList();
+        final panel = DetailPanel(
+          children: [
+            Text(
+              '${AppDateTime.timestamp(note.created)} · ${_revision(note.revision)}',
+              style: _ExploreText.detail,
+            ),
+            Text(_noteStatus(note), style: _ExploreText.detail),
+            SensitiveText(note.text, style: _ExploreText.body),
+          ],
+        );
+        final heading = _heading(
+          Icons.auto_awesome,
+          'exploreReport',
+          reports.length,
+        );
+        if (reports.isEmpty) {
+          return _emptyResults(
+            icon: Icons.description_outlined,
+            title: L10n.t('profitNoData'),
+            header: [panel, heading],
+          );
+        }
+        return ListView.builder(
+          padding: _pagePadding,
+          itemCount: 3 + reports.length + items.length,
+          itemBuilder: (_, index) {
+            if (index == 0) return panel;
+            if (index == 1) return heading;
+            if (index < reports.length + 2) {
+              final report = reports[index - 2];
+              return Padding(
+                padding: const EdgeInsets.only(bottom: AppLayout.sectionGap),
+                child: _options([
+                  appOptionTile(
+                    key: ValueKey(
+                      'note-report-${report.time.microsecondsSinceEpoch}',
+                    ),
+                    title: Text(
+                      report.claims.firstOrNull?.text ?? scopeName(report),
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: _ExploreText.title,
+                    ),
+                    subtitle: _tileDetail(
+                      Text(
+                        [
+                          AppDateTime.timestamp(report.time),
+                          _modelName(report),
+                          if (report.key == note.origin) L10n.t('noteOrigin'),
+                          if (report.noteVersions[note.id]
+                              case final int version)
+                            _revision(version),
+                        ].join(' · '),
+                        style: _ExploreText.detail,
+                      ),
+                    ),
+                    trailing: _disclosure,
+                    onTap: () => _report(report, fromNote: true),
+                  ),
+                ]),
+              );
+            }
+            final offset = index - reports.length - 2;
+            if (offset == 0) {
+              return _heading(Icons.rss_feed, 'exploreFeed', items.length);
+            }
+            return Padding(
+              padding: const EdgeInsets.only(bottom: AppLayout.sectionGap),
+              child: _options([_row(items[offset - 1])]),
+            );
+          },
+        );
+      },
+    ),
+    actions: widget.editable
+        ? [
+            IconButton(
+              key: const ValueKey('edit-note'),
+              tooltip: L10n.t('activityEdit'),
+              color: AppColors.accent,
+              icon: const Icon(Icons.edit_outlined),
+              onPressed: () => Navigator.pop(context, true),
+            ),
+          ]
+        : null,
+  );
+
+  Widget _heading(IconData icon, String key, int count) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: AppLayout.sectionGap),
+    child: _sectionHeading(icon, _countLabel(key, count)),
+  );
+}

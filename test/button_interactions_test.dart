@@ -13,6 +13,19 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   tearDown(() => L10n.applyLanguage('zh'));
   for (final brightness in Brightness.values) {
+    test('处理中保留主色，普通禁用操作使用灰色底 $brightness', () {
+      final dark = brightness == Brightness.dark;
+      const states = {WidgetState.disabled};
+      final busy = AppButtonStyle.filled(dark: dark, busy: true);
+      final disabled = AppButtonStyle.filled(dark: dark);
+      expect(busy.backgroundColor!.resolve(states), AppColors.primaryButton);
+      expect(busy.foregroundColor!.resolve(states), AppColors.onAccent);
+      expect(
+        disabled.backgroundColor!.resolve(states),
+        isNot(AppColors.primaryButton),
+      );
+    });
+
     testWidgets('异步主操作防连点、状态不跳动且失败后可重试：$brightness', (tester) async {
       AppColors.applyBrightness(brightness);
       var count = 0;

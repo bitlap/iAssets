@@ -1,3 +1,4 @@
+import '../common/app_switch.dart';
 import '../common/app_popup_menu.dart';
 import '../../config/institution.dart';
 import 'institution_picker.dart';
@@ -627,16 +628,15 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
           if (picked != null && mounted) setState(() => startDate = picked);
         }),
         const SizedBox(height: AppFormSpacing.inputField),
-        SwitchListTile(
-          activeTrackColor: AppColors.accent.withValues(alpha: .6),
-          activeThumbColor: AppColors.accent,
-          inactiveThumbColor: AppColors.switchInactiveThumb,
-          inactiveTrackColor: AppColors.switchInactiveTrack,
+        appSwitchTile(
           contentPadding: EdgeInsets.zero,
-          title: Text(AssetConfig.depositAutoRenew, style: TextStyles.body13),
+          title: Text(
+            AssetConfig.depositAutoRenew,
+            style: TextStyles.bodyMedium,
+          ),
           subtitle: Text(
             AssetConfig.depositAutoRenewHint,
-            style: TextStyles.caption,
+            style: TextStyles.body13Grey,
           ),
           value: autoRenew,
           onChanged: (value) => setState(() => autoRenew = value),

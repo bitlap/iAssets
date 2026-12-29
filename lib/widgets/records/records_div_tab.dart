@@ -1,4 +1,3 @@
-import '../common/app_borders.dart';
 import '../../l10n/l10n.dart';
 import '../common/action_sheet.dart';
 import 'record_card.dart';
@@ -9,7 +8,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../models/stock_model.dart';
 import '../../config/app_config.dart';
-import '../common/app_colors.dart';
 import '../common/app_ui.dart';
 import 'record_empty_state.dart';
 import 'record_list.dart';
@@ -92,19 +90,9 @@ class _DividendRecordsTabState extends State<DividendRecordsTab> {
                 'div_${index}_${record.operationTime.millisecondsSinceEpoch}',
               ),
               direction: DismissDirection.endToStart,
-              background: Container(
-                margin: const EdgeInsets.only(bottom: AppLayout.listItemGap),
-                decoration: BoxDecoration(
-                  color: Colors.red.withValues(alpha: 0.2),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: Colors.red.withValues(alpha: 0.4),
-                    width: AppBorders.width,
-                  ),
-                ),
-                alignment: AlignmentDirectional.centerEnd,
-                padding: const EdgeInsetsDirectional.only(end: 16),
-                child: Icon(Icons.delete, color: AppColors.redAccent, size: 20),
+              background: const AppDeleteBackground(
+                radius: 12,
+                margin: EdgeInsets.only(bottom: AppLayout.listItemGap),
               ),
               confirmDismiss: (_) async {
                 final confirmed = await ConfirmDeleteDialog.show(

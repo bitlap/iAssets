@@ -42,8 +42,10 @@ void main() {
     );
     expect(tile('stocks.json').onTap, isNull);
     expect(tile('backup.JSON').onTap, isNotNull);
+    expect((tile('backup.JSON').trailing as Icon).icon, Icons.circle_outlined);
     await t.tap(find.text('backup.JSON'));
     await t.pumpAndSettle();
+    expect((tile('backup.JSON').trailing as Icon).icon, Icons.check_circle);
     expect(
       t.widget<AppActionButton>(find.byType(AppActionButton)).onTap,
       isNotNull,

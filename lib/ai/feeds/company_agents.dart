@@ -1,0 +1,102 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
+
+import '../../l10n/l10n.dart';
+import '../../utils/stock_name.dart';
+import '../core/research_agent.dart';
+import '../core/research_plan.dart';
+import 'company_sources.dart';
+
+/// Local snapshot only. Resolve subscriptions for the chosen company on demand.
+class CompanyAgent {
+  const CompanyAgent(this.stock, this.sector, this.alias, this.focus);
+  final ResearchStock stock;
+  final ResearchBranch sector;
+  final String alias, focus;
+
+  String get displayName => localizedStockName(alias, stock.name);
+
+  // Only generated names and topics follow the catalog. Never rename an
+  // agent just because it holds a single stock.
+  ResearchAgent _localize(ResearchAgent agent) {
+    final old = agent.prompts;
+    final name = agent.name;
+    final base = name.replaceFirst(RegExp(r'( [0-9]+)+$'), '');
+    final localizedName = base == stock.name || base == alias
+        ? '$displayName${name.substring(base.length)}'
+        : name;
+    final marker = ' (${stock.code}) · ';
+    final split = old.focus.indexOf(marker);
+    final topic = split < 0
+        ? old.focus
+        : '$displayName${old.focus.substring(split)}';
+    if (topic == old.focus && name == localizedName) return agent;
+    final description = agent.plan.description;
+    final defaultText = '${old.focus}\n${L10n.t("researchCompanyDesc")}';
+    return agent.copyWith(
+      name: localizedName,
+      prompts: AgentPrompts(
+        template: old.template,
+        focus: topic,
+        overrides: old.overrides,
+      ),
+      plan: description == defaultText
+          ? agent.plan.copyWith(
+              description: '$topic\n${L10n.t("researchCompanyDesc")}',
+            )
+          : agent.plan,
+    );
+  }
+
+  static List<CompanyAgent>? _cached;
+  static Future<List<CompanyAgent>> load() async {
+    if (_cached case final cached?) return cached;
+    final index = await CompanySources.load();
+    final rows = jsonDecode(
+      await rootBundle.loadString('assets/explore/us_agents.json'),
+    ) as List;
+    return _cached = List.unmodifiable(
+      rows.cast<Json>().map((row) {
+        final id = row['id'] as String;
+        final code = id.substring(id.indexOf('.') + 1);
+        final name = index.companyName('US:$code');
+        return CompanyAgent(
+          ResearchStock(id, code, name),
+          ResearchBranch.values.byName(row['sector']),
+          row['zh'],
+          row['focus'],
+        );
+      }),
+    );
+  }
+
+  ResearchAgent build(CompanySources index, FeedLibrary library) {
+    final matches = index.suggest([stock], library);
+    final feeds = [
+      for (final match in matches)
+        if (match.kind != MatchKind.market && match.kind != MatchKind.search)
+          match.feed,
+    ];
+    final topic = '$displayName (${stock.code}) · $focus';
+    return ResearchAgent(
+      id: 'us.${stock.code}',
+      name: displayName,
+      webResearch: true,
+      prompts: AgentPrompts(template: 'us.${stock.code}', focus: topic),
+      plan: ResearchPlan(
+        stocks: [stock],
+        subscriptions: feeds,
+        description: '$topic\n${L10n.t("researchCompanyDesc")}',
+      ),
+    );
+  }
+}
+
+extension CompanyAgentIndex on Map<String, CompanyAgent> {
+  ResearchAgent localizeAgent(ResearchAgent agent) {
+    final id = agent.prompts.template;
+    if (!id.startsWith('us.')) return agent;
+    return this['US:${id.substring(3)}']?._localize(agent) ?? agent;
+  }
+}

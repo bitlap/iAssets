@@ -1,3 +1,4 @@
+import 'stock_trading_hours.dart';
 import '../../services/closed_profit.dart';
 import '../../utils/trading_day_util.dart';
 import '../../services/serde/stock_snapshot.dart';
@@ -198,7 +199,10 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
     final base = series.baseline;
     final day = localPortfolioDay(demo?.now ?? DateTime.now());
     final intraday =
-        base == null || (widget.todaySeries == null && series.day != day)
+        base == null ||
+            (widget.todaySeries == null &&
+                series.latest?.session == null &&
+                series.day != day)
         ? <ProfitSnapshot>[]
         : await convertProfitHistory(
             series.points,
@@ -233,7 +237,7 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
     _incomplete = false;
     _flatPoints.clear();
     if (_selectedRange == ChartPeriod.today) {
-      // The chart and stock card share yesterday's final local valuation.
+      // The card and intraday curve share the same valuation baseline.
       _snapshots = List.of(_intradaySnapshots);
     } else {
       final now = _demo?.now ?? DateTime.now();
@@ -337,7 +341,7 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
             }),
           ),
         ],
-        // Keep the full 28-point touch target in both states.
+        // The collapsed footer stays compact.
         const SizedBox(height: TrendLayout.toggleGap),
         _buildFooter(),
       ],
@@ -428,6 +432,7 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
   }
 
   Widget _buildFooter() {
+    final height = _isExpanded ? 44.0 : 28.0;
     final toggle = Semantics(
       expanded: _isExpanded,
       label:
@@ -437,8 +442,8 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
         child: TextButton(
           onPressed: _toggleExpanded,
           style: TextButton.styleFrom(
-            minimumSize: const Size(44, 28),
-            fixedSize: const Size.fromHeight(28),
+            minimumSize: Size(44, height),
+            fixedSize: Size.fromHeight(height),
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             padding: EdgeInsets.zero,
             splashFactory: NoSplash.splashFactory,
@@ -448,7 +453,7 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
             ),
           ),
           child: SizedBox(
-            height: 28,
+            height: height,
             child: Icon(
               _isExpanded ? Icons.expand_less : Icons.expand_more,
               size: 18,
@@ -465,7 +470,7 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
             (_snapshots.isNotEmpty && widget.onRemovePoint != null));
     final help = SizedBox(
       width: 48,
-      height: 28,
+      height: height,
       child: IconButton(
         key: const ValueKey('profit-chart-help'),
         tooltip: StockConfig.profitChartTitle,
@@ -478,17 +483,37 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
         onPressed: () => showHelpDialog(
           context,
           title: StockConfig.profitChartTitle,
+          pinClose: _selectedRange == ChartPeriod.today,
           icon: Icons.show_chart_rounded,
           iconColor: AppColors.accent,
-          content: Text(
-            [
-              L10n.t('profitChartSourceHelp'),
-              L10n.t('profitChartCarryHelp'),
-              if (_demo == null)
-                L10n.t('profitChartBackfillHelp')
-                    .replaceAll('{action}', L10n.t('backfillTitle')),
-            ].join('\n\n'),
-            style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (_selectedRange == ChartPeriod.today) ...[
+                Text(
+                  StockConfig.sessionHelp(widget.ledger?.stocks ?? const []),
+                  style: TextStyles.body13.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+                StockTradingHours(widget.ledger?.stocks ?? const []),
+              ] else
+                Text(
+                  [
+                    L10n.t('profitChartSourceHelp'),
+                    L10n.t('profitChartCarryHelp'),
+                    if (widget.targetCurrency != AppConfig.defaultCurrency)
+                      L10n.t('profitChartRateHelp'),
+                    if (_demo == null)
+                      L10n.t('profitChartBackfillHelp')
+                          .replaceAll('{action}', L10n.t('backfillTitle')),
+                  ].join('\n'),
+                  style: TextStyles.body13.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+            ],
           ),
         ),
       ),
@@ -531,7 +556,7 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget>
           PositionedDirectional(
             end: 0,
             width: 48,
-            height: 28,
+            height: height,
             child: AppPopupMenuButton<VoidCallback>(
               key: const ValueKey('profit-corrections'),
               tooltip:

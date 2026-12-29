@@ -1,5 +1,5 @@
-• W podziale aktywów stuknij „Inne” i sprawdź kwoty pod wykresem. Stuknij ponownie, aby je ukryć.
-• Pokaż i ukryj godzinę ostatniej aktualizacji. Sprawdź nazewnictwo w sekcji kryptowalut.
+• Zaktualizuj aplikację z kompilacji 154 bez jej usuwania i sprawdź modele agentów. Analizy z kompilacji 133 i starszych nie zostaną przeniesione.
+• Odśwież przegląd i wróć do akcji. Sprawdź, czy dzisiejszy wynik i wykres aktualizują się mimo wolnego wczytywania kryptowalut.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

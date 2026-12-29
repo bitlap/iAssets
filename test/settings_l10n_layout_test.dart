@@ -1,4 +1,3 @@
-import 'package:assets/models/settings/open_source_lib.dart';
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
 import 'package:assets/widgets/common/app_colors.dart';
@@ -26,7 +25,7 @@ void main() {
   tearDown(() => L10n.applyLanguage(L10n.langZh));
 
   for (final brightness in Brightness.values) {
-    testWidgets('设置说明弹窗关闭按钮统一蓝底白字及高度：$brightness', (tester) async {
+    testWidgets('反馈弹窗关闭按钮使用蓝底白字及统一高度：$brightness', (tester) async {
       final previous = AppColors.isDark ? Brightness.dark : Brightness.light;
       AppColors.applyBrightness(brightness);
       addTearDown(() => AppColors.applyBrightness(previous));
@@ -42,103 +41,33 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      for (final label in [
-        SettingsConfig.feedbackLabel,
-        SettingsConfig.openSourceLabel,
-      ]) {
-        final scroll = find.byType(Scrollable).first;
-        await tester.scrollUntilVisible(
-          find.text(label),
-          300,
-          scrollable: scroll,
-        );
-        await tester.ensureVisible(find.text(label));
-        await tester.tap(find.text(label));
-        await tester.pumpAndSettle();
-        if (label == SettingsConfig.openSourceLabel) {
-          final libs = tester.getRect(
-            find.text(SettingsConfig.licenseSectionLibs),
-          );
-          final sources = tester.getRect(
-            find.text(SettingsConfig.licenseSectionData),
-          );
-          expect(libs.left, sources.left);
-          expect(libs.right, sources.right);
-          final names = [
-            openSourceLibs.first,
-            openSourceLibs.last,
-            dataSources.first,
-          ];
-          for (final item in names) {
-            final name = find.descendant(
-              of: find.byType(Dialog),
-              matching: find.text(item.name),
-            );
-            expect(tester.getTopLeft(name).dx, closeTo(libs.left + 12.5, 1));
-          }
-        }
-        final text = find.text(AppConfig.btnClose).last;
-        final action = find
-            .ancestor(of: text, matching: find.byType(FilledButton))
-            .first;
-        final button = tester.widget<FilledButton>(action);
-        expect(
-          button.style!.backgroundColor!.resolve({}),
-          AppColors.primaryButton,
-          reason: label,
-        );
-        expect(button.style!.foregroundColor!.resolve({}), AppColors.onAccent);
-        expect(tester.getSize(action).height, greaterThanOrEqualTo(48));
-        await tester.tap(text);
-        await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull, reason: label);
-      }
+      final label = SettingsConfig.feedbackLabel;
+      final scroll = find.byType(Scrollable).first;
+      await tester.scrollUntilVisible(
+        find.text(label),
+        300,
+        scrollable: scroll,
+      );
+      await tester.ensureVisible(find.text(label));
+      await tester.tap(find.text(label));
+      await tester.pumpAndSettle();
+      final text = find.text(AppConfig.btnClose).last;
+      final action = find
+          .ancestor(of: text, matching: find.byType(FilledButton))
+          .first;
+      final button = tester.widget<FilledButton>(action);
+      expect(
+        button.style!.backgroundColor!.resolve({}),
+        AppColors.primaryButton,
+        reason: label,
+      );
+      expect(button.style!.foregroundColor!.resolve({}), AppColors.onAccent);
+      expect(tester.getSize(action).height, greaterThanOrEqualTo(48));
+      await tester.tap(text);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
     });
   }
-
-  testWidgets('横屏大字时许可说明可滚动，关闭按钮不被正文挤出', (tester) async {
-    tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = const Size(640, 320);
-    addTearDown(tester.view.reset);
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: AppTheme.data(Brightness.light),
-        builder: (context, child) => MediaQuery(
-          data: MediaQuery.of(context)
-              .copyWith(textScaler: TextScaler.linear(2)),
-          child: child!,
-        ),
-        home: SettingsPage(
-          currentCurrency: 'USD',
-          onCurrencyChanged: (_) {},
-          onSortChanged: (_) {},
-          onSortDirectionChanged: (_) {},
-        ),
-      ),
-    );
-    await tester.pumpAndSettle();
-    final entry = find.text(SettingsConfig.openSourceLabel);
-    await tester.scrollUntilVisible(
-      entry,
-      180,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.ensureVisible(entry);
-    await tester.pumpAndSettle();
-    await tester.tap(entry);
-    await tester.pumpAndSettle();
-    final close = find.text(AppConfig.btnClose).last;
-    final title = find.text(SettingsConfig.openSourceTitle).last;
-    expect(close.hitTestable(), findsOneWidget);
-    final y = tester.getTopLeft(close).dy;
-    await tester.drag(title, const Offset(0, -140));
-    await tester.pumpAndSettle();
-    expect(tester.getTopLeft(close).dy, y);
-    await tester.tap(close);
-    await tester.pumpAndSettle();
-    expect(find.byType(Dialog), findsNothing);
-    expect(tester.takeException(), isNull);
-  });
 
   for (final outcome in ['success', 'false', 'exception']) {
     testWidgets('设置评分直接打开 App Store 评价页：$outcome', (tester) async {

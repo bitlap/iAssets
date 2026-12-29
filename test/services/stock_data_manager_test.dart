@@ -3,6 +3,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:assets/l10n/l10n.dart';
+import 'package:assets/utils/exchange_session.dart';
 import 'package:assets/services/stock_name_service.dart';
 import 'package:assets/services/serde/converters.dart';
 
@@ -40,6 +41,19 @@ class StubQuoteService implements StockQuoteService {
   StockQuote? getCachedQuote(String secid) => quotes[secid];
 }
 
+class _PartialQuotes extends StubQuoteService {
+  _PartialQuotes(super.quotes, this.cached, this.requestedTime)
+    : super(fresh: true);
+  final StockQuote cached;
+  final DateTime requestedTime;
+  @override
+  DateTime? requestedAt(String secid) =>
+      secid == '105.B' ? requestedTime : super.requestedAt(secid);
+  @override
+  StockQuote? getCachedQuote(String secid) =>
+      secid == '105.B' ? cached : super.getCachedQuote(secid);
+}
+
 class StubNameService extends StockNameService {
   final Future<StockSearchResult> Function(StockSearchResult) resolver;
   StubNameService(this.resolver);
@@ -55,6 +69,77 @@ void main() {
 
   tearDown(() => L10n.applyLanguage('zh'));
 
+  test('同一批一只失败可用已核验缓存补齐，全失败不能推进估值', () async {
+    final now = DateTime.now();
+    final session = StockSession.at('America/New_York', now, official: true);
+    final at = now.isBefore(session.close) ? now : session.close;
+    StockQuote item(String ticker) => StockQuote(
+      code: ticker,
+      name: ticker,
+      currentPrice: 12,
+      previousClose: 10,
+      changePercent: 20,
+      market: 'NASDAQ',
+      fromProvider: true,
+      marketTime: at,
+    );
+    final stocks = [stock(symbol: 'A'), stock(symbol: 'B')];
+    final service = _PartialQuotes({'105.A': item('A')}, item('B'), now);
+    final recovered = <String>[];
+    Future<Map<String, StockQuote?>> fetch() => StockDataManager.fetchQuotes(
+      service,
+      stocks,
+      force: true,
+      forSampling: true,
+      onRecovered: recovered.add,
+    );
+    final result = await fetch();
+    expect(recovered, ['105.B']);
+    expect(StockDataManager.canSample(stocks, result, now: now), true);
+    expect(service.requestedAt('105.B'), now);
+    service.quotes.clear();
+    expect(await fetch(), isEmpty);
+  });
+
+  test('行情补位仅限同一证券、当前交易时段、有效期内的报价', () {
+    final time = DateTime.utc(2026, 12, 28, 16, 1);
+    final close = DateTime.utc(2026, 12, 28, 21);
+    bool valid(
+      DateTime at, {
+      DateTime? now,
+      double? previous = 10,
+      String code = 'TEST',
+    }) => StockDataManager.reusableQuote(
+      stock(),
+      StockQuote(
+        code: code,
+        name: code,
+        market: 'NASDAQ',
+        currentPrice: 12,
+        changePercent: 1,
+        marketTime: at,
+        fromProvider: true,
+        previousClose: previous,
+      ),
+      at,
+      now ?? time,
+    );
+    expect(valid(time.subtract(const Duration(minutes: 4))), isTrue);
+    expect(valid(time.subtract(const Duration(minutes: 15))), isFalse);
+    expect(valid(time, previous: null), isFalse);
+    expect(valid(time, code: 'OTHER'), isFalse);
+    expect(valid(time.add(const Duration(seconds: 1))), isFalse);
+    expect(
+      valid(close.subtract(const Duration(minutes: 1)), now: close),
+      isFalse,
+    );
+    expect(valid(close, now: close.add(const Duration(minutes: 2))), isTrue);
+    final open = DateTime.utc(2026, 12, 28, 14, 30);
+    expect(
+      valid(open.subtract(const Duration(minutes: 1)), now: open),
+      isFalse,
+    );
+  });
   test('持仓缺价、无效价格、交易冲突或缺汇率时跳过曲线采样', () {
     final a = stock(symbol: 'A');
     final b = stock(symbol: 'B');

@@ -8,6 +8,7 @@ import 'package:assets/models/dividend_announcement.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/services/corporate_action_service.dart';
 import 'package:assets/services/icloud_storage.dart';
+import 'package:assets/services/stock_data_manager.dart';
 import 'package:assets/services/serde/reliable_stock_store.dart';
 import 'package:assets/services/serde/converters.dart';
 import 'package:assets/services/serde/stock_snapshot.dart';
@@ -55,7 +56,91 @@ class _DueSplitService extends CorporateActionService {
 }
 
 void main() {
+  test('公司行动核验不能跨开盘、倒退或超过六小时', () {
+    final now = DateTime.utc(2026, 12, 28, 14, 31);
+    bool valid(DateTime checked) =>
+        CorporateActionService.verificationCurrent(stock(), checked, now);
+    expect(valid(now.subtract(const Duration(minutes: 2))), isFalse);
+    expect(
+      StockDataManager.marketOpenedSince(
+        [stock()],
+        now.subtract(const Duration(minutes: 2)),
+        now,
+      ),
+      isTrue,
+    );
+    expect(
+      StockDataManager.marketOpenedSince(
+        [stock()],
+        now.subtract(const Duration(seconds: 30)),
+        now,
+      ),
+      isFalse,
+    );
+    expect(valid(now.subtract(const Duration(seconds: 30))), isTrue);
+    expect(valid(now.add(const Duration(seconds: 1))), isFalse);
+    expect(
+      CorporateActionService.verificationCurrent(
+        stock(),
+        now,
+        now.add(const Duration(hours: 6)),
+      ),
+      isFalse,
+    );
+  });
   TestWidgetsFlutterBinding.ensureInitialized();
+  test('US calendar outage permits verified current history only, including two accounts and fractional shares', () async {
+    final now = DateTime.utc(2026, 12, 28, 16);
+    var stamp = now;
+    var calls = 0, calendarCalls = 0;
+    final service = CorporateActionService(
+      clock: () => now,
+      client: MockClient((req) async {
+        if (req.url.host == 'api.nasdaq.com') {
+          calendarCalls++;
+          return http.Response('timeout', 503);
+        }
+        calls++;
+        final seconds = stamp.millisecondsSinceEpoch ~/ 1000;
+        return http.Response(
+          jsonEncode({
+            'chart': {
+              'result': [
+                {
+                  'meta': {
+                    'symbol': 'TEST',
+                    'exchangeTimezoneName': 'America/New_York',
+                    'regularMarketTime': seconds,
+                  },
+                  'timestamp': [seconds],
+                },
+              ],
+            },
+          }),
+          200,
+        );
+      }),
+    );
+    addTearDown(service.dispose);
+    final first = stock(shares: 0.0184), second = first.openIn('Broker');
+    final positions = [first, second];
+    expect(
+      await service.performanceStatus(positions, {}),
+      CorporatePerformanceStatus.ready,
+    );
+    expect(calls, 1);
+    stamp = now.subtract(const Duration(days: 3));
+    expect(
+      await service.performanceStatus(positions, {}),
+      CorporatePerformanceStatus.unavailable,
+    );
+    expect(calendarCalls, 1);
+    expect(
+      const CorporateActionResult([], partial: true).canVerifyHistory,
+      isFalse,
+    );
+  });
+
   test('同一拆股逐账户确认，全部处理后才能继续记录收益', () async {
     final first = stock(), other = stock().openIn('IBKR');
     final service = _DueSplitService();

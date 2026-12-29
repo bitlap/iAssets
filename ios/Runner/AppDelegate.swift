@@ -32,6 +32,20 @@ import workmanager_apple
       CryptoStorage.handle(call, result: result)
     }
     let pro = FlutterMethodChannel(name: "org.bitlap.assets/pro", binaryMessenger: messenger)
+    #if IASSETS_SIMULATOR_PRO && targetEnvironment(simulator)
+    // Use the same session-only entitlement in foreground and background engines.
+    if ProcessInfo.processInfo.environment["IASSETS_STOREKIT"] != "1" {
+      pro.setMethodCallHandler { call, result in
+        guard call.method == "status" else { return result(FlutterMethodNotImplemented) }
+        result([
+          "kind": "simulator",
+          "appTransactionEnvironment": "simulator",
+          "products": [],
+        ] as [String: Any])
+      }
+      return
+    }
+    #endif
     pro.setMethodCallHandler { call, result in
       guard !background || call.method == "status" else {
         return result(FlutterMethodNotImplemented)
@@ -56,7 +70,11 @@ import workmanager_apple
     withCompletionHandler completionHandler: @escaping () -> Void
   ) {
     let request = response.notification.request
-    if request.identifier.hasPrefix(MaturityNotifications.prefix),
+    if request.identifier.hasPrefix(ExploreBridge.prefix) {
+      pendingWidgetDestination = "explore"
+      widgetNavigationChannel?.invokeMethod("openDestination", arguments: "explore")
+      completionHandler()
+    } else if request.identifier.hasPrefix(MaturityNotifications.prefix),
        let dates = request.content.userInfo["dates"] as? String {
       pendingWidgetDestination = "income:" + dates
       widgetNavigationChannel?.invokeMethod("openDestination", arguments: pendingWidgetDestination)
@@ -70,7 +88,10 @@ import workmanager_apple
     _ center: UNUserNotificationCenter, willPresent notification: UNNotification,
     withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
   ) {
-    if notification.request.identifier.hasPrefix(MaturityNotifications.prefix) {
+    if notification.request.identifier.hasPrefix(ExploreBridge.prefix) {
+      // Most feed updates arrive while the user is reading the app.
+      completionHandler([.banner, .list, .sound])
+    } else if notification.request.identifier.hasPrefix(MaturityNotifications.prefix) {
       completionHandler([.banner, .sound])
     } else {
       super.userNotificationCenter(center, willPresent: notification, withCompletionHandler: completionHandler)
@@ -120,6 +141,7 @@ import workmanager_apple
 
     flutterEngine = FlutterEngine(name: "assets engine")
     flutterEngine.run()
+    ExploreBridge.shared.install(flutterEngine)
     GeneratedPluginRegistrant.register(with: flutterEngine)
     materialChannel = FlutterMethodChannel(
       name: "org.bitlap.assets/material", binaryMessenger: flutterEngine.binaryMessenger)
@@ -858,7 +880,7 @@ private enum MaturityNotifications {
         let status = await center.notificationSettings().authorizationStatus
         result(status == .authorized || status == .provisional || status == .ephemeral)
       case "request":
-        result(try await center.requestAuthorization(options: [.alert, .sound]))
+        result(try await center.requestAuthorization(options: [.alert, .sound, .badge]))
       case "settings":
         result(await UIApplication.shared.open(URL(string: UIApplication.openNotificationSettingsURLString)!))
       case "schedule":

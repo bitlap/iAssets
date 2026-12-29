@@ -51,6 +51,22 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  testWidgets('模拟器免内购时不展示套餐、恢复或订阅管理', (tester) async {
+    status = {'kind': 'simulator', 'appTransactionEnvironment': 'simulator'};
+    await open(tester);
+    expect(find.text(L10n.t('proActive')), findsOneWidget);
+    expect(find.text(L10n.t('proContinue')), findsOneWidget);
+    expect(find.text(L10n.t('proAllUnlocked')), findsOneWidget);
+    await tester.drag(find.byType(ListView), const Offset(0, -3000));
+    await tester.pumpAndSettle();
+    expect(find.text(L10n.t('proRestoreShort')), findsNothing);
+    expect(find.text(L10n.t('proManage')), findsNothing);
+    await tester.tap(purchaseButton);
+    await tester.pumpAndSettle();
+    expect(purchased, isEmpty);
+    expect(find.byType(ProPage), findsNothing);
+  });
+
   for (final succeeds in [false, true]) {
     testWidgets('恢复购买结束才提示结果，失败不提示成功且2秒关闭：$succeeds', (tester) async {
       final pending = Completer<void>();
@@ -167,7 +183,9 @@ void main() {
         250,
       );
       expect(find.text(L10n.t('proLegacyTestingHint')), findsOneWidget);
-      await tester.tap(find.text(L10n.t('proRestoreShort')).first);
+      final restore = find.text(L10n.t('proRestoreShort')).hitTestable().first;
+      await tester.scrollUntilVisible(restore, 120);
+      await tester.tap(restore);
       await tester.pumpAndSettle();
       expect(find.text(L10n.t('proNoPurchasesTesting')), findsOneWidget);
       expect(service.isPro, isFalse);

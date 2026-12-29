@@ -46,6 +46,29 @@ void main() {
   });
   tearDown(() => service.dispose());
 
+  test(
+    'simulator Pro is session-only and never purchases or restores',
+    () async {
+      snapshot = {
+        'kind': 'simulator',
+        'appTransactionEnvironment': 'simulator',
+      };
+      await service.initialize();
+      expect(service.isPro, isTrue);
+      expect(service.portfolioAccessKnown, isTrue);
+      expect(service.access.canAddStock(100), isTrue);
+      expect(service.legacyVerified, isFalse);
+      expect(service.canPurchase, isFalse);
+      expect(await service.purchase(ProService.lifetime), 'unavailable');
+      await service.restore();
+      expect(calls, ['status']);
+
+      snapshot['appTransactionEnvironment'] = 'production';
+      await service.refresh();
+      expect(service.isPro, isFalse);
+    },
+  );
+
   test('free stock limit counts all holdings, Pro has no limit', () {
     const free = ProAccess();
     expect(free.canAddStock(2), isTrue);

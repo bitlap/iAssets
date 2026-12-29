@@ -19,6 +19,7 @@ import '../common/dialog_utils.dart';
 enum ProReason {
   general,
   forecast,
+  explore,
   stockLimit,
   assetTypeLimit,
   assetRecordLimit,
@@ -34,6 +35,7 @@ String _reasonKey(ProReason reason) => switch (reason) {
   ProReason.crypto => 'proReasonCrypto',
   ProReason.backup => 'proReasonBackup',
   ProReason.customStock => 'proReasonCustom',
+  ProReason.explore => 'proReasonExplore',
   ProReason.forecast => 'forecastDetail',
   ProReason.general => 'proFeatures',
 };
@@ -47,78 +49,134 @@ Future<void> showProPage(
 
 Future<bool> ensurePro(
   BuildContext context, {
+  bool Function()? isActive,
   ProReason reason = ProReason.general,
 }) async {
-  if (ProService.instance.isPro) return true;
+  final service = ProService.instance;
+  if (service.isPro) return true;
+  await service.resolveAccess();
+  if (!context.mounted ||
+      ModalRoute.of(context)?.isCurrent == false ||
+      isActive?.call() == false) {
+    return false;
+  }
+  if (service.isPro) return true;
   await showProPage(context, reason: reason);
-  return ProService.instance.isPro;
+  return service.isPro;
 }
 
 const _gold = Color(0xFFE5C286);
 const _navy = Color(0xFF142B43);
 
-class ProGate extends StatelessWidget {
-  const ProGate({super.key});
+class ProBenefitsButton extends StatelessWidget {
+  const ProBenefitsButton({super.key, required this.reason});
+  final ProReason reason;
+
   @override
-  Widget build(BuildContext context) => Center(
-    child: SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(24, 24, 24, 90),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 80,
-            height: 80,
-            decoration: BoxDecoration(
-              color: _gold.withValues(alpha: .14),
-              borderRadius: BorderRadius.circular(26),
-            ),
-            child: const Icon(
-              Icons.account_balance_wallet_outlined,
-              size: 36,
-              color: Color(0xFFB18A49),
-            ),
-          ),
-          const SizedBox(height: 24),
-          Text(
-            L10n.t('proCryptoTitle'),
-            style: TextStyle(
-              fontSize: 23,
-              fontWeight: FontWeight.w700,
-              color: AppColors.textPrimary,
-            ),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 12),
-          Text(
-            L10n.t('proCryptoDescription'),
-            style: TextStyle(
-              fontSize: 14,
-              height: 1.7,
-              color: AppColors.textSecondary,
-            ),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 28),
-          FilledButton.icon(
-            style: FilledButton.styleFrom(
-              backgroundColor: AppColors.primaryButton,
-              foregroundColor: Colors.white,
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 15),
-            ),
-            onPressed: () => showProPage(context, reason: ProReason.crypto),
-            icon: const Icon(Icons.auto_awesome, size: 18),
-            label: Text(L10n.t('proView')),
-          ),
-          const SizedBox(height: 14),
-          Text(
-            L10n.t('proLegacyHint'),
-            style: TextStyle(fontSize: 12, color: AppColors.textTertiary),
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ),
+  Widget build(BuildContext context) => FilledButton.icon(
+    style: FilledButton.styleFrom(
+      backgroundColor: AppColors.primaryButton,
+      foregroundColor: Colors.white,
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 15),
     ),
+    onPressed: () => showProPage(context, reason: reason),
+    icon: const Icon(Icons.auto_awesome, size: 18),
+    label: Text(L10n.t('proView')),
+  );
+}
+
+class ProGate extends StatelessWidget {
+  const ProGate.crypto({super.key})
+    : reason = ProReason.crypto,
+      viewportHeight = null;
+
+  const ProGate.forecast({super.key, required this.viewportHeight})
+    : reason = ProReason.forecast;
+
+  final ProReason reason;
+  final double? viewportHeight;
+
+  // Reserve the taller translation on both pages, including large text.
+  // Only the selected text is painted and exposed to accessibility.
+  Widget _copy({
+    required String crypto,
+    required String forecast,
+    required TextStyle style,
+  }) => IndexedStack(
+    alignment: Alignment.center,
+    index: reason == ProReason.crypto ? 0 : 1,
+    children: [
+      for (final key in [crypto, forecast])
+        Text(L10n.t(key), style: style, textAlign: TextAlign.center),
+    ],
+  );
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, bounds) {
+      // Center relative to the home page, including any tabs above this pane.
+      final header = viewportHeight == null
+          ? 0.0
+          : (viewportHeight! - bounds.maxHeight).clamp(0.0, bounds.maxHeight);
+      return Center(
+        child: SingleChildScrollView(
+          primary: false,
+          padding: EdgeInsets.fromLTRB(24, 24, 24, 90 + header),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 430),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 80,
+                  height: 80,
+                  decoration: BoxDecoration(
+                    color: _gold.withValues(alpha: .14),
+                    borderRadius: BorderRadius.circular(26),
+                  ),
+                  child: const Icon(
+                    Icons.workspace_premium_outlined,
+                    size: 36,
+                    color: Color(0xFFB18A49),
+                  ),
+                ),
+                const SizedBox(height: 24),
+                _copy(
+                  crypto: 'proCryptoTitle',
+                  forecast: 'assetForecast',
+                  style: TextStyle(
+                    fontSize: 23,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 300),
+                  child: _copy(
+                    crypto: 'proCryptoDescription',
+                    forecast: 'forecastDetail',
+                    style: TextStyle(
+                      fontSize: 14,
+                      height: 1.7,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 28),
+                ProBenefitsButton(reason: reason),
+                const SizedBox(height: 14),
+                Text(
+                  L10n.t('proLegacyHint'),
+                  style: TextStyle(fontSize: 12, color: AppColors.textTertiary),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          ),
+        ).withScrollEdges(),
+      );
+    },
   );
 }
 
@@ -134,10 +192,9 @@ class _ProPageState extends State<ProPage> {
   late final ProService service = widget.service ?? ProService.instance;
   String? _selected;
   bool _upgradeLifetime = false;
+  bool get _testAccess => service.isInternal || service.isSimulatorPro;
   bool get _permanent =>
-      service.isInternal ||
-      service.kind == 'legacy' ||
-      service.kind == 'lifetime';
+      _testAccess || service.kind == 'legacy' || service.kind == 'lifetime';
   bool get _showPlans => !_permanent && (!service.isPro || _upgradeLifetime);
   String get _selectedId => _upgradeLifetime
       ? ProService.lifetime
@@ -247,29 +304,28 @@ class _ProPageState extends State<ProPage> {
     builder: (context, _) => Scaffold(
       backgroundColor: AppColors.surface,
       appBar: AppBar(
-        title: const Text(
-          'iAssets Pro',
-          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
-        ),
-        actions: [
-          ConstrainedBox(
-            constraints: BoxConstraints(
-              maxWidth: MediaQuery.sizeOf(context).width * .45,
-            ),
-            child: Tooltip(
-              message: L10n.t('proRestoreShort'),
-              child: TextButton(
-                onPressed: service.busy ? null : _restore,
-                child: Text(
-                  L10n.t('proRestoreShort'),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+        title: Text('iAssets Pro', style: TextStyles.appBarTitle),
+        actions: _testAccess
+            ? null
+            : [
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: MediaQuery.sizeOf(context).width * .45,
+                  ),
+                  child: Tooltip(
+                    message: L10n.t('proRestoreShort'),
+                    child: TextButton(
+                      onPressed: service.busy ? null : _restore,
+                      child: Text(
+                        L10n.t('proRestoreShort'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ),
                 ),
-              ),
-            ),
-          ),
-          const SizedBox(width: 8),
-        ],
+                const SizedBox(width: 8),
+              ],
       ),
       bottomNavigationBar: OperationFeedbackAnchor(child: _bottomBar()),
       body: ListView(
@@ -379,12 +435,12 @@ class _ProPageState extends State<ProPage> {
           Wrap(
             alignment: WrapAlignment.center,
             children: [
-              if (!service.isInternal)
+              if (!_testAccess)
                 TextButton(
                   onPressed: service.busy ? null : _restore,
                   child: Text(L10n.t('proRestoreShort')),
                 ),
-              if (!service.isInternal)
+              if (!_testAccess)
                 TextButton(
                   onPressed: () => _open(PlatformServices.termsUrl),
                   child: Text(L10n.t('proTerms')),
@@ -629,6 +685,18 @@ class _ProPageState extends State<ProPage> {
         'forecastReview',
         'forecastCompareDetail',
       ),
+      (
+        Icons.auto_awesome,
+        const Color(0xFF7961CB),
+        'exploreTitle',
+        'proBenefitExploreDetail',
+      ),
+      (
+        Icons.more_horiz,
+        const Color(0xFF637B96),
+        'proBenefitMore',
+        'assetComingSoonDesc',
+      ),
     ];
     return Column(
       children: [
@@ -692,6 +760,7 @@ class _ProPageState extends State<ProPage> {
   String _membershipStatus() {
     final title = L10n.t(switch (service.kind) {
       'internal' => 'internalPro',
+      'simulator' => 'proActive',
       'legacy' => 'proLegacy',
       'lifetime' => 'proLifetimeActive',
       _ => 'proSubscriptionActive',

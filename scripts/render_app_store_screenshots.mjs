@@ -11,6 +11,10 @@ if (args.length !== 3) {
   throw new Error('用法：node scripts/render_app_store_screenshots.mjs <原图根目录> <PNG输出目录> <安装playwright的目录>');
 }
 const [sourceRoot, outputRoot, playwrightRoot] = args.map(p => path.resolve(p));
+const relativeOutput = path.relative(path.join(root, 'output'), outputRoot);
+if (relativeOutput === '..' || relativeOutput.startsWith('..' + path.sep) || path.isAbsolute(relativeOutput)) {
+  throw new Error('商店排版图只能保存在 output/ 下');
+}
 if (sourceRoot === outputRoot) throw new Error('原图与输出目录必须分离');
 const require = createRequire(path.join(playwrightRoot, 'package.json'));
 const { chromium } = require('playwright');

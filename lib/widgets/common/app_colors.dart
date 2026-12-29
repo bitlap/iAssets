@@ -76,8 +76,7 @@ class AppColors {
       isDark ? const Color(0xFF48484A) : const Color(0xFFAEAEB2);
   static Color get switchInactiveTrack =>
       isDark ? const Color(0xFF3A3A3C) : const Color(0xFFE5E5EA);
-  static Color get switchInactiveThumb =>
-      isDark ? const Color(0xFF8E8E93) : const Color(0xFFFFFFFF);
+  static Color get switchInactiveThumb => textSecondary;
 
   // 功能色
   static Color get accent =>

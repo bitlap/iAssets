@@ -1,0 +1,1014 @@
+import '../common/dialog_utils.dart' show InfoDialog, showAppTimePicker;
+
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io' show Platform;
+
+import 'package:flutter/foundation.dart' show listEquals, mapEquals;
+import 'package:material_ui/material_ui.dart';
+import 'package:intl/intl.dart' show DateFormat, NumberFormat;
+import 'package:url_launcher/url_launcher.dart';
+
+import 'model_usage_panel.dart';
+import 'explore_unread_badge.dart';
+import 'report_progress.dart';
+import '../../ai/feeds/company_sources.dart';
+import '../../ai/feeds/feed_catalog.dart';
+import '../../ai/feeds/feed_discovery.dart';
+import '../../ai/feeds/protocols/feed_protocols.dart';
+import '../../ai/feeds/feed_source.dart';
+import '../../ai/core/research_failure.dart';
+import '../common/empty_state_widget.dart';
+import '../common/search_loading_indicator.dart';
+import '../common/sliver_empty_state.dart';
+import '../../ai/feeds/feed_rights.dart';
+import '../../ai/models/model_calls.dart';
+import '../../ai/models/model_capabilities.dart';
+import '../../ai/core/research_agent.dart';
+import '../../ai/feeds/company_agents.dart';
+import '../../ai/feeds/starter_agents.dart';
+import '../../ai/core/research_limits.dart';
+import '../../ai/storage/research_credential.dart';
+import '../../ai/research/research_desk.dart';
+import '../common/notification_prompt.dart';
+import '../../services/notification_access.dart';
+import '../../services/demo/demo_research.dart';
+import '../../ai/models/research_models.dart';
+import '../../ai/core/research_plan.dart';
+import '../../ai/core/research_presets.dart';
+import '../../ai/core/research_runtime.dart';
+import '../../ai/storage/research_store.dart';
+import '../../l10n/l10n.dart';
+import '../../services/stock_search_service.dart';
+import '../../services/stock_name_service.dart';
+import '../../models/stock_search_models.dart';
+import '../../utils/stock_name.dart';
+import '../../utils/center_toast.dart';
+import '../../utils/market_util.dart';
+import '../../utils/date_time_util.dart';
+import '../common/app_action_button.dart';
+import '../common/app_choice_chip.dart';
+import '../common/app_filter_dropdown.dart';
+import '../common/app_filter_tabs.dart';
+import '../common/app_colors.dart';
+import '../common/data_load_status.dart';
+import '../common/app_button_style.dart';
+import '../common/app_glass.dart';
+import '../common/form_sheet.dart'
+    show AppFormFieldGroup, AppFormSpacing, appInputDecoration;
+import '../common/app_option_tile.dart';
+import '../common/app_switch.dart';
+import '../common/app_popup_menu.dart';
+import '../common/app_menu_selection.dart';
+import '../common/app_ui.dart';
+import '../common/app_tap_surface.dart';
+import '../common/confirm_delete_dialog.dart';
+import '../common/detail_panel.dart';
+import '../common/sensitive_text.dart';
+
+part 'agent_directory.dart';
+part 'explore_feedback.dart';
+part 'explore_style.dart';
+part 'explore_editor.dart';
+part 'automation_settings.dart';
+part 'explore_key.dart';
+part 'explore_memory.dart';
+part 'explore_history.dart';
+part 'explore_news.dart';
+part 'report_reader.dart';
+part 'evidence_details.dart';
+part 'explore_filter_tabs.dart';
+part 'note_details.dart';
+part 'model_picker.dart';
+part 'model_badges.dart';
+part 'feed_picker.dart';
+part 'discover_feeds.dart';
+part 'research_picker.dart';
+
+String _service(ModelService service) =>
+    service == ModelService.rules ? L10n.t('activityDisabled') : service.label;
+
+Widget _emptyResults({
+  required IconData icon,
+  required String title,
+  List<Widget> header = const [],
+  Widget? footer,
+  ScrollPhysics? physics,
+}) => CustomScrollView(
+  physics: physics,
+  slivers: [
+    if (header.isNotEmpty)
+      SliverPadding(
+        padding: _pagePadding.copyWith(bottom: 0),
+        sliver: SliverList.list(children: header),
+      ),
+    SliverEmptyState(
+      footer: footer,
+      child: EmptyStateWidget(icon: icon, title: title),
+    ),
+  ],
+);
+
+Widget _noMatches() =>
+    _emptyResults(icon: Icons.search_off_outlined, title: L10n.t('aiNoMatch'));
+
+const _sectionIconSize = 18.0;
+
+Widget _sectionHeading(IconData icon, String title, {Widget? trailing}) => Row(
+  spacing: AppLayout.sectionGap,
+  children: [
+    Icon(icon, size: _sectionIconSize, color: AppColors.accent),
+    Expanded(
+      child: Semantics(
+        header: true,
+        child: Text(title, style: TextStyles.sectionTitle),
+      ),
+    ),
+    ?trailing,
+  ],
+);
+
+Widget _sectionAction(
+  IconData icon,
+  String tooltip,
+  VoidCallback? onPressed, {
+  Key? key,
+  Color? color,
+  double size = 20,
+}) => IconButton(
+  key: key,
+  tooltip: tooltip,
+  icon: Icon(icon, size: size),
+  color: color ?? AppColors.accent,
+  style: IconButton.styleFrom(tapTargetSize: MaterialTapTargetSize.shrinkWrap),
+  padding: EdgeInsets.zero,
+  alignment: AlignmentDirectional.centerEnd,
+  constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+  onPressed: onPressed,
+);
+
+Widget _frame(
+  BuildContext context,
+  String title,
+  Widget child, {
+  List<Widget>? actions,
+  double maxWidth = 720,
+}) => Scaffold(
+  backgroundColor: AppColors.surfaceMuted,
+  appBar: AppBar(
+    toolbarHeight: 48,
+    centerTitle: true,
+    titleSpacing: AppLayout.sectionGap,
+    backgroundColor: AppColors.surfaceMuted,
+    scrolledUnderElevation: 0,
+    leadingWidth: 64,
+    leading: Center(
+      child: _navGlass(
+        IconButton(
+          key: const ValueKey('explore-back'),
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+          icon: const Icon(Icons.arrow_back_ios_new, size: 18),
+          onPressed: () => Navigator.maybePop(context),
+        ),
+      ),
+    ),
+    title: Text(
+      title,
+      style: TextStyles.appBarTitle,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+    ),
+    actions: actions == null || actions.isEmpty
+        ? null
+        : [
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: 10),
+              child: _navGlass(
+                Row(mainAxisSize: MainAxisSize.min, children: actions),
+              ),
+            ),
+          ],
+  ),
+  body: SafeArea(
+    top: false,
+    child: Center(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: maxWidth),
+        child: child,
+      ),
+    ),
+  ),
+);
+
+Widget _options(List<Widget> items) => DetailPanel.list(
+  child: Material(
+    type: MaterialType.transparency,
+    child: AppOptionList(children: items),
+  ),
+);
+
+Future<bool> showResearchPreview(BuildContext context) async {
+  final preview = ExplorePage.preview(canStart: true);
+  return await Navigator.push<bool>(
+        context,
+        MaterialPageRoute(builder: (_) => preview),
+      ) ??
+      false;
+}
+
+class ExplorePage extends StatefulWidget {
+  const ExplorePage({
+    super.key,
+    required this.store,
+    this.desk,
+    this.initialNews,
+    this.newsOnly = false,
+    this.holdingName,
+  }) : canStart = false;
+
+  ExplorePage.preview({super.key, this.holdingName, this.canStart = false})
+    : newsOnly = false,
+      initialNews = null,
+      store = MemoryResearchStore(),
+      desk = DemoResearchDesk();
+
+  bool get preview => desk is DemoResearchDesk;
+  final bool canStart;
+  final bool newsOnly;
+  final ({String agentId, String sourceId})? initialNews;
+  final ResearchDesk? desk;
+  final String? Function(ResearchStock)? holdingName;
+  final ResearchStore store;
+  @override
+  State<ExplorePage> createState() => _ExplorePageState();
+}
+
+class _ExplorePageState extends State<ExplorePage>
+    with _ReportReader<ExplorePage> {
+  @override
+  ResearchAgent get agent => _agent;
+  @override
+  _ReportNotebook get notebook => _notebook;
+  @override
+  late final ResearchDesk desk =
+      widget.desk ??
+      (widget.store is SqliteResearchStore
+          ? ResearchDesk.shared
+          : ResearchDesk(transient: true));
+  List<ResearchAgent>? _agents;
+  final _companies = <String, CompanyAgent>{};
+
+  List<ResearchAgent> _localized(List<ResearchAgent> agents) => [
+    for (final agent in localizedAgents(agents))
+      _companies.localizeAgent(agent),
+  ];
+  FeedLibrary library = {};
+  List<ModelProfile> models = const [];
+  List<ModelProfile> readyModels = const [];
+  bool _ready(ModelProfile p) => p.remote && readyModels.any(p.matches);
+
+  Future<void> _refreshReady() async {
+    final available = <ModelProfile>[];
+    for (final m in models.where((m) => m.remote)) {
+      if (await widget.store.isModelReady(m)) {
+        available.add(m);
+      }
+    }
+    readyModels = available;
+  }
+
+  bool _error = false;
+  int _index = 0;
+  final _visited = <String>{};
+
+  Future<void> _refreshOnOpen(ResearchAgent current) async {
+    if (desk.transient ||
+        desk.generatingReport(current.id) ||
+        current.plan.paused ||
+        current.plan.sources.isEmpty ||
+        !_visited.add(current.id)) {
+      return;
+    }
+    try {
+      await desk.refresh(current, onOpen: true);
+    } catch (error) {
+      _visited.remove(current.id);
+      if (mounted && _agents!.isNotEmpty && _agent.id == current.id) {
+        CenterToast.error(context, _problem(error));
+      }
+    }
+  }
+
+  ResearchAgent get _agent => _agents![_index];
+
+  @override
+  void initState() {
+    super.initState();
+    L10n.notifier.addListener(_languageChanged);
+    _load();
+    unawaited(_loadCompanyNames());
+  }
+
+  Future<void> _loadCompanyNames() async {
+    // The optional catalog must not delay opening saved agents or reports.
+    try {
+      final companies = await CompanyAgent.load();
+      if (!mounted) return;
+      for (final company in companies) {
+        _companies['US:${company.stock.code}'] = company;
+      }
+      _languageChanged();
+    } catch (_) {
+      // Keep the names already saved with each agent.
+    }
+  }
+
+  void _languageChanged() {
+    if (_agents != null) setState(() => _agents = _localized(_agents!));
+  }
+
+  @override
+  void dispose() {
+    L10n.notifier.removeListener(_languageChanged);
+    super.dispose();
+  }
+
+  Future<List<ResearchAgent>> _loadWorkspace() async {
+    final store = widget.store;
+    if (!await store.initialized()) {
+      final agents = await starterAgents(
+        alerts: !desk.transient && await NotificationAccess.defaultAlerts(),
+      );
+      final initial = await store.loadLibrary(const []);
+      final sources = CompanySources.extend(
+        initial,
+        agents.expand((a) => a.plan.sources),
+      );
+      await store.save(agents, library: sources, onlyIfNew: true);
+      // Startup scheduling runs before the first workspace exists.
+      final saved = await store.load();
+      try {
+        await desk.schedule(saved);
+      } catch (_) {
+        if (mounted) CenterToast.warning(context, L10n.t('exploreFailure'));
+      }
+      return saved;
+    }
+    return store.load();
+  }
+
+  Future<void> _load() async {
+    if (_error) setState(() => _error = false);
+    try {
+      await desk.load();
+      models = await widget.store.loadModels();
+      await _refreshReady();
+      final loaded = switch (desk) {
+        DemoResearchDesk demo => await demo.samples(researchPresets(L10n.t)),
+        _ => await _loadWorkspace(),
+      };
+      library = await widget.store.loadLibrary(loaded);
+      if (mounted) {
+        final target = widget.initialNews;
+        final destination = target == null
+            ? -1
+            : loaded.indexWhere(
+                (a) =>
+                    a.id == target.agentId &&
+                    desk.journal(a.id).unread.containsKey(target.sourceId) &&
+                    a.plan.sources.any(
+                      (f) =>
+                          FeedSource(f.address, f.branch).id == target.sourceId,
+                    ),
+              );
+        setState(() {
+          _agents = _localized(loaded);
+          final ongoing = _agents!.indexWhere(
+            (a) => desk.generatingReport(a.id),
+          );
+          final pending = _agents!.indexWhere(
+            (a) => desk.manualReport(a.id) != null,
+          );
+          _index = destination >= 0
+              ? destination
+              : ongoing >= 0
+              ? ongoing
+              : pending >= 0
+              ? pending
+              : 0;
+        });
+        if (!widget.newsOnly && destination >= 0 && target != null) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (!mounted ||
+                ModalRoute.isCurrentOf(context) != true ||
+                _agents!.isEmpty ||
+                _agent.id != target.agentId) {
+              return;
+            }
+            _openNews(
+              context,
+              agent: _agent,
+              desk: desk,
+              notebook: _notebook,
+              needsModel: !desk.transient && !_ready(_agent.profile),
+              edit: () => _edit(_Section.agent),
+              initialSource: target.sourceId,
+            );
+          });
+        }
+        if (loaded.isNotEmpty) unawaited(_refreshOnOpen(_agent));
+      }
+    } catch (_) {
+      if (mounted) setState(() => _error = true);
+    }
+  }
+
+  _ReportNotebook get _notebook => (
+    read: () => _agent,
+    stopSharing: () async {
+      final updated = await desk.stopSharing(_agent);
+      if (!mounted) return;
+      setState(
+        () => _agents = [
+          for (final a in _agents!) a.id == updated.id ? updated : a,
+        ],
+      );
+    },
+    edit: (report, note) => _edit(_Section.note, note: note, report: report),
+    removed: (report) {
+      if (!mounted) return;
+      final kept = _agent.notes.where((n) => n.origin != report.key).toList();
+      if (kept.length != _agent.notes.length) {
+        setState(
+          () =>
+              _agents = [..._agents!]..[_index] = _agent.copyWith(notes: kept),
+        );
+      }
+    },
+  );
+
+  Future<void> _models() async {
+    await _openModels(null);
+    if (mounted) setState(() {});
+  }
+
+  Future<ModelProfile?> _openModels(ModelProfile? selection) =>
+      Navigator.push<ModelProfile>(
+        context,
+        MaterialPageRoute<ModelProfile>(
+          builder: (_) => _ModelList(
+            selection: selection,
+            ready: _ready,
+            models: () => models,
+            users: (m) => _agents!
+                .where((a) => m.matches(a.profile))
+                .map((a) => a.name)
+                .toList(),
+            edit: (initial, replacing) async {
+              await _edit(
+                _Section.model,
+                initial: initial,
+                replacing: replacing,
+              );
+              await _refreshReady();
+            },
+            remove: (old) => _changeLibrary(old, null),
+          ),
+        ),
+      );
+
+  Future<void> _changeLibrary(
+    ModelProfile? old,
+    ModelProfile? replacement,
+  ) async {
+    final before = _agents!;
+    final nextModels = [
+      for (final m in models)
+        if (old == null || !m.matches(old)) m,
+      ?replacement,
+    ];
+    final next = [
+      for (final a in before)
+        if (old != null && old.matches(a.profile))
+          a.copyWith(profile: replacement ?? const ModelProfile())
+        else
+          a,
+    ];
+    await widget.store.save(next, library: library, models: nextModels);
+    if (mounted) {
+      setState(() {
+        models = nextModels;
+        readyModels = readyModels
+            .where((m) => nextModels.any(m.matches))
+            .toList();
+        _agents = next;
+      });
+    }
+    if (old == null) return;
+    try {
+      if (!desk.transient &&
+          old.remote &&
+          (replacement == null || !old.matches(replacement))) {
+        final credential = ResearchCredential.forModel(old);
+        await credential.clearVerification(desk.archive.db);
+        await credential.delete();
+      }
+      for (final (i, a) in before.indexed) {
+        if (identical(a, next[i])) continue;
+        if (!desk.transient) {
+          await ModelCalls(desk.archive.db, a.id).clearCache();
+        }
+        await desk.edited(a, next[i]);
+      }
+    } catch (_) {
+      if (mounted) {
+        CenterToast.warning(context, L10n.t('operationStorageError'));
+      }
+    }
+  }
+
+  Future<void> _edit(
+    _Section section, {
+    ResearchAgent? template,
+    ResearchNote? note,
+    ResearchReport? report,
+    ModelProfile? initial,
+    ModelProfile? replacing,
+  }) async {
+    final original = _agents!;
+    final position = _index;
+    // Global settings and creation also work with an empty workspace.
+    final agent = original.isEmpty
+        ? ResearchAgent(id: 'draft', name: 'iAssets')
+        : _agent;
+    final creating = section == _Section.create;
+    final initialPlan = creating
+        ? ResearchPlan(
+            alerts: !desk.transient && await NotificationAccess.defaultAlerts(),
+          )
+        : agent.plan;
+    if (!mounted) return;
+    Future<void> save(ResearchAgent? updated, FeedLibrary? sources) async {
+      if (section == _Section.model) {
+        await _changeLibrary(replacing, updated!.profile);
+        return;
+      }
+      if (updated != null &&
+          (section == _Section.agent || section == _Section.create)) {
+        final previousModel = creating ? const ModelProfile() : agent.profile;
+        if ((updated.plan.startsReportComparedTo(initialPlan) ||
+                !updated.profile.matches(previousModel)) &&
+            (!_ready(updated.profile) ||
+                !await widget.store.isModelReady(updated.profile))) {
+          throw StateError('Verified model required');
+        }
+      }
+      if (sources != null) {
+        final rebound = rebindSources(original, library, sources);
+        await widget.store.save(rebound, library: sources);
+        if (mounted) {
+          setState(() {
+            library = sources;
+            _agents = rebound;
+          });
+        }
+        try {
+          for (final (i, a) in original.indexed) {
+            if (!listEquals(a.plan.sources, rebound[i].plan.sources)) {
+              await desk.edited(a, rebound[i]);
+            }
+          }
+          await desk.schedule(rebound);
+        } catch (_) {
+          if (mounted) {
+            CenterToast.warning(context, L10n.t('exploreFailure'));
+          }
+        }
+        return;
+      }
+      final next = [...original];
+      if (updated == null) {
+        next.removeAt(position);
+      } else if (section == _Section.create) {
+        next.add(updated);
+      } else {
+        next[position] = updated;
+      }
+      final updatedLibrary =
+          updated != null &&
+              (section == _Section.agent || section == _Section.create)
+          ? CompanySources.extend(library, updated.plan.sources)
+          : library;
+      await widget.store.save(next, library: updatedLibrary);
+      library = updatedLibrary;
+      try {
+        if (section == _Section.note && updated != null) {
+          desk.notesEdited(agent, updated);
+        } else if (section != _Section.create) {
+          await desk.edited(agent, updated);
+        }
+        await desk.schedule(next);
+      } catch (_) {
+        if (mounted) {
+          CenterToast.warning(context, L10n.t('exploreFailure'));
+        }
+      }
+      if (updated != null &&
+          (section == _Section.create ||
+              (section == _Section.agent &&
+                  (agent.plan.paused ||
+                      !listEquals(
+                        agent.plan.sources,
+                        updated.plan.sources,
+                      )))) &&
+          updated.plan.sources.isNotEmpty &&
+          !updated.plan.paused) {
+        _visited.remove(updated.id);
+        unawaited(_refreshOnOpen(updated));
+      }
+      if (mounted) {
+        setState(() {
+          _agents = _localized(next);
+          if (section != _Section.model) {
+            _index = updated == null
+                ? next.isEmpty
+                      ? 0
+                      : position.clamp(0, next.length - 1)
+                : next.indexOf(updated);
+          }
+        });
+      }
+    }
+
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ValueListenableBuilder(
+          valueListenable: L10n.notifier,
+          builder: (_, _, _) {
+            final localized = _localized(original);
+            final current = localized.isEmpty ? agent : localized[position];
+            return _Editor(
+              initialPlan: creating ? initialPlan : current.plan,
+              section: section,
+              demo: desk.transient,
+              protocols: desk.protocols,
+              calls: section == _Section.model && !desk.transient
+                  ? ModelCalls(desk.archive.db, agent.id)
+                  : null,
+              original: current,
+              template: template != null
+                  ? _localized([template]).single
+                  : template,
+              chooseModel: _openModels,
+              ready: _ready,
+              initialModel: initial,
+              replacing: replacing,
+              library: library,
+              holdingName: widget.holdingName,
+              companies: _companies,
+              note: note,
+              report: report,
+              names: localized
+                  .where((a) => section == _Section.create || a.id != agent.id)
+                  .map((a) => a.name.toLowerCase())
+                  .toSet(),
+              save: save,
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _settingsMenu() {
+    PopupMenuItem<VoidCallback> entry(
+      IconData icon,
+      String label,
+      VoidCallback open,
+    ) => PopupMenuItem<VoidCallback>(
+      value: open,
+      child: Row(
+        spacing: 12,
+        children: [
+          Icon(icon, size: 20, color: AppColors.accent),
+          Expanded(child: Text(L10n.t(label), style: _ExploreText.title)),
+        ],
+      ),
+    );
+    return AppPopupMenuButton<VoidCallback>(
+      key: const ValueKey('explore-settings'),
+      tooltip: L10n.t('settingsTitle'),
+      icon: Icon(Icons.settings_outlined, color: AppColors.accent),
+      constraints: const BoxConstraints(minWidth: 172, maxWidth: 260),
+      onSelected: (open) => open(),
+      itemBuilder: (_) => [
+        entry(Icons.hub_outlined, 'exploreModel', _models),
+        entry(Icons.rss_feed, 'exploreFeed', () => _edit(_Section.feed)),
+      ],
+    );
+  }
+
+  Widget _agentSettings(ResearchAgent agent, {required bool setup}) =>
+      appOptionTile(
+        key: const ValueKey('agent-settings'),
+        leading: Icon(Icons.tune, size: 20, color: AppColors.accent),
+        title: Text(L10n.t(_Section.agent.label), style: _ExploreText.title),
+        subtitle: _tileDetail(
+          Text(
+            setup
+                ? L10n.t('selectTestedModel')
+                : [
+                    agent.profile.model,
+                    if (agent.plan.stocks.isNotEmpty)
+                      agent.plan.stocks.map((s) => s.code).join(' · '),
+                    _countLabel('exploreFeed', agent.plan.sources.length),
+                  ].join(' · '),
+            style: _ExploreText.detail,
+          ),
+        ),
+        trailing: _disclosure,
+        onTap: () => _edit(_Section.agent),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    if (_agents == null) {
+      return _frame(
+        context,
+        L10n.t('exploreTitle'),
+        _error
+            ? Center(
+                child: AppActionButton(
+                  onTap: _load,
+                  text: L10n.t('activityRetry'),
+                ),
+              )
+            : const Center(child: CircularProgressIndicator()),
+      );
+    }
+    if (_agents!.isEmpty) {
+      return _frame(
+        context,
+        L10n.t('exploreTitle'),
+        _emptyResults(
+          icon: Icons.smart_toy_outlined,
+          title: L10n.t('profitNoData'),
+          footer: Padding(
+            padding: _pagePadding,
+            child: Builder(
+              builder: (anchor) => AppActionButton(
+                text: L10n.t('exploreNew'),
+                autoLoading: false,
+                onTap: () => _create(anchor, above: true),
+              ),
+            ),
+          ),
+        ),
+        actions: _actions(),
+      );
+    }
+    // A split pane already has its own workspace below this route.
+    final target = widget.initialNews;
+    if (widget.newsOnly && target != null && _agent.id == target.agentId) {
+      return _frame(
+        context,
+        L10n.t('exploreNews'),
+        _News(
+          agent: _agent,
+          desk: desk,
+          detail: true,
+          initialSource: target.sourceId,
+          notebook: _notebook,
+          needsModel: !desk.transient && !_ready(_agent.profile),
+          edit: () => _edit(_Section.agent),
+        ),
+      );
+    }
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final safe = MediaQuery.paddingOf(context);
+        return _workspace(
+          context,
+          constraints.maxWidth - safe.horizontal >= 820,
+        );
+      },
+    );
+  }
+
+  void _selectAgent(int i) {
+    if (i < 0 || i >= _agents!.length) return;
+    unawaited(desk.markAgentRead(_agents![i].id));
+    if (i == _index) return;
+    setState(() => _index = i);
+    unawaited(_refreshOnOpen(_agent));
+  }
+
+  Widget _workspace(BuildContext context, bool split) {
+    final agent = _agent;
+    final setup = !desk.transient && !_ready(agent.profile);
+    final overview = <Widget>[
+      _interactivePanel(
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _sectionHeading(
+              Icons.smart_toy_outlined,
+              L10n.t('exploreAgents'),
+              trailing: _sectionAction(
+                Icons.search,
+                L10n.t('exploreAgents'),
+                () => _browse(_AgentList.mine),
+                key: const ValueKey('find-agent'),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppLayout.sectionGap),
+              child: _AgentStrip(
+                desk: desk,
+                agents: _agents!,
+                selectedId: agent.id,
+                onPick: _selectAgent,
+              ),
+            ),
+          ],
+        ),
+      ),
+      _gap,
+      if (setup) ...[
+        _options([_agentSettings(agent, setup: true)]),
+        _gap,
+      ],
+      _News(
+        key: ValueKey(agent.id),
+        showHistory: !split,
+        agent: agent,
+        desk: desk,
+        notebook: _notebook,
+        needsModel: setup,
+        edit: () => _edit(_Section.agent),
+      ),
+      if (!widget.preview && !setup) ...[
+        _gap,
+        _options([_agentSettings(agent, setup: false)]),
+      ],
+    ];
+    final privacy = DetailPanel(
+      children: [
+        _sectionHeading(Icons.shield_outlined, L10n.t('researchPrivacy')),
+        _explanation('researchDisclaimer'),
+      ],
+    );
+    final panes = Row(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(
+          flex: 6,
+          child: ListView(
+            primary: !split,
+            key: ValueKey('researcher-${agent.id}'),
+            padding: _pagePadding,
+            children: [
+              if (widget.preview && !split) ...[
+                Text(L10n.t('guideDemo'), style: _ExploreText.detail),
+                _gap,
+              ],
+              ...overview,
+              _gap,
+              if (!widget.preview)
+                privacy
+              else if (widget.canStart)
+                AppActionButton(
+                  key: const ValueKey('start-explore'),
+                  text: '${L10n.t("exploreTitle")} · Pro',
+                  onTap: () => Navigator.pop(context, true),
+                ),
+            ],
+          ),
+        ),
+        if (split)
+          Expanded(
+            flex: 5,
+            child: _History(
+              desk,
+              journal,
+              scopeName,
+              _openHistorical,
+              notebook,
+              key: ValueKey(agent.id),
+              embedded: true,
+            ),
+          ),
+      ],
+    );
+    return _frame(
+      context,
+      L10n.t(widget.preview ? 'demoResearch' : 'exploreTitle'),
+      widget.preview && split
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: _pagePadding.copyWith(bottom: 0),
+                  child: Text(L10n.t('guideDemo'), style: _ExploreText.detail),
+                ),
+                Expanded(child: panes),
+              ],
+            )
+          : panes,
+      maxWidth: split ? 1240 : 720,
+      actions: widget.preview ? null : _actions(),
+    );
+  }
+
+  List<Widget> _actions() => [
+    _settingsMenu(),
+    Builder(
+      builder: (anchor) => IconButton(
+        key: const ValueKey('new-researcher'),
+        tooltip: L10n.t('exploreNew'),
+        onPressed: () => _create(anchor),
+        icon: Icon(Icons.add, color: AppColors.accent),
+      ),
+    ),
+  ];
+
+  Future<void> _create(BuildContext anchor, {bool above = false}) async {
+    final canCopy = researchTemplates(_agents!, L10n.t).isNotEmpty;
+    PopupMenuItem<VoidCallback> option(
+      String key,
+      String label,
+      IconData icon,
+      VoidCallback action, {
+      bool enabled = true,
+    }) => PopupMenuItem<VoidCallback>(
+      key: ValueKey(key),
+      value: action,
+      enabled: enabled,
+      child: Row(
+        spacing: 12,
+        children: [
+          Icon(
+            icon,
+            size: 20,
+            color: enabled ? AppColors.accent : AppColors.iconMuted,
+          ),
+          Expanded(
+            child: Text(
+              L10n.t(label),
+              style: enabled ? _ExploreText.title : _ExploreText.detail,
+            ),
+          ),
+        ],
+      ),
+    );
+    final action = await showAppMenu<VoidCallback>(
+      context: anchor,
+      preferAbove: above,
+      alignEnd: !above,
+      constraints: const BoxConstraints(minWidth: 208, maxWidth: 300),
+      items: [
+        option(
+          'agent-entry-blank',
+          'marketCustom',
+          Icons.edit_outlined,
+          () => _edit(_Section.create),
+        ),
+        option(
+          'agent-from-preset',
+          'createFromPreset',
+          Icons.dashboard_outlined,
+          () => _browse(_AgentList.presets),
+        ),
+        option(
+          'agent-copy',
+          'copyAgent',
+          Icons.copy_outlined,
+          () => _browse(_AgentList.copies),
+          enabled: canCopy,
+        ),
+      ],
+    );
+    if (mounted) action?.call();
+  }
+
+  Future<void> _browse(_AgentList mode) async {
+    final choice = await Navigator.push<_AgentEntry>(
+      context,
+      MaterialPageRoute(builder: (_) => _AgentDirectory(_agents!, mode)),
+    );
+    if (!mounted || choice == null) return;
+    if (mode == _AgentList.mine) {
+      _selectAgent(_agents!.indexWhere((a) => a.id == choice.agent!.id));
+      return;
+    }
+    ResearchAgent? template = choice.agent;
+    if (choice.company case final company?) {
+      template = company.build(await CompanySources.load(), library);
+    } else if (template != null) {
+      template = mode == _AgentList.presets
+          ? sectorTemplate(template, library)
+          : resolveTemplate(template, library);
+    }
+    if (mounted) await _edit(_Section.create, template: template);
+  }
+}

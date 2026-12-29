@@ -10,7 +10,7 @@ import io.flutter.plugin.common.MethodChannel
 /** WorkManager uses its own Flutter engine without a MainActivity. */
 class ValuationBridgePlugin : FlutterPlugin, ActivityAware {
     private var channels = emptyList<MethodChannel>()
-    private var hasActivity = false
+    @Volatile private var hasActivity = false
 
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         val context = binding.applicationContext
@@ -55,7 +55,14 @@ class ValuationBridgePlugin : FlutterPlugin, ActivityAware {
                 }
             }
         }
-        channels = listOf(buildChannel, integrityChannel, cryptoChannel)
+        val explore = MethodChannel(messenger, "org.bitlap.assets/explore",
+            io.flutter.plugin.common.StandardMethodCodec.INSTANCE, messenger.makeBackgroundTaskQueue())
+        val bridge = ExploreBridge(context)
+        explore.setMethodCallHandler { call, result ->
+            if (!hasActivity && call.method !in setOf("alert", "hasKey", "readKey")) result.notImplemented()
+            else bridge.handle(call, result)
+        }
+        channels = listOf(buildChannel, integrityChannel, cryptoChannel, explore)
     }
 
     @Suppress("DEPRECATION")

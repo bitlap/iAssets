@@ -10,6 +10,7 @@ import '../models/asset_account.dart';
 import '../models/deposit_term.dart';
 import 'serde/replicated_document.dart';
 import 'icloud_storage.dart';
+import 'notification_access.dart';
 
 typedef ReminderRule = ({int days, bool sameDay});
 typedef MaturityAlert = ({TimeDeposit deposit, DateTime time});
@@ -77,7 +78,7 @@ class ReminderSettings {
 }
 
 class DepositReminders {
-  static const channel = MethodChannel('org.bitlap.assets/deposit-reminders');
+  static const channel = NotificationAccess.channel;
   static final instance = DepositReminders();
   static const maxRequests = 60;
   static String day(DateTime d) =>
@@ -153,7 +154,7 @@ class DepositReminders {
           ? ReminderSettings()
           : ReminderSettings.decode(raw);
       if (raw == null) {
-        final granted = await allowed() || await allowed(request: true);
+        final granted = await NotificationAccess.requestAtStartup();
         await channel.invokeMethod<void>('write', settings.encode());
         if (!granted) return;
       }
@@ -170,11 +171,8 @@ class DepositReminders {
     return raw == null ? ReminderSettings() : ReminderSettings.decode(raw);
   }
 
-  Future<bool> allowed({bool request = false}) async =>
-      await channel.invokeMethod<bool>(request ? 'request' : 'authorized') ??
-      false;
   Future<void> _apply(ReminderSettings settings) async {
-    final alerts = settings.enabled && await allowed()
+    final alerts = settings.enabled && await NotificationAccess.allowed()
         ? settings.alerts(await pendingDeposits(), DateTime.now())
         : <MaturityAlert>[];
     await channel.invokeMethod<void>('schedule', requests(alerts));

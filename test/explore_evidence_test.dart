@@ -1,0 +1,1206 @@
+import 'dart:async';
+
+import 'package:assets/ai/storage/article_cache.dart';
+
+import 'package:assets/ai/core/research_agent.dart';
+import 'package:assets/ai/core/research_failure.dart';
+import 'package:assets/ai/core/research_runtime.dart';
+import 'package:assets/ai/core/research_plan.dart';
+import 'package:assets/ai/feeds/feed_source.dart';
+import 'package:assets/ai/models/model_calls.dart';
+import 'package:assets/ai/research/research_desk.dart';
+import 'package:assets/ai/storage/research_database.dart';
+import 'package:assets/ai/storage/research_store.dart';
+import 'package:assets/l10n/l10n.dart';
+import 'package:assets/utils/date_time_util.dart';
+import 'package:assets/widgets/common/app_colors.dart';
+import 'package:assets/widgets/common/app_theme.dart';
+import 'package:assets/widgets/common/empty_state_widget.dart';
+import 'package:assets/widgets/explore/explore_page.dart';
+import 'package:assets/widgets/explore/report_progress.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+class _Archive extends ResearchArchive {
+  _Archive() : super(const ResearchDatabase(null));
+  @override
+  Future<FeedBatch?> sharedBatch(
+    String agent,
+    FeedSource feed,
+    int checked, {
+    required bool manual,
+    required int interval,
+  }) async => null;
+  @override
+  Future<ArticleIndex> articleIndex(
+    String id,
+    List<PublicEvidence> events,
+  ) async => {};
+  @override
+  Future<Map<String, String>> reportIndex(String id) async => {};
+  @override
+  Future<
+    ({
+      Set<String> stories,
+      int updates,
+      int added,
+      List<PublicEvidence> accepted,
+    })
+  >
+  ingest(
+    ResearchAgent agent,
+    String origin,
+    List<PublicEvidence> batch,
+    Map<String, String> bodies,
+    int now, {
+    FeedSource? scheduledFeed,
+    String? feedKey,
+    Map<String, String> guids = const {},
+    bool manual = false,
+  }) async =>
+      (stories: <String>{}, updates: 0, added: batch.length, accepted: batch);
+
+  final MemoryEntry row = (
+    event: (
+      id: 'story',
+      version: 1,
+      branch: ResearchBranch.company,
+      publishedAt: DateTime(2026),
+      source: Uri.parse('https://example.org/story'),
+      fact: 'Story title',
+    ),
+    body: '',
+    sequence: 1,
+    corrected: false,
+  );
+  @override
+  Future<Map<String, Journal>> load({bool includeReports = true}) async => {};
+  @override
+  Future<List<MemoryEntry>> versions(String id, String event) async => [
+    row,
+    (
+      event: (
+        id: row.event.id,
+        version: 0,
+        branch: row.event.branch,
+        publishedAt: DateTime(2025),
+        source: row.event.source,
+        fact: 'Original title',
+      ),
+      body: '',
+      sequence: 0,
+      corrected: false,
+    ),
+  ];
+  Completer<bool>? pending;
+  Completer<MemoryReview>? pendingSearch;
+  @override
+  Future<bool> current(
+    String id,
+    List<PublicEvidence> packet, {
+    bool ignoreMissing = false,
+  }) => pending?.future ?? Future.value(true);
+  @override
+  Future<MemoryReview> review(
+    ResearchAgent agent, {
+    String query = '',
+    int days = 90,
+    int limit = 40,
+    ReportLinkFilter filterBy = ReportLinkFilter.all,
+    DateTime? now,
+  }) async => query.isNotEmpty && pendingSearch != null
+      ? pendingSearch!.future
+      : MemoryReview(
+          entries: filterBy.matches(true) ? [row] : [],
+          bins: [1],
+          sources: {'example.org': 1},
+          sinceReport: null,
+          current: 1,
+          linked: 1,
+          previous: 0,
+          revisions: 0,
+          cursor: 1,
+          tracking: [],
+          packet: [row.event],
+          days: days,
+          boundary: DateTime(2026),
+        );
+}
+
+class _ReadyStore extends MemoryResearchStore {
+  @override
+  Future<bool> isModelReady(ModelProfile model) async => model.remote;
+}
+
+class _Desk extends ResearchDesk {
+  _Desk({Future<List<PublicEvidence>> Function(FeedSource)? fetch})
+    : super(fetcher: fetch ?? (_) async => []);
+
+  void clearReports(String id) {
+    journal(id).reports.clear();
+    notifyListeners();
+  }
+
+  final _archive = _Archive();
+  @override
+  _Archive get archive => _archive;
+}
+
+void main() {
+  for (final newsOnly in [true, false]) {
+    testWidgets(
+      'stock shortcut (existing pane: $newsOnly) selects the owning agent and expands only the latest unread source',
+      (t) async {
+        final store = MemoryResearchStore();
+        final desk = ResearchDesk(transient: true);
+        const first = (
+          address: 'https://example.org/a',
+          branch: ResearchBranch.company,
+          purpose: 'First source',
+        );
+        const second = (
+          address: 'https://example.org/b',
+          branch: ResearchBranch.company,
+          purpose: 'Second source',
+        );
+        final one = FeedSource(first.address, first.branch).id;
+        final two = FeedSource(second.address, second.branch).id;
+        await store.save([
+          ResearchAgent(
+            id: 'other',
+            name: 'Other',
+            plan: const ResearchPlan(paused: true, subscriptions: [first]),
+          ),
+          ResearchAgent(
+            id: 'target',
+            name: 'Target',
+            plan: const ResearchPlan(
+              paused: true,
+              subscriptions: [first, second],
+            ),
+          ),
+        ]);
+        desk.journal('target').unread.addAll({one: 1, two: 2});
+        await t.pumpWidget(
+          MaterialApp(
+            home: ExplorePage(
+              store: store,
+              desk: desk,
+              initialNews: desk.latestUnread,
+              newsOnly: newsOnly,
+            ),
+          ),
+        );
+        await t.pumpAndSettle();
+        expect(find.text('Second source'), findsOneWidget);
+        final tiles = t.widgetList<ExpansionTile>(find.byType(ExpansionTile));
+        expect(tiles.first.key, PageStorageKey(two));
+        expect(tiles.first.initiallyExpanded, isTrue);
+        expect(desk.latestUnread, (agentId: 'target', sourceId: one));
+        await t.ensureVisible(find.text('First source'));
+        await t.tap(find.text('First source'));
+        await t.pumpAndSettle();
+        expect(desk.latestUnread, isNull);
+      },
+    );
+  }
+  testWidgets('new feedback remembers by default, opt-out survives reopening', (
+    t,
+  ) async {
+    L10n.applyLanguage('zh');
+    final store = _ReadyStore();
+    final desk = ResearchDesk(transient: true);
+    final model = ModelProfile.presets.first;
+    final agent = ResearchAgent(id: 'memory', name: 'Research', profile: model);
+    await store.save([agent], models: [model]);
+    final report = ResearchReport(
+      DateTime(2026),
+      'model',
+      [_Archive().row.event],
+      [
+        (text: 'Test finding', evidenceIds: {'story'}),
+      ],
+    );
+    await desk.report(agent.id, report);
+    await t.pumpWidget(
+      MaterialApp(
+        home: ExplorePage(store: store, desk: desk),
+      ),
+    );
+    await t.pumpAndSettle();
+    Finder key(String id) => find.byKey(ValueKey(id));
+    Future<void> tap(String id) async {
+      final f = key(id);
+      if (f.evaluate().isEmpty) {
+        await t.scrollUntilVisible(
+          f,
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+      }
+      await t.ensureVisible(f);
+      await t.pumpAndSettle();
+      await t.tap(f);
+      await t.pumpAndSettle();
+    }
+
+    await tap('latest-report');
+    await tap('rating-5');
+    expect(t.widget<Switch>(key('remember-feedback')).value, isTrue);
+    await tap('save-feedback');
+    expect(report.feedback!.sharedWith(model), isTrue);
+    await tap('remember-feedback');
+    await tap('save-feedback');
+    expect(report.feedback!.sharedWith(model), isFalse);
+    await t.pageBack();
+    await t.pumpAndSettle();
+    await tap('latest-report');
+    await t.scrollUntilVisible(
+      key('remember-feedback'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(t.widget<Switch>(key('remember-feedback')).value, isFalse);
+  });
+
+  test(
+    'large refreshes skip cached sources and merge concurrent requests',
+    () async {
+      final requested = <String>[];
+      final desk = _Desk(
+        fetch: (feed) async {
+          requested.add(feed.address);
+          return [];
+        },
+      );
+      ResearchAgent build(String id, int count) => ResearchAgent(
+        id: id,
+        name: id,
+        plan: ResearchPlan(
+          subscriptions: [
+            for (var i = 0; i < count; i++)
+              (
+                address: 'https://example.org/rss/$i',
+                branch: ResearchBranch.company,
+                purpose: id,
+              ),
+          ],
+        ),
+      );
+      final a = build('A', 180);
+      await Future.wait([
+        desk.refresh(a, onOpen: true),
+        desk.refresh(build('B', 180), onOpen: true),
+      ]);
+      expect(requested, hasLength(180));
+      expect(requested.toSet(), hasLength(180));
+      requested.clear();
+      await desk.refresh(a, onOpen: true);
+      expect(requested, isEmpty);
+      await desk.refresh(build('A', 181), onOpen: true);
+      expect(requested, ['https://example.org/rss/180']);
+      expect(desk.refreshProgress('A')?.total, 1);
+      await desk.refresh(a, manual: true);
+      expect(requested, hasLength(181));
+    },
+  );
+
+  testWidgets(
+    'retry feedback stays on the failing source and respects cooldown',
+    (t) async {
+      L10n.applyLanguage('en');
+      addTearDown(() => L10n.applyLanguage('zh'));
+      final store = MemoryResearchStore();
+      final pending = Completer<List<PublicEvidence>>();
+      var calls = 0;
+      final desk = _Desk(
+        fetch: (f) async {
+          if (++calls == 1) throw TimeoutException('offline');
+          return pending.future;
+        },
+      );
+      final feed = FeedSource(
+        'https://example.org/news',
+        ResearchBranch.company,
+      );
+      await store.save([
+        ResearchAgent(
+          id: 'retry',
+          name: 'Agent',
+          plan: ResearchPlan(
+            subscriptions: [
+              (
+                address: feed.address,
+                branch: feed.branch,
+                purpose: 'Test news',
+              ),
+            ],
+          ),
+        ),
+      ]);
+      await t.pumpWidget(
+        MaterialApp(
+          home: ExplorePage(store: store, desk: desk),
+        ),
+      );
+      await t.pumpAndSettle();
+      for (final target in [
+        find.byKey(const ValueKey('open-news')),
+        find.text('Test news'),
+        find.byKey(ValueKey('retry-${feed.id}')),
+      ]) {
+        await t.ensureVisible(target);
+        await t.pumpAndSettle();
+        await t.tap(target);
+        await t.pump();
+        if (calls < 2) await t.pumpAndSettle();
+      }
+      await t.pump();
+      final button = find.byKey(ValueKey('retry-${feed.id}'));
+      final spinner = find.byKey(ValueKey('retry-progress-${feed.id}'));
+      expect(spinner, findsOneWidget);
+      expect(t.widget<TextButton>(button).onPressed, isNull);
+      pending.completeError(ResearchFailure.httpStatus(429, retryAfter: '60'));
+      await t.pumpAndSettle();
+      expect(spinner, findsNothing);
+      expect(
+        find.descendant(of: button, matching: find.byIcon(Icons.schedule)),
+        findsOneWidget,
+      );
+      expect(t.widget<TextButton>(button).onPressed, isNull);
+      expect(calls, 2);
+      await t.pump(const Duration(seconds: 3));
+      await t.pumpWidget(const SizedBox.shrink());
+    },
+  );
+
+  testWidgets('news status shows the first retry time across blocked sites', (
+    t,
+  ) async {
+    L10n.applyLanguage('en');
+    addTearDown(() => L10n.applyLanguage('zh'));
+    final store = MemoryResearchStore();
+    final retry = DateTime.now().add(const Duration(minutes: 2));
+    final desk = _Desk(
+      fetch: (f) async {
+        if (f.address.contains('a.example')) {
+          throw ResearchFailure(
+            'searchRateLimitShort',
+            status: 429,
+            retryAt: retry,
+          );
+        }
+        throw ResearchFailure.httpStatus(503, retryAfter: '600');
+      },
+    );
+    await store.save([
+      ResearchAgent(
+        id: 'blocked',
+        name: 'Blocked',
+        plan: ResearchPlan(
+          subscriptions: [
+            for (final host in ['a', 'b'])
+              (
+                address: 'https://$host.example.org/news',
+                branch: ResearchBranch.company,
+                purpose: host,
+              ),
+          ],
+        ),
+      ),
+    ]);
+    await t.pumpWidget(
+      MaterialApp(
+        home: ExplorePage(store: store, desk: desk),
+      ),
+    );
+    await t.pumpAndSettle();
+    final label = t
+        .widget<Text>(find.byKey(const ValueKey('news-refresh-status')))
+        .data!;
+    expect(label, contains('2 / 2'));
+    expect(label, isNot(contains('+0')));
+    expect(label, contains(AppDateTime.timestamp(retry, seconds: true)));
+  });
+
+  testWidgets(
+    'open refreshes each active agent once, with progress and per-source failures',
+    (t) async {
+      L10n.applyLanguage('zh');
+      final store = MemoryResearchStore();
+      final gate = Completer<List<PublicEvidence>>();
+      var requests = 0;
+      final retry = DateTime.now().add(const Duration(minutes: 5));
+      final desk = _Desk(
+        fetch: (feed) async {
+          requests++;
+          if (requests == 2) return gate.future;
+          if (requests == 3) {
+            throw ResearchFailure(
+              'searchRateLimitShort',
+              status: 429,
+              retryAt: retry,
+            );
+          }
+          return [];
+        },
+      );
+      await store.save([
+        for (final id in ['A', 'B', 'C'])
+          ResearchAgent(
+            id: id,
+            name: id,
+            plan: ResearchPlan(
+              paused: id == 'C',
+              subscriptions: [
+                for (final n in [1, 2])
+                  (
+                    address: 'https://example.org/$id/$n',
+                    branch: ResearchBranch.company,
+                    purpose: id,
+                  ),
+              ],
+            ),
+          ),
+      ]);
+      Widget page() => MaterialApp(
+        home: ExplorePage(store: store, desk: desk),
+      );
+      Future<void> pick(String id) async {
+        await t.tap(find.byKey(ValueKey('agent-choice-$id')));
+        await t.pumpAndSettle();
+      }
+
+      String status() => t
+          .widget<Text>(find.byKey(const ValueKey('news-refresh-status')))
+          .data!;
+      await t.pumpWidget(page());
+      await t.pump();
+      await t.pump();
+      expect(requests, 2);
+      expect(status(), contains('1/2'));
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      gate.complete([desk.archive.row.event]);
+      await t.pumpAndSettle();
+      expect(status(), contains('2/2'));
+      expect(status(), contains('+1'));
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      await pick('B');
+      expect(desk.journal('B').checked, hasLength(1));
+      expect(
+        status(),
+        '${L10n.t("aiRefreshFailed")} · 1 / 2 · ${L10n.t("analysisRetry")} · ${AppDateTime.timestamp(retry, seconds: true)}',
+      );
+      await pick('C');
+      await pick('A');
+      expect(requests, 4);
+      await t.pumpWidget(const SizedBox.shrink());
+      await t.pumpWidget(page());
+      await t.pumpAndSettle();
+      expect(requests, 4);
+      expect(desk.journal('A').reports, isEmpty);
+    },
+  );
+
+  testWidgets(
+    'a trend report finishing off screen stays available without navigation',
+    (t) async {
+      L10n.applyLanguage('en');
+      addTearDown(() => L10n.applyLanguage('zh'));
+      final desk = _Desk();
+      final store = _ReadyStore();
+      final a = ResearchAgent(
+        id: 'trend',
+        name: 'Research',
+        profile: const ModelProfile(service: ModelService.apple),
+      );
+      await store.save([a]);
+      final review = await desk.archive.review(a, days: 90);
+      final snapshot = ReportReview(review);
+      final request = ModelRequest(
+        a.profile,
+        review.packet,
+        L10n.currentLocale.toLanguageTag(),
+        review.boundary,
+        trend: true,
+        trendDays: 90,
+      );
+      final cached = ResearchReport(
+        DateTime.now(),
+        'Local',
+        review.packet,
+        [
+          (text: 'Cached trend', evidenceIds: {'story'}),
+        ],
+        requestKey: request.fingerprint,
+        review: snapshot,
+        topic: '',
+      );
+      desk.journal(a.id).reports.add(cached);
+      final pending = desk.archive.pending = Completer<bool>();
+      await t.pumpWidget(
+        MaterialApp(
+          home: ExplorePage(store: store, desk: desk),
+        ),
+      );
+      await t.pumpAndSettle();
+      final link = find.byKey(const ValueKey('research-memory'));
+      await t.scrollUntilVisible(
+        link,
+        180,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await t.pumpAndSettle();
+      await t.tap(link);
+      await t.pumpAndSettle();
+      final button = find.byKey(const ValueKey('get-report'));
+      await t.ensureVisible(button);
+      await t.pumpAndSettle();
+      await t.tap(button);
+      await t.pump();
+      expect(desk.generatingReport(a.id), isTrue);
+      await t.pumpWidget(
+        const MaterialApp(key: ValueKey('other'), home: Text('Other page')),
+      );
+      pending.complete(true);
+      await t.pumpAndSettle();
+      expect(find.text('Other page'), findsOneWidget);
+      expect(desk.manualReport(a.id)?.result, same(cached));
+      expect(desk.generatingReport(a.id), isFalse);
+      await t.pumpWidget(
+        MaterialApp(
+          home: ExplorePage(store: store, desk: desk),
+        ),
+      );
+      await t.pumpAndSettle();
+      final open = find.byKey(const ValueKey('completed-report'));
+      await t.ensureVisible(open);
+      await t.tap(open);
+      await t.pumpAndSettle();
+      expect(find.textContaining('Cached trend'), findsWidgets);
+      expect(desk.manualReport(a.id), isNull);
+    },
+  );
+
+  for (final entry in ['home', 'open-news', 'research-memory']) {
+    testWidgets('report progress replaces the tapped button in $entry', (
+      t,
+    ) async {
+      L10n.applyLanguage('zh');
+      final desk = _Desk();
+      final store = _ReadyStore();
+      final profile = ModelProfile.presets.first;
+      final feeds = [
+        for (var i = 0; i < 5; i++)
+          FeedSource('https://feed$i.example.org/rss', ResearchBranch.company),
+      ];
+      final agent = ResearchAgent(
+        id: 'progress',
+        name: 'Agent',
+        profile: profile,
+        plan: ResearchPlan(
+          subscriptions: [
+            for (final feed in feeds)
+              (
+                address: feed.address,
+                branch: feed.branch,
+                purpose: feed.address,
+              ),
+          ],
+        ),
+      );
+      await store.save([agent], models: [profile]);
+      final journal = desk.journal(agent.id);
+      journal.events['story'] = desk.archive.row.event;
+      journal.origins['story'] = feeds.last.id;
+      await t.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          home: ExplorePage(store: store, desk: desk),
+        ),
+      );
+      await t.pumpAndSettle();
+      Future<void> show(Finder target) async {
+        if (target.evaluate().isEmpty) {
+          await t.scrollUntilVisible(
+            target,
+            180,
+            scrollable: find.byType(Scrollable).first,
+          );
+        }
+        await Scrollable.ensureVisible(t.element(target), alignment: 0.3);
+        await t.pumpAndSettle();
+      }
+
+      if (entry != 'home') {
+        final link = find.byKey(ValueKey(entry));
+        await show(link);
+        await t.tap(link);
+        await t.pumpAndSettle();
+      }
+      final group = find.byKey(ValueKey('source-${feeds.last.id}'));
+      if (entry == 'open-news') {
+        await show(group);
+        await t.tap(
+          find.descendant(of: group, matching: find.byType(ExpansionTile)),
+        );
+        await t.pumpAndSettle();
+      }
+      final button = find.byKey(const ValueKey('get-report'));
+      await show(button);
+      if (entry != 'home') {
+        final type = entry == 'open-news' ? 'news' : 'trend';
+        final shortcut = find.byKey(ValueKey('history-$type'));
+        await t.tap(shortcut);
+        await t.pumpAndSettle();
+        expect(find.byKey(const ValueKey('history-search')), findsOneWidget);
+        final selected = find
+            .ancestor(
+              of: find.byKey(ValueKey('report-type-$type')),
+              matching: find.byType(Semantics),
+            )
+            .first;
+        expect(t.widget<Semantics>(selected).properties.selected, isTrue);
+        await t.pageBack();
+        await t.pumpAndSettle();
+      }
+      final preview = find.byKey(const ValueKey('report-input-preview'));
+      expect(preview, findsOneWidget);
+      expect(
+        find.descendant(
+          of: preview,
+          matching: find.text(
+            entry == 'research-memory' ? '取样资讯 · 1' : '候选资讯 · 1',
+          ),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: preview,
+          matching: find.text(
+            L10n.t(entry == 'home' ? 'combinedInput' : 'reportBasicData'),
+          ),
+        ),
+        findsOneWidget,
+      );
+      if (entry == 'home') {
+        expect(
+          find.descendant(of: preview, matching: find.text('资讯源 · 1')),
+          findsOneWidget,
+        );
+      }
+      final top = t.getTopLeft(button).dy;
+      expect(t.getBottomLeft(preview).dy, lessThan(top));
+      final pending = desk.archive.pending = Completer<bool>();
+      await t.tap(button);
+      await t.pump();
+      final progress = find.byType(ReportProgress);
+      expect(progress, findsOneWidget);
+      expect(preview, findsOneWidget);
+      expect(t.getTopLeft(progress).dy, closeTo(top, 2));
+      if (entry == 'open-news') {
+        expect(find.descendant(of: group, matching: progress), findsOneWidget);
+      }
+      final job = desk.manualReport(agent.id)!;
+      final elapsed = job.elapsed;
+      expect(job.running, isTrue);
+      expect(await desk.requestReport(agent, [desk.archive.row.event]), isNull);
+      // Drop the entire route, not just the report button.
+      await t.pumpWidget(const SizedBox.shrink());
+      await t.pump();
+      expect(job.cancelled, isFalse);
+      await store.save(
+        [ResearchAgent(id: 'other', name: 'Other'), agent],
+        models: [profile],
+      );
+      await t.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          home: ExplorePage(store: store, desk: desk),
+        ),
+      );
+      await t.pump();
+      await t.pump();
+      expect(find.byKey(const ValueKey('researcher-progress')), findsOneWidget);
+      expect(progress, findsOneWidget);
+      if (entry != 'home') {
+        final link = find.byKey(ValueKey(entry));
+        await t.scrollUntilVisible(
+          link,
+          170,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await t.pump();
+        await t.tap(link);
+        await t.pump();
+        await t.pump(const Duration(milliseconds: 500));
+        await t.pump();
+        expect(progress, findsOneWidget);
+      }
+      expect(desk.manualReport(agent.id), same(job));
+      expect(job.elapsed, greaterThanOrEqualTo(elapsed));
+      if (entry == 'open-news') {
+        expect(find.descendant(of: group, matching: progress), findsOneWidget);
+      }
+      final cancel = find.descendant(
+        of: progress,
+        matching: find.byType(TextButton),
+      );
+      await t.ensureVisible(cancel);
+      await t.pump();
+      await t.tap(cancel);
+      expect(job.cancelled, isTrue);
+      pending.complete(false);
+      await t.pumpAndSettle();
+      expect(progress, findsNothing);
+      expect(button, findsOneWidget);
+      expect(t.takeException(), isNull);
+    });
+  }
+
+  testWidgets(
+    'narrow news filters keep equal-height buttons with enlarged labels',
+    (t) async {
+      t.view.physicalSize = const Size(320, 860);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.resetPhysicalSize);
+      addTearDown(t.view.resetDevicePixelRatio);
+      L10n.applyLanguage('de');
+      addTearDown(() => L10n.applyLanguage('zh'));
+      await t.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: const TextScaler.linear(1.8)),
+            child: child!,
+          ),
+          home: ExplorePage.preview(),
+        ),
+      );
+      await t.pumpAndSettle();
+      final news = find.byKey(const ValueKey('open-news'));
+      await t.scrollUntilVisible(
+        news,
+        180,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await t.pumpAndSettle();
+      await t.tap(news);
+      await t.pumpAndSettle();
+      Finder tab(String name) => find.byKey(ValueKey(name));
+      final height = t.getSize(tab('news-range-0')).height;
+      expect(height, greaterThanOrEqualTo(44));
+      for (final key in [
+        'news-range-1',
+        'news-range-7',
+        'report-filter-all',
+        'report-filter-linked',
+        'report-filter-unlinked',
+      ]) {
+        expect(t.getSize(tab(key)).height, height);
+      }
+      await t.ensureVisible(tab('report-filter-unlinked'));
+      await t.pumpAndSettle();
+      expect(tab('report-filter-unlinked').hitTestable(), findsOneWidget);
+      expect(t.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'history and linked reports distinguish trend, news and combined reports',
+    (t) async {
+      L10n.applyLanguage('zh');
+      final store = MemoryResearchStore();
+      final desk = _Desk();
+      final agent = ResearchAgent(id: 'test', name: 'Research');
+      await store.save([agent]);
+      final review = ReportReview(await desk.archive.review(agent));
+      final journal = desk.journal(agent.id);
+      for (final kind in ['source', 'review', 'combined']) {
+        journal.reports.add(
+          ResearchReport(
+            DateTime(2026, 1, journal.reports.length + 1),
+            'model',
+            [desk.archive.row.event],
+            [
+              (text: 'Finding $kind', evidenceIds: {'story'}),
+            ],
+            sourceId: kind == 'source' ? 'source' : null,
+            review: kind == 'review' ? review : null,
+          ),
+        );
+      }
+      await t.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          home: ExplorePage(store: store, desk: desk),
+        ),
+      );
+      await t.pumpAndSettle();
+      final history = find.byKey(const ValueKey('report-history'));
+      await t.scrollUntilVisible(
+        history,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await t.pumpAndSettle();
+      await t.tap(history);
+      await t.pumpAndSettle();
+      expect(find.text('全部 3'), findsOneWidget);
+      await t.tap(find.text('趋势 1'));
+      await t.pumpAndSettle();
+      expect(find.text('Finding review'), findsOneWidget);
+      expect(find.textContaining('资讯 · 趋势回顾'), findsNothing);
+      expect(find.text('Finding source'), findsNothing);
+      await t.tap(find.text('资讯 1'));
+      await t.pumpAndSettle();
+      expect(find.text('Finding review'), findsNothing);
+      expect(find.text('Finding source'), findsOneWidget);
+      expect(find.text('Finding combined'), findsNothing);
+      expect(find.text('全部 3'), findsOneWidget);
+      await t.tap(find.text('综合 1'));
+      await t.pumpAndSettle();
+      expect(find.text('Finding combined'), findsOneWidget);
+      expect(find.text('Finding review'), findsNothing);
+      expect(find.text('Finding source'), findsNothing);
+
+      await t.pageBack();
+      await t.pumpAndSettle();
+      Future<void> tap(Finder finder) async {
+        await t.ensureVisible(finder);
+        await t.pumpAndSettle();
+        await t.tap(finder);
+        await t.pumpAndSettle();
+      }
+
+      await tap(find.byKey(const ValueKey('research-memory')));
+      await tap(find.text('Story title'));
+      expect(find.text('关联报告 · 3'), findsOneWidget);
+      await tap(find.text('综合 1'));
+      expect(find.text('关联报告 · 1'), findsOneWidget);
+      expect(find.text('Finding combined'), findsOneWidget);
+      expect(find.text('Finding source'), findsNothing);
+      await tap(find.text('资讯 1'));
+      expect(find.text('关联报告 · 1'), findsOneWidget);
+      expect(find.text('Finding source'), findsOneWidget);
+      expect(find.text('Finding review'), findsNothing);
+      await tap(find.text('趋势 1'));
+      expect(find.text('关联报告 · 1'), findsOneWidget);
+      expect(find.text('Finding source'), findsNothing);
+      expect(find.text('Finding review'), findsOneWidget);
+      expect(find.text('Finding combined'), findsNothing);
+      expect(find.text('全部 3'), findsOneWidget);
+      await tap(find.text('全部 3'));
+      expect(find.text('关联报告 · 3'), findsOneWidget);
+    },
+  );
+  testWidgets(
+    'Gemini uses the standard evidence details in both research modes',
+    (t) async {
+      L10n.applyLanguage('zh');
+      final profile = ModelProfile.presets.firstWhere(
+        (m) => m.service == ModelService.gemini,
+      );
+      for (final enabled in [false, true]) {
+        final store = MemoryResearchStore();
+        final desk = _Desk();
+        final source = FeedSource(
+          'https://feeds.example.org/rss',
+          ResearchBranch.company,
+        );
+        final agent = ResearchAgent(
+          id: 'check',
+          name: 'Agent',
+          profile: profile,
+          webResearch: enabled,
+          plan: ResearchPlan(
+            subscriptions: [
+              (
+                address: source.address,
+                branch: source.branch,
+                purpose: 'Example',
+              ),
+            ],
+          ),
+        );
+        await store.save([agent], models: [profile]);
+        final journal = desk.journal(agent.id);
+        journal.events['story'] = desk.archive.row.event;
+        journal.origins['story'] = source.id;
+        await t.pumpWidget(
+          MaterialApp(
+            key: ValueKey(enabled),
+            theme: AppTheme.data(Brightness.light),
+            home: ExplorePage(store: store, desk: desk),
+          ),
+        );
+        await t.pumpAndSettle();
+        for (final f in [
+          find.byKey(const ValueKey('open-news')),
+          find.byType(ExpansionTile).first,
+        ]) {
+          await t.ensureVisible(f);
+          await t.pumpAndSettle();
+          await t.tap(f);
+          await t.pumpAndSettle();
+        }
+        expect(find.textContaining('feeds.example.org'), findsOneWidget);
+        expect(find.text('example.org'), findsOneWidget);
+        final story = find.text('Story title');
+        await t.ensureVisible(story);
+        await t.pumpAndSettle();
+        await t.tap(story);
+        await t.pumpAndSettle();
+        expect(find.text('Google Search'), findsNothing);
+        expect(find.text('example.org'), findsWidgets);
+        expect(t.takeException(), isNull);
+      }
+    },
+  );
+  for (final entry in ['research-memory', 'open-news']) {
+    testWidgets('$entry opens evidence details and linked reports', (t) async {
+      L10n.applyLanguage('zh');
+      final store = MemoryResearchStore();
+      final desk = _Desk();
+      final source = FeedSource(
+        'https://example.org/rss',
+        ResearchBranch.company,
+      );
+      final agent = ResearchAgent(
+        id: 'test',
+        name: 'Research',
+        plan: ResearchPlan(
+          subscriptions: [
+            (
+              address: source.address,
+              branch: source.branch,
+              purpose: 'Example',
+            ),
+          ],
+        ),
+      );
+      await store.save([agent]);
+      final report = ResearchReport(
+        DateTime(2026, 1, 1, 1),
+        'model',
+        [desk.archive.row.event],
+        [
+          (text: 'Cited finding', evidenceIds: {'story'}),
+        ],
+        sourceId: source.id,
+      );
+      final journal = desk.journal(agent.id);
+      journal.reports.add(report);
+      journal.events['story'] = desk.archive.row.event;
+      journal.origins['story'] = source.id;
+      await t.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          home: ExplorePage(store: store, desk: desk),
+        ),
+      );
+      await t.pumpAndSettle();
+      Future<void> tap(Finder finder) async {
+        await t.scrollUntilVisible(
+          finder,
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await t.pumpAndSettle();
+        await t.tap(finder);
+        await t.pumpAndSettle();
+      }
+
+      await tap(find.byKey(ValueKey(entry)));
+      Size tabSize(String key) => t.getSize(find.byKey(ValueKey(key)));
+      final rangePrefix = entry == 'open-news' ? 'news-range' : 'memory-range';
+      final all = find.byKey(ValueKey('$rangePrefix-0'));
+      expect(
+        t.getTopLeft(all).dx,
+        lessThan(t.getTopLeft(find.byKey(ValueKey('$rangePrefix-7'))).dx),
+      );
+      expect(
+        t
+            .widget<Semantics>(
+              find
+                  .ancestor(
+                    of: entry == 'research-memory'
+                        ? find.byKey(const ValueKey('memory-range-90'))
+                        : all,
+                    matching: find.byType(Semantics),
+                  )
+                  .first,
+            )
+            .properties
+            .selected,
+        isTrue,
+      );
+      if (entry == 'research-memory') {
+        desk.archive.pendingSearch = Completer<MemoryReview>();
+        final field = find.byType(TextField);
+        await t.enterText(field, 'topic');
+        await t.pump(const Duration(milliseconds: 300));
+        final spinner = find.byType(CircularProgressIndicator);
+        final viewport = t.getRect(find.byType(CustomScrollView));
+        expect(t.getCenter(spinner).dx, closeTo(viewport.center.dx, 1));
+        expect(
+          t.getCenter(spinner).dy,
+          closeTo((t.getBottomLeft(all).dy + viewport.bottom) / 2, 2),
+        );
+        await t.enterText(field, '');
+        await t.pump(const Duration(milliseconds: 300));
+        await t.pumpAndSettle();
+        expect(spinner, findsNothing);
+        desk.archive.pendingSearch!.complete(
+          await desk.archive.review(agent, filterBy: ReportLinkFilter.unlinked),
+        );
+        await t.pumpAndSettle();
+        expect(find.text('Story title'), findsOneWidget);
+        final clear = find.byTooltip(L10n.t('memoryClear'));
+        final timeline = find.byIcon(Icons.timeline_rounded);
+        final trash = find.descendant(
+          of: clear,
+          matching: find.byIcon(Icons.delete_outline),
+        );
+        await t.ensureVisible(clear);
+        await t.pumpAndSettle();
+        expect(t.getSize(trash), t.getSize(timeline));
+        expect(t.getCenter(trash).dy, closeTo(t.getCenter(timeline).dy, 1));
+        expect(t.getTopRight(trash).dx, closeTo(t.getTopRight(field).dx, 1));
+        expect(t.getSize(clear).shortestSide, greaterThanOrEqualTo(44));
+        expect(find.text(L10n.t('memoryClear')), findsNothing);
+        await t.tap(clear);
+        await t.pumpAndSettle();
+        expect(find.text(L10n.t('memoryClearHint')), findsOneWidget);
+        await t.tapAt(const Offset(8, 8));
+        await t.pumpAndSettle();
+        expect(find.text(L10n.t('memoryClearHint')), findsNothing);
+        expect(journal.events, contains('story'));
+
+        void checkMetric(String key, TextAlign alignment) {
+          final column = find
+              .ancestor(
+                of: find.text(L10n.t(key)),
+                matching: find.byType(Column),
+              )
+              .first;
+          final fields = t.widget<Column>(column);
+          expect(fields.crossAxisAlignment, CrossAxisAlignment.stretch);
+          expect(fields.children.whereType<Text>().map((t) => t.textAlign), [
+            alignment,
+            alignment,
+          ]);
+        }
+
+        checkMetric('memoryCurrent', TextAlign.start);
+        checkMetric('memoryCorrections', TextAlign.end);
+        checkMetric('memoryPrevious', TextAlign.center);
+        await tap(all);
+        expect(find.text(L10n.t('memoryPrevious')), findsNothing);
+        await tap(find.byKey(const ValueKey('memory-range-7')));
+        checkMetric('memoryCurrent', TextAlign.start);
+        checkMetric('memoryPrevious', TextAlign.center);
+        checkMetric('memoryCorrections', TextAlign.end);
+        await tap(all);
+      }
+      final rangeSize = tabSize('$rangePrefix-0');
+      expect(rangeSize.height, 44);
+      expect(tabSize('$rangePrefix-7'), rangeSize);
+      final statusSize = tabSize('report-filter-linked');
+      expect(statusSize.height, rangeSize.height);
+      expect(tabSize('report-filter-unlinked'), statusSize);
+      if (entry == 'open-news') expect(statusSize, rangeSize);
+      await tap(find.byKey(const ValueKey('report-filter-unlinked')));
+      expect(find.text('未关联 0'), findsOneWidget);
+      expect(find.text('Story title'), findsNothing);
+      expect(find.text(L10n.t('exploreEmptyFeed')), findsOneWidget);
+      final prompt = find.descendant(
+        of: find.byType(EmptyStateWidget),
+        matching: find.byType(Row),
+      );
+      final viewport = t.getRect(find.byType(CustomScrollView));
+      final filters = find.byKey(const ValueKey('report-filter-unlinked'));
+      expect(t.getCenter(prompt).dx, closeTo(viewport.center.dx, 1));
+      expect(
+        t.getCenter(prompt).dy,
+        closeTo((t.getBottomLeft(filters).dy + viewport.bottom) / 2, 2),
+      );
+      await tap(find.byKey(const ValueKey('report-filter-linked')));
+      expect(find.text('已关联 1'), findsOneWidget);
+      if (entry == 'open-news') await tap(find.byType(ExpansionTile).first);
+      expect(find.byTooltip(L10n.t('reportHistory')), findsNothing);
+      final published = find.text(
+        AppDateTime.timestamp(desk.archive.row.event.publishedAt),
+      );
+      final related = find.textContaining('关联报告 · 1');
+      expect(related, findsOneWidget);
+      expect(t.getTopLeft(published).dy, greaterThan(t.getTopLeft(related).dy));
+      if (entry == 'open-news') {
+        expect(
+          find.descendant(
+            of: find.byKey(const ValueKey('view-original')),
+            matching: find.text(AppDateTime.timestamp(report.time)),
+          ),
+          findsOneWidget,
+        );
+        expect(find.textContaining('公司行动'), findsOneWidget);
+        expect(find.text('关联报告 · 1'), findsOneWidget);
+        expect(find.textContaining('example.org'), findsOneWidget);
+        expect(find.text('example.org'), findsNothing);
+      }
+      await tap(find.text('Story title'));
+      expect(
+        t.getTopLeft(published).dy,
+        greaterThan(t.getTopLeft(find.text('example.org').first).dy),
+      );
+      expect(find.textContaining(L10n.t('relatedReports')), findsOneWidget);
+      expect(find.text('example.org'), findsWidgets);
+      final reportTab = tabSize('report-type-all');
+      expect(reportTab.height, statusSize.height);
+      for (final type in ['combined', 'news', 'trend']) {
+        expect(tabSize('report-type-$type'), reportTab);
+      }
+      final top = t.getTopLeft(find.text('综合 0')).dy;
+      await tap(find.text('综合 0'));
+      expect(t.getTopLeft(find.text('综合 0')).dy, closeTo(top, 1));
+      expect(find.text('Original title'), findsOneWidget);
+      expect(find.text('Cited finding'), findsNothing);
+      expect(find.text(L10n.t('profitNoData')), findsOneWidget);
+      await tap(find.text('资讯 1'));
+      await tap(find.text('Cited finding'));
+      expect(find.text(L10n.t('promptsNotRecorded')), findsOneWidget);
+      final citation = t.widget<ActionChip>(find.byType(ActionChip).first);
+      expect(citation.backgroundColor, AppColors.surfaceMuted);
+      expect(citation.labelStyle!.color, AppColors.textPrimary);
+      expect(citation.side, BorderSide.none);
+      expect(find.byKey(const ValueKey('report-evidence')), findsOneWidget);
+      expect(find.byKey(const ValueKey('add-note')), findsOneWidget);
+      await t.pageBack();
+      await t.pumpAndSettle();
+      desk.clearReports(agent.id);
+      await t.pumpAndSettle();
+      final empty = find.byType(EmptyStateWidget);
+      final group = find.descendant(of: empty, matching: find.byType(Row));
+      final bounds = t.getRect(find.byType(CustomScrollView));
+      final header = find.byKey(const ValueKey('report-type-all'));
+      expect(header, findsOneWidget);
+      expect(find.text(L10n.t('profitNoData')), findsOneWidget);
+      expect(t.getCenter(group).dx, closeTo(bounds.center.dx, 1));
+      expect(
+        t.getCenter(group).dy,
+        closeTo((t.getBottomLeft(header).dy + bounds.bottom) / 2, 2),
+      );
+      await t.pageBack();
+      await t.pumpAndSettle();
+      await tap(find.byKey(const ValueKey('report-filter-all')));
+      if (entry == 'open-news' && find.text('Story title').evaluate().isEmpty) {
+        await tap(find.byType(ExpansionTile).first);
+      }
+      expect(find.text('Story title'), findsOneWidget);
+      expect(find.textContaining('关联报告'), findsNothing);
+      expect(published, findsOneWidget);
+    });
+  }
+}

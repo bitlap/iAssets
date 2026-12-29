@@ -6,6 +6,7 @@ import '../../models/stock_model.dart';
 import '../../utils/currency_util.dart';
 import '../common/app_borders.dart';
 import '../common/app_colors.dart';
+import '../common/app_button_style.dart';
 import '../common/app_ui.dart';
 import '../common/sensitive_text.dart';
 import '../stock/stock_card_identity.dart';
@@ -235,11 +236,8 @@ class _DividendReceiptCardState extends State<DividendReceiptCard> {
                       child: TextButton(
                         key: const ValueKey('dividend-holdings'),
                         onPressed: widget.onHoldings,
-                        style: TextButton.styleFrom(
-                          padding: EdgeInsets.zero,
-                          minimumSize: const Size(44, 0),
-                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                          textStyle: TextStyles.body13Bold,
+                        style: AppButtonStyle.inlineAction(
+                          TextStyles.body13Bold,
                         ),
                         child: Text(L10n.t('dividendViewHoldings')),
                       ),

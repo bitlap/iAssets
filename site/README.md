@@ -20,12 +20,12 @@
 
 ## Android 截图复核
 
-正式送审、上架核对和官网部署前，同时核对两端的手机和平板截图。检查三语各八个场景，特别留意股票列表、分析页、图标是否加载、平板分栏和 Android 内测标识。对照 README 对应语言的手机预览、平板链接及官网平台和设备切换。
+正式送审、上架核对和官网部署前，同时核对两端的手机和平板截图。检查三语各六个场景，特别留意股票列表、分析页、图标是否加载、平板分栏和 Android 内测标识。对照 README 对应语言的手机预览、平板链接及官网平台和设备切换。
 
 1. 运行 `python3 site/check_docs.py --release`。共享界面、演示数据、三语文案、采集脚本、iOS 图片清单或 Android 采集记录变化后，旧的复核记录失效。摘要用于提示复核，不能代替目视检查。
 2. 图片过期时，在干净工作区对专用手机和平板模拟器分别运行 `python3 scripts/capture_android.py --device <模拟器编号> --output <新目录> --language all --flavor internal --seed <同一演示种子>`。核对采集记录和实际界面，用原始 PNG 更新 `docs/images/android-beta/` 下的图片和清单，记录真实采集提交、种子、尺寸、路径和 SHA-256。
 3. 确认画面后运行 `python3 site/check_docs.py --review-android "实际重拍范围或画面未受影响的理由"`。复用图片时保留原始采集 SHA。此命令只写入清单中的复核记录，不重拍或更改图片。将清单与相应改动一同提交。
-4. 正式发布运行 `bash scripts/check_release_tools.sh --official`，官网运行 `bash site/check.sh`。两者都检查 Android 手机和平板共 48 张 PNG 的路径、尺寸、摘要与复核记录。部署后由 `site/check_live.py` 对照线上资源。
+4. 正式发布运行 `bash scripts/check_release_tools.sh --official`，官网运行 `bash site/check.sh`。两者都检查 Android 手机和平板共 36 张 PNG 的路径、尺寸、摘要与复核记录。部署后由 `site/check_live.py` 对照线上资源。
 
 ## 本地预览
 
@@ -43,25 +43,31 @@ npm install --prefix output/site-check --ignore-scripts --no-audit --no-fund pla
 bash site/check.sh
 ```
 
-三种语言分别构建产品首页和隐私政策，共六个静态页面。构建时将 `language.js` 内嵌到页面头部。功能文案在 `copy.tsv` 中维护，页面使用原生折叠面板、iOS 商店图与 Android 原始截图中的真实手机界面。首尾下载入口和 [Safari 智能横幅](https://developer.apple.com/documentation/webkit/promoting-apps-with-smart-app-banners) 指向同一 App。横幅展示取决于系统和商店可用性。
+三种语言分别构建产品首页和隐私政策，共六个静态页面。构建时将 `language.js` 内嵌到页面头部。功能文案在 `copy.tsv` 中维护，页面使用原生折叠面板，展示 iOS 和 Android 的手机与平板原始截图。首尾下载入口和 [Safari 智能横幅](https://developer.apple.com/documentation/webkit/promoting-apps-with-smart-app-banners) 指向同一 App。横幅展示取决于系统和商店可用性。
 
-产品首页先展示多账户股票持仓与年度统计，再用三个步骤介绍分账户记账、年度贡献和月度复盘。电脑和平板并排展示三个步骤，手机改为纵向紧凑排列；八项功能折叠面板以股票持仓开头，加密货币资产和资产预测的 Pro 截图放在最后两项。新功能尚在测试时保留三语提示，正式上架后随实际版本核对更新。截图使用清单中的真实界面，不用文字介绍代替截图来源核验。
+官网封面并排展示总览和股票，分享预览使用总览。中英文 README 和三语官网依次展示总览、收益日历、资产预测、股票、加密货币和资产。四类设备共 72 张原始界面图，App Store 使用相同顺序的六张排版图。
+
+### 更新展示图
+
+1. 在同一干净提交上用相同演示种子采集三语六场景。按 [iOS 发布指南](../scripts/README.md)生成商店排版图和展示原图。只提交展示原图与清单，排版图保留在 `output/`。
+2. Android 按上文采集并复核手机、平板原图。更新 [Android 清单](../docs/images/android-beta/manifest.json)。
+3. 运行 `bash site/check.sh`，核对四类设备的原图摘要、展示顺序和大图链接。
 
 [官网工作流](../.github/workflows/website.yml) 使用相同命令检查 PR 和推送。触发范围包括 `site/`、官网工作流、iPhone 与 Android 展示图及其清单、官网使用的 App 图标。仅改 App 代码时跳过官网流程。仅改官网或官网工作流时跳过 Flutter、iOS 和发布草稿任务。
 
-[文档检查](check_docs.py) 核对版本库内 Markdown 引用的本地文件和图片，以及三语、两种设备的全部展示图摘要。文档与截图随功能提交维护。仅改普通文档时走轻量检查，不会把仓库文档目录发布到官网。
+[文档检查](check_docs.py) 核对版本库内 Markdown 引用的本地文件和图片，以及三语、四类设备的全部展示图摘要。文档与截图随功能提交维护。仅改普通文档时走轻量检查，不会把仓库文档目录发布到官网。
 
-检查脚本逐一切换三语产品页的八项功能，验证语言链接、canonical、hreflang、站点地图、隐私与下载地址、首屏[查看源代码](https://github.com/bitlap/iAssets)入口、图片加载、大图链接与横向溢出。另核对隐私政策的目录锚点、语言切换、联系方式和返回首页链接。预览在 `output/site-preview/`。商店图排版调整后须重新核对截图裁切，尤其是「资产总览」中银行、钱包和证券公司的图标与名称。
+检查脚本逐一切换三语产品页的六项功能，验证语言链接、canonical、hreflang、站点地图、隐私与下载地址、首屏[查看源代码](https://github.com/bitlap/iAssets)入口、图片加载、大图链接与横向溢出。另核对隐私政策的目录锚点、语言切换、联系方式和返回首页链接。预览在 `output/site-preview/`。复核资产页的银行、钱包和证券公司图标与名称。
 
-响应式检查覆盖 320、390、820 和 1280 像素宽度，共 60 个页面布局和 384 次功能切换，同时核对三步说明的手机纵排、平板及电脑横排。390 像素使用深色主题，其余使用浅色主题；生成预览后仍需人工查看文字换行、留白和图片裁切。
+响应式检查覆盖 320、390、820 和 1280 像素宽度，共 60 个页面布局和 288 次功能切换，同时核对三步说明的手机纵排、平板及电脑横排。390 像素使用深色主题，其余使用浅色主题；生成预览后仍需人工查看文字换行、留白和图片裁切。
 
 ## 双平台下载与预览
 
-首屏使用 iOS 与 Android 两张紧凑下载卡片，手机纵排，桌面与预览并列。Android 首尾下载卡片统一标注测试版、“测试版无需购买”和正式版准备中；不宣传已上架 Google Play。预览先通过 iOS／Android Tab 选平台，再选择 iPhone／iPad 或 Android 手机／平板，八项功能同步换成对应设备、对应语言的截图。支持方向键、Home／End，并分别记住两个平台的设备选择，切语言后继续保留。iPad 和 Android 平板均直接展示真实截图，采用独立屏幕比例与边框；README 继续保留平板链接。
+首屏使用 iOS 与 Android 两张紧凑下载卡片，手机纵排，桌面与预览并列。Android 首尾下载卡片统一标注测试版、“测试版无需购买”和正式版准备中；不宣传已上架 Google Play。预览先通过 iOS／Android Tab 选平台，再选择 iPhone／iPad 或 Android 手机／平板，六项功能同步换成对应设备、对应语言的截图。支持方向键、Home／End，并分别记住两个平台的设备选择，切语言后继续保留。iPad 和 Android 平板均直接展示真实截图，采用独立屏幕比例与边框；README 继续保留平板链接。
 
 iOS 卡片同时提供 App Store 正式版和 [TestFlight 测试版](https://testflight.apple.com/join/ZwARcf86)，测试按钮写“获取测试版”，旁边说明“测试版无需购买”。页尾及双语 README 也保留测试入口。Android 当前只有测试版入口，下载卡片明确提示“正式版准备中，暂未上线”。窄屏下 iOS 两个按钮自动换行，测试入口使用次级样式，与正式商店入口区分。
 
-页尾下载区分别用 iOS 与 Android 卡片分组，按钮归属在各自平台标题下，手机改为纵排。两端均显示“测试版无需购买”，Android 后面再说明正式版准备中。首屏下边距及横向平板预览容器收紧，避免图片结束后留下大段空白。独立的 iPad 特性区说明分析与到账明细分栏、股息详情在右侧显示；“切换到 iPad 展示图”直接选择 iOS 下的 iPad，不跳转 GitHub 图片页。构建与部署回读覆盖三语、八场景的四种设备图片，iPad 展示图变化会触发官网 CI。
+页尾下载区分别用 iOS 与 Android 卡片分组，按钮归属在各自平台标题下，手机改为纵排。两端均显示“测试版无需购买”，Android 后面再说明正式版准备中。首屏下边距及横向平板预览容器收紧，避免图片结束后留下大段空白。独立的 iPad 特性区说明分析与到账明细分栏、股息详情在右侧显示；“切换到 iPad 展示图”直接选择 iOS 下的 iPad，不跳转 GitHub 图片页。构建与部署回读覆盖三语、六场景的四种设备图片，iPad 展示图变化会触发官网 CI。
 
 下载按钮下面不再重复展示 APK／CI 提示或额外发布说明链接。Android 首尾“获取测试版”统一指向仓库的 [Releases 页面](https://github.com/bitlap/iAssets/releases)，从最新版本的发布说明中获取测试版，不直接下载 APK。此入口保留 GitHub 自身的登录权限：有权限的账号能看到最新草稿，普通访客只能看到公开版本。不使用排除草稿的 `/releases/latest`，也不把私有凭据放到静态网站。iOS 和 Android 的测试按钮均使用浅色次级样式，正式 App Store 入口使用深色样式。
 

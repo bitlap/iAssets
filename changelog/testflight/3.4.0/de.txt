@@ -1,5 +1,5 @@
-• Tippe in der Vermögensaufteilung auf „Andere“ und prüfe die Beträge unter dem Diagramm. Tippe erneut zum Einklappen.
-• Blende die letzte Aktualisierung ein und aus. Prüfe die Begriffe im Kryptobereich.
+• Aktualisiere von Build 154, ohne die App zu löschen, und prüfe die Modelle der Agenten. Analysen aus Build 133 oder älter werden nicht übernommen.
+• Aktualisiere die Übersicht und wechsle zu Aktien. Prüfe, ob Tagesergebnis und Diagramm auch bei langsamen Krypto-Aktualisierungen aktualisiert werden.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

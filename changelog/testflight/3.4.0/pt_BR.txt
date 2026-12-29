@@ -1,5 +1,5 @@
-• Na distribuição dos ativos, toque em “Outro” e confira os valores abaixo do gráfico. Toque novamente para ocultá-los.
-• Mostre e oculte a hora da última atualização. Confira os termos da seção de criptomoedas.
+• Atualize a partir da compilação 154 sem apagar o app e confira o modelo de cada agente. Pesquisas da 133 ou anteriores não serão importadas.
+• Atualize a visão geral e volte às ações. Confira se o resultado de hoje e o gráfico são atualizados mesmo quando as criptomoedas demoram a carregar.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

@@ -1,3 +1,5 @@
+import 'common/market_time_display.dart';
+import '../utils/market_hours.dart';
 import 'common/scroll_edges.dart';
 import 'common/data_load_status.dart';
 import '../services/serde/closed_position.dart';
@@ -186,6 +188,10 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
         grouped: true,
       );
     }
+    if (settingKey?.startsWith('hours_') == true) {
+      final h = MarketHours.decode(value);
+      if (h != null) return MarketTimeDisplay.range(h);
+    }
     final text = '$value';
     if (settingKey == 'theme_mode') {
       return L10n.t(switch (text) {
@@ -241,6 +247,11 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
     };
     if (conflict.scope == 'settings') {
       final key = Uri.decodeComponent(conflict.id.substring('field/'.length));
+      for (final zone in MarketHours.presets.keys) {
+        if (MarketHours.key(zone) == key) {
+          return '${L10n.t("marketHours")} · ${L10n.t(MarketHours.presets[zone]!.label)}';
+        }
+      }
       return labels.containsKey(key)
           ? L10n.t(labels[key]!)
           : _scope(conflict.scope);
@@ -793,8 +804,6 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
           child: AppTapSurface(
             key: ValueKey('sync-conflict-group-$kind'),
             scaleOnPress: false,
-            // 与资产分类一致：按内容确定行高，分类外部统一保留 sectionGap。
-            minimumSize: const Size(44, 0),
             onTap: () => setState(() {
               if (!_expandedKinds.remove(kind)) {
                 _expandedKinds.add(kind);

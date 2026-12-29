@@ -20,6 +20,7 @@ def main():
     parser.add_argument('--seed', default='20261221')
     parser.add_argument('--language', choices=['zh', 'zh-hant', 'en', 'all'], default='zh')
     parser.add_argument('--flavor', choices=['store', 'internal'], default='store')
+    parser.add_argument('--overview-only', action='store_true', help='仅采集 README 和官网使用的分析总览')
     args = parser.parse_args()
     if not args.device.startswith('emulator-'):
         parser.error('Use a dedicated emulator, never a physical device')
@@ -35,6 +36,8 @@ def main():
                f'--dart-define=IASSETS_DEMO_SEED={args.seed}',
                '--driver=test_driver/ui_capture_driver.dart',
                '--target=integration_test/readme_capture_test.dart', '-d', args.device]
+    if args.overview_only:
+        command.append('--dart-define=IASSETS_OVERVIEW_ONLY=true')
     env = dict(os.environ, IASSETS_SCREENSHOT_DIR=str(output))
     started = time.time()
     with (output/'capture.log').open('w') as log:

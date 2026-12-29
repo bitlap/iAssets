@@ -1,4 +1,5 @@
 import 'package:assets/widgets/common/data_load_status.dart';
+import 'package:assets/l10n/l10n.dart';
 import 'package:assets/widgets/stock/stock_portfolio_page.dart';
 import 'package:assets/widgets/dividend/global_dividend_page.dart';
 import 'package:assets/widgets/asset/asset_activity_page.dart';
@@ -98,12 +99,15 @@ void main() {
           final empty = tester.widget<SliverEmptyState>(
             find.byType(SliverEmptyState),
           );
-          final header = tester.renderObject<RenderSliverToBoxAdapter>(
-            find.byType(SliverToBoxAdapter).last,
+          final sliver = tester.renderObject<RenderSliver>(
+            find.byType(SliverEmptyState),
           );
-          final top = header.child!
-              .localToGlobal(Offset(0, header.child!.size.height))
-              .dy;
+          final top =
+              tester.getTopLeft(find.byType(CustomScrollView).first).dy +
+              sliver.constraints.precedingScrollExtent;
+          if (page == '加密货币') {
+            expect(find.text(L10n.t('cryptoSpot')), findsOneWidget);
+          }
           final bottom =
               tester.getBottomLeft(find.byType(CustomScrollView).first).dy -
               empty.bottomInset;

@@ -1,4 +1,5 @@
-import '../models/trade_action.dart';
+import '../models/stock_model.dart';
+import 'app_config.dart';
 import '../l10n/legacy_trade_actions.dart';
 import '../utils/date_time_util.dart';
 import '../l10n/l10n.dart';
@@ -12,9 +13,20 @@ class StockConfig {
   // 股票顶部汇总卡片文案
   static String get assetTotalAssets => L10n.t('assetTotalAssets');
   static String get assetTodayProfit => L10n.t('assetTodayProfit');
-  static String get assetTodayProfitHelp =>
-      "${L10n.dailyComparisonHelp('assetTodayProfitHelp')}\n\n"
-      "${L10n.t('todayProfitRateHelp')}";
+  static String sessionHelp(Iterable<StockModel> stocks) => L10n.t(
+    stocks.any((s) => s.shares > 0 && s.isCustom)
+        ? 'customStockSessionHelp'
+        : 'stockSessionHelp',
+  );
+
+  static String todayProfitHelp(Iterable<StockModel> stocks, String currency) =>
+      [
+        sessionHelp(stocks),
+        L10n.t('assetTodayProfitHelp'),
+        if (currency != AppConfig.defaultCurrency)
+          L10n.t('todayProfitRateHelp'),
+      ].join('\n');
+
   static String get assetTotalCost => L10n.t('assetTotalCost');
   static String get assetTotalProfit => L10n.t('assetTotalProfit');
   static String get assetTotalDividends => L10n.t('assetTotalDividends');

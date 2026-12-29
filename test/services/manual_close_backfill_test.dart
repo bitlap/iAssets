@@ -1,4 +1,7 @@
 import 'dart:async';
+
+import 'package:assets/services/asset_history.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -128,6 +131,25 @@ void main() {
         final result = await run();
         expect(result.added, dates.length);
         expect(result.failed, 0);
+        expect(requests, 4);
+        final verified = PortfolioDay.capture(
+          assets: [],
+          categories: [],
+          stocks: [s],
+          cryptoUsd: 0,
+          cryptoIncluded: false,
+          now: now,
+          rates: {'USD': 1},
+        )!;
+        final overview = await StockCloseBackfill.withOverviewEstimates([
+          verified,
+        ]);
+        expect(overview.where((e) => e.estimated), isNotEmpty);
+        expect(overview.where((e) => !e.estimated), [verified]);
+        expect(
+          overview.where((e) => e.estimated).first.total('USD'),
+          12 * s.shares,
+        );
         expect(requests, 4);
         await expectLater(run(), throwsA(isA<BackfillThrottled>()));
         expect(requests, 4);

@@ -752,6 +752,9 @@ void main() {
             return ReminderSettings().encode();
           case 'authorized':
             return granted;
+          case 'schedule':
+          case 'write':
+            return null;
           case 'settings':
             opened++;
             return true;
@@ -769,6 +772,9 @@ void main() {
       expect(tester.widget<Switch>(find.byType(Switch).first).value, isFalse);
       expect(find.text(L10n.t('reminderAllow')), findsOneWidget);
       await tester.tap(find.byType(Switch).first);
+      await tester.pumpAndSettle();
+      expect(opened, 0);
+      await tester.tap(find.text(L10n.t('notificationSettings')));
       await tester.pumpAndSettle();
       expect(opened, 1);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);

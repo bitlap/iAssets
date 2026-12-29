@@ -44,6 +44,7 @@ class DividendAmountComparison extends StatelessWidget {
       final style = SensitiveText.numberStyle(TextStyles.sectionTitle);
       final warning = AppColors.warningText;
       final border = BorderRadius.circular(10);
+      const amountPadding = EdgeInsets.all(8);
       Widget amount(DividendComponent c) {
         final chosen = editable && selected == c;
         final label = Text(
@@ -73,23 +74,8 @@ class DividendAmountComparison extends StatelessWidget {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(minHeight: 44),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 8,
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    spacing: 4,
-                    children: [
-                      if (chosen)
-                        Icon(
-                          Icons.check_rounded,
-                          size: 16,
-                          color: AppColors.accent,
-                        ),
-                      Flexible(child: label),
-                    ],
-                  ),
+                  padding: amountPadding,
+                  child: Center(heightFactor: 1, child: label),
                 ),
               ),
             ),
@@ -165,7 +151,7 @@ class DividendAmountComparison extends StatelessWidget {
                 : const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
             child: LayoutBuilder(
               builder: (context, box) {
-                // 按完整金额和选中勾预留宽度，点击切换时不改变排列方向。
+                // 按完整金额和实际内边距判断是否并排显示。
                 final gap = editable ? 8.0 : 17.0;
                 final width =
                     (box.maxWidth - (components.length - 1) * gap) /
@@ -179,7 +165,9 @@ class DividendAmountComparison extends StatelessWidget {
                         textScaler: MediaQuery.textScalerOf(context),
                       )..layout();
                       final fits =
-                          painter.width.ceil() + (editable ? 36 : 0) <= width;
+                          painter.width.ceil() +
+                              (editable ? amountPadding.horizontal : 0) <=
+                          width;
                       painter.dispose();
                       return fits;
                     });

@@ -8,36 +8,6 @@ typedef _ForecastRead = ({
 });
 
 extension _ForecastData on AnalysisPageState {
-  Widget _forecastGate() => Center(
-    child: SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 430),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          spacing: 12,
-          children: [
-            Icon(Icons.lock_outline, size: 34, color: AppColors.accent),
-            Text(
-              '${L10n.t('assetForecast')} · Pro',
-              style: TextStyles.headline,
-            ),
-            for (final k in ['forecastDetail', 'forecastCompareDetail'])
-              Text(
-                L10n.t(k),
-                textAlign: TextAlign.center,
-                style: TextStyles.body13Grey,
-              ),
-            FilledButton(
-              onPressed: () => showProPage(context, reason: ProReason.forecast),
-              child: Text(L10n.t('proView')),
-            ),
-          ],
-        ),
-      ),
-    ).withScrollEdges(),
-  );
-
   Future<_ForecastRead> _estimate(int months) async {
     final input = widget.dashboard!;
     final currency = widget.currency;
@@ -84,9 +54,13 @@ extension _ForecastData on AnalysisPageState {
     final totals = <int, double>{};
     final recorded = <int>{};
     final rates = <int, Map<String, double>>{};
+    // An empty snapshot is a real zero after a portfolio is liquidated.
+    // Ignore the series only when it never contained a visible valuation.
+    var hasValuation = false;
     for (final d in days) {
       final day = forecastDay(d.date);
       if (day > today) continue;
+      hasValuation = hasValuation || _hasValuation(d, input.includeCrypto);
       recorded.add(day);
       final value = d.total(currency, includeCrypto: input.includeCrypto);
       if (value != null && value.isFinite) {
@@ -94,6 +68,7 @@ extension _ForecastData on AnalysisPageState {
         rates[day] = d.rates;
       }
     }
+    if (!hasValuation) return (data: null, count: 0, span: 0, skipped: 0);
     final count = totals.length;
     final latest = count == 0 ? today : totals.keys.reduce(math.max);
     final span = count == 0 ? 0 : latest - totals.keys.reduce(math.min);
@@ -305,73 +280,17 @@ class _ForecastState extends State<_ForecastPage> {
   Widget controls() => GestureDetector(
     behavior: HitTestBehavior.opaque,
     onHorizontalDragUpdate: (_) {},
-    child: AppSlidingTabTrack(
-      child: Padding(
-        padding: const EdgeInsets.all(3),
-        child: IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              for (int i = 0; i < 3; i++)
-                Expanded(
-                  child: Semantics(
-                    selected: i == mode,
-                    child: AppTapSurface(
-                      onTap: () {
-                        if (i != mode) change(() => mode = i);
-                      },
-                      minimumSize: const Size(
-                        0,
-                        AppSlidingTabTrack.minSelectionHeight,
-                      ),
-                      child: AnimatedContainer(
-                        duration: AppButtonStyle.duration(context, 180),
-                        alignment: Alignment.center,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 3,
-                          vertical: 6,
-                        ),
-                        decoration: BoxDecoration(
-                          borderRadius: AppSlidingTabTrack.selectionRadius,
-                          color: i == mode
-                              ? (AppColors.isDark
-                                    ? AppColors.surfaceElevated
-                                    : Colors.white)
-                              : Colors.transparent,
-                          boxShadow: i == mode
-                              ? const [
-                                  BoxShadow(
-                                    color: Color(0x20000000),
-                                    blurRadius: 4,
-                                    offset: Offset(0, 1),
-                                  ),
-                                ]
-                              : null,
-                        ),
-                        child: Text(
-                          t(
-                            [
-                              'forecastMode',
-                              'forecastCompare',
-                              'forecastBacktest',
-                            ][i],
-                          ),
-                          textAlign: TextAlign.center,
-                          style: AppSlidingTabTrack.labelStyle(context)
-                              .copyWith(
-                                color: i == mode
-                                    ? AppColors.textPrimary
-                                    : AppColors.textSecondary,
-                              ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
+    child: AppFilterTabs<int>(
+      prefix: 'forecast-mode',
+      nested: true,
+      options: const [0, 1, 2],
+      value: mode,
+      label: (i) =>
+          t(const ['forecastMode', 'forecastCompare', 'forecastBacktest'][i]),
+      onChanged: (i) => setState(() {
+        focus = null;
+        mode = i;
+      }),
     ),
   );
   Widget ranges() => Row(
@@ -379,7 +298,7 @@ class _ForecastState extends State<_ForecastPage> {
       for (final n in terms.take(test ? 3 : 5))
         Expanded(
           child: AppTapSurface(
-            minimumSize: const Size(0, 36),
+            minimumSize: const Size(0, 44),
             onTap: () {
               if (n == (test ? back : requestedMonths)) return;
               change(() {
@@ -391,22 +310,25 @@ class _ForecastState extends State<_ForecastPage> {
                 }
               });
             },
-            child: Container(
-              alignment: Alignment.center,
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-                color: (test ? back : months) == n
-                    ? AppColors.accent.withValues(alpha: .13)
-                    : null,
-              ),
-              child: Text(
-                period(n),
-                textAlign: TextAlign.center,
-                style: TextStyles.body13.copyWith(
+            child: Semantics(
+              selected: (test ? back : months) == n,
+              child: Container(
+                alignment: Alignment.center,
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10),
                   color: (test ? back : months) == n
-                      ? AppColors.accent
-                      : AppColors.textSecondary,
+                      ? AppColors.accent.withValues(alpha: .13)
+                      : null,
+                ),
+                child: Text(
+                  period(n),
+                  textAlign: TextAlign.center,
+                  style: TextStyles.body13.copyWith(
+                    color: (test ? back : months) == n
+                        ? AppColors.accent
+                        : AppColors.textSecondary,
+                  ),
                 ),
               ),
             ),
@@ -770,28 +692,44 @@ class _ForecastState extends State<_ForecastPage> {
     final read = current;
     final data = read?.data;
     final failed = widget.failed || readFailed;
+    Widget refreshable(Widget child) => PageLoadOverlay(
+      phase: owner._dashboardRefreshing ? DataLoadPhase.refreshing : null,
+      child: child,
+    );
     if (data == null && failed) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: columnCompact(t('analysisUnavailable')),
+      return refreshable(
+        Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: columnCompact(t('analysisUnavailable')),
+          ),
         ),
       );
     }
-    if (read == null) return owner._loadingContent();
+    if (read == null) return const Center(child: DataLoadStatus());
+    if (read.count == 0 && read.skipped == 0) {
+      return _emptyAnalysis(
+        context,
+        owner._refreshDashboard,
+        Icons.trending_up,
+        filters: column([controls(), ranges()]),
+      );
+    }
     if (data == null) {
-      return SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 20, 16, 110),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 550),
-            child: column([
-              columnCompact(t('forecastUnavailable')),
-              requirements(read, const []),
-            ]),
+      return refreshable(
+        SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(16, 20, 16, 110),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 550),
+              child: column([
+                columnCompact(t('forecastUnavailable')),
+                requirements(read, const []),
+              ]),
+            ),
           ),
-        ),
-      ).withScrollEdges();
+        ).withScrollEdges(),
+      );
     }
     final end = forecastDate(data.dates.first);
     final lastDay = DateTime.utc(end.year, end.month - back + 1, 0);
@@ -897,6 +835,7 @@ class _ForecastState extends State<_ForecastPage> {
         ]);
         return PortfolioPanes(
           onRefresh: owner._refreshDashboard,
+          showRefreshStatus: owner._dashboardRefreshing,
           slivers: pane([
             controls(),
             if (!wide) summary,
@@ -918,14 +857,7 @@ class _ForecastState extends State<_ForecastPage> {
       IconButton(
         key: const ValueKey('forecastRefresh'),
         onPressed: widget.waiting || computing ? null : owner._refreshDashboard,
-        // Local recalculations can follow several independent data updates.
-        // Only show progress for the user-initiated dashboard refresh.
-        icon: owner._dashboardRefreshing
-            ? const SizedBox.square(
-                dimension: 20,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              )
-            : Icon(Icons.refresh, color: AppColors.accent),
+        icon: Icon(Icons.refresh, color: AppColors.accent),
       ),
     ],
   );

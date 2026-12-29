@@ -98,6 +98,7 @@ class TencentQuoteService {
         code: stock.code,
         name: stock.name,
         currentPrice: currentPrice,
+        previousClose: parts.length > 4 ? double.tryParse(parts[4]) : null,
         changePercent: changePercent,
         market: stock.market,
         logoUrl: logoUrl,

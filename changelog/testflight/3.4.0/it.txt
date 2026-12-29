@@ -1,5 +1,5 @@
-• Nella ripartizione del patrimonio, tocca «Altro» e verifica gli importi sotto il grafico. Tocca di nuovo per nasconderli.
-• Mostra e nascondi l’ora dell’ultimo aggiornamento. Controlla i termini nella sezione criptovalute.
+• Aggiorna dalla build 154 senza eliminare l’app e verifica il modello di ciascun agente. Le ricerche della build 133 o precedenti non vengono importate.
+• Aggiorna la panoramica e torna alle azioni. Verifica che il risultato di oggi e il grafico si aggiornino anche se le criptovalute tardano a caricarsi.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

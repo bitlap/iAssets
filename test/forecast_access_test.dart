@@ -1,14 +1,30 @@
 import 'dart:async';
 
+import 'package:assets/widgets/common/data_load_status.dart';
+
+import 'package:flutter/rendering.dart' show RenderSliver;
+import 'package:assets/widgets/common/sliver_empty_state.dart';
+
 import 'package:assets/services/asset_history.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/widgets/analysis/analysis_page.dart';
 import 'package:assets/widgets/pro/pro_page.dart';
+import 'package:assets/widgets/common/empty_state_widget.dart';
+import 'package:assets/widgets/common/portfolio_panes.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/core_fixtures.dart';
 import 'support/pro_fixtures.dart';
+
+PortfolioDay emptySnapshot() => PortfolioDay.capture(
+  assets: const [],
+  categories: const [],
+  stocks: const [],
+  cryptoUsd: 0,
+  now: DateTime.now(),
+  rates: const {'USD': 1},
+)!;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -37,8 +53,8 @@ void main() {
         final sixMonths = [for (int i = 0; i <= 180; i++) sample(i)];
         final pending = Completer<List<PortfolioDay>>();
         Future<List<PortfolioDay>> Function() load = () async => [
-          sample(0),
-          sample(0),
+          if (width > 800) emptySnapshot() else sample(0),
+          if (width > 800) emptySnapshot() else sample(0),
           sample(180),
           sample(2, 'CNY'),
         ];
@@ -102,12 +118,14 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(button);
         await tester.pump();
+        expect(icon, findsOneWidget);
+        final spinner = find.byType(CircularProgressIndicator);
+        expect(spinner, findsOneWidget);
         expect(
-          find.descendant(
-            of: button,
-            matching: find.byType(CircularProgressIndicator),
+          tester.getCenter(spinner),
+          tester.getCenter(
+            find.ancestor(of: button, matching: find.byType(PageLoadOverlay)),
           ),
-          findsOneWidget,
         );
         await tester.tap(button);
         expect(refreshes, 1);
@@ -203,9 +221,7 @@ void main() {
         await tester.pumpWidget(const SizedBox());
       },
     );
-    testWidgets('Forecast access reacts to purchase and expiry at $width', (
-      tester,
-    ) async {
+    testWidgets('Pro 权益变更与六个分析页空状态居中 $width', (tester) async {
       final dir = (await tester.runAsync(initializeTestStorage))!;
       addTearDown(() => dir.deleteSync(recursive: true));
       tester.view.devicePixelRatio = 1;
@@ -236,7 +252,7 @@ void main() {
                 sampling: false,
                 demo: false,
                 historyRevision: 0,
-                loadHistory: () async => [],
+                loadHistory: () async => [if (width > 800) emptySnapshot()],
                 refresh: () async => true,
               ),
             ),
@@ -249,6 +265,10 @@ void main() {
       expect(find.text(L10n.t('forecastMin')), findsNothing);
       final gate = find.text(L10n.t('proView'));
       expect(gate, findsOneWidget);
+      expect(
+        find.widgetWithIcon(ProBenefitsButton, Icons.auto_awesome),
+        findsOneWidget,
+      );
       await tester.tap(gate);
       await tester.pumpAndSettle();
       expect(find.byType(ProPage), findsOneWidget);
@@ -259,17 +279,78 @@ void main() {
       await setTestPro();
       await tester.pumpAndSettle();
       expect(gate, findsNothing);
+      expect(find.text(L10n.t('forecastMin')), findsNothing);
       for (final key in [
-        'forecastUnavailable',
-        'forecastMin',
-        'forecastCashMin',
-        'forecastTestMin',
+        'assetForecast',
+        'analysisCalendar',
+        'analysisHoldings',
+        'analysisAnnual',
+        'dividendOverviewTitle',
+        'cryptoOverview',
       ]) {
-        expect(find.text(L10n.t(key)), findsOneWidget);
+        final tab = find.byKey(ValueKey(key));
+        await tester.ensureVisible(tab);
+        await tester.pumpAndSettle();
+        await tester.tap(tab);
+        await tester.pumpAndSettle();
+        final empty = find.byType(EmptyStateWidget).hitTestable();
+        expect(empty, findsOneWidget, reason: key);
+        final row = find.descendant(of: empty, matching: find.byType(Row));
+        final viewport = tester.getRect(
+          find
+              .ancestor(of: empty, matching: find.byType(CustomScrollView))
+              .first,
+        );
+        final sliver = find.ancestor(
+          of: empty,
+          matching: find.byType(SliverEmptyState),
+        );
+        final top =
+            viewport.top +
+            tester
+                .renderObject<RenderSliver>(sliver)
+                .constraints
+                .precedingScrollExtent;
+        final bottom =
+            viewport.bottom -
+            tester.widget<SliverEmptyState>(sliver).bottomInset;
+        expect(tester.getCenter(row).dx, closeTo(width / 2, .1), reason: key);
+        expect(
+          tester.getCenter(row).dy,
+          closeTo((top + bottom) / 2, .1),
+          reason: key,
+        );
+        final pane = tester.widget<PortfolioPanes>(
+          find.ancestor(of: empty, matching: find.byType(PortfolioPanes)),
+        );
+        expect(
+          pane.slivers,
+          hasLength(key == 'analysisHoldings' ? 1 : 2),
+          reason: key,
+        );
+        if (key == 'analysisCalendar') {
+          expect(find.byKey(const ValueKey('income-filter')), findsOneWidget);
+          expect(find.byKey(const ValueKey('calendar-summary')), findsNothing);
+        }
+        expect(pane.details, isNull);
+        expect(find.byKey(const ValueKey('stock-explore')), findsNothing);
       }
+      await tester.tap(find.byKey(const ValueKey('assetForecast')));
+      await tester.pumpAndSettle();
       await setTestPro(enabled: false);
       await tester.pumpAndSettle();
       expect(gate, findsOneWidget);
+      List<Rect> layout() => [
+        tester.getRect(find.byIcon(Icons.workspace_premium_outlined)),
+        tester.getRect(find.byType(ProBenefitsButton)),
+        tester.getRect(find.text(L10n.t('proLegacyHint'))),
+      ];
+      final forecastLayout = layout();
+      await tester.pumpWidget(
+        const MaterialApp(home: Scaffold(body: ProGate.crypto())),
+      );
+      await tester.pumpAndSettle();
+      expect(layout(), forecastLayout);
       await tester.pumpWidget(const SizedBox());
     });
   }

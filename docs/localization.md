@@ -10,7 +10,9 @@
 
 界面文案核对全部语言的键、参数、按钮语义和术语。历史 AI 复核范围见 [仓库审查](implementation-checks/repository-visual-localization-review.md) 和 [语言质量复核](implementation-checks/2.3.0-language-review.md)；AI 复核不等于母语者人工验收，未取得验收记录的语言保持未验证。
 
-产品描述的本地源文件也覆盖全部语言。[搜索关键词源文件](../changelog/app_store/keywords.json) 按 App 代码保存；发布时核对本地来源与后台差异，关键词同时校验100字符与100个 UTF-8 字节，并按 locale 保存和回读。全部产品描述统一放在 `changelog/app_store/<App 语言代码>.txt`；各语言描述以中英文为基准，对应 4 项主要功能、4 项隐私与体验说明，并保持相同的 EULA、隐私政策及反馈链接。逐条检查含义，不以相同条数代替语义核对；本地修改不自动代表后台已更新。TestFlight 的 What to Test 应在更新说明之外补充本构建的测试重点和已知限制。
+[产品描述](../changelog/README.md#产品描述)按 App 语言保存在 `changelog/app_store/<App 语言代码>.txt`。各语言统一先列六项基础功能，再列三项 Pro 功能，最后说明购买方案。标题只保留功能名和适用的 Pro 标记。逐项核对含义、使用限制及开源项目、隐私政策和使用条款链接。
+
+TestFlight 共享介绍沿用相同的功能顺序，省略商店购买方案。各构建的 What to Test 单独说明测试重点和已知限制。发布时按地区保存并回读[产品描述和关键词](app-store-optimization.md)。
 
 ## App Store 优化来源
 
@@ -24,9 +26,11 @@ App Store 搜索与转化文案见 [ASO 维护说明](app-store-optimization.md)
 
 ## 金融术语依据
 
+股票设置的「开盘」「收盘」对应交易所当地常规交易时段的首开和终收，香港地区使用「開市」「收市」。设置显示交易所城市和当前 UTC 时差，帮助按设备时区显示各市场的开盘、收盘及下次开盘时间。设置和盈亏帮助共用 `marketCalendarHint`，说明夏令时自动切换和特殊时段优先。各市场时区、预置值和公告依据见[市场交易时间](sync-storage.md#市场交易时间)及[交易所日历](sync-storage.md#交易所日历)。
+
 交易记录的 `stockDetailMinPrice` 和 `stockDetailMaxPrice` 按产品约定为「最低交易价」「最高交易价」。[IBKR Status Columns](https://www.ibkrguides.com/traderworkstation/status-columns.htm) 将 Trade Price 定义为订单或其部分实际成交的价格。[IBKR 交易报表](https://ibkrguides.com/reportingreference/reportguide/tradesfq.htm) 分列买卖方向、价格、数量和佣金。这里对同一持仓买入和卖出记录的 `OperationRecord.amount` 取极值，不计手续费或持仓校正。英文为 Lowest Trade Price 和 Highest Trade Price，繁中为「最低交易價」和「最高交易價」。其余界面语言对照本地成交价字段 `editPriceHint` 翻译，未逐语种经过母语审校。
 
-2026-12-22 分析总览新增 `dashboardHeat`（持仓热力图）与 `dashboardDaily`（今日涨跌）。[Charles Schwab 的 Heat Map 说明](https://www.schwab.com/learn/story/using-thinkorswim-to-spot-sector-strength) 用颜色表示单只股票的当日价格变化，并列出每日涨跌百分比。热力图的 Daily change 对应 `StockModel.changePercent`。总览同名卡片按 `PortfolioDay.dailyChange` 比较本地相邻两日的资产余额，`dashboardDailyHelp` 说明其中包含资金进出与汇率变化，并用昨日余额按两天汇率换算的差额解释汇率涨跌。`dailyComparisonTimeHelp` 统一说明今日涨跌、今日盈亏和股票盈亏曲线的本地午夜换日及昨日完整采样基准。`todayProfitRateHelp` 对应股票页 `todayProfit`，先计算美元盈亏差额，再按当前可用汇率换算。`profitChartRateHelp` 说明曲线的汇率换算方式。参见[计算口径](financial-terms.md)。股票曲线的 `backfillTitle` 和 `backfillHint` 指按收盘价补齐日线缺口，沿用 `profitCloseBackfilled` 的语义。补算结果中的三个数字均为天数。面积按用户持仓市值计算，红绿方向沿用用户设置。各语言对照本地 `dataSourceDescTencent` 和 `analysisHoldings`，保留原有行情术语。其他语言尚未逐一经过母语审校。
+2026-12-22 分析总览新增 `dashboardHeat`（持仓热力图）与 `dashboardDaily`（今日涨跌）。[Charles Schwab 的 Heat Map 说明](https://www.schwab.com/learn/story/using-thinkorswim-to-spot-sector-strength) 用颜色表示单只股票的当日价格变化，并列出每日涨跌百分比。热力图的 Daily change 对应 `StockModel.changePercent`。总览卡片按 `PortfolioDay.comparison` 选择比较日，汇率影响用比较日余额按两天汇率换算后相减。股票使用 `stockSessionHelp` 说明交易日与前收价。含自定义持仓时改用 `customStockSessionHelp` 说明昨日估值基准。两段沿用各语言原有术语，分别对应[持仓计算](../lib/services/stock_session_profit.dart)和[本地日估值](../lib/services/serde/reliable_profit_store.dart)。美股时段依据 [NYSE 交易日历](https://www.nyse.com/trade/hours-calendars)，前收字段对应 Yahoo Finance 的 Previous Close、腾讯行情第 5 项和东方财富 f18。非美元显示时，`todayProfitRateHelp` 对应股票页 `todayProfit`，先计算美元盈亏差额，再按当前可用汇率换算。`profitChartRateHelp` 说明曲线的汇率换算方式。参见[计算口径](financial-terms.md)。股票曲线的 `backfillTitle` 和 `backfillHint` 指按收盘价补齐日线缺口，沿用 `profitCloseBackfilled` 的语义。补算结果中的三个数字均为天数。面积按用户持仓市值计算，红绿方向沿用用户设置。各语言对照当时的腾讯行情说明和 `analysisHoldings`，保留原有行情术语。其他语言尚未逐一经过母语审校。
 
 股票卡片的更多菜单现在使用 `opChangeAssignedAccount`，简中按产品指定为「更换账户」，英文为 Change account。该按钮选择持仓归属，交易记录继续使用原有的「修改证券账户」说明。
 
@@ -338,7 +342,7 @@ Apple 的[可本地化语言列表](https://developer.apple.com/help/app-store-c
 
 ## 股票名称
 
-股票名称属于数据内容，不放进界面翻译表，也不机器翻译。搜索先显示东方财富原名。简体中文始终显示原名，搜索、添加持仓和刷新行情均不发起英文名请求。其他界面语言（包括繁体）优先显示已核对的英文名，缺失时保留原名。搜索列表只为当前筛选结果中可见的行补取英文名，滚动后继续查询新显示的行。旧搜索不能覆盖新结果。
+股票名称属于数据内容，不放进界面翻译表，也不机器翻译。搜索先显示东方财富原名。简体中文始终显示原名，搜索、添加持仓和刷新行情均不发起英文名请求。其他界面语言（包括繁体）优先显示已核对的英文名，缺失时保留原名。股票搜索和智能体选股优先显示已缓存的英文名。含汉字的名称等待核对时显示「…」，代码和市场立即可见。未映射或核对失败时保留原名。股票搜索列表只为当前筛选结果中可见的行补取英文名，滚动后继续查询新显示的行。旧搜索不能覆盖新结果。
 
 从简体中文切换到其他语言时，持仓页在后台补齐并保存缺失的英文名。跟随系统时按实际界面语言处理。切回简体中文后保留已有英文名，停止发起排队中的查询、后续批次及备用交易所请求。已发出的请求可能仍会完成。
 
@@ -400,7 +404,7 @@ Apple 的[可本地化语言列表](https://developer.apple.com/help/app-store-c
 
 1. 修改语言注册表和 `lib/l10n/strings_*.dart`，保持键及动态参数一致。
 2. 执行 `python3 scripts/sync_native_l10n.py`，核对原生权限说明、组件文案和语言声明。
-3. 版本 changelog 只更新中简、中繁和英文，保持含义、顺序及限制一致；重要功能同时更新全部 App 语言的产品描述及关键词，不以 TestFlight 说明代替。产品描述保持4项主要功能、分析说明与数据限制、4项隐私与体验的对应结构；其他发布译文按平台需要准备。
+3. 版本日志只维护简体中文、繁体中文和英文，保持含义、顺序及使用限制一致。重要功能变更同时核对所有 App 语言的产品描述和[关键词](../changelog/app_store/keywords.json)。其他译文按发布平台准备。
 4. 执行 `python3 scripts/check_release_notes.py` 和 `python3 scripts/test_release_notes.py`。缺少三语日志、英文整段回退、条目数量不一致、任一 App 语言产品描述缺失或缺少条款链接都会失败。
 5. 发布文案时按平台映射逐语言保存并回读，区分本地准备、后台保存、人工校对及实际可见状态。
 
@@ -468,3 +472,11 @@ TestFlight 测试重点覆盖全部 App 语言，按实际版本与构建生成�
 股票页持仓盈亏弹窗的 `profitWithDividends` 和 `profitWithoutDividends` 以各语言原有 `assetTotalDividends` 和 `incomeNetDividends` 为依据。英文沿用 Holding P&L，用 With dividends 和 Without dividends 区分是否计入本轮已收税后股息。范围见[计算口径](financial-terms.md)，对应 `StockCalculator.calculateAssetSummary` 中实际收到的税后金额。各语言尚未逐一经过母语审校。
 
 持仓股息弹窗的 `holdingMarketYield` 沿用各语言 `dividendMarketYield` 的含义和 `StockCalculator.calculateDividendItem` 的近 12 个月范围。短标题的统计期在 `assetTotalDividendsHelp` 中说明。股息金额与市值股息率的区别见[计算口径](financial-terms.md)。
+
+### 3.4 股票刷新和总览比较
+
+- `profitVerifying` 表示报价已返回，公司行动仍在核对。`profitNotUpdated` 表示本次未更新今日盈亏，下一行给出原因。沿用各语言的 `assetTodayProfit` 和 `corporateActions`。英文参考 [IBKR Daily P&L](https://www.interactivebrokers.com/support/faq/content/daily-p-l-wrong-tws-28219781)，意大利语参考 [Borsa Italiana](https://www.borsaitaliana.it/derivati/corporateactions/intro/corporateactionshome.htm)。
+- `dailyComparisonTimeHelp` 解释本地日期和比较基准。总览默认比较昨日总资产，使用更早的可比记录时，`comparisonDate` 显示当地格式的日期。≈ 和 `valuationEstimate` 标记估算，详见[计算口径](financial-terms.md)。繁中按地区区分[台湾「收盤價」](https://wwwc.twse.com.tw/zh/trading/historical/mi-index.html)和[香港「收市價」](https://www.hkex.com.hk/-/media/HKEX-Market/Services/Rules-and-Forms-and-Fees/Rules/SEHK/Securities/Rules/Chap_01.pdf?la=zh-HK)。
+- `dashboardDailyHelp` 说明资金进出与汇率影响。葡萄牙语的取款分别采用[巴西央行的 saques](https://normativos.bcb.gov.br/Lists/Normativos/Attachments/50847/Res_4753_v3_P.pdf#page=2)和[葡萄牙央行的 levantamentos](https://clientebancario.bportugal.pt/pt-pt/abertura)，收盘用语区分 [B3 的 fechamento](https://borainvestir.b3.com.br/glossario/leilao-de-fechamento/) 与 [Euronext 的 fecho](https://www.euronext.com/sites/default/files/2025-02/harmonised_rulebook_pt_03032025.pdf)。
+- `test/refresh_locale_test.dart` 覆盖 31 种语言及香港繁中的日期占位符、说明和刷新提示，包含窄屏大字与从右至左布局。其余用语对照各语言现有字段，未逐地区完成母语审校。
+- TestFlight 操作说明中的总览、股票入口按 `cryptoOverview`、`tabStock` 核对，可按句法变格。155 的孟加拉语股票入口和印地语、西班牙语、法语、印尼语、马来语总览入口用了近义词。后续说明引用界面原词，保留已发构建记录。

@@ -3,6 +3,7 @@ import 'closed_position.dart';
 import 'replicated_document.dart';
 import '../../models/stock_model.dart';
 import '../../utils/stock_calculator.dart';
+import '../../utils/exchange_session.dart';
 import 'converters.dart';
 
 class StockSnapshot {
@@ -100,11 +101,24 @@ class StockSnapshot {
     if (stocks.any((stock) => stock.shares != 0 || stock.hasTradeConflict)) {
       return false;
     }
-    final day = localPortfolioDay(now);
+    final sessions = <String, StockSession>{};
     return closed.any((position) {
       final saved = position.sale.date;
-      return !saved.isAfter(now) &&
-          localPortfolioDay(saved) == day &&
+      final traded = position.sale.executedAt ?? saved;
+      if (saved.isAfter(now) ||
+          traded.isAfter(now) ||
+          traded.isBefore(now.subtract(const Duration(days: 30)))) {
+        return false;
+      }
+      final zone = ExchangeSession.exchangeZone(position.stock);
+      final active = zone == null
+          ? localPortfolioDay(saved) == localPortfolioDay(now)
+          : traded.isAfter(
+              sessions
+                  .putIfAbsent(zone, () => StockSession.at(zone, now))
+                  .previousClose,
+            );
+      return active &&
           revision?.needsResolution('closed/${position.id}') != true;
     });
   }

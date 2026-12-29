@@ -256,8 +256,6 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
                     ),
                     CheckboxListTile(
                       contentPadding: EdgeInsets.zero,
-                      activeColor: AppColors.accent,
-                      checkColor: AppColors.onAccent,
                       value: _acknowledged,
                       title: Text(
                         L10n.t(
@@ -396,7 +394,6 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
     key: key,
     label: Text(label),
     selected: selected,
-    showCheckmark: false,
     onSelected: onSelected == null ? null : (_) => onSelected(),
   );
 

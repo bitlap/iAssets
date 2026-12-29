@@ -1,5 +1,3 @@
-import 'data_load_status.dart';
-
 import 'package:material_ui/material_ui.dart';
 
 import '../../config/stock_config.dart';
@@ -18,6 +16,7 @@ class PortfolioSummaryContent extends StatelessWidget {
   static String get allAccountsTitle =>
       "${L10n.t('cryptoAll')} · ${StockConfig.assetTotalAssets}";
 
+  final Widget? trailing;
   final String? titleLabel;
   final String? actionLabel;
   final String amount;
@@ -28,10 +27,10 @@ class PortfolioSummaryContent extends StatelessWidget {
   final VoidCallback? onHelp;
   final bool incomplete;
   final bool usesExchangeRates;
-  final DataLoadPhase? dataPhase;
 
   const PortfolioSummaryContent({
     super.key,
+    this.trailing,
     this.titleLabel,
     this.actionLabel,
     required this.amount,
@@ -42,16 +41,12 @@ class PortfolioSummaryContent extends StatelessWidget {
     this.onHelp,
     this.incomplete = false,
     required this.usesExchangeRates,
-    this.dataPhase,
   });
 
   @override
   Widget build(BuildContext context) {
     final label = titleLabel ?? StockConfig.assetTotalAssets;
     final heading = Text(label, style: TextStyles.body13.copyWith(height: 1.1));
-    final status = dataPhase == null
-        ? null
-        : DataLoadStatus(phase: dataPhase!, inline: true);
     // 为问号预留位置，长标题可换行，图标不单独占一行。
     final title = onHelp != null && actionLabel == null
         ? Row(
@@ -60,10 +55,6 @@ class PortfolioSummaryContent extends StatelessWidget {
               Flexible(child: heading),
               const SizedBox(width: 6),
               Icon(Icons.help_outline, size: 14, color: AppColors.warning),
-              if (status != null) ...[
-                const SizedBox(width: 6),
-                Flexible(child: status),
-              ],
             ],
           )
         : Wrap(
@@ -72,7 +63,6 @@ class PortfolioSummaryContent extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               heading,
-              ?status,
               if (onHelp != null && actionLabel != null)
                 Row(
                   mainAxisSize: MainAxisSize.min,
@@ -112,20 +102,35 @@ class PortfolioSummaryContent extends StatelessWidget {
         ),
       ],
     );
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (onHelp == null)
-          summary
-        else
-          Tooltip(
+    final balance = onHelp == null
+        ? summary
+        : Tooltip(
             message: actionLabel ?? label,
             child: AppTapSurface(
               scaleOnPress: false,
               onTap: onHelp,
               child: summary,
             ),
+          );
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (trailing == null)
+          balance
+        else
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(flex: 2, child: balance),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: trailing,
+                ),
+              ),
+            ],
           ),
         const SizedBox(height: 8),
         metrics,

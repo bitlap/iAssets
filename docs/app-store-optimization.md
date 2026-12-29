@@ -1,8 +1,10 @@
 # App Store 优化维护
 
-产品页先介绍股票、基金、加密货币和存款，再介绍收益日历、预测与 Pro 权益。关键词和描述按平台支持的语言分别维护。
+关键词和描述按平台支持的语言分别维护。
 
-3.4.0 测试版的第 7 张展示图使用资产预测。展示图使用演示组合，介绍多模型对比和历史回测。正式送审前另行同步商店。
+3.4.0 的展示图按总览、收益日历、资产预测、股票、加密货币、资产排序。产品描述先介绍基础功能，再列出资产预测、加密货币和 AI 投研三项 Pro 功能。
+
+3.4.0 草稿和 TestFlight 共享描述已更新，并完成[两个渠道各 32 个地区的回读](release-checks/3.4.0-pro-copy.md)。商店截图待送审前同步。
 
 ## 版本与状态
 
@@ -40,7 +42,7 @@
 | 日本語 | iAssets - 資産管理と投資記録 | 株式・投資信託・配当金・定期預金の満期通知 |
 | 한국어 | iAssets - 자산 관리 | 주식, 펀드, 배당금과 예금 만기 알림 |
 
-3.4.0 的 31 种语言描述先展示核心功能。32 个地区推广文本突出股票、基金、加密货币和存款，注明加密货币为 Pro 只读功能。预测和订阅方案放在后面。模型对比与回测沿用应用术语，各语言关键词按 100 字节限制取舍。四项主要功能分别介绍股票和基金、收益日历、加密货币只读查询及多币种管理。四项隐私与体验说明涵盖本地保存、iCloud、小组件和 Pro 权益。简繁中文名称已包含基金，关键词改用 ETF。商店副标题中的「股息日历」对应 App 内的「收益日历」。
+3.4.0 的 31 种语言描述先展示核心功能。32 个地区推广文本突出股票、基金、加密货币和存款，注明加密货币为 Pro 只读功能。预测排在收益日历之后，订阅方案放在功能介绍之后。模型对比与回测沿用应用术语，各语言关键词按 100 字节限制取舍。六项主功能之后简述 AI 投研、本地存储、iCloud、小组件与 Pro 权益。简繁中文名称已包含基金，关键词改用 ETF。商店副标题中的「股息日历」对应 App 内的「收益日历」。
 
 - [搜索样本](../test/fixtures/stock_search_global.json)和[市场映射](../lib/utils/market_util.dart)区分基金、ETF 和股票。只描述可搜索、记录的品种，不承诺覆盖所有基金或自动更新全部净值。
 - 收益日历、月均收益和定期利息对照各语言的 `analysisCalendar`、`incomeMonthlyAverage`、`incomeTermInterest` 与[收入说明](dividend-analysis.md)。持仓盈亏与税后股息分开显示。证券与币安术语沿用[金融术语依据](localization.md#金融术语依据)及原有只读查询文案。
@@ -48,28 +50,13 @@
 
 本地结构校验不涵盖母语审校或商店回读。选词依据产品功能，尚无搜索量或转化率数据验证效果。
 
-## 已完成的展示图
+## 展示图
 
-八个场景均来自白色主题的 iPhone 和 iPad 模拟器，使用演示数据。股票页展示平仓记录入口，年度统计展示到账占比、同比、月均收益及有可比年份时的历年同期金额。每张图保留完整界面，顶部配有价值标题和说明。手机标题分两行，iPad 标题为单行。
-
-| 顺序 | 场景 | 简体标题 | 繁體標題 | English heading |
-| --- | --- | --- | --- | --- |
-| 1 | assets | 所有资产，一目了然 | 所有資產，一目瞭然 | All your assets in one place |
-| 2 | analysis-calendar | 股息和利息，何时到账 | 股息和利息，何時入帳 | Dividends and interest, by date |
-| 3 | stocks | 每笔买卖，盈亏清晰 | 每筆買賣，損益清楚 | Track trades and returns |
-| 4 | analysis-annual | 年度收入，看清每股贡献 | 年度收入，看清每股貢獻 | Understand your income |
-| 5 | currency | 汇率变化，影响多少 | 匯率變化，影響多少 | See your currency mix |
-| 6 | reminders | 定期存款，到期前提醒 | 定期存款，到期前提醒 | Get a reminder before maturity |
-| 7 | analysis-forecast | 用已有记录，预测资产变化 | 用既有紀錄，預測資產變化 | Forecast your assets · Pro |
-| 8 | crypto | 加密货币资产，只读查看 | 加密貨幣資產，唯讀查看 | Check crypto balances |
-
-第 2 张提醒手动登记实收，第 8 张标注只读权限和 Pro 要求。README 精选第 1 至 4 张和第 7、8 张。
-
-现有截图源和设备尺寸见 [manifest.json](images/manifest.json)。其他语言仍使用英文图的情况必须如实记录，不能把有本地化描述等同于有本地化截图。深色主题截图可作为后续独立方案，本轮不为展示深色主题而改造现有白色截图。
+简中、繁中和英文各有 iPhone、iPad 两组，每组六张，合计 36 张。用浅色主题和演示数据，完整保留界面。第 2 张说明实收需手动核对，第 3 张介绍资产预测，第 5 张说明加密货币只读访问。官网和根目录 README 使用同一批未排版原图。
 
 ## 图片维护与复现
 
-每次从专用模拟器重新采集，再用 `scripts/prepare_readme_images.py` 校验原图。三语标题与说明维护在 `scripts/app_store/screenshots.json`，版式见 `scripts/app_store/screenshot.html`。清单的 `originalCapture` 记录原图来源，`rendering` 记录排版来源。无损校验分别比较采集 PNG 和原图 WebP、排版 PNG 和最终 WebP。
+每次从专用模拟器重新采集，再用 `scripts/prepare_readme_images.py` 校验原图。三语标题与说明维护在 `scripts/app_store/screenshots.json`，版式见 `scripts/app_store/screenshot.html`。[iOS 清单](images/manifest.json)只记录官网和 README 的原图。商店排版图及其来源清单留在本地 `output/aso-rendered/`。无损校验分别比较采集 PNG 和原图 WebP、排版 PNG 和最终 WebP。
 
 iPad 状态栏的日期跟随模拟器系统语言，应用内日期跟随 App 语言。重拍前记录专用模拟器的语言和地区，检查原图的状态栏、日历和操作记录。若状态栏语言不符，切换系统语言后用同一提交和演示种子重拍对应语言。完成后恢复设备设置，并核对各语言的采集时间和来源。
 

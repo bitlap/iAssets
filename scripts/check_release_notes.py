@@ -121,13 +121,13 @@ def validate(version):
         if code != 'en' and copy == product_path('en').read_text().strip():
             raise ValueError(f'{product.relative_to(ROOT)}: copied English product description')
         bullets = re.findall(r'^• (.+)$', copy, re.M)
-        if len(bullets) != 8:
-            raise ValueError(f'{product.relative_to(ROOT)}: expected 8 aligned product features')
+        if len(bullets) != 11:
+            raise ValueError(f'{product.relative_to(ROOT)}: expected 11 aligned product features')
         for index, markers in {4: ('Face ID', 'Touch ID'), 5: ('iCloud',),
-                               2: ('API',), 7: ('Pro',)}.items():
+                               8: ('API',), 10: ('Pro',)}.items():
             if any(marker not in bullets[index] for marker in markers):
                 raise ValueError(f'{product.relative_to(ROOT)}: missing product topic at entry {index + 1}')
-        if not any(name in bullets[2] for name in ('Binance', '币安', '幣安')):
+        if not any(name in bullets[8] for name in ('Binance', '币安', '幣安')):
             raise ValueError(f'{product.relative_to(ROOT)}: missing Binance topic')
         if 'https://bitlap.org/iAssets/privacy/' not in copy:
             raise ValueError(f'{product.relative_to(ROOT)}: missing privacy link')
@@ -138,10 +138,15 @@ def validate(version):
         if re.search(r'\{\w+\}|ZXQ|\bTODO\b|\bTBD\b', copy):
             raise ValueError(f'{product.relative_to(ROOT)}: unresolved placeholder')
         blocks = copy.split('\n\n')
-        if (len(blocks) < 11 or blocks[1].startswith('Pro') or
-                'Pro' not in blocks[8] or 'API' not in blocks[4] or
-                'Pro' not in blocks[4].splitlines()[0]):
+        # Six core sections, three paid features, then the store plan.
+        headings = [block.splitlines()[0] for block in blocks[1:10]]
+        if len(blocks) < 12 or any(re.search(r'\bPro\b', h) for h in headings[:6]):
             raise ValueError(f'{code}: expected core features before Pro')
+        for index, heading in enumerate(headings, 1):
+            if ' · ' in heading:
+                raise ValueError(f'{code}: remove explanation from heading {index}')
+            if index > 6 and not heading.endswith(('(Pro)', '（Pro）】')):
+                raise ValueError(f'{code}: missing Pro label on feature {index}')
     validate_store_metadata()
     descriptions(ROOT)
     print(f'{version}: {len(notes_languages)} changelog languages, {counts[0]} entries each; {len(expected)} product-copy languages and App Store metadata validated.')

@@ -8,6 +8,8 @@ import 'sample_write_result.dart';
 import '../../services/exchange_rate_service.dart';
 import '../../services/icloud_storage.dart';
 import '../../utils/stock_calculator.dart';
+import '../../utils/exchange_session.dart';
+import '../../utils/market_util.dart';
 
 enum QuoteBatch { fresh, cached, incomplete }
 
@@ -72,7 +74,11 @@ class StockDataManager {
             code: stock.symbol,
             name: stock.originalCompanyName,
             englishName: stock.englishName,
-            market: stock.marketType,
+            market:
+                ExchangeSession.zoneForMarket(stock.marketType) == null &&
+                    MarketUtil.hasUSSecurityId(stock.secid)
+                ? MarketUtil.searchMarketUS
+                : stock.marketType,
             secid: stock.secid,
           ),
         )
@@ -91,14 +97,79 @@ class StockDataManager {
     bool force = false,
     bool forSampling = false,
     void Function(String secid)? onTimeout,
+    void Function(String secid)? onRecovered,
   }) async {
     final searchResults = buildSearchResults(stocks);
-    return await quoteService.getStockQuotesBatch(
+    final requested = DateTime.now();
+    final result = await quoteService.getStockQuotesBatch(
       searchResults,
       force: force,
       forSampling: forSampling,
       onTimeout: onTimeout,
     );
+    if (!forSampling || !force) return result;
+    final listed = stocks.where((s) => !s.isCustom && s.shares > 0);
+    if (listed.every((s) => result[s.secid] != null)) return result;
+    // A failed refresh must not advance history using only cached quotes.
+    final now = DateTime.now();
+    if (!listed.any(
+      (s) =>
+          result[s.secid]?.canSampleAt(now) == true &&
+          (quoteService.requestedAt(s.secid)?.isBefore(requested) == false),
+    )) {
+      return result;
+    }
+    final filled = Map.of(result);
+    for (final stock in listed) {
+      final id = stock.secid;
+      if (filled[id] != null) continue;
+      final cached = quoteService.getCachedQuote(id);
+      final at = quoteService.requestedAt(id);
+      if (cached == null ||
+          at == null ||
+          !reusableQuote(stock, cached, at, now)) {
+        continue;
+      }
+      filled[id] = cached;
+      onRecovered?.call(id);
+    }
+    return filled;
+  }
+
+  static bool reusableQuote(
+    StockModel stock,
+    StockQuote quote,
+    DateTime requested,
+    DateTime now,
+  ) {
+    final zone = ExchangeSession.exchangeZone(stock);
+    final time = quote.marketTime;
+    if (zone == null ||
+        !quote.fromProvider ||
+        time == null ||
+        !quote.currentPrice.isFinite ||
+        quote.currentPrice <= 0 ||
+        !quote.hasPreviousClose ||
+        quote.code != stock.symbol ||
+        quote.currency != stock.currency ||
+        requested.isAfter(now) ||
+        now.difference(requested) >=
+            const Duration(minutes: AppConfig.quoteCacheTTLMin) ||
+        !quote.canSampleAt(now)) {
+      return false;
+    }
+    final session = StockSession.at(zone, now);
+    if (requested.isBefore(session.open) ||
+        time.isBefore(session.open) ||
+        time.isAfter(session.close) ||
+        time.isAfter(now)) {
+      return false;
+    }
+    if (!now.isBefore(session.close)) {
+      return time.isAtSameMomentAs(session.close);
+    }
+    return now.difference(time) <
+        const Duration(minutes: AppConfig.quoteCacheTTLMin);
   }
 
   static bool hasCompletePositionHistory(
@@ -108,6 +179,22 @@ class StockDataManager {
     (stock) =>
         stock.shares <= 0 || (records[stock.positionKey]?.isNotEmpty ?? false),
   );
+
+  // Recheck after asynchronous work, including the final storage transaction.
+  static bool marketOpenedSince(
+    List<StockModel> stocks,
+    DateTime started,
+    DateTime now,
+  ) => stocks
+      .where((s) => s.shares > 0 && !s.isCustom)
+      .map(ExchangeSession.exchangeZone)
+      .whereType<String>()
+      .toSet()
+      .any(
+        (zone) =>
+            StockSession.at(zone, now).open.isAfter(started) ||
+            StockSession.at(zone, now, official: true).open.isAfter(started),
+      );
 
   // 只有全部持仓均可估值时才允许采样。
   static bool canSample(
@@ -168,9 +255,17 @@ class StockDataManager {
     Map<String, List<OperationRecord>> operationRecords,
     Map<String, List<DividendRecord>> dividendRecords, {
     StockNameService? nameService,
+    Future<void>? rates,
     bool forceQuotes = false,
     void Function(String secid)? onTimeout,
     void Function(QuoteBatch)? onBatch,
+    void Function(
+      Set<String> missing,
+      Set<String> previous,
+      Set<String> reused,
+    )?
+    onQuoteStatus,
+    void Function(Map<String, StockQuote?>)? onFreshQuotes,
     bool Function()? isCurrent,
   }) async {
     if (stocks.isEmpty) {
@@ -188,11 +283,13 @@ class StockDataManager {
         .fillMissing(stocks)
         .catchError((Object _, StackTrace _) => stocks);
     final requestedAfter = DateTime.now();
+    final recovered = <String>{};
     var quotes = await fetchQuotes(
       quoteService,
       stocks,
       force: forceQuotes,
       forSampling: onBatch != null,
+      onRecovered: recovered.add,
       onTimeout: onTimeout,
     );
     final fresh = onBatch == null
@@ -200,7 +297,8 @@ class StockDataManager {
         : {
             for (final entry in quotes.entries)
               if (quoteService.requestedAt(entry.key) case final requestedAt?)
-                if (!requestedAt.isBefore(requestedAfter) &&
+                if ((!requestedAt.isBefore(requestedAfter) ||
+                        recovered.contains(entry.key)) &&
                     identical(
                       entry.value,
                       quoteService.getCachedQuote(entry.key),
@@ -212,6 +310,22 @@ class StockDataManager {
       onTimeout: () => names.applyCachedNames(stocks),
     );
 
+    // USD-only sampling does not require a rate provider response.
+    if (rates != null &&
+        stocks.any(
+          (s) =>
+              s.shares > 0 &&
+              (ExchangeRateService.requiresExchangeRate(
+                    s.currency,
+                    AppConfig.defaultCurrency,
+                  ) ||
+                  ExchangeRateService.requiresExchangeRate(
+                    quotes[s.secid]?.currency ?? s.currency,
+                    AppConfig.defaultCurrency,
+                  )),
+        )) {
+      await rates;
+    }
     if (stocks.any(
       (stock) =>
           quotes[stock.secid] != null &&
@@ -222,8 +336,27 @@ class StockDataManager {
     if (isCurrent?.call() == false) return stocks;
     if (fresh != null) {
       final ready = canSample(stocks, fresh, allowEmpty: true);
-      // 组合刷新允许展示整批缓存，但不把缺价或新旧混合的持仓写到本地和 iCloud。
+      final held = stocks.where((s) => s.shares > 0 && !s.isCustom);
+      final now = DateTime.now();
+      onQuoteStatus?.call(
+        {
+          for (final s in held)
+            if (quotes[s.secid]?.canSampleAt(now) != true) s.symbol,
+        },
+        {
+          for (final s in held)
+            if (quotes[s.secid]?.fromProvider == true &&
+                !quotes[s.secid]!.hasPreviousClose)
+              s.symbol,
+        },
+        {
+          for (final s in held)
+            if (recovered.contains(s.secid)) s.symbol,
+        },
+      );
+      // A partial or ordinary cache-only batch cannot create a snapshot.
       if (ready) {
+        onFreshQuotes?.call(fresh);
         onBatch!(QuoteBatch.fresh);
       } else if (!stocks.any(
             (s) => !s.isCustom && s.shares > 0 && fresh.containsKey(s.secid),

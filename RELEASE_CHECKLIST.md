@@ -27,6 +27,8 @@
 - [ ] Apple 操作前回读在售版、目标草稿、审核队列、处理中及已上传构建。核对 `pubspec.yaml`、构建参数和后台，避免本地与 CI 号段冲突。复用包须核实源码与正式配置、验证证据、构建 ID、处理状态 `VALID` 和分发资格。内部专用包不能转外测或送审。
 - [ ] 数据格式或同步协议变化时，先验证升级、备份恢复、失败回滚和新旧客户端边界。预先确定异常时如何暂停分阶段发布、修正文案或发修复版。移动 tag 无法回退已安装的 App。
 
+- [ ] 发布 App 构建前对照[交易所日历](docs/sync-storage.md#交易所日历)核查新增年度、临时休市、半日市及延迟开盘。按公告更新[静态文件与内置副本](docs/market-calendar.md)，回读远端并核对覆盖范围，运行 `flutter test test/services/market_calendar_test.dart test/services/holiday_session_test.dart test/services/exchange_close_test.dart test/services/stock_session_profit_test.dart`。
+
 ## 2. 新构建检查与上传
 
 - [ ] 先查磁盘空间、Flutter、Xcode 和 SDK 版本及 Apple 上传期限、证书与描述文件有效期、团队和 API 权限。审查依赖、许可、锁文件、最低系统、隐私清单、权限用途及日志脱敏。核对[生产 Pro 配置](scripts/README.md#pro-发布配置)，排除演示或测试参数。
@@ -50,7 +52,7 @@ flutter build ios --simulator --debug --no-codesign --no-pub
 
 ## 3. 文档与 changelog
 
-- [ ] App Store 正式送审、上架核对时执行 `bash scripts/check_release_tools.sh --official`。官网部署前执行 `bash site/check.sh`。两处都要[复核 Android 截图](site/README.md#android-截图复核)，对照当前界面检查 iPhone、iPad、Android 手机和平板的简中、繁中、英文各 8 个场景。共享界面有变化时同步检查两端，更新过期图片，核对 README 手机图、平板链接和官网切换结果。Android 保留内测标识，仅 Apple 图上传 App Store。
+- [ ] App Store 正式送审、上架核对时执行 `bash scripts/check_release_tools.sh --official`。官网部署前执行 `bash site/check.sh`。两处都要[复核 Android 截图](site/README.md#android-截图复核)，对照当前界面检查 iPhone、iPad、Android 手机和平板的简中、繁中、英文各 6 个场景。共享界面有变化时同步检查两端，更新过期图片，核对 README 手机图、平板链接和官网切换结果。Android 保留内测标识，仅 Apple 图上传 App Store。
 - [ ] 每次发布对照在售版和目标变更检查[官网](https://bitlap.org/iAssets/)三语功能、免费与 Pro 范围、截图及下载入口。仍准确时记录理由，未上线功能标明范围。按需更新，按[网站维护说明](site/README.md)检查和部署，核对仓库主页与商店营销网址。涉及官网的变更合入 `master` 后，核对自动部署或内容相同跳过的结果及线上回读。
 - [ ] 对照实际功能及限制核对 README、文档、支持、隐私和 EULA 链接。界面变化影响现有图片时按[商店优化说明](docs/app-store-optimization.md)更新对应语言和设备截图、清单及 README 引用。
 - [ ] 重要功能同步更新 `changelog/app_store/` 全语言产品描述及关键词。按[多语言规则](docs/localization.md)核对注册表、平台映射、译文、回退和缺失原因。区分本地校验、人工审校及后台回读。单改文案可用 `python3 scripts/check_release_notes.py`，已跑完整工具检查时免重复。
@@ -68,6 +70,7 @@ flutter build ios --simulator --debug --no-codesign --no-pub
 
 ## 4. TestFlight
 
+- [ ] 首次分发采用独立研究库的 3.4 内测构建时，在[测试说明](changelog/testflight/README.md)提示旧研究数据不迁移，并按[本机数据验收](docs/ai-explore/review.md#本机数据验收)核对资产与研究记录。
 - [ ] 确认内部或外部组、分发资格及有效期。用实际构建号生成[测试说明](changelog/testflight/README.md)，逐个支持的 locale 保存并回读，核对共享 Beta 描述、反馈、营销与隐私信息对旧包的影响。
 - [ ] 外测另核对 Beta 审核。确认目标组实际可获取更新，真机安装结果独立记录，未测场景列入测试重点。
 
@@ -86,6 +89,7 @@ flutter build ios --simulator --debug --no-codesign --no-pub
 - [ ] 核对审核通过的版本、关联构建、地区、自动或手动发布及分阶段计划。仅获授权时执行手动发布。分别回读后台状态和目标地区商店实际可下载的版本。
 - [ ] 送审时在 Codex Scheduled 实时核对每小时上架检查任务的启用状态、下一次计划及最近结果，保存任务 ID。任务缺失或暂停时如实记录并按已有授权恢复；本机离线或休眠时，恢复后补查遗漏版本。
 - [ ] 从 3.2.0 起，确认后台正式在售、实际构建与归档一致，并按[公开商店核对步骤](scripts/README.md#app-store-上架后同步-github-release)分别检查美区和港区。**任一区公开当前版本与后台一致**，立即执行第 6 节。记录两区结果、确认地区及时间。另一区未更新或请求失败不阻塞。等待审核、待开发者发布或两区均未确认时保留草稿。若审核后更换过构建，按最终上架的构建重新核对归档提交。
+- [ ] 3.4 正式上架后，核对资产预测和 AI 投研的实际开放范围。已上线的功能在中英文 README 和三语官网移除测试版标记，保留 Pro。
 - [ ] 上线后验证安装、升级、启动、购买恢复、生产老用户权益与关键数据。记录可用的崩溃、同步及用户反馈，尚无数据标为未验证。
 
 ## 6. GitHub tag 与 Release

@@ -1,4 +1,7 @@
 import 'serde/sync_account_binding.dart';
+import '../models/stock_search_models.dart';
+import 'stock_session_profit.dart';
+import 'stock_quote_service.dart';
 import 'serde/storage_transaction.dart';
 import '../utils/stock_calculator.dart';
 import '../models/asset_activity.dart';
@@ -30,6 +33,7 @@ import 'serde/reliable_profit_store.dart';
 import 'asset_history.dart';
 import 'sample_write_result.dart';
 import 'profit_history_fx.dart';
+import '../utils/market_hours.dart';
 import 'settings_service.dart';
 import 'platform/cloud_backend.dart';
 
@@ -1347,6 +1351,9 @@ class IcloudStorage {
   static Future<SampleWriteResult> recordProfitIfNeeded(
     double totalProfit,
     String sourceCurrency, {
+    Map<String, StockQuote?>? sessionQuotes,
+    StockQuoteService? quoteService,
+    List<StockModel>? valuationStocks,
     bool Function()? isCurrent,
     StockSnapshot? stockSource,
     double? holdingProfit,
@@ -1357,6 +1364,23 @@ class IcloudStorage {
     DateTime Function()? clock,
   }) async {
     if (!totalProfit.isFinite) return SampleWriteResult.skippedIncomplete;
+    SessionProfit? session;
+    var awaitingClose = false;
+    if (localDay && sessionQuotes != null && stockSource != null) {
+      // Never hold the storage transaction while fetching a closed security.
+      try {
+        session = await StockSessionProfit.calculate(
+          ledger: stockSource,
+          stocks: valuationStocks ?? stockSource.stocks,
+          quotes: sessionQuotes,
+          service: quoteService ?? StockQuoteService(),
+          now: startedAt ?? clock?.call() ?? DateTime.now(),
+        );
+      } on Exception {
+        if (!finalClose) return SampleWriteResult.skippedIncomplete;
+        awaitingClose = true;
+      }
+    }
     double? inUsd(double? value) {
       if (value == null || !value.isFinite) return null;
       final converted = CurrencyUtil.convertCurrency(
@@ -1378,7 +1402,8 @@ class IcloudStorage {
     try {
       await ensureInit();
       return await StorageTransaction.guard(_localPath!, () async {
-        if (isCurrent?.call() == false) {
+        if (isCurrent?.call() == false ||
+            (session != null && !MarketHours.matches(session.schedule))) {
           return SampleWriteResult.skippedIncomplete;
         }
         if (stockSource != null || finalClose) {
@@ -1400,6 +1425,8 @@ class IcloudStorage {
         var outcome = SampleWriteResult.skippedIncomplete;
         await (await _profits()).record(
           amount,
+          session: session,
+          awaitingClose: awaitingClose,
           startedAt: startedAt,
           localDay: localDay,
           clock: clock,

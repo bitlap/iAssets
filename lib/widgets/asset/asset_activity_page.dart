@@ -78,7 +78,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
   void initState() {
     super.initState();
     _asset = widget.assetId;
-    _load();
+    _load(useSnapshot: widget.inlineAssets != null);
   }
 
   @override
@@ -107,7 +107,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
           await (demo?.loadAssets ?? IcloudStorage.loadAssets)(
             renewDeposits: false,
           );
-      // 左栏保存或刷新后，直接使用该次读取的记录副本，避免再次访问存储。
+      // 双栏首次展示及左栏更新时共用一份快照，手动刷新记录时重新读取。
       final snapshot = widget.inlineAssets == null || !useSnapshot
           ? null
           : IcloudStorage.assetSnapshotFor(assets);
@@ -305,8 +305,12 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
     return PortfolioHistory(
       title: L10n.t('activityTitle'),
       embedded: embedded,
-      refreshing: _refreshing && !_loading,
-      child: RefreshIndicator(
+      phase: _refreshing
+          ? DataLoadPhase.refreshing
+          : _loading && !embedded
+          ? DataLoadPhase.reading
+          : null,
+      child: RefreshIndicator.noSpinner(
         onRefresh: () => _load(notify: true),
         child: CustomScrollView(
           primary: embedded ? false : null,
@@ -315,16 +319,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
           slivers: [
             SliverToBoxAdapter(child: _filters(assetGroups, selectedName)),
             if (_loading)
-              SliverFillRemaining(
-                hasScrollBody: false,
-                child: Center(
-                  child: DataLoadStatus(
-                    phase: _refreshing
-                        ? DataLoadPhase.refreshing
-                        : DataLoadPhase.reading,
-                  ),
-                ),
-              )
+              const SliverToBoxAdapter()
             else if (_failed && visible.isEmpty)
               SliverFillRemaining(
                 hasScrollBody: false,

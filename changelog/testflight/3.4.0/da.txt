@@ -1,5 +1,5 @@
-• Tryk på »Andet« i aktivfordelingen, og tjek beløbene under diagrammet. Tryk igen for at skjule dem.
-• Vis og skjul tidspunktet for seneste opdatering. Tjek ordvalget under kryptovaluta.
+• Opdater fra build 154 uden at slette appen, og tjek agenternes modeller. Analyser fra build 133 og tidligere overføres ikke.
+• Opdater oversigten, og gå til aktier. Se, om dagens resultat og graf opdateres, selv når krypto er langsom.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

@@ -128,6 +128,20 @@ class StockCloseBackfill {
       if (source == null) throw StateError('Sync pending');
       final occupied = await IcloudStorage.closeBackfillOccupiedDays();
       final dates = missingDates(started, occupied, range: range);
+      final saved = await IcloudStorage.portfolioDays();
+      // Profit history can already be complete while the overview has gaps.
+      // Share one quote batch. Never add extra dates to stock profit history.
+      final requests = {
+        ...dates,
+        if (!manual &&
+            saved.any(
+              (row) =>
+                  row.day == day &&
+                  row.ledgerCoverage ==
+                      PortfolioDay.ledgerScope(const [], source.stock.stocks),
+            ))
+          ...overviewCutoffs(started, saved).values,
+      }.toList()..sort();
       if (details != null) {
         details.existing =
             missingDates(started, {}, range: range).length - dates.length;
@@ -139,7 +153,7 @@ class StockCloseBackfill {
           )) {
         return empty;
       }
-      if (dates.isEmpty) {
+      if (requests.isEmpty) {
         if (!manual && !hourly) {
           await IcloudStorage.setLastCloseBackfillDay(day);
         }
@@ -174,7 +188,7 @@ class StockCloseBackfill {
         Iterable<DateTime> candidates = dates;
         final rows = await reconstruct(
           source: source.stock,
-          dates: dates,
+          dates: requests,
           progress: progress,
           details: details,
           onCandidates: (days) => candidates = days,
@@ -211,9 +225,25 @@ class StockCloseBackfill {
             }
             return result;
           },
-          loadRates: () =>
-              provider.loadRates(candidates.first, candidates.last),
-          savedRates: await IcloudStorage.portfolioDays(),
+          loadRates: () async {
+            final known = cache.historicalRates;
+            if (!manual &&
+                candidates.every(
+                  (date) =>
+                      known.containsKey(closeCalendarDay(date)) ||
+                      date.weekday > DateTime.friday,
+                ) &&
+                cache.recentRates(started)) {
+              return known;
+            }
+            final rates = await provider.loadRates(
+              candidates.first,
+              candidates.last,
+            );
+            cache.saveRates(rates, started);
+            return {...known, ...rates};
+          },
+          savedRates: saved,
           loadCurrentRates: () async {
             final service = ExchangeRateService();
             final remaining = deadline.difference(DateTime.now());
@@ -229,7 +259,7 @@ class StockCloseBackfill {
         await cache.flush(started);
         final count = await IcloudStorage.writeCloseBackfills(
           source,
-          rows,
+          rows.where((row) => dates.contains(row.time)).toList(),
           DateTime.now(),
         );
         if (count == null) throw StateError('Source changed');
@@ -335,7 +365,87 @@ class StockCloseBackfill {
   static bool _marketClosed(StockModel stock, DateTime day) =>
       ExchangeHolidays.closed(HistoricalStockCloses.exchangeZone(stock), day);
 
+  // For each missing local day use the latest completed global close batch
+  // (22:00 UTC) available before local midnight, never a later close.
+  static Map<DateTime, DateTime> overviewCutoffs(
+    DateTime now,
+    List<PortfolioDay> history,
+  ) {
+    final today = now.toLocal();
+    final saved = {for (final row in history) row.day: row};
+    final current = saved[localPortfolioDay(today)];
+    if (current == null ||
+        current.legacy != null ||
+        current.hasConfiguredCrypto ||
+        current.amounts.isEmpty ||
+        current.amounts.keys.any((k) => k.kind != 'stock')) {
+      return {};
+    }
+    final result = <DateTime, DateTime>{};
+    for (int i = 1; i <= 29; i++) {
+      final date = DateTime(today.year, today.month, today.day - i);
+      final existing = saved[localPortfolioDay(date)];
+      if (existing != null) {
+        if (existing.legacy != null ||
+            existing.hasConfiguredCrypto ||
+            existing.amounts.keys.any((k) => k.kind != 'stock')) {
+          break;
+        }
+        continue;
+      }
+      final end = DateTime(date.year, date.month, date.day + 1).toUtc();
+      var cutoff = DateTime.utc(end.year, end.month, end.day, 22, 0, 0, 0, 1);
+      if (!cutoff.isBefore(end)) {
+        cutoff = cutoff.subtract(const Duration(days: 1));
+      }
+      result[date] = cutoff;
+    }
+    return result;
+  }
+
+  static Future<List<PortfolioDay>> withOverviewEstimates(
+    List<PortfolioDay> history,
+  ) async {
+    final missing = overviewCutoffs(DateTime.now(), history);
+    if (missing.isEmpty) return history;
+    try {
+      final source = await IcloudStorage.loadStockSnapshot();
+      final current = history.firstWhere(
+        (day) => day.day == localPortfolioDay(DateTime.now()),
+      );
+      if (current.ledgerCoverage !=
+          PortfolioDay.ledgerScope(const [], source.stocks)) {
+        return history;
+      }
+      final cache = await _CloseQuoteCache.open();
+      final estimates = <PortfolioDay>[];
+      final byCutoff = {for (final e in missing.entries) e.value: e.key};
+      await reconstruct(
+        source: source,
+        dates: byCutoff.keys.toList()..sort(),
+        loadCloses: (stock, _) async => cache.read(stock).data,
+        loadRates: () async => cache.historicalRates,
+        savedRates: const [],
+        onValuation: (date, amounts, fx) {
+          final estimate = PortfolioDay.stockEstimate(
+            byCutoff[date]!,
+            date,
+            amounts,
+            fx,
+          );
+          if (estimate != null) estimates.add(estimate);
+        },
+      );
+      return [...history, ...estimates];
+    } catch (error) {
+      debugPrint('[Overview] close cache: ${error.runtimeType}');
+      return history;
+    }
+  }
+
   static Future<List<ProfitSnapshot>> reconstruct({
+    void Function(DateTime, Map<AssetBucket, double>, Map<String, double>)?
+    onValuation,
     BackfillDetails? details,
     Set<DateTime> legacyDates = const {},
     required StockSnapshot source,
@@ -505,6 +615,7 @@ class StockCloseBackfill {
         return factor == null ? null : value * factor;
       }
 
+      final amounts = <AssetBucket, double>{};
       final parts = <String, double>{};
       var holding = 0.0;
       var adjusted = 0.0;
@@ -550,6 +661,16 @@ class StockCloseBackfill {
           complete = false;
           continue;
         }
+        if (onValuation != null) {
+          final key = (
+            kind: 'stock',
+            currency: close.currency,
+            name: null,
+            market: stock.marketType,
+            account: stock.institutionId,
+          );
+          amounts[key] = (amounts[key] ?? 0) + close.price * p.shares;
+        }
         parts[p.cycle.key] = price - cost;
         holding += price - cost;
         adjusted += price - cost - correction;
@@ -570,6 +691,7 @@ class StockCloseBackfill {
           holding.isFinite &&
           adjusted.isFinite &&
           dividends.isFinite) {
+        onValuation?.call(date, amounts, fx);
         result.add(
           ProfitSnapshot(
             time: date,
@@ -844,6 +966,41 @@ class _CloseQuoteCache {
       splits: events.values.toList(),
       suspensions: suspensions,
     );
+  }
+
+  Map<String, Map<String, double>> get historicalRates {
+    final entry = _entries['@fx'];
+    if (entry is! Map || entry['days'] is! Map) return {};
+    final rows = entry['days'] as Map;
+    return {
+      for (final e in rows.entries)
+        e.key as String: {
+          for (final rate in (e.value as Map).entries)
+            rate.key as String: (rate.value as num).toDouble(),
+        },
+    };
+  }
+
+  bool recentRates(DateTime now) {
+    final last = DateTime.tryParse(
+      _entries['@fx']?['checkedAt'] as String? ?? '',
+    );
+    return last != null &&
+        !last.isAfter(now) &&
+        now.difference(last) < const Duration(hours: 6);
+  }
+
+  void saveRates(Map<String, Map<String, double>> rates, DateTime now) {
+    if (rates.isEmpty) return;
+    final earliest = closeCalendarDay(
+      now.toUtc().subtract(const Duration(days: 35)),
+    );
+    _entries['@fx'] = {
+      'checkedAt': now.toUtc().toIso8601String(),
+      'days': {...historicalRates, ...rates}
+        ..removeWhere((d, _) => d.compareTo(earliest) < 0),
+    };
+    _dirty = true;
   }
 
   Future<void> flush(DateTime now) async {

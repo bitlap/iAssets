@@ -1,13 +1,13 @@
 """Build localized product and privacy pages with one shared site layout."""
 import argparse
 import csv
-import hashlib
-import json
 import re
 import shutil
 from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
+
+from showcase import DEVICES, SCENES, images
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -20,6 +20,7 @@ TESTFLIGHT = 'https://testflight.apple.com/join/ZwARcf86'
 REPO = 'https://github.com/bitlap/iAssets'
 LANGUAGE_SCRIPT = (HERE / 'language.js').read_text(encoding='utf-8').strip()
 ICONS = {
+    'overview': 'M3 3V21H21 M6 14L10 10L14 13L21 5',
     'stocks': 'M2 17L9 10L13 14L22 5 M16 5H22V11',
     'analysis-annual': 'M4 20V13 M12 20V4 M20 20V9',
     'analysis-calendar': 'M3 5H21V21H3Z M7 3V7 M17 3V7 M3 10H21 M8 15H9 M14 15H15',
@@ -50,9 +51,9 @@ def render(base, code, text, *, privacy=False):
         image = 'icon.png'
         footer = f'<a href="#top">{text["backTop"]} ↑</a>'
     else:
-        body = product(root, prefix, text)
+        body = product(root, prefix, text, folder)
         title, description = text['title'], text['intro']
-        image = f'{prefix}-light-assets.webp'
+        image = f'{prefix}-light-overview.webp'
         footer = f'<a href="{root}privacy/{folder or "?lang=en"}">{text["privacy"]}</a>'
     return f'''<!doctype html>
 <html lang="{code}"><head><meta charset="utf-8">
@@ -87,7 +88,7 @@ def policy(prefix, text):
     </div>'''
 
 
-def product(root, prefix, text):
+def product(root, prefix, text, folder):
     def screen(scene, eager=False):
         loading = 'fetchpriority="high"' if eager else 'loading="lazy"'
         src = f'{root}media/{prefix}-light-{scene}.webp'
@@ -98,7 +99,8 @@ def product(root, prefix, text):
         return f'<a class="device" data-ios="{src}" data-ipad="{root}media/ipad-{prefix}-light-{scene}.webp" data-android="{root}media/android-{prefix}-light-{scene}.png" data-androidtablet="{root}media/android-tablet-{prefix}-light-{scene}.png" href="{src}" aria-label="{label}" title="{label}">{image}</a>'
 
     features = ''
-    for i, (scene, icon) in enumerate(ICONS.items()):
+    for i, scene in enumerate(SCENES):
+        icon = ICONS[scene]
         features += f'''<details name="features" {'open' if i == 0 else ''}>
           <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{icon}"/></svg>{text[scene]}</summary>
           <p>{text[scene+'.info']}</p><div class="example">{screen(scene)}</div>
@@ -131,7 +133,7 @@ def product(root, prefix, text):
     <div id="device-options" role="tabpanel" aria-labelledby="preview-ios">
       <div class="device-switch" data-device-group="ios" role="tablist" aria-label="{text['preview.device']}"><button type="button" role="tab" id="device-ios" data-device="ios" aria-controls="preview-panel" aria-selected="true">iPhone</button><button type="button" role="tab" id="device-ipad" data-device="ipad" aria-controls="preview-panel" aria-selected="false" tabindex="-1">iPad</button></div>
       <div class="device-switch" data-device-group="android" role="tablist" aria-label="{text['preview.device']}" hidden><button type="button" role="tab" id="device-android" data-device="android" aria-controls="preview-panel" aria-selected="true">{text['preview.phone']}</button><button type="button" role="tab" id="device-androidtablet" data-device="androidtablet" aria-controls="preview-panel" aria-selected="false" tabindex="-1">{text['preview.android.tablet']}</button></div>
-      <div class="art" id="preview-panel" role="tabpanel" aria-labelledby="device-ios">{screen('stocks', True)}{screen('analysis-annual', True)}</div>
+      <div class="art" id="preview-panel" role="tabpanel" aria-labelledby="device-ios">{screen('overview', True)}{screen('stocks', True)}</div>
     </div></div>
   </section>
   <section class="workflow" aria-labelledby="workflow-title">
@@ -147,6 +149,10 @@ def product(root, prefix, text):
   </section>
   <section class="tour"><h2>{text['tour']}</h2>
     <div class="showcase">{features}</div>
+  </section>
+  <section class="explore-preview">
+    <h2>{text['explorePreview']}</h2><p>{text['exploreSummary']}</p>
+    <a href="{root}privacy/{folder or '?lang=en'}#explore">{text['privacy']} ↗</a>
   </section>
   <section class="closing"><div class="closing-platforms">
     <div class="closing-platform"><h3>iOS <span>iPhone · iPad</span></h3><div class="closing-downloads">{download}{ios_test}</div><small>{text["beta.purchase.info"]}</small></div>
@@ -168,30 +174,16 @@ def build(base):
     media.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(HERE / 'style.css', OUT / 'style.css')
     shutil.copyfile(HERE / 'platform.mjs', OUT / 'platform.mjs')
-    android_manifest = json.loads((ROOT / 'docs/images/android-beta/manifest.json').read_text())
-    for image in android_manifest['files']:
-        data = (ROOT / image['path']).read_bytes()
-        if hashlib.sha256(data).hexdigest() != image['sha256']:
-            raise ValueError(image['path'])
-        label = 'android-' if image['device'] == 'phone' else 'android-tablet-'
-        (media / (label + Path(image['path']).name)).write_bytes(data)
+    # Remove retired screenshots from an earlier local build.
+    for _, _, lang in LANGS.values():
+        for scene in ICONS.keys() - set(SCENES):
+            for prefix, ext in DEVICES.values():
+                (media / f'{prefix}{lang}-light-{scene}.{ext}').unlink(missing_ok=True)
+    for source, filename in images():
+        shutil.copyfile(ROOT / source, media / filename)
     shutil.copyfile(ROOT / 'ios/Runner/Assets.xcassets/AppIcon.appiconset/icon_60@2x.png', media / 'icon.png')
-    manifest = json.loads((ROOT / 'docs/images/manifest.json').read_text())
-    hashes = {r['path']: r['webpSha256'] for r in manifest['files']}
     urls = []
     for lang, (folder, _, prefix) in LANGS.items():
-        for scene in ICONS:
-            filename = f'{prefix}-light-{scene}.webp'
-            path = 'docs/images/iphone-17-pro/' + filename
-            data = (ROOT / path).read_bytes()
-            if hashlib.sha256(data).hexdigest() != hashes[path]:
-                raise ValueError(path)
-            (media / filename).write_bytes(data)
-            ipad_path = 'docs/images/ipad-air-13/' + filename
-            ipad_data = (ROOT / ipad_path).read_bytes()
-            if hashlib.sha256(ipad_data).hexdigest() != hashes[ipad_path]:
-                raise ValueError(ipad_path)
-            (media / ('ipad-' + filename)).write_bytes(ipad_data)
         text = {r['key']: escape(r[lang]) for r in rows}
         for section in ('', 'privacy/'):
             page = OUT / section / folder / 'index.html'

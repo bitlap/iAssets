@@ -1,0 +1,244 @@
+import 'package:assets/ai/core/research_presets.dart';
+import 'package:assets/l10n/l10n.dart';
+import 'package:assets/services/demo/demo_research.dart';
+import 'package:assets/widgets/common/app_theme.dart';
+import 'package:assets/widgets/common/dialog_utils.dart';
+import 'package:assets/widgets/explore/explore_page.dart';
+import 'package:assets/widgets/usage_guide.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'support/pro_fixtures.dart';
+
+void main() {
+  setUpAll(() => initializeDateFormatting());
+  setUp(() => L10n.applyLanguage('zh'));
+  testWidgets('wide screens keep history beside the active agent', (t) async {
+    await t.binding.setSurfaceSize(const Size(1024, 1100));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    await t.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.data(Brightness.light),
+        home: ExplorePage.preview(),
+      ),
+    );
+    await t.pumpAndSettle();
+    Finder key(String k) => find.byKey(ValueKey(k));
+    expect(key('report-history'), findsNothing);
+    expect(
+      t.getRect(key('history-search')).left,
+      greaterThan(t.getRect(key('latest-report')).right),
+    );
+    expect(find.text('全部 5'), findsOneWidget);
+    expect(key('history-reviewed'), findsNothing);
+    await t.enterText(key('history-search'), L10n.t('demoReview'));
+    await t.pumpAndSettle();
+    expect(find.text('全部 1'), findsOneWidget);
+    await t.tap(find.text(L10n.t('exploreCompany')));
+    await t.pumpAndSettle();
+    expect(find.text('全部 5'), findsOneWidget);
+    await t.binding.setSurfaceSize(const Size(390, 920));
+    await t.pumpAndSettle();
+    expect(key('history-search'), findsNothing);
+    expect(key('report-history'), findsOneWidget);
+  });
+
+  test(
+    'each demo has local sources, notes, reviewed history and fresh state',
+    () async {
+      for (final lang in L10n.languages.keys) {
+        L10n.applyLanguage(lang);
+        final desk = DemoResearchDesk();
+        final agents = await desk.samples(researchPresets(L10n.t));
+        expect(agents, hasLength(3));
+        for (final agent in agents) {
+          final journal = desk.journal(agent.id);
+          expect(journal.visible(agent), hasLength(2));
+          expect(
+            journal.events.values.every(
+              (e) => e.source.host.endsWith('.invalid'),
+            ),
+            isTrue,
+          );
+          expect(agent.notes.single.text, L10n.t('demoMemo'));
+          expect(journal.reports.first.events, hasLength(2));
+          expect(
+            journal.reports.where((r) => r.sourceId != null),
+            hasLength(2),
+          );
+          expect(journal.reports.last.feedback!.rating, 4);
+          expect(
+            journal.reports.last.matchesHistory(L10n.t('demoReview'), ''),
+            isTrue,
+          );
+          expect(DemoResearchDesk().journal(agent.id).reports, isEmpty);
+        }
+      }
+    },
+  );
+  testWidgets(
+    'free first-use preview opens history, sources and reports without configuration',
+    (t) async {
+      await setTestPro(enabled: false);
+      bool? start;
+      await t.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => TextButton(
+                onPressed: () async {
+                  final choice = await showUsageGuide(
+                    context,
+                    'USD',
+                    first: true,
+                  );
+                  if (context.mounted &&
+                      choice?.action == GuideAction.explore) {
+                    start = await showResearchPreview(context);
+                  }
+                },
+                child: const Text('open'),
+              ),
+            ),
+          ),
+        ),
+      );
+      Future<void> tap(Finder f) async {
+        await t.ensureVisible(f);
+        await t.pumpAndSettle();
+        await t.tap(f);
+        await t.pumpAndSettle();
+      }
+
+      Finder key(String k) => find.byKey(ValueKey(k));
+      await tap(find.text('open'));
+      await tap(key('guide-explore'));
+      expect(key('agent-settings'), findsNothing);
+      expect(key('new-researcher'), findsNothing);
+      expect(find.text(L10n.t('getReport')), findsNothing);
+      await tap(find.text(L10n.t('exploreCompany')));
+      expect(find.textContaining('0.3%'), findsOneWidget);
+      await tap(key('latest-report'));
+      await tap(find.text('[1]'));
+      expect(find.text('Quarterly sales rise 8%'), findsOneWidget);
+      final dialog = find.byType(InfoDialog);
+      await tap(
+        find.descendant(of: dialog, matching: find.byType(FilledButton)),
+      );
+      expect(dialog, findsNothing);
+      await tap(key('report-prompts'));
+      expect(find.text('角色提示词'), findsOneWidget);
+      expect(find.text('综合报告提示词'), findsOneWidget);
+      expect(find.text('资讯报告提示词'), findsNothing);
+      expect(find.text(L10n.t('defaultCombined')), findsOneWidget);
+      await tap(key('report-prompts'));
+      await t.pageBack();
+      await t.pumpAndSettle();
+      expect(key('add-note'), findsNothing);
+      await tap(key('report-history'));
+      expect(find.text('全部 5'), findsOneWidget);
+      await tap(find.text('趋势 1'));
+      expect(find.textContaining(L10n.t('researchReview')), findsOneWidget);
+      await tap(find.text('资讯 2'));
+      expect(find.textContaining('★★★★'), findsNothing);
+      await tap(find.text('综合 2'));
+      expect(key('history-reviewed'), findsNothing);
+      expect(find.textContaining('研究笔记 · 1'), findsWidgets);
+      await t.enterText(key('history-search'), L10n.t('demoReview'));
+      await t.pumpAndSettle();
+      expect(find.textContaining('★★★★'), findsOneWidget);
+      expect(find.text('全部 1'), findsOneWidget);
+      expect(find.text('综合 1'), findsOneWidget);
+      expect(find.text('资讯 0'), findsOneWidget);
+      await t.pageBack();
+      await t.pumpAndSettle();
+      await tap(key('open-news'));
+      await tap(find.byType(ExpansionTile).first);
+      await tap(find.text('Quarterly sales rise 8%'));
+      expect(find.textContaining(L10n.t('relatedReports')), findsOneWidget);
+      expect(find.textContaining('sample-1.invalid'), findsNothing);
+      await t.pageBack();
+      await t.pumpAndSettle();
+      await tap(find.text(L10n.t('exploreReport')));
+      await tap(key('history-news'));
+      expect(find.text('资讯 2'), findsOneWidget);
+      expect(find.textContaining(L10n.t('researchReview')), findsNothing);
+      await t.pageBack();
+      await t.pumpAndSettle();
+      await tap(key('rating-5'));
+      await tap(key('save-feedback'));
+      final desk = t
+          .widget<ExplorePage>(find.byType(ExplorePage, skipOffstage: false))
+          .desk!;
+      expect(
+        desk
+            .journal('preset.company')
+            .reports
+            .any((r) => r.feedback?.rating == 5),
+        isTrue,
+      );
+      await t.pageBack();
+      await t.pumpAndSettle();
+      await t.pageBack();
+      await t.pumpAndSettle();
+      final previewPage = t.widget<ExplorePage>(find.byType(ExplorePage));
+      final demoNote = find.text(L10n.t('demoMemo'));
+      await tap(key('latest-report'));
+      await tap(demoNote);
+      expect(find.byKey(const ValueKey('edit-note')), findsOneWidget);
+      expect(find.text('Quarterly sales rise 8%'), findsOneWidget);
+      final report = previewPage.desk!.journal('preset.company').reports.first;
+      await tap(key('note-report-${report.time.microsecondsSinceEpoch}'));
+      expect(find.byKey(const ValueKey('report-evidence')), findsOneWidget);
+      expect(find.byKey(const ValueKey('report-input-counts')), findsOneWidget);
+      await t.pageBack();
+      await t.pumpAndSettle();
+      await t.pageBack();
+      await t.pumpAndSettle();
+      await tap(key('add-note'));
+      await t.enterText(find.byType(TextField), 'preview note');
+      await t.pump();
+      expect(t.widget<SwitchListTile>(key('remember-note')).value, isTrue);
+      await tap(find.text(L10n.t('btnSave')));
+      expect(find.text('preview note'), findsOneWidget);
+      await tap(find.text('preview note'));
+      expect(find.textContaining(L10n.t('noteOrigin')), findsOneWidget);
+      expect(find.textContaining(L10n.t('activityEnabled')), findsOneWidget);
+      await tap(key('edit-note'));
+      await tap(key('remember-note'));
+      await tap(find.text(L10n.t('btnSave')));
+      await tap(find.text('preview note'));
+      expect(find.textContaining(L10n.t('activityDisabled')), findsOneWidget);
+      await t.pageBack();
+      await t.pumpAndSettle();
+      await t.pageBack();
+      await t.pumpAndSettle();
+      await t.scrollUntilVisible(
+        key('start-explore'),
+        180,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tap(key('start-explore'));
+      expect(start, isTrue);
+      expect(find.byType(ExplorePage), findsNothing);
+      await tap(find.text('open'));
+      await tap(key('guide-explore'));
+      await tap(find.text(L10n.t('exploreCompany')));
+      expect(find.text('preview note'), findsNothing);
+      final reopened = t.widget<ExplorePage>(find.byType(ExplorePage)).desk!;
+      expect(
+        reopened
+            .journal('preset.company')
+            .reports
+            .any((r) => r.feedback?.rating == 5),
+        isFalse,
+      );
+    },
+    variant: const TargetPlatformVariant({
+      TargetPlatform.iOS,
+      TargetPlatform.android,
+    }),
+  );
+}

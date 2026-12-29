@@ -380,7 +380,7 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
         ),
         trailing: canSelect
             ? Icon(
-                selected ? Icons.check_circle : Icons.check_circle_outline,
+                selected ? Icons.check_circle : Icons.circle_outlined,
                 color: selected ? AppColors.accent : AppColors.textSecondary,
                 size: 20,
               )
