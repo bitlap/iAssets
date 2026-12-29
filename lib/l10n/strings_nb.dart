@@ -165,8 +165,9 @@ const Map<String, String> stringsNb = {
   "aiUpdated": "Oppdatert",
   "sourceCatalog": "Kildeoversikt",
   "inputOriginal": "Originaler",
-  "articleExcerpt": "Utdrag fra artikkelen",
-  "articleToolSummary": "Sammendrag fra modellverktøyet",
+  "translationSameLanguage": "Teksten er allerede på samme språk som appen",
+  "translationUnavailable":
+      "Oversettelse er utilgjengelig. Sjekk nedlastede språk.",
   "articleNoSummary": "Ingen sammendrag tilgjengelig",
   "inputSummary": "Sammendrag",
   "inputHeadline": "Kun overskrift",

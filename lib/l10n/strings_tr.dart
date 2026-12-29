@@ -169,8 +169,9 @@ const Map<String, String> stringsTr = {
   "aiUpdated": "Yenilendi",
   "sourceCatalog": "Kaynak dizini",
   "inputOriginal": "Orijinal metin",
-  "articleExcerpt": "Makaleden alıntı",
-  "articleToolSummary": "Model aracının özeti",
+  "translationSameLanguage": "Metin zaten uygulamanın dilinde",
+  "translationUnavailable":
+      "Çeviri kullanılamıyor. İndirilen dilleri kontrol edin.",
   "articleNoSummary": "Özet yok",
   "inputSummary": "Özet",
   "inputHeadline": "Yalnızca başlık",

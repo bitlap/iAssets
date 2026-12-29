@@ -164,8 +164,9 @@ const Map<String, String> stringsPtBr = {
   "aiUpdated": "Atualização concluída",
   "sourceCatalog": "Catálogo de fontes",
   "inputOriginal": "Originais",
-  "articleExcerpt": "Trecho do artigo",
-  "articleToolSummary": "Resumo da ferramenta do modelo",
+  "translationSameLanguage": "O texto já está no idioma do app",
+  "translationUnavailable":
+      "Tradução indisponível. Confira os idiomas baixados.",
   "articleNoSummary": "Resumo indisponível",
   "inputSummary": "Resumos",
   "inputHeadline": "Só título",

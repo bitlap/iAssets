@@ -5,6 +5,18 @@ import StoreKit
 @testable import Runner
 
 class RunnerTests: XCTestCase {
+  @MainActor
+  func testReadingTranslationPreservesChineseScript() throws {
+    guard #available(iOS 26.0, *) else { throw XCTSkip("Requires iOS 26") }
+    for tag in ["zh-CN", "zh-Hans-SG"] {
+      XCTAssertEqual(ExploreBridge.readingLanguage(tag).script?.identifier, "Hans")
+    }
+    for tag in ["zh-TW", "zh-Hant-HK", "zh-MO"] {
+      XCTAssertEqual(ExploreBridge.readingLanguage(tag).script?.identifier, "Hant")
+    }
+    XCTAssertEqual(ExploreBridge.readingLanguage("en-US").languageCode?.identifier, "en")
+  }
+
 
   func testCloudReplicaReplacementAndControlledPaths() throws {
     let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)

@@ -165,8 +165,9 @@ const Map<String, String> stringsEs = {
   "aiUpdated": "Actualización completada",
   "sourceCatalog": "Catálogo de fuentes",
   "inputOriginal": "Originales",
-  "articleExcerpt": "Extracto del artículo",
-  "articleToolSummary": "Resumen de la herramienta del modelo",
+  "translationSameLanguage": "El texto ya está en el idioma de la app",
+  "translationUnavailable":
+      "Traducción no disponible. Comprueba los idiomas descargados.",
   "articleNoSummary": "No hay resumen disponible",
   "inputSummary": "Resúmenes",
   "inputHeadline": "Solo título",

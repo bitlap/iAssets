@@ -164,8 +164,9 @@ const Map<String, String> stringsCs = {
   "aiUpdated": "Obnoveno",
   "sourceCatalog": "Katalog zdrojů",
   "inputOriginal": "Originály",
-  "articleExcerpt": "Úryvek článku",
-  "articleToolSummary": "Shrnutí nástrojem modelu",
+  "translationSameLanguage": "Text už je v jazyce aplikace",
+  "translationUnavailable":
+      "Překlad není dostupný. Zkontrolujte stažené jazyky.",
   "articleNoSummary": "Shrnutí není k dispozici",
   "inputSummary": "Souhrny",
   "inputHeadline": "Jen titulek",

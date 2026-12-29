@@ -164,8 +164,9 @@ const Map<String, String> stringsId = {
   "aiUpdated": "Pembaruan selesai",
   "sourceCatalog": "Direktori sumber",
   "inputOriginal": "Artikel asli",
-  "articleExcerpt": "Cuplikan artikel",
-  "articleToolSummary": "Ringkasan dari alat model",
+  "translationSameLanguage": "Teks sudah dalam bahasa aplikasi",
+  "translationUnavailable":
+      "Terjemahan tidak tersedia. Periksa bahasa yang diunduh.",
   "articleNoSummary": "Ringkasan tidak tersedia",
   "inputSummary": "Ringkasan",
   "inputHeadline": "Judul saja",

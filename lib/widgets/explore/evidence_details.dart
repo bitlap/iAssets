@@ -269,11 +269,6 @@ class _ArticleSummaryState extends State<_ArticleSummary> {
   @override
   Widget build(BuildContext context) {
     final value = material;
-    final label = switch (value?.kind) {
-      ArticleKind.excerpt => 'articleExcerpt',
-      ArticleKind.page => 'articleToolSummary',
-      _ => null,
-    };
     final text = value?.text;
     final display = text != null && text.runes.length > 600
         ? '${String.fromCharCodes(text.runes.take(600)).trimRight()}…'
@@ -282,12 +277,11 @@ class _ArticleSummaryState extends State<_ArticleSummary> {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: AppLayout.listItemGap,
       children: [
-        if (display != null && label != null)
-          Text(L10n.t(label), style: _ExploreText.detail),
         if (display != null)
           _ReadingText(
             widget.desk,
             display,
+            ai: value?.kind == ArticleKind.page,
             selectable: true,
             style: _ExploreText.body,
           )

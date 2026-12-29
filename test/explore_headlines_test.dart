@@ -1,3 +1,5 @@
+import 'package:assets/ai/platform/research_channel.dart';
+
 import 'dart:io';
 
 import 'package:assets/ai/storage/headline_translations.dart';
@@ -20,6 +22,36 @@ void main() {
     batches = [];
   });
   tearDown(() async => temp.delete(recursive: true));
+
+  test('offline misses never prompt until a tap and can be retried', () async {
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    var prepared = false;
+    messenger.setMockMethodCallHandler(exploreChannel, (call) async {
+      expect(call.method, 'prepareReadingTranslation');
+      expect(call.arguments['target'], 'zh-CN');
+      expect(call.arguments['lines'], hasLength(12));
+      prepared = true;
+      return 'ready';
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(exploreChannel, null));
+    final service = HeadlineTranslations(
+      db,
+      translate: (lines, tag) async => prepared ? {'news': '资讯'} : {},
+    );
+    await service.initialize();
+    expect(await service.lookup('news', 'zh-CN'), isNull);
+    expect(prepared, isFalse);
+    expect(
+      await service.prepare(
+        List.generate(15, (i) => 'headline $i'),
+        'zh-CN',
+        '取消',
+      ),
+      'ready',
+    );
+    expect(await service.lookup('news', 'zh-CN'), '资讯');
+  });
 
   test('coalesces by target, chunks at 12 and persists only translated public titles', () async {
     final first = HeadlineTranslations(db, translate: translate);

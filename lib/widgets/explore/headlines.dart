@@ -20,6 +20,77 @@ class _HeadlinePage extends StatefulWidget {
 
 class _HeadlinePageState extends State<_HeadlinePage> {
   bool? overrideMode;
+  final readers = <_ReadingTextState>{};
+  bool busy = false, hasTranslation = false, queued = false;
+  int revision = 0;
+
+  void syncStatus() {
+    if (queued) return;
+    queued = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      queued = false;
+      if (!mounted) return;
+      final active = readers.any((r) => r.translated != null && r.visible());
+      if (active != hasTranslation) setState(() => hasTranslation = active);
+    });
+  }
+
+  Future<void> toggle() async {
+    if (busy) return;
+    final visible = readers.where((r) => r.visible()).toList();
+    if (visible.any((r) => r.translated != null)) {
+      setState(() => overrideMode = false);
+      return;
+    }
+    final tag = L10n.currentLocale.toLanguageTag();
+    final service = widget.desk.headlines;
+    final items = [
+      for (final r in visible) (r.widget.original, r.widget.publicTitle),
+    ];
+    setState(() => busy = true);
+    try {
+      Future<bool> translate() async => (await Future.wait([
+        for (final (text, public) in items)
+          service.lookup(text, tag, publicTitle: public),
+      ])).any((value) => value != null);
+      var success = await translate();
+      bool current() =>
+          mounted &&
+          L10n.currentLocale.toLanguageTag() == tag &&
+          (ModalRoute.of(context)?.isCurrent ?? true);
+      if (!current()) return;
+      if (!success) {
+        final status = await service.prepare(
+          items.map((e) => e.$1),
+          tag,
+          L10n.t('btnCancel'),
+        );
+        if (!current() || status == 'cancelled') return;
+        if (status == 'ready') success = await translate();
+        if (!current()) return;
+        if (!success && mounted) {
+          CenterToast.warning(
+            context,
+            L10n.t(
+              status == 'same'
+                  ? 'translationSameLanguage'
+                  : 'translationUnavailable',
+            ),
+          );
+          return;
+        }
+      }
+      if (mounted) {
+        setState(() {
+          overrideMode = true;
+          revision++;
+        });
+      }
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
   @override
   void initState() {
     super.initState();
@@ -33,23 +104,36 @@ class _HeadlinePageState extends State<_HeadlinePage> {
       listenable: Listenable.merge([service, L10n.notifier]),
       builder: (_, _) {
         final show = overrideMode ?? service.automatic;
+        final active = show && hasTranslation;
         final body = _HeadlineMode(
+          owner: this,
+          revision: revision,
           target: service.available && show
               ? L10n.currentLocale.toLanguageTag()
               : null,
-          child: widget.body,
+          child: NotificationListener<ScrollNotification>(
+            onNotification: (_) {
+              syncStatus();
+              return false;
+            },
+            child: widget.body,
+          ),
         );
         final actions = <Widget>[
           if (service.available)
             IconButton(
               key: const ValueKey('toggle-headlines'),
-              tooltip: L10n.t(show ? 'showOriginalText' : 'showTranslatedText'),
-              color: show ? AppColors.accent : AppColors.textSecondary,
-              icon: Icon(
-                show ? Icons.translate_rounded : Icons.translate_outlined,
-                size: 21,
+              tooltip: L10n.t(
+                active ? 'showOriginalText' : 'showTranslatedText',
               ),
-              onPressed: () => setState(() => overrideMode = !show),
+              color: active ? AppColors.accent : AppColors.textSecondary,
+              icon: busy
+                  ? const SizedBox.square(
+                      dimension: 19,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.language_rounded, size: 21),
+              onPressed: busy ? null : toggle,
             ),
           ...?widget.actions,
         ];
@@ -76,11 +160,20 @@ class _HeadlinePageState extends State<_HeadlinePage> {
 }
 
 class _HeadlineMode extends InheritedWidget {
-  const _HeadlineMode({required this.target, required super.child});
+  const _HeadlineMode({
+    required this.owner,
+    required this.revision,
+    required this.target,
+    required super.child,
+  });
+  final _HeadlinePageState owner;
+  final int revision;
   final String? target;
   @override
   bool updateShouldNotify(_HeadlineMode oldWidget) =>
-      target != oldWidget.target;
+      target != oldWidget.target ||
+      revision != oldWidget.revision ||
+      owner != oldWidget.owner;
 }
 
 class _ReadingText extends StatefulWidget {
@@ -91,19 +184,21 @@ class _ReadingText extends StatefulWidget {
     this.publicTitle = false,
     this.style,
     this.selectable = false,
+    this.ai = false,
     this.detail = false,
     this.maxLines,
   });
   final ResearchDesk desk;
   final String original;
   final int? number, maxLines;
-  final bool detail, publicTitle, selectable;
+  final bool ai, detail, publicTitle, selectable;
   final TextStyle? style;
   @override
   State<_ReadingText> createState() => _ReadingTextState();
 }
 
 class _ReadingTextState extends State<_ReadingText> {
+  _HeadlinePageState? owner;
   String? target, translated;
   ScrollPosition? position;
   bool scheduled = false;
@@ -127,9 +222,12 @@ class _ReadingTextState extends State<_ReadingText> {
   void _reset() {
     generation++;
     _stop();
-    target = context
-        .dependOnInheritedWidgetOfExactType<_HeadlineMode>()
-        ?.target;
+    final mode = context.dependOnInheritedWidgetOfExactType<_HeadlineMode>();
+    owner?.readers.remove(this);
+    owner = mode?.owner;
+    owner?.readers.add(this);
+    owner?.syncStatus();
+    target = mode?.target;
     final tag = target;
     translated = tag == null
         ? null
@@ -145,17 +243,23 @@ class _ReadingTextState extends State<_ReadingText> {
     position = null;
   }
 
+  bool visible([double margin = 0]) {
+    if (!mounted) return false;
+    final box = context.findRenderObject();
+    if (box is! RenderBox || !box.attached || !box.hasSize) return false;
+    final y = box.localToGlobal(Offset.zero).dy;
+    return y.isFinite &&
+        y + box.size.height > -margin &&
+        y < MediaQuery.sizeOf(context).height + margin;
+  }
+
   void _schedule() {
     if (scheduled) return;
     scheduled = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       scheduled = false;
       if (!mounted || target == null || translated != null) return;
-      final box = context.findRenderObject();
-      if (box is! RenderBox || !box.hasSize) return;
-      final y = box.localToGlobal(Offset.zero).dy;
-      final height = MediaQuery.sizeOf(context).height;
-      if (!y.isFinite || y + box.size.height < -100 || y > height + 100) return;
+      if (!visible(100)) return;
       _stop();
       final ticket = generation;
       widget.desk.headlines
@@ -163,6 +267,7 @@ class _ReadingTextState extends State<_ReadingText> {
           .then((value) {
             if (mounted && generation == ticket && value != null) {
               setState(() => translated = value);
+              owner?.syncStatus();
             }
           });
     });
@@ -170,6 +275,8 @@ class _ReadingTextState extends State<_ReadingText> {
 
   @override
   void dispose() {
+    owner?.readers.remove(this);
+    owner?.syncStatus();
     _stop();
     super.dispose();
   }
@@ -184,6 +291,21 @@ class _ReadingTextState extends State<_ReadingText> {
         children: [
           if (widget.detail)
             _sectionHeading(Icons.article_outlined, text)
+          else if (widget.ai)
+            SelectableText.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: 'AI  ',
+                    style: _ExploreText.detail.copyWith(
+                      color: AppColors.accent,
+                    ),
+                  ),
+                  TextSpan(text: text),
+                ],
+              ),
+              style: widget.style,
+            )
           else
             SelectableText(text, style: widget.style),
           if (translated != null)

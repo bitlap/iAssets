@@ -162,8 +162,9 @@ const Map<String, String> stringsPtPt = {
   "aiUpdated": "Atualização concluída",
   "sourceCatalog": "Catálogo de fontes",
   "inputOriginal": "Originais",
-  "articleExcerpt": "Excerto do artigo",
-  "articleToolSummary": "Resumo da ferramenta do modelo",
+  "translationSameLanguage": "O texto já está no idioma da aplicação",
+  "translationUnavailable":
+      "Tradução indisponível. Verifique os idiomas descarregados.",
   "articleNoSummary": "Resumo indisponível",
   "inputSummary": "Resumos",
   "inputHeadline": "Só título",

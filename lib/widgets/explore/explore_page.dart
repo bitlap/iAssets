@@ -726,11 +726,7 @@ class _ExplorePageState extends State<ExplorePage>
             child: Row(
               spacing: 12,
               children: [
-                Icon(
-                  Icons.translate_rounded,
-                  size: 20,
-                  color: AppColors.accent,
-                ),
+                Icon(Icons.language_rounded, size: 20, color: AppColors.accent),
                 Expanded(
                   child: Text(
                     L10n.t('autoTranslateResearch'),

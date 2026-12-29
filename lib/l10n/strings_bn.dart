@@ -160,8 +160,9 @@ const Map<String, String> stringsBn = {
   "aiUpdated": "রিফ্রেশ সম্পন্ন",
   "sourceCatalog": "উৎসের তালিকা",
   "inputOriginal": "মূল নিবন্ধ",
-  "articleExcerpt": "নিবন্ধের অংশ",
-  "articleToolSummary": "মডেল টুলের সারাংশ",
+  "translationSameLanguage": "লেখাটি অ্যাপের ভাষাতেই আছে",
+  "translationUnavailable":
+      "অনুবাদ পাওয়া যাচ্ছে না। ডাউনলোড করা ভাষাগুলো দেখুন।",
   "articleNoSummary": "সারাংশ নেই",
   "inputSummary": "সারাংশ",
   "inputHeadline": "শুধু শিরোনাম",

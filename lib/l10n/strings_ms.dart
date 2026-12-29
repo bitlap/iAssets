@@ -164,8 +164,9 @@ const Map<String, String> stringsMs = {
   "aiUpdated": "Selesai dimuat semula",
   "sourceCatalog": "Direktori sumber",
   "inputOriginal": "Artikel asal",
-  "articleExcerpt": "Petikan artikel",
-  "articleToolSummary": "Ringkasan daripada alat model",
+  "translationSameLanguage": "Teks sudah dalam bahasa aplikasi",
+  "translationUnavailable":
+      "Terjemahan tidak tersedia. Semak bahasa yang dimuat turun.",
   "articleNoSummary": "Tiada ringkasan",
   "inputSummary": "Ringkasan",
   "inputHeadline": "Tajuk sahaja",

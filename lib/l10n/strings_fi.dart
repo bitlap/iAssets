@@ -164,8 +164,9 @@ const Map<String, String> stringsFi = {
   "aiUpdated": "Päivitetty",
   "sourceCatalog": "Lähdehakemisto",
   "inputOriginal": "Alkuperäiset",
-  "articleExcerpt": "Ote artikkelista",
-  "articleToolSummary": "Mallin työkalun tiivistelmä",
+  "translationSameLanguage": "Teksti on jo sovelluksen kielellä",
+  "translationUnavailable":
+      "Käännös ei ole saatavilla. Tarkista ladatut kielet.",
   "articleNoSummary": "Ei tiivistelmää",
   "inputSummary": "Tiivistelmät",
   "inputHeadline": "Vain otsikko",

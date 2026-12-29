@@ -163,8 +163,9 @@ const Map<String, String> stringsHi = {
   "aiUpdated": "रीफ़्रेश पूरा हुआ",
   "sourceCatalog": "स्रोत सूची",
   "inputOriginal": "मूल लेख",
-  "articleExcerpt": "लेख का अंश",
-  "articleToolSummary": "मॉडल टूल का सारांश",
+  "translationSameLanguage": "यह टेक्स्ट पहले से ही ऐप की भाषा में है",
+  "translationUnavailable":
+      "अनुवाद उपलब्ध नहीं है। डाउनलोड की गई भाषाएँ देखें।",
   "articleNoSummary": "सारांश उपलब्ध नहीं है",
   "inputSummary": "सारांश",
   "inputHeadline": "केवल शीर्षक",

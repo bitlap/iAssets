@@ -164,8 +164,9 @@ const Map<String, String> stringsRo = {
   "aiUpdated": "Actualizare finalizată",
   "sourceCatalog": "Catalog de surse",
   "inputOriginal": "Articole originale",
-  "articleExcerpt": "Fragment din articol",
-  "articleToolSummary": "Rezumat de la instrumentul modelului",
+  "translationSameLanguage": "Textul este deja în limba aplicației",
+  "translationUnavailable":
+      "Traducerea nu este disponibilă. Verifică limbile descărcate.",
   "articleNoSummary": "Niciun rezumat disponibil",
   "inputSummary": "Rezumate",
   "inputHeadline": "Doar titlul",

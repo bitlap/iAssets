@@ -166,8 +166,9 @@ const Map<String, String> stringsSv = {
   "aiUpdated": "Uppdaterat",
   "sourceCatalog": "Källkatalog",
   "inputOriginal": "Original",
-  "articleExcerpt": "Utdrag ur artikeln",
-  "articleToolSummary": "Sammanfattning från modellverktyget",
+  "translationSameLanguage": "Texten är redan på appens språk",
+  "translationUnavailable":
+      "Översättning är inte tillgänglig. Kontrollera hämtade språk.",
   "articleNoSummary": "Ingen sammanfattning",
   "inputSummary": "Sammanfattningar",
   "inputHeadline": "Endast rubrik",

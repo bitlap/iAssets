@@ -67,6 +67,27 @@ class HeadlineTranslations extends ChangeNotifier {
     }
   }
 
+  /// Only a direct tap may bring up the system language download sheet.
+  Future<String> prepare(
+    Iterable<String> texts,
+    String tag,
+    String cancel,
+  ) async {
+    try {
+      return await exploreChannel.invokeMethod<String>(
+            'prepareReadingTranslation',
+            {
+              'lines': texts.toSet().take(12).toList(),
+              'target': tag,
+              'cancel': cancel,
+            },
+          ) ??
+          'unavailable';
+    } catch (_) {
+      return 'unavailable';
+    }
+  }
+
   static Future<Map<String, String>> translateOnDevice(
     List<String> lines,
     String target,

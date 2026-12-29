@@ -164,8 +164,9 @@ const Map<String, String> stringsVi = {
   "aiUpdated": "Đã làm mới",
   "sourceCatalog": "Danh mục nguồn tin",
   "inputOriginal": "Bài gốc",
-  "articleExcerpt": "Trích đoạn bài viết",
-  "articleToolSummary": "Tóm tắt từ công cụ của mô hình",
+  "translationSameLanguage": "Văn bản đã dùng ngôn ngữ của ứng dụng",
+  "translationUnavailable":
+      "Không thể dịch. Hãy kiểm tra các ngôn ngữ đã tải về.",
   "articleNoSummary": "Chưa có tóm tắt",
   "inputSummary": "Tóm tắt",
   "inputHeadline": "Chỉ tiêu đề",

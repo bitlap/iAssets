@@ -164,8 +164,9 @@ const Map<String, String> stringsNl = {
   "aiUpdated": "Vernieuwd",
   "sourceCatalog": "Bronnengids",
   "inputOriginal": "Originele artikelen",
-  "articleExcerpt": "Artikelfragment",
-  "articleToolSummary": "Samenvatting van de modeltool",
+  "translationSameLanguage": "De tekst is al in de taal van de app",
+  "translationUnavailable":
+      "Vertaling niet beschikbaar. Controleer de gedownloade talen.",
   "articleNoSummary": "Geen samenvatting beschikbaar",
   "inputSummary": "Samenvattingen",
   "inputHeadline": "Alleen kop",

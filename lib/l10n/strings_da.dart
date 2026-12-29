@@ -165,8 +165,9 @@ const Map<String, String> stringsDa = {
   "aiUpdated": "Opdateret",
   "sourceCatalog": "Kildekatalog",
   "inputOriginal": "Originaler",
-  "articleExcerpt": "Uddrag af artiklen",
-  "articleToolSummary": "Resumé fra modelværktøjet",
+  "translationSameLanguage": "Teksten er allerede på appens sprog",
+  "translationUnavailable":
+      "Oversættelse er ikke tilgængelig. Tjek de hentede sprog.",
   "articleNoSummary": "Intet resumé",
   "inputSummary": "Resuméer",
   "inputHeadline": "Kun overskrift",

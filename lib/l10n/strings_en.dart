@@ -161,8 +161,9 @@ const Map<String, String> stringsEn = {
   "aiUpdated": "Refresh complete",
   "sourceCatalog": "Source directory",
   "inputOriginal": "Originals",
-  "articleExcerpt": "Article excerpt",
-  "articleToolSummary": "Model tool summary",
+  "translationSameLanguage": "Already in the app language",
+  "translationUnavailable":
+      "Translation unavailable. Check your downloaded languages.",
   "articleNoSummary": "No summary available",
   "inputSummary": "Summaries",
   "inputHeadline": "Headline only",
