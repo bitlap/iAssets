@@ -7,6 +7,7 @@ extension ReportGeneration on ResearchDesk {
     List<PublicEvidence> events, {
     required bool Function() isActive,
     Future<bool> Function()? stillAuthorized,
+    Future<bool> Function()? requestSharing,
     void Function(String, String)? progress,
     void Function(String)? onSource,
     void Function()? onEmpty,
@@ -69,19 +70,36 @@ extension ReportGeneration on ResearchDesk {
           (stillAuthorized == null || await stillAuthorized());
     }
 
-    Future<bool> prepare(List<PublicEvidence> packet) async {
+    final credential = ResearchCredential(snapshot);
+    // Only a cache miss can ask. Never re-prompt after a mid-report revocation.
+    Future<bool> permitted(List<PublicEvidence> packet) async {
       if (!await valid(packet)) return false;
-      if (service != ModelService.apple && token == null) {
-        final usage = remote ? await calls.usage() : null;
-        if (usage?.exhausted == true) throw const LimitReached();
-        if (!remote || !active()) return false;
-        token = await ResearchCredential(snapshot).forReport(calls.db);
-        if (token == null && active()) {
-          throw const ResearchFailure('selectTestedModel');
+      if (remote && !await credential.allowsReports(calls.db)) {
+        if (token != null ||
+            requestSharing == null ||
+            !active() ||
+            !await requestSharing() ||
+            !await credential.allowsReports(calls.db)) {
+          throw const ResearchFailure('modelSharing');
         }
-        if (token == null || !active()) return false;
+        if (!await valid(packet)) return false;
       }
       return active();
+    }
+
+    Future<bool> prepare(List<PublicEvidence> packet) async {
+      if (!active()) return false;
+      if (service == ModelService.apple || token != null) {
+        return permitted(packet);
+      }
+      if (!remote) return false;
+      if ((await calls.usage()).exhausted) throw const LimitReached();
+      if (!await permitted(packet)) return false;
+      token = await credential.forReport(calls.db);
+      if (token == null && active()) {
+        throw const ResearchFailure('selectTestedModel');
+      }
+      return token != null && active();
     }
 
     final clock = started ?? (Stopwatch()..start());
@@ -144,7 +162,7 @@ extension ReportGeneration on ResearchDesk {
       return runtime.summarize(
         profile: config,
         events: packet,
-        authorize: (_, items) => valid(items),
+        authorize: (_, items) => permitted(items),
       );
     }
 
@@ -153,6 +171,7 @@ extension ReportGeneration on ResearchDesk {
       String? origin,
       ArticleIndex? metadata,
       List<ResearchReport>? inputs,
+      List<String> omitted = const [],
       String? inputKey,
       ReportSynthesis? synthesis,
     }) async {
@@ -210,6 +229,7 @@ extension ReportGeneration on ResearchDesk {
           .where(
             (r) =>
                 listEquals(r.sourceReportKeys, sourceKeys) &&
+                listEquals(r.omittedSources, omitted) &&
                 mapEquals(r.noteVersions, versions) &&
                 r.requestKey == request.fingerprint &&
                 r.sourceId == origin &&
@@ -258,7 +278,7 @@ extension ReportGeneration on ResearchDesk {
                                     onTokens: calls.recordTokens,
                                     onCapabilities: recordFeatures,
                                   ).search(config, items),
-                                  authorize: () => valid(packet),
+                                  authorize: () => permitted(packet),
                                 ) ??
                                 {};
                           }
@@ -283,7 +303,7 @@ extension ReportGeneration on ResearchDesk {
           claims = await calls.run(
             request,
             () => send(packet, synthesis, articles, memory),
-            authorize: () => valid(packet),
+            authorize: () => permitted(packet),
             beforeSend: direct ? enrich : null,
             regenerate: !reuse,
           );
@@ -318,6 +338,7 @@ extension ReportGeneration on ResearchDesk {
         feedbackCount: synthesis?.feedback.length ?? memory.feedback.length,
         noteVersions: versions,
         sourceReportKeys: sourceKeys,
+        omittedSources: omitted,
         sourceId: origin,
         coverage: request.coverage ?? previous?.coverage,
         originalCount: request.coverage == null
@@ -337,17 +358,19 @@ extension ReportGeneration on ResearchDesk {
     }
 
     Future<ResearchReport?> summarizeReports(
-      List<ResearchReport> reports,
-    ) async {
+      List<ResearchReport> reports, {
+      List<String> omitted = const [],
+    }) async {
       final evidence = reports.expand((r) => r.events).toList();
       if (!await valid(evidence)) return null;
       final memory = journal.memoryFor(snapshot);
       final notes = memory.notes, feedback = memory.feedback;
-      final key = cache.combined(reports, notes, feedback);
+      final key = cache.combined(reports, notes, feedback, omitted: omitted);
       if (!regenerate) {
         if (cache[key] case final hit?) return hit;
       }
       source = '';
+      onSource?.call(source);
       final synthesis = await ReportSynthesis.reduce(
         reports,
         notes: notes,
@@ -382,6 +405,7 @@ extension ReportGeneration on ResearchDesk {
         synthesis: synthesis,
         inputKey: key,
         inputs: reports,
+        omitted: omitted,
       );
     }
 
@@ -399,13 +423,28 @@ extension ReportGeneration on ResearchDesk {
             .toList(),
       );
     } else {
-      final reports = <ResearchReport>[];
+      final batch = SourceReportBatch();
       final labels = {
         for (final f in snapshot.plan.sources)
           FeedSource(f.address, f.branch).id: f.purpose.trim().isEmpty
               ? Uri.parse(f.address).host
               : f.purpose.trim(),
       };
+      Future<bool> collect(
+        String id,
+        List<PublicEvidence> items,
+        ArticleIndex metadata,
+        String key,
+      ) async {
+        if (!active()) return false;
+        final ok = await batch.collect(
+          labels[id] ?? items.first.source.host,
+          () => analyze(items, origin: id, metadata: metadata, inputKey: key),
+          combine: combine,
+        );
+        return ok && active();
+      }
+
       final bounded = combine && sources.length > snapshot.combinedSourceLimit;
       final ranking = CombinedSources(snapshot.combinedSourceLimit);
       final pending =
@@ -477,14 +516,7 @@ extension ReportGeneration on ResearchDesk {
           );
           continue;
         }
-        final report = await analyze(
-          selected,
-          origin: entry.key,
-          metadata: metadata,
-          inputKey: input,
-        );
-        if (report == null || !active()) return null;
-        reports.add(report);
+        if (!await collect(entry.key, selected, metadata, input)) return null;
       }
       if (bounded) {
         final winners = ranking.selected.toList();
@@ -494,16 +526,15 @@ extension ReportGeneration on ResearchDesk {
           source =
               '${L10n.t("reportProcessed")} ${count(i)}/${count(winners.length)} · ${labels[id] ?? packet.items.first.source.host}';
           onSource?.call(source);
-          final report = await analyze(
-            packet.items,
-            origin: id,
-            metadata: packet.metadata,
-            inputKey: packet.key,
-          );
-          if (report == null || !active()) return null;
-          reports.add(report);
+          if (!await collect(id, packet.items, packet.metadata, packet.key)) {
+            return null;
+          }
         }
       }
+      if (batch.reports.isEmpty && batch.omitted.isNotEmpty) {
+        onSource?.call(batch.omitted.join(' · '));
+      }
+      final reports = batch.finish();
       if (reports.isEmpty) {
         onEmpty?.call();
         return null;
@@ -511,7 +542,7 @@ extension ReportGeneration on ResearchDesk {
       if (!combine && reports.length == 1) {
         result = reports.single;
       } else {
-        result = await summarizeReports(reports);
+        result = await summarizeReports(reports, omitted: batch.omitted);
       }
     }
 

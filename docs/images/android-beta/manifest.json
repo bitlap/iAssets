@@ -385,9 +385,9 @@
     }
   ],
   "review": {
-    "uiSha256": "531dcb5f3cd4e506772ff5af6851bb64e3f79fd46bbe2a0dc9dbacc516b41a1b",
+    "uiSha256": "85e036f2004ec4c4820ac7a48deebd60d1b78868ddf6b3a7330ac719b4ff2b2e",
     "iosManifestSha256": "cbd66a0c3c96da1ff4d2d7157f8bf233ab5f7567ae3f2150063f21d2d13ca070",
     "androidCaptureSha256": "067d6b939b5b37cbe3fa601d5bf3b5b6e9f46496d30d0ab0ffd4ebb6abd51ae0",
-    "reason": "已复核 155 手机和平板三语六场景。本轮只改股票刷新提示和总览估算、历史比较及帮助文案，展示图均为完整实测示例，无提示或帮助弹窗，原图适用。"
+    "reason": "复核手机和平板中英繁三语共 36 张截图。本次修改只涉及 AI 投研内的授权、报告生成和详情提示，官网六个展示页面及股票入口未变。"
   }
 }

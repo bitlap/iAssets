@@ -1,5 +1,5 @@
-• Werk bij vanaf build 154 zonder de app te verwijderen en controleer het model van elke agent. Onderzoek uit build 133 of ouder wordt niet overgenomen.
-• Vernieuw het overzicht en ga terug naar aandelen. Controleer of het dagresultaat en de grafiek worden bijgewerkt als crypto traag laadt.
+• Weiger het delen van gegevens bij het eerste cloudrapport. Het maken van het rapport moet stoppen. Probeer het opnieuw en geef toestemming om door te gaan.
+• Als een bron geen rapporttekst oplevert, moet het gecombineerde rapport de overige geldige rapporten gebruiken en de overgeslagen bron vermelden.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

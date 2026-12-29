@@ -216,7 +216,8 @@ extension ReportAutomation on ResearchDesk {
           continue;
         }
         if (!await authorized()) return;
-        if (generate == null && !await store.isModelReady(agent.profile)) {
+        if (!await ResearchCredential(agent).allowsReports(archive.db) ||
+            (generate == null && !await store.isModelReady(agent.profile))) {
           return;
         }
         final ledger = AutomationLedger(archive.db, id, kind);

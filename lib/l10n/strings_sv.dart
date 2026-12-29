@@ -22,7 +22,7 @@ const Map<String, String> stringsSv = {
   "citationChanges": "Ändrade hänvisningar",
   "reportPeriods": "Antalet insamlade meddelanden var {current} under den här perioden och {previous} under den föregående.",
   "reportCoverage": "Antal citerade meddelanden: {count} · Publicerat {dates}",
-  "modelTestFee": "Anslutningstestet kan medföra kostnader.",
+  "modelTestFee": "Testet skickar API-nyckeln, modellnamnet och en fast testinstruktion till adressen ovan. Avgifter kan tillkomma.",
   "modelCallLimit": "Anropsgräns",
   "configuredModels": "Konfigurerade modeller",
   "addModelSearch": "Sök och lägg till modell",
@@ -143,6 +143,7 @@ const Map<String, String> stringsSv = {
   "aiIncompleteResponse":
       "Ofullständigt svar. Korta instruktionen eller använd färre artiklar.",
   "aiReportFormat": "Ogiltig JSON i rapporten. Kontrollera items och text.",
+  "reportOmitted": "Källor som utelämnats eftersom rapporttext saknades",
   "aiReportEmpty": "Modellen returnerade ingen rapporttext.",
   "aiReportCitation":
       "Käll-ID:n saknas, upprepas eller ligger utanför intervallet.",
@@ -195,7 +196,8 @@ const Map<String, String> stringsSv = {
   "webReadHint": "Modellen läser bara länkarna till de valda artiklarna.",
   "webToolsHint": "Modellen kan söka efter offentliga rubriker och länkar.",
   "webArticleHint": "iAssets kan skicka utdrag ur offentliga artiklar till modellen. Avgifter kan tillkomma.",
-  "modelSharing": "Genom att välja och spara en modell tillåter du att aktienamn och symboler, offentliga rubriker, källor, datum och instruktioner skickas till den när du begär en rapport. Modellen får även tillgängliga offentliga nyhetssammanfattningar.",
+  "allowSharing": "Tillåt delning",
+  "modelSharing": "Får alla agenter med den här modellen skicka data för manuella och schemalagda rapporter? Du kan stänga av delningen under integritet.",
   "addNewsSource": "Lägg till nyhetskälla",
   "exploreModel": "AI-modeller",
   "shareReportNotes":

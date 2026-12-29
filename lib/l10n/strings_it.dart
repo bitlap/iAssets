@@ -22,7 +22,7 @@ const Map<String, String> stringsIt = {
   "citationChanges": "Variazioni delle citazioni",
   "reportPeriods": "Il numero di comunicati raccolti è stato di {current} nel periodo in esame e di {previous} in quello precedente.",
   "reportCoverage": "Comunicati citati: {count} · Pubblicazione: {dates}",
-  "modelTestFee": "Il test di connessione può avere un costo.",
+  "modelTestFee": "Il test invia la chiave API, il nome del modello e un’istruzione predefinita all’indirizzo indicato sopra. Potrebbero esserci costi.",
   "modelCallLimit": "Limite di chiamate",
   "configuredModels": "Modelli configurati",
   "addModelSearch": "Cerca e aggiungi un modello",
@@ -143,6 +143,7 @@ const Map<String, String> stringsIt = {
   "aiIncompleteResponse":
       "Risposta incompleta. Abbrevia le istruzioni o usa meno articoli.",
   "aiReportFormat": "JSON del rapporto non valido. Controlla items e text.",
+  "reportOmitted": "Fonti escluse per mancanza del testo del report",
   "aiReportEmpty": "Il modello non ha restituito il testo del rapporto.",
   "aiReportCitation":
       "ID delle citazioni mancanti, duplicati o fuori intervallo.",
@@ -192,7 +193,8 @@ const Map<String, String> stringsIt = {
   "webReadHint": "Il modello legge solo i link degli articoli selezionati.",
   "webToolsHint": "Il modello può cercare titoli e link pubblici.",
   "webArticleHint": "iAssets può inviare estratti di articoli pubblici al modello. Sono possibili costi aggiuntivi.",
-  "modelSharing": "Scegliendo e salvando un modello autorizzi l’invio di nomi e simboli delle azioni collegate, titoli pubblici, fonti, date e istruzioni quando richiedi un rapporto. Il modello riceve anche le sintesi pubbliche disponibili.",
+  "allowSharing": "Consenti condivisione",
+  "modelSharing": "Consentire a tutti gli agenti che usano questo modello di inviare dati per i rapporti manuali e programmati? Puoi disattivare la condivisione nella sezione privacy.",
   "addNewsSource": "Aggiungi fonte di notizie",
   "exploreModel": "Modelli di IA",
   "shareReportNotes": "Invia questa nota al modello per i rapporti pertinenti.",

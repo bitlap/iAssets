@@ -22,7 +22,7 @@ const Map<String, String> stringsDe = {
   "citationChanges": "Änderungen der Belege",
   "reportPeriods": "Die Zahl der erfassten Meldungen lag in diesem Zeitraum bei {current}, im vorherigen bei {previous}.",
   "reportCoverage": "Zitierte Meldungen: {count} · Veröffentlicht am {dates}",
-  "modelTestFee": "Der Verbindungstest kann Kosten verursachen.",
+  "modelTestFee": "Der Test sendet API-Schlüssel, Modellnamen und eine feste Testanweisung an die Adresse oben. Es können Kosten entstehen.",
   "modelCallLimit": "Anfragelimit",
   "configuredModels": "Konfigurierte Modelle",
   "addModelSearch": "Modell suchen und hinzufügen",
@@ -143,6 +143,7 @@ const Map<String, String> stringsDe = {
   "aiIncompleteResponse":
       "Antwort unvollständig. Kürze die Anweisung oder nutze weniger Artikel.",
   "aiReportFormat": "Ungültiges Berichts-JSON. Bitte items und text prüfen.",
+  "reportOmitted": "Ausgelassene Quellen ohne Berichtstext",
   "aiReportEmpty": "Das Modell hat keinen Berichtstext geliefert.",
   "aiReportCitation":
       "Quellen-IDs fehlen, sind doppelt oder außerhalb des gültigen Bereichs.",
@@ -194,7 +195,8 @@ const Map<String, String> stringsDe = {
   "webReadHint": "Das Modell liest nur die verlinkten Artikel der Auswahl.",
   "webToolsHint": "Das Modell kann öffentliche Titel und Links suchen.",
   "webArticleHint": "iAssets kann Auszüge öffentlicher Artikel an das Modell senden. Zusatzkosten sind möglich.",
-  "modelSharing": "Mit Auswahl und Speichern erlaubst du, bei Berichtsanforderungen Aktiennamen und Kürzel, öffentliche Titel, Quellen, Daten und Anweisungen an das Modell zu senden. Auch vorhandene öffentliche Kurzfassungen der Meldungen werden an das Modell gesendet.",
+  "allowSharing": "Freigabe erlauben",
+  "modelSharing": "Dürfen alle Agenten mit diesem Modell Daten für manuelle und geplante Berichte senden? Du kannst die Freigabe im Datenschutzbereich widerrufen.",
   "addNewsSource": "Nachrichtenquelle hinzufügen",
   "exploreModel": "KI-Modelle",
   "shareReportNotes":

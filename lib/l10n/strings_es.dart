@@ -22,7 +22,7 @@ const Map<String, String> stringsEs = {
   "citationChanges": "Cambios en las citas",
   "reportPeriods": "El número de anuncios recopilados fue de {current} en este periodo y de {previous} en el anterior.",
   "reportCoverage": "Anuncios citados: {count} · Publicación: {dates}",
-  "modelTestFee": "La prueba de conexión puede tener un coste.",
+  "modelTestFee": "La prueba envía tu clave API, el nombre del modelo y una instrucción fija a la dirección anterior. Puede tener coste.",
   "modelCallLimit": "Límite de llamadas",
   "configuredModels": "Modelos configurados",
   "addModelSearch": "Buscar y añadir un modelo",
@@ -141,6 +141,7 @@ const Map<String, String> stringsEs = {
   "aiIncompleteResponse":
       "Respuesta incompleta. Acorta la instrucción o usa menos artículos.",
   "aiReportFormat": "JSON del informe no válido. Revisa items y text.",
+  "reportOmitted": "Fuentes excluidas por falta de texto del informe",
   "aiReportEmpty": "El modelo no devolvió texto para el informe.",
   "aiReportCitation":
       "Faltan identificadores de citas, están repetidos o fuera de rango.",
@@ -192,7 +193,8 @@ const Map<String, String> stringsEs = {
       "El modelo solo lee los enlaces de los artículos seleccionados.",
   "webToolsHint": "El modelo puede buscar titulares y enlaces públicos.",
   "webArticleHint": "iAssets puede enviar extractos de artículos públicos al modelo. Puede haber cargos adicionales.",
-  "modelSharing": "Al elegir y guardar un modelo, autorizas enviarle nombres y símbolos de acciones vinculadas, titulares públicos, fuentes, fechas e instrucciones al solicitar un informe. El modelo también recibe los resúmenes públicos disponibles.",
+  "allowSharing": "Permitir compartir",
+  "modelSharing": "¿Permites que todos los agentes que usan este modelo envíen datos para informes manuales y programados? Puedes desactivarlo en la sección de privacidad.",
   "addNewsSource": "Añadir fuente de noticias",
   "exploreModel": "Modelos de IA",
   "shareReportNotes":

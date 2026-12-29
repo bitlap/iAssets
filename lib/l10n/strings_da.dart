@@ -22,7 +22,7 @@ const Map<String, String> stringsDa = {
   "citationChanges": "Ændrede henvisninger",
   "reportPeriods": "Antallet af meddelelser var {current} i denne periode mod {previous} i den foregående.",
   "reportCoverage": "Antal citerede meddelelser: {count} · Udgivet {dates}",
-  "modelTestFee": "Det kan koste penge at teste forbindelsen.",
+  "modelTestFee": "Testen sender API-nøglen, modelnavnet og en fast testinstruktion til adressen ovenfor. Der kan være gebyrer.",
   "modelCallLimit": "Grænse for kald",
   "configuredModels": "Konfigurerede modeller",
   "addModelSearch": "Find og tilføj en model",
@@ -142,6 +142,7 @@ const Map<String, String> stringsDa = {
   "aiIncompleteResponse":
       "Ufuldstændigt svar. Forkort instruktionen eller brug færre artikler.",
   "aiReportFormat": "Ugyldig JSON i rapporten. Tjek items og text.",
+  "reportOmitted": "Kilder udeladt uden rapporttekst",
   "aiReportEmpty": "Modellen returnerede ingen rapporttekst.",
   "aiReportCitation":
       "Kilde-id’er mangler, er gentaget eller ligger uden for intervallet.",
@@ -193,7 +194,8 @@ const Map<String, String> stringsDa = {
   "webReadHint": "Modellen læser kun de valgte artiklers links.",
   "webToolsHint": "Modellen kan søge efter offentlige overskrifter og links.",
   "webArticleHint": "iAssets kan sende uddrag af offentlige artikler til modellen. Ekstra gebyrer kan forekomme.",
-  "modelSharing": "Når du vælger og gemmer en model, tillader du, at aktienavne, symboler, offentlige overskrifter, kilder, datoer og instruktioner sendes til den ved bestilling af en rapport. Modellen modtager også tilgængelige offentlige nyhedsresuméer.",
+  "allowSharing": "Tillad deling",
+  "modelSharing": "Må alle agenter med denne model sende data til manuelle og planlagte rapporter? Du kan slå deling fra under anonymitet.",
   "addNewsSource": "Tilføj nyhedskilde",
   "exploreModel": "AI-modeller",
   "shareReportNotes": "Send denne note til modellen ved relevante rapporter.",

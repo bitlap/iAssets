@@ -1,5 +1,5 @@
-• Actualizează de la versiunea 154 fără a șterge aplicația și verifică modelul fiecărui agent. Cercetările din 133 sau mai vechi nu se transferă.
-• Reîmprospătați prezentarea generală și reveniți la acțiuni. Verificați dacă rezultatul de azi și graficul se actualizează chiar când criptomonedele se încarcă lent.
+• Refuzați partajarea datelor la primul raport în cloud. Generarea ar trebui să se oprească. Încercați din nou și acceptați pentru a continua.
+• Dacă o sursă nu furnizează text, raportul de sinteză ar trebui să folosească celelalte rapoarte valide și să indice sursa omisă.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

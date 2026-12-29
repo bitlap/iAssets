@@ -304,6 +304,13 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                             ].join(' · '),
                             style: _ExploreText.detail,
                           ),
+                          if (r.omittedSources.isNotEmpty)
+                            Text(
+                              '${L10n.t("reportOmitted")} · ${r.omittedSources.join(" · ")}',
+                              style: _ExploreText.detail.copyWith(
+                                color: AppColors.warningText,
+                              ),
+                            ),
                           if (r.review != null)
                             Text(_summary(r), style: _ExploreText.detail),
                           if (r.inputCounts case final counts?)

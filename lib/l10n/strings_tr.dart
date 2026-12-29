@@ -24,7 +24,7 @@ const Map<String, String> stringsTr = {
       "Bu dönemde {current}, önceki dönemde {previous} duyuru toplandı.",
   "reportCoverage":
       "Alıntılanan duyuru sayısı: {count} · Yayın tarihi: {dates}",
-  "modelTestFee": "Bağlantı testi ücretli olabilir.",
+  "modelTestFee": "Test, API anahtarınızı, model adını ve sabit bir test komutunu yukarıdaki adrese gönderir. Ücret alınabilir.",
   "modelCallLimit": "Çağrı sınırı",
   "configuredModels": "Yapılandırılmış modeller",
   "addModelSearch": "Model ara ve ekle",
@@ -145,6 +145,7 @@ const Map<String, String> stringsTr = {
       "Yanıt eksik. İstemi kısaltın veya makale sayısını azaltın.",
   "aiReportFormat":
       "Rapor JSON biçimi geçersiz. items ve text alanlarını kontrol edin.",
+  "reportOmitted": "Rapor metni olmadığı için hariç tutulan kaynaklar",
   "aiReportEmpty": "Model rapor metni döndürmedi.",
   "aiReportCitation":
       "Kaynak numaraları eksik, yinelenmiş veya aralık dışında.",
@@ -196,7 +197,8 @@ const Map<String, String> stringsTr = {
   "webReadHint": "Model yalnızca seçilen makalelerin bağlantılarını okur.",
   "webToolsHint": "Model herkese açık başlık ve bağlantıları arayabilir.",
   "webArticleHint": "iAssets herkese açık yazılardan alıntıları modele gönderebilir. Ek ücret alınabilir.",
-  "modelSharing": "Modeli seçip kaydederek rapor istediğinizde ilgili hisse ad ve kodlarının, herkese açık başlıkların, kaynakların, tarihlerin ve talimatların modele gönderilmesine izin verirsiniz. Mevcut herkese açık haber özetleri de modele gönderilir.",
+  "allowSharing": "Paylaşıma izin ver",
+  "modelSharing": "Bu modeli kullanan tüm ajanlar elle oluşturulan ve zamanlanmış raporlar için veri gönderebilsin mi? Paylaşımı gizlilik bölümünden kapatabilirsiniz.",
   "addNewsSource": "Haber kaynağı ekle",
   "exploreModel": "Yapay zekâ modelleri",
   "shareReportNotes": "İlgili raporlar için bu notu modele gönder.",

@@ -101,6 +101,7 @@ class ResearchReport {
     this.claims, {
     this.review,
     this.feedbackCount = 0,
+    List<String> omittedSources = const [],
     List<ResearchStock> stocks = const [],
     Iterable<String>? stockIds,
     this.originalCount,
@@ -114,7 +115,8 @@ class ResearchReport {
     this.topic,
     this.cached = false,
     String? locale,
-  }) : stockIds = Set.unmodifiable(
+  }) : omittedSources = List.unmodifiable(omittedSources),
+       stockIds = Set.unmodifiable(
          stockIds ?? _stockScope(stocks, events, claims),
        ),
        _sourceReportKeys = List.unmodifiable(sourceReportKeys),
@@ -125,6 +127,7 @@ class ResearchReport {
   // Local market-qualified identifiers at generation, never model input.
   final Set<String> stockIds;
   final int feedbackCount;
+  final List<String> omittedSources;
   final int? originalCount;
 
   /// One input level per event in packet order, never the article text.
@@ -217,6 +220,7 @@ class ResearchReport {
       'elapsedMs': duration.inMilliseconds,
     'noteVersions': noteVersions,
     'feedbackCount': feedbackCount,
+    if (omittedSources.isNotEmpty) 'omittedSources': omittedSources,
     if (stockIds.isNotEmpty) 'stockIds': stockIds.toList(),
     if (coverage != null) 'coverage': coverage,
     if (originalCount != null) 'originalCount': originalCount,
@@ -266,6 +270,8 @@ class ResearchReport {
           noteVersions:
               (j['noteVersions'] as Map?)?.cast<String, int>() ?? const {},
           feedbackCount: j['feedbackCount'] ?? 0,
+          omittedSources:
+              (j['omittedSources'] as List?)?.cast<String>() ?? const [],
           stockIds: (j['stockIds'] as List?)?.cast<String>() ?? const [],
           originalCount: j['originalCount'],
           coverage: j['coverage'],

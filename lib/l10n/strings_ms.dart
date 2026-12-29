@@ -23,7 +23,7 @@ const Map<String, String> stringsMs = {
   "reportPeriods": "Jumlah pengumuman yang dikumpulkan ialah {current} bagi tempoh ini berbanding {previous} bagi tempoh sebelumnya.",
   "reportCoverage":
       "Jumlah pengumuman yang dipetik: {count} · Diterbitkan {dates}",
-  "modelTestFee": "Ujian sambungan mungkin dikenakan bayaran.",
+  "modelTestFee": "Ujian menghantar kunci API, nama model dan arahan ujian tetap ke alamat di atas. Caj mungkin dikenakan.",
   "modelCallLimit": "Had panggilan",
   "configuredModels": "Model yang dikonfigurasikan",
   "addModelSearch": "Cari dan tambah model",
@@ -142,6 +142,7 @@ const Map<String, String> stringsMs = {
   "aiIncompleteResponse":
       "Jawapan tidak lengkap. Pendekkan arahan atau kurangkan artikel.",
   "aiReportFormat": "JSON laporan tidak sah. Semak items dan text.",
+  "reportOmitted": "Sumber yang dikecualikan kerana tiada teks laporan",
   "aiReportEmpty": "Model tidak memberikan teks laporan.",
   "aiReportCitation": "ID rujukan tiada, berulang atau di luar julat.",
   "aiReportAnalysis": "Hanya tajuk atau perenggan dengan pautan diterima.",
@@ -191,7 +192,8 @@ const Map<String, String> stringsMs = {
   "webReadHint": "Model hanya membaca pautan artikel yang dipilih.",
   "webToolsHint": "Model boleh mencari tajuk dan pautan awam.",
   "webArticleHint": "iAssets boleh menghantar petikan artikel awam kepada model. Caj tambahan mungkin dikenakan.",
-  "modelSharing": "Memilih dan menyimpan model membenarkan nama dan kod saham berkaitan, tajuk umum, sumber, tarikh serta arahan dihantar kepadanya apabila laporan diminta. Model juga menerima ringkasan berita awam yang tersedia.",
+  "allowSharing": "Benarkan perkongsian",
+  "modelSharing": "Benarkan semua ejen yang menggunakan model ini menghantar data untuk laporan manual dan berjadual? Anda boleh mematikannya di bahagian privasi.",
   "addNewsSource": "Tambah sumber berita",
   "exploreModel": "Model AI",
   "shareReportNotes": "Hantar nota ini kepada model untuk laporan berkaitan.",

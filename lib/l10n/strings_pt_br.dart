@@ -22,7 +22,7 @@ const Map<String, String> stringsPtBr = {
   "citationChanges": "Mudanças nas citações",
   "reportPeriods": "O número de comunicados coletados foi de {current} neste período e de {previous} no anterior.",
   "reportCoverage": "Comunicados citados: {count} · Publicação: {dates}",
-  "modelTestFee": "O teste de conexão pode gerar custos.",
+  "modelTestFee": "O teste envia sua chave de API, o nome do modelo e uma instrução fixa ao endereço acima. Pode haver cobrança.",
   "modelCallLimit": "Limite de chamadas",
   "configuredModels": "Modelos configurados",
   "addModelSearch": "Buscar e adicionar modelo",
@@ -141,6 +141,7 @@ const Map<String, String> stringsPtBr = {
   "aiIncompleteResponse":
       "Resposta incompleta. Encurte a instrução ou use menos artigos.",
   "aiReportFormat": "JSON do relatório inválido. Confira items e text.",
+  "reportOmitted": "Fontes excluídas por falta de texto no relatório",
   "aiReportEmpty": "O modelo não retornou o texto do relatório.",
   "aiReportCitation":
       "IDs de citações ausentes, repetidos ou fora do intervalo.",
@@ -191,7 +192,8 @@ const Map<String, String> stringsPtBr = {
   "webReadHint": "O modelo lê apenas os links dos artigos selecionados.",
   "webToolsHint": "O modelo pode pesquisar títulos e links públicos.",
   "webArticleHint": "O iAssets pode enviar trechos de artigos públicos ao modelo. Pode haver cobranças extras.",
-  "modelSharing": "Ao selecionar e salvar um modelo, você permite o envio de nomes e códigos das ações vinculadas, títulos públicos, fontes, datas e instruções ao solicitar um relatório. O modelo também recebe os resumos públicos disponíveis.",
+  "allowSharing": "Permitir compartilhamento",
+  "modelSharing": "Permitir que todos os agentes que usam este modelo enviem dados para relatórios manuais e agendados? Você pode desativar o compartilhamento na seção de privacidade.",
   "addNewsSource": "Adicionar fonte de notícias",
   "exploreModel": "Modelos de IA",
   "shareReportNotes":

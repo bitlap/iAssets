@@ -161,9 +161,11 @@ class _ReportCache {
   String combined(
     List<ResearchReport> reports,
     List<ResearchNote> notes,
-    List<Json> feedback,
-  ) => _key([
+    List<Json> feedback, {
+    List<String> omitted = const [],
+  }) => _key([
     'combined-v2',
+    if (omitted.isNotEmpty) omitted,
     language,
     agent.profile.toJson(),
     BriefProvider.instructions(prompts),

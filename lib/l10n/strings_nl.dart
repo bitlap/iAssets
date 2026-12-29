@@ -23,7 +23,7 @@ const Map<String, String> stringsNl = {
   "reportPeriods": "Het aantal verzamelde berichten was {current} in deze periode en {previous} in de vorige periode.",
   "reportCoverage":
       "Aantal aangehaalde berichten: {count} · Gepubliceerd op {dates}",
-  "modelTestFee": "De verbindingstest kan kosten met zich meebrengen.",
+  "modelTestFee": "De test stuurt je API-sleutel, de modelnaam en een vaste testopdracht naar het adres hierboven. Er kunnen kosten zijn.",
   "modelCallLimit": "Aanroeplimiet",
   "configuredModels": "Ingestelde modellen",
   "addModelSearch": "Model zoeken en toevoegen",
@@ -141,6 +141,7 @@ const Map<String, String> stringsNl = {
   "aiIncompleteResponse":
       "Onvolledig antwoord. Verkort de instructie of gebruik minder artikelen.",
   "aiReportFormat": "Ongeldige JSON in het rapport. Controleer items en text.",
+  "reportOmitted": "Bronnen weggelaten wegens ontbrekende rapporttekst",
   "aiReportEmpty": "Het model gaf geen rapporttekst terug.",
   "aiReportCitation":
       "Bronnummers ontbreken, zijn dubbel of vallen buiten het bereik.",
@@ -192,7 +193,8 @@ const Map<String, String> stringsNl = {
       "Het model leest alleen de links naar de geselecteerde artikelen.",
   "webToolsHint": "Het model kan openbare koppen en links zoeken.",
   "webArticleHint": "iAssets kan fragmenten van openbare artikelen naar het model sturen. Extra kosten zijn mogelijk.",
-  "modelSharing": "Door een model te kiezen en op te slaan geef je toestemming om bij een rapportaanvraag aandelennamen, symbolen, openbare koppen, bronnen, datums en instructies naar het model te sturen. Het model ontvangt ook beschikbare openbare nieuwssamenvattingen.",
+  "allowSharing": "Delen toestaan",
+  "modelSharing": "Mogen alle agents met dit model gegevens verzenden voor handmatige en geplande rapporten? Je kunt delen uitzetten bij privacy.",
   "addNewsSource": "Nieuwsbron toevoegen",
   "exploreModel": "AI-modellen",
   "shareReportNotes":

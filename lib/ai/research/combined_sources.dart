@@ -1,4 +1,36 @@
+import '../core/research_failure.dart';
 import '../core/research_runtime.dart';
+import 'research_journal.dart';
+
+/// Only an empty source analysis can be omitted. Null means cancellation or
+/// stale input. Screening, provider and final synthesis errors still propagate.
+class SourceReportBatch {
+  final reports = <ResearchReport>[];
+  final omitted = <String>[];
+
+  Future<bool> collect(
+    String label,
+    Future<ResearchReport?> Function() write, {
+    required bool combine,
+  }) async {
+    try {
+      final report = await write();
+      if (report == null) return false;
+      reports.add(report);
+    } on ResearchFailure catch (error) {
+      if (!combine || error.key != 'aiReportEmpty') rethrow;
+      omitted.add(label);
+    }
+    return true;
+  }
+
+  List<ResearchReport> finish() {
+    if (reports.isEmpty && omitted.isNotEmpty) {
+      throw const ResearchFailure('aiReportEmpty');
+    }
+    return reports;
+  }
+}
 
 /// A candidate's newest headline is an upper bound on its newest relevant one.
 /// Keep the final inputs in subscription order for stable synthesis batches.

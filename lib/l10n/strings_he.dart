@@ -22,7 +22,7 @@ const Map<String, String> stringsHe = {
   "citationChanges": "שינויים בהפניות",
   "reportPeriods": "מספר ההודעות שנאספו בתקופה זו היה {current}, לעומת {previous} בתקופה הקודמת.",
   "reportCoverage": "מספר הפרסומים המצוטטים: {count} · תאריך פרסום: {dates}",
-  "modelTestFee": "בדיקת החיבור עשויה להיות כרוכה בתשלום.",
+  "modelTestFee": "הבדיקה שולחת לכתובת שלמעלה את מפתח ה־API, שם המודל והוראת בדיקה קבועה. ייתכן חיוב.",
   "modelCallLimit": "מגבלת קריאות",
   "configuredModels": "מודלים שהוגדרו",
   "addModelSearch": "חיפוש והוספת מודל",
@@ -139,6 +139,7 @@ const Map<String, String> stringsHe = {
   "aiIncompleteResponse":
       "תשובה חלקית. יש לקצר את ההנחיה או לצמצם את מספר הכתבות.",
   "aiReportFormat": "מבנה JSON של הדוח שגוי. יש לבדוק את items ואת text.",
+  "reportOmitted": "מקורות שלא נכללו כי לא התקבל תוכן דוח",
   "aiReportEmpty": "המודל לא החזיר טקסט לדוח.",
   "aiReportCitation": "מזהי המקורות חסרים, כפולים או מחוץ לטווח.",
   "aiReportAnalysis": "התקבלו רק כותרות או פסקאות עם קישורים.",
@@ -190,7 +191,8 @@ const Map<String, String> stringsHe = {
   "webToolsHint": "המודל יכול לחפש כותרות וקישורים ציבוריים.",
   "webArticleHint":
       "iAssets עשוי לשלוח למודל קטעים ממאמרים ציבוריים. ייתכן חיוב נוסף.",
-  "modelSharing": "בחירת מודל ושמירתו מתירות לשלוח אליו שמות וסמלי מניות מקושרות, כותרות ציבוריות, מקורות, תאריכים והנחיות בעת בקשת דוח. המודל מקבל גם תקצירי חדשות ציבוריים זמינים.",
+  "allowSharing": "אישור שיתוף",
+  "modelSharing": "לאפשר לכל הסוכנים שמשתמשים במודל הזה לשלוח נתונים לדוחות ידניים ומתוזמנים? אפשר להפסיק את השיתוף בהגדרות הפרטיות.",
   "addNewsSource": "הוספת מקור חדשות",
   "exploreModel": "מודלי AI",
   "shareReportNotes": "שליחת ההערה למודל לצורך הכנת דוחות קשורים.",

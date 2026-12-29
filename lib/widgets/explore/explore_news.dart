@@ -539,9 +539,8 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
       ].join(' · ');
     }
     return [
-      L10n.t(job.stage),
-      reportDuration(job.elapsed),
       _problem(failure, model: true, persistent: true),
+      '${L10n.t("reportElapsed")} ${reportDuration(job.elapsed)}',
       if (job.source.isNotEmpty) job.source,
     ].join(' · ');
   }
@@ -607,10 +606,16 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
     String? topic,
     DateTime? boundary,
   }) async {
-    final owner = agent.id;
+    final snapshot = agent;
+    final owner = snapshot.id;
     final job = await desk.requestReport(
-      agent,
+      snapshot,
       events,
+      requestSharing: () async =>
+          mounted &&
+          agent.id == owner &&
+          agent.profile.matches(snapshot.profile) &&
+          await _requestModelSharing(context, desk, snapshot.profile),
       sourceId: sourceId,
       review: review,
       topic: topic,

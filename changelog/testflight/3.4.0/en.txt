@@ -1,5 +1,5 @@
-• Update from build 154 without deleting the app and check each agent’s linked model. Research from build 133 or earlier won’t transfer.
-• Refresh Overview and switch to Stocks. Check that today's P&L and chart update even when crypto is slow.
+• Decline data sharing on your first cloud report. Generation should stop. Try again and allow sharing to continue.
+• If one source returns no report text, the combined report should use the other valid reports and list the skipped source.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

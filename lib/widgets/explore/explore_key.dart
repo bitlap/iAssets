@@ -141,7 +141,7 @@ class _ModelListState extends State<_ModelList> {
       ),
       if (widget.selection != null && models.isNotEmpty) ...[
         _gap,
-        _explanation('modelSharing'),
+        _explanation('researchDisclaimer'),
       ],
     ];
     return PopScope(

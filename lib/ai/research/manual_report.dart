@@ -47,6 +47,7 @@ extension ManualReports on ResearchDesk {
   Future<ManualReportTask?> requestReport(
     ResearchAgent agent,
     List<PublicEvidence> visible, {
+    Future<bool> Function()? requestSharing,
     String? sourceId,
     ReportReview? review,
     String? topic,
@@ -97,6 +98,15 @@ extension ManualReports on ResearchDesk {
         agent,
         events,
         isActive: active,
+        requestSharing: requestSharing == null
+            ? null
+            : () async {
+                if (!active() || !await requestSharing()) {
+                  task.cancel();
+                  return false;
+                }
+                return active();
+              },
         regenerate: !agent.reuseReports,
         progress: task._update,
         onSource: (value) => task.source = value,

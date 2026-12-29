@@ -1,5 +1,5 @@
-• Aktualisiere von Build 154, ohne die App zu löschen, und prüfe die Modelle der Agenten. Analysen aus Build 133 oder älter werden nicht übernommen.
-• Aktualisiere die Übersicht und wechsle zu Aktien. Prüfe, ob Tagesergebnis und Diagramm auch bei langsamen Krypto-Aktualisierungen aktualisiert werden.
+• Lehne beim ersten Cloud-Bericht die Datenfreigabe ab. Die Erstellung sollte stoppen. Versuche es erneut und stimme zu, um fortzufahren.
+• Liefert eine Quelle keinen Berichtstext, sollte der Gesamtbericht die übrigen gültigen Berichte nutzen und die ausgelassene Quelle nennen.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

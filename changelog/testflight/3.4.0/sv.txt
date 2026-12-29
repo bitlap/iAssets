@@ -1,5 +1,5 @@
-• Uppdatera från bygge 154 utan att radera appen och kontrollera varje agents modell. Analyser från bygge 133 eller äldre överförs inte.
-• Uppdatera översikten och gå tillbaka till aktier. Kontrollera att dagens resultat och diagrammet uppdateras även om krypto laddas långsamt.
+• Neka datadelning när du skapar den första rapporten i molnet. Då ska processen stoppas. Försök igen och tillåt delning för att fortsätta.
+• Om en källa saknar rapporttext ska den samlade rapporten använda övriga giltiga rapporter och visa vilken källa som utelämnats.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

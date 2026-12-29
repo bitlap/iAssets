@@ -21,7 +21,7 @@ const Map<String, String> stringsFr = {
   "citationChanges": "Évolution des citations",
   "reportPeriods": "Le nombre d’annonces recensées est de {current} sur cette période, contre {previous} sur la précédente.",
   "reportCoverage": "Annonces citées : {count} · Publication : {dates}",
-  "modelTestFee": "Le test de connexion peut être facturé.",
+  "modelTestFee": "Le test envoie votre clé API, le nom du modèle et une consigne prédéfinie à l’adresse ci-dessus. Des frais peuvent s’appliquer.",
   "modelCallLimit": "Limite d’appels",
   "configuredModels": "Modèles configurés",
   "addModelSearch": "Rechercher et ajouter un modèle",
@@ -140,6 +140,7 @@ const Map<String, String> stringsFr = {
   "aiServiceError": "Service indisponible",
   "aiIncompleteResponse": "Réponse incomplète. Raccourcissez la consigne ou réduisez le nombre d’articles.",
   "aiReportFormat": "JSON du rapport invalide. Vérifiez items et text.",
+  "reportOmitted": "Sources exclues faute de texte de rapport",
   "aiReportEmpty": "Le modèle n’a renvoyé aucun texte pour le rapport.",
   "aiReportCitation":
       "Identifiants de citation manquants, en double ou hors limites.",
@@ -193,7 +194,8 @@ const Map<String, String> stringsFr = {
       "Le modèle lit uniquement les liens des articles sélectionnés.",
   "webToolsHint": "Le modèle peut rechercher des titres et liens publics.",
   "webArticleHint": "iAssets peut envoyer des extraits d’articles publics au modèle. Des frais supplémentaires sont possibles.",
-  "modelSharing": "En choisissant et en enregistrant un modèle, vous autorisez l’envoi des noms et codes des actions liées, titres publics, sources, dates et consignes à ce modèle à chaque demande de rapport. Le modèle reçoit aussi les résumés publics disponibles.",
+  "allowSharing": "Autoriser le partage",
+  "modelSharing": "Autoriser tous les agents utilisant ce modèle à envoyer des données pour les rapports manuels et programmés ? Vous pouvez désactiver le partage dans les réglages de confidentialité.",
   "addNewsSource": "Ajouter une source",
   "exploreModel": "Modèles d’IA",
   "shareReportNotes":

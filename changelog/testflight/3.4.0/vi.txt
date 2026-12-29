@@ -1,5 +1,5 @@
-• Cập nhật từ bản 154 mà không xóa ứng dụng và kiểm tra mô hình của từng tác nhân. Nghiên cứu từ bản 133 trở về trước sẽ không được nhập.
-• Làm mới tổng quan rồi quay lại cổ phiếu. Kiểm tra lãi lỗ hôm nay và biểu đồ có cập nhật ngay cả khi dữ liệu tiền mã hóa tải chậm.
+• Từ chối chia sẻ dữ liệu khi tạo báo cáo đầu tiên trên đám mây. Quá trình tạo phải dừng lại. Thử lại và đồng ý để tiếp tục.
+• Nếu một nguồn không trả về nội dung, báo cáo tổng hợp cần dùng các báo cáo hợp lệ còn lại và nêu rõ nguồn đã bỏ qua.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

@@ -158,6 +158,12 @@ void main() {
     );
     expect(await calls.test(profile, provider), isTrue);
     await saved.saveTested(calls, profile, 'key');
+    // A successful probe is never permission to send research data.
+    expect(await saved.forReport(calls.db), isNull);
+    expect(reads, 0);
+    await saved.setReportSharing(calls.db, true);
+    expect(await other.allowsReports(calls.db), isFalse);
+    expect(await saved.allowsReports(ResearchDatabase(directory)), isTrue);
     expect(await saved.forReport(calls.db), 'key');
     expect(await other.forReport(calls.db), isNull);
     expect(await saved.capabilities(calls.db), isEmpty);
@@ -167,10 +173,12 @@ void main() {
       ModelFeature.search,
     });
     await saved.clearVerification(calls.db);
+    expect(await saved.allowsReports(calls.db), isFalse);
     expect(await saved.forReport(calls.db), isNull);
     expect(reads, 1);
     expect(await saved.capabilities(calls.db), isEmpty);
     await saved.saveTested(calls, profile, 'key');
+    await saved.setReportSharing(calls.db, true);
     await saved.recordCapabilities(calls.db, {ModelFeature.structured});
     await saved.saveTested(calls, profile, 'key');
     expect(await saved.capabilities(calls.db), {ModelFeature.structured});
@@ -181,6 +189,7 @@ void main() {
     );
     expect(await calls.test(profile, replacement), isTrue);
     await saved.saveTested(calls, profile, 'another');
+    expect(await saved.allowsReports(calls.db), isFalse);
     expect(await saved.capabilities(calls.db), isEmpty);
   });
 

@@ -390,7 +390,7 @@ void main() {
     await t.tap(find.byKey(const ValueKey('choose-model')));
     await t.pumpAndSettle();
     final heading = find.textContaining(L10n.t('configuredModels'));
-    final detail = find.text(L10n.t('modelSharing'));
+    final detail = find.text(L10n.t('researchDisclaimer'));
     final panel = find.ancestor(
       of: find.text('verified'),
       matching: find.byType(DetailPanel),

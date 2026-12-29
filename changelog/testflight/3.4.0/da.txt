@@ -1,5 +1,5 @@
-• Opdater fra build 154 uden at slette appen, og tjek agenternes modeller. Analyser fra build 133 og tidligere overføres ikke.
-• Opdater oversigten, og gå til aktier. Se, om dagens resultat og graf opdateres, selv når krypto er langsom.
+• Afvis datadeling ved den første rapport i skyen. Oprettelsen skal stoppe. Prøv igen, og tillad deling for at fortsætte.
+• Hvis en kilde ikke giver nogen rapporttekst, skal den samlede rapport bruge de øvrige gyldige rapporter og vise den udeladte kilde.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

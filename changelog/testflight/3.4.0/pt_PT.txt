@@ -1,5 +1,5 @@
-• Atualize a partir da compilação 154 sem apagar a aplicação e verifique o modelo de cada agente. As pesquisas da 133 ou anteriores não serão importadas.
-• Atualize a visão geral e volte às ações. Verifique se o resultado de hoje e o gráfico são atualizados mesmo quando as criptomoedas demoram a carregar.
+• Recuse a partilha de dados no primeiro relatório na nuvem. A criação deve parar. Tente novamente e autorize a partilha para continuar.
+• Se uma fonte não devolver texto, o relatório consolidado deve usar os restantes relatórios válidos e indicar a fonte omitida.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

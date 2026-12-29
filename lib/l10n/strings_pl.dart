@@ -23,7 +23,7 @@ const Map<String, String> stringsPl = {
   "reportPeriods": "Liczba zebranych komunikatów wyniosła {current} w tym okresie i {previous} w poprzednim.",
   "reportCoverage":
       "Liczba cytowanych komunikatów: {count} · Data publikacji: {dates}",
-  "modelTestFee": "Test połączenia może być płatny.",
+  "modelTestFee": "Test wysyła klucz API, nazwę modelu i stałe polecenie testowe na powyższy adres. Mogą obowiązywać opłaty.",
   "modelCallLimit": "Limit wywołań",
   "configuredModels": "Skonfigurowane modele",
   "addModelSearch": "Wyszukaj i dodaj model",
@@ -144,6 +144,7 @@ const Map<String, String> stringsPl = {
   "aiIncompleteResponse":
       "Niepełna odpowiedź. Skróć polecenie lub wybierz mniej artykułów.",
   "aiReportFormat": "Nieprawidłowy JSON raportu. Sprawdź items i text.",
+  "reportOmitted": "Źródła pominięte z powodu braku treści raportu",
   "aiReportEmpty": "Model nie zwrócił treści raportu.",
   "aiReportCitation":
       "Brak identyfikatorów źródeł, są powtórzone lub poza zakresem.",
@@ -194,7 +195,8 @@ const Map<String, String> stringsPl = {
   "webReadHint": "Model odczytuje tylko linki do wybranych artykułów.",
   "webToolsHint": "Model może wyszukiwać publiczne nagłówki i linki.",
   "webArticleHint": "iAssets może wysyłać modelowi fragmenty publicznych artykułów. Możliwe dodatkowe opłaty.",
-  "modelSharing": "Wybierając i zapisując model, zezwalasz na wysłanie do niego nazw i symboli akcji, publicznych nagłówków, źródeł, dat i instrukcji przy zamawianiu raportu. Model otrzymuje też dostępne publiczne streszczenia wiadomości.",
+  "allowSharing": "Zezwól na udostępnianie",
+  "modelSharing": "Czy wszystkie agenty używające tego modelu mogą wysyłać dane do raportów ręcznych i zaplanowanych? Możesz to wyłączyć w sekcji prywatności.",
   "addNewsSource": "Dodaj źródło wiadomości",
   "exploreModel": "Modele AI",
   "shareReportNotes":
