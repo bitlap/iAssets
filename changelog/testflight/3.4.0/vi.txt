@@ -1,5 +1,5 @@
-• Trên iOS 26 trở lên, hãy cài các gói ngôn ngữ ngoại tuyến và kiểm tra xem tiêu đề có được dịch sang ngôn ngữ của ứng dụng không.
-• Chạm vào nút dịch để xem bản gốc rồi so sánh hai bản trong phần chi tiết. Nếu không có bản dịch, tiêu đề gốc vẫn phải hiển thị.
+• Mở tin đã dịch và kiểm tra xem tiêu đề và tóm tắt có hiển thị cả hai ngôn ngữ không. Chạm vào tên miền để đọc toàn bài.
+• Trên iOS 26 trở lên với gói ngôn ngữ ngoại tuyến, chuyển qua lại giữa bản gốc và bản dịch của tóm tắt và báo cáo.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

@@ -1,3 +1,4 @@
+import 'package:assets/ai/storage/headline_translations.dart';
 import 'package:assets/ai/models/model_calls.dart';
 import 'package:assets/ai/core/research_agent.dart';
 import 'package:assets/ai/research/research_desk.dart';
@@ -117,9 +118,22 @@ void main() {
       return {'Economic outlook': '经济展望'};
     });
     addTearDown(() => messenger.setMockMethodCallHandler(exploreChannel, null));
+    final translations = HeadlineTranslations(
+      null,
+      translate: HeadlineTranslations.translateOnDevice,
+    );
+    await translations.initialize();
+    final target = L10n.currentLocale.toLanguageTag();
     expect(
-      await reportTranslations(saved, L10n.currentLocale.toLanguageTag()),
-      {'Economic outlook': '经济展望'},
+      await Future.wait([
+        translations.lookup(
+          saved.events.single.fact,
+          target,
+          publicTitle: true,
+        ),
+        translations.lookup(saved.claims.single.text, target),
+      ]),
+      ['经济展望', null],
     );
     expect(seen.single, {
       'lines': ['Economic outlook', 'Outlook'],
@@ -128,6 +142,6 @@ void main() {
     expect(saved.events.single.fact, 'Economic outlook');
     expect(saved.claims.single.text, 'Outlook');
     messenger.setMockMethodCallHandler(exploreChannel, null);
-    expect(await reportTranslations(saved, 'zh-CN'), isEmpty);
+    expect(await translations.lookup(saved.claims.single.text, target), isNull);
   });
 }

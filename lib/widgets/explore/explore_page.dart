@@ -14,6 +14,9 @@ import 'model_usage_panel.dart';
 import 'explore_unread_badge.dart';
 import 'report_progress.dart';
 import '../../ai/feeds/company_sources.dart';
+import '../../ai/feeds/article_reader.dart';
+import '../../ai/storage/article_cache.dart';
+import '../../ai/models/web_research.dart' show ArticleContext, ArticleKind;
 import '../../ai/feeds/feed_catalog.dart';
 import '../../ai/feeds/feed_discovery.dart';
 import '../../ai/feeds/protocols/feed_protocols.dart';
@@ -730,7 +733,7 @@ class _ExplorePageState extends State<ExplorePage>
                 ),
                 Expanded(
                   child: Text(
-                    L10n.t('autoTranslateTitles'),
+                    L10n.t('autoTranslateResearch'),
                     style: _ExploreText.title,
                   ),
                 ),

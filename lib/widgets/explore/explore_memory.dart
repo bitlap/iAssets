@@ -283,13 +283,11 @@ class _MemoryPageState extends State<_MemoryPage>
               ),
               title: Text(L10n.t('memoryLast'), style: _ExploreText.title),
               subtitle: _tileDetail(
-                Text(
-                  (last.locale == L10n.currentLocale.toLanguageTag()
-                          ? last.claims.firstOrNull?.text
-                          : null) ??
-                      _summary(last),
+                _ReadingText(
+                  desk,
+                  last.claims.first.text,
+                  style: _ExploreText.detail,
                   maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
                 ),
               ),
               trailing: _disclosure,
@@ -365,7 +363,12 @@ class _MemoryPageState extends State<_MemoryPage>
           _options([
             for (final row in v.entries)
               appOptionTile(
-                title: _Headline(desk, row.event.fact, maxLines: 3),
+                title: _ReadingText(
+                  desk,
+                  row.event.fact,
+                  publicTitle: true,
+                  maxLines: 3,
+                ),
                 subtitle: _tileDetail(
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

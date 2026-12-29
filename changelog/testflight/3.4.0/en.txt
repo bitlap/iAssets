@@ -1,5 +1,5 @@
-• On iOS 26 or later, install the offline language packs and check that headlines appear in the app’s language.
-• Tap the translation button at the top right to show originals. Compare both languages in the details. If no translation is available, the original should remain visible.
+• Open a translated news item. Check that the headline and summary show both languages. Tap the domain to open the full article.
+• On iOS 26 or later with offline language packs, switch between original and translated summaries and reports.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

@@ -67,8 +67,8 @@ class _NoteDetailsState extends State<_NoteDetails>
   ResearchDesk get desk => widget.desk;
 
   @override
-  Widget build(BuildContext context) => _frame(
-    context,
+  Widget build(BuildContext context) => _HeadlinePage(
+    desk,
     L10n.t('exploreNotes'),
     ListenableBuilder(
       listenable: desk,
@@ -119,12 +119,15 @@ class _NoteDetailsState extends State<_NoteDetails>
                     key: ValueKey(
                       'note-report-${report.time.microsecondsSinceEpoch}',
                     ),
-                    title: Text(
-                      report.claims.firstOrNull?.text ?? scopeName(report),
-                      maxLines: 3,
-                      overflow: TextOverflow.ellipsis,
-                      style: _ExploreText.title,
-                    ),
+                    title: report.claims.isEmpty
+                        ? Text(scopeName(report), style: _ExploreText.title)
+                        : _ReadingText(
+                            desk,
+                            report.claims.first.text,
+                            maxLines: 3,
+
+                            style: _ExploreText.title,
+                          ),
                     subtitle: _tileDetail(
                       Text(
                         [

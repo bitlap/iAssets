@@ -37,5 +37,6 @@
   "154": { "historical": true },
   "155": { "historical": true },
   "156": { "historical": true },
-  "157": { "includeChangelog": false }
+  "157": { "historical": true },
+  "158": { "includeChangelog": false }
 }

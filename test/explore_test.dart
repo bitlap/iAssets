@@ -986,6 +986,25 @@ void main() {
           findsNothing,
           reason: locale,
         );
+        if (key == 'exploreModel') {
+          final guide = find.text(L10n.t('modelUsageGuide'));
+          expect(find.text(L10n.t('modelUsageWhen')), findsNothing);
+          await tester.ensureVisible(guide);
+          await tester.pumpAndSettle();
+          await tester.tap(guide);
+          await tester.pumpAndSettle();
+          for (final item in [
+            'modelUsageWhen',
+            'modelUsageFree',
+            'modelUsageSave',
+            'callsInfo',
+          ]) {
+            final row = find.text(L10n.t(item));
+            await tester.ensureVisible(row);
+            await tester.pumpAndSettle();
+            expect(row, findsOneWidget, reason: locale);
+          }
+        }
         expect(tester.takeException(), isNull, reason: locale);
         await tester.tap(find.byIcon(Icons.arrow_back_ios_new));
         await tester.pumpAndSettle();

@@ -1,5 +1,5 @@
-• Pe iOS 26 sau mai nou, instalează pachetele lingvistice offline și verifică dacă titlurile sunt traduse în limba aplicației.
-• Atinge butonul de traducere pentru a vedea originalul. Compară versiunile în detalii. Dacă nu există traducere, originalul trebuie să rămână vizibil.
+• Deschide o știre tradusă și verifică dacă titlul și rezumatul apar în ambele limbi. Atinge domeniul pentru articolul complet.
+• Pe iOS 26 sau mai nou, cu pachete lingvistice offline, comută între original și traducere pentru rezumate și rapoarte.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

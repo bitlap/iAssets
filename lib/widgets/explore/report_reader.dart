@@ -111,7 +111,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
             _ => e.source.host == group?.host ? null : e.source.host,
           };
     return appOptionTile(
-      title: _Headline(desk, e.fact, number: number),
+      title: _ReadingText(desk, e.fact, publicTitle: true, number: number),
       subtitle: _tileDetail(
         Column(
           spacing: AppLayout.listItemGap,
@@ -213,11 +213,11 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
             style: _ExploreText.detail,
           ),
           const SizedBox(height: AppLayout.listItemGap),
-          Text(
+          _ReadingText(
+            desk,
             prior.claims.first.text,
             style: _ExploreText.body,
             maxLines: 4,
-            overflow: TextOverflow.ellipsis,
           ),
         ],
       ],
@@ -260,18 +260,14 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
       return;
     }
     final target = L10n.currentLocale.toLanguageTag();
-    final translations = !preview && Platform.isIOS
-        ? reportTranslations(r, target, includeTitles: false)
-        : null;
+
     final closed = Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (ctx) => _HeadlinePage(
           desk,
           L10n.t('exploreReport'),
-          FutureBuilder<Map<String, String>>(
-            future: translations,
-            builder: (_, snapshot) {
-              final translated = snapshot.data ?? const <String, String>{};
+          Builder(
+            builder: (_) {
               final insights = r.claims;
               return ListView(
                 padding: _pagePadding,
@@ -372,8 +368,9 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                       for (final (i, c) in insights.indexed) ...[
                         if (i > 0) const AppDivider(height: 1),
                         SelectionArea(
-                          child: Text(
-                            translated[c.text] ?? c.text,
+                          child: _ReadingText(
+                            desk,
+                            c.text,
                             style:
                                 (i == 0
                                         ? _ExploreText.title
@@ -442,11 +439,11 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                               spacing: AppLayout.listItemGap,
                               children: [
                                 if (input.claims.isNotEmpty)
-                                  Text(
+                                  _ReadingText(
+                                    desk,
                                     input.claims.first.text,
                                     style: _ExploreText.body,
                                     maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
                                   ),
                                 Text(
                                   AppDateTime.timestamp(input.time),

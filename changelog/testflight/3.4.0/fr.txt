@@ -1,5 +1,5 @@
-• Sous iOS 26 ou version ultérieure, installez les langues hors ligne et vérifiez que les titres sont traduits dans la langue de l’app.
-• Touchez le bouton de traduction pour afficher l’original. Comparez les deux versions dans la fiche. Sans traduction, l’original doit rester visible.
+• Ouvrez une actualité traduite et vérifiez que le titre et le résumé apparaissent dans les deux langues. Touchez le nom de domaine pour lire l’article complet.
+• Sous iOS 26 ou version ultérieure avec les langues hors ligne, basculez entre l’original et la traduction des résumés et des rapports.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

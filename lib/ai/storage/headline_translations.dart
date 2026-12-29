@@ -12,10 +12,10 @@ typedef TranslateBatch = Future<Map<String, String>> Function(
   String target,
 );
 
-/// Public headline display only. Never store report text, notes or article URLs.
+/// Only public headlines may be persisted. Other reading translations stay in memory.
 class HeadlineTranslations extends ChangeNotifier {
   HeadlineTranslations(this.db, {TranslateBatch? translate})
-    : _translate = translate ?? _native,
+    : _translate = translate ?? translateOnDevice,
       _injected = translate != null;
   final ResearchDatabase? db;
   final TranslateBatch _translate;
@@ -67,7 +67,7 @@ class HeadlineTranslations extends ChangeNotifier {
     }
   }
 
-  static Future<Map<String, String>> _native(
+  static Future<Map<String, String>> translateOnDevice(
     List<String> lines,
     String target,
   ) async =>
@@ -80,17 +80,23 @@ class HeadlineTranslations extends ChangeNotifier {
       const {};
 
   final _memory = <(String, String), String>{};
+  final _publicTitles = <(String, String)>{};
   final _pending = <(String, String), Completer<String?>>{};
   bool _working = false;
 
   String? peek(String text, String target) => _memory[(text, target)];
-  Future<String?> lookup(String text, String target) {
+  Future<String?> lookup(
+    String text,
+    String target, {
+    bool publicTitle = false,
+  }) {
     final key = (text, target);
     if (!available || text.trim().isEmpty || target.isEmpty) {
       return Future.value();
     }
     final hit = _memory[key];
     if (hit != null) return Future.value(hit);
+    if (publicTitle) _publicTitles.add(key);
     final future = _pending.putIfAbsent(key, Completer<String?>.new).future;
     if (!_working) {
       _working = true;
@@ -109,7 +115,8 @@ class HeadlineTranslations extends ChangeNotifier {
           .toList();
       final keys = {
         for (final text in lines)
-          text: researchId('headline-v1\u0000$target\u0000$text'),
+          if (_publicTitles.contains((text, target)))
+            text: researchId('headline-v1\u0000$target\u0000$text'),
       };
       final values = <String, String>{};
       try {
@@ -127,7 +134,7 @@ class HeadlineTranslations extends ChangeNotifier {
             final value = translated[original]?.trim();
             if (value == null || value.isEmpty || value == original) continue;
             values[original] = value;
-            writes[keys[original]!] = value;
+            if (keys[original] case final digest?) writes[digest] = value;
           }
           if (writes.isNotEmpty) await _write(db, writes);
         }
@@ -138,6 +145,7 @@ class HeadlineTranslations extends ChangeNotifier {
           final key = (text, target);
           final value = values[text];
           if (value != null) _memory[key] = value;
+          _publicTitles.remove(key);
           _pending.remove(key)!.complete(value);
         }
         while (_memory.length > 256) {
@@ -152,7 +160,7 @@ class HeadlineTranslations extends ChangeNotifier {
     ResearchDatabase? db,
     List<String> keys,
   ) async {
-    if (db == null) return {};
+    if (db == null || keys.isEmpty) return {};
     try {
       return await db.run((d) {
         final placeholders = List.filled(keys.length, '?').join(',');

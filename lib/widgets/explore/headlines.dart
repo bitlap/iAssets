@@ -2,7 +2,14 @@ part of 'explore_page.dart';
 
 /// A route override is intentionally independent of the saved default.
 class _HeadlinePage extends StatefulWidget {
-  const _HeadlinePage(this.desk, this.title, this.body, {this.actions});
+  const _HeadlinePage(
+    this.desk,
+    this.title,
+    this.body, {
+    this.actions,
+    this.embedded = false,
+  });
+  final bool embedded;
   final ResearchDesk desk;
   final String title;
   final Widget body;
@@ -26,32 +33,43 @@ class _HeadlinePageState extends State<_HeadlinePage> {
       listenable: Listenable.merge([service, L10n.notifier]),
       builder: (_, _) {
         final show = overrideMode ?? service.automatic;
-        return _frame(
-          context,
-          widget.title,
-          _HeadlineMode(
-            target: service.available && show
-                ? L10n.currentLocale.toLanguageTag()
-                : null,
-            child: widget.body,
-          ),
-          actions: [
-            if (service.available)
-              IconButton(
-                key: const ValueKey('toggle-headlines'),
-                tooltip: L10n.t(
-                  show ? 'showOriginalTitles' : 'translateTitles',
-                ),
-                color: show ? AppColors.accent : AppColors.textSecondary,
-                icon: Icon(
-                  show ? Icons.translate_rounded : Icons.translate_outlined,
-                  size: 21,
-                ),
-                onPressed: () => setState(() => overrideMode = !show),
-              ),
-            ...?widget.actions,
-          ],
+        final body = _HeadlineMode(
+          target: service.available && show
+              ? L10n.currentLocale.toLanguageTag()
+              : null,
+          child: widget.body,
         );
+        final actions = <Widget>[
+          if (service.available)
+            IconButton(
+              key: const ValueKey('toggle-headlines'),
+              tooltip: L10n.t(show ? 'showOriginalText' : 'showTranslatedText'),
+              color: show ? AppColors.accent : AppColors.textSecondary,
+              icon: Icon(
+                show ? Icons.translate_rounded : Icons.translate_outlined,
+                size: 21,
+              ),
+              onPressed: () => setState(() => overrideMode = !show),
+            ),
+          ...?widget.actions,
+        ];
+        if (widget.embedded) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: _searchPadding,
+                child: _sectionHeading(
+                  Icons.history,
+                  widget.title,
+                  trailing: actions.firstOrNull,
+                ),
+              ),
+              Expanded(child: body),
+            ],
+          );
+        }
+        return _frame(context, widget.title, body, actions: actions);
       },
     );
   }
@@ -65,23 +83,27 @@ class _HeadlineMode extends InheritedWidget {
       target != oldWidget.target;
 }
 
-class _Headline extends StatefulWidget {
-  const _Headline(
+class _ReadingText extends StatefulWidget {
+  const _ReadingText(
     this.desk,
     this.original, {
     this.number,
+    this.publicTitle = false,
+    this.style,
+    this.selectable = false,
     this.detail = false,
     this.maxLines,
   });
   final ResearchDesk desk;
   final String original;
   final int? number, maxLines;
-  final bool detail;
+  final bool detail, publicTitle, selectable;
+  final TextStyle? style;
   @override
-  State<_Headline> createState() => _HeadlineState();
+  State<_ReadingText> createState() => _ReadingTextState();
 }
 
-class _HeadlineState extends State<_Headline> {
+class _ReadingTextState extends State<_ReadingText> {
   String? target, translated;
   ScrollPosition? position;
   bool scheduled = false;
@@ -93,9 +115,10 @@ class _HeadlineState extends State<_Headline> {
   }
 
   @override
-  void didUpdateWidget(_Headline oldWidget) {
+  void didUpdateWidget(_ReadingText oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.original != widget.original ||
+        oldWidget.publicTitle != widget.publicTitle ||
         oldWidget.desk != widget.desk) {
       _reset();
     }
@@ -135,11 +158,13 @@ class _HeadlineState extends State<_Headline> {
       if (!y.isFinite || y + box.size.height < -100 || y > height + 100) return;
       _stop();
       final ticket = generation;
-      widget.desk.headlines.lookup(widget.original, target!).then((value) {
-        if (mounted && generation == ticket && value != null) {
-          setState(() => translated = value);
-        }
-      });
+      widget.desk.headlines
+          .lookup(widget.original, target!, publicTitle: widget.publicTitle)
+          .then((value) {
+            if (mounted && generation == ticket && value != null) {
+              setState(() => translated = value);
+            }
+          });
     });
   }
 
@@ -152,12 +177,15 @@ class _HeadlineState extends State<_Headline> {
   @override
   Widget build(BuildContext context) {
     final text = translated ?? widget.original;
-    if (widget.detail) {
+    if (widget.detail || widget.selectable) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: AppLayout.listItemGap,
         children: [
-          _sectionHeading(Icons.article_outlined, text),
+          if (widget.detail)
+            _sectionHeading(Icons.article_outlined, text)
+          else
+            SelectableText(text, style: widget.style),
           if (translated != null)
             SelectableText(widget.original, style: _ExploreText.detail),
         ],
@@ -165,7 +193,7 @@ class _HeadlineState extends State<_Headline> {
     }
     return Text(
       '${widget.number == null ? '' : '[${widget.number}] '}$text',
-      style: _ExploreText.title,
+      style: widget.style ?? _ExploreText.title,
       maxLines: widget.maxLines,
       overflow: widget.maxLines == null ? null : TextOverflow.ellipsis,
     );

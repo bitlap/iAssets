@@ -26,9 +26,10 @@ void main() {
     await first.initialize();
     expect(first.automatic, isTrue);
     final results = await Future.wait([
-      for (var i = 0; i < 25; i++) first.lookup('news $i', 'zh-CN'),
-      first.lookup('news 0', 'zh-CN'),
-      first.lookup('news 0', 'zh-Hant-TW'),
+      for (var i = 0; i < 25; i++)
+        first.lookup('news $i', 'zh-CN', publicTitle: true),
+      first.lookup('news 0', 'zh-CN', publicTitle: true),
+      first.lookup('news 0', 'zh-Hant-TW', publicTitle: true),
     ]);
     expect(batches.map((b) => b.$2.length), [12, 12, 1, 1]);
     expect(results.last, 'zh-Hant-TW news 0');
@@ -38,9 +39,15 @@ void main() {
     final next = HeadlineTranslations(db, translate: translate);
     await next.initialize();
     expect(next.automatic, isFalse);
-    expect(await next.lookup('news 0', 'zh-CN'), 'zh-CN news 0');
+    expect(
+      await next.lookup('news 0', 'zh-CN', publicTitle: true),
+      'zh-CN news 0',
+    );
     expect(batches.length, 4);
-    expect(await next.lookup('updated', 'zh-CN'), 'zh-CN updated');
+    expect(
+      await next.lookup('updated', 'zh-CN', publicTitle: true),
+      'zh-CN updated',
+    );
     expect(batches.length, 5);
     await next.setAutomatic(true);
     final fresh = HeadlineTranslations(db, translate: translate);
@@ -65,10 +72,42 @@ void main() {
       },
     );
     await service.initialize();
-    expect(await service.lookup('story', 'zh'), isNull);
-    expect(await service.lookup('story', 'zh'), isNull);
-    expect(await service.lookup('story', 'zh'), '新闻');
-    expect(await service.lookup('story', 'zh'), '新闻');
+    expect(await service.lookup('story', 'zh', publicTitle: true), isNull);
+    expect(await service.lookup('story', 'zh', publicTitle: true), isNull);
+    expect(await service.lookup('story', 'zh', publicTitle: true), '新闻');
+    expect(await service.lookup('story', 'zh', publicTitle: true), '新闻');
     expect(attempts, 3);
   });
+
+  test(
+    'summaries and claims stay in memory, only public titles reach SQLite',
+    () async {
+      final service = HeadlineTranslations(db, translate: translate);
+      await service.initialize();
+      await Future.wait([
+        service.lookup('title', 'zh', publicTitle: true),
+        service.lookup('summary', 'zh'),
+        service.lookup('claim', 'zh'),
+      ]);
+      expect(batches.length, 1);
+      expect(await service.lookup('claim', 'zh'), 'zh claim');
+      expect(batches.length, 1);
+      expect(
+        await db.run(
+          (d) => d
+              .select('SELECT title FROM headline_translations')
+              .map((r) => r['title'])
+              .toList(),
+        ),
+        ['zh title'],
+      );
+      final next = HeadlineTranslations(db, translate: translate);
+      await next.initialize();
+      await Future.wait([
+        next.lookup('title', 'zh', publicTitle: true),
+        next.lookup('claim', 'zh'),
+      ]);
+      expect(batches.last.$2, ['claim']);
+    },
+  );
 }

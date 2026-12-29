@@ -1,5 +1,5 @@
-• No iOS 26 ou posterior, instale os pacotes de idiomas offline e confira se as manchetes são traduzidas para o idioma do app.
-• Toque no botão de tradução para ver o original. Compare as versões nos detalhes. Sem tradução, o original deve continuar visível.
+• Abra uma notícia traduzida e confira se o título e o resumo aparecem nos dois idiomas. Toque no domínio para ler a matéria completa.
+• No iOS 26 ou posterior com idiomas offline, alterne entre o original e a tradução de resumos e relatórios.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

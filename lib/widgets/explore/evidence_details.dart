@@ -77,9 +77,15 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
             ].join(' · '),
             style: _ExploreText.detail,
           ),
-          _Headline(desk, row.event.fact, detail: true),
-          if (row.body.isNotEmpty)
-            SelectableText(row.body, style: _ExploreText.body),
+          _ReadingText(desk, row.event.fact, publicTitle: true, detail: true),
+          if (row == versions.first || row.body.trim().isNotEmpty)
+            _ArticleSummary(
+              key: ValueKey((agent.id, row.event.id, row.sequence)),
+              desk: desk,
+              agent: agent.id,
+              row: row,
+              canUseCache: !preview && !desk.transient && row == versions.first,
+            ),
           if (publisher != null)
             Text(
               publisher == FeedRights.ogl
@@ -161,10 +167,11 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
                     child: _options([
                       appOptionTile(
                         key: ValueKey('evidence-report-${report.key}'),
-                        title: Text(
+                        title: _ReadingText(
+                          desk,
                           link.finding,
                           maxLines: 3,
-                          overflow: TextOverflow.ellipsis,
+
                           style: _ExploreText.title,
                         ),
                         subtitle: _tileDetail(
@@ -199,6 +206,92 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
             ],
           ),
         ),
+      ],
+    );
+  }
+}
+
+class _ArticleSummary extends StatefulWidget {
+  const _ArticleSummary({
+    super.key,
+    required this.desk,
+    required this.agent,
+    required this.row,
+    required this.canUseCache,
+  });
+  final ResearchDesk desk;
+  final String agent;
+  final MemoryEntry row;
+  final bool canUseCache;
+  @override
+  State<_ArticleSummary> createState() => _ArticleSummaryState();
+}
+
+class _ArticleSummaryState extends State<_ArticleSummary> {
+  ArticleContext? material;
+  bool checking = false;
+  @override
+  void initState() {
+    super.initState();
+    final body = widget.row.body.trim();
+    if (body.isNotEmpty && body != widget.row.event.fact.trim()) {
+      material = (kind: ArticleKind.summary, text: body);
+    } else if (widget.canUseCache &&
+        widget.row.sequence > 0 &&
+        ArticleReader.eligible(widget.row.event)) {
+      checking = true;
+      unawaited(_loadCached());
+    }
+  }
+
+  Future<void> _loadCached() async {
+    ArticleContext? result;
+    try {
+      final archive = widget.desk.archive;
+      final metadata = await archive.articleIndex(widget.agent, [
+        widget.row.event,
+      ]);
+      if (!mounted) return;
+      result = await ArticleCache(archive.db)
+          .cachedPreview(metadata, widget.row.event, widget.row.sequence);
+    } catch (_) {
+      // A missing or unreadable cache must not hide the publisher link.
+    }
+    if (!mounted) return;
+    setState(() {
+      checking = false;
+      material = result?.text.trim() == widget.row.event.fact.trim()
+          ? null
+          : result;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final value = material;
+    final label = switch (value?.kind) {
+      ArticleKind.excerpt => 'articleExcerpt',
+      ArticleKind.page => 'articleToolSummary',
+      _ => 'inputSummary',
+    };
+    final text = value?.text;
+    final display = text != null && text.runes.length > 600
+        ? '${String.fromCharCodes(text.runes.take(600)).trimRight()}…'
+        : text;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: AppLayout.listItemGap,
+      children: [
+        if (display != null) Text(L10n.t(label), style: _ExploreText.title),
+        if (display != null)
+          _ReadingText(
+            widget.desk,
+            display,
+            selectable: true,
+            style: _ExploreText.body,
+          )
+        else if (!checking)
+          _explanation('articleNoSummary'),
       ],
     );
   }

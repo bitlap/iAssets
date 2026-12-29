@@ -1,5 +1,5 @@
-• Installera språkpaket för offlinebruk i iOS 26 eller senare och kontrollera att rubrikerna översätts till appens språk.
-• Tryck på översättningsknappen för att visa originalet. Jämför versionerna i detaljvyn. Om översättning saknas ska originalet visas.
+• Öppna en översatt nyhet och kontrollera att rubriken och sammanfattningen visas på båda språken. Tryck på domänen för att läsa hela artikeln.
+• Växla mellan original och översättning av sammanfattningar och rapporter med språkpaket för offlinebruk i iOS 26 eller senare.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

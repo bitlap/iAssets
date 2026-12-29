@@ -1,5 +1,5 @@
-• W iOS 26 lub nowszym zainstaluj pakiety językowe offline i sprawdź, czy nagłówki są tłumaczone na język aplikacji.
-• Stuknij przycisk tłumaczenia, aby zobaczyć oryginał. Porównaj obie wersje w szczegółach. Gdy brak tłumaczenia, powinien być widoczny oryginał.
+• Otwórz przetłumaczoną wiadomość i sprawdź, czy nagłówek i podsumowanie widać w obu językach. Stuknij domenę, aby otworzyć cały artykuł.
+• W iOS 26 lub nowszym z pakietami językowymi offline przełączaj się między oryginałem a tłumaczeniem podsumowań i raportów.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

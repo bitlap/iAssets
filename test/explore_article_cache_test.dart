@@ -109,6 +109,22 @@ void main() {
     );
   }
 
+  test('details reuse only matching cached revisions and never claim a missing article', () async {
+    final e = items.last;
+    final meta = await cache.index('a', [e]);
+    final seq = meta[e.id]!.seq;
+    expect(await cache.cachedPreview(meta, e, seq), isNull);
+    expect(
+      await cache.db.run((d) => d.select('SELECT * FROM article_cache').length),
+      0,
+    );
+    const excerpt = (text: 'Published text', kind: ArticleKind.excerpt);
+    await read('a', (batch) async => {3: excerpt});
+    expect(await cache.cachedPreview(meta, e, seq), excerpt);
+    expect(await cache.cachedPreview(meta, e, seq + 1), isNull);
+    final other = await cache.index('b', [e]);
+    expect(await cache.cachedPreview(other, e, other[e.id]!.seq), excerpt);
+  });
   test(
     'read newest eligible articles first without renumbering citations',
     () async {

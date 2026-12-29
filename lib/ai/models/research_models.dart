@@ -20,7 +20,6 @@ import 'web_research.dart';
 
 part 'model_response.dart';
 part 'report_synthesis.dart';
-part 'report_translation.dart';
 
 /// The adapter is created for one request. Authentication never
 /// flows through agent persistence, analytics, or source requests.

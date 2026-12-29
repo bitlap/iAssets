@@ -1,5 +1,5 @@
-• Su iOS 26 o versioni successive, installa i pacchetti di lingue offline e verifica che i titoli siano tradotti nella lingua dell’app.
-• Tocca il pulsante di traduzione per vedere il testo originale. Confronta le due versioni nei dettagli. Se manca la traduzione, deve restare visibile l’originale.
+• Apri una notizia tradotta e verifica che titolo e sintesi appaiano in entrambe le lingue. Tocca il dominio per leggere l’articolo completo.
+• Su iOS 26 o versioni successive con lingue offline, passa dall’originale alla traduzione di sintesi e rapporti e viceversa.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

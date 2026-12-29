@@ -1,5 +1,5 @@
-• En iOS 26 o posterior, instala los paquetes de idiomas sin conexión y comprueba si los titulares se traducen al idioma de la app.
-• Toca el botón de traducción para ver el original. Compara las dos versiones en los detalles. Si no hay traducción, debe aparecer el original.
+• Abre una noticia traducida y comprueba que el titular y el resumen aparezcan en ambos idiomas. Toca el dominio para abrir el artículo completo.
+• En iOS 26 o posterior con idiomas sin conexión, alterna entre el original y la traducción de resúmenes e informes.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no pueden importar copias con datos de cuentas en formato 4. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

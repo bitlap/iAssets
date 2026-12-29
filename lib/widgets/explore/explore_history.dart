@@ -145,11 +145,10 @@ class _HistoryState extends State<_History> {
                         final count = r.linkedNotes(current).length;
                         return _options([
                           appOptionTile(
-                            title: Text(
+                            title: _ReadingText(
+                              widget.desk,
                               r.claims.first.text,
                               maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: _ExploreText.title,
                             ),
                             subtitle: _tileDetail(
                               Column(
@@ -210,17 +209,7 @@ class _HistoryState extends State<_History> {
         );
       },
     );
-    if (!widget.embedded) return _frame(context, title, body);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: _searchPadding,
-          child: _sectionHeading(Icons.history, title),
-        ),
-        Expanded(child: body),
-      ],
-    );
+    return _HeadlinePage(widget.desk, title, body, embedded: widget.embedded);
   }
 }
 

@@ -1157,6 +1157,8 @@ void main() {
       );
       expect(find.textContaining(L10n.t('relatedReports')), findsOneWidget);
       expect(find.text('example.org'), findsWidgets);
+      expect(find.text(L10n.t('articleNoSummary')), findsOneWidget);
+      expect(find.byIcon(Icons.open_in_new), findsWidgets);
       final reportTab = tabSize('report-type-all');
       expect(reportTab.height, statusSize.height);
       for (final type in ['combined', 'news', 'trend']) {
