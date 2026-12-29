@@ -903,7 +903,8 @@ class _ExplorePageState extends State<ExplorePage>
         _gap,
       ],
       _News(
-        key: ValueKey(agent.id),
+        // 仅重置当前智能体的资讯状态，保留选择栏和页面滚动位置。
+        key: ValueKey('researcher-${agent.id}'),
         showHistory: !split,
         openList: _openNews,
         agent: agent,
@@ -924,7 +925,6 @@ class _ExplorePageState extends State<ExplorePage>
           flex: 6,
           child: ListView(
             primary: !split,
-            key: ValueKey('researcher-${agent.id}'),
             padding: _pagePadding,
             children: [
               if (widget.preview && !split) ...[

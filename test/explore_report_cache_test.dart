@@ -63,6 +63,7 @@ void main() {
         isA<ResearchFailure>().having((e) => e.key, 'reason', 'modelSharing'),
       );
       expect((await calls.usage()).total, 0);
+      expect(desk.manualReport(a.id), same(denied));
       final prompts = a.prompts.resolved();
       final language = L10n.currentLocale.toLanguageTag();
       Future<bool> allow() async => true;
@@ -90,6 +91,7 @@ void main() {
       final first = await desk.requestReport(a, packet, sourceId: origin);
       expect(first!.failure, isNull);
       final source = first.result!;
+      expect(desk.manualReport(a.id), isNull);
       final syn = ReportSynthesis([source]);
       await seed(
         ModelRequest(
@@ -103,6 +105,7 @@ void main() {
       );
       final combined = await desk.requestReport(a, packet);
       expect(combined!.failure, isNull);
+      expect(desk.manualReport(a.id), isNull);
       final view = await desk.archive.review(a, days: 30, now: now);
       await seed(
         ModelRequest(
@@ -123,6 +126,7 @@ void main() {
         topic: '',
       );
       expect(trend!.failure, isNull);
+      expect(desk.manualReport(a.id), isNull);
 
       final before = (await calls.usage()).total;
       expect(

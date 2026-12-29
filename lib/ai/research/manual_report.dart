@@ -133,7 +133,13 @@ extension ManualReports on ResearchDesk {
           : ResearchFailure.from(error);
     } finally {
       task._clock.stop();
-      if (!active() && identical(_manual[id], task)) _manual.remove(id);
+      // A successful result lives in history. Only the initiating page needs
+      // the returned task to open it, even when the report came from cache.
+      final current = active();
+      if (!current) task.result = null;
+      if (identical(_manual[id], task) && (!current || task.result != null)) {
+        _manual.remove(id);
+      }
       _reportStateChanged();
     }
     return task;

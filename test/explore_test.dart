@@ -1432,7 +1432,17 @@ void main() {
     expect(count('alpha', '2'), findsOneWidget);
     expect(count('beta', '1'), findsOneWidget);
     expect(desk.unreadSourceCount, 2);
+    Finder choice(String id) => find.byKey(ValueKey('agent-choice-$id'));
+    final alphaRect = tester.getRect(choice('alpha'));
+    final betaRect = tester.getRect(choice('beta'));
+    void expectStableButtons() {
+      expect(tester.getRect(choice('alpha')), alphaRect);
+      expect(tester.getRect(choice('beta')), betaRect);
+    }
+
     await tester.tap(badge('beta'), warnIfMissed: false);
+    await tester.pump();
+    expectStableButtons();
     await tester.pumpAndSettle();
     expect(badge('beta'), findsNothing);
     expect(count('alpha', '2'), findsOneWidget);
@@ -1442,6 +1452,7 @@ void main() {
     await desk.markSourceRead('alpha', 'alias', 2);
     await tester.pumpAndSettle();
     expect(count('beta', '99+'), findsOneWidget);
+    expectStableButtons();
     await tester.tap(find.byKey(const ValueKey('agent-choice-beta')));
     await tester.pumpAndSettle();
     expect(badge('beta'), findsNothing);
@@ -1450,6 +1461,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(badge('alpha'), findsNothing);
     expect(desk.unreadSourceCount, 0);
+    expectStableButtons();
   });
 
   testWidgets(
@@ -1511,8 +1523,18 @@ void main() {
       await tester.pumpAndSettle();
       expect(last.hitTestable(), findsOneWidget);
       expect(find.byKey(const ValueKey('researcher-a0')), findsOneWidget);
+      final visible = find.byKey(const ValueKey('agent-choice-a5'));
+      final original = tester.getRect(visible);
+      final element = tester.element(visible);
+      await tester.tap(visible);
+      await tester.pump();
+      expect(tester.getRect(visible), original);
+      await tester.pumpAndSettle();
+      expect(tester.element(visible), same(element));
+      expect(tester.getRect(visible), original);
       await tester.tap(find.text(source.name));
       await tester.pumpAndSettle();
+      expect(tester.getRect(visible), original);
       await swipe(-120);
       expect(find.byKey(const ValueKey('researcher-custom')), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('new-researcher')));

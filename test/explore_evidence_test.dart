@@ -865,9 +865,11 @@ void main() {
     },
   );
 
+  final leavePage = ValueVariant<bool>({false, true});
   testWidgets(
-    'a trend report finishing off screen stays available without navigation',
+    'trend completion clears status and opens only on the initiating page',
     (t) async {
+      final leave = leavePage.currentValue!;
       L10n.applyLanguage('en');
       addTearDown(() => L10n.applyLanguage('zh'));
       final desk = _Desk();
@@ -922,13 +924,25 @@ void main() {
       await t.tap(button);
       await t.pump();
       expect(desk.generatingReport(a.id), isTrue);
-      await t.pumpWidget(
-        const MaterialApp(key: ValueKey('other'), home: Text('Other page')),
-      );
+      if (leave) {
+        await t.pumpWidget(
+          const MaterialApp(key: ValueKey('other'), home: Text('Other page')),
+        );
+      }
       pending.complete(true);
       await t.pumpAndSettle();
+      if (!leave) {
+        expect(desk.manualReport(a.id), isNull);
+        expect(find.textContaining('Cached trend'), findsWidgets);
+        await t.pageBack();
+        await t.pumpAndSettle();
+        expect(button, findsOneWidget);
+        expect(find.byKey(const ValueKey('completed-report')), findsNothing);
+        return;
+      }
       expect(find.text('Other page'), findsOneWidget);
-      expect(desk.manualReport(a.id)?.result, same(cached));
+      expect(desk.manualReport(a.id), isNull);
+      expect(desk.journal(a.id).reports.single, same(cached));
       expect(desk.generatingReport(a.id), isFalse);
       await t.pumpWidget(
         MaterialApp(
@@ -936,13 +950,20 @@ void main() {
         ),
       );
       await t.pumpAndSettle();
-      final open = find.byKey(const ValueKey('completed-report'));
-      await t.ensureVisible(open);
-      await t.tap(open);
+      expect(find.byKey(const ValueKey('completed-report')), findsNothing);
+      final history = find.byKey(const ValueKey('report-history'));
+      await t.scrollUntilVisible(
+        history,
+        160,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await t.pumpAndSettle();
+      await t.tap(history);
       await t.pumpAndSettle();
       expect(find.textContaining('Cached trend'), findsWidgets);
       expect(desk.manualReport(a.id), isNull);
     },
+    variant: leavePage,
   );
 
   for (final entry in ['home', 'open-news', 'research-memory']) {

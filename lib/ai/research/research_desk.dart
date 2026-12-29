@@ -357,7 +357,6 @@ class ResearchDesk extends ChangeNotifier {
     if (remove) {
       _memoryChanged(id);
       journal(id).removeReport(report);
-      if (_manual[id]?.result == report) _manual.remove(id);
     } else {
       history.insert(0, report);
     }

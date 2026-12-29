@@ -1,5 +1,6 @@
 import 'package:assets/widgets/common/app_choice_chip.dart';
 import 'package:assets/widgets/common/app_colors.dart';
+import 'package:assets/widgets/common/app_filter_tabs.dart';
 import 'package:assets/widgets/common/app_glass.dart';
 import 'package:assets/widgets/common/app_option_tile.dart';
 import 'package:assets/widgets/common/app_theme.dart';
@@ -8,6 +9,49 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  for (final direction in TextDirection.values) {
+    testWidgets('筛选按钮在 $direction 切换可见选项时不移动，跳转时露出末项', (tester) async {
+      var value = 0;
+      late StateSetter update;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Directionality(
+              textDirection: direction,
+              child: SizedBox(
+                width: 220,
+                child: StatefulBuilder(
+                  builder: (_, setState) {
+                    update = setState;
+                    return AppFilterTabs<int>(
+                      prefix: 'selection',
+                      options: List.generate(12, (i) => i),
+                      value: value,
+                      label: (i) => 'A$i',
+                      onChanged: (i) => update(() => value = i),
+                    );
+                  },
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      final second = find.byKey(const ValueKey('selection-2'));
+      final before = tester.getRect(second);
+      await tester.tap(second);
+      await tester.pumpAndSettle();
+      expect(value, 2);
+      expect(tester.getRect(second), before);
+      update(() => value = 11);
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('selection-11')).hitTestable(),
+        findsOneWidget,
+      );
+    });
+  }
+
   testWidgets('选项按钮切换时不增加勾号、不挤动相邻文字', (tester) async {
     for (final embedded in [false, true]) {
       var selected = false;
@@ -45,6 +89,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(tester.widget<ChoiceChip>(chip).selected, active);
         expect(tester.widget<ChoiceChip>(chip).showCheckmark, isFalse);
+        expect(tester.widget<ChoiceChip>(chip).pressElevation, 0);
         expect([
           tester.getRect(chip),
           tester.getRect(title),
