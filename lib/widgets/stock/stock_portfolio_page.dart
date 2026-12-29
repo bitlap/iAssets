@@ -1,6 +1,5 @@
 import '../../ai/research/research_desk.dart';
 import '../../services/closed_profit.dart';
-import '../common/data_load_status.dart';
 import '../asset/institution_picker.dart';
 import 'trading_account.dart';
 import '../../utils/date_time_util.dart';
@@ -242,7 +241,10 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     setState(() => _dividendEvents[key] = result.announcements);
   }
 
-  void _queryCompanyActions({bool force = false}) {
+  void _queryCompanyActions({
+    bool force = false,
+    bool includeDividends = true,
+  }) {
     final securities = StockModel.actionGroups(stocks).map((g) => g.first);
     final queue = securities.toList();
     final previous = _corporateLoad;
@@ -253,10 +255,13 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       } catch (_) {
         // 上轮异常不阻止本轮重新查询。
       }
-      if (mounted) await _loadCorporateActions(queue, force: force);
+      // A forced price refresh does not invalidate verified split history.
+      if (mounted) await _loadCorporateActions(queue);
     }();
     unawaited(_corporateLoad);
-    unawaited(_loadDividendActions(securities.toList(), force: force));
+    if (includeDividends) {
+      unawaited(_loadDividendActions(securities.toList(), force: force));
+    }
   }
 
   Future<void> _loadDividendActions(
@@ -331,24 +336,32 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   bool _loadingCorporate = false;
   Future<void>? _corporateLoad;
   final _corporateConflicts = <String, Set<String>>{};
-  final _verifiedCorporate = <String>{};
-  Future<void> _loadCorporateActions(
-    List<StockModel> queue, {
-    required bool force,
-  }) async {
+  final _verifiedCorporate = <String, DateTime>{};
+  bool _verified(StockModel stock) {
+    final at = _verifiedCorporate[_security(stock)];
+    return at != null &&
+        CorporateActionService.verificationCurrent(stock, at, DateTime.now());
+  }
+
+  Future<void> _loadCorporateActions(List<StockModel> queue) async {
     if (_loadingCorporate || !mounted) return;
     _loadingCorporate = true;
     try {
       Future<void> worker() async {
         while (queue.isNotEmpty && mounted) {
           final stock = queue.removeLast();
-          final result = await _corporateService.fetch(stock, force: force);
+          CorporateActionResult result;
+          try {
+            result = await _corporateService.fetch(stock);
+          } catch (_) {
+            result = const CorporateActionResult([], unavailable: true);
+          }
           if (!mounted) return;
           final key = _security(stock);
           if (!result.canVerifyHistory) {
             _verifiedCorporate.remove(key);
           } else {
-            _verifiedCorporate.add(key);
+            _verifiedCorporate[key] = result.requestedAt ?? DateTime.now();
           }
           if (!result.unavailable) {
             setState(() {
@@ -562,7 +575,6 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   /// 当前进行中的保存任务（供并发调用等待）
   Future<void> _saveInFlight = Future.value();
 
-  final ScrollController _scrollController = ScrollController();
   // 汇总采用现有行情中最早的请求时间，避免部分刷新掩盖旧行情。
   DateTime? get _lastRefreshTime {
     if (_demo != null) return _demo.now;
@@ -915,10 +927,33 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     );
   }
 
+  // A concurrent overview must not enqueue another forced quote batch or
+  // cause a second stock sample. A cached batch alone cannot satisfy a pull.
+  Future<bool> refreshForOverview({
+    required bool force,
+    required bool reuseFresh,
+  }) async {
+    if (_demo != null) return refreshQuotes(publishOverview: false);
+    final active = _refreshInFlight;
+    if (active != null) {
+      final ready = await active;
+      if (ready || !force || !_lastBatchCached) return ready;
+      if (!mounted) return false;
+      if (_refreshInFlight case final next?) return next;
+    }
+    if (reuseFresh && lastFreshValuationStartedAt != null) return true;
+    return refreshQuotes(publishOverview: false, forceQuotes: force);
+  }
+
+  bool _lastBatchCached = false;
+  bool _overviewRequestedQuotes = false;
+  VoidCallback? _joinedPull;
+
   /// Returns whether the requested quotes are fresh for this refresh.
   Future<bool> refreshQuotes({
     bool publishOverview = true,
     bool forceQuotes = true,
+    VoidCallback? onQuotesReady,
   }) async {
     if (_demo != null) {
       await _syncStockData();
@@ -927,35 +962,88 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     return _refreshAll(
       forceQuotes: forceQuotes,
       publishOverview: publishOverview,
+      onQuotesReady: onQuotesReady,
     );
   }
 
+  bool _pullPending = false;
   Future<void> _pullToRefresh() {
-    final quotes = _manualRefresh();
+    if (_pullPending) {
+      if (_pricesUpdated && _loadingCorporate && widget.active) {
+        CenterToast.info(context, L10n.t('profitVerifying'));
+      }
+      return Future.value();
+    }
+    _pullPending = true;
+    final visible = Completer<void>();
+    void finish() {
+      if (!visible.isCompleted) visible.complete();
+    }
+
+    unawaited(
+      _manualRefresh(onQuotesReady: finish).whenComplete(() {
+        _pullPending = false;
+        finish();
+      }),
+    );
     if (_demo == null && StockExploreAction.supported) {
       unawaited((widget.researchDesk ?? ResearchDesk.shared).checkStockNews());
     }
-    return quotes;
+    return visible.future;
   }
 
-  Future<void> _manualRefresh() async {
+  Future<void> _manualRefresh({VoidCallback? onQuotesReady}) async {
     setState(() => _manualRefreshes++);
-    try {
-      final complete = await refreshQuotes();
-      if (!mounted) return;
-      if (_demo != null ||
-          (complete &&
-              (_lastProfitWrite.accepted ||
-                  !stocks.any((stock) => stock.shares > 0)))) {
-        CenterToast.success(context, L10n.t('operationCompleted'));
-      } else {
-        CenterToast.warning(context, _refreshProblem());
-      }
-    } catch (error) {
-      if (mounted) CenterToast.failure(context, error);
-    } finally {
+    Timer? verification;
+    var showing = true;
+    void stop() {
+      if (!showing) return;
+      showing = false;
       if (mounted) setState(() => _manualRefreshes--);
     }
+
+    try {
+      final complete = await refreshQuotes(
+        onQuotesReady: onQuotesReady == null
+            ? null
+            : () {
+                stop();
+                onQuotesReady();
+                verification = Timer(const Duration(milliseconds: 900), () {
+                  if (mounted && widget.active && _loadingCorporate) {
+                    CenterToast.info(context, L10n.t('profitVerifying'));
+                  }
+                });
+              },
+      );
+      if (!mounted || !widget.active) return;
+      final held = stocks.any((stock) => stock.shares > 0);
+      if (_demo != null || (complete && !held)) {
+        CenterToast.success(context, L10n.t('operationCompleted'));
+      } else if (complete && _lastProfitWrite.accepted) {
+        final note = _todayNote;
+        if (note != null) {
+          CenterToast.info(context, note);
+        } else {
+          CenterToast.success(context, L10n.t('operationCompleted'));
+        }
+      } else {
+        CenterToast.warning(context, _sampleProblem);
+      }
+    } catch (error) {
+      if (mounted && widget.active) CenterToast.failure(context, error);
+    } finally {
+      verification?.cancel();
+      stop();
+    }
+  }
+
+  bool _pricesUpdated = false;
+  String get _sampleProblem {
+    final reason = !_quoteTimedOut && _missingQuotes.isNotEmpty
+        ? _quoteNote('quoteUnavailable', _missingQuotes)
+        : _refreshProblem();
+    return _pricesUpdated ? '${L10n.t("profitNotUpdated")}\n$reason' : reason;
   }
 
   Set<String> _missingQuotes = {}, _missingPrevious = {}, _reusedQuotes = {};
@@ -971,17 +1059,23 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       return _quoteNote('quoteUnavailable', _missingQuotes);
     }
     if (_quoteRefreshFailed || !_canRecordCorporatePerformance) {
-      return _refreshProblem();
+      return _sampleProblem;
     }
     return null;
   }
 
   String? get _todayNote {
-    if (_demo != null || _refreshInFlight != null) return null;
+    if (_demo != null) return null;
+    if (_refreshInFlight != null) {
+      return _pricesUpdated && _loadingCorporate
+          ? L10n.t('profitVerifying')
+          : null;
+    }
     if (valuationIssue case final problem?) return problem;
     if (_missingPrevious.isNotEmpty && !_usesLocalBaseline) {
       return _quoteNote('previousCloseMissing', _missingPrevious);
     }
+    if (_pricesUpdated && !_lastProfitWrite.accepted) return _sampleProblem;
     if (_currentSeries?.baseline == null || _currentSeries?.latest == null) {
       if (_lastProfitWrite == SampleWriteResult.failed) {
         return L10n.t('operationStorageError');
@@ -1028,10 +1122,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     }
     if (!_canRecordCorporatePerformance) {
       final missing = stocks.where(
-        (s) =>
-            !s.isCustom &&
-            s.shares > 0 &&
-            !_verifiedCorporate.contains(_security(s)),
+        (s) => !s.isCustom && s.shares > 0 && !_verified(s),
       );
       if (missing.any(
         (s) => _corporateConflicts[_security(s)]?.isNotEmpty == true,
@@ -1051,12 +1142,13 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     if (_lastProfitWrite == SampleWriteResult.failed) {
       return L10n.t('operationStorageError');
     }
-    return [L10n.t('assetTodayProfit'), L10n.t('aiRefreshFailed')].join(' · ');
+    return L10n.t('analysisCached');
   }
 
   Future<bool> _refreshAll({
     bool forceQuotes = false,
     bool publishOverview = true,
+    VoidCallback? onQuotesReady,
   }) {
     if (_demo != null ||
         !_isForeground ||
@@ -1066,12 +1158,28 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       return Future.value(false);
     }
     if (_refreshInFlight != null) {
+      if (_overviewRequestedQuotes && onQuotesReady != null) {
+        if (_pricesUpdated && _loadingCorporate) {
+          onQuotesReady();
+        } else {
+          _joinedPull = onQuotesReady;
+        }
+        return _refreshInFlight!;
+      }
       if (!forceQuotes) return _refreshInFlight!;
       return _refreshInFlight!.then(
-        (_) => _refreshAll(forceQuotes: true, publishOverview: publishOverview),
+        (_) => _refreshAll(
+          forceQuotes: true,
+          publishOverview: publishOverview,
+          onQuotesReady: onQuotesReady,
+        ),
       );
     }
+    _pricesUpdated = false;
+    _lastBatchCached = false;
+    _overviewRequestedQuotes = !publishOverview && forceQuotes;
     final future = _performRefresh(
+      onQuotesReady: onQuotesReady,
       forceQuotes: forceQuotes,
       publishOverview: publishOverview,
     );
@@ -1080,6 +1188,8 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     });
     widget.onRefreshingChanged?.call(true);
     return future.whenComplete(() {
+      _overviewRequestedQuotes = false;
+      _joinedPull = null;
       if (!mounted) {
         _refreshInFlight = null;
         return;
@@ -1089,16 +1199,25 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     });
   }
 
+  Future<void> _refreshRates() async {
+    try {
+      await StockDataManager.fetchExchangeRates(_exchangeRateService);
+    } catch (error) {
+      // Only conversions that need a missing rate block a sample.
+      debugPrint('[Rates] ${error.runtimeType}');
+    }
+  }
+
   Future<bool> _performRefresh({
     required bool forceQuotes,
     required bool publishOverview,
+    VoidCallback? onQuotesReady,
   }) async {
     collapseExpandedStock();
 
     await StockDataManager.loadSettings();
     if (_dataDirty) await _saveAll();
-    await StockDataManager.fetchExchangeRates(_exchangeRateService);
-
+    final rates = _refreshRates();
     final generation = _loadGeneration;
     final data = await StockDataManager.loadStocks();
     if (!mounted || generation != _loadGeneration) return false;
@@ -1118,27 +1237,20 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     _queryCompanyActions(force: forceQuotes);
     final ready = await _refreshQuotesAndRecord(
       generation,
+      rates: rates,
+      onQuotesReady: onQuotesReady,
       forceQuotes: forceQuotes,
     );
     if (!mounted || generation != _loadGeneration) return false;
     widget.onHeaderChanged?.call();
     if (ready && publishOverview) widget.onFreshValuation?.call();
-    if (_scrollController.hasClients) {
-      if (MediaQuery.disableAnimationsOf(context)) {
-        _scrollController.jumpTo(0);
-      } else {
-        _scrollController.animateTo(
-          0,
-          duration: const Duration(milliseconds: 200),
-          curve: Curves.easeOut,
-        );
-      }
-    }
     return ready;
   }
 
   Future<bool> _refreshQuotesAndRecord(
     int generation, {
+    Future<void>? rates,
+    VoidCallback? onQuotesReady,
     bool forceQuotes = false,
   }) async {
     final startedAt = DateTime.now();
@@ -1153,17 +1265,15 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     final lastFullRequest = _lastFullQuoteRequest;
     final hasListedHoldings = original.any((s) => s.shares > 0 && !s.isCustom);
     // A pre-open cache cannot supply the new session's previous close.
-    bool marketOpened(DateTime last) => original
-        .where((s) => s.shares > 0)
-        .map(ExchangeSession.exchangeZone)
-        .whereType<String>()
-        .toSet()
-        .any((zone) => StockSession.at(zone, startedAt).open.isAfter(last));
     final fetchFullBatch =
         forceQuotes ||
         (hasListedHoldings &&
             (lastFullRequest == null ||
-                marketOpened(lastFullRequest) ||
+                StockDataManager.marketOpenedSince(
+                  original,
+                  lastFullRequest,
+                  startedAt,
+                ) ||
                 localPortfolioDay(lastFullRequest) !=
                     localPortfolioDay(startedAt) ||
                 startedAt.difference(lastFullRequest) >=
@@ -1179,6 +1289,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       _operationRecords,
       _dividendRecords,
       forceQuotes: fetchFullBatch,
+      rates: rates,
       onTimeout: (secid) {
         if (original.any(
           (s) => s.shares > 0 && !s.isCustom && s.secid == secid,
@@ -1199,16 +1310,41 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     _missingQuotes = missing;
     _missingPrevious = previous;
     _reusedQuotes = reused;
+    _lastBatchCached = batch == QuoteBatch.cached;
     var ready = batch == QuoteBatch.fresh;
     _quoteRefreshFailed = batch == QuoteBatch.incomplete;
     _quoteTimedOut = _quoteRefreshFailed && timedOut;
     // A recovered price keeps its original expiry. Retry on the next pass.
     if (_quoteRefreshFailed || reused.isNotEmpty) _lastFullQuoteRequest = null;
     setState(() => stocks = updated);
-    // 公司行动查询与行情并行；查询完成后再采样，避免一直错过今日基线。
-    await _corporateLoad;
+    _pricesUpdated = ready && hasListedHoldings;
+    // The list can show prices immediately. The sample transaction still
+    // waits for verified share units, even after pull-to-refresh finishes.
+    if (_pricesUpdated && _loadingCorporate) {
+      onQuotesReady?.call();
+      _joinedPull?.call();
+    }
+    // Missing or cached quotes cannot produce a sample, even with verified actions.
+    if (ready) await _corporateLoad;
     if (!isCurrent() || !identical(stocks, updated)) return false;
-    ready = ready && _canRecordCorporatePerformance;
+    bool sampleCurrent() {
+      final now = DateTime.now();
+      return isCurrent() &&
+          identical(stocks, updated) &&
+          _canRecordCorporatePerformance &&
+          now.difference(startedAt) <
+              const Duration(minutes: AppConfig.quoteCacheTTLMin) &&
+          !now.isBefore(startedAt) &&
+          !StockDataManager.marketOpenedSince(original, startedAt, now) &&
+          StockDataManager.canSample(
+            original,
+            quotes,
+            allowEmpty: true,
+            now: now,
+          );
+    }
+
+    ready = ready && sampleCurrent();
     final hasHoldings = updated.any((stock) => stock.shares > 0);
     final source = ready ? await IcloudStorage.loadStockSnapshot() : null;
     if (!isCurrent() || !identical(stocks, updated)) return false;
@@ -1242,7 +1378,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         valuationStocks: updated,
         startedAt: startedAt,
         localDay: true,
-        isCurrent: () => isCurrent() && identical(stocks, updated),
+        isCurrent: sampleCurrent,
       );
       if (!_lastProfitWrite.accepted) {
         _lastFullQuoteRequest = null;
@@ -1253,6 +1389,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     }
     if (!isCurrent()) return false;
     if (!identical(stocks, updated)) return false;
+    ready = ready && sampleCurrent();
     if (ready) {
       _lastFreshValuationStartedAt = startedAt;
       lastFreshStockSource = source;
@@ -1280,6 +1417,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     final now = DateTime.now();
     if (started == null ||
         _quoteRefreshFailed ||
+        StockDataManager.marketOpenedSince(stocks, started, now) ||
         !_canRecordCorporatePerformance ||
         lastFreshStockSource?.valuationKey != _valuationIdentity ||
         !DateUtils.isSameDay(started, now) ||
@@ -1314,7 +1452,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       stocks.every((stock) {
         if (stock.isCustom || stock.shares <= 0) return true;
         final key = _security(stock);
-        return _verifiedCorporate.contains(key) &&
+        return _verified(stock) &&
             !CorporateActionPolicy.pending(
               stock,
               _operationRecords[stock.positionKey] ?? [],
@@ -1332,13 +1470,11 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       return;
     }
     final generation = _loadGeneration;
-    final future = StockDataManager.fetchExchangeRates(_exchangeRateService)
-        .then((_) async {
-          if (mounted && generation == _loadGeneration) {
-            return _refreshQuotesAndRecord(generation);
-          }
-          return false;
-        });
+    if (!_loadingCorporate &&
+        stocks.any((s) => s.shares > 0 && !s.isCustom && !_verified(s))) {
+      _queryCompanyActions(includeDividends: false);
+    }
+    final future = _refreshQuotesAndRecord(generation, rates: _refreshRates());
     _refreshInFlight = future;
     try {
       await future;
@@ -2306,6 +2442,8 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       return PortfolioPanes(
         history: split ? const SizedBox.shrink() : null,
         onRefresh: _pullToRefresh,
+        reading: !_initialLoadFailed,
+        showRefreshStatus: _manualRefreshing,
         slivers: [
           SliverEmptyState(
             bottomInset: FloatingBottomBar.contentInset(context),
@@ -2315,11 +2453,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                       onPressed: _reloadAfterRecovery,
                       child: Text(L10n.t('activityRetry')),
                     )
-                  : DataLoadStatus(
-                      phase: _manualRefreshing
-                          ? DataLoadPhase.refreshing
-                          : DataLoadPhase.reading,
-                    ),
+                  : const SizedBox.shrink(),
             ),
           ),
         ],
@@ -2334,7 +2468,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       onTap: collapseExpandedStock,
       child: PortfolioPanes(
         onRefresh: _pullToRefresh,
-        controller: _scrollController,
+        showRefreshStatus: _manualRefreshing,
         history: wide
             ? Offstage(offstage: split, child: _historyPage(embedded: true))
             : split
@@ -2354,9 +2488,6 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                         )
                       : null,
                   wide: wide || split,
-                  dataPhase: _manualRefreshing
-                      ? DataLoadPhase.refreshing
-                      : null,
                   usesExchangeRates: usesExchangeRates,
                   selectedCurrency: selectedCurrency,
                   totalAssets: summary.totalAssets,

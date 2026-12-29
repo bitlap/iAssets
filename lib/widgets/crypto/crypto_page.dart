@@ -1,6 +1,5 @@
 import '../common/app_option_tile.dart';
 import '../common/app_menu_selection.dart';
-import '../common/data_load_status.dart';
 import '../common/app_popup_menu.dart';
 import '../common/demo_scope.dart';
 import '../common/portfolio_panes.dart';
@@ -174,16 +173,9 @@ class CryptoPageState extends State<CryptoPage>
             (!needsPro && !store.initialized && store.storageError == null)) {
           return PortfolioPanes(
             onRefresh: _manualRefresh,
-            slivers: [
-              SliverEmptyState(
-                bottomInset: FloatingBottomBar.contentInset(context),
-                child: DataLoadStatus(
-                  phase: _manualRefreshing
-                      ? DataLoadPhase.refreshing
-                      : DataLoadPhase.reading,
-                ),
-              ),
-            ],
+            reading: true,
+            showRefreshStatus: _manualRefreshing,
+            slivers: const [],
           );
         }
         if (needsPro) return const ProGate.crypto();
@@ -242,13 +234,6 @@ class CryptoPageState extends State<CryptoPage>
                         borderColor: CryptoStyle.border(CryptoStyle.lead),
                         child: PortfolioSummaryContent(
                           titleLabel: PortfolioSummaryContent.allAccountsTitle,
-                          dataPhase:
-                              _manualRefreshing ||
-                                  (store.syncing && snapshots.isNotEmpty)
-                              ? DataLoadPhase.refreshing
-                              : awaitingSnapshots
-                              ? DataLoadPhase.reading
-                              : null,
                           usesExchangeRates:
                               widget.currency != 'USD' &&
                               snapshots.any(
@@ -483,6 +468,8 @@ class CryptoPageState extends State<CryptoPage>
             ];
             return PortfolioPanes(
               onRefresh: _manualRefresh,
+              showRefreshStatus: _manualRefreshing,
+              reading: awaitingSnapshots && snapshots.isEmpty,
               slivers: wide ? overview : [...overview, ...details],
               details: wide ? details : null,
               detailKey: ValueKey(active),
@@ -542,16 +529,7 @@ class CryptoPageState extends State<CryptoPage>
     if (store.syncing &&
         store.snapshot(connection.id) == null &&
         !store.errors.containsKey(connection.id)) {
-      return [
-        Padding(
-          padding: const EdgeInsets.all(AppLayout.sectionGap),
-          child: DataLoadStatus(
-            phase: _manualRefreshing
-                ? DataLoadPhase.refreshing
-                : DataLoadPhase.reading,
-          ),
-        ),
-      ];
+      return const [];
     }
     final details = switch (_tab) {
       1 => _balances(connection),

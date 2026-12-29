@@ -1,7 +1,6 @@
 import '../common/stock_trading_hours.dart';
 import '../../services/closed_profit.dart';
 import '../../services/serde/stock_snapshot.dart';
-import '../common/data_load_status.dart';
 import '../../models/stock_model.dart';
 import '../../models/calculator_models.dart';
 import '../../services/serde/reliable_profit_store.dart';
@@ -30,7 +29,6 @@ class StockHeaderCard extends StatefulWidget {
   final bool wide;
   final StockSnapshot? ledger;
   final VoidCallback? onClosedHistory;
-  final DataLoadPhase? dataPhase;
   final String selectedCurrency;
   final double totalAssets;
   final bool usesExchangeRates;
@@ -57,7 +55,6 @@ class StockHeaderCard extends StatefulWidget {
     this.wide = false,
     this.ledger,
     this.onClosedHistory,
-    this.dataPhase,
     required this.selectedCurrency,
     required this.totalAssets,
     this.usesExchangeRates = false,
@@ -101,7 +98,6 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
       child: PortfolioSummaryContent(
         trailing: widget.trailing,
         titleLabel: PortfolioSummaryContent.allStockAccountsTitle,
-        dataPhase: widget.dataPhase,
         usesExchangeRates:
             widget.usesExchangeRates ||
             widget.holdingDividends.usesExchangeRates,

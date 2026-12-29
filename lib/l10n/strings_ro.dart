@@ -1237,6 +1237,10 @@ const Map<String, String> stringsRo = {
   "todayProfitRateHelp": "Variația profitului sau a pierderii se calculează în USD, apoi se convertește în moneda de afișare la ultimul curs disponibil.",
   "valuationMissing": "Lipsește evaluarea completă",
   "quoteUnavailable": "Lipsește o cotație validă",
+  "profitNotUpdated":
+      "Prețuri actualizate. Rezultatul de azi nu a fost actualizat",
+  "profitVerifying":
+      "Prețuri actualizate. Se verifică evenimentele corporative",
   "previousCloseMissing": "Lipsește închiderea anterioară",
   "recentQuoteUsed": "Se folosesc cotații recente",
   "stockSessionHelp": "Ziua se schimbă la deschiderea fiecărei piețe. Rezultatul față de închiderea anterioară se păstrează după miezul nopții până la următoarea deschidere.",
@@ -1258,8 +1262,10 @@ const Map<String, String> stringsRo = {
   "marketHoursInvalid": "Închiderea trebuie să fie după deschidere.",
   "marketCalendarHint": "Ora de vară se ajustează automat. Zilele nelucrătoare și programul special din calendarul aplicației au prioritate.",
   "marketHoursHint": "Folosește ora locală a bursei. Rezultatul zilnic trece la o nouă sesiune la deschidere și păstrează ultima valoare validă după închidere. Prețul de închidere anterior provine de la furnizorul de cotații.",
-  "dailyComparisonTimeHelp": "Se folosește data locală a dispozitivului, care se schimbă la miezul nopții. Ultima valoare completă de ieri este referința. Variația apare când este disponibilă o măsurătoare completă de ieri.",
-  "dashboardDailyHelp": "Graficul păstrează ultima evaluare completă a activelor din fiecare zi.\n\nVariația de azi include intrările și ieșirile de bani și diferența de curs. Aceasta rezultă din compararea soldurilor de ieri convertite la cursurile de azi și de ieri.",
+  "valuationEstimate": "estimare",
+  "comparisonDate": "față de {date}",
+  "dailyComparisonTimeHelp": "Comparație cu ziua de ieri în ora locală. ≈ indică o estimare pe baza deținerilor și a prețurilor de închidere. Altfel se folosește data afișată.",
+  "dashboardDailyHelp": "Variația include fluxurile de numerar și fluctuațiile valutare. Impactul valutar folosește soldurile de la data comparației.",
   "dashboardDaily": "Variație zilnică",
   "dashboardDailyPercent": "Variație %",
   "dashboardDailyFx": "Efectul cursului valutar",

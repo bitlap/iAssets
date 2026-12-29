@@ -479,7 +479,7 @@ void main() {
       await t.pump();
       expect(requests, 2);
       expect(status(), contains('1/2'));
-      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
       gate.complete([desk.archive.row.event]);
       await t.pumpAndSettle();
       expect(status(), contains('2/2'));

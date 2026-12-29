@@ -76,7 +76,7 @@ extension ManualReports on ResearchDesk {
       var events = visible;
       final combined = kind == ReportKind.combined;
       if (combined && events.isEmpty && !agent.plan.paused && !transient) {
-        task._update('dataRefreshing', '');
+        task._update('exploreNews', '');
         await refresh(agent, onOpen: true);
         if (!active()) return task;
         events = j.visible(agent, bySource: true);

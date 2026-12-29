@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:assets/widgets/common/data_load_status.dart';
+
 import 'package:flutter/rendering.dart' show RenderSliver;
 import 'package:assets/widgets/common/sliver_empty_state.dart';
 
@@ -116,12 +118,14 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(button);
         await tester.pump();
+        expect(icon, findsOneWidget);
+        final spinner = find.byType(CircularProgressIndicator);
+        expect(spinner, findsOneWidget);
         expect(
-          find.descendant(
-            of: button,
-            matching: find.byType(CircularProgressIndicator),
+          tester.getCenter(spinner),
+          tester.getCenter(
+            find.ancestor(of: button, matching: find.byType(PageLoadOverlay)),
           ),
-          findsOneWidget,
         );
         await tester.tap(button);
         expect(refreshes, 1);

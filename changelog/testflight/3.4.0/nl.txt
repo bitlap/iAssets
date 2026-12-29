@@ -1,5 +1,5 @@
-• Werk bij vanaf build 153 zonder de app te verwijderen en controleer het model van elke agent. Onderzoek uit build 133 of ouder wordt niet overgenomen.
-• Controleer na sluiting van de Amerikaanse beurs het dagresultaat en de dagwijziging in het overzicht. Tik op een streepje om te zien welke gegevens ontbreken.
+• Werk bij vanaf build 154 zonder de app te verwijderen en controleer het model van elke agent. Onderzoek uit build 133 of ouder wordt niet overgenomen.
+• Vernieuw het overzicht en ga terug naar aandelen. Controleer of het dagresultaat en de grafiek worden bijgewerkt als crypto traag laadt.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

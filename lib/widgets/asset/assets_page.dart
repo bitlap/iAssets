@@ -1,4 +1,3 @@
-import '../common/data_load_status.dart';
 import '../common/app_popup_menu.dart';
 import '../../config/institution.dart';
 import 'reminder_page.dart';
@@ -1075,6 +1074,8 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
     if (!_hasLoaded) {
       return PortfolioPanes(
         onRefresh: _refreshAssets,
+        reading: _lastLoadError == null || _loadInFlight != null,
+        showRefreshStatus: _refreshInFlight != null,
         slivers: [
           SliverEmptyState(
             bottomInset: FloatingBottomBar.contentInset(context),
@@ -1083,11 +1084,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                     onPressed: _load,
                     child: Text(L10n.t('activityRetry')),
                   )
-                : DataLoadStatus(
-                    phase: _refreshInFlight == null
-                        ? DataLoadPhase.reading
-                        : DataLoadPhase.refreshing,
-                  ),
+                : const SizedBox.shrink(),
           ),
         ],
       );
@@ -1101,17 +1098,13 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
             if (!wide && detailPane != null) return detailPane;
             return PortfolioPanes(
               onRefresh: _refreshAssets,
+              showRefreshStatus: _refreshInFlight != null,
               history: wide
                   ? detailPane ?? AssetActivityPage(inlineAssets: _assets)
                   : null,
               slivers: [
                 SliverToBoxAdapter(
                   child: AssetHeader(
-                    dataPhase: _refreshInFlight != null
-                        ? DataLoadPhase.refreshing
-                        : _loadInFlight != null
-                        ? DataLoadPhase.reading
-                        : null,
                     usesExchangeRates: _usesExchangeRates,
                     assets: _assets,
                     stocks: widget.stocks,

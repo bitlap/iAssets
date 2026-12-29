@@ -1,5 +1,5 @@
-• Actualiza desde la compilación 153 sin borrar la app y comprueba el modelo de cada agente. Los análisis de la 133 o anteriores no se importan.
-• Comprueba las ganancias y pérdidas del día tras el cierre de EE. UU. y la variación diaria en el resumen. Toca el guion para ver qué datos faltan.
+• Actualiza desde la compilación 154 sin borrar la app y comprueba el modelo de cada agente. Los análisis de la 133 o anteriores no se importan.
+• Actualiza el resumen y vuelve a las acciones. Comprueba que el resultado de hoy y el gráfico se actualicen aunque las criptomonedas tarden en cargar.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no pueden importar copias con datos de cuentas en formato 4. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

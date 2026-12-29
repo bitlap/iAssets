@@ -692,15 +692,21 @@ class _ForecastState extends State<_ForecastPage> {
     final read = current;
     final data = read?.data;
     final failed = widget.failed || readFailed;
+    Widget refreshable(Widget child) => PageLoadOverlay(
+      phase: owner._dashboardRefreshing ? DataLoadPhase.refreshing : null,
+      child: child,
+    );
     if (data == null && failed) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: columnCompact(t('analysisUnavailable')),
+      return refreshable(
+        Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: columnCompact(t('analysisUnavailable')),
+          ),
         ),
       );
     }
-    if (read == null) return owner._loadingContent();
+    if (read == null) return const Center(child: DataLoadStatus());
     if (read.count == 0 && read.skipped == 0) {
       return _emptyAnalysis(
         context,
@@ -710,18 +716,20 @@ class _ForecastState extends State<_ForecastPage> {
       );
     }
     if (data == null) {
-      return SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 20, 16, 110),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 550),
-            child: column([
-              columnCompact(t('forecastUnavailable')),
-              requirements(read, const []),
-            ]),
+      return refreshable(
+        SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(16, 20, 16, 110),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 550),
+              child: column([
+                columnCompact(t('forecastUnavailable')),
+                requirements(read, const []),
+              ]),
+            ),
           ),
-        ),
-      ).withScrollEdges();
+        ).withScrollEdges(),
+      );
     }
     final end = forecastDate(data.dates.first);
     final lastDay = DateTime.utc(end.year, end.month - back + 1, 0);
@@ -827,6 +835,7 @@ class _ForecastState extends State<_ForecastPage> {
         ]);
         return PortfolioPanes(
           onRefresh: owner._refreshDashboard,
+          showRefreshStatus: owner._dashboardRefreshing,
           slivers: pane([
             controls(),
             if (!wide) summary,
@@ -848,14 +857,7 @@ class _ForecastState extends State<_ForecastPage> {
       IconButton(
         key: const ValueKey('forecastRefresh'),
         onPressed: widget.waiting || computing ? null : owner._refreshDashboard,
-        // Local recalculations can follow several independent data updates.
-        // Only show progress for the user-initiated dashboard refresh.
-        icon: owner._dashboardRefreshing
-            ? const SizedBox.square(
-                dimension: 20,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              )
-            : Icon(Icons.refresh, color: AppColors.accent),
+        icon: Icon(Icons.refresh, color: AppColors.accent),
       ),
     ],
   );

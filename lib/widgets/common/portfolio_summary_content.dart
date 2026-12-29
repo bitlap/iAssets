@@ -1,5 +1,3 @@
-import 'data_load_status.dart';
-
 import 'package:material_ui/material_ui.dart';
 
 import '../../config/stock_config.dart';
@@ -29,7 +27,6 @@ class PortfolioSummaryContent extends StatelessWidget {
   final VoidCallback? onHelp;
   final bool incomplete;
   final bool usesExchangeRates;
-  final DataLoadPhase? dataPhase;
 
   const PortfolioSummaryContent({
     super.key,
@@ -44,16 +41,12 @@ class PortfolioSummaryContent extends StatelessWidget {
     this.onHelp,
     this.incomplete = false,
     required this.usesExchangeRates,
-    this.dataPhase,
   });
 
   @override
   Widget build(BuildContext context) {
     final label = titleLabel ?? StockConfig.assetTotalAssets;
     final heading = Text(label, style: TextStyles.body13.copyWith(height: 1.1));
-    final status = dataPhase == null
-        ? null
-        : DataLoadStatus(phase: dataPhase!, inline: true);
     // 为问号预留位置，长标题可换行，图标不单独占一行。
     final title = onHelp != null && actionLabel == null
         ? Row(
@@ -61,30 +54,7 @@ class PortfolioSummaryContent extends StatelessWidget {
             children: [
               Flexible(child: heading),
               const SizedBox(width: 6),
-              // Keep the title and amount stationary while refreshing stocks.
-              if (trailing != null && status != null)
-                Semantics(
-                  liveRegion: true,
-                  label: L10n.t(
-                    dataPhase == DataLoadPhase.refreshing
-                        ? 'dataRefreshing'
-                        : 'dataReading',
-                  ),
-                  child: SizedBox.square(
-                    key: const ValueKey('summary-refresh-indicator'),
-                    dimension: 14,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 1.5,
-                      color: AppColors.accent,
-                    ),
-                  ),
-                )
-              else
-                Icon(Icons.help_outline, size: 14, color: AppColors.warning),
-              if (trailing == null && status != null) ...[
-                const SizedBox(width: 6),
-                Flexible(child: status),
-              ],
+              Icon(Icons.help_outline, size: 14, color: AppColors.warning),
             ],
           )
         : Wrap(
@@ -93,7 +63,6 @@ class PortfolioSummaryContent extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               heading,
-              ?status,
               if (onHelp != null && actionLabel != null)
                 Row(
                   mainAxisSize: MainAxisSize.min,

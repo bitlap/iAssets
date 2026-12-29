@@ -381,9 +381,7 @@ class _SourceRetry extends StatelessWidget {
               )
             : Icon(waiting ? Icons.schedule : Icons.refresh, size: 18),
         label: Text(
-          running
-              ? L10n.t('dataRefreshing')
-              : waiting
+          waiting
               ? _retryLabel(deadline, persistent: false)
               : L10n.t('analysisRetry'),
         ),
@@ -707,7 +705,9 @@ class _NewsState extends State<_News>
         : '${_count(progress.completed)}/${_count(progress.total)}';
     final label = [
       if (busy)
-        '${L10n.t("dataRefreshing")} $fraction'.trimRight()
+        fraction.isEmpty
+            ? _countLabel('exploreFeed', agent.plan.sources.length)
+            : fraction
       else if (error)
         _failures()
       else if (progress != null) ...[
@@ -867,19 +867,7 @@ class _NewsState extends State<_News>
             ),
             subtitle: _tileDetail(_refreshStatus(busy)),
             onTap: _list,
-            trailing: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (busy) ...[
-                  const SizedBox.square(
-                    dimension: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  ),
-                  const SizedBox(width: AppLayout.sectionGap),
-                ],
-                _disclosure,
-              ],
-            ),
+            trailing: _disclosure,
           ),
           if (!desk.transient)
             appOptionTile(
@@ -1173,15 +1161,10 @@ class _NewsState extends State<_News>
             _countLabel('exploreFeed', shown.length),
             trailing: preview
                 ? null
-                : busy
-                ? const SizedBox.square(
-                    dimension: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
                 : _sectionAction(
                     Icons.refresh,
                     L10n.t('cryptoRefresh'),
-                    desk.transient || generating || feeds.isEmpty
+                    busy || desk.transient || generating || feeds.isEmpty
                         ? null
                         : () => _refresh(),
                   ),
@@ -1234,43 +1217,48 @@ class _NewsState extends State<_News>
             ),
         ],
       );
-      return RefreshIndicator.adaptive(
-        onRefresh: () async {
-          if (!desk.busy(agent.id) &&
-              !generating &&
-              !desk.transient &&
-              feeds.isNotEmpty) {
-            await _refresh();
-          }
-        },
-        child: shown.isEmpty
-            ? _emptyResults(
-                icon: Icons.article_outlined,
-                title: L10n.t('exploreEmptyFeed'),
-                header: [header],
-                physics: const AlwaysScrollableScrollPhysics(),
-              )
-            : ListView.builder(
-                physics: const AlwaysScrollableScrollPhysics(),
-                padding: _pagePadding,
-                itemCount: shown.length + 1,
-                itemBuilder: (_, index) {
-                  if (index == 0) return header;
-                  final (id, feed) = shown[index - 1];
-                  return Padding(
-                    padding: const EdgeInsets.only(top: AppLayout.sectionGap),
-                    key: ValueKey(id),
-                    child: _sourceGroup(
-                      id,
-                      feed,
-                      grouped[id] ?? const [],
-                      counts,
-                      busy,
-                      issues[id],
-                    ),
-                  );
-                },
-              ),
+      return PageLoadOverlay(
+        phase: busy && !feeds.any((feed) => desk.retrying(agent.id, feed.$1))
+            ? DataLoadPhase.refreshing
+            : null,
+        child: RefreshIndicator.noSpinner(
+          onRefresh: () async {
+            if (!desk.busy(agent.id) &&
+                !generating &&
+                !desk.transient &&
+                feeds.isNotEmpty) {
+              await _refresh();
+            }
+          },
+          child: shown.isEmpty
+              ? _emptyResults(
+                  icon: Icons.article_outlined,
+                  title: L10n.t('exploreEmptyFeed'),
+                  header: [header],
+                  physics: const AlwaysScrollableScrollPhysics(),
+                )
+              : ListView.builder(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  padding: _pagePadding,
+                  itemCount: shown.length + 1,
+                  itemBuilder: (_, index) {
+                    if (index == 0) return header;
+                    final (id, feed) = shown[index - 1];
+                    return Padding(
+                      padding: const EdgeInsets.only(top: AppLayout.sectionGap),
+                      key: ValueKey(id),
+                      child: _sourceGroup(
+                        id,
+                        feed,
+                        grouped[id] ?? const [],
+                        counts,
+                        busy,
+                        issues[id],
+                      ),
+                    );
+                  },
+                ),
+        ),
       );
     },
   );

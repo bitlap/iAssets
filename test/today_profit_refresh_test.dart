@@ -1,3 +1,4 @@
+import 'package:assets/widgets/common/data_load_status.dart';
 import 'package:assets/ai/research/research_desk.dart';
 import 'package:assets/widgets/common/portfolio_panes.dart';
 import 'package:assets/l10n/l10n.dart';
@@ -11,6 +12,7 @@ import 'package:assets/models/stock_model.dart';
 import 'package:assets/models/stock_search_models.dart';
 import 'package:assets/services/corporate_action_service.dart';
 import 'package:assets/services/icloud_storage.dart';
+import 'package:assets/services/overview_refresh.dart';
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/services/stock_quote_service.dart';
 import 'package:assets/widgets/stock/stock_portfolio_page.dart';
@@ -156,6 +158,162 @@ void main() {
     }),
   );
 
+  testWidgets('行情超时立即结束刷新，不等公司行动，不采样', (tester) async {
+    final actions = _Actions();
+    final quotes = _Quotes()..fails = true;
+    final key = GlobalKey<StockPortfolioPageState>();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: StockPortfolioPage(
+            key: key,
+            quoteService: quotes,
+            researchDesk: _PendingNews()..pending.complete(),
+            corporateActionService: actions,
+          ),
+        ),
+      ),
+    );
+    await _wait(tester, () => key.currentState?.isLoaded == true);
+
+    final pull = tester
+        .widget<PortfolioPanes>(find.byType(PortfolioPanes).first)
+        .onRefresh;
+    var done = false;
+    await tester.runAsync(() async {
+      unawaited(pull().whenComplete(() => done = true));
+    });
+    await _wait(tester, () => done);
+    expect(find.byType(DataLoadStatus), findsNothing);
+    expect(actions.pending.isCompleted, isFalse);
+    await tester.runAsync(() async {
+      expect((await IcloudStorage.loadLocalTodayProfit()).points, isEmpty);
+    });
+    actions.pending.complete(CorporateActionResult([]));
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 5));
+  });
+
+  testWidgets('权益未返回时股票独立采样，切回股票复用总览请求，加密货币失败不回滚', (tester) async {
+    final actions = _Actions();
+    final quotes = _Quotes()..previousClose = 12;
+    final key = GlobalKey<StockPortfolioPageState>();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: StockPortfolioPage(
+            key: key,
+            quoteService: quotes,
+            researchDesk: _PendingNews()..pending.complete(),
+            corporateActionService: actions,
+          ),
+        ),
+      ),
+    );
+    await _wait(tester, () => key.currentState?.isLoaded == true);
+
+    final pull = tester
+        .widget<PortfolioPanes>(find.byType(PortfolioPanes).first)
+        .onRefresh;
+
+    final access = Completer<bool>();
+    final crypto = Completer<bool>();
+    var requestedCrypto = false;
+    var pulled = false;
+    late Future<OverviewInputFailure?> overview;
+    await tester.runAsync(() async {
+      overview = refreshOverviewInputs(
+        refreshStocks: () => key.currentState!.refreshForOverview(
+          force: true,
+          reuseFresh: false,
+        ),
+        resolveAccess: () => access.future,
+        includeCrypto: () => true,
+        refreshCrypto: () {
+          requestedCrypto = true;
+          return crypto.future;
+        },
+      );
+      unawaited(pull().whenComplete(() => pulled = true));
+    });
+    await _wait(
+      tester,
+      () => pulled && key.currentState!.stocks.single.currentPrice == 13,
+    );
+    expect(quotes.forced, hasLength(1));
+    actions.pending.complete(CorporateActionResult([]));
+    await _wait(tester, () => key.currentState!.todayProfit == 10);
+    expect(requestedCrypto, isFalse);
+    await tester.runAsync(() async {
+      expect((await IcloudStorage.loadLocalTodayProfit()).points.length, 1);
+    });
+    access.complete(true);
+    await _wait(tester, () => requestedCrypto);
+    crypto.complete(false);
+    await tester.runAsync(() async {
+      expect(await overview, OverviewInputFailure.cryptoUnavailable);
+      expect((await IcloudStorage.loadLocalTodayProfit()).points.length, 1);
+    });
+    expect(key.currentState!.todayProfit, 10);
+    expect(quotes.forced, hasLength(1));
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 5));
+  });
+
+  testWidgets('下拉刷新先显示行情，通过公司行动核验后只采样一次', (tester) async {
+    final actions = _Actions();
+    final quotes = _Quotes()..previousClose = 12;
+    final key = GlobalKey<StockPortfolioPageState>();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: StockPortfolioPage(
+            key: key,
+            quoteService: quotes,
+            researchDesk: _PendingNews()..pending.complete(),
+            corporateActionService: actions,
+          ),
+        ),
+      ),
+    );
+    await _wait(tester, () => key.currentState?.isLoaded == true);
+
+    final pull = tester
+        .widget<PortfolioPanes>(find.byType(PortfolioPanes).first)
+        .onRefresh;
+    var done = false;
+    await tester.runAsync(() async {
+      unawaited(pull().whenComplete(() => done = true));
+    });
+    await _wait(
+      tester,
+      () => done && key.currentState!.stocks.single.currentPrice == 13,
+    );
+    await tester.pump();
+    expect(find.byType(DataLoadStatus), findsNothing);
+    await tester.runAsync(() async {
+      expect((await IcloudStorage.loadLocalTodayProfit()).points, isEmpty);
+    });
+    late Future<bool> overview;
+    await tester.runAsync(() async {
+      overview = key.currentState!.refreshForOverview(
+        force: true,
+        reuseFresh: false,
+      );
+    });
+    await pull();
+    expect(quotes.forced, hasLength(1));
+    actions.pending.complete(CorporateActionResult([]));
+    await _wait(tester, () => key.currentState!.todayProfit == 10);
+    await tester.runAsync(() async {
+      expect(await overview, isTrue);
+      expect(quotes.forced, hasLength(1));
+      expect((await IcloudStorage.loadLocalTodayProfit()).points.length, 1);
+    });
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 5));
+  });
+
   testWidgets('缓存和失败刷新都不会推进今日盈亏或曲线', (tester) async {
     final actions = _Actions()..pending.complete(CorporateActionResult([]));
     final quotes = _Quotes()..previousClose = 12;
@@ -266,10 +424,7 @@ void main() {
             key.currentState!.stocks.single.currentPrice == 13,
       );
       expect(done, isFalse);
-      expect(
-        find.byKey(const ValueKey('summary-refresh-indicator')),
-        findsOneWidget,
-      );
+      expect(find.byType(DataLoadStatus), findsOneWidget);
       await tester.runAsync(() async {
         expect((await IcloudStorage.loadLocalTodayProfit()).baseline, isNull);
       });
@@ -306,10 +461,7 @@ void main() {
       await _wait(tester, () => done && (blocksSample || queuedDone));
       await tester.runAsync(() => refresh);
       await tester.pump();
-      expect(
-        find.byKey(const ValueKey('summary-refresh-indicator')),
-        findsNothing,
-      );
+      expect(find.byType(DataLoadStatus), findsNothing);
       expect(quotes.forced, everyElement(isTrue));
       if (blocksSample) {
         await tester.runAsync(() async {

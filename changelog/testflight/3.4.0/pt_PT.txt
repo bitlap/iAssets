@@ -1,5 +1,5 @@
-• Atualize a partir da compilação 153 sem apagar a aplicação e verifique o modelo de cada agente. As pesquisas da 133 ou anteriores não serão importadas.
-• Verifique os ganhos e perdas do dia após o fecho do mercado dos EUA e a variação diária na vista geral. Toque no traço para ver os dados em falta.
+• Atualize a partir da compilação 154 sem apagar a aplicação e verifique o modelo de cada agente. As pesquisas da 133 ou anteriores não serão importadas.
+• Atualize a visão geral e volte às ações. Verifique se o resultado de hoje e o gráfico são atualizados mesmo quando as criptomoedas demoram a carregar.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

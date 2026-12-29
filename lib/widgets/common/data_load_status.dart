@@ -1,32 +1,58 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/l10n.dart';
-import 'app_ui.dart';
+import 'app_colors.dart';
 
 enum DataLoadPhase { reading, refreshing }
 
-/// Shared data status for page placeholders and inline summary labels.
+/// A single visual indicator. Keep the operation name for screen readers.
 class DataLoadStatus extends StatelessWidget {
-  const DataLoadStatus({
-    super.key,
-    this.phase = DataLoadPhase.reading,
-    this.inline = false,
-  });
+  const DataLoadStatus({super.key, this.phase = DataLoadPhase.reading});
 
   final DataLoadPhase phase;
-  final bool inline;
 
   @override
   Widget build(BuildContext context) => Semantics(
     liveRegion: true,
-    child: Text(
-      L10n.t(
-        phase == DataLoadPhase.refreshing ? 'dataRefreshing' : 'dataReading',
-      ),
-      style: TextStyles.caption,
-      textAlign: inline ? TextAlign.start : TextAlign.center,
-      maxLines: inline ? 1 : null,
-      overflow: inline ? TextOverflow.ellipsis : null,
+    label: L10n.t(
+      phase == DataLoadPhase.refreshing ? 'dataRefreshing' : 'dataReading',
     ),
+    child: ExcludeSemantics(
+      child: CircularProgressIndicator(
+        color: AppColors.accent,
+        backgroundColor: AppColors.accent.withValues(alpha: .18),
+        strokeCap: StrokeCap.round,
+      ),
+    ),
+  );
+}
+
+/// Keep the scroll view mounted and interactive while refreshing either pane.
+class PageLoadOverlay extends StatelessWidget {
+  const PageLoadOverlay({super.key, required this.child, this.phase});
+  final Widget child;
+  final DataLoadPhase? phase;
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    fit: StackFit.expand,
+    children: [
+      child,
+      if (phase case final value?)
+        IgnorePointer(
+          child: Center(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: AppColors.surface.withValues(alpha: .94),
+                shape: BoxShape.circle,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: DataLoadStatus(phase: value),
+              ),
+            ),
+          ),
+        ),
+    ],
   );
 }

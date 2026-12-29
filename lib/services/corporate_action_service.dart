@@ -67,6 +67,19 @@ class CorporateActionService {
     return (jsonDecode(response.body) as Map).cast<String, dynamic>();
   }
 
+  /// Never let a pre-open response authorize a sample in a new session.
+  static bool verificationCurrent(
+    StockModel stock,
+    DateTime checked,
+    DateTime now,
+  ) {
+    final age = now.difference(checked);
+    if (age.isNegative || age >= const Duration(hours: 6)) return false;
+    final zone = ExchangeSession.exchangeZone(stock);
+    if (zone == null) return checked.toUtc().day == now.toUtc().day;
+    return !checked.isBefore(StockSession.at(zone, now, official: true).open);
+  }
+
   Future<CorporateActionResult> fetch(
     StockModel stock, {
     bool force = false,
@@ -77,8 +90,8 @@ class CorporateActionService {
     if (!force &&
         previous?.partial == false &&
         previous?.requestedAt != null &&
-        _clock().difference(previous!.requestedAt!) <
-            const Duration(hours: 6)) {
+        previous!.canVerifyHistory &&
+        verificationCurrent(stock, previous.requestedAt!, _clock())) {
       return previous;
     }
     final future = _fetch(stock).then((result) {
@@ -154,7 +167,14 @@ class CorporateActionService {
       while (queue.isNotEmpty && !needsReview && !unavailable) {
         final positions = queue.removeLast();
         final result = await fetch(positions.first);
-        unavailable |= !result.canVerifyHistory;
+        unavailable |=
+            !result.canVerifyHistory ||
+            (result.requestedAt != null &&
+                !verificationCurrent(
+                  positions.first,
+                  result.requestedAt!,
+                  _clock(),
+                ));
         needsReview |=
             result.conflictingIds.isNotEmpty ||
             positions.any(

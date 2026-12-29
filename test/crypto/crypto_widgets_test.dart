@@ -1,3 +1,4 @@
+import 'package:assets/widgets/common/data_load_status.dart';
 import 'package:assets/widgets/common/app_glass.dart';
 
 import '../support/material_finders.dart';
@@ -115,7 +116,7 @@ void main() {
     final empty = find.text(L10n.t('cryptoEmpty'));
     expect(empty, findsNothing);
     expect(summary, findsNothing);
-    expect(find.text(L10n.t('dataReading')), findsOneWidget);
+    expect(find.byType(DataLoadStatus), findsOneWidget);
 
     final firstRefresh = store.refresh();
     await tester.pump();
@@ -123,7 +124,8 @@ void main() {
     expect(empty, findsNothing);
     expect(tester.widget<PortfolioSummaryContent>(summary).amount, '—');
     expect(find.text('Account'), findsOneWidget);
-    expect(find.text(L10n.t('dataReading')), findsWidgets);
+    expect(find.byType(DataLoadStatus), findsOneWidget);
+    expect(find.text(L10n.t('dataReading')), findsNothing);
     expect(find.text(L10n.t('dataRefreshing')), findsNothing);
 
     reader.gate!.complete();
@@ -150,7 +152,8 @@ void main() {
       loadedAmount,
     );
     expect(empty, findsNothing);
-    expect(find.text(L10n.t('dataRefreshing')), findsOneWidget);
+    expect(find.byType(DataLoadStatus), findsNothing);
+    expect(find.text(L10n.t('dataRefreshing')), findsNothing);
     expect(find.text(L10n.t('dataReading')), findsNothing);
     reader.gate!.complete();
     await refresh;

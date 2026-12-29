@@ -20,6 +20,42 @@ void main() {
   setUpAll(() async => storage = await initializeTestStorage());
   tearDownAll(() => storage.deleteSync(recursive: true));
 
+  testWidgets('双栏从任意一侧下拉均只在页面中心显示一个转圈', (tester) async {
+    final gates = [Completer<void>(), Completer<void>()];
+    var count = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: PortfolioPanes(
+            onRefresh: () => gates[count++].future,
+            slivers: const [SliverToBoxAdapter(child: Text('primary'))],
+            details: const [SliverToBoxAdapter(child: Text('secondary'))],
+          ),
+        ),
+      ),
+    );
+    final viewport = find.byType(PortfolioPanes);
+    for (final i in [0, 1]) {
+      final panel = find.byType(CustomScrollView).at(i);
+      final label = find.text(i == 0 ? 'primary' : 'secondary');
+      final initial = tester.getRect(label);
+      await tester.drag(panel, const Offset(0, 500));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump();
+      final visible = find.byType(DataLoadStatus);
+      expect(visible, findsOneWidget);
+      expect(tester.getCenter(visible), tester.getCenter(viewport));
+      expect(find.byType(RefreshProgressIndicator), findsNothing);
+      expect(tester.getRect(label), initial);
+      expect(find.text(L10n.t('dataRefreshing')), findsNothing);
+      gates[i].complete();
+      await tester.pumpAndSettle();
+      expect(visible, findsNothing);
+    }
+    expect(count, 2);
+  });
+
   testWidgets(
     '股票摘要刷新前后标题与金额位置不变',
     (tester) async {
@@ -39,15 +75,17 @@ void main() {
               child: Scaffold(
                 body: SizedBox(
                   width: width,
-                  child: PortfolioSummaryContent(
-                    titleLabel: label,
-                    amount: amount,
-                    fitAmount: true,
-                    usesExchangeRates: false,
-                    metrics: const SizedBox(),
-                    onHelp: () {},
-                    trailing: const StockExploreAction([]),
-                    dataPhase: loading ? DataLoadPhase.refreshing : null,
+                  child: PageLoadOverlay(
+                    phase: loading ? DataLoadPhase.refreshing : null,
+                    child: PortfolioSummaryContent(
+                      titleLabel: label,
+                      amount: amount,
+                      fitAmount: true,
+                      usesExchangeRates: false,
+                      metrics: const SizedBox(),
+                      onHelp: () {},
+                      trailing: const StockExploreAction([]),
+                    ),
                   ),
                 ),
               ),
@@ -68,10 +106,7 @@ void main() {
         expect(tester.getRect(find.text(label)), a);
         expect(tester.getRect(find.text(amount)), b);
         if (width == 260) {
-          expect(
-            find.byKey(const ValueKey('summary-refresh-indicator')),
-            findsOneWidget,
-          );
+          expect(find.byType(DataLoadStatus), findsOneWidget);
         }
         expect(tester.takeException(), isNull);
       }
@@ -101,7 +136,8 @@ void main() {
         ),
       ),
     );
-    expect(find.text(L10n.t('dataReading')), findsOneWidget);
+    expect(find.text(L10n.t('dataReading')), findsNothing);
+    expect(find.byType(DataLoadStatus), findsOneWidget);
     await drainTestStorage(tester, waitForSpinner: true);
     final amount = find.descendant(
       of: find.byType(PortfolioSummaryContent),
@@ -112,8 +148,14 @@ void main() {
         .widget<PortfolioPanes>(find.byType(PortfolioPanes))
         .onRefresh();
     await tester.pump();
-    expect(find.text(L10n.t('dataRefreshing')), findsOneWidget);
+    expect(find.text(L10n.t('dataRefreshing')), findsNothing);
+    expect(find.byType(DataLoadStatus), findsOneWidget);
     expect(amount, findsOneWidget);
+    expect(
+      tester.getCenter(find.byType(DataLoadStatus)),
+      tester.getCenter(find.byType(PortfolioPanes)),
+    );
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
     gate.complete();
     await drainTestStorage(tester, waitForSpinner: true);
     await refresh;

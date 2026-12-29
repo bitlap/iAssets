@@ -64,6 +64,8 @@ bool _currency(String code) =>
 /// One complete observation. Calendar day is local to the recording device;
 /// ordering between observations uses UTC, never the file modification time.
 class PortfolioDay {
+  // Derived in memory only. Never replace a verified local or synced sample.
+  final bool estimated;
   final String day;
   final DateTime captured;
   final DateTime? fetched, source;
@@ -91,7 +93,36 @@ class PortfolioDay {
     this.cryptoCoverage,
     this.cryptoConfigured,
     this.ledgerRevision,
+    this.estimated = false,
   ]);
+
+  static PortfolioDay? stockEstimate(
+    DateTime localDate,
+    DateTime cutoff,
+    Map<AssetBucket, double> stocks,
+    Map<String, double> fx,
+  ) {
+    if (stocks.isEmpty || stocks.keys.any((k) => k.kind != 'stock')) {
+      return null;
+    }
+    final row = PortfolioDay._(
+      _day(localDate),
+      cutoff.toUtc(),
+      null,
+      null,
+      Map.unmodifiable(fx),
+      Map.unmodifiable(stocks),
+      null,
+      false,
+      null,
+      null,
+      null,
+      null,
+      true,
+    );
+    return row.valid ? row : null;
+  }
+
   DateTime get date => _parseDay(day);
 
   static PortfolioDay? capture({
@@ -309,7 +340,37 @@ class PortfolioDay {
   }) {
     final yesterday = _day(DateTime(date.year, date.month, date.day - 1));
     final prior = history.where((d) => d.day == yesterday).firstOrNull;
-    if (prior == null || prior.legacy != null || legacy != null) return null;
+    if (prior == null) return null;
+    return _changeFrom(prior, currency, includeCrypto);
+  }
+
+  ({PortfolioDay base, DailyAssetChange change})? comparison(
+    List<PortfolioDay> history,
+    String currency, {
+    required bool includeCrypto,
+  }) {
+    final yesterday = _day(DateTime(date.year, date.month, date.day - 1));
+    ({PortfolioDay base, DailyAssetChange change})? best;
+    for (final row in history.reversed) {
+      if (row.day.compareTo(day) >= 0 ||
+          (row.estimated && row.day != yesterday)) {
+        continue;
+      }
+      if (best != null && row.day.compareTo(best.base.day) < 0) continue;
+      final change = _changeFrom(row, currency, includeCrypto);
+      if (change == null) continue;
+      best = (base: row, change: change);
+      if (row.day == yesterday && !row.estimated) break;
+    }
+    return best;
+  }
+
+  DailyAssetChange? _changeFrom(
+    PortfolioDay prior,
+    String currency,
+    bool includeCrypto,
+  ) {
+    if (prior.legacy != null || legacy != null) return null;
     if (includeCrypto) {
       final hasCrypto = amounts.keys.any((key) => key.kind == 'crypto');
       final priorHasCrypto = prior.amounts.keys.any(
@@ -342,7 +403,7 @@ class PortfolioDay {
         changes[group] =
             (changes[group] ?? 0) + (frame == prior ? -value : value);
         if (frame == prior && exchangeRateChange != null) {
-          // 固定昨日的原币余额，只替换成今天的快照汇率。
+          // 固定比较日的原币余额，只替换成今天的快照汇率。
           final factor = ExchangeRateService.conversionRateFrom(
             rates,
             key.currency,
@@ -365,33 +426,35 @@ class PortfolioDay {
     );
   }
 
-  Map<String, dynamic> toJson() => {
-    'day': day,
-    if (legacy != null)
-      'totals': legacy
-    else ...{
-      'captured': captured.toIso8601String(),
-      if (fetched != null) 'fetched': fetched!.toIso8601String(),
-      if (source != null) 'source': source!.toIso8601String(),
-      'rates': rates,
-      if (cryptoIncluded != null) 'cryptoIncluded': cryptoIncluded,
-      if (ledgerCoverage != null) 'ledgerCoverage': ledgerCoverage,
-      if (cryptoCoverage != null) 'cryptoCoverage': cryptoCoverage,
-      if (cryptoConfigured != null) 'cryptoConfigured': cryptoConfigured,
-      if (ledgerRevision != null) 'ledgerRevision': ledgerRevision,
-      'amounts': [
-        for (final e in amounts.entries)
-          {
-            'kind': e.key.kind,
-            'currency': e.key.currency,
-            'value': e.value,
-            if (e.key.name != null) 'name': e.key.name,
-            if (e.key.market != null) 'market': e.key.market,
-            if (e.key.account != null) 'account': e.key.account,
+  Map<String, dynamic> toJson() => estimated
+      ? throw StateError('Estimated portfolio days cannot be stored')
+      : {
+          'day': day,
+          if (legacy != null)
+            'totals': legacy
+          else ...{
+            'captured': captured.toIso8601String(),
+            if (fetched != null) 'fetched': fetched!.toIso8601String(),
+            if (source != null) 'source': source!.toIso8601String(),
+            'rates': rates,
+            if (cryptoIncluded != null) 'cryptoIncluded': cryptoIncluded,
+            if (ledgerCoverage != null) 'ledgerCoverage': ledgerCoverage,
+            if (cryptoCoverage != null) 'cryptoCoverage': cryptoCoverage,
+            if (cryptoConfigured != null) 'cryptoConfigured': cryptoConfigured,
+            if (ledgerRevision != null) 'ledgerRevision': ledgerRevision,
+            'amounts': [
+              for (final e in amounts.entries)
+                {
+                  'kind': e.key.kind,
+                  'currency': e.key.currency,
+                  'value': e.value,
+                  if (e.key.name != null) 'name': e.key.name,
+                  if (e.key.market != null) 'market': e.key.market,
+                  if (e.key.account != null) 'account': e.key.account,
+                },
+            ],
           },
-      ],
-    },
-  };
+        };
 
   static PortfolioDay fromJson(Object? raw) {
     const invalid = FormatException('Invalid portfolio observation');

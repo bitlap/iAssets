@@ -80,7 +80,7 @@ void revealVertically(BuildContext anchor, {double alignment = 0}) {
 }
 
 /// 按实际窗口分栏。窄分屏、横屏手机和辅助大字号沿用单列。
-class PortfolioPanes extends StatelessWidget {
+class PortfolioPanes extends StatefulWidget {
   const PortfolioPanes({
     super.key,
     required this.onRefresh,
@@ -90,6 +90,7 @@ class PortfolioPanes extends StatelessWidget {
     this.controller,
     this.detailKey,
     this.showRefreshStatus = false,
+    this.reading = false,
   }) : assert(history == null || details == null);
 
   final RefreshCallback onRefresh;
@@ -99,6 +100,7 @@ class PortfolioPanes extends StatelessWidget {
   final ScrollController? controller;
   final Key? detailKey;
   final bool showRefreshStatus;
+  final bool reading;
 
   static bool fits(BuildContext context, BoxConstraints box) =>
       box.maxWidth >= 840 &&
@@ -110,41 +112,60 @@ class PortfolioPanes extends StatelessWidget {
   );
 
   @override
+  State<PortfolioPanes> createState() => _PortfolioPanesState();
+}
+
+class _PortfolioPanesState extends State<PortfolioPanes> {
+  bool _pulling = false;
+  Future<void> _refresh() async {
+    if (_pulling || widget.showRefreshStatus) return;
+    setState(() => _pulling = true);
+    try {
+      await widget.onRefresh();
+    } finally {
+      if (mounted) setState(() => _pulling = false);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    Widget pane(List<Widget> items, {bool detail = false}) => RefreshIndicator(
-      onRefresh: onRefresh,
-      color: AppColors.accent,
-      backgroundColor: AppColors.surface,
-      child: ScrollEdges(
-        child: CustomScrollView(
-          key: detail ? detailKey : null,
-          primary: false,
-          controller: detail ? null : controller,
-          physics: const AlwaysScrollableScrollPhysics(),
-          slivers: !detail && showRefreshStatus
-              ? [
-                  const SliverToBoxAdapter(
-                    key: ValueKey('portfolio-refresh-status'),
-                    child: Padding(
-                      padding: EdgeInsets.only(bottom: AppLayout.listItemGap),
-                      child: DataLoadStatus(phase: DataLoadPhase.refreshing),
-                    ),
-                  ),
-                  ...items,
-                ]
-              : items,
-        ),
-      ),
-    );
-    if (details == null && history == null) return pane(slivers);
-    return Row(
-      key: const ValueKey('portfolio-split'),
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Expanded(child: pane(slivers)),
-        VerticalDivider(width: 1, thickness: .5, color: AppColors.border),
-        Expanded(child: history ?? pane(details!, detail: true)),
-      ],
+    Widget pane(List<Widget> items, {bool detail = false}) =>
+        RefreshIndicator.noSpinner(
+          onRefresh: _refresh,
+          child: ScrollEdges(
+            child: CustomScrollView(
+              key: detail ? widget.detailKey : null,
+              primary: false,
+              controller: detail ? null : widget.controller,
+              physics: const AlwaysScrollableScrollPhysics(),
+              slivers: items,
+            ),
+          ),
+        );
+    final primary = pane(widget.slivers);
+    return PageLoadOverlay(
+      phase: _pulling || widget.showRefreshStatus
+          ? DataLoadPhase.refreshing
+          : widget.reading
+          ? DataLoadPhase.reading
+          : null,
+      child: widget.details == null && widget.history == null
+          ? primary
+          : Row(
+              key: const ValueKey('portfolio-split'),
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: primary),
+                VerticalDivider(
+                  width: 1,
+                  thickness: .5,
+                  color: AppColors.border,
+                ),
+                Expanded(
+                  child: widget.history ?? pane(widget.details!, detail: true),
+                ),
+              ],
+            ),
     );
   }
 }
@@ -156,13 +177,13 @@ class PortfolioHistory extends StatelessWidget {
     required this.title,
     required this.embedded,
     required this.child,
-    this.refreshing = false,
+    this.phase,
   });
 
   final String title;
   final bool embedded;
   final Widget child;
-  final bool refreshing;
+  final DataLoadPhase? phase;
 
   // 记录页共用选项顺序，各页独立决定默认时间范围。
   static List<DropdownMenuItem<int>> get timeRangeItems => [
@@ -172,25 +193,15 @@ class PortfolioHistory extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget heading(TextStyle style) => Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Flexible(child: Text(title, style: style)),
-        if (refreshing) ...[
-          const SizedBox(width: 6),
-          const Flexible(
-            child: DataLoadStatus(
-              phase: DataLoadPhase.refreshing,
-              inline: true,
-            ),
-          ),
-        ],
-      ],
+    Widget heading(TextStyle style) => Text(title, style: style);
+    final content = PageLoadOverlay(
+      phase: phase,
+      child: child.withScrollEdges(),
     );
     if (!embedded) {
       return Scaffold(
         appBar: AppBar(title: heading(TextStyles.appBarTitle)),
-        body: SafeArea(child: child.withScrollEdges()),
+        body: SafeArea(child: content),
       );
     }
     // 首页的悬浮导航不会随键盘缩放，记录栏需自行避开搜索键盘。
@@ -208,7 +219,7 @@ class PortfolioHistory extends StatelessWidget {
             padding: EdgeInsets.only(
               bottom: keyboard > inset ? keyboard : inset,
             ),
-            child: child.withScrollEdges(),
+            child: content,
           ),
         ),
       ],

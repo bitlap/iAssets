@@ -472,3 +472,7 @@ TestFlight 测试重点覆盖全部 App 语言，按实际版本与构建生成�
 股票页持仓盈亏弹窗的 `profitWithDividends` 和 `profitWithoutDividends` 以各语言原有 `assetTotalDividends` 和 `incomeNetDividends` 为依据。英文沿用 Holding P&L，用 With dividends 和 Without dividends 区分是否计入本轮已收税后股息。范围见[计算口径](financial-terms.md)，对应 `StockCalculator.calculateAssetSummary` 中实际收到的税后金额。各语言尚未逐一经过母语审校。
 
 持仓股息弹窗的 `holdingMarketYield` 沿用各语言 `dividendMarketYield` 的含义和 `StockCalculator.calculateDividendItem` 的近 12 个月范围。短标题的统计期在 `assetTotalDividendsHelp` 中说明。股息金额与市值股息率的区别见[计算口径](financial-terms.md)。
+
+总览的 `comparisonDate` 用地区日期格式标注实际比较日，`valuationEstimate` 与 ≈ 标注收盘估算。两者均沿用[总览涨跌定义](financial-terms.md)，不改变股票页今日盈亏的含义。
+
+股票刷新提示 `profitVerifying` 和 `profitNotUpdated` 沿用各语言的 `corporateActions` 与 `assetTodayProfit`。前者表示公司行动核验中，后者表示本次行情尚未形成有效盈亏采样。

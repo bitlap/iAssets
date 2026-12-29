@@ -50,6 +50,34 @@ PortfolioDay sample(
 )!;
 
 void main() {
+  test('跨日比较明确返回基准日，跳过旧版总额、未来及缺汇率记录', () {
+    final before = sample(1);
+    final today = sample(5, cash: 880);
+    final older = PortfolioDay.fromJson({
+      'day': '2026-12-04',
+      'totals': {'USD': 120.0},
+    });
+    final comparison = today.comparison(
+      [sample(6), before, older, today, sample(2)],
+      'USD',
+      includeCrypto: true,
+    )!;
+    expect(comparison.base.day, '2026-12-02');
+    expect(comparison.change.total, closeTo(10, 0.01));
+    expect(
+      today.dailyChange([before, older], 'USD', includeCrypto: true),
+      isNull,
+    );
+    expect(today.comparison([before], 'JPY', includeCrypto: true), isNull);
+    expect(
+      today
+          .comparison([before, sample(4)], 'USD', includeCrypto: true)!
+          .base
+          .day,
+      '2026-12-04',
+    );
+  });
+
   TestWidgetsFlutterBinding.ensureInitialized();
   test('总资产快照按设备日期分组，UTC 输入保留原采样时刻', () {
     final local = DateTime(2026, 12, 28, 0, 5);

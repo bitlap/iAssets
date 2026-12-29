@@ -179,18 +179,6 @@ class _DashboardState extends State<_Dashboard>
   PortfolioDay? get allocationFrame =>
       live ?? days.reversed.where((day) => day.legacy == null).firstOrNull;
 
-  Widget progress(String key, {bool compact = false}) => Padding(
-    key: ValueKey(key),
-    padding: compact
-        ? EdgeInsets.zero
-        : const EdgeInsets.symmetric(vertical: 6),
-    child: DataLoadStatus(
-      phase: widget.refreshing
-          ? DataLoadPhase.refreshing
-          : DataLoadPhase.reading,
-      inline: compact,
-    ),
-  );
   static const palette = [
     Color(0xff087ffe),
     Color(0xff20b59e),
@@ -307,29 +295,41 @@ class _DashboardState extends State<_Dashboard>
     final token = ++generation;
     historyLoading = true;
     historyError = false;
-    widget.input.loadHistory().then(
-      (result) {
-        if (mounted && token == generation) {
-          setState(() {
-            // Daily observations can overlap during an import. Keep one
-            // point per local date, as in the forecast and storage layers.
-            _days = {for (final row in result) row.day: row}.values.toList()
-              ..sort((a, b) => a.day.compareTo(b.day));
-            historyLoading = false;
-            _updateValuation();
-          });
-        }
-      },
-      onError: (Object _) {
-        if (mounted && token == generation) {
-          setState(() {
-            historyLoading = false;
-            historyError = true;
-            _updateValuation();
-          });
-        }
-      },
-    );
+    widget.input
+        .loadHistory()
+        .then((history) async {
+          if (!mounted ||
+              token != generation ||
+              widget.stocks.isEmpty ||
+              widget.input.cryptoUsd != 0 ||
+              widget.balances?.$1.isNotEmpty == true) {
+            return history;
+          }
+          return StockCloseBackfill.withOverviewEstimates(history);
+        })
+        .then(
+          (result) {
+            if (mounted && token == generation) {
+              setState(() {
+                // Daily observations can overlap during an import. Keep one
+                // point per local date, as in the forecast and storage layers.
+                _days = {for (final row in result) row.day: row}.values.toList()
+                  ..sort((a, b) => a.day.compareTo(b.day));
+                historyLoading = false;
+                _updateValuation();
+              });
+            }
+          },
+          onError: (Object _) {
+            if (mounted && token == generation) {
+              setState(() {
+                historyLoading = false;
+                historyError = true;
+                _updateValuation();
+              });
+            }
+          },
+        );
   }
 
   Widget card(
@@ -483,23 +483,12 @@ class _DashboardState extends State<_Dashboard>
         ? 0.0
         : display - points.first.value;
     String date(DateTime d) => DateFormat.yMd(L10n.intlLocale).format(d);
-    final heading = Row(
-      children: [
-        Flexible(child: Text(t('assetTotalAssets'), style: headingStyle)),
-        if (waiting && display != null) ...[
-          const SizedBox(width: 6),
-          Flexible(child: progress('overview-total-refreshing', compact: true)),
-        ],
-      ],
-    );
+    final heading = Text(t('assetTotalAssets'), style: headingStyle);
     return card(
       [
         heading,
         const SizedBox(height: 4),
-        if (!hide && display == null && waiting)
-          progress('overview-total-loading')
-        else
-          amount(display == null ? '—' : money(display), size: 31),
+        amount(display == null ? '—' : money(display), size: 31),
         if (!hide && focused == null && prior != null)
           Text(date(prior.date), style: small),
         if (focused != null && display == null)
@@ -624,7 +613,10 @@ class _DashboardState extends State<_Dashboard>
                       CustomPaint(painter: painter),
                       if (selected >= 0) ...[
                         marker(money(points[selected].value), true),
-                        marker(date(points[selected].date), false),
+                        marker(
+                          '${focused?.estimated == true ? "≈ " : ""}${date(points[selected].date)}',
+                          false,
+                        ),
                       ],
                     ],
                   ),
@@ -692,7 +684,11 @@ class _DashboardState extends State<_Dashboard>
     return '${t("cryptoTitle")} · ${t("incomeNoComparison")}';
   }
 
-  void showDailyChange(DailyAssetChange? change, PortfolioDay? today) {
+  void showDailyChange(
+    DailyAssetChange? change,
+    PortfolioDay? today,
+    String title,
+  ) {
     (String, Color) display(double? value, {bool percentage = false}) {
       if (value == null || !value.isFinite) {
         return ('—', AppColors.textSecondary);
@@ -716,7 +712,7 @@ class _DashboardState extends State<_Dashboard>
       builder: (_) => ValueListenableBuilder(
         valueListenable: PrivacyService.instance.hideAmounts,
         builder: (context, hidden, _) => DetailListSheet(
-          title: t('dashboardDaily'),
+          title: title,
           headerGap: 0,
           header: hidden || change == null
               ? null
@@ -790,35 +786,42 @@ class _DashboardState extends State<_Dashboard>
     final today = days
         .where((day) => DateUtils.isSameDay(day.date, s.today))
         .firstOrNull;
-    final change = hide
+    final comparison = hide
         ? null
-        : today?.dailyChange(
+        : today?.comparison(
             days,
             widget.currency,
             includeCrypto: widget.input.includeCrypto,
+          );
+    final base = comparison?.base;
+    final change = comparison?.change;
+    final yesterday = DateTime(s.today.year, s.today.month, s.today.day - 1);
+    final title = base == null || DateUtils.isSameDay(base.date, yesterday)
+        ? [
+            t('dashboardDaily'),
+            if (base?.estimated == true) t('valuationEstimate'),
+          ].join(' · ')
+        : t("comparisonDate").replaceAll(
+            "{date}",
+            DateFormat.yMd(L10n.intlLocale).format(base.date),
           );
     Widget tile(
       String title,
       String value,
       String note,
       Color color,
-      VoidCallback? tap, {
-      bool loading = false,
-    }) => Expanded(
+      VoidCallback? tap,
+    ) => Expanded(
       child: InkWell(
         onTap: tap,
         child: card([
-          Text(
-            title,
-            style: small,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(title, style: small, maxLines: 1),
           ),
           const SizedBox(height: AppLayout.listItemGap),
-          if (loading)
-            progress('overview-daily-loading')
-          else
-            amount(value, color: hide ? null : color),
+          amount(value, color: hide ? null : color),
           const SizedBox(height: 4),
           Row(
             children: [
@@ -840,16 +843,17 @@ class _DashboardState extends State<_Dashboard>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         tile(
-          t('dashboardDaily'),
-          change == null ? '—' : signedMoney(change.total),
+          title,
+          change == null
+              ? '—'
+              : '${base?.estimated == true ? "≈ " : ""}${signedMoney(change.total)}',
           change?.percent == null
               ? (historyError && !sampling ? t('analysisUnavailable') : '—')
               : percent(change!.percent!),
           sign(change?.total ?? 0),
           change == null && (sampling || historyLoading)
               ? null
-              : () => showDailyChange(change, today),
-          loading: !hide && change == null && (sampling || historyLoading),
+              : () => showDailyChange(change, today, title),
         ),
         const SizedBox(width: 10),
         tile(
@@ -913,16 +917,7 @@ class _DashboardState extends State<_Dashboard>
         link('incomeDetails', () => widget.annual(null, details: true)),
       ),
       if (widget.incomeLoading)
-        SizedBox(
-          height: 102,
-          child: Center(
-            child: DataLoadStatus(
-              phase: widget.refreshing
-                  ? DataLoadPhase.refreshing
-                  : DataLoadPhase.reading,
-            ),
-          ),
-        )
+        const SizedBox(height: 102)
       else if (widget.incomeError)
         empty('analysisUnavailable')
       else ...[
@@ -1035,13 +1030,12 @@ class _DashboardState extends State<_Dashboard>
       if (hide)
         const Text('••••')
       else if ((invalid || items.isEmpty) && waiting)
-        progress('overview-allocation-loading')
+        const SizedBox(height: 44)
       else if (invalid)
         empty('analysisUnavailable')
       else if (items.isEmpty)
         empty()
       else ...[
-        if (waiting) progress('overview-allocation-refreshing'),
         if (!identical(live, frame))
           Text(
             DateFormat.yMd(L10n.intlLocale).format(frame.date),
@@ -1391,7 +1385,8 @@ class _DashboardState extends State<_Dashboard>
         return _analysisPlaceholder(
           context,
           widget.refresh,
-          const DataLoadStatus(phase: DataLoadPhase.reading),
+          const SizedBox.shrink(),
+          reading: true,
         );
       }
       if (widget.failed || historyError) {
@@ -1433,6 +1428,14 @@ class _DashboardState extends State<_Dashboard>
           valueListenable: PrivacyService.instance.hideAmounts,
           builder: (context, hide, _) => PortfolioPanes(
             onRefresh: widget.refresh,
+            showRefreshStatus: widget.refreshing,
+            reading:
+                live == null &&
+                days.isEmpty &&
+                (sampling ||
+                    historyLoading ||
+                    widget.incomeLoading ||
+                    widget.scheduleLoading),
             slivers: pane([
               if (showTrend)
                 trend(hide, wide)

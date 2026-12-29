@@ -22,6 +22,7 @@ import '../services/serde/stock_snapshot.dart';
 import '../services/settings_service.dart';
 import '../services/stock_data_manager.dart';
 import '../services/stock_close_backfill.dart';
+import '../services/overview_diagnostics.dart';
 import '../services/icloud_storage.dart';
 import '../services/stock_quote_service.dart';
 import '../services/exchange_rate_service.dart';
@@ -161,6 +162,12 @@ Future<BackgroundSamples> updateBackgroundProfit({
     final status = IcloudStorage.classifySampleFailure(error);
     await cryptoRefresh;
     final skip = _outcome(status).skip;
+    if (writeOverview) {
+      await OverviewDiagnostics.record(
+        skip?.name ?? 'failed',
+        background: true,
+      );
+    }
     return (
       stocks: status,
       overview: status,
@@ -196,10 +203,22 @@ Future<BackgroundSamples> updateBackgroundProfit({
         : (stocks == null ? stockOutcome : cryptoOutcome);
   } else {
     try {
-      overall = await _writeOverview(data, stocks, crypto, startedAt);
+      overall = await _writeOverview(
+        data,
+        stocks,
+        crypto,
+        startedAt,
+        readClock,
+      );
     } catch (error) {
       overall = _outcome(IcloudStorage.classifySampleFailure(error));
     }
+  }
+  if (writeOverview && !overall.outcome.accepted) {
+    await OverviewDiagnostics.record(
+      overall.skip?.name ?? overall.outcome.name,
+      background: true,
+    );
   }
   return (
     stocks: stockOutcome.outcome,
@@ -233,6 +252,7 @@ Future<_SampleResult> _writeOverview(
   List<StockModel> stocks,
   OverviewCryptoSample crypto,
   DateTime startedAt,
+  DateTime Function() clock,
 ) async {
   final (assets, categories, _) = await AssetDataManager.loadCategoryState();
   final observation = PortfolioDay.current(
@@ -266,7 +286,9 @@ Future<_SampleResult> _writeOverview(
       startedAt,
       stockSource: data,
       assetSource: assetSource,
-      isCurrent: ratesCurrent,
+      isCurrent: () =>
+          ratesCurrent() &&
+          !StockDataManager.marketOpenedSince(stocks, startedAt, clock()),
     ),
   );
 }
@@ -329,7 +351,16 @@ Future<(List<StockModel>?, _SampleResult)> _refreshStockProfit(
   }
   final actions = corporateActionService ?? CorporateActionService();
   try {
-    final actionStatus = await actions.performanceStatus(stocks, records);
+    final (actionStatus, _, quotes) = await (
+      actions.performanceStatus(stocks, records),
+      ExchangeRateService().fetchRates(),
+      StockDataManager.fetchQuotes(
+        quoteService ?? StockQuoteService(),
+        stocks,
+        force: true,
+        forSampling: true,
+      ),
+    ).wait;
     if (actionStatus != CorporatePerformanceStatus.ready) {
       return (
         null,
@@ -340,21 +371,13 @@ Future<(List<StockModel>?, _SampleResult)> _refreshStockProfit(
         ),
       );
     }
-    final (_, quotes) = await (
-      ExchangeRateService().fetchRates(),
-      StockDataManager.fetchQuotes(
-        quoteService ?? StockQuoteService(),
-        stocks,
-        force: true,
-        forSampling: true,
-      ),
-    ).wait;
-    if (!StockDataManager.canSample(
-      stocks,
-      quotes,
-      allowEmpty: true,
-      now: clock(),
-    )) {
+    if (StockDataManager.marketOpenedSince(stocks, startedAt, clock()) ||
+        !StockDataManager.canSample(
+          stocks,
+          quotes,
+          allowEmpty: true,
+          now: clock(),
+        )) {
       final missingRates =
           !ExchangeRateService().canSample &&
           stocks.any(
@@ -431,6 +454,14 @@ Future<SampleWriteResult> _recordStockProfit(
     startedAt: startedAt,
     finalClose: finalClose,
     localDay: true,
+    isCurrent: () =>
+        !StockDataManager.marketOpenedSince(stocks, startedAt, clock()) &&
+        StockDataManager.canSample(
+          data.stocks,
+          quotes,
+          allowEmpty: true,
+          now: clock(),
+        ),
     clock: clock,
   );
 }

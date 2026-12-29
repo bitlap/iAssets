@@ -1,5 +1,5 @@
-• Update from build 153 without deleting the app and check each agent’s linked model. Research from build 133 or earlier won’t transfer.
-• Check daily P&L after the US market closes and today’s change in Overview. Tap a dash to see which data is missing.
+• Update from build 154 without deleting the app and check each agent’s linked model. Research from build 133 or earlier won’t transfer.
+• Refresh Overview and switch to Stocks. Check that today's P&L and chart update even when crypto is slow.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

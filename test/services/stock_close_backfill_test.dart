@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:assets/services/asset_history.dart';
+
 import 'package:assets/config/stock_config.dart';
 import 'package:assets/models/corporate_action.dart';
 import 'package:assets/models/stock_model.dart';
@@ -230,6 +232,71 @@ void main() {
       savedRates: [],
     );
     expect(rows.single.totalProfit, 40);
+  });
+
+  test('总览补算不借用午夜后的行情，实测优先且估算不写入同步文件', () async {
+    final now = DateTime(2026, 12, 24, 9);
+    final position = stock(value: 15);
+    PortfolioDay snapshot(DateTime at) => PortfolioDay.capture(
+      assets: [],
+      categories: [],
+      stocks: [position],
+      cryptoUsd: 0,
+      now: at,
+      rates: {'USD': 1},
+    )!;
+    final today = snapshot(now);
+    final cutoff = StockCloseBackfill.overviewCutoffs(now, [today]);
+    expect(cutoff.length, 29);
+    final yesterday = DateTime(2026, 12, 23);
+    expect(cutoff[yesterday]!.isBefore(DateTime(2026, 12, 24)), isTrue);
+    expect(cutoff[yesterday]!.hour, 22);
+    final prior = snapshot(yesterday);
+    expect(
+      StockCloseBackfill.overviewCutoffs(now, [
+        prior,
+        today,
+      ]).containsKey(yesterday),
+      isFalse,
+    );
+    PortfolioDay? estimate;
+    await StockCloseBackfill.reconstruct(
+      source: StockSnapshot(
+        [position],
+        {
+          position.positionKey: [tradeAt(purchaseTime)],
+        },
+        {},
+      ),
+      dates: [day],
+      savedRates: [],
+      loadRates: () async => {},
+      loadCloses: (_, _) async => (
+        prices: {date: (price: 12.0, currency: 'USD')},
+        splits: <CorporateAction>[],
+        suspensions: <String>{},
+      ),
+      onValuation: (time, buckets, fx) {
+        estimate = PortfolioDay.stockEstimate(yesterday, time, buckets, fx);
+      },
+    );
+    expect(estimate!.total('USD'), 120);
+    expect(estimate!.toJson, throwsStateError);
+    expect(
+      today
+          .comparison([estimate!], 'USD', includeCrypto: false)!
+          .base
+          .estimated,
+      isTrue,
+    );
+    expect(
+      today.comparison([estimate!, prior], 'USD', includeCrypto: false)!.base,
+      prior,
+    );
+    expect(
+      today.comparison([prior, estimate!], 'USD', includeCrypto: false)!.base,
+      prior,
+    );
   });
 
   test('回放多账户、已平仓周期、实际交易时间、股息及历史汇率', () async {

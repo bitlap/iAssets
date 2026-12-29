@@ -81,6 +81,7 @@ import '../../config/app_config.dart';
 import '../../models/asset_account.dart';
 import '../../models/asset_category.dart';
 import '../../services/asset_history.dart';
+import '../../services/stock_close_backfill.dart';
 import '../../services/exchange_rate_service.dart';
 import '../../utils/asset_calculator.dart';
 
@@ -130,7 +131,9 @@ Widget _analysisPlaceholder(
   RefreshCallback refresh,
   Widget child, {
   Widget? filters,
+  bool reading = false,
 }) => PortfolioPanes(
+  reading: reading,
   onRefresh: refresh,
   slivers: [
     if (filters != null)
@@ -428,16 +431,6 @@ class AnalysisPageState extends State<AnalysisPage>
   bool get _stockRecordsLoading => widget.stockRecordsReady == null;
   bool get _stockRecordsFailed => widget.stockRecordsReady == false;
 
-  Widget _loadingContent() => Padding(
-    padding: const EdgeInsets.all(AppLayout.sectionGap),
-    child: Center(
-      child: DataLoadStatus(
-        phase: _analysisRefreshes == 0
-            ? DataLoadPhase.reading
-            : DataLoadPhase.refreshing,
-      ),
-    ),
-  );
   int _termGeneration = 0;
   IncomeSource _source = IncomeSource.all;
   void showOverview() {
@@ -901,8 +894,9 @@ class AnalysisPageState extends State<AnalysisPage>
             return _analysisPlaceholder(
               context,
               refreshEmpty,
+              reading: loading,
               loading
-                  ? _loadingContent()
+                  ? const SizedBox.shrink()
                   : TextButton(
                       onPressed: refreshEmpty,
                       child: Text(L10n.t('activityRetry')),
@@ -987,11 +981,18 @@ class AnalysisPageState extends State<AnalysisPage>
     if (_dashboardRefreshing) return;
     setState(() => _dashboardRefreshing = true);
     try {
+      // Announcements and statistics are independent of the portfolio sample.
+      unawaited(_readAnnual());
+      unawaited(_loadTerms());
+      unawaited(
+        refresh(force: true, notify: false).catchError((Object error) {
+          debugPrint('[Announcements] refresh: ${error.runtimeType}');
+          return false;
+        }),
+      );
       final results = await Future.wait([
         widget.dashboard!.refresh(),
-        _readAnnual().then((_) => !_annualFailed),
-        reloadTerms().then((_) => !_balanceError && !_termError),
-        refresh(force: true, notify: false),
+        _loadBalances().then((_) => !_balanceError),
       ]);
       if (!mounted || !widget.active) return;
       if (results.every((complete) => complete)) {
@@ -999,7 +1000,9 @@ class AnalysisPageState extends State<AnalysisPage>
       } else {
         CenterToast.warning(
           context,
-          widget.dashboard?.status.warning ?? L10n.t('analysisUnavailable'),
+          widget.stockValuationIssue?.call() ??
+              widget.dashboard?.status.warning ??
+              L10n.t('analysisUnavailable'),
         );
       }
     } catch (error) {
@@ -1014,10 +1017,12 @@ class AnalysisPageState extends State<AnalysisPage>
     List<Widget> overview,
     List<Widget> detail, {
     Widget? empty,
+    bool reading = false,
     Key? detailKey,
     List<Widget> footer = const [],
   }) => PortfolioPanes(
     onRefresh: _refreshAll,
+    reading: reading,
     showRefreshStatus: _analysisRefreshes > 0,
     slivers: wide
         ? _sectionSlivers(overview)
@@ -1532,7 +1537,7 @@ class AnalysisPageState extends State<AnalysisPage>
           selectedRecords.isEmpty &&
           selectedEvents.isEmpty)
         if (scheduleLoading)
-          _loadingContent()
+          const SizedBox.shrink()
         else
           EmptyStateWidget(
             icon: Icons.event_busy_outlined,
@@ -1586,11 +1591,17 @@ class AnalysisPageState extends State<AnalysisPage>
       wide,
       overview,
       content,
+      reading:
+          scheduleLoading &&
+          upcoming.isEmpty &&
+          selectedTerms.isEmpty &&
+          selectedRecords.isEmpty &&
+          selectedEvents.isEmpty,
       detailKey: ValueKey(_selected),
       empty: upcoming.isNotEmpty
           ? null
           : scheduleLoading
-          ? _loadingContent()
+          ? const SizedBox.shrink()
           : EmptyStateWidget(
               icon: Icons.schedule_outlined,
               title: L10n.t(
@@ -2177,28 +2188,19 @@ class AnalysisPageState extends State<AnalysisPage>
                   _ => 'analysisUnavailable',
                 }),
               ),
-          _panelAction(L10n.t('analysisRetry'), loading: _loading),
+          _panelAction(L10n.t('analysisRetry')),
         ],
       ),
       fill: true,
     ),
   );
 
-  Widget _panelAction(String label, {bool loading = false}) => Row(
+  Widget _panelAction(String label) => Row(
     mainAxisAlignment: MainAxisAlignment.end,
     children: [
       Flexible(child: Text(label, style: TextStyles.accentLink)),
       const SizedBox(width: AppLayout.listItemGap),
-      SizedBox.square(
-        dimension: 16,
-        child: loading
-            ? CircularProgressIndicator(
-                strokeWidth: 2,
-                color: AppColors.accent,
-                semanticsLabel: label,
-              )
-            : const Icon(Icons.chevron_right, size: 16),
-      ),
+      const Icon(Icons.chevron_right, size: 16),
     ],
   );
 
@@ -2708,6 +2710,11 @@ class AnalysisPageState extends State<AnalysisPage>
           _termCard(term),
         ],
     ];
+    final reading =
+        !hasData &&
+        ((!interest && _stockRecordsLoading) ||
+            ((all || interest) && _termsLoading) ||
+            (withStock && _annualLoading));
     _locateDetails();
     return _sections(
       wide,
@@ -2720,12 +2727,11 @@ class AnalysisPageState extends State<AnalysisPage>
         _annualSource,
         _scope,
       )),
+      reading: reading,
       empty: hasData
           ? null
-          : (!interest && _stockRecordsLoading) ||
-                ((all || interest) && _termsLoading) ||
-                (withStock && _annualLoading)
-          ? _loadingContent()
+          : reading
+          ? const SizedBox.shrink()
           : _annualEmpty(dividend: dividend),
       footer: [
         _gap(),

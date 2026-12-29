@@ -180,6 +180,22 @@ class StockDataManager {
         stock.shares <= 0 || (records[stock.positionKey]?.isNotEmpty ?? false),
   );
 
+  // Recheck after asynchronous work, including the final storage transaction.
+  static bool marketOpenedSince(
+    List<StockModel> stocks,
+    DateTime started,
+    DateTime now,
+  ) => stocks
+      .where((s) => s.shares > 0 && !s.isCustom)
+      .map(ExchangeSession.exchangeZone)
+      .whereType<String>()
+      .toSet()
+      .any(
+        (zone) =>
+            StockSession.at(zone, now).open.isAfter(started) ||
+            StockSession.at(zone, now, official: true).open.isAfter(started),
+      );
+
   // 只有全部持仓均可估值时才允许采样。
   static bool canSample(
     List<StockModel> stocks,
@@ -239,6 +255,7 @@ class StockDataManager {
     Map<String, List<OperationRecord>> operationRecords,
     Map<String, List<DividendRecord>> dividendRecords, {
     StockNameService? nameService,
+    Future<void>? rates,
     bool forceQuotes = false,
     void Function(String secid)? onTimeout,
     void Function(QuoteBatch)? onBatch,
@@ -293,6 +310,22 @@ class StockDataManager {
       onTimeout: () => names.applyCachedNames(stocks),
     );
 
+    // USD-only sampling does not require a rate provider response.
+    if (rates != null &&
+        stocks.any(
+          (s) =>
+              s.shares > 0 &&
+              (ExchangeRateService.requiresExchangeRate(
+                    s.currency,
+                    AppConfig.defaultCurrency,
+                  ) ||
+                  ExchangeRateService.requiresExchangeRate(
+                    quotes[s.secid]?.currency ?? s.currency,
+                    AppConfig.defaultCurrency,
+                  )),
+        )) {
+      await rates;
+    }
     if (stocks.any(
       (stock) =>
           quotes[stock.secid] != null &&
