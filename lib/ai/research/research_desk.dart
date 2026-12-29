@@ -28,6 +28,7 @@ import '../storage/automation_ledger.dart';
 import '../storage/report_store.dart';
 import '../storage/article_cache.dart';
 import '../storage/article_files.dart';
+import '../storage/headline_translations.dart';
 import '../storage/research_credential.dart';
 import '../storage/research_database.dart';
 import '../storage/research_store.dart';
@@ -163,6 +164,7 @@ class ResearchDesk extends ChangeNotifier {
   Future<void>? _ready;
   int _epoch = 0;
   int _revision = 0;
+  late final headlines = HeadlineTranslations(transient ? null : archive.db);
   late final archive = ResearchArchive(ResearchDatabase(directory));
   Future<ResearchAgent> stopSharing(ResearchAgent agent) async {
     final id = agent.id;

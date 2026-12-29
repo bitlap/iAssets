@@ -1,5 +1,5 @@
-• İlk bulut raporunda veri paylaşımını reddedin. Rapor oluşturma durmalıdır. Devam etmek için tekrar deneyip paylaşıma izin verin.
-• Bir kaynaktan rapor metni gelmezse birleşik rapor diğer geçerli raporları kullanmalı ve atlanan kaynağı belirtmelidir.
+• iOS 26 veya daha yeni bir sürümde çevrimdışı dil paketlerini yükleyin ve başlıkların uygulama diline çevrildiğini kontrol edin.
+• Özgün başlığı görmek için çeviri düğmesine dokunun. Ayrıntılarda iki sürümü karşılaştırın. Çeviri yoksa özgün başlık görünmelidir.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler hesap verilerini içeren biçim 4 yedeklerini içe aktaramaz. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

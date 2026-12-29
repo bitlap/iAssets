@@ -196,6 +196,9 @@ const Map<String, String> stringsPtPt = {
   "shareReportNotes":
       "Enviar esta nota ao modelo para relatórios relacionados.",
   "newsRefreshHint": "A atualização das notícias não usa IA. As notícias podem chegar com atraso ou estar incompletas.",
+  "autoTranslateTitles": "Traduzir títulos automaticamente",
+  "showOriginalTitles": "Mostrar títulos originais",
+  "translateTitles": "Traduzir títulos",
   "reportSelected": "Notícias selecionadas",
   "reportCandidates": "Notícias candidatas",
   "reportSample": "Notícias da amostra",

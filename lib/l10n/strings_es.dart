@@ -200,6 +200,9 @@ const Map<String, String> stringsEs = {
   "shareReportNotes":
       "Enviar esta nota al modelo para los informes relacionados.",
   "newsRefreshHint": "Actualizar las noticias no requiere IA. Pueden llegar tarde o estar incompletas.",
+  "autoTranslateTitles": "Traducir titulares automáticamente",
+  "showOriginalTitles": "Ver titulares originales",
+  "translateTitles": "Traducir titulares",
   "reportSelected": "Noticias seleccionadas",
   "reportCandidates": "Artículos candidatos",
   "reportSample": "Artículos de la muestra",

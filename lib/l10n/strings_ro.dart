@@ -198,6 +198,9 @@ const Map<String, String> stringsRo = {
   "shareReportNotes":
       "Trimite această notă modelului pentru rapoartele relevante.",
   "newsRefreshHint": "Știrile se actualizează fără AI. Pot apărea întârzieri sau informații incomplete.",
+  "autoTranslateTitles": "Traduce automat titlurile",
+  "showOriginalTitles": "Afișează titlurile originale",
+  "translateTitles": "Tradu titlurile",
   "reportSelected": "Știri selectate",
   "reportCandidates": "Articole candidate",
   "reportSample": "Articole din eșantion",

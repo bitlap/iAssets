@@ -419,8 +419,8 @@ void _openNews(
   Navigator.push<void>(
     context,
     MaterialPageRoute(
-      builder: (_) => _frame(
-        context,
+      builder: (_) => _HeadlinePage(
+        desk,
         L10n.t('exploreNews'),
         _News(
           agent: agent,

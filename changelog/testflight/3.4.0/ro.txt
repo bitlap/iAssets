@@ -1,5 +1,5 @@
-• Refuzați partajarea datelor la primul raport în cloud. Generarea ar trebui să se oprească. Încercați din nou și acceptați pentru a continua.
-• Dacă o sursă nu furnizează text, raportul de sinteză ar trebui să folosească celelalte rapoarte valide și să indice sursa omisă.
+• Pe iOS 26 sau mai nou, instalează pachetele lingvistice offline și verifică dacă titlurile sunt traduse în limba aplicației.
+• Atinge butonul de traducere pentru a vedea originalul. Compară versiunile în detalii. Dacă nu există traducere, originalul trebuie să rămână vizibil.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

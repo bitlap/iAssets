@@ -4,10 +4,12 @@ part of 'research_models.dart';
 /// the source of truth for validation, caching and saved evidence.
 Future<Map<String, String>> reportTranslations(
   ResearchReport report,
-  String target,
-) async {
+  String target, {
+  bool includeTitles = true,
+}) async {
   final lines = <String>{
-    for (final event in report.citations) event.fact,
+    if (includeTitles)
+      for (final event in report.citations) event.fact,
     for (final claim in report.claims) claim.text,
   };
   if (lines.isEmpty) return const {};

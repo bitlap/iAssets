@@ -29,8 +29,8 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
       await Navigator.push(
         context,
         MaterialPageRoute<void>(
-          builder: (ctx) => _frame(
-            ctx,
+          builder: (ctx) => _HeadlinePage(
+            desk,
             L10n.t('exploreNews'),
             ListenableBuilder(
               listenable: desk,
@@ -77,7 +77,7 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
             ].join(' · '),
             style: _ExploreText.detail,
           ),
-          _sectionHeading(Icons.article_outlined, row.event.fact),
+          _Headline(desk, row.event.fact, detail: true),
           if (row.body.isNotEmpty)
             SelectableText(row.body, style: _ExploreText.body),
           if (publisher != null)

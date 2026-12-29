@@ -201,6 +201,9 @@ const Map<String, String> stringsEl = {
   "shareReportNotes":
       "Αποστολή αυτής της σημείωσης στο μοντέλο για σχετικές αναφορές.",
   "newsRefreshHint": "Η ανανέωση των ειδήσεων δεν χρησιμοποιεί AI. Οι ειδήσεις ενδέχεται να καθυστερούν ή να είναι ελλιπείς.",
+  "autoTranslateTitles": "Αυτόματη μετάφραση τίτλων",
+  "showOriginalTitles": "Εμφάνιση αρχικών τίτλων",
+  "translateTitles": "Μετάφραση τίτλων",
   "reportSelected": "Επιλεγμένες ειδήσεις",
   "reportCandidates": "Υποψήφια άρθρα",
   "reportSample": "Άρθρα δείγματος",

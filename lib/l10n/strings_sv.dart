@@ -203,6 +203,9 @@ const Map<String, String> stringsSv = {
   "shareReportNotes":
       "Skicka anteckningen till modellen för relevanta rapporter.",
   "newsRefreshHint": "Nyheterna uppdateras utan AI. De kan vara försenade eller ofullständiga.",
+  "autoTranslateTitles": "Översätt rubriker automatiskt",
+  "showOriginalTitles": "Visa originalrubriker",
+  "translateTitles": "Översätt rubriker",
   "reportSelected": "Valda nyheter",
   "reportCandidates": "Artiklar för urval",
   "reportSample": "Artiklar i urvalet",

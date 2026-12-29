@@ -200,6 +200,9 @@ const Map<String, String> stringsAr = {
   "shareReportNotes":
       "إرسال هذه الملاحظة إلى النموذج لإعداد التقارير ذات الصلة.",
   "newsRefreshHint": "لا يُستخدم الذكاء الاصطناعي لتحديث الأخبار. قد تتأخر الأخبار أو تكون غير مكتملة.",
+  "autoTranslateTitles": "ترجمة العناوين تلقائيًا",
+  "showOriginalTitles": "عرض العناوين الأصلية",
+  "translateTitles": "ترجمة العناوين",
   "reportSelected": "الأخبار المختارة",
   "reportCandidates": "أخبار مرشحة",
   "reportSample": "أخبار العينة",

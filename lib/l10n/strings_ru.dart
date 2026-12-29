@@ -200,6 +200,9 @@ const Map<String, String> stringsRu = {
   "shareReportNotes": "Передавать эту заметку модели для связанных отчётов.",
   "newsRefreshHint":
       "Новости обновляются без ИИ. Возможны задержки и пропуски.",
+  "autoTranslateTitles": "Автоперевод заголовков",
+  "showOriginalTitles": "Показать оригиналы заголовков",
+  "translateTitles": "Перевести заголовки",
   "reportSelected": "Отобранные новости",
   "reportCandidates": "Статьи для отбора",
   "reportSample": "Статьи в выборке",

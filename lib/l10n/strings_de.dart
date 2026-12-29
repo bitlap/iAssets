@@ -202,6 +202,9 @@ const Map<String, String> stringsDe = {
   "shareReportNotes":
       "Diese Notiz für relevante Berichte an das Modell senden.",
   "newsRefreshHint": "Nachrichten werden ohne KI aktualisiert. Sie können verspätet oder unvollständig sein.",
+  "autoTranslateTitles": "Überschriften automatisch übersetzen",
+  "showOriginalTitles": "Originaltitel anzeigen",
+  "translateTitles": "Überschriften übersetzen",
   "reportSelected": "Ausgewählte Meldungen",
   "reportCandidates": "Artikel zur Auswahl",
   "reportSample": "Stichprobe",

@@ -78,6 +78,7 @@ part 'explore_memory.dart';
 part 'explore_history.dart';
 part 'explore_news.dart';
 part 'report_reader.dart';
+part 'headlines.dart';
 part 'evidence_details.dart';
 part 'explore_filter_tabs.dart';
 part 'note_details.dart';
@@ -307,6 +308,7 @@ class _ExplorePageState extends State<ExplorePage>
   void initState() {
     super.initState();
     L10n.notifier.addListener(_languageChanged);
+    unawaited(desk.headlines.initialize());
     _load();
     unawaited(_loadCompanyNames());
   }
@@ -706,6 +708,41 @@ class _ExplorePageState extends State<ExplorePage>
       itemBuilder: (_) => [
         entry(Icons.hub_outlined, 'exploreModel', _models),
         entry(Icons.rss_feed, 'exploreFeed', () => _edit(_Section.feed)),
+        if (desk.headlines.available)
+          PopupMenuItem<VoidCallback>(
+            key: const ValueKey('auto-headlines'),
+            value: () async {
+              try {
+                await desk.headlines.setAutomatic(!desk.headlines.automatic);
+              } catch (_) {
+                if (mounted) {
+                  CenterToast.error(context, L10n.t('operationStorageError'));
+                }
+              }
+            },
+            child: Row(
+              spacing: 12,
+              children: [
+                Icon(
+                  Icons.translate_rounded,
+                  size: 20,
+                  color: AppColors.accent,
+                ),
+                Expanded(
+                  child: Text(
+                    L10n.t('autoTranslateTitles'),
+                    style: _ExploreText.title,
+                  ),
+                ),
+                IgnorePointer(
+                  child: appSwitch(
+                    value: desk.headlines.automatic,
+                    onChanged: (_) {},
+                  ),
+                ),
+              ],
+            ),
+          ),
       ],
     );
   }

@@ -1,5 +1,5 @@
-• Rifiuta la condivisione dei dati al primo report nel cloud. La generazione deve interrompersi. Riprova e accetta per continuare.
-• Se una fonte non restituisce testo, il report combinato deve usare gli altri report validi e indicare la fonte esclusa.
+• Su iOS 26 o versioni successive, installa i pacchetti di lingue offline e verifica che i titoli siano tradotti nella lingua dell’app.
+• Tocca il pulsante di traduzione per vedere il testo originale. Confronta le due versioni nei dettagli. Se manca la traduzione, deve restare visibile l’originale.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

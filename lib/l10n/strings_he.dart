@@ -198,6 +198,9 @@ const Map<String, String> stringsHe = {
   "shareReportNotes": "שליחת ההערה למודל לצורך הכנת דוחות קשורים.",
   "newsRefreshHint":
       "רענון החדשות אינו משתמש בבינה מלאכותית. ייתכנו עיכובים או פרטים חסרים.",
+  "autoTranslateTitles": "תרגום כותרות אוטומטי",
+  "showOriginalTitles": "הצגת הכותרות המקוריות",
+  "translateTitles": "תרגום כותרות",
   "reportSelected": "כתבות שנבחרו",
   "reportCandidates": "כתבות לבחירה",
   "reportSample": "כתבות במדגם",

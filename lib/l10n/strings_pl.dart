@@ -202,6 +202,9 @@ const Map<String, String> stringsPl = {
   "shareReportNotes":
       "Wyślij tę notatkę do modelu na potrzeby powiązanych raportów.",
   "newsRefreshHint": "Odświeżanie wiadomości nie wymaga AI. Informacje mogą być opóźnione lub niepełne.",
+  "autoTranslateTitles": "Automatycznie tłumacz nagłówki",
+  "showOriginalTitles": "Pokaż oryginalne nagłówki",
+  "translateTitles": "Przetłumacz nagłówki",
   "reportSelected": "Wybrane wiadomości",
   "reportCandidates": "Artykuły do wyboru",
   "reportSample": "Artykuły w próbie",

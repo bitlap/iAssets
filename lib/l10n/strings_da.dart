@@ -201,6 +201,9 @@ const Map<String, String> stringsDa = {
   "shareReportNotes": "Send denne note til modellen ved relevante rapporter.",
   "newsRefreshHint":
       "Nyheder opdateres uden AI. De kan være forsinkede eller ufuldstændige.",
+  "autoTranslateTitles": "Oversæt overskrifter automatisk",
+  "showOriginalTitles": "Vis originale overskrifter",
+  "translateTitles": "Oversæt overskrifter",
   "reportSelected": "Valgte nyheder",
   "reportCandidates": "Artikler til udvælgelse",
   "reportSample": "Artikler i stikprøven",

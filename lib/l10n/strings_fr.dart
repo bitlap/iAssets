@@ -201,6 +201,9 @@ const Map<String, String> stringsFr = {
   "shareReportNotes":
       "Envoyer cette note au modèle pour les rapports pertinents.",
   "newsRefreshHint": "L’actualisation se fait sans IA. Les actualités peuvent être tardives ou incomplètes.",
+  "autoTranslateTitles": "Traduire les titres automatiquement",
+  "showOriginalTitles": "Voir les titres d’origine",
+  "translateTitles": "Traduire les titres",
   "reportSelected": "Articles retenus",
   "reportCandidates": "Articles à trier",
   "reportSample": "Articles retenus",

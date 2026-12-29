@@ -1,5 +1,5 @@
-• Odmów udostępniania danych przy pierwszym raporcie w chmurze. Tworzenie raportu powinno się zatrzymać. Spróbuj ponownie i wyraź zgodę, aby kontynuować.
-• Jeśli dla jednego źródła brakuje tekstu, raport zbiorczy powinien wykorzystać pozostałe prawidłowe raporty i wskazać pominięte źródło.
+• W iOS 26 lub nowszym zainstaluj pakiety językowe offline i sprawdź, czy nagłówki są tłumaczone na język aplikacji.
+• Stuknij przycisk tłumaczenia, aby zobaczyć oryginał. Porównaj obie wersje w szczegółach. Gdy brak tłumaczenia, powinien być widoczny oryginał.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

@@ -89,7 +89,6 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
     int? number,
     int? reportCount,
     ({String host, ResearchBranch branch})? group,
-    String? translation,
     VoidCallback? onTap,
   }) {
     final metadata = [
@@ -112,16 +111,12 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
             _ => e.source.host == group?.host ? null : e.source.host,
           };
     return appOptionTile(
-      title: Text(
-        '${number == null ? '' : '[$number] '}${translation ?? e.fact}',
-        style: _ExploreText.title,
-      ),
+      title: _Headline(desk, e.fact, number: number),
       subtitle: _tileDetail(
         Column(
           spacing: AppLayout.listItemGap,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (translation != null) Text(e.fact, style: _ExploreText.detail),
             if (metadata.isNotEmpty)
               Text(metadata.join(' · '), style: _ExploreText.detail),
             if (credit != null)
@@ -266,12 +261,12 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
     }
     final target = L10n.currentLocale.toLanguageTag();
     final translations = !preview && Platform.isIOS
-        ? reportTranslations(r, target)
+        ? reportTranslations(r, target, includeTitles: false)
         : null;
     final closed = Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (ctx) => _frame(
-          ctx,
+        builder: (ctx) => _HeadlinePage(
+          desk,
           L10n.t('exploreReport'),
           FutureBuilder<Map<String, String>>(
             future: translations,
@@ -402,7 +397,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                                     '[${index + 1}]',
                                     overflow: TextOverflow.ellipsis,
                                   ),
-                                  tooltip: translated[event.fact] ?? event.fact,
+                                  tooltip: event.fact,
                                   visualDensity: VisualDensity.compact,
                                   onPressed: () => _open(event),
                                 ),
@@ -423,11 +418,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                       icon: Icons.library_books_outlined,
                       subtitle: r.review == null ? _summary(r) : null,
                       count: cited.length,
-                      item: (i) => _row(
-                        cited[i],
-                        number: i + 1,
-                        translation: translated[cited[i].fact],
-                      ),
+                      item: (i) => _row(cited[i], number: i + 1),
                     ),
                     _gap,
                   ],

@@ -199,6 +199,9 @@ const Map<String, String> stringsMs = {
   "shareReportNotes": "Hantar nota ini kepada model untuk laporan berkaitan.",
   "newsRefreshHint":
       "Berita dikemas kini tanpa AI. Berita mungkin lewat atau tidak lengkap.",
+  "autoTranslateTitles": "Terjemah tajuk secara automatik",
+  "showOriginalTitles": "Tunjukkan tajuk asal",
+  "translateTitles": "Terjemah tajuk",
   "reportSelected": "Berita terpilih",
   "reportCandidates": "Berita calon",
   "reportSample": "Sampel berita",

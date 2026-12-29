@@ -1,5 +1,5 @@
-• Weiger het delen van gegevens bij het eerste cloudrapport. Het maken van het rapport moet stoppen. Probeer het opnieuw en geef toestemming om door te gaan.
-• Als een bron geen rapporttekst oplevert, moet het gecombineerde rapport de overige geldige rapporten gebruiken en de overgeslagen bron vermelden.
+• Installeer op iOS 26 of nieuwer de offline taalpakketten en controleer of de koppen in de taal van de app verschijnen.
+• Tik op de vertaalknop om het origineel te zien. Vergelijk beide versies in de detailweergave. Zonder vertaling moet het origineel zichtbaar blijven.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

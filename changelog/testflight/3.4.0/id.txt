@@ -1,5 +1,5 @@
-• Tolak berbagi data saat membuat laporan cloud pertama. Proses harus berhenti. Coba lagi dan izinkan berbagi untuk melanjutkan.
-• Jika satu sumber tidak menghasilkan teks laporan, laporan gabungan harus menggunakan laporan valid lainnya dan mencantumkan sumber yang dilewati.
+• Di iOS 26 atau lebih baru, instal paket bahasa luring dan periksa apakah judul berita diterjemahkan ke bahasa aplikasi.
+• Ketuk tombol terjemahan untuk melihat judul asli. Bandingkan keduanya di halaman detail. Jika terjemahan tidak tersedia, judul asli harus tetap terlihat.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

@@ -197,6 +197,9 @@ const Map<String, String> stringsEn = {
   "shareReportNotes": "Send this note to the model for relevant reports.",
   "newsRefreshHint":
       "Refreshing news doesn’t use AI. Updates may be delayed or incomplete.",
+  "autoTranslateTitles": "Auto-translate headlines",
+  "showOriginalTitles": "Show original headlines",
+  "translateTitles": "Translate headlines",
   "reportSelected": "Selected stories",
   "reportCandidates": "Candidate stories",
   "reportSample": "Sampled stories",

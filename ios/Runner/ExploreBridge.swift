@@ -117,6 +117,11 @@ final class ExploreBridge {
     let args = call.arguments as? [String: Any] ?? [:]
     let center = UNUserNotificationCenter.current()
     switch call.method {
+    case "canTranslateHeadlines":
+      #if canImport(Translation)
+      if #available(iOS 26.0, *) { return result(true) }
+      #endif
+      result(false)
     case "reportTranslations":
       #if canImport(Translation)
       if #available(iOS 26.0, *),

@@ -1,5 +1,5 @@
-• Lehne beim ersten Cloud-Bericht die Datenfreigabe ab. Die Erstellung sollte stoppen. Versuche es erneut und stimme zu, um fortzufahren.
-• Liefert eine Quelle keinen Berichtstext, sollte der Gesamtbericht die übrigen gültigen Berichte nutzen und die ausgelassene Quelle nennen.
+• Installiere unter iOS 26 oder neuer die Offline-Sprachpakete und prüfe, ob Überschriften in der App-Sprache erscheinen.
+• Tippe zum Anzeigen des Originals auf das Übersetzungssymbol. Vergleiche beide Fassungen in der Detailansicht. Fehlt die Übersetzung, sollte das Original sichtbar bleiben.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

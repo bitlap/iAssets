@@ -365,12 +365,7 @@ class _MemoryPageState extends State<_MemoryPage>
           _options([
             for (final row in v.entries)
               appOptionTile(
-                title: Text(
-                  row.event.fact,
-                  style: _ExploreText.title,
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                ),
+                title: _Headline(desk, row.event.fact, maxLines: 3),
                 subtitle: _tileDetail(
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -409,8 +404,8 @@ class _MemoryPageState extends State<_MemoryPage>
   }
 
   @override
-  Widget build(BuildContext context) => _frame(
-    context,
+  Widget build(BuildContext context) => _HeadlinePage(
+    desk,
     L10n.t('memoryTitle'),
     FutureBuilder<MemoryReview>(
       future: result,

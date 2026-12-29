@@ -1,5 +1,5 @@
-• Recuse o compartilhamento de dados no primeiro relatório na nuvem. A geração deve parar. Tente de novo e autorize para continuar.
-• Se uma fonte não retornar texto, o relatório consolidado deve usar os demais relatórios válidos e indicar a fonte ignorada.
+• No iOS 26 ou posterior, instale os pacotes de idiomas offline e confira se as manchetes são traduzidas para o idioma do app.
+• Toque no botão de tradução para ver o original. Compare as versões nos detalhes. Sem tradução, o original deve continuar visível.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

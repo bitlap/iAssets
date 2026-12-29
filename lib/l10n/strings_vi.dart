@@ -201,6 +201,9 @@ const Map<String, String> stringsVi = {
   "shareReportNotes": "Gửi ghi chú này cho mô hình khi tạo báo cáo liên quan.",
   "newsRefreshHint":
       "Làm mới tin không dùng AI. Tin có thể đến chậm hoặc không đầy đủ.",
+  "autoTranslateTitles": "Tự động dịch tiêu đề tin",
+  "showOriginalTitles": "Hiển thị tiêu đề gốc",
+  "translateTitles": "Dịch tiêu đề",
   "reportSelected": "Tin đã chọn",
   "reportCandidates": "Tin chờ chọn",
   "reportSample": "Tin trong mẫu",

@@ -1,5 +1,5 @@
-• Při první zprávě v cloudu odmítněte sdílení dat. Tvorba se má zastavit. Zkuste to znovu a sdílení povolte.
-• Pokud u jednoho zdroje chybí text, souhrn má využít ostatní platné zprávy a uvést vynechaný zdroj.
+• V iOS 26 nebo novějším nainstalujte offline jazykové balíčky a ověřte překlad titulků do jazyka aplikace.
+• Tlačítkem překladu zobrazte originál a v detailu porovnejte obě verze. Bez překladu má zůstat vidět originál.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

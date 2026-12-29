@@ -200,6 +200,9 @@ const Map<String, String> stringsNl = {
   "shareReportNotes":
       "Stuur deze notitie naar het model voor relevante rapporten.",
   "newsRefreshHint": "Nieuws wordt zonder AI bijgewerkt. Berichten kunnen vertraagd of onvolledig zijn.",
+  "autoTranslateTitles": "Koppen automatisch vertalen",
+  "showOriginalTitles": "Originele koppen tonen",
+  "translateTitles": "Koppen vertalen",
   "reportSelected": "Geselecteerde berichten",
   "reportCandidates": "Te beoordelen artikelen",
   "reportSample": "Artikelen in steekproef",

@@ -1,5 +1,5 @@
-• Kiellä tietojen jakaminen ensimmäistä pilviraporttia luotaessa. Luonnin pitäisi pysähtyä. Yritä uudelleen ja salli jakaminen jatkaaksesi.
-• Jos yhdestä lähteestä ei saada raporttitekstiä, yhteenvedon pitäisi käyttää muita kelvollisia raportteja ja mainita ohitettu lähde.
+• Asenna offline-kielipaketit iOS 26:ssa tai uudemmassa ja tarkista, että otsikot käännetään sovelluksen kielelle.
+• Näytä alkuperäinen otsikko käännöspainikkeella ja vertaa versioita tiedoissa. Jos käännöstä ei ole, alkuperäisen tulee näkyä.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

@@ -385,9 +385,9 @@
     }
   ],
   "review": {
-    "uiSha256": "fae22b347480e6830822bb19a1184336a9c1314d2d384c687d82dad04afa6230",
+    "uiSha256": "50bf726b8311ded7172fd6a486d40f8a56185b4e9d4f05be60e599f2ea91c5a3",
     "iosManifestSha256": "cbd66a0c3c96da1ff4d2d7157f8bf233ab5f7567ae3f2150063f21d2d13ca070",
     "androidCaptureSha256": "067d6b939b5b37cbe3fa601d5bf3b5b6e9f46496d30d0ab0ffd4ebb6abd51ae0",
-    "reason": "复核手机和平板中英繁三语共 36 张截图。筛选、选源及统计变更仅涉及 AI 投研内部，官网六个主打场景和股票入口未改变。"
+    "reason": "已复核手机和平板中英繁三语共 36 张。仅 iOS 投研新增本机标题翻译与切换，Android 主打场景和股票入口未变。"
   }
 }

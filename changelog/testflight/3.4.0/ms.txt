@@ -1,5 +1,5 @@
-• Tolak perkongsian data semasa menjana laporan awan pertama. Proses sepatutnya berhenti. Cuba lagi dan benarkan perkongsian untuk meneruskan.
-• Jika satu sumber tidak memberikan teks laporan, laporan gabungan harus menggunakan laporan lain yang sah dan menyenaraikan sumber yang dilangkau.
+• Pada iOS 26 atau lebih baharu, pasang pek bahasa luar talian dan semak sama ada tajuk berita diterjemahkan ke bahasa aplikasi.
+• Ketik butang terjemahan untuk melihat tajuk asal. Bandingkan kedua-dua versi dalam butiran. Jika tiada terjemahan, tajuk asal perlu kekal dipaparkan.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

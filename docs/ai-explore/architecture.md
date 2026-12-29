@@ -302,19 +302,24 @@ flowchart TB
 
 ## 本地存储
 
-[SQLite](../../lib/ai/storage/research_database.dart) 位于应用支持目录 `explore/v4/research.sqlite`，包含 21 张业务表和 1 张 FTS5 全文检索虚拟表。数据库操作在独立 isolate 中执行，研究记录不参与资产同步或导出。
+[SQLite](../../lib/ai/storage/research_database.dart) 位于应用支持目录 `explore/v4/research.sqlite`，包含 24 张业务表和 1 张 FTS5 全文检索虚拟表。数据库操作在独立 isolate 中执行，研究记录不参与资产同步或导出。
 
 首次启用新库时直接建表，旧内测库不导入、不覆盖。数据库版本与资产备份格式相互独立。
 
 | 数据 | 表 | 用途 |
 |---|---|---|
-| 全局配置 | `settings`、`feed_library`、`model_library` | 初始化状态、资讯源库和模型配置 |
+| 全局配置 | `settings`、`feed_library`、`model_library` | 初始化状态、标题翻译偏好、资讯源库和模型配置 |
+| 标题译文 | `headline_translations` | 标题与目标语言的联合摘要、公开标题译文 |
 | 智能体 | `researchers`、`agent_stocks`、`feeds` | 研究设置、有序股票列表和订阅 |
 | 原文缓存 | `article_cache`、`article_refs` | 文件索引、冷却、在途请求和资讯修订关联 |
 | 自动任务 | `report_jobs` | 最近执行时段及各来源或主题的输入摘要 |
 | 采集与检索 | `feed_throttle`、`feed_alerts`、`checkpoints`、`evidence`、`watches`、`search_index` | 站点冷却、设备提醒间隔与内容去重、刷新批次、资讯修订、跟踪词和全文检索 |
 | 研究记录 | `reports`、`report_prompts`、`report_feedback`、`report_evidence`、`report_relations`、`notes` | 报告、提示词、评价、引文、来源关系和笔记 |
 | 用量与缓存 | `model_usage`、`model_tokens`、`model_cache` | 按模型统计次数和 Token，按智能体隔离模型请求结果 |
+
+**[标题翻译](../../lib/ai/storage/headline_translations.dart)**
+
+列表先显示原文或内存中的译文。距可视区域 100 个逻辑像素以内的标题按 App 语言分批处理，每批最多 12 条。跨智能体合并相同请求，先查内存（256 条）和 SQLite（最近写入的 2,048 条），再用 iOS 26 及以上已安装的语言包翻译缺失项。仅缓存有效译文，切换原文或语言时忽略过期回调。
 
 **资讯修订与原文缓存**
 

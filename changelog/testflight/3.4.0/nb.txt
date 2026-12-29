@@ -1,5 +1,5 @@
-• Avslå datadeling når du lager den første rapporten i skyen. Opprettelsen skal stoppe. Prøv igjen og tillat deling for å fortsette.
-• Hvis én kilde mangler rapporttekst, skal den samlede rapporten bruke de andre gyldige rapportene og vise hvilken kilde som ble utelatt.
+• Installer frakoblede språkpakker på iOS 26 eller nyere, og sjekk at overskriftene oversettes til språket i appen.
+• Trykk på oversettelsesknappen for å se originalen. Sammenlign begge versjonene i detaljvisningen. Uten oversettelse skal originalen vises.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

@@ -1,0 +1,188 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+
+import '../feeds/feed_source.dart';
+import '../platform/research_channel.dart';
+import 'research_database.dart';
+
+typedef TranslateBatch = Future<Map<String, String>> Function(
+  List<String> lines,
+  String target,
+);
+
+/// Public headline display only. Never store report text, notes or article URLs.
+class HeadlineTranslations extends ChangeNotifier {
+  HeadlineTranslations(this.db, {TranslateBatch? translate})
+    : _translate = translate ?? _native,
+      _injected = translate != null;
+  final ResearchDatabase? db;
+  final TranslateBatch _translate;
+  final bool _injected;
+  bool available = false;
+  bool automatic = true;
+  bool saving = false;
+  Future<void>? _ready;
+  Future<void> initialize() => _ready ??= _load();
+
+  Future<void> _load() async {
+    if (!_injected && !Platform.isIOS) return;
+    try {
+      if (!_injected &&
+          await exploreChannel.invokeMethod<bool>('canTranslateHeadlines') !=
+              true) {
+        return;
+      }
+      automatic =
+          await db?.run(
+            (d) => d
+                .select("SELECT 1 FROM settings WHERE key='original-headlines'")
+                .isEmpty,
+          ) ??
+          true;
+      available = true;
+      notifyListeners();
+    } catch (_) {
+      // A missing bridge or unreadable preference must never hide a headline.
+    }
+  }
+
+  Future<void> setAutomatic(bool next) async {
+    if (saving || next == automatic) return;
+    saving = true;
+    notifyListeners();
+    try {
+      await db?.run(
+        (d) => d.execute(
+          next
+              ? "DELETE FROM settings WHERE key='original-headlines'"
+              : "INSERT OR IGNORE INTO settings VALUES('original-headlines')",
+        ),
+      );
+      automatic = next;
+    } finally {
+      saving = false;
+      notifyListeners();
+    }
+  }
+
+  static Future<Map<String, String>> _native(
+    List<String> lines,
+    String target,
+  ) async =>
+      await exploreChannel
+          .invokeMapMethod<String, String>('reportTranslations', {
+            'lines': lines,
+            'target': target,
+          })
+          .timeout(const Duration(seconds: 12)) ??
+      const {};
+
+  final _memory = <(String, String), String>{};
+  final _pending = <(String, String), Completer<String?>>{};
+  bool _working = false;
+
+  String? peek(String text, String target) => _memory[(text, target)];
+  Future<String?> lookup(String text, String target) {
+    final key = (text, target);
+    if (!available || text.trim().isEmpty || target.isEmpty) {
+      return Future.value();
+    }
+    final hit = _memory[key];
+    if (hit != null) return Future.value(hit);
+    final future = _pending.putIfAbsent(key, Completer<String?>.new).future;
+    if (!_working) {
+      _working = true;
+      Timer.run(_drain);
+    }
+    return future;
+  }
+
+  Future<void> _drain() async {
+    while (_pending.isNotEmpty) {
+      final target = _pending.keys.first.$2;
+      final lines = _pending.keys
+          .where((k) => k.$2 == target)
+          .take(12)
+          .map((k) => k.$1)
+          .toList();
+      final keys = {
+        for (final text in lines)
+          text: researchId('headline-v1\u0000$target\u0000$text'),
+      };
+      final values = <String, String>{};
+      try {
+        final cached = await _read(db, keys.values.toList());
+        for (final text in lines) {
+          if (cached[keys[text]] case final value?) values[text] = value;
+        }
+        final missing = lines
+            .where((line) => !values.containsKey(line))
+            .toList();
+        if (missing.isNotEmpty) {
+          final translated = await _translate(missing, target);
+          final writes = <String, String>{};
+          for (final original in missing) {
+            final value = translated[original]?.trim();
+            if (value == null || value.isEmpty || value == original) continue;
+            values[original] = value;
+            writes[keys[original]!] = value;
+          }
+          if (writes.isNotEmpty) await _write(db, writes);
+        }
+      } catch (_) {
+        // No negative entries: a language pack may be installed later.
+      } finally {
+        for (final text in lines) {
+          final key = (text, target);
+          final value = values[text];
+          if (value != null) _memory[key] = value;
+          _pending.remove(key)!.complete(value);
+        }
+        while (_memory.length > 256) {
+          _memory.remove(_memory.keys.first);
+        }
+      }
+    }
+    _working = false;
+  }
+
+  static Future<Map<String, String>> _read(
+    ResearchDatabase? db,
+    List<String> keys,
+  ) async {
+    if (db == null) return {};
+    try {
+      return await db.run((d) {
+        final placeholders = List.filled(keys.length, '?').join(',');
+        return {
+          for (final row in d.select(
+            'SELECT digest,title FROM headline_translations WHERE digest IN ($placeholders)',
+            keys,
+          ))
+            row['digest'] as String: row['title'] as String,
+        };
+      });
+    } catch (_) {
+      return {};
+    }
+  }
+
+  static Future<void> _write(
+    ResearchDatabase? db,
+    Map<String, String> entries,
+  ) async {
+    await db?.run((d) {
+      for (final e in entries.entries) {
+        d.execute('INSERT OR REPLACE INTO headline_translations VALUES(?,?)', [
+          e.key,
+          e.value,
+        ]);
+      }
+      d.execute(
+        'DELETE FROM headline_translations WHERE rowid IN (SELECT rowid FROM headline_translations ORDER BY rowid DESC LIMIT -1 OFFSET 2048)',
+      );
+    });
+  }
+}
