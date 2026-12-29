@@ -385,9 +385,9 @@
     }
   ],
   "review": {
-    "uiSha256": "8b813b24080f8d3a9f2f535a0a041ba9d7b837c6dc674d124148b6cbdec07027",
+    "uiSha256": "c3c35242457bf7d6410a1836ca650c2ba9cefb85802e6def21e68904bb12a3f9",
     "iosManifestSha256": "cbd66a0c3c96da1ff4d2d7157f8bf233ab5f7567ae3f2150063f21d2d13ca070",
     "androidCaptureSha256": "067d6b939b5b37cbe3fa601d5bf3b5b6e9f46496d30d0ab0ffd4ebb6abd51ae0",
-    "reason": "已复核手机和平板三语共 36 张展示图。AI 模型说明和资讯详情调整不涉及六个主打场景。"
+    "reason": "复核 Android 手机和平板三语共 36 张图。仅移除 AI 投研资讯详情中的摘要标签，展示场景不变。"
   }
 }

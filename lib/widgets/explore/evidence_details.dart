@@ -272,7 +272,7 @@ class _ArticleSummaryState extends State<_ArticleSummary> {
     final label = switch (value?.kind) {
       ArticleKind.excerpt => 'articleExcerpt',
       ArticleKind.page => 'articleToolSummary',
-      _ => 'inputSummary',
+      _ => null,
     };
     final text = value?.text;
     final display = text != null && text.runes.length > 600
@@ -282,7 +282,8 @@ class _ArticleSummaryState extends State<_ArticleSummary> {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: AppLayout.listItemGap,
       children: [
-        if (display != null) Text(L10n.t(label), style: _ExploreText.title),
+        if (display != null && label != null)
+          Text(L10n.t(label), style: _ExploreText.detail),
         if (display != null)
           _ReadingText(
             widget.desk,
