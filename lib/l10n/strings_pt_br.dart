@@ -152,7 +152,7 @@ const Map<String, String> stringsPtBr = {
   "aiNoMatch": "Nenhum resultado",
   "reportProcessed": "Fontes processadas",
   "reportElapsed": "Tempo decorrido",
-  "reportScreening": "Filtrando manchetes",
+  "reportScreening": "Filtrando notícias",
   "reportReading": "Verificando artigos originais",
   "reportWriting": "Criando relatório da fonte",
   "reportCombining": "Combinando relatórios das fontes",
@@ -179,7 +179,7 @@ const Map<String, String> stringsPtBr = {
   "reuseReports": "Reutilizar relatórios se as notícias não mudarem",
   "reuseReportsHint": "Se desativado, os pedidos manuais repetem a análise e podem gerar cobranças. As tarefas automáticas continuam ignorando notícias sem alterações.",
   "combinedSourceLimit": "Limite de fontes por relatório consolidado",
-  "combinedSourceHint": "Até {count} fontes pela data da notícia relevante mais recente de cada uma.",
+  "combinedSourceHint": "Até {count} fontes, com as notícias relevantes mais recentes primeiro. Buscas gerais só preenchem vagas restantes.",
   "trendCountHint": "Até {count} notícias de diferentes períodos e fontes.",
   "trendCount": "Máximo de notícias por relatório de tendências",
   "webArticleLimit": "Máx. de artigos por fonte",
@@ -199,13 +199,14 @@ const Map<String, String> stringsPtBr = {
   "shareReportNotes":
       "Enviar esta nota ao modelo para relatórios relacionados.",
   "newsRefreshHint": "A atualização das notícias não usa IA. As informações podem chegar com atraso ou estar incompletas.",
+  "reportSelected": "Notícias selecionadas",
   "reportCandidates": "Notícias candidatas",
   "reportSample": "Notícias da amostra",
   "reportBasicData": "Padrão · Títulos e resumos disponíveis",
   "reportDeepData": "Pesquisa aprofundada · Artigos originais mais recentes, depois resumos e por fim títulos",
   "combinedFee":
       "A IA reúne os relatórios de cada fonte. Pode haver várias cobranças.",
-  "sourceReportFee": "A IA seleciona notícias para o relatório pela fonte e pelo título. Pode haver várias cobranças.",
+  "sourceReportFee": "A seleção usa títulos e resumos disponíveis. Pode haver várias cobranças.",
   "combinedReport": "Relatório consolidado",
   "reviewFee":
       "A IA analisa as notícias do período escolhido. Pode haver cobrança.",
@@ -220,8 +221,7 @@ const Map<String, String> stringsPtBr = {
   "issuerNews": "Comunicados da empresa",
   "gdeltHint": "Ao atualizar, palavras-chave da empresa são enviadas ao GDELT. Há um limite de solicitações.",
   "researchStocks": "Ações vinculadas",
-  "researchStockHint":
-      "A IA seleciona notícias para o relatório pela fonte e pelo título.",
+  "researchStockHint": "A IA avalia títulos e resumos com base no objetivo e nas ações vinculadas. Todas as notícias continuam visíveis.",
   "unlinkAgentSources": "Ao salvar, estas fontes serão desvinculadas e seus arquivos serão apagados apenas para este agente.",
   "researchGlobal": "Uso compartilhado. Alterar ou remover uma URL apaga seu histórico para os agentes vinculados.",
   "researchMacroDesc": "Acompanhar o Fed, o crescimento e a inflação dos EUA.",

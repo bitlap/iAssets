@@ -5,6 +5,11 @@ import 'package:http/http.dart' as http;
 import 'package:sqlite3/sqlite3.dart' show SqliteException;
 import 'package:xml/xml.dart';
 
+/// A valid, explicit abstention. Never infer this from transport or parsing failures.
+class InsufficientEvidence implements Exception {
+  const InsufficientEvidence();
+}
+
 /// Only status and scheduling metadata may reach UI state. Never retain
 /// request URLs, headers, raw exceptions or provider response bodies.
 class ResearchFailure implements Exception {

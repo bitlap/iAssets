@@ -103,6 +103,41 @@ void main() {
       ),
   ];
   final synthesis = ReportSynthesis(sources);
+  test(
+    'insufficient evidence is distinct from failure and survives history',
+    () async {
+      final batch = SourceReportBatch();
+      await batch.collect(
+        'DBT',
+        () async => throw const InsufficientEvidence(),
+        combine: true,
+      );
+      expect(batch.finish, throwsA(isA<InsufficientEvidence>()));
+      expect(batch.omitted, isEmpty);
+      final input = ResearchReport(
+        DateTime.utc(2026),
+        'model',
+        events,
+        sources.first.claims,
+        sourceId: 'news',
+        selection: (candidates: 9, selected: 2, originals: 1, summaries: 1),
+      );
+      await batch.collect('News', () async => input, combine: true);
+      final combined = ResearchReport(
+        DateTime.utc(2026),
+        'model',
+        sources.first.events,
+        input.claims,
+        insufficientSources: batch.insufficient,
+        selection: ResearchReport.combineSelections(batch.finish()),
+      );
+      final restored = ResearchReport.fromJson(combined.toJson());
+      expect(restored.insufficientSources, ['DBT']);
+      expect(restored.selection, input.selection);
+      expect(restored.selectionCounts, (originals: 1, summaries: 1, titles: 0));
+      expect(restored.citations, hasLength(1));
+    },
+  );
   Future<ResearchReport?> empty() async =>
       throw const ResearchFailure('aiReportEmpty');
   final noBody = isA<ResearchFailure>().having(
@@ -274,7 +309,8 @@ void main() {
       for (final (output, reason) in [
         ('not json', 'aiReportFormat'),
         ('{"items":[null]}', 'aiReportFormat'),
-        ('{"items":[]}', 'aiReportEmpty'),
+        ('{"items":[]}', 'weakEvidence'),
+        ('[]', 'aiReportEmpty'),
         ('{"items":[{"text":" ","ids":[1]}]}', 'aiReportEmpty'),
         ('{"items":[{"text":"No source","ids":[3]}]}', 'aiReportCitation'),
         ('{"items":[{"text":"Source missing"}]}', 'aiReportCitation'),
@@ -293,7 +329,9 @@ void main() {
         await expectLater(
           provider.summarize(custom, events),
           throwsA(
-            isA<ResearchFailure>().having((e) => e.key, 'reason', reason),
+            reason == 'weakEvidence'
+                ? isA<InsufficientEvidence>()
+                : isA<ResearchFailure>().having((e) => e.key, 'reason', reason),
           ),
           reason: output,
         );

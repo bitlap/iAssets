@@ -107,7 +107,14 @@ extension ReportGeneration on ResearchDesk {
     var sourceStart = Duration.zero;
     String stories(String n) => '${L10n.t("reportNews")} $n';
     final headlineLimit = cache.headlineLimit(desk.transient);
-    Future<List<int>> screen(List<PublicEvidence> batch) async {
+    Future<List<int>> screen(
+      List<PublicEvidence> batch,
+      ArticleIndex metadata,
+    ) async {
+      final summaries = {
+        for (final e in batch)
+          if (metadata[e.id] case final meta?) e.id: meta.summary,
+      };
       final batchLimit = desk.transient
           ? headlineLimit
           : cache.screeningLimit(headlineLimit, batch.length);
@@ -118,7 +125,7 @@ extension ReportGeneration on ResearchDesk {
         onCapabilities: recordFeatures,
         stocks: snapshot.plan.stocks,
         prompts: prompts,
-      ).screen(config, batch, limit: batchLimit);
+      ).screen(config, batch, limit: batchLimit, summaries: summaries);
       if (desk.transient) {
         if (!await prepare(batch)) throw StateError('Screening cancelled');
         return send();
@@ -129,6 +136,7 @@ extension ReportGeneration on ResearchDesk {
         snapshot.plan.stocks,
         send,
         limit: batchLimit,
+        summaries: summaries,
         authorize: () => prepare(batch),
         prompts: prompts,
       );
@@ -172,6 +180,8 @@ extension ReportGeneration on ResearchDesk {
       ArticleIndex? metadata,
       List<ResearchReport>? inputs,
       List<String> omitted = const [],
+      List<String> insufficient = const [],
+      int? candidates,
       String? inputKey,
       ReportSynthesis? synthesis,
     }) async {
@@ -230,6 +240,7 @@ extension ReportGeneration on ResearchDesk {
             (r) =>
                 listEquals(r.sourceReportKeys, sourceKeys) &&
                 listEquals(r.omittedSources, omitted) &&
+                listEquals(r.insufficientSources, insufficient) &&
                 mapEquals(r.noteVersions, versions) &&
                 r.requestKey == request.fingerprint &&
                 r.sourceId == origin &&
@@ -339,6 +350,21 @@ extension ReportGeneration on ResearchDesk {
         noteVersions: versions,
         sourceReportKeys: sourceKeys,
         omittedSources: omitted,
+        insufficientSources: insufficient,
+        selection: inputs != null
+            ? ResearchReport.combineSelections(inputs)
+            : request.coverage == null
+            ? null
+            : (
+                candidates:
+                    candidates ??
+                    (review == null
+                        ? packet.length
+                        : review.current + review.previous),
+                selected: packet.length,
+                originals: 'O'.allMatches(request.coverage!).length,
+                summaries: 'S'.allMatches(request.coverage!).length,
+              ),
         sourceId: origin,
         coverage: request.coverage ?? previous?.coverage,
         originalCount: request.coverage == null
@@ -360,12 +386,19 @@ extension ReportGeneration on ResearchDesk {
     Future<ResearchReport?> summarizeReports(
       List<ResearchReport> reports, {
       List<String> omitted = const [],
+      List<String> insufficient = const [],
     }) async {
       final evidence = reports.expand((r) => r.events).toList();
       if (!await valid(evidence)) return null;
       final memory = journal.memoryFor(snapshot);
       final notes = memory.notes, feedback = memory.feedback;
-      final key = cache.combined(reports, notes, feedback, omitted: omitted);
+      final key = cache.combined(
+        reports,
+        notes,
+        feedback,
+        omitted: omitted,
+        insufficient: insufficient,
+      );
       if (!regenerate) {
         if (cache[key] case final hit?) return hit;
       }
@@ -406,6 +439,7 @@ extension ReportGeneration on ResearchDesk {
         inputKey: key,
         inputs: reports,
         omitted: omitted,
+        insufficient: insufficient,
       );
     }
 
@@ -439,14 +473,20 @@ extension ReportGeneration on ResearchDesk {
         if (!active()) return false;
         final ok = await batch.collect(
           labels[id] ?? items.first.source.host,
-          () => analyze(items, origin: id, metadata: metadata, inputKey: key),
+          () => analyze(
+            items,
+            origin: id,
+            metadata: metadata,
+            inputKey: key,
+            candidates: sources[id]!.length,
+          ),
           combine: combine,
         );
         return ok && active();
       }
 
       final bounded = combine && sources.length > snapshot.combinedSourceLimit;
-      final ranking = CombinedSources(snapshot.combinedSourceLimit);
+      final ranking = CombinedSources.forAgent(snapshot);
       final pending =
           <
             String,
@@ -487,7 +527,7 @@ extension ReportGeneration on ResearchDesk {
               cache[input]?.events ??
               await screenHeadlines(
                 entry.value,
-                screen,
+                (batch) => screen(batch, metadata),
                 limit: headlineLimit,
                 newestFirst: snapshot.webResearch && !desk.transient,
                 onBatch: (first, last, total) {
@@ -542,7 +582,11 @@ extension ReportGeneration on ResearchDesk {
       if (!combine && reports.length == 1) {
         result = reports.single;
       } else {
-        result = await summarizeReports(reports, omitted: batch.omitted);
+        result = await summarizeReports(
+          reports,
+          omitted: batch.omitted,
+          insufficient: batch.insufficient,
+        );
       }
     }
 

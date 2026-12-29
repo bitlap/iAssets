@@ -16,6 +16,7 @@ class ManualReportTask extends ChangeNotifier {
   ResearchReport? result;
   bool reused = false;
   ResearchFailure? failure;
+  String? notice;
 
   void cancel() {
     if (!running || cancelled) return;
@@ -110,7 +111,7 @@ extension ManualReports on ResearchDesk {
         regenerate: !agent.reuseReports,
         progress: task._update,
         onSource: (value) => task.source = value,
-        onEmpty: () => task.failure = const ResearchFailure('exploreEmptyFeed'),
+        onEmpty: () => task.notice = 'exploreEmptyFeed',
         review: review,
         topic: topic?.toLowerCase(),
         boundary: boundary,
@@ -120,7 +121,9 @@ extension ManualReports on ResearchDesk {
       );
       if (!active()) return task;
       if (result == null) {
-        task.failure ??= const ResearchFailure('exploreFailure');
+        if (task.notice == null) {
+          task.failure ??= const ResearchFailure('exploreFailure');
+        }
       } else {
         task.result = result;
         task.reused = previous == result || j.reports.firstOrNull != result;
@@ -132,6 +135,8 @@ extension ManualReports on ResearchDesk {
           );
         }
       }
+    } on InsufficientEvidence {
+      task.notice = 'weakEvidence';
     } catch (error) {
       task.failure = error is LimitReached
           ? const ResearchFailure('callsFull')

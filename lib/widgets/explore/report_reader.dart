@@ -304,6 +304,11 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                             ].join(' · '),
                             style: _ExploreText.detail,
                           ),
+                          if (r.insufficientSources.isNotEmpty)
+                            Text(
+                              '${L10n.t("weakEvidence")} · ${r.insufficientSources.join(" · ")}',
+                              style: _ExploreText.detail,
+                            ),
                           if (r.omittedSources.isNotEmpty)
                             Text(
                               '${L10n.t("reportOmitted")} · ${r.omittedSources.join(" · ")}',
@@ -313,7 +318,29 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                             ),
                           if (r.review != null)
                             Text(_summary(r), style: _ExploreText.detail),
-                          if (r.inputCounts case final counts?)
+                          if (r.selection case final stats?)
+                            Wrap(
+                              key: const ValueKey('report-selection'),
+                              spacing: AppLayout.sectionGap,
+                              runSpacing: AppLayout.listItemGap,
+                              children: [
+                                for (final (label, n) in [
+                                  ('reportCandidates', stats.candidates),
+                                  (
+                                    r.review == null
+                                        ? 'reportSelected'
+                                        : 'reportSample',
+                                    stats.selected,
+                                  ),
+                                  ('citedStories', r.citations.length),
+                                ])
+                                  Text(
+                                    _countLabel(label, n),
+                                    style: _ExploreText.detail,
+                                  ),
+                              ],
+                            ),
+                          if (r.selectionCounts case final counts?)
                             Wrap(
                               key: const ValueKey('report-input-counts'),
                               spacing: AppLayout.sectionGap,

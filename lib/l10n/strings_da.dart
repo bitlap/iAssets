@@ -153,7 +153,7 @@ const Map<String, String> stringsDa = {
   "aiNoMatch": "Ingen resultater",
   "reportProcessed": "Behandlede kilder",
   "reportElapsed": "Tid brugt",
-  "reportScreening": "Udvælger overskrifter",
+  "reportScreening": "Udvælger nyheder",
   "reportReading": "Tjekker originalartikler",
   "reportWriting": "Skriver kilderapport",
   "reportCombining": "Samler rapporter fra kilderne",
@@ -180,7 +180,7 @@ const Map<String, String> stringsDa = {
   "reuseReports": "Genbrug rapporter ved uændrede nyheder",
   "reuseReportsHint": "Slår du fra, gentages analysen ved manuelle anmodninger. Det kan koste penge. Automatiske opgaver springer stadig uændrede nyheder over.",
   "combinedSourceLimit": "Maks. kilder pr. samlet rapport",
-  "combinedSourceHint": "Vælg op til {count} kilder efter datoen for deres seneste relevante nyhed.",
+  "combinedSourceHint": "Op til {count} kilder med de nyeste relevante nyheder først. Brede søgninger fylder ledige pladser.",
   "trendCountHint":
       "Op til {count} nyheder fra forskellige perioder og kilder.",
   "trendCount": "Maks. antal nyheder i trendrapporten",
@@ -201,12 +201,13 @@ const Map<String, String> stringsDa = {
   "shareReportNotes": "Send denne note til modellen ved relevante rapporter.",
   "newsRefreshHint":
       "Nyheder opdateres uden AI. De kan være forsinkede eller ufuldstændige.",
+  "reportSelected": "Valgte nyheder",
   "reportCandidates": "Artikler til udvælgelse",
   "reportSample": "Artikler i stikprøven",
   "reportBasicData": "Standard · Overskrifter og tilgængelige resuméer",
   "reportDeepData": "Dybdegående analyse · Først de nyeste originaler, så resuméer og til sidst overskrifter",
   "combinedFee": "AI sammenfatter rapporterne fra de enkelte kilder. Der kan blive opkrævet flere gebyrer.",
-  "sourceReportFee": "AI vælger nyheder til rapporten ud fra kilde og overskrift. Flere gebyrer kan forekomme.",
+  "sourceReportFee": "Der vælges ud fra overskrifter og tilgængelige resuméer. Der kan opkræves flere gebyrer.",
   "combinedReport": "Samlet rapport",
   "reviewFee":
       "AI gennemgår nyheder fra den valgte periode. Der kan være gebyrer.",
@@ -221,8 +222,7 @@ const Map<String, String> stringsDa = {
   "issuerNews": "Virksomhedsnyheder",
   "gdeltHint": "Ved opdatering sendes virksomhedens søgeord til GDELT. Antallet af forespørgsler er begrænset.",
   "researchStocks": "Tilknyttede aktier",
-  "researchStockHint":
-      "AI vælger nyheder til rapporten ud fra kilde og overskrift.",
+  "researchStockHint": "AI vurderer overskrifter og resuméer ud fra dit mål og tilknyttede aktier. Alle nyheder forbliver synlige.",
   "unlinkAgentSources": "Når du gemmer, fjernes tilknytningen til disse kilder, og deres arkiv slettes kun for denne agent.",
   "researchGlobal": "Delt af alle. Ændring eller fjernelse af en URL sletter dens arkiv for alle tilknyttede analytikere.",
   "researchMacroDesc": "Følg Fed, vækst og inflation i USA.",

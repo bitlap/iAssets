@@ -89,7 +89,16 @@ Future<String> _render() async {
     '投研通用系统指令，含角色和研究目标',
     BriefProvider.instructions(agent.analysisPrompts),
   );
-  example('普通标题筛选，含关联股票', BriefProvider.screeningPrompt(events, stocks));
+  example(
+    '资讯筛选，含关联股票与已有摘要',
+    BriefProvider.screeningPrompt(
+      events,
+      stocks,
+      summaries: {
+        events.first.id: 'Operating cash flow rose as customers paid earlier.',
+      },
+    ),
+  );
   example(
     '深度研究返回全部相关编号的筛选模板，示例省略其余标题',
     BriefProvider.screeningPrompt(

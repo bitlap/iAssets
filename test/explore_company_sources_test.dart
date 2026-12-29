@@ -198,11 +198,15 @@ void main() {
     expect(matches.where((m) => m.inLibrary), hasLength(1));
     expect(picks('105.NVDA').map((m) => m.publisherLabel), [
       'sourceRegulator',
-      'sourceGovernment',
       'sourceIndustryMedia',
       'sourceRegulator',
+      'sourceGovernment',
       'sourceNewsSearch',
     ]);
+    final google = picks('105.GOOGL');
+    expect(google.first.kind, MatchKind.issuer);
+    expect(google.last.kind, MatchKind.search);
+    expect(google[google.length - 2].feed.purpose, 'DBT · Google');
     expect(picks('105.AAPL').first.publisherLabel, 'sourceRegulator');
     expect(CompanySources.extend(library, [shared.feed]), library);
     final stocks = [stock('105.AAPL'), stock('105.MSFT'), stock('106.KO')];

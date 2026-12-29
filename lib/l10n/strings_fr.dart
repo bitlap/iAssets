@@ -153,7 +153,7 @@ const Map<String, String> stringsFr = {
   "aiNoMatch": "Aucun résultat",
   "reportProcessed": "Sources traitées",
   "reportElapsed": "Temps écoulé",
-  "reportScreening": "Sélection des titres",
+  "reportScreening": "Sélection des articles",
   "reportReading": "Vérification des articles originaux",
   "reportWriting": "Rédaction du rapport de la source",
   "reportCombining": "Synthèse des rapports des sources",
@@ -180,7 +180,7 @@ const Map<String, String> stringsFr = {
   "reuseReports": "Réutiliser les rapports si les actualités sont inchangées",
   "reuseReportsHint": "Si vous désactivez cette option, les demandes manuelles relancent l’analyse et peuvent être facturées. Les tâches automatiques ignorent toujours les actualités inchangées.",
   "combinedSourceLimit": "Nombre maximal de sources par synthèse",
-  "combinedSourceHint": "Jusqu’à {count} sources, classées par date de publication de leur dernier article pertinent.",
+  "combinedSourceHint": "Jusqu’à {count} sources, par actualité des articles pertinents. Les recherches générales complètent la sélection si besoin.",
   "trendCountHint":
       "Jusqu’à {count} articles de différentes périodes et sources.",
   "trendCount": "Nombre maximal d’actualités par rapport de tendances",
@@ -201,12 +201,13 @@ const Map<String, String> stringsFr = {
   "shareReportNotes":
       "Envoyer cette note au modèle pour les rapports pertinents.",
   "newsRefreshHint": "L’actualisation se fait sans IA. Les actualités peuvent être tardives ou incomplètes.",
+  "reportSelected": "Articles retenus",
   "reportCandidates": "Articles à trier",
   "reportSample": "Articles retenus",
   "reportBasicData": "Standard · Titres et résumés disponibles",
   "reportDeepData": "Recherche approfondie · Articles les plus récents en priorité, puis résumés, puis titres",
   "combinedFee": "L’IA synthétise les rapports des différentes sources. Plusieurs frais peuvent s’appliquer.",
-  "sourceReportFee": "L’IA sélectionne les articles du rapport selon la source et le titre. Plusieurs frais sont possibles.",
+  "sourceReportFee": "Le tri utilise les titres et les résumés disponibles. Plusieurs frais sont possibles.",
   "combinedReport": "Rapport de synthèse",
   "reviewFee": "L’IA analyse les actualités de la période choisie. Des frais peuvent s’appliquer.",
   "getReport": "Obtenir le rapport",
@@ -219,8 +220,7 @@ const Map<String, String> stringsFr = {
   "issuerNews": "Communiqués de société",
   "gdeltHint": "L’actualisation envoie les mots-clés de l’entreprise à GDELT. La fréquence des requêtes est limitée.",
   "researchStocks": "Actions liées",
-  "researchStockHint":
-      "L’IA sélectionne les articles du rapport selon la source et le titre.",
+  "researchStockHint": "L’IA compare les titres et les résumés à votre objectif et aux actions associées. Tous les articles restent visibles.",
   "unlinkAgentSources": "L’enregistrement dissociera ces sources et effacera leurs archives pour cet agent uniquement.",
   "researchGlobal": "Flux communs. Modifier ou retirer une URL efface ses archives pour les agents liés.",
   "researchMacroDesc":

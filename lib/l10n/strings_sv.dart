@@ -154,7 +154,7 @@ const Map<String, String> stringsSv = {
   "aiNoMatch": "Inga träffar",
   "reportProcessed": "Bearbetade källor",
   "reportElapsed": "Förfluten tid",
-  "reportScreening": "Filtrerar rubriker",
+  "reportScreening": "Väljer nyheter",
   "reportReading": "Kontrollerar originalartiklar",
   "reportWriting": "Skriver källrapport",
   "reportCombining": "Sammanställer källrapporter",
@@ -181,7 +181,7 @@ const Map<String, String> stringsSv = {
   "reuseReports": "Återanvänd rapporter vid oförändrade nyheter",
   "reuseReportsHint": "Om du stänger av detta upprepas analysen vid manuella förfrågningar, vilket kan kosta pengar. Automatiska uppgifter hoppar fortfarande över oförändrade nyheter.",
   "combinedSourceLimit": "Max antal källor per samlad rapport",
-  "combinedSourceHint": "Välj upp till {count} källor efter när de publicerade sin senaste relevanta nyhet.",
+  "combinedSourceHint": "Upp till {count} källor med de senaste relevanta nyheterna först. Breda sökningar fyller bara lediga platser.",
   "trendCountHint":
       "Välj upp till {count} nyheter från olika perioder och källor.",
   "trendCount": "Max antal nyheter per trendrapport",
@@ -203,12 +203,13 @@ const Map<String, String> stringsSv = {
   "shareReportNotes":
       "Skicka anteckningen till modellen för relevanta rapporter.",
   "newsRefreshHint": "Nyheterna uppdateras utan AI. De kan vara försenade eller ofullständiga.",
+  "reportSelected": "Valda nyheter",
   "reportCandidates": "Artiklar för urval",
   "reportSample": "Artiklar i urvalet",
   "reportBasicData": "Standard · Rubriker och tillgängliga sammanfattningar",
   "reportDeepData": "Fördjupad analys · Först de senaste originalartiklarna, sedan sammanfattningar och sist rubriker",
   "combinedFee": "AI sammanställer rapporterna från de olika källorna. Flera avgifter kan tillkomma.",
-  "sourceReportFee": "AI väljer nyheter till rapporten utifrån källa och rubrik. Flera avgifter kan tillkomma.",
+  "sourceReportFee": "Urvalet bygger på rubriker och tillgängliga sammanfattningar. Flera avgifter kan tillkomma.",
   "combinedReport": "Samlad rapport",
   "reviewFee":
       "AI går igenom nyheterna för den valda perioden. Avgifter kan tillkomma.",
@@ -223,8 +224,7 @@ const Map<String, String> stringsSv = {
   "issuerNews": "Företagsnyheter",
   "gdeltHint": "Vid uppdatering skickas sökord för företaget till GDELT. Antalet förfrågningar är begränsat.",
   "researchStocks": "Kopplade aktier",
-  "researchStockHint":
-      "AI väljer nyheter till rapporten utifrån källa och rubrik.",
+  "researchStockHint": "AI bedömer rubriker och sammanfattningar utifrån målet och kopplade aktier. Alla nyheter visas fortfarande.",
   "unlinkAgentSources": "När du sparar kopplas dessa källor bort och deras arkiv rensas bara för den här agenten.",
   "researchGlobal": "Delas av alla. Om en URL ändras eller tas bort raderas dess arkiv för alla kopplade analytiker.",
   "researchMacroDesc": "Följ Fed, tillväxt och inflation i USA.",

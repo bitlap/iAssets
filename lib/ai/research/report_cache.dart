@@ -152,6 +152,7 @@ class _ReportCache {
           limit: screeningLimit(limit, events.length),
         ),
         ResearchLimits.screeningBatch,
+        ResearchLimits.screeningSummaryRunes,
       ]),
     );
     return 'report:source:$origin:$digest';
@@ -163,9 +164,11 @@ class _ReportCache {
     List<ResearchNote> notes,
     List<Json> feedback, {
     List<String> omitted = const [],
+    List<String> insufficient = const [],
   }) => _key([
     'combined-v2',
     if (omitted.isNotEmpty) omitted,
+    if (insufficient.isNotEmpty) {'insufficient': insufficient},
     language,
     agent.profile.toJson(),
     BriefProvider.instructions(prompts),
@@ -248,7 +251,7 @@ extension ReportLookup on ResearchDesk {
     final reports = <ResearchReport>[];
     final packets = sourcePackets(agent, events, j.origins);
     if (sourceId != null) packets.removeWhere((id, _) => id != sourceId);
-    final ranking = CombinedSources(agent.combinedSourceLimit);
+    final ranking = CombinedSources.forAgent(agent);
     final selections = <String, ResearchReport>{};
     for (final e in ranking.candidates(packets)) {
       final key = cache.source(

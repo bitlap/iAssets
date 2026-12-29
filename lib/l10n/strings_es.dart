@@ -153,7 +153,7 @@ const Map<String, String> stringsEs = {
   "aiNoMatch": "Sin resultados",
   "reportProcessed": "Fuentes procesadas",
   "reportElapsed": "Tiempo transcurrido",
-  "reportScreening": "Filtrando titulares",
+  "reportScreening": "Filtrando noticias",
   "reportReading": "Verificando artículos originales",
   "reportWriting": "Redactando el informe de la fuente",
   "reportCombining": "Combinando informes de las fuentes",
@@ -180,7 +180,7 @@ const Map<String, String> stringsEs = {
   "reuseReports": "Reutilizar informes si no hay cambios en las noticias",
   "reuseReportsHint": "Al desactivar esta opción, las solicitudes manuales repiten el análisis y pueden generar cargos. Las tareas automáticas siguen omitiendo noticias sin cambios.",
   "combinedSourceLimit": "Máximo de fuentes por informe combinado",
-  "combinedSourceHint": "Se eligen hasta {count} fuentes según la fecha de su última noticia relevante.",
+  "combinedSourceHint": "Hasta {count} fuentes por actualidad de las noticias relevantes. Las búsquedas generales solo completan los huecos.",
   "trendCountHint": "Hasta {count} noticias de distintos períodos y fuentes.",
   "trendCount": "Máximo de noticias por informe de tendencias",
   "webArticleLimit": "Máx. de artículos por fuente",
@@ -200,13 +200,15 @@ const Map<String, String> stringsEs = {
   "shareReportNotes":
       "Enviar esta nota al modelo para los informes relacionados.",
   "newsRefreshHint": "Actualizar las noticias no requiere IA. Pueden llegar tarde o estar incompletas.",
+  "reportSelected": "Noticias seleccionadas",
   "reportCandidates": "Artículos candidatos",
   "reportSample": "Artículos de la muestra",
   "reportBasicData": "Estándar · Titulares y resúmenes disponibles",
   "reportDeepData": "Investigación avanzada · Los artículos originales más recientes primero, luego resúmenes y por último titulares",
   "combinedFee":
       "La IA combina los informes de cada fuente. Puede haber varios cargos.",
-  "sourceReportFee": "La IA selecciona noticias por fuente y titular al generar el informe. Puede haber varios cargos.",
+  "sourceReportFee":
+      "Se usan titulares y resúmenes disponibles. Puede haber varios cargos.",
   "combinedReport": "Informe conjunto",
   "reviewFee":
       "La IA analiza las noticias del período elegido. Puede haber cargos.",
@@ -221,8 +223,7 @@ const Map<String, String> stringsEs = {
   "issuerNews": "Anuncios de la empresa",
   "gdeltHint": "Al actualizar se envían palabras clave de la empresa a GDELT. Hay límites de frecuencia.",
   "researchStocks": "Acciones vinculadas",
-  "researchStockHint":
-      "La IA selecciona noticias por fuente y titular al generar el informe.",
+  "researchStockHint": "La IA compara titulares y resúmenes con tu objetivo y las acciones vinculadas. Todas las noticias siguen visibles.",
   "unlinkAgentSources": "Al guardar, se desvincularán estas fuentes y se borrarán sus archivos solo para este agente.",
   "researchGlobal": "Uso compartido. Cambiar o quitar una URL borra su archivo para todos los agentes vinculados.",
   "researchMacroDesc":

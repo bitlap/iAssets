@@ -157,7 +157,7 @@ const Map<String, String> stringsTr = {
   "aiNoMatch": "Eşleşme yok",
   "reportProcessed": "İşlenen kaynaklar",
   "reportElapsed": "Geçen süre",
-  "reportScreening": "Başlıklar seçiliyor",
+  "reportScreening": "Haberler filtreleniyor",
   "reportReading": "Özgün makaleler kontrol ediliyor",
   "reportWriting": "Kaynak raporu yazılıyor",
   "reportCombining": "Kaynak raporları birleştiriliyor",
@@ -184,7 +184,7 @@ const Map<String, String> stringsTr = {
   "reuseReports": "Haberler değişmediyse raporları yeniden kullan",
   "reuseReportsHint": "Kapatırsanız manuel isteklerde analiz tekrarlanır ve ücret alınabilir. Otomatik görevler değişmeyen haberleri atlamaya devam eder.",
   "combinedSourceLimit": "Birleşik rapor için kaynak sınırı",
-  "combinedSourceHint": "Her kaynağın konuyla ilgili en son haberinin yayın tarihine göre en fazla {count} kaynak seçilir.",
+  "combinedSourceHint": "En güncel ilgili haberlere göre en fazla {count} kaynak. Genel aramalar yalnızca boş yerleri doldurur.",
   "trendCountHint":
       "Farklı dönem ve kaynaklardan en fazla {count} haber seçilir.",
   "trendCount": "Trend raporu başına en fazla haber sayısı",
@@ -203,12 +203,14 @@ const Map<String, String> stringsTr = {
   "exploreModel": "Yapay zekâ modelleri",
   "shareReportNotes": "İlgili raporlar için bu notu modele gönder.",
   "newsRefreshHint": "Haberler yapay zekâ kullanmadan yenilenir. Gecikmeler veya eksikler olabilir.",
+  "reportSelected": "Seçilen haberler",
   "reportCandidates": "Aday haberler",
   "reportSample": "Örneklemdeki haberler",
   "reportBasicData": "Standart · Başlıklar ve mevcut özetler",
   "reportDeepData": "Derin araştırma · Önce en yeni özgün metinler, sonra özet, son olarak başlık",
   "combinedFee": "Yapay zekâ her kaynağın raporunu birleştirir. Birden fazla ücret alınabilir.",
-  "sourceReportFee": "Yapay zekâ rapor için haberleri kaynak ve başlığa göre seçer. Birden fazla ücret alınabilir.",
+  "sourceReportFee":
+      "Başlıklar ve mevcut özetler kullanılır. Birden fazla ücret alınabilir.",
   "combinedReport": "Birleşik rapor",
   "reviewFee":
       "Yapay zekâ seçilen dönemin haberlerini inceler. Ücret alınabilir.",
@@ -223,8 +225,7 @@ const Map<String, String> stringsTr = {
   "issuerNews": "Şirket duyuruları",
   "gdeltHint": "Yenileme sırasında şirket anahtar sözcükleri GDELT’e gönderilir. İstek sıklığı sınırlıdır.",
   "researchStocks": "Bağlı hisseler",
-  "researchStockHint":
-      "Yapay zekâ rapor için haberleri kaynak ve başlığa göre seçer.",
+  "researchStockHint": "Yapay zekâ, başlık ve özetleri hedefe ve bağlı hisselere göre değerlendirir. Tüm haberler görünür kalır.",
   "unlinkAgentSources": "Kaydettiğinizde bu kaynakların bağlantısı kesilir ve arşivleri yalnızca bu ajan için silinir.",
   "researchGlobal": "Herkes için ortaktır. URL değişikliği veya silinmesi bağlı ajanlardaki ilgili arşivi temizler.",
   "researchMacroDesc": "Fed, ABD büyümesi ve enflasyonunu izle.",

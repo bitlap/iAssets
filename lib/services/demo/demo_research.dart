@@ -83,6 +83,12 @@ class DemoResearchDesk extends ResearchDesk {
         noteVersions: source == null && time == now
             ? ResearchNote.versions([note])
             : const {},
+        selection: (
+          candidates: items.length,
+          selected: items.length,
+          originals: items.where((e) => e.id == events.first.id).length,
+          summaries: items.where((e) => e.id != events.first.id).length,
+        ),
         coverage: items
             .map((item) => item.id == events.first.id ? 'O' : 'S')
             .join(),

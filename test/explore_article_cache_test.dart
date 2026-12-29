@@ -138,25 +138,38 @@ void main() {
       expect(requested, [2, 10, 4, 5, 6, 7, 8, 9]);
     },
   );
-  test('ordinary reports and trends use only stored feed summaries, without sending them for screening', () async {
-    final data = await read('a', null, trend: true);
-    expect(data.keys, [1, 2]);
-    expect(data[1]!.kind, ArticleKind.summary);
-    expect(
-      BriefProvider.screeningPrompt(items, []),
-      isNot(contains('unique feed snippet')),
-    );
-    for (final trend in [true, false]) {
-      final prompt = BriefProvider.prompt(
+  test(
+    'screening uses short public summaries without fetching or leaking links',
+    () async {
+      final data = await read('a', null, trend: true);
+      expect(data.keys, [1, 2]);
+      expect(data[1]!.kind, ArticleKind.summary);
+      final prompt = BriefProvider.screeningPrompt(
         items,
-        'en',
-        articles: data,
-        trend: trend,
+        [],
+        summaries: {
+          'story1': 'Example headline 1 unique feed snippet https://example.org/private?token=test',
+          'story2': 'Example headline 2',
+          'story3': '💡' * 200,
+        },
       );
-      expect(prompt, contains('"text":"unique feed snippet"'));
-      expect(prompt, contains('feed summary'));
-    }
-  });
+      expect(prompt, contains('"summary":"unique feed snippet"'));
+      expect(prompt, isNot(contains('private')));
+      expect(prompt, contains('💡' * 120));
+      expect(prompt, isNot(contains('💡' * 121)));
+      expect('"summary"'.allMatches(prompt), hasLength(2));
+      for (final trend in [true, false]) {
+        final prompt = BriefProvider.prompt(
+          items,
+          'en',
+          articles: data,
+          trend: trend,
+        );
+        expect(prompt, contains('"text":"unique feed snippet"'));
+        expect(prompt, contains('feed summary'));
+      }
+    },
+  );
   test('concurrent trend and source share reads, fall back per item and retain cache only while referenced', () async {
     int calls = 0;
     final started = Completer<void>();

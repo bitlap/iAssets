@@ -577,8 +577,10 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
       children: [
         Expanded(
           child: Text(
-            _failure(job),
-            style: _ExploreText.detail.copyWith(color: AppColors.warningText),
+            job.notice == null ? _failure(job) : L10n.t(job.notice!),
+            style: job.notice == null
+                ? _ExploreText.detail.copyWith(color: AppColors.warningText)
+                : _ExploreText.detail,
           ),
         ),
         IconButton(

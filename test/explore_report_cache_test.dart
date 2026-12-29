@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:assets/ai/core/research_agent.dart';
+import 'package:assets/ai/core/research_failure.dart';
 import 'package:assets/ai/core/research_plan.dart';
 import 'package:assets/ai/feeds/feed_source.dart';
 import 'package:assets/ai/models/model_calls.dart';
@@ -302,11 +303,16 @@ void main() {
         authorize: allow,
         prompts: prompts,
       );
-      Future<String?> emptyResult() async => (await reopened.requestReport(
-        a,
-        packet,
-        sourceId: origin,
-      ))!.failure?.key;
+      Future<String?> emptyResult() async {
+        final job = (await reopened.requestReport(
+          a,
+          packet,
+          sourceId: origin,
+        ))!;
+        if (job.notice != null) expect(job.failure, isNull);
+        return job.notice ?? job.failure?.key;
+      }
+
       expect(await emptyResult(), 'exploreEmptyFeed');
       await calls.db.run(
         (d) => d.execute(
@@ -400,11 +406,44 @@ void main() {
       );
     }
 
+    // A structured abstention is a normal outcome, even after a restart.
+    await screen([2]);
+    final weak = ModelRequest(
+      profile,
+      [packet[2]],
+      language,
+      null,
+      prompts: prompts,
+    );
+    await expectLater(
+      calls.run(
+        weak,
+        () async => throw const InsufficientEvidence(),
+        authorize: allow,
+      ),
+      throwsA(isA<InsufficientEvidence>()),
+    );
+    final before = (await calls.usage()).total;
+    final reopened = ResearchDesk(directory: dir);
+    await reopened.load();
+    for (final id in [origins.first, null]) {
+      final job = await reopened.requestReport(agent, [
+        packet[2],
+      ], sourceId: id);
+      expect(job!.notice, 'weakEvidence');
+      expect(job.failure, isNull);
+      expect(job.result, isNull);
+    }
+    expect((await calls.usage()).total, before);
+    expect(reopened.journal(agent.id).reports, isEmpty);
     final reports = <ResearchReport>[];
     for (var i = 0; i < 2; i++) {
       await screen([i]);
       final one = [packet[i]];
-      await prime(ModelRequest(profile, one, language, null, prompts: prompts));
+      await prime(
+        ModelRequest(profile, one, language, null, prompts: prompts)
+          ..coverage = 'S',
+      );
       reports.add(
         (await desk.requestReport(agent, one, sourceId: origins[i]))!.result!,
       );
@@ -430,6 +469,12 @@ void main() {
     final first = await desk.requestReport(agent, batch);
     expect(first!.failure, isNull);
     expect(first.result!.sourceReportKeys, reports.map((r) => r.key));
+    expect(first.result!.selection, (
+      candidates: 2,
+      selected: 2,
+      originals: 0,
+      summaries: 2,
+    ));
     expect(desk.journal(agent.id).reports, hasLength(3));
     await calls.db.run(
       (d) => d.execute(

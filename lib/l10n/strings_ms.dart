@@ -152,7 +152,7 @@ const Map<String, String> stringsMs = {
   "aiNoMatch": "Tiada padanan",
   "reportProcessed": "Sumber diproses",
   "reportElapsed": "Masa berlalu",
-  "reportScreening": "Menapis tajuk",
+  "reportScreening": "Menapis berita",
   "reportReading": "Menyemak artikel asal",
   "reportWriting": "Menulis laporan sumber",
   "reportCombining": "Menggabungkan laporan sumber",
@@ -179,7 +179,7 @@ const Map<String, String> stringsMs = {
   "reuseReports": "Guna semula laporan jika berita tidak berubah",
   "reuseReportsHint": "Jika dimatikan, permintaan manual mengulangi analisis dan mungkin dikenakan caj. Tugas automatik tetap melangkau berita yang tidak berubah.",
   "combinedSourceLimit": "Had sumber bagi setiap laporan gabungan",
-  "combinedSourceHint": "Pilih sehingga {count} sumber mengikut masa penerbitan berita berkaitan terkini bagi setiap sumber.",
+  "combinedSourceHint": "Sehingga {count} sumber mengikut berita berkaitan terkini. Carian umum hanya mengisi baki tempat.",
   "trendCountHint":
       "Pilih sehingga {count} berita daripada pelbagai tempoh dan sumber.",
   "trendCount": "Had berita bagi setiap laporan trend",
@@ -199,12 +199,13 @@ const Map<String, String> stringsMs = {
   "shareReportNotes": "Hantar nota ini kepada model untuk laporan berkaitan.",
   "newsRefreshHint":
       "Berita dikemas kini tanpa AI. Berita mungkin lewat atau tidak lengkap.",
+  "reportSelected": "Berita terpilih",
   "reportCandidates": "Berita calon",
   "reportSample": "Sampel berita",
   "reportBasicData": "Biasa · Tajuk dan ringkasan yang tersedia",
   "reportDeepData": "Kajian mendalam · Artikel asal terkini, kemudian ringkasan dan akhirnya tajuk",
   "combinedFee": "AI merumuskan laporan daripada setiap sumber. Caj mungkin dikenakan beberapa kali.",
-  "sourceReportFee": "AI memilih berita untuk laporan berdasarkan sumber dan tajuk. Caj mungkin dikenakan beberapa kali.",
+  "sourceReportFee": "Tajuk dan ringkasan yang tersedia digunakan. Caj mungkin dikenakan beberapa kali.",
   "combinedReport": "Laporan gabungan",
   "reviewFee":
       "AI menyemak berita bagi tempoh yang dipilih. Caj mungkin dikenakan.",
@@ -218,8 +219,7 @@ const Map<String, String> stringsMs = {
   "issuerNews": "Pengumuman syarikat",
   "gdeltHint": "Muat semula menghantar kata kunci syarikat ke GDELT. Kadar permintaan terhad.",
   "researchStocks": "Saham berkaitan",
-  "researchStockHint":
-      "AI memilih berita untuk laporan berdasarkan sumber dan tajuk.",
+  "researchStockHint": "AI menilai tajuk dan ringkasan mengikut objektif dan saham terpaut. Semua berita kekal dipaparkan.",
   "unlinkAgentSources": "Apabila disimpan, pautan sumber berikut akan diputuskan dan arkibnya dipadamkan untuk ejen ini sahaja.",
   "researchGlobal": "Dikongsi semua. Mengubah atau membuang URL memadam arkibnya bagi ejen berkaitan.",
   "researchMacroDesc": "Pantau Fed, pertumbuhan dan inflasi AS.",

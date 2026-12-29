@@ -288,6 +288,7 @@ class ModelCalls {
     List<ResearchStock> stocks,
     Future<List<int>> Function() send, {
     AgentPrompts prompts = const AgentPrompts(),
+    Map<String, String> summaries = const {},
     int limit = ResearchLimits.storiesPerSource,
     required Future<bool> Function() authorize,
   }) {
@@ -296,7 +297,12 @@ class ModelCalls {
         'screen',
         profile.toJson(),
         BriefProvider.instructions(prompts),
-        BriefProvider.screeningPrompt(batch, stocks, limit: limit),
+        BriefProvider.screeningPrompt(
+          batch,
+          stocks,
+          limit: limit,
+          summaries: summaries,
+        ),
       ]),
     );
     final pending = (db.directory?.path, agent, key);
@@ -365,6 +371,10 @@ class ModelCalls {
       claims = await (request.remote
           ? _dispatch(send, authorize: authorize)
           : send());
+    } on InsufficientEvidence {
+      // Only the explicit structured abstention is reusable, never a blank response.
+      await _save(request.fingerprint, _insufficient);
+      rethrow;
     } on _CancelledCall {
       return const [];
     }
@@ -393,9 +403,12 @@ class ModelCalls {
     return checked;
   }
 
+  static const _insufficient = 'insufficient-v1';
+
   Future<List<ResearchClaim>?> cached(ModelRequest request) async {
     final encoded = await _lookup(request.fingerprint);
     if (encoded == null) return null;
+    if (encoded == _insufficient) throw const InsufficientEvidence();
     try {
       final payload = encoded.startsWith('{') ? jsonDecode(encoded) : null;
       if (payload is Json) request.coverage = payload['coverage'];

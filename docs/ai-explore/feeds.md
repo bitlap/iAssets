@@ -10,7 +10,7 @@
 
 资讯归档与报告引文分开保存。文章更新时，快讯展示新版本，历史报告保留分析时的标题和链接。取消订阅后，已保存的引文仍可查看。详见[长期记忆与删除](README.md#长期记忆与删除)。
 
-- [解析器](../../lib/ai/feeds/feed_source.dart)为预置来源、SEC 申报和 GDELT 保存标题、时间、链接和标识。无专门发布方规则的自定义订阅可另存最多 4,000 个字符的纯文本摘要。标题筛选不发送摘要。资讯和趋势分析在没有原文时可使用最多 600 字的订阅摘要。深度研究另行获取的[原文节选](architecture.md#原文缓存与摘要)由本机智能体共享，不写入订阅归档和全文检索。
+- [解析器](../../lib/ai/feeds/feed_source.dart)为预置来源、SEC 申报和 GDELT 保存标题、时间、链接和标识。无专门发布方规则的自定义订阅可另存最多 4,000 个字符的纯文本摘要。初筛只附已有的可用摘要，每条最多 120 个字符。资讯和趋势分析在没有原文时可使用最多 600 字的订阅摘要。深度研究另行获取的[原文节选](architecture.md#原文缓存与摘要)由本机智能体共享，不写入订阅归档和全文检索。
 - [发布方规则](../../lib/ai/feeds/feed_rights.dart)对 [GOV.UK](https://www.gov.uk/help/terms-conditions)、[美联储](https://www.federalreserve.gov/disclaimer.htm)和[美国经济分析局](https://www.bea.gov/help/faq/145)检查链接域名与权利标记。英国来源按 [OGL v3](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)显示署名，并过滤常见人事和个人案件标题。
 
 ## 更新目录

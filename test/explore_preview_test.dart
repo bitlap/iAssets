@@ -192,6 +192,7 @@ void main() {
       final report = previewPage.desk!.journal('preset.company').reports.first;
       await tap(key('note-report-${report.time.microsecondsSinceEpoch}'));
       expect(find.byKey(const ValueKey('report-evidence')), findsOneWidget);
+      expect(find.byKey(const ValueKey('report-selection')), findsOneWidget);
       expect(find.byKey(const ValueKey('report-input-counts')), findsOneWidget);
       await t.pageBack();
       await t.pumpAndSettle();

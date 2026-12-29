@@ -152,7 +152,7 @@ const Map<String, String> stringsId = {
   "aiNoMatch": "Tidak ada hasil",
   "reportProcessed": "Sumber diproses",
   "reportElapsed": "Waktu berlalu",
-  "reportScreening": "Menyaring judul",
+  "reportScreening": "Menyaring berita",
   "reportReading": "Memeriksa artikel asli",
   "reportWriting": "Menulis laporan sumber",
   "reportCombining": "Menggabungkan laporan sumber",
@@ -179,7 +179,7 @@ const Map<String, String> stringsId = {
   "reuseReports": "Gunakan kembali laporan jika berita tidak berubah",
   "reuseReportsHint": "Jika dinonaktifkan, permintaan manual mengulangi analisis dan mungkin dikenai biaya. Tugas otomatis tetap melewati berita yang tidak berubah.",
   "combinedSourceLimit": "Batas sumber per laporan gabungan",
-  "combinedSourceHint": "Pilih hingga {count} sumber berdasarkan waktu terbit berita relevan terbaru dari setiap sumber.",
+  "combinedSourceHint": "Maksimal {count} sumber, mendahulukan berita relevan terbaru. Pencarian umum hanya mengisi slot tersisa.",
   "trendCountHint":
       "Pilih hingga {count} berita dari berbagai periode dan sumber.",
   "trendCount": "Batas berita per laporan tren",
@@ -198,13 +198,14 @@ const Map<String, String> stringsId = {
   "exploreModel": "Model AI",
   "shareReportNotes": "Kirim catatan ini ke model untuk laporan terkait.",
   "newsRefreshHint": "Pembaruan berita tidak menggunakan AI. Berita bisa terlambat atau tidak lengkap.",
+  "reportSelected": "Berita terpilih",
   "reportCandidates": "Berita kandidat",
   "reportSample": "Sampel berita",
   "reportBasicData": "Standar · Judul dan ringkasan yang tersedia",
   "reportDeepData":
       "Riset mendalam · Artikel asli terbaru, lalu ringkasan, lalu judul",
   "combinedFee": "AI merangkum laporan dari tiap sumber. Biaya dapat dikenakan beberapa kali.",
-  "sourceReportFee": "AI memilih berita untuk laporan berdasarkan sumber dan judul. Biaya dapat dikenakan beberapa kali.",
+  "sourceReportFee": "Penyaringan memakai judul dan ringkasan yang tersedia. Biaya bisa dikenakan beberapa kali.",
   "combinedReport": "Laporan gabungan",
   "reviewFee":
       "AI meninjau berita dari periode yang dipilih. Biaya mungkin berlaku.",
@@ -218,8 +219,7 @@ const Map<String, String> stringsId = {
   "issuerNews": "Pengumuman perusahaan",
   "gdeltHint": "Pembaruan mengirim kata kunci perusahaan ke GDELT. Frekuensi permintaan dibatasi.",
   "researchStocks": "Saham terkait",
-  "researchStockHint":
-      "AI memilih berita untuk laporan berdasarkan sumber dan judul.",
+  "researchStockHint": "AI memeriksa judul dan ringkasan berdasarkan tujuan dan saham tertaut. Semua berita tetap terlihat.",
   "unlinkAgentSources": "Menyimpan akan memutus tautan sumber berikut dan menghapus arsipnya hanya untuk agen ini.",
   "researchGlobal": "Dipakai bersama. Mengubah atau menghapus URL menghapus arsipnya bagi semua agen terkait.",
   "researchMacroDesc": "Pantau Fed, pertumbuhan dan inflasi AS.",

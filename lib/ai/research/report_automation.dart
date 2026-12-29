@@ -122,7 +122,7 @@ extension ReportAutomation on ResearchDesk {
           if (remaining.isEmpty) break;
         }
         if (latest.isNotEmpty) {
-          final ranking = CombinedSources(agent.combinedSourceLimit);
+          final ranking = CombinedSources.forAgent(agent);
           for (final id in allowed) {
             if (latest[id] case final r?) ranking.add(id, r.events);
           }
@@ -252,6 +252,7 @@ extension ReportAutomation on ResearchDesk {
             final digest = researchId(
               jsonEncode([
                 input.fingerprint,
+                if (kind == ReportKind.news) 'summary-screen-v1',
                 summaries,
                 memory,
                 L10n.currentLocale.toLanguageTag(),
@@ -304,6 +305,8 @@ extension ReportAutomation on ResearchDesk {
                       journal(id).reports.firstOrNull == result)) {
                 created.add(result.key);
               }
+            } on InsufficientEvidence {
+              if (active()) await ledger.success(slot, scope, digest);
             } catch (error) {
               automationErrors[key] = error is LimitReached
                   ? const ResearchFailure('callsFull')

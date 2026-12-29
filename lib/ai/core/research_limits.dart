@@ -20,6 +20,7 @@ abstract final class ResearchLimits {
     10000,
     12000,
   ];
+  static const screeningSummaryRunes = 120;
   static const screeningBatch = 32;
   static const recentEventsPerSource = 250;
   static const maxCombinedSources = 20;

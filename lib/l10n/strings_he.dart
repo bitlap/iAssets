@@ -149,7 +149,7 @@ const Map<String, String> stringsHe = {
   "aiNoMatch": "אין תוצאות",
   "reportProcessed": "מקורות שעובדו",
   "reportElapsed": "זמן שחלף",
-  "reportScreening": "סינון כותרות",
+  "reportScreening": "סינון כתבות",
   "reportReading": "בדיקת המאמרים המקוריים",
   "reportWriting": "כתיבת דוח למקור",
   "reportCombining": "שילוב דוחות המקורות",
@@ -176,7 +176,7 @@ const Map<String, String> stringsHe = {
   "reuseReports": "שימוש חוזר בדוחות כשהחדשות לא השתנו",
   "reuseReportsHint": "כשהאפשרות כבויה, בקשה ידנית מפעילה ניתוח מחדש ועשויה לעלות כסף. משימות אוטומטיות עדיין מדלגות על חדשות שלא השתנו.",
   "combinedSourceLimit": "מספר מקורות מרבי לדוח משולב",
-  "combinedSourceHint": "ייבחרו עד {count} מקורות לפי מועד הפרסום של הידיעה הרלוונטית האחרונה בכל מקור.",
+  "combinedSourceHint": "עד {count} מקורות לפי עדכניות החדשות הרלוונטיות. חיפושים כלליים משלימים רק מקומות פנויים.",
   "trendCountHint": "עד {count} ידיעות מתקופות וממקורות שונים.",
   "trendCount": "מספר ידיעות מרבי בדוח מגמות",
   "webArticleLimit": "מספר כתבות מרבי למקור",
@@ -198,6 +198,7 @@ const Map<String, String> stringsHe = {
   "shareReportNotes": "שליחת ההערה למודל לצורך הכנת דוחות קשורים.",
   "newsRefreshHint":
       "רענון החדשות אינו משתמש בבינה מלאכותית. ייתכנו עיכובים או פרטים חסרים.",
+  "reportSelected": "כתבות שנבחרו",
   "reportCandidates": "כתבות לבחירה",
   "reportSample": "כתבות במדגם",
   "reportBasicData": "רגיל · כותרות ותקצירים זמינים",
@@ -205,7 +206,7 @@ const Map<String, String> stringsHe = {
   "combinedFee":
       "הבינה המלאכותית משלבת דוחות ממקורות שונים. ייתכנו מספר חיובים.",
   "sourceReportFee":
-      "המודל בוחר חדשות לדוח לפי המקור והכותרת. ייתכנו מספר חיובים.",
+      "הסינון מבוסס על כותרות ותקצירים זמינים. ייתכנו כמה חיובים.",
   "combinedReport": "דוח משולב",
   "reviewFee": "הבינה המלאכותית סוקרת את החדשות מהתקופה שנבחרה. ייתכן חיוב.",
   "getReport": "קבלת דוח",
@@ -218,7 +219,7 @@ const Map<String, String> stringsHe = {
   "issuerNews": "הודעות החברה",
   "gdeltHint": "ברענון נשלחות מילות חיפוש על החברה אל GDELT. קצב הבקשות מוגבל.",
   "researchStocks": "מניות קשורות",
-  "researchStockHint": "המודל בוחר חדשות לדוח לפי המקור והכותרת.",
+  "researchStockHint": "הבינה המלאכותית בוחנת כותרות ותקצירים לפי מטרת המחקר והמניות המקושרות. כל הכתבות נשארות גלויות.",
   "unlinkAgentSources":
       "השמירה תנתק את המקורות הבאים ותמחק את הארכיונים שלהם עבור סוכן זה בלבד.",
   "researchGlobal": "משותף לכולם. שינוי כתובת או הסרתה מוחקים את הארכיון שלה אצל כל הסוכנים המקושרים.",

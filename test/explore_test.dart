@@ -171,7 +171,7 @@ void main() {
         final a = ResearchAgent.fromJson(c.build(index, {}).toJson());
         expect(a.plan.stocks.single.code, c.stock.code);
         expect(
-          a.plan.sources.any((s) => s.address.contains('gdeltproject.org')),
+          a.plan.sources.any((s) => CompanySources.broadSearch(s.address)),
           isFalse,
         );
         expect(
