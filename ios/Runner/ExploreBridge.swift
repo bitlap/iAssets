@@ -111,8 +111,18 @@ final class ExploreBridge {
 
   #if canImport(Translation)
   @available(iOS 26.0, *)
-  static func readingLanguage(_ tag: String) -> Locale.Language {
+  static func readingLanguage(_ tag: String, supported: [Locale.Language] = []) -> Locale.Language {
     let locale = Locale.Language(identifier: tag)
+    // Use Apple's exact pair identifiers where possible. Never cross scripts
+    // when falling back from the app's regional locale.
+    if let exact = supported.first(where: { $0.minimalIdentifier == locale.minimalIdentifier }) {
+      return exact
+    }
+    if let match = supported.first(where: {
+      $0.languageCode == locale.languageCode && $0.script == locale.script
+    }) {
+      return match
+    }
     if locale.languageCode?.identifier == "zh" {
       return Locale.Language(identifier: locale.script?.identifier == "Hant" ? "zh-Hant" : "zh-Hans")
     }
@@ -121,52 +131,87 @@ final class ExploreBridge {
 
   @available(iOS 26.0, *)
   private static func prepareReading(_ lines: [String], target tag: String, cancel: String) async -> String {
-    let target = readingLanguage(tag)
     let availability = LanguageAvailability()
+    let supported = await availability.supportedLanguages
+    let target = readingLanguage(tag, supported: supported)
     let languages = Set(lines.compactMap { NLLanguageRecognizer.dominantLanguage(for: $0)?.rawValue })
     var same = !languages.isEmpty
     for identifier in languages.sorted() {
-      let source = readingLanguage(identifier)
+      let source = readingLanguage(identifier, supported: supported)
       if source.languageCode == target.languageCode && source.script == target.script { continue }
       same = false
       guard await availability.status(from: source, to: target) == .supported else { continue }
-      guard let presenter = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene })
-        .first(where: { $0.activationState == .foregroundActive })?.keyWindow?.rootViewController,
-        presenter.presentedViewController == nil, presenter.view.window != nil
-      else { return "unavailable" }
-      return await withCheckedContinuation { continuation in
-        var completed = false
-        let setup = ReadingLanguageSetup(source: source, target: target, cancel: cancel) { [weak presenter] status in
-          guard !completed else { return }
-          completed = true
-          guard let host = presenter?.presentedViewController as? UIHostingController<ReadingLanguageSetup>
-          else { continuation.resume(returning: "cancelled"); return }
-          host.dismiss(animated: false) { continuation.resume(returning: status) }
-        }
-        let host = UIHostingController(rootView: setup)
-        host.modalPresentationStyle = .overFullScreen
-        host.view.backgroundColor = .clear
-        presenter.present(host, animated: false)
-      }
+      return await downloadReading(source, target, cancel)
     }
     return same ? "same" : "unavailable"
+  }
+
+  @available(iOS 26.0, *)
+  private static func downloadReading(_ source: Locale.Language, _ target: Locale.Language,
+                                      _ cancel: String) async -> String {
+    guard let presenter = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene })
+      .first(where: { $0.activationState == .foregroundActive })?.keyWindow?.rootViewController,
+      presenter.presentedViewController == nil, presenter.view.window != nil
+    else { return "unavailable" }
+    return await withCheckedContinuation { continuation in
+      var completed = false
+      let setup = ReadingLanguageSetup(source: source, target: target, cancel: cancel) { [weak presenter] status in
+        guard !completed else { return }
+        completed = true
+        guard let host = presenter?.presentedViewController as? UIHostingController<ReadingLanguageSetup>
+        else { continuation.resume(returning: "cancelled"); return }
+        host.dismiss(animated: false) { continuation.resume(returning: status) }
+      }
+      let host = UIHostingController(rootView: setup)
+      host.modalPresentationStyle = .overFullScreen
+      host.view.backgroundColor = .clear
+      presenter.present(host, animated: false)
+    }
+  }
+
+  @available(iOS 26.0, *)
+  static func readingLanguages(target tag: String, locale: String) async -> [[String: String]] {
+    let availability = LanguageAvailability()
+    let display = Locale(identifier: locale)
+    let supported = await availability.supportedLanguages
+    let target = readingLanguage(tag, supported: supported)
+    var rows = [[String: String]]()
+    for language in supported {
+      let id = language.languageCode?.identifier == "zh"
+        ? (language.script?.identifier == "Hant" ? "zh-Hant" : "zh-Hans")
+        : language.minimalIdentifier
+      let name = display.localizedString(forIdentifier: id) ?? id
+      let status: String
+      if language.minimalIdentifier == target.minimalIdentifier {
+        status = "target"
+      } else {
+        switch await availability.status(from: language, to: target) {
+        case .installed: status = "installed"
+        case .supported: status = "download"
+        default: status = "unsupported"
+        }
+      }
+      rows.append(["tag": id, "name": name, "status": status])
+    }
+    return rows.sorted { ($0["name"] ?? "").compare($1["name"] ?? "", locale: display) == .orderedAscending }
   }
 
   // Automatic translation never prompts or downloads language packs.
   @available(iOS 26.0, *)
   private static func reportTranslations(_ lines: [String], target tag: String) async -> [String: String] {
-    let target = readingLanguage(tag)
+    let availability = LanguageAvailability()
+    let supported = await availability.supportedLanguages
+    let target = readingLanguage(tag, supported: supported)
     var batches = [String: [TranslationSession.Request]]()
     for text in Set(lines) where !text.isEmpty {
       guard let language = NLLanguageRecognizer.dominantLanguage(for: text) else { continue }
-      let source = readingLanguage(language.rawValue)
+      let source = readingLanguage(language.rawValue, supported: supported)
       if source.languageCode == target.languageCode && source.script == target.script { continue }
       batches[language.rawValue, default: []].append(.init(sourceText: text))
     }
     var translated = [String: String]()
-    let availability = LanguageAvailability()
     for (identifier, requests) in batches {
-      let source = readingLanguage(identifier)
+      let source = readingLanguage(identifier, supported: supported)
       guard await availability.status(from: source, to: target) == .installed else { continue }
       let session = TranslationSession(installedSource: source, target: target)
       do {
@@ -198,6 +243,30 @@ final class ExploreBridge {
       if #available(iOS 26.0, *) { return result(true) }
       #endif
       result(false)
+    case "readingLanguages":
+      #if canImport(Translation)
+      if #available(iOS 26.0, *), let target = args["target"] as? String,
+         let locale = args["locale"] as? String {
+        return result(await Self.readingLanguages(target: target, locale: locale))
+      }
+      #endif
+      result([])
+    case "downloadReadingLanguage":
+      #if canImport(Translation)
+      if #available(iOS 26.0, *), let target = args["target"] as? String,
+         let source = args["source"] as? String, let cancel = args["cancel"] as? String {
+        let availability = LanguageAvailability()
+        let supported = await availability.supportedLanguages
+        let from = Self.readingLanguage(source, supported: supported)
+        let to = Self.readingLanguage(target, supported: supported)
+        switch await availability.status(from: from, to: to) {
+        case .installed: return result("ready")
+        case .supported: return result(await Self.downloadReading(from, to, cancel))
+        default: break
+        }
+      }
+      #endif
+      result("unavailable")
     case "prepareReadingTranslation":
       #if canImport(Translation)
       if #available(iOS 26.0, *), let target = args["target"] as? String,

@@ -158,7 +158,7 @@ flowchart TB
 
 ## 原文缓存与摘要
 
-[资讯详情](../../lib/widgets/explore/evidence_details.dart)优先显示订阅摘要。缺失时校验最新修订号并只读查询本机原文缓存，仅在模型工具摘要前标记 AI。未命中不创建读取任务。标题和摘要有译文时同时展示原文，点域名才打开网页。
+[资讯详情](../../lib/widgets/explore/evidence_details.dart)优先显示订阅摘要。缺失时校验最新修订号并只读查询本机原文缓存，仅在模型生成的正文下方显示一次 AI 来源说明。未命中不创建读取任务。标题和摘要有译文时同时展示原文，点域名才打开网页。
 
 ```mermaid
 ---
@@ -310,7 +310,7 @@ flowchart TB
 
 | 数据 | 表 | 用途 |
 |---|---|---|
-| 全局配置 | `settings`、`feed_library`、`model_library` | 初始化状态、自动翻译偏好、资讯源库和模型配置 |
+| 全局配置 | `settings`、`feed_library`、`model_library` | 初始化状态、自动翻译和目标语言偏好、资讯源库和模型配置 |
 | 标题译文 | `headline_translations` | 标题与目标语言的联合摘要、公开标题译文 |
 | 智能体 | `researchers`、`agent_stocks`、`feeds` | 研究设置、有序股票列表和订阅 |
 | 原文缓存 | `article_cache`、`article_refs` | 文件索引、冷却、在途请求和资讯修订关联 |
@@ -320,6 +320,8 @@ flowchart TB
 | 用量与缓存 | `model_usage`、`model_tokens`、`model_cache` | 按模型统计次数和 Token，按智能体隔离模型请求结果 |
 
 **[本机阅读翻译](../../lib/ai/storage/headline_translations.dart)**
+
+[翻译设置](../../lib/widgets/explore/translation_settings.dart)单独保存阅读语言，未指定时跟随 App。按目标语言向 iOS 查询语言对的安装状态，下载仅由用户触发，不发送资讯或报告。切换目标语言不改变报告生成语言、归档或模型缓存。
 
 先显示原文或已有译文。距可视区域 100 个逻辑像素以内的文本按目标语言分批处理，每批最多 12 条。相同原文与目标语言的请求跨智能体合并。iOS 26 及以上用已安装的离线语言包翻译缺失项。切换原文或语言时忽略过期回调。按钮依据可见译文切换。没有译文时手动重试，缺少可下载的语言包时通过系统界面请求安装。
 

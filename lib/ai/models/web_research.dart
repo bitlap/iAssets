@@ -15,6 +15,11 @@ enum ArticleKind {
 
   const ArticleKind(this.label);
   final String label;
+
+  bool get modelGenerated => switch (this) {
+    ArticleKind.page || ArticleKind.citation => true,
+    ArticleKind.summary || ArticleKind.excerpt => false,
+  };
 }
 
 typedef ArticleContext = ({String text, ArticleKind kind});

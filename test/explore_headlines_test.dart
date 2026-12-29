@@ -23,6 +23,59 @@ void main() {
   });
   tearDown(() async => temp.delete(recursive: true));
 
+  test(
+    'reading language follows app until pinned and survives restart',
+    () async {
+      final first = HeadlineTranslations(db, translate: translate);
+      await first.initialize();
+      expect(first.resolve('zh-Hans'), 'zh-Hans');
+      await first.setTarget('ja');
+      await first.setAutomatic(false);
+      final next = HeadlineTranslations(db, translate: translate);
+      await next.initialize();
+      expect(next.resolve('de'), 'ja');
+      expect(next.automatic, isFalse);
+      await next.setTarget(null);
+      final last = HeadlineTranslations(db, translate: translate);
+      await last.initialize();
+      expect(last.resolve('de'), 'de');
+      expect(last.automatic, isFalse);
+    },
+  );
+
+  test(
+    'language catalog and download use selected target without article text',
+    () async {
+      final service = HeadlineTranslations(db, translate: translate);
+      await service.initialize();
+      await service.setTarget('fr');
+      final calls = <String>[];
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(exploreChannel, (call) async {
+        calls.add(call.method);
+        expect(call.arguments['target'], 'fr');
+        expect(call.arguments['lines'], isNull);
+        if (call.method == 'readingLanguages') {
+          expect(call.arguments['locale'], 'en');
+          return [
+            {'tag': 'ja', 'name': 'Japanese', 'status': 'download'},
+          ];
+        }
+        expect(call.arguments['source'], 'ja');
+        return 'ready';
+      });
+      addTearDown(
+        () => messenger.setMockMethodCallHandler(exploreChannel, null),
+      );
+      final rows = await service.languages('en');
+      expect(rows.single.status, 'download');
+      expect(calls, ['readingLanguages']);
+      expect(await service.download(rows.single.tag, 'en', 'Cancel'), 'ready');
+      expect(calls.last, 'downloadReadingLanguage');
+    },
+  );
+
   test('offline misses never prompt until a tap and can be retried', () async {
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;

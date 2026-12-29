@@ -18,6 +18,16 @@ class RunnerTests: XCTestCase {
   }
 
 
+  @MainActor
+  func testReadingTargetResolvesSystemLanguagePairs() throws {
+    guard #available(iOS 26.0, *) else { throw XCTSkip("Requires iOS 26") }
+    let choices = ["en-US", "zh-Hans-CN", "zh-Hant-TW", "pt-BR", "pt-PT"].map { Locale.Language(identifier: $0) }
+    XCTAssertEqual(ExploreBridge.readingLanguage("en-GB", supported: choices), choices[0])
+    XCTAssertEqual(ExploreBridge.readingLanguage("zh-HK", supported: choices), choices[2])
+    XCTAssertEqual(ExploreBridge.readingLanguage("pt-PT", supported: choices), choices[4])
+    XCTAssertEqual(ExploreBridge.readingLanguage("pt-BR", supported: choices), choices[3])
+  }
+
   func testCloudReplicaReplacementAndControlledPaths() throws {
     let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
     try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)

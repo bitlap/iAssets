@@ -1,5 +1,5 @@
 • U přeložené zprávy zkontrolujte titulek a shrnutí v obou jazycích. Klepnutím na doménu otevřete celý článek.
-• V iOS 26 nebo novějším s offline jazykovými balíčky přepínejte mezi originálem a překladem shrnutí a zpráv.
+• V iOS 26 nebo novějším změňte cílový jazyk a stáhněte jazykový balíček. Přepněte zprávy a analýzy zpět na původní text.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

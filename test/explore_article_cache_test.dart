@@ -15,6 +15,13 @@ import 'package:assets/ai/storage/research_store.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('only model-written material carries the AI disclosure', () {
+    expect(ArticleKind.values.where((kind) => kind.modelGenerated), [
+      ArticleKind.page,
+      ArticleKind.citation,
+    ]);
+  });
+
   TestWidgetsFlutterBinding.ensureInitialized();
   late Directory root;
   late ResearchDesk desk;

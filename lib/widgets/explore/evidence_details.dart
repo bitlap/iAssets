@@ -120,92 +120,96 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
         onChanged: onChanged,
       ),
     ];
-    if (links.isEmpty) {
-      final keepRevisionsBelow = all.isNotEmpty && versions.length > 1;
-      return _emptyResults(
-        icon: Icons.description_outlined,
-        title: L10n.t('profitNoData'),
-        header: [
-          for (final row
-              in keepRevisionsBelow ? versions.take(1) : versions) ...[
-            article(row),
-            _gap,
-          ],
-          ...heading,
-        ],
-        footer: keepRevisionsBelow
-            ? Padding(
-                padding: _pagePadding.copyWith(top: 0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: AppLayout.sectionGap,
-                  children: [for (final row in versions.skip(1)) article(row)],
-                ),
-              )
-            : null,
-      );
-    }
+    // A filter change must not remount the translation or cached article preview.
+    final older = versions.skip(1);
     return CustomScrollView(
       slivers: [
         SliverPadding(
-          padding: _pagePadding,
-          sliver: SliverMainAxisGroup(
-            slivers: [
-              SliverList.list(
-                children: [article(versions.first), _gap, ...heading, _gap],
-              ),
-              SliverList.builder(
-                itemCount: links.length,
-                itemBuilder: (_, index) {
-                  final link = links[index];
-                  final report = link.report;
-                  final revision = revisions[link.event];
-                  return Padding(
-                    padding: const EdgeInsets.only(
-                      bottom: AppLayout.sectionGap,
-                    ),
-                    child: _options([
-                      appOptionTile(
-                        key: ValueKey('evidence-report-${report.key}'),
-                        title: _ReadingText(
-                          desk,
-                          link.finding,
-                          maxLines: 3,
-
-                          style: _ExploreText.title,
-                        ),
-                        subtitle: _tileDetail(
-                          Text(
-                            [
-                              if (_ReportType.of(report) == _ReportType.news)
-                                L10n.t('reportNews'),
-                              scopeName(report),
-                              AppDateTime.timestamp(report.time),
-                              if (revision == null)
-                                L10n.t('exploreRevised')
-                              else if (versions.length > 1)
-                                'v$revision',
-                            ].join(' · '),
-                            style: _ExploreText.detail,
-                          ),
-                        ),
-                        trailing: _disclosure,
-                        onTap: () => _report(report),
-                      ),
-                    ]),
-                  );
-                },
-              ),
-              SliverList.builder(
-                itemCount: versions.skip(1).length,
-                itemBuilder: (_, i) => Padding(
-                  padding: const EdgeInsets.only(top: AppLayout.sectionGap),
-                  child: article(versions[i + 1]),
-                ),
-              ),
+          padding: _pagePadding.copyWith(bottom: 0),
+          sliver: SliverList.list(
+            children: [
+              article(versions.first),
+              _gap,
+              if (all.isEmpty)
+                for (final row in older) ...[article(row), _gap],
+              ...heading,
             ],
           ),
         ),
+        if (links.isEmpty)
+          SliverEmptyState(
+            footer: all.isNotEmpty && older.isNotEmpty
+                ? Padding(
+                    padding: _pagePadding.copyWith(top: 0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: AppLayout.sectionGap,
+                      children: [for (final row in older) article(row)],
+                    ),
+                  )
+                : null,
+            child: EmptyStateWidget(
+              icon: Icons.description_outlined,
+              title: L10n.t('profitNoData'),
+            ),
+          )
+        else
+          SliverPadding(
+            padding: _pagePadding.copyWith(top: AppLayout.sectionGap),
+            sliver: SliverMainAxisGroup(
+              slivers: [
+                SliverList.builder(
+                  itemCount: links.length,
+                  itemBuilder: (_, index) {
+                    final link = links[index];
+                    final report = link.report;
+                    final revision = revisions[link.event];
+                    return Padding(
+                      padding: const EdgeInsets.only(
+                        bottom: AppLayout.sectionGap,
+                      ),
+                      child: _options([
+                        appOptionTile(
+                          key: ValueKey('evidence-report-${report.key}'),
+                          title: _ReadingText(
+                            desk,
+                            link.finding,
+                            maxLines: 3,
+
+                            style: _ExploreText.title,
+                          ),
+                          subtitle: _tileDetail(
+                            Text(
+                              [
+                                if (_ReportType.of(report) == _ReportType.news)
+                                  L10n.t('reportNews'),
+                                scopeName(report),
+                                AppDateTime.timestamp(report.time),
+                                if (revision == null)
+                                  L10n.t('exploreRevised')
+                                else if (versions.length > 1)
+                                  'v$revision',
+                              ].join(' · '),
+                              style: _ExploreText.detail,
+                            ),
+                          ),
+                          trailing: _disclosure,
+                          onTap: () => _report(report),
+                        ),
+                      ]),
+                    );
+                  },
+                ),
+                SliverList.builder(
+                  itemCount: versions.skip(1).length,
+                  itemBuilder: (_, i) => Padding(
+                    padding: const EdgeInsets.only(top: AppLayout.sectionGap),
+                    child: article(versions[i + 1]),
+                  ),
+                ),
+              ],
+            ),
+          ),
       ],
     );
   }
@@ -277,15 +281,15 @@ class _ArticleSummaryState extends State<_ArticleSummary> {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: AppLayout.listItemGap,
       children: [
-        if (display != null)
+        if (display != null) ...[
           _ReadingText(
             widget.desk,
             display,
-            ai: value?.kind == ArticleKind.page,
             selectable: true,
             style: _ExploreText.body,
-          )
-        else if (!checking)
+          ),
+          if (value!.kind.modelGenerated) _explanation('articleAiNotice'),
+        ] else if (!checking)
           _explanation('articleNoSummary'),
       ],
     );

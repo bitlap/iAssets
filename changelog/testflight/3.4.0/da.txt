@@ -1,5 +1,5 @@
 • Åbn en oversat nyhed, og tjek overskrift og resumé på begge sprog. Tryk på domænet for at læse hele artiklen.
-• Skift mellem original og oversættelse af resuméer og rapporter med offline sprogpakker i iOS 26 eller nyere.
+• Skift målsprog i iOS 26 eller nyere, og hent en sprogpakke. Skift tilbage til originalteksten i nyheder og rapporter.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

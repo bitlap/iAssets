@@ -42,8 +42,8 @@ class _HeadlinePageState extends State<_HeadlinePage> {
       setState(() => overrideMode = false);
       return;
     }
-    final tag = L10n.currentLocale.toLanguageTag();
     final service = widget.desk.headlines;
+    final tag = service.resolve(L10n.currentLocale.toLanguageTag());
     final items = [
       for (final r in visible) (r.widget.original, r.widget.publicTitle),
     ];
@@ -56,7 +56,7 @@ class _HeadlinePageState extends State<_HeadlinePage> {
       var success = await translate();
       bool current() =>
           mounted &&
-          L10n.currentLocale.toLanguageTag() == tag &&
+          service.resolve(L10n.currentLocale.toLanguageTag()) == tag &&
           (ModalRoute.of(context)?.isCurrent ?? true);
       if (!current()) return;
       if (!success) {
@@ -109,7 +109,7 @@ class _HeadlinePageState extends State<_HeadlinePage> {
           owner: this,
           revision: revision,
           target: service.available && show
-              ? L10n.currentLocale.toLanguageTag()
+              ? service.resolve(L10n.currentLocale.toLanguageTag())
               : null,
           child: NotificationListener<ScrollNotification>(
             onNotification: (_) {
@@ -184,14 +184,13 @@ class _ReadingText extends StatefulWidget {
     this.publicTitle = false,
     this.style,
     this.selectable = false,
-    this.ai = false,
     this.detail = false,
     this.maxLines,
   });
   final ResearchDesk desk;
   final String original;
   final int? number, maxLines;
-  final bool ai, detail, publicTitle, selectable;
+  final bool detail, publicTitle, selectable;
   final TextStyle? style;
   @override
   State<_ReadingText> createState() => _ReadingTextState();
@@ -291,21 +290,6 @@ class _ReadingTextState extends State<_ReadingText> {
         children: [
           if (widget.detail)
             _sectionHeading(Icons.article_outlined, text)
-          else if (widget.ai)
-            SelectableText.rich(
-              TextSpan(
-                children: [
-                  TextSpan(
-                    text: 'AI  ',
-                    style: _ExploreText.detail.copyWith(
-                      color: AppColors.accent,
-                    ),
-                  ),
-                  TextSpan(text: text),
-                ],
-              ),
-              style: widget.style,
-            )
           else
             SelectableText(text, style: widget.style),
           if (translated != null)

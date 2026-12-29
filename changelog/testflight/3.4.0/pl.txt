@@ -1,5 +1,5 @@
 • Otwórz przetłumaczoną wiadomość i sprawdź, czy nagłówek i podsumowanie widać w obu językach. Stuknij domenę, aby otworzyć cały artykuł.
-• W iOS 26 lub nowszym z pakietami językowymi offline przełączaj się między oryginałem a tłumaczeniem podsumowań i raportów.
+• W systemie iOS 26 lub nowszym zmień język docelowy i pobierz pakiet językowy. Wróć do oryginalnej treści wiadomości i raportów.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

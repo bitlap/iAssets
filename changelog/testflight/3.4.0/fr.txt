@@ -1,5 +1,5 @@
 • Ouvrez une actualité traduite et vérifiez que le titre et le résumé apparaissent dans les deux langues. Touchez le nom de domaine pour lire l’article complet.
-• Sous iOS 26 ou version ultérieure avec les langues hors ligne, basculez entre l’original et la traduction des résumés et des rapports.
+• Sous iOS 26 ou version ultérieure, changez la langue de traduction et téléchargez un pack de langue. Revenez au texte original des actualités et des rapports.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

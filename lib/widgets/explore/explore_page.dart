@@ -16,6 +16,7 @@ import 'report_progress.dart';
 import '../../ai/feeds/company_sources.dart';
 import '../../ai/feeds/article_reader.dart';
 import '../../ai/storage/article_cache.dart';
+import '../../ai/storage/headline_translations.dart';
 import '../../ai/models/web_research.dart' show ArticleContext, ArticleKind;
 import '../../ai/feeds/feed_catalog.dart';
 import '../../ai/feeds/feed_discovery.dart';
@@ -62,6 +63,7 @@ import '../common/form_sheet.dart'
     show AppFormFieldGroup, AppFormSpacing, appInputDecoration;
 import '../common/app_option_tile.dart';
 import '../common/app_switch.dart';
+import '../common/settings_expansion_card.dart';
 import '../common/app_popup_menu.dart';
 import '../common/app_menu_selection.dart';
 import '../common/app_ui.dart';
@@ -82,6 +84,7 @@ part 'explore_history.dart';
 part 'explore_news.dart';
 part 'report_reader.dart';
 part 'headlines.dart';
+part 'translation_settings.dart';
 part 'evidence_details.dart';
 part 'explore_filter_tabs.dart';
 part 'note_details.dart';
@@ -712,36 +715,13 @@ class _ExplorePageState extends State<ExplorePage>
         entry(Icons.hub_outlined, 'exploreModel', _models),
         entry(Icons.rss_feed, 'exploreFeed', () => _edit(_Section.feed)),
         if (desk.headlines.available)
-          PopupMenuItem<VoidCallback>(
-            key: const ValueKey('auto-headlines'),
-            value: () async {
-              try {
-                await desk.headlines.setAutomatic(!desk.headlines.automatic);
-              } catch (_) {
-                if (mounted) {
-                  CenterToast.error(context, L10n.t('operationStorageError'));
-                }
-              }
-            },
-            child: Row(
-              spacing: 12,
-              children: [
-                Icon(Icons.language_rounded, size: 20, color: AppColors.accent),
-                Expanded(
-                  child: Text(
-                    L10n.t('autoTranslateResearch'),
-                    style: _ExploreText.title,
-                  ),
-                ),
-                IgnorePointer(
-                  child: appSwitch(
-                    value: desk.headlines.automatic,
-                    onChanged: (_) {},
-                  ),
-                ),
-              ],
-            ),
-          ),
+          entry(Icons.language_rounded, 'translationSettings', () {
+            Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => _TranslationSettings(desk.headlines),
+              ),
+            );
+          }),
       ],
     );
   }

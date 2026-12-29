@@ -1,5 +1,5 @@
 • Öffne eine übersetzte Nachricht und prüfe, ob Überschrift und Zusammenfassung in beiden Sprachen erscheinen. Tippe für den ganzen Artikel auf die Domain.
-• Wechsle unter iOS 26 oder neuer mit Offline-Sprachpaketen bei Zusammenfassungen und Berichten zwischen Original und Übersetzung.
+• Ändere ab iOS 26 die Zielsprache und lade ein Sprachpaket. Wechsle bei Nachrichten und Berichten zurück zum Original.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

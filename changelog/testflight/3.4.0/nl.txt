@@ -1,5 +1,5 @@
 • Open een vertaald nieuwsbericht en controleer of de kop en samenvatting in beide talen verschijnen. Tik op de domeinnaam voor het hele artikel.
-• Wissel op iOS 26 of nieuwer met offline taalpakketten tussen de originele en vertaalde samenvattingen en rapporten.
+• Wijzig in iOS 26 of nieuwer de doeltaal en download een taalpakket. Schakel bij nieuws en rapporten terug naar de originele tekst.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

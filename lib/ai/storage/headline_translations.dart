@@ -12,6 +12,8 @@ typedef TranslateBatch = Future<Map<String, String>> Function(
   String target,
 );
 
+typedef ReadingLanguage = ({String tag, String name, String status});
+
 /// Only public headlines may be persisted. Other reading translations stay in memory.
 class HeadlineTranslations extends ChangeNotifier {
   HeadlineTranslations(this.db, {TranslateBatch? translate})
@@ -20,6 +22,10 @@ class HeadlineTranslations extends ChangeNotifier {
   final ResearchDatabase? db;
   final TranslateBatch _translate;
   final bool _injected;
+  static const _prefix = 'reading-target:';
+  String? _target;
+  String? get target => _target;
+  String resolve(String appLocale) => _target ?? appLocale;
   bool available = false;
   bool automatic = true;
   bool saving = false;
@@ -34,13 +40,19 @@ class HeadlineTranslations extends ChangeNotifier {
               true) {
         return;
       }
-      automatic =
-          await db?.run(
-            (d) => d
-                .select("SELECT 1 FROM settings WHERE key='original-headlines'")
-                .isEmpty,
-          ) ??
-          true;
+      final settings = await db?.run(
+        (d) => d
+            .select(
+              "SELECT key FROM settings WHERE key='original-headlines' OR key GLOB '$_prefix*'",
+            )
+            .map((row) => row['key'] as String)
+            .toList(),
+      );
+      automatic = !(settings?.contains('original-headlines') ?? false);
+      _target = settings
+          ?.where((s) => s.startsWith(_prefix))
+          .firstOrNull
+          ?.substring(_prefix.length);
       available = true;
       notifyListeners();
     } catch (_) {
@@ -48,24 +60,57 @@ class HeadlineTranslations extends ChangeNotifier {
     }
   }
 
-  Future<void> setAutomatic(bool next) async {
-    if (saving || next == automatic) return;
+  Future<void> setAutomatic(bool next) => _save(next, _target);
+  Future<void> setTarget(String? next) => _save(automatic, next);
+
+  Future<void> _save(bool enabled, String? tag) async {
+    if (saving || (enabled == automatic && tag == _target)) return;
     saving = true;
     notifyListeners();
     try {
-      await db?.run(
-        (d) => d.execute(
-          next
+      await db?.run((d) {
+        d.execute(
+          enabled
               ? "DELETE FROM settings WHERE key='original-headlines'"
               : "INSERT OR IGNORE INTO settings VALUES('original-headlines')",
-        ),
-      );
-      automatic = next;
+        );
+        d.execute("DELETE FROM settings WHERE key GLOB '$_prefix*'");
+        if (tag != null) {
+          d.execute('INSERT INTO settings VALUES(?)', ['$_prefix$tag']);
+        }
+      });
+      automatic = enabled;
+      _target = tag;
     } finally {
       saving = false;
       notifyListeners();
     }
   }
+
+  Future<List<ReadingLanguage>> languages(String locale) async {
+    final rows = await exploreChannel
+        .invokeListMethod<dynamic>('readingLanguages', {
+          'target': resolve(locale),
+          'locale': locale,
+        })
+        .timeout(const Duration(seconds: 15));
+    return [
+      for (final row in rows ?? const [])
+        (
+          tag: row['tag'] as String,
+          name: row['name'] as String,
+          status: row['status'] as String,
+        ),
+    ];
+  }
+
+  Future<String> download(String source, String locale, String cancel) async =>
+      await exploreChannel.invokeMethod<String>('downloadReadingLanguage', {
+        'source': source,
+        'target': resolve(locale),
+        'cancel': cancel,
+      }) ??
+      'unavailable';
 
   /// Only a direct tap may bring up the system language download sheet.
   Future<String> prepare(

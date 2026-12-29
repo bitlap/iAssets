@@ -63,8 +63,16 @@ class _History extends StatefulWidget {
 class _HistoryState extends State<_History> {
   final search = TextEditingController();
   late _ReportType filter = widget.initialFilter;
+  final results = ScrollController(keepScrollOffset: false);
+
+  void updateResults(VoidCallback change) {
+    if (results.hasClients && results.offset != 0) results.jumpTo(0);
+    setState(change);
+  }
+
   @override
   void dispose() {
+    results.dispose();
     search.dispose();
     super.dispose();
   }
@@ -107,11 +115,13 @@ class _HistoryState extends State<_History> {
                 autocorrect: false,
                 enableSuggestions: false,
                 textInputAction: TextInputAction.search,
-                onChanged: (_) => setState(() {}),
+                onChanged: (_) => updateResults(() {}),
                 decoration: _searchDecoration(
                   context,
                   L10n.t('historySearch'),
-                  search.text.isEmpty ? null : () => setState(search.clear),
+                  search.text.isEmpty
+                      ? null
+                      : () => updateResults(search.clear),
                 ),
               ),
             ),
@@ -120,90 +130,105 @@ class _HistoryState extends State<_History> {
               child: _reportTypeFilter(
                 selected: filter,
                 reports: matches,
-                onChanged: (value) => setState(() => filter = value),
+                onChanged: (value) {
+                  if (value != filter) updateResults(() => filter = value);
+                },
               ),
             ),
             Expanded(
-              child: !widget.journal.reports.any((r) => r.claims.isNotEmpty)
-                  ? _emptyResults(
-                      icon: Icons.history,
-                      title: L10n.t('profitNoData'),
-                    )
-                  : rows.isEmpty
-                  ? _noMatches()
-                  : ListView.separated(
-                      primary: !widget.embedded,
-                      keyboardDismissBehavior:
-                          ScrollViewKeyboardDismissBehavior.onDrag,
-                      padding: _pagePadding,
-                      key: ValueKey((filter, search.text)),
-                      itemCount: rows.length,
-                      separatorBuilder: (_, _) => _gap,
-                      itemBuilder: (_, index) {
-                        final r = rows[index];
-                        final feedback = r.feedback;
-                        final count = r.linkedNotes(current).length;
-                        return _options([
-                          appOptionTile(
-                            title: _ReadingText(
-                              widget.desk,
-                              r.claims.first.text,
-                              maxLines: 2,
+              child: CustomScrollView(
+                controller: results,
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
+                slivers: [
+                  if (rows.isEmpty)
+                    SliverEmptyState(
+                      child: search.text.trim().isEmpty
+                          ? EmptyStateWidget(
+                              icon: Icons.history,
+                              title: L10n.t('profitNoData'),
+                            )
+                          : EmptyStateWidget(
+                              icon: Icons.search_off_outlined,
+                              title: L10n.t('aiNoMatch'),
                             ),
-                            subtitle: _tileDetail(
-                              Column(
-                                spacing: AppLayout.listItemGap,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    [
-                                      if (_ReportType.of(r) == _ReportType.news)
-                                        L10n.t('reportNews'),
-                                      widget.scope(r),
-                                      if (count > 0)
-                                        _countLabel('exploreNotes', count),
-                                    ].join(' · '),
-                                    style: _ExploreText.detail,
-                                  ),
-                                  Text(
-                                    [
-                                      r.model,
-                                      if (r.locale !=
-                                          L10n.currentLocale.toLanguageTag())
-                                        r.locale,
-                                    ].join(' · '),
-                                    style: _ExploreText.detail,
-                                  ),
-                                  Text(
-                                    AppDateTime.timestamp(r.time),
-                                    style: _ExploreText.detail,
-                                  ),
-                                  if (feedback != null)
+                    )
+                  else
+                    SliverPadding(
+                      padding: _pagePadding,
+                      sliver: SliverList.separated(
+                        key: ValueKey((filter, search.text)),
+                        itemCount: rows.length,
+                        separatorBuilder: (_, _) => _gap,
+                        itemBuilder: (_, index) {
+                          final r = rows[index];
+                          final feedback = r.feedback;
+                          final count = r.linkedNotes(current).length;
+                          return _options([
+                            appOptionTile(
+                              title: _ReadingText(
+                                widget.desk,
+                                r.claims.first.text,
+                                maxLines: 2,
+                              ),
+                              subtitle: _tileDetail(
+                                Column(
+                                  spacing: AppLayout.listItemGap,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
                                     Text(
                                       [
-                                        if (feedback.rating > 0)
-                                          '★' * feedback.rating,
-                                        feedback.comment,
-                                      ].join(' ').trim(),
-                                      style: TextStyles.body13.copyWith(
-                                        color: AppColors.accent,
-                                      ),
-                                      maxLines: 2,
-                                      overflow: TextOverflow.ellipsis,
+                                        if (_ReportType.of(r) ==
+                                            _ReportType.news)
+                                          L10n.t('reportNews'),
+                                        widget.scope(r),
+                                        if (count > 0)
+                                          _countLabel('exploreNotes', count),
+                                      ].join(' · '),
+                                      style: _ExploreText.detail,
                                     ),
-                                ],
+                                    Text(
+                                      [
+                                        r.model,
+                                        if (r.locale !=
+                                            L10n.currentLocale.toLanguageTag())
+                                          r.locale,
+                                      ].join(' · '),
+                                      style: _ExploreText.detail,
+                                    ),
+                                    Text(
+                                      AppDateTime.timestamp(r.time),
+                                      style: _ExploreText.detail,
+                                    ),
+                                    if (feedback != null)
+                                      Text(
+                                        [
+                                          if (feedback.rating > 0)
+                                            '★' * feedback.rating,
+                                          feedback.comment,
+                                        ].join(' ').trim(),
+                                        style: TextStyles.body13.copyWith(
+                                          color: AppColors.accent,
+                                        ),
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                  ],
+                                ),
                               ),
+                              trailing: _disclosure,
+                              onTap: () async {
+                                FocusScope.of(context).unfocus();
+                                await widget.open(r);
+                                if (mounted) setState(() {});
+                              },
                             ),
-                            trailing: _disclosure,
-                            onTap: () async {
-                              FocusScope.of(context).unfocus();
-                              await widget.open(r);
-                              if (mounted) setState(() {});
-                            },
-                          ),
-                        ]);
-                      },
+                          ]);
+                        },
+                      ),
                     ),
+                ],
+              ),
             ),
           ],
         );
