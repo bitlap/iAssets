@@ -1273,7 +1273,7 @@ const Map<String, String> stringsNb = {
   "marketHoursHint": "Bruk børsens lokale tid. Dagsresultatet skifter ved åpning og beholder siste gyldige verdi etter stenging. Forrige sluttkurs kommer fra kursleverandøren.",
   "valuationEstimate": "anslag",
   "comparisonDate": "mot {date}",
-  "dailyComparisonTimeHelp": "Sammenlignet med i går i lokal tid. ≈ er et anslag basert på beholdninger og sluttkurser. Ellers brukes datoen som vises.",
+  "dailyComparisonTimeHelp": "Endringen måles mot verdien i går etter lokal tid. Hvis kortet viser en dato, brukes verdien den dagen i stedet. ≈ viser et anslag basert på beholdninger og sluttkurser.",
   "dashboardDailyHelp": "Endringen omfatter kontantstrøm og valutakursendringer. Valutaeffekten beregnes ut fra saldoene på sammenligningsdatoen.",
   "dashboardDaily": "Dagens endring",
   "dashboardDailyPercent": "Endring i %",

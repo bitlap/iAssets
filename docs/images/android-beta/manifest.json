@@ -385,9 +385,9 @@
     }
   ],
   "review": {
-    "uiSha256": "10b754aef6a1aa2fd2ed6ab0bff30863f24a72c3bb90b85a09166c9dec7cd8f4",
+    "uiSha256": "531dcb5f3cd4e506772ff5af6851bb64e3f79fd46bbe2a0dc9dbacc516b41a1b",
     "iosManifestSha256": "cbd66a0c3c96da1ff4d2d7157f8bf233ab5f7567ae3f2150063f21d2d13ca070",
     "androidCaptureSha256": "067d6b939b5b37cbe3fa601d5bf3b5b6e9f46496d30d0ab0ffd4ebb6abd51ae0",
-    "reason": "已逐组核对手机和平板三语六场景。刷新转圈、行情核验提示及缺失估值说明只在加载或数据不全时出现，展示图为已加载的完整示例，布局与金额标签仍适用。"
+    "reason": "已复核 155 手机和平板三语六场景。本轮只改股票刷新提示和总览估算、历史比较及帮助文案，展示图均为完整实测示例，无提示或帮助弹窗，原图适用。"
   }
 }

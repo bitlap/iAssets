@@ -1206,8 +1206,8 @@ const Map<String, String> stringsKo = {
   "todayProfitRateHelp": "손익 변동액을 미국 달러로 계산한 다음 이용 가능한 최신 환율로 표시 통화로 환산합니다.",
   "valuationMissing": "전체 평가액 없음",
   "quoteUnavailable": "유효한 시세 없음",
-  "profitNotUpdated": "시세가 갱신됐습니다. 오늘 손익은 갱신되지 않았습니다",
-  "profitVerifying": "시세가 갱신됐습니다. 기업 이벤트 확인 중",
+  "profitNotUpdated": "시세를 업데이트했지만 오늘 손익은 업데이트하지 못했습니다.",
+  "profitVerifying": "시세를 업데이트했습니다. 기업행사 확인 중…",
   "previousCloseMissing": "직전 종가 없음",
   "recentQuoteUsed": "최근 시세 사용",
   "stockSessionHelp":
@@ -1230,10 +1230,10 @@ const Map<String, String> stringsKo = {
   "marketCalendarHint": "서머타임은 자동으로 반영됩니다. 앱 달력에 등록된 휴장일과 특별 거래 시간이 우선합니다.",
   "marketHoursHint": "거래소 현지 시간으로 설정합니다. 오늘의 손익은 개장 시 갱신되며 폐장 후에는 마지막 유효한 값이 유지됩니다. 전일 종가는 시세 제공업체의 값을 사용합니다.",
   "valuationEstimate": "추정",
-  "comparisonDate": "비교일 {date}",
-  "dailyComparisonTimeHelp":
-      "현지 시간 기준 어제와 비교합니다. ≈는 보유 수량과 종가로 추정한 값입니다. 어제 자료가 없으면 표시된 날짜와 비교합니다.",
-  "dashboardDailyHelp": "변동에는 입출금과 환율 변동이 포함됩니다. 환율 영향은 비교일 잔액으로 계산합니다.",
+  "comparisonDate": "{date} 대비",
+  "dailyComparisonTimeHelp": "기본적으로 현지 시간 기준 어제의 총자산과 비교합니다. 카드에 날짜가 표시되면 해당 날짜의 총자산과 비교합니다. ≈는 보유 수량과 종가로 계산한 추정치입니다.",
+  "dashboardDailyHelp":
+      "총자산 변동에는 입출금과 환율 변동이 반영됩니다. 환율 영향은 비교일 잔액을 기준으로 계산합니다.",
   "dashboardDaily": "일간 등락률",
   "dashboardDailyPercent": "등락률",
   "dashboardDailyFx": "환율 영향",

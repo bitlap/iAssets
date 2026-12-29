@@ -1257,7 +1257,7 @@ const Map<String, String> stringsFi = {
   "marketHoursHint": "Käytä pörssin paikallista aikaa. Päivän tulos vaihtuu avauksessa ja säilyttää viimeisen kelvollisen arvon sulkemisen jälkeen. Edellinen päätöskurssi saadaan kurssitietojen tarjoajalta.",
   "valuationEstimate": "arvio",
   "comparisonDate": "vrt. {date}",
-  "dailyComparisonTimeHelp": "Vertailu eiliseen paikallista aikaa. ≈ tarkoittaa omistuksiin ja päätöskursseihin perustuvaa arviota. Muuten käytetään näytettyä päivää.",
+  "dailyComparisonTimeHelp": "Muutos lasketaan eilisestä paikallisen ajan mukaan. Jos kortissa näkyy päivämäärä, vertailuun käytetään kyseisen päivän arvoa. ≈ tarkoittaa omistusten ja päätöskurssien perusteella laskettua arviota.",
   "dashboardDailyHelp": "Muutos sisältää rahavirrat ja valuuttakurssien muutokset. Valuuttavaikutus lasketaan vertailupäivän saldoista.",
   "dashboardDaily": "Päivämuutos",
   "dashboardDailyPercent": "Muutos %",

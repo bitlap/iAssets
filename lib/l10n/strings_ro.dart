@@ -1239,8 +1239,7 @@ const Map<String, String> stringsRo = {
   "quoteUnavailable": "Lipsește o cotație validă",
   "profitNotUpdated":
       "Prețuri actualizate. Rezultatul de azi nu a fost actualizat",
-  "profitVerifying":
-      "Prețuri actualizate. Se verifică evenimentele corporative",
+  "profitVerifying": "Prețuri actualizate. Se verifică acțiunile corporative.",
   "previousCloseMissing": "Lipsește închiderea anterioară",
   "recentQuoteUsed": "Se folosesc cotații recente",
   "stockSessionHelp": "Ziua se schimbă la deschiderea fiecărei piețe. Rezultatul față de închiderea anterioară se păstrează după miezul nopții până la următoarea deschidere.",
@@ -1264,8 +1263,8 @@ const Map<String, String> stringsRo = {
   "marketHoursHint": "Folosește ora locală a bursei. Rezultatul zilnic trece la o nouă sesiune la deschidere și păstrează ultima valoare validă după închidere. Prețul de închidere anterior provine de la furnizorul de cotații.",
   "valuationEstimate": "estimare",
   "comparisonDate": "față de {date}",
-  "dailyComparisonTimeHelp": "Comparație cu ziua de ieri în ora locală. ≈ indică o estimare pe baza deținerilor și a prețurilor de închidere. Altfel se folosește data afișată.",
-  "dashboardDailyHelp": "Variația include fluxurile de numerar și fluctuațiile valutare. Impactul valutar folosește soldurile de la data comparației.",
+  "dailyComparisonTimeHelp": "Variația se calculează față de valoarea de ieri, după ora locală. Dacă pe card apare o dată, se ia ca reper valoarea din acea zi. Simbolul ≈ indică o estimare pe baza deținerilor și a prețurilor de închidere.",
+  "dashboardDailyHelp": "Depunerile, retragerile și variațiile cursului valutar influențează totalul. Efectul cursului valutar se calculează pe baza soldurilor de la data de referință.",
   "dashboardDaily": "Variație zilnică",
   "dashboardDailyPercent": "Variație %",
   "dashboardDailyFx": "Efectul cursului valutar",

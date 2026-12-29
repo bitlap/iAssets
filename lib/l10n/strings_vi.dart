@@ -1266,7 +1266,7 @@ const Map<String, String> stringsVi = {
   "marketHoursHint": "Dùng giờ địa phương của sở giao dịch. Lãi lỗ trong ngày chuyển sang phiên mới khi mở cửa và giữ giá trị hợp lệ cuối cùng sau khi đóng cửa. Giá đóng cửa phiên trước do nhà cung cấp báo giá cung cấp.",
   "valuationEstimate": "ước tính",
   "comparisonDate": "So với {date}",
-  "dailyComparisonTimeHelp": "So sánh với hôm qua theo giờ địa phương. ≈ là ước tính dựa trên lượng nắm giữ và giá đóng cửa. Nếu thiếu dữ liệu, ứng dụng dùng ngày hiển thị.",
+  "dailyComparisonTimeHelp": "Mức thay đổi được tính so với hôm qua theo giờ địa phương. Nếu thẻ hiển thị ngày cụ thể, giá trị của ngày đó được dùng để so sánh. Dấu ≈ cho biết giá trị ước tính dựa trên số lượng nắm giữ và giá đóng cửa.",
   "dashboardDailyHelp": "Thay đổi bao gồm dòng tiền và biến động tỷ giá. Tác động tỷ giá được tính theo số dư tại ngày so sánh.",
   "dashboardDaily": "Thay đổi trong ngày",
   "dashboardDailyPercent": "Thay đổi %",

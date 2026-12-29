@@ -1247,9 +1247,9 @@ const Map<String, String> stringsTr = {
   "todayProfitRateHelp": "Kâr veya zarar değişimi önce ABD doları cinsinden hesaplanır, ardından mevcut en son kurla görüntüleme para birimine çevrilir.",
   "valuationMissing": "Tam değerleme yok",
   "quoteUnavailable": "Geçerli fiyat yok",
-  "profitNotUpdated":
-      "Fiyatlar güncellendi. Bugünkü kâr ve zarar güncellenmedi",
-  "profitVerifying": "Fiyatlar güncellendi. Şirket işlemleri kontrol ediliyor",
+  "profitNotUpdated": "Fiyatlar güncellendi. Bugünkü kâr/zarar güncellenemedi.",
+  "profitVerifying":
+      "Fiyatlar güncellendi. Kurumsal işlemler kontrol ediliyor.",
   "previousCloseMissing": "Önceki kapanış fiyatı yok",
   "recentQuoteUsed": "Son alınan fiyatlar kullanılıyor",
   "stockSessionHelp": "Her piyasada gün açılışta değişir. Önceki kapanışa göre hesaplanan sonuç yerel saatle gece yarısından sonra da sonraki açılışa kadar görünür.",
@@ -1272,8 +1272,8 @@ const Map<String, String> stringsTr = {
   "marketCalendarHint": "Yaz saati otomatik olarak ayarlanır. Uygulama takvimindeki tatiller ve özel işlem saatleri önceliklidir.",
   "marketHoursHint": "Borsanın yerel saatini kullanın. Günlük kâr ve zarar açılışta yeni güne geçer ve kapanıştan sonra son geçerli değeri korur. Önceki kapanış fiyatı veri sağlayıcısından alınır.",
   "valuationEstimate": "tahmin",
-  "comparisonDate": "Kıyas {date}",
-  "dailyComparisonTimeHelp": "Yerel saate göre dünle karşılaştırılır. ≈ işareti pozisyonlar ve kapanış fiyatlarıyla hesaplanan tahmini gösterir. Aksi durumda gösterilen tarih kullanılır.",
+  "comparisonDate": "{date} tarihine göre",
+  "dailyComparisonTimeHelp": "Değişim, yerel saate göre dünkü değerle karşılaştırılarak hesaplanır. Kartta bir tarih varsa o günkü değer esas alınır. ≈ işareti, eldeki pay sayısı ve kapanış fiyatlarına dayalı tahmini gösterir.",
   "dashboardDailyHelp": "Değişim nakit akışlarını ve kur hareketlerini içerir. Kur etkisi karşılaştırma tarihindeki bakiyelere göre hesaplanır.",
   "dashboardDaily": "Günlük değişim",
   "dashboardDailyPercent": "Değişim %",
