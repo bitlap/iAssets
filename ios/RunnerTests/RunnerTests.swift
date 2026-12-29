@@ -5,6 +5,28 @@ import StoreKit
 @testable import Runner
 
 class RunnerTests: XCTestCase {
+  @MainActor
+  func testReadingTranslationPreservesChineseScript() throws {
+    guard #available(iOS 26.0, *) else { throw XCTSkip("Requires iOS 26") }
+    for tag in ["zh-CN", "zh-Hans-SG"] {
+      XCTAssertEqual(ExploreBridge.readingLanguage(tag).script?.identifier, "Hans")
+    }
+    for tag in ["zh-TW", "zh-Hant-HK", "zh-MO"] {
+      XCTAssertEqual(ExploreBridge.readingLanguage(tag).script?.identifier, "Hant")
+    }
+    XCTAssertEqual(ExploreBridge.readingLanguage("en-US").languageCode?.identifier, "en")
+  }
+
+
+  @MainActor
+  func testReadingTargetResolvesSystemLanguagePairs() throws {
+    guard #available(iOS 26.0, *) else { throw XCTSkip("Requires iOS 26") }
+    let choices = ["en-US", "zh-Hans-CN", "zh-Hant-TW", "pt-BR", "pt-PT"].map { Locale.Language(identifier: $0) }
+    XCTAssertEqual(ExploreBridge.readingLanguage("en-GB", supported: choices), choices[0])
+    XCTAssertEqual(ExploreBridge.readingLanguage("zh-HK", supported: choices), choices[2])
+    XCTAssertEqual(ExploreBridge.readingLanguage("pt-PT", supported: choices), choices[4])
+    XCTAssertEqual(ExploreBridge.readingLanguage("pt-BR", supported: choices), choices[3])
+  }
 
   func testCloudReplicaReplacementAndControlledPaths() throws {
     let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)

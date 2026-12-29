@@ -89,7 +89,6 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
     int? number,
     int? reportCount,
     ({String host, ResearchBranch branch})? group,
-    String? translation,
     VoidCallback? onTap,
   }) {
     final metadata = [
@@ -112,16 +111,12 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
             _ => e.source.host == group?.host ? null : e.source.host,
           };
     return appOptionTile(
-      title: Text(
-        '${number == null ? '' : '[$number] '}${translation ?? e.fact}',
-        style: _ExploreText.title,
-      ),
+      title: _ReadingText(desk, e.fact, publicTitle: true, number: number),
       subtitle: _tileDetail(
         Column(
           spacing: AppLayout.listItemGap,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (translation != null) Text(e.fact, style: _ExploreText.detail),
             if (metadata.isNotEmpty)
               Text(metadata.join(' · '), style: _ExploreText.detail),
             if (credit != null)
@@ -218,11 +213,11 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
             style: _ExploreText.detail,
           ),
           const SizedBox(height: AppLayout.listItemGap),
-          Text(
+          _ReadingText(
+            desk,
             prior.claims.first.text,
             style: _ExploreText.body,
             maxLines: 4,
-            overflow: TextOverflow.ellipsis,
           ),
         ],
       ],
@@ -265,18 +260,14 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
       return;
     }
     final target = L10n.currentLocale.toLanguageTag();
-    final translations = !preview && Platform.isIOS
-        ? reportTranslations(r, target)
-        : null;
+
     final closed = Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (ctx) => _frame(
-          ctx,
+        builder: (ctx) => _HeadlinePage(
+          desk,
           L10n.t('exploreReport'),
-          FutureBuilder<Map<String, String>>(
-            future: translations,
-            builder: (_, snapshot) {
-              final translated = snapshot.data ?? const <String, String>{};
+          Builder(
+            builder: (_) {
               final insights = r.claims;
               return ListView(
                 padding: _pagePadding,
@@ -304,9 +295,43 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                             ].join(' · '),
                             style: _ExploreText.detail,
                           ),
+                          if (r.insufficientSources.isNotEmpty)
+                            Text(
+                              '${L10n.t("weakEvidence")} · ${r.insufficientSources.join(" · ")}',
+                              style: _ExploreText.detail,
+                            ),
+                          if (r.omittedSources.isNotEmpty)
+                            Text(
+                              '${L10n.t("reportOmitted")} · ${r.omittedSources.join(" · ")}',
+                              style: _ExploreText.detail.copyWith(
+                                color: AppColors.warningText,
+                              ),
+                            ),
                           if (r.review != null)
                             Text(_summary(r), style: _ExploreText.detail),
-                          if (r.inputCounts case final counts?)
+                          if (r.selection case final stats?)
+                            Wrap(
+                              key: const ValueKey('report-selection'),
+                              spacing: AppLayout.sectionGap,
+                              runSpacing: AppLayout.listItemGap,
+                              children: [
+                                for (final (label, n) in [
+                                  ('reportCandidates', stats.candidates),
+                                  (
+                                    r.review == null
+                                        ? 'reportSelected'
+                                        : 'reportSample',
+                                    stats.selected,
+                                  ),
+                                  ('citedStories', r.citations.length),
+                                ])
+                                  Text(
+                                    _countLabel(label, n),
+                                    style: _ExploreText.detail,
+                                  ),
+                              ],
+                            ),
+                          if (r.selectionCounts case final counts?)
                             Wrap(
                               key: const ValueKey('report-input-counts'),
                               spacing: AppLayout.sectionGap,
@@ -343,8 +368,9 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                       for (final (i, c) in insights.indexed) ...[
                         if (i > 0) const AppDivider(height: 1),
                         SelectionArea(
-                          child: Text(
-                            translated[c.text] ?? c.text,
+                          child: _ReadingText(
+                            desk,
+                            c.text,
                             style:
                                 (i == 0
                                         ? _ExploreText.title
@@ -368,7 +394,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                                     '[${index + 1}]',
                                     overflow: TextOverflow.ellipsis,
                                   ),
-                                  tooltip: translated[event.fact] ?? event.fact,
+                                  tooltip: event.fact,
                                   visualDensity: VisualDensity.compact,
                                   onPressed: () => _open(event),
                                 ),
@@ -389,11 +415,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                       icon: Icons.library_books_outlined,
                       subtitle: r.review == null ? _summary(r) : null,
                       count: cited.length,
-                      item: (i) => _row(
-                        cited[i],
-                        number: i + 1,
-                        translation: translated[cited[i].fact],
-                      ),
+                      item: (i) => _row(cited[i], number: i + 1),
                     ),
                     _gap,
                   ],
@@ -417,11 +439,11 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                               spacing: AppLayout.listItemGap,
                               children: [
                                 if (input.claims.isNotEmpty)
-                                  Text(
+                                  _ReadingText(
+                                    desk,
                                     input.claims.first.text,
                                     style: _ExploreText.body,
                                     maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
                                   ),
                                 Text(
                                   AppDateTime.timestamp(input.time),

@@ -253,6 +253,8 @@ void main() {
           final a = linked(byStock ? [msft] : []).copyWith(notes: [current]);
           await store.save([a]);
           final reopened = ResearchDesk(directory: root);
+          await ResearchCredential(a)
+              .setReportSharing(reopened.archive.db, true);
           var trends = 0;
           await reopened.runDueReports(
             a,
@@ -563,6 +565,7 @@ void main() {
     ) async {
       await store.save([a]);
       final reopened = ResearchDesk(directory: root);
+      await ResearchCredential(a).setReportSharing(reopened.archive.db, true);
       final kinds = <ReportKind>[];
       await reopened.runDueReports(
         a,

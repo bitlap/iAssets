@@ -93,6 +93,15 @@ class ReportFeedback {
   );
 }
 
+/// Counts for the material actually analyzed, before citation pruning.
+/// Combined reports roll up their contributing sources, not every subscription.
+typedef ReportSelection = ({
+  int candidates,
+  int selected,
+  int originals,
+  int summaries,
+});
+
 class ResearchReport {
   ResearchReport(
     this.time,
@@ -101,6 +110,9 @@ class ResearchReport {
     this.claims, {
     this.review,
     this.feedbackCount = 0,
+    this.selection,
+    List<String> insufficientSources = const [],
+    List<String> omittedSources = const [],
     List<ResearchStock> stocks = const [],
     Iterable<String>? stockIds,
     this.originalCount,
@@ -114,7 +126,9 @@ class ResearchReport {
     this.topic,
     this.cached = false,
     String? locale,
-  }) : stockIds = Set.unmodifiable(
+  }) : insufficientSources = List.unmodifiable(insufficientSources),
+       omittedSources = List.unmodifiable(omittedSources),
+       stockIds = Set.unmodifiable(
          stockIds ?? _stockScope(stocks, events, claims),
        ),
        _sourceReportKeys = List.unmodifiable(sourceReportKeys),
@@ -125,6 +139,28 @@ class ResearchReport {
   // Local market-qualified identifiers at generation, never model input.
   final Set<String> stockIds;
   final int feedbackCount;
+  final List<String> insufficientSources;
+  final List<String> omittedSources;
+  final ReportSelection? selection;
+
+  static ReportSelection? combineSelections(List<ResearchReport> reports) {
+    var candidates = 0, selected = 0, originals = 0, summaries = 0;
+    for (final r in reports) {
+      final s = r.selection;
+      if (s == null) return null;
+      candidates += s.candidates;
+      selected += s.selected;
+      originals += s.originals;
+      summaries += s.summaries;
+    }
+    return (
+      candidates: candidates,
+      selected: selected,
+      originals: originals,
+      summaries: summaries,
+    );
+  }
+
   final int? originalCount;
 
   /// One input level per event in packet order, never the article text.
@@ -143,6 +179,16 @@ class ResearchReport {
     }
     if (packet.any((e) => !levels.containsKey(e.id))) return null;
     return packet.map((e) => levels[e.id]).join();
+  }
+
+  ({int originals, int summaries, int titles})? get selectionCounts {
+    final s = selection;
+    if (s == null) return inputCounts;
+    return (
+      originals: s.originals,
+      summaries: s.summaries,
+      titles: s.selected - s.originals - s.summaries,
+    );
   }
 
   ({int originals, int summaries, int titles})? get inputCounts {
@@ -217,6 +263,11 @@ class ResearchReport {
       'elapsedMs': duration.inMilliseconds,
     'noteVersions': noteVersions,
     'feedbackCount': feedbackCount,
+    if (omittedSources.isNotEmpty) 'omittedSources': omittedSources,
+    if (insufficientSources.isNotEmpty)
+      'insufficientSources': insufficientSources,
+    if (selection case final s?)
+      'selection': [s.candidates, s.selected, s.originals, s.summaries],
     if (stockIds.isNotEmpty) 'stockIds': stockIds.toList(),
     if (coverage != null) 'coverage': coverage,
     if (originalCount != null) 'originalCount': originalCount,
@@ -266,6 +317,16 @@ class ResearchReport {
           noteVersions:
               (j['noteVersions'] as Map?)?.cast<String, int>() ?? const {},
           feedbackCount: j['feedbackCount'] ?? 0,
+          selection: switch (j['selection']) {
+            [int c, int n, int o, int s]
+                when c >= n && n >= o + s && o >= 0 && s >= 0 =>
+              (candidates: c, selected: n, originals: o, summaries: s),
+            _ => null,
+          },
+          insufficientSources:
+              (j['insufficientSources'] as List?)?.cast<String>() ?? const [],
+          omittedSources:
+              (j['omittedSources'] as List?)?.cast<String>() ?? const [],
           stockIds: (j['stockIds'] as List?)?.cast<String>() ?? const [],
           originalCount: j['originalCount'],
           coverage: j['coverage'],

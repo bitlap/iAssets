@@ -13,6 +13,7 @@ enum _Section {
 
 class _Editor extends StatefulWidget {
   const _Editor({
+    required this.desk,
     required this.original,
     required this.initialPlan,
     this.template,
@@ -35,6 +36,7 @@ class _Editor extends StatefulWidget {
   final bool demo;
   final FeedProtocols protocols;
   final bool Function(ModelProfile) ready;
+  final ResearchDesk desk;
   final ModelCalls? calls;
   final ModelProfile? initialModel, replacing;
   final ResearchAgent original;
@@ -462,10 +464,25 @@ class _EditorState extends State<_Editor> {
           return;
         }
       }
-      await widget.save(
-        result(remove),
-        section == _Section.feed ? drafts : null,
-      );
+      final updated = result(remove);
+      if (updated != null &&
+          !widget.demo &&
+          (section == _Section.agent || section == _Section.create) &&
+          updated.plan.hasReports &&
+          (updated.plan.startsReportComparedTo(initial) ||
+              !updated.profile.matches(agent.profile))) {
+        final accepted = await _requestModelSharing(
+          context,
+          widget.desk,
+          updated.profile,
+        );
+        if (!mounted) return;
+        if (!accepted) {
+          setState(() => saving = false);
+          return;
+        }
+      }
+      await widget.save(updated, section == _Section.feed ? drafts : null);
       if (mounted) Navigator.pop(context);
     } catch (_) {
       if (!mounted) return;

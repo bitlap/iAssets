@@ -6,6 +6,7 @@ import 'package:assets/ai/models/model_calls.dart';
 import 'package:assets/ai/models/model_capabilities.dart';
 import 'package:assets/ai/models/model_tokens.dart';
 import 'package:assets/ai/core/research_failure.dart';
+import 'package:assets/ai/core/research_limits.dart';
 import 'package:assets/ai/core/research_plan.dart';
 import 'package:assets/ai/core/research_agent.dart';
 import 'package:assets/ai/storage/research_database.dart';
@@ -78,6 +79,71 @@ void main() {
     calls = ModelCalls(ResearchDatabase(directory), 'one');
   });
   tearDown(() async => directory.delete(recursive: true));
+
+  test(
+    'only a change to the visible screening preview costs a new call',
+    () async {
+      Future<List<int>> check(String summary) => calls.screen(
+        profile,
+        events,
+        [],
+        () async => [],
+        authorize: allow,
+        summaries: {'id1': summary},
+      );
+      final prefix = 'x' * ResearchLimits.screeningSummaryRunes;
+      await check(prefix);
+      await check('${prefix}more');
+      expect((await calls.usage()).total, 1);
+      await check('new summary');
+      expect((await calls.usage()).total, 2);
+    },
+  );
+
+  test('abstention survives reopening without reading or charging, transport and empty replies retry', () async {
+    var reads = 0;
+    Future<List<ResearchClaim>> run(
+      ModelCalls client,
+      ModelRequest input,
+      Exception error,
+    ) => client.run(
+      input,
+      () async => throw error,
+      authorize: allow,
+      beforeSend: () async {
+        reads++;
+      },
+    );
+    const abstain = InsufficientEvidence();
+    const failed = ResearchFailure('aiReportEmpty');
+    await expectLater(
+      run(calls, request, abstain),
+      throwsA(isA<InsufficientEvidence>()),
+    );
+    final reopened = ModelCalls(ResearchDatabase(directory), 'one');
+    await expectLater(
+      run(reopened, request, failed),
+      throwsA(isA<InsufficientEvidence>()),
+    );
+    expect(reads, 1);
+    expect((await calls.usage()).total, 1);
+    final changed = ModelRequest(
+      profile,
+      events,
+      'en',
+      null,
+      summarySignature: 'changed',
+    );
+    for (final error in [
+      failed,
+      const ResearchFailure('aiReportFormat'),
+      const SocketException('offline'),
+    ]) {
+      await expectLater(run(reopened, changed, error), throwsA(same(error)));
+    }
+    expect(reads, 4);
+    expect((await calls.usage()).total, 4);
+  });
 
   test(
     'custom remote model needs a nonblank credential before probing',
@@ -158,6 +224,12 @@ void main() {
     );
     expect(await calls.test(profile, provider), isTrue);
     await saved.saveTested(calls, profile, 'key');
+    // A successful probe is never permission to send research data.
+    expect(await saved.forReport(calls.db), isNull);
+    expect(reads, 0);
+    await saved.setReportSharing(calls.db, true);
+    expect(await other.allowsReports(calls.db), isFalse);
+    expect(await saved.allowsReports(ResearchDatabase(directory)), isTrue);
     expect(await saved.forReport(calls.db), 'key');
     expect(await other.forReport(calls.db), isNull);
     expect(await saved.capabilities(calls.db), isEmpty);
@@ -167,10 +239,12 @@ void main() {
       ModelFeature.search,
     });
     await saved.clearVerification(calls.db);
+    expect(await saved.allowsReports(calls.db), isFalse);
     expect(await saved.forReport(calls.db), isNull);
     expect(reads, 1);
     expect(await saved.capabilities(calls.db), isEmpty);
     await saved.saveTested(calls, profile, 'key');
+    await saved.setReportSharing(calls.db, true);
     await saved.recordCapabilities(calls.db, {ModelFeature.structured});
     await saved.saveTested(calls, profile, 'key');
     expect(await saved.capabilities(calls.db), {ModelFeature.structured});
@@ -181,6 +255,7 @@ void main() {
     );
     expect(await calls.test(profile, replacement), isTrue);
     await saved.saveTested(calls, profile, 'another');
+    expect(await saved.allowsReports(calls.db), isFalse);
     expect(await saved.capabilities(calls.db), isEmpty);
   });
 

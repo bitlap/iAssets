@@ -45,6 +45,7 @@ class JsonFeedProtocol extends FeedProtocol {
               link: value('url'),
               dates: [value('date_published')],
               updated: value('date_modified'),
+              readExcerpt: () => value('summary'),
             );
           }),
       title: data['title'] is String ? data['title'] : '',

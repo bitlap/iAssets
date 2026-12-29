@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:assets/ai/storage/article_cache.dart';
+import 'package:assets/ai/storage/headline_translations.dart';
 
 import 'package:assets/ai/core/research_agent.dart';
 import 'package:assets/ai/core/research_failure.dart';
@@ -146,7 +147,123 @@ class _Desk extends ResearchDesk {
   _Archive get archive => _archive;
 }
 
+class _ReadingDesk extends ResearchDesk {
+  _ReadingDesk() : super(transient: true);
+  @override
+  HeadlineTranslations get headlines => _translations;
+  final _translations = HeadlineTranslations(
+    null,
+    translate: (_, _) async => {},
+  );
+}
+
 void main() {
+  testWidgets(
+    'language packs update only on demand and target can follow app again',
+    (t) async {
+      final desk = _ReadingDesk();
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      var downloads = 0;
+      messenger.setMockMethodCallHandler(exploreChannel, (call) async {
+        if (call.method == 'downloadReadingLanguage') {
+          downloads++;
+          return 'ready';
+        }
+        if (call.method != 'readingLanguages') return null;
+        final english = call.arguments['target'] == 'en';
+        return [
+          {
+            'tag': 'en',
+            'name': 'English',
+            'status': english
+                ? 'target'
+                : downloads == 0
+                ? 'download'
+                : 'installed',
+          },
+          {
+            'tag': 'zh-Hans',
+            'name': '简体中文',
+            'status': english ? 'installed' : 'target',
+          },
+          {
+            'tag': 'ar',
+            'name': 'Arabisch (Vereinigte Arabische Emirate)',
+            'status': 'unsupported',
+          },
+        ];
+      });
+      addTearDown(
+        () => messenger.setMockMethodCallHandler(exploreChannel, null),
+      );
+      L10n.applyLanguage('zh');
+      final store = MemoryResearchStore();
+      await store.save([
+        ResearchAgent(
+          id: "test",
+          name: "Test",
+          plan: const ResearchPlan(paused: true),
+        ),
+      ]);
+      await t.pumpWidget(
+        MaterialApp(
+          home: ExplorePage(store: store, desk: desk),
+        ),
+      );
+      await t.pumpAndSettle();
+      Finder key(String k) => find.byKey(ValueKey(k));
+      Future<void> tap(Finder f) async {
+        await t.tap(f);
+        await t.pumpAndSettle();
+      }
+
+      await tap(key('explore-settings'));
+      await tap(find.text(L10n.t('translationSettings')));
+      expect(downloads, 0);
+      expect(
+        t.getSize(key('reading-pack-en')).height,
+        inInclusiveRange(48, 56),
+      );
+      expect(
+        t.getTopLeft(find.text(L10n.t('autoTranslateResearch'))).dx,
+        closeTo(t.getTopLeft(find.text(L10n.t('readingTarget'))).dx, 1),
+      );
+      await tap(key('reading-pack-en'));
+      expect(downloads, 1);
+      expect(find.text(L10n.t('readingInstalled')), findsOneWidget);
+      await tap(key('auto-headlines'));
+      expect(desk.headlines.automatic, isFalse);
+      await tap(key('reading-target'));
+      expect(
+        find.descendant(
+          of: key('reading-target-'),
+          matching: find.byIcon(Icons.check),
+        ),
+        findsOneWidget,
+      );
+      await tap(key('reading-target-en'));
+      expect(key('reading-target-en'), findsNothing);
+      expect(desk.headlines.target, 'en');
+      expect(key('reading-pack-en'), findsNothing);
+      await tap(key('reading-target'));
+      await tap(key('reading-target-'));
+      expect(desk.headlines.target, isNull);
+      expect(downloads, 1);
+      await t.binding.setSurfaceSize(const Size(320, 900));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      t.platformDispatcher.textScaleFactorTestValue = 1.6;
+      addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+      addTearDown(() => L10n.applyLanguage('zh'));
+      for (final code in ['de', 'ar', 'zh']) {
+        L10n.applyLanguage(code);
+        await t.pumpAndSettle();
+        expect(t.takeException(), isNull, reason: code);
+        expect(t.getSize(key('reading-pack-ar')).height, greaterThan(48));
+      }
+    },
+  );
+
   for (final newsOnly in [true, false]) {
     testWidgets(
       'stock shortcut (existing pane: $newsOnly) selects the owning agent and expands only the latest unread source',
@@ -1157,12 +1274,26 @@ void main() {
       );
       expect(find.textContaining(L10n.t('relatedReports')), findsOneWidget);
       expect(find.text('example.org'), findsWidgets);
+      expect(find.text(L10n.t('articleNoSummary')), findsOneWidget);
+      expect(find.byIcon(Icons.open_in_new), findsWidgets);
       final reportTab = tabSize('report-type-all');
       expect(reportTab.height, statusSize.height);
       for (final type in ['combined', 'news', 'trend']) {
         expect(tabSize('report-type-$type'), reportTab);
       }
       final top = t.getTopLeft(find.text('综合 0')).dy;
+      final trend = find.byKey(const ValueKey('report-type-trend'));
+      final tabElement = t.element(trend);
+      final articleElement = t.element(find.text('Story title'));
+      await t.tap(trend);
+      for (final ms in [0, 16, 80, 200]) {
+        await t.pump(Duration(milliseconds: ms));
+        expect(t.element(trend), same(tabElement));
+        expect(t.element(find.text('Story title')), same(articleElement));
+        expect(t.getTopLeft(find.text('综合 0')).dy, closeTo(top, 1));
+        expect(find.text(L10n.t('profitNoData')), findsOneWidget);
+        expect(find.text('Cited finding'), findsNothing);
+      }
       await tap(find.text('综合 0'));
       expect(t.getTopLeft(find.text('综合 0')).dy, closeTo(top, 1));
       expect(find.text('Original title'), findsOneWidget);

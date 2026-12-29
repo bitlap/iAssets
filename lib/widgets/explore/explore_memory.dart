@@ -283,13 +283,11 @@ class _MemoryPageState extends State<_MemoryPage>
               ),
               title: Text(L10n.t('memoryLast'), style: _ExploreText.title),
               subtitle: _tileDetail(
-                Text(
-                  (last.locale == L10n.currentLocale.toLanguageTag()
-                          ? last.claims.firstOrNull?.text
-                          : null) ??
-                      _summary(last),
+                _ReadingText(
+                  desk,
+                  last.claims.first.text,
+                  style: _ExploreText.detail,
                   maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
                 ),
               ),
               trailing: _disclosure,
@@ -365,11 +363,11 @@ class _MemoryPageState extends State<_MemoryPage>
           _options([
             for (final row in v.entries)
               appOptionTile(
-                title: Text(
+                title: _ReadingText(
+                  desk,
                   row.event.fact,
-                  style: _ExploreText.title,
+                  publicTitle: true,
                   maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
                 ),
                 subtitle: _tileDetail(
                   Column(
@@ -409,8 +407,8 @@ class _MemoryPageState extends State<_MemoryPage>
   }
 
   @override
-  Widget build(BuildContext context) => _frame(
-    context,
+  Widget build(BuildContext context) => _HeadlinePage(
+    desk,
     L10n.t('memoryTitle'),
     FutureBuilder<MemoryReview>(
       future: result,

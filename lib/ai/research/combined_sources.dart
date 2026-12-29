@@ -1,9 +1,61 @@
+import '../core/research_failure.dart';
 import '../core/research_runtime.dart';
+import '../feeds/company_sources.dart';
+import '../feeds/feed_source.dart';
+import '../core/research_agent.dart';
+import 'research_journal.dart';
+
+/// Only an empty source analysis can be omitted. Null means cancellation or
+/// stale input. Screening, provider and final synthesis errors still propagate.
+class SourceReportBatch {
+  final reports = <ResearchReport>[];
+  final omitted = <String>[];
+  final insufficient = <String>[];
+
+  Future<bool> collect(
+    String label,
+    Future<ResearchReport?> Function() write, {
+    required bool combine,
+  }) async {
+    try {
+      final report = await write();
+      if (report == null) return false;
+      reports.add(report);
+    } on InsufficientEvidence {
+      if (!combine) rethrow;
+      insufficient.add(label);
+    } on ResearchFailure catch (error) {
+      if (!combine || error.key != 'aiReportEmpty') rethrow;
+      omitted.add(label);
+    }
+    return true;
+  }
+
+  List<ResearchReport> finish() {
+    if (reports.isEmpty && omitted.isNotEmpty) {
+      throw const ResearchFailure('aiReportEmpty');
+    }
+    if (reports.isEmpty && insufficient.isNotEmpty) {
+      throw const InsufficientEvidence();
+    }
+    return reports;
+  }
+}
 
 /// A candidate's newest headline is an upper bound on its newest relevant one.
 /// Keep the final inputs in subscription order for stable synthesis batches.
 class CombinedSources {
-  CombinedSources(this.limit);
+  CombinedSources(this.limit, {this.supplemental = const {}});
+
+  factory CombinedSources.forAgent(ResearchAgent agent) => CombinedSources(
+    agent.combinedSourceLimit,
+    supplemental: {
+      for (final f in agent.plan.sources)
+        if (CompanySources.broadSearch(f.address))
+          FeedSource(f.address, f.branch).id,
+    },
+  );
+  final Set<String> supplemental;
   final int limit;
   final _times = <String, DateTime>{};
   final _order = <String, int>{};
@@ -12,6 +64,9 @@ class CombinedSources {
       items.map((e) => e.publishedAt).reduce((a, b) => a.isAfter(b) ? a : b);
 
   int _compare(String a, String b, Map<String, DateTime> dates) {
+    if (supplemental.contains(a) != supplemental.contains(b)) {
+      return supplemental.contains(a) ? 1 : -1;
+    }
     final time = dates[b]!.compareTo(dates[a]!);
     return time != 0 ? time : _order[a]!.compareTo(_order[b]!);
   }
@@ -33,6 +88,7 @@ class CombinedSources {
     for (final id in ids) {
       if (_times.length == limit) {
         final last = _last;
+        if (supplemental.contains(id) && !supplemental.contains(last)) break;
         final t = bounds[id]!.compareTo(_times[last]!);
         if (t < 0 || (t == 0 && _order[id]! > _order[last]!)) break;
       }

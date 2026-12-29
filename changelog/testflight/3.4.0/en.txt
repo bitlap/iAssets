@@ -1,5 +1,5 @@
-• Update from build 154 without deleting the app and check each agent’s linked model. Research from build 133 or earlier won’t transfer.
-• Refresh Overview and switch to Stocks. Check that today's P&L and chart update even when crypto is slow.
+• Open a translated news item. Check that the headline and summary show both languages. Tap the domain to open the full article.
+• On iOS 26 or later, change the target language in AI Research and download a language pack. Switch news and reports back to the original text.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

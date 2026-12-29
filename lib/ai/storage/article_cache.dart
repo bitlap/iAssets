@@ -52,6 +52,21 @@ class ArticleCache {
     jsonEncode([e.source.toString(), e.fact, e.version, meta.digest]),
   );
 
+  /// Reading a detail never starts a request or takes a network lease.
+  Future<ArticleContext?> cachedPreview(
+    ArticleIndex metadata,
+    PublicEvidence event,
+    int sequence,
+  ) async {
+    final meta = metadata[event.id];
+    if (meta == null || sequence <= 0 || meta.seq != sequence) return null;
+    final key = _key(event, meta);
+    final cached = await _claim({1: key}, {1: sequence}, {
+      key: 1,
+    }, cacheOnly: true);
+    return cached.hits[key];
+  }
+
   /// Keep the original positions (including gaps). Never send a search snippet
   /// as though it were a verified page or a publisher's feed summary.
   Future<Map<int, ArticleContext>> context(
@@ -164,60 +179,66 @@ class ArticleCache {
       int lease,
     })
   >
-  _claim(Map<int, String> keys, Map<int, int> refs, Map<String, int> pending) =>
-      db.run((d) {
-        final root = ArticleFiles.directory(d);
-        final now = DateTime.now().millisecondsSinceEpoch;
-        final lease = now + 120000;
-        final hits = <String, ArticleContext>{};
-        final waiting = <String, int>{}, missing = <String, int>{};
-        for (final entry in pending.entries) {
-          final key = entry.key;
-          final row = d.select('SELECT * FROM article_cache WHERE key=?', [
-            key,
-          ]).firstOrNull;
-          if (row != null && row['bytes'] > 0) {
-            try {
-              final value = ArticleFiles.file(root, key).readAsStringSync();
-              if (value.isNotEmpty &&
-                  utf8.encode(value).length == row['bytes']) {
-                hits[key] = (
-                  kind: ArticleKind.values.byName(row['kind']),
-                  text: value,
-                );
-                d.execute('UPDATE article_cache SET touched=? WHERE key=?', [
-                  now,
-                  key,
-                ]);
-              }
-            } on FileSystemException {
-              /* A removed file is a cache miss. */
-            } on FormatException {
-              /* A partial file is a cache miss. */
-            }
+  _claim(
+    Map<int, String> keys,
+    Map<int, int> refs,
+    Map<String, int> pending, {
+    bool cacheOnly = false,
+  }) => db.run((d) {
+    final root = ArticleFiles.directory(d);
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final lease = now + 120000;
+    final hits = <String, ArticleContext>{};
+    final waiting = <String, int>{}, missing = <String, int>{};
+    for (final entry in pending.entries) {
+      final key = entry.key;
+      final row = d.select('SELECT * FROM article_cache WHERE key=?', [
+        key,
+      ]).firstOrNull;
+      if (row != null && row['bytes'] > 0) {
+        try {
+          final value = ArticleFiles.file(root, key).readAsStringSync();
+          if (value.isNotEmpty && utf8.encode(value).length == row['bytes']) {
+            hits[key] = (
+              kind: ArticleKind.values.byName(row['kind']),
+              text: value,
+            );
+            d.execute('UPDATE article_cache SET touched=? WHERE key=?', [
+              now,
+              key,
+            ]);
           }
-          if (!hits.containsKey(key)) {
-            if (row != null && row['retry'] > now) {
-              if (row['kind'] == null) waiting[key] = entry.value;
-            } else {
-              d.execute(
-                '''INSERT INTO article_cache(key,touched,retry) VALUES(?,?,?)
-            ON CONFLICT(key) DO UPDATE SET touched=excluded.touched,retry=excluded.retry,kind=NULL,bytes=0''',
-                [key, now, lease],
-              );
-              missing[key] = entry.value;
-            }
-          }
+        } on FileSystemException {
+          /* A removed file is a cache miss. */
+        } on FormatException {
+          /* A partial file is a cache miss. */
         }
-        for (final entry in keys.entries) {
-          if (!pending.containsKey(entry.value)) continue;
+      }
+      if (!cacheOnly && !hits.containsKey(key)) {
+        if (row != null && row['retry'] > now) {
+          if (row['kind'] == null) waiting[key] = entry.value;
+        } else {
           d.execute(
-            'INSERT OR IGNORE INTO article_refs(seq,key) SELECT seq,? FROM evidence WHERE seq=? AND latest=1',
-            [entry.value, refs[entry.key]],
+            '''INSERT INTO article_cache(key,touched,retry) VALUES(?,?,?)
+            ON CONFLICT(key) DO UPDATE SET touched=excluded.touched,retry=excluded.retry,kind=NULL,bytes=0''',
+            [key, now, lease],
           );
+          missing[key] = entry.value;
         }
-        return (missing: missing, waiting: waiting, hits: hits, lease: lease);
-      });
+      }
+    }
+    for (final entry in keys.entries) {
+      if (!pending.containsKey(entry.value) ||
+          (cacheOnly && !hits.containsKey(entry.value))) {
+        continue;
+      }
+      d.execute(
+        'INSERT OR IGNORE INTO article_refs(seq,key) SELECT seq,? FROM evidence WHERE seq=? AND latest=1',
+        [entry.value, refs[entry.key]],
+      );
+    }
+    return (missing: missing, waiting: waiting, hits: hits, lease: lease);
+  });
 
   Future<void> _finish(
     List<String> keys,

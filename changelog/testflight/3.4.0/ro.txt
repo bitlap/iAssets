@@ -1,5 +1,5 @@
-• Actualizează de la versiunea 154 fără a șterge aplicația și verifică modelul fiecărui agent. Cercetările din 133 sau mai vechi nu se transferă.
-• Reîmprospătați prezentarea generală și reveniți la acțiuni. Verificați dacă rezultatul de azi și graficul se actualizează chiar când criptomonedele se încarcă lent.
+• Deschide o știre tradusă și verifică dacă titlul și rezumatul apar în ambele limbi. Atinge domeniul pentru articolul complet.
+• Pe iOS 26 sau o versiune ulterioară, schimbă limba de traducere și descarcă un pachet lingvistic. Revino la textul original al știrilor și rapoartelor.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

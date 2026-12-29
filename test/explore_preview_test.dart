@@ -152,6 +152,17 @@ void main() {
       expect(find.text('全部 1'), findsOneWidget);
       expect(find.text('综合 1'), findsOneWidget);
       expect(find.text('资讯 0'), findsOneWidget);
+      final trend = key('report-type-trend');
+      final tab = t.element(trend);
+      final origin = t.getTopLeft(trend);
+      await t.tap(trend);
+      for (final ms in [0, 16, 80, 200]) {
+        await t.pump(Duration(milliseconds: ms));
+        expect(t.element(trend), same(tab));
+        expect(t.getTopLeft(trend), origin);
+        expect(find.text(L10n.t('aiNoMatch')), findsOneWidget);
+        expect(find.textContaining('★★★★'), findsNothing);
+      }
       await t.pageBack();
       await t.pumpAndSettle();
       await tap(key('open-news'));
@@ -192,6 +203,7 @@ void main() {
       final report = previewPage.desk!.journal('preset.company').reports.first;
       await tap(key('note-report-${report.time.microsecondsSinceEpoch}'));
       expect(find.byKey(const ValueKey('report-evidence')), findsOneWidget);
+      expect(find.byKey(const ValueKey('report-selection')), findsOneWidget);
       expect(find.byKey(const ValueKey('report-input-counts')), findsOneWidget);
       await t.pageBack();
       await t.pumpAndSettle();

@@ -34,6 +34,28 @@ void main() {
     source: Uri.parse('https://example.org/post/$n'),
     fact: title ?? 'Chip update $n',
   );
+  test('broad searches fill spare slots only, even if newer', () {
+    final packets = {
+      'dbt': [item(0)],
+      'ir': [item(3)],
+      'sec': [item(4)],
+    };
+    final ranking = CombinedSources(2, supplemental: {'dbt'});
+    final checked = <String>[];
+    for (final e in ranking.candidates(packets)) {
+      checked.add(e.key);
+      ranking.add(e.key, e.value);
+    }
+    expect(checked, ['ir', 'sec']);
+    final scheduled = CombinedSources(2, supplemental: {'dbt'});
+    packets.forEach(scheduled.add);
+    expect(scheduled.selected, ['ir', 'sec']);
+    final fallback = CombinedSources(2, supplemental: {'dbt'});
+    for (final e in fallback.candidates(packets)) {
+      if (e.key != 'ir') fallback.add(e.key, e.value);
+    }
+    expect(fallback.selected, ['dbt', 'sec']);
+  });
   test('combined sources skip unrelated news, replace older matches and stop early', () {
     final rank = CombinedSources(2);
     final screened = <String>[];

@@ -1,5 +1,5 @@
-• Perbarui dari build 154 tanpa menghapus aplikasi dan periksa model setiap agen. Riset dari build 133 atau lebih lama tidak diimpor.
-• Segarkan ringkasan lalu kembali ke saham. Pastikan laba rugi hari ini dan grafik diperbarui meski pembaruan kripto lambat.
+• Buka berita terjemahan dan periksa apakah judul serta ringkasan tampil dalam dua bahasa. Ketuk domain untuk membaca artikel lengkap.
+• Di iOS 26 atau lebih baru, ubah bahasa tujuan dan unduh paket bahasa. Kembali ke teks asli berita dan laporan.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

@@ -1,5 +1,5 @@
-• Oppdater fra bygg 154 uten å slette appen, og sjekk modellen til hver agent. Analyser fra bygg 133 eller eldre overføres ikke.
-• Oppdater oversikten og gå tilbake til aksjer. Sjekk at dagens resultat og graf oppdateres selv om krypto tar tid.
+• Åpne en oversatt nyhet og sjekk at overskrift og sammendrag vises på begge språk. Trykk på domenet for å lese hele artikkelen.
+• Endre målspråk i iOS 26 eller nyere og last ned en språkpakke. Bytt tilbake til originalteksten i nyheter og rapporter.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

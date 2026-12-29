@@ -88,6 +88,24 @@ void main() {
     expect(sent.toSet().length, sent.length);
   });
   test(
+    'custom feeds prefer the publisher summary, never storing JSON body as one',
+    () {
+      final f = FeedSource('https://example.org/news', ResearchBranch.company);
+      final data = jsonFeed.replaceFirst(
+        '"content_text"',
+        '"summary":"<b>Quarterly update</b>","content_text"',
+      );
+      f.parse(data);
+      expect(f.excerpts.values.single, 'Quarterly update');
+      f.parse(data, catalog: true);
+      expect(f.excerpts, isEmpty);
+      f.parse(
+        '<feed><entry><title>Results</title><link href="/a"/><updated>2025-01-01T00:00:00Z</updated><content>Full article</content><summary>Short version</summary></entry></feed>',
+      );
+      expect(f.excerpts.values.single, 'Short version');
+    },
+  );
+  test(
     'JSON Feed refresh retains stable headlines and requires valid timestamps',
     () {
       final f = FeedSource('https://example.org/news', ResearchBranch.company);

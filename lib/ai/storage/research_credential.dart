@@ -24,7 +24,7 @@ class ResearchCredential {
   final String account;
 
   Future<String?> forReport(ResearchDatabase db) async {
-    if (!await ready(db)) return null;
+    if (!await allowsReports(db) || !await ready(db)) return null;
     return read();
   }
 
@@ -53,6 +53,23 @@ class ResearchCredential {
       ) &&
       await exists();
 
+  // Version the disclosure independently of verification and of API secrets.
+  String get _sharing => 'report-sharing:v1:$account';
+
+  Future<bool> allowsReports(ResearchDatabase db) => db.run(
+    (d) =>
+        d.select('SELECT 1 FROM settings WHERE key=?', [_sharing]).isNotEmpty,
+  );
+
+  Future<void> setReportSharing(ResearchDatabase db, bool allow) => db.run(
+    (d) => d.execute(
+      allow
+          ? 'INSERT OR IGNORE INTO settings VALUES(?)'
+          : 'DELETE FROM settings WHERE key=?',
+      [_sharing],
+    ),
+  );
+
   String get _features => 'capability:$account:';
 
   Future<Set<ModelFeature>> capabilities(ResearchDatabase db) => db.run((d) {
@@ -78,8 +95,9 @@ class ResearchCredential {
   });
 
   Future<void> clearVerification(ResearchDatabase db) => db.run(
-    (d) => d.execute('DELETE FROM settings WHERE key=? OR key GLOB ?', [
+    (d) => d.execute('DELETE FROM settings WHERE key IN (?,?) OR key GLOB ?', [
       _marker,
+      _sharing,
       '$_features*',
     ]),
   );

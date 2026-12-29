@@ -52,6 +52,16 @@ class CompanySources {
   static CompanySources? _cached;
   final _types = <String, String>{};
 
+  // Government keyword feeds can match incidental mentions anywhere on a page.
+  static bool broadSearch(String address) {
+    final uri = Uri.tryParse(address);
+    if (uri == null) return false;
+    return uri.host == 'api.gdeltproject.org' ||
+        (uri.host == 'www.gov.uk' &&
+            uri.path == '/search/news-and-communications.atom' &&
+            uri.queryParameters.containsKey('keywords'));
+  }
+
   // Match the exact catalog feed. A company mentioned in the title does
   // not imply that the publisher is that company.
   static String? publisher(Uri url) {
@@ -212,21 +222,25 @@ class CompanySources {
     }
     // Show one best match per stock before a second source for any one
     // stock. Keep shared sources once, with all matching tickers.
+    final supplemental = merged.keys.where(broadSearch).toSet();
     final ordered = [
       for (final kind in MatchKind.values)
-        ...merged.values.where((item) => item.kind == kind),
+        ...merged.values.where(
+          (item) =>
+              item.kind == kind && !supplemental.contains(item.feed.address),
+        ),
     ];
     final covered = <String>{};
     final first = <SourceMatch>[], rest = <SourceMatch>[];
     for (final match in ordered) {
-      if (match.kind == MatchKind.search || covered.containsAll(match.codes)) {
+      if (covered.containsAll(match.codes)) {
         rest.add(match);
       } else {
         first.add(match);
         covered.addAll(match.codes);
       }
     }
-    return [...first, ...rest];
+    return [...first, ...rest, for (final url in supplemental) merged[url]!];
   }
 
   /// Store the selected additions in the same transaction as the agent.

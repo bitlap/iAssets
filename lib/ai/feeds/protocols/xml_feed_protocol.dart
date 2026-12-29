@@ -60,7 +60,7 @@ class XmlFeedProtocol extends FeedProtocol {
       updated: value('updated'),
       notice: _notice(node),
       readExcerpt: () =>
-          first(['encoded', 'content', 'summary', 'description']),
+          first(['summary', 'description', 'encoded', 'content']),
     );
   }
 

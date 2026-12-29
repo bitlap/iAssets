@@ -5,6 +5,7 @@ import 'package:assets/ai/core/research_failure.dart';
 import 'package:assets/ai/core/research_runtime.dart';
 import 'package:assets/ai/models/model_capabilities.dart';
 import 'package:assets/ai/models/research_models.dart';
+import 'package:assets/ai/research/combined_sources.dart';
 import 'package:assets/ai/research/research_journal.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -89,7 +90,7 @@ void main() {
         fact: 'Quarterly update $id',
       ),
   ];
-  final synthesis = ReportSynthesis([
+  final sources = [
     for (final (index, e) in events.indexed)
       ResearchReport(
         DateTime.utc(2026, 1, index + 1),
@@ -100,7 +101,107 @@ void main() {
         ],
         sourceId: e.id,
       ),
-  ]);
+  ];
+  final synthesis = ReportSynthesis(sources);
+  test(
+    'insufficient evidence is distinct from failure and survives history',
+    () async {
+      final batch = SourceReportBatch();
+      await batch.collect(
+        'DBT',
+        () async => throw const InsufficientEvidence(),
+        combine: true,
+      );
+      expect(batch.finish, throwsA(isA<InsufficientEvidence>()));
+      expect(batch.omitted, isEmpty);
+      final input = ResearchReport(
+        DateTime.utc(2026),
+        'model',
+        events,
+        sources.first.claims,
+        sourceId: 'news',
+        selection: (candidates: 9, selected: 2, originals: 1, summaries: 1),
+      );
+      await batch.collect('News', () async => input, combine: true);
+      final combined = ResearchReport(
+        DateTime.utc(2026),
+        'model',
+        sources.first.events,
+        input.claims,
+        insufficientSources: batch.insufficient,
+        selection: ResearchReport.combineSelections(batch.finish()),
+      );
+      final restored = ResearchReport.fromJson(combined.toJson());
+      expect(restored.insufficientSources, ['DBT']);
+      expect(restored.selection, input.selection);
+      expect(restored.selectionCounts, (originals: 1, summaries: 1, titles: 0));
+      expect(restored.citations, hasLength(1));
+    },
+  );
+  Future<ResearchReport?> empty() async =>
+      throw const ResearchFailure('aiReportEmpty');
+  final noBody = isA<ResearchFailure>().having(
+    (e) => e.key,
+    'key',
+    'aiReportEmpty',
+  );
+  test(
+    'combined report retains valid reports on both sides of an empty response',
+    () async {
+      final batch = SourceReportBatch();
+      expect(
+        await batch.collect('A', () async => sources.first, combine: true),
+        isTrue,
+      );
+      expect(await batch.collect('DBT', empty, combine: true), isTrue);
+      expect(
+        await batch.collect('B', () async => sources.last, combine: true),
+        isTrue,
+      );
+      expect(batch.finish(), sources);
+      final input = ReportSynthesis(batch.finish());
+      expect(input.sourceReportKeys, sources.map((s) => s.key));
+      final result = ResearchReport(
+        DateTime.utc(2026),
+        'test',
+        input.events,
+        sources.first.claims,
+        sourceReportKeys: input.sourceReportKeys,
+        omittedSources: batch.omitted,
+      );
+      expect(ResearchReport.fromJson(result.toJson()).omittedSources, ['DBT']);
+      expect(
+        ResearchReport.fromJson(sources.first.toJson()).omittedSources,
+        isEmpty,
+      );
+    },
+  );
+  test('empty batch, single reports, cancellation and other errors never become partial successes', () async {
+    final batch = SourceReportBatch();
+    await batch.collect('DBT', empty, combine: true);
+    expect(batch.finish, throwsA(noBody));
+    await expectLater(
+      batch.collect('DBT', empty, combine: false),
+      throwsA(noBody),
+    );
+    expect(
+      await batch.collect('cancelled', () async => null, combine: true),
+      isFalse,
+    );
+    for (final key in [
+      'modelSharing',
+      'aiReportFormat',
+      'aiReportCitation',
+      'callsFull',
+    ]) {
+      final error = ResearchFailure(key);
+      await expectLater(
+        batch.collect('B', () async => throw error, combine: true),
+        throwsA(same(error)),
+      );
+    }
+    expect(batch.omitted, ['DBT']);
+  });
   const report = '[{"ids":[1,2],"text":"两份公告均未确认长期影响。"}]';
   for (final wire in ModelProtocol.values) {
     final custom = ModelProfile(
@@ -208,7 +309,8 @@ void main() {
       for (final (output, reason) in [
         ('not json', 'aiReportFormat'),
         ('{"items":[null]}', 'aiReportFormat'),
-        ('{"items":[]}', 'aiReportEmpty'),
+        ('{"items":[]}', 'weakEvidence'),
+        ('[]', 'aiReportEmpty'),
         ('{"items":[{"text":" ","ids":[1]}]}', 'aiReportEmpty'),
         ('{"items":[{"text":"No source","ids":[3]}]}', 'aiReportCitation'),
         ('{"items":[{"text":"Source missing"}]}', 'aiReportCitation'),
@@ -227,7 +329,9 @@ void main() {
         await expectLater(
           provider.summarize(custom, events),
           throwsA(
-            isA<ResearchFailure>().having((e) => e.key, 'reason', reason),
+            reason == 'weakEvidence'
+                ? isA<InsufficientEvidence>()
+                : isA<ResearchFailure>().having((e) => e.key, 'reason', reason),
           ),
           reason: output,
         );

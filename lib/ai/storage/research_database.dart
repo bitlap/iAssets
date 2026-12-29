@@ -87,6 +87,9 @@ class ResearchDatabase {
       db.execute(
         'CREATE TABLE IF NOT EXISTS feed_alerts(digest TEXT PRIMARY KEY,sent INTEGER NOT NULL)',
       );
+      db.execute(
+        'CREATE TABLE IF NOT EXISTS headline_translations(digest TEXT PRIMARY KEY, title TEXT NOT NULL)',
+      );
       ArticleFiles.install(db);
       final result = action(db);
       db.execute('COMMIT');

@@ -1,5 +1,5 @@
-• Werk bij vanaf build 154 zonder de app te verwijderen en controleer het model van elke agent. Onderzoek uit build 133 of ouder wordt niet overgenomen.
-• Vernieuw het overzicht en ga terug naar aandelen. Controleer of het dagresultaat en de grafiek worden bijgewerkt als crypto traag laadt.
+• Open een vertaald nieuwsbericht en controleer of de kop en samenvatting in beide talen verschijnen. Tik op de domeinnaam voor het hele artikel.
+• Wijzig in iOS 26 of nieuwer de doeltaal en download een taalpakket. Schakel bij nieuws en rapporten terug naar de originele tekst.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

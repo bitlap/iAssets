@@ -4,6 +4,16 @@
 
 3.4.0 草稿和 TestFlight 共享介绍已完成[各 32 个地区的回读](../../docs/release-checks/3.4.0-pro-copy.md)。
 
+[3.4.0（160）](../../docs/release-checks/3.4.0-160-testflight.md) 仅供内测。在 iOS 26 及以上验证语言包下载、切换目标语言与原文显示。
+
+[3.4.0（159）](../../docs/release-checks/3.4.0-159-testflight.md) 仅供内测。检查标题下直接显示摘要及译文，摘要上方没有重复标签。
+
+[3.4.0（158）](../../docs/release-checks/3.4.0-158-testflight.md) 仅供内测。检查资讯标题和摘要双语对照、域名链接及报告翻译。
+
+[3.4.0（157）](../../docs/release-checks/3.4.0-157-testflight.md) 仅供内测。在 iOS 26 及以上验证离线标题翻译、原文切换和双语详情。
+
+[3.4.0（156）](../../docs/release-checks/3.4.0-156-testflight.md) 仅供内测。核对云端模型共享授权、撤销和综合报告跳过空正文来源的提示。
+
 [3.4.0（155）](../../docs/release-checks/3.4.0-155-testflight.md) 仅供内测。刷新总览后切回股票，检查加密货币更新较慢时今日盈亏和曲线能否独立更新。
 
 [3.4.0（154）](../../docs/release-checks/3.4.0-154-testflight.md) 仅供内测。检查美股收盘后的今日盈亏、总览涨跌和点按横杠后的缺失提示。

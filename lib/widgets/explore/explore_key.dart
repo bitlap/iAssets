@@ -141,7 +141,7 @@ class _ModelListState extends State<_ModelList> {
       ),
       if (widget.selection != null && models.isNotEmpty) ...[
         _gap,
-        _explanation('modelSharing'),
+        _explanation('researchDisclaimer'),
       ],
     ];
     return PopScope(
@@ -155,7 +155,13 @@ class _ModelListState extends State<_ModelList> {
               ? _emptyResults(
                   icon: Icons.hub_outlined,
                   title: L10n.t('profitNoData'),
-                  header: header,
+                  header: [
+                    ...header,
+                    if (widget.selection == null) ...[
+                      _gap,
+                      const _ModelCallGuide(),
+                    ],
+                  ],
                 )
               : ListView(
                   padding: _pagePadding,
@@ -163,6 +169,10 @@ class _ModelListState extends State<_ModelList> {
                     ...header,
                     _gap,
                     _options([for (final m in models) row(m)]),
+                    if (widget.selection == null) ...[
+                      _gap,
+                      const _ModelCallGuide(),
+                    ],
                   ],
                 ),
         ),
@@ -175,6 +185,46 @@ extension _ModelDisplay on ModelProfile {
   String get vendorLabel => service == ModelService.custom
       ? Uri.tryParse(endpoint)?.host ?? 'HTTPS'
       : _service(service);
+}
+
+class _ModelCallGuide extends StatelessWidget {
+  const _ModelCallGuide();
+  @override
+  Widget build(BuildContext context) => DetailPanel.list(
+    child: ExpansionTile(
+      key: const PageStorageKey('model-call-guide'),
+      tilePadding: EdgeInsets.zero,
+      shape: const Border(),
+      collapsedShape: const Border(),
+      title: _sectionHeading(Icons.info_outline, L10n.t('modelUsageGuide')),
+      childrenPadding: const EdgeInsets.only(bottom: AppLayout.sectionGap),
+      children: [
+        for (final (index, entry) in const [
+          (Icons.hub_outlined, 'modelUsageWhen'),
+          (Icons.visibility_outlined, 'modelUsageFree'),
+          (Icons.tune_rounded, 'modelUsageSave'),
+          (Icons.speed_outlined, 'callsInfo'),
+        ].indexed) ...[
+          if (index > 0) const AppDivider(),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: AppLayout.sectionGap,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Icon(
+                  entry.$1,
+                  size: _sectionIconSize,
+                  color: AppColors.accent,
+                ),
+              ),
+              Expanded(child: Text(L10n.t(entry.$2), style: _ExploreText.body)),
+            ],
+          ),
+        ],
+      ],
+    ),
+  );
 }
 
 class _ModelKey extends StatefulWidget {

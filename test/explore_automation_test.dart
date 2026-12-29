@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:assets/ai/storage/research_credential.dart';
+
 import 'package:assets/ai/feeds/feed_source.dart';
 import 'package:assets/ai/core/research_agent.dart';
 import 'package:assets/ai/research/research_desk.dart';
@@ -150,6 +152,13 @@ void main() {
         },
       );
       await run();
+      expect(calls, 0);
+      expect(sent, isEmpty);
+      // One configuration authorizes every linked agent without consuming
+      // a scheduled slot while waiting for the user's decision.
+      await ResearchCredential(agents.first)
+          .setReportSharing(desk.archive.db, true);
+      await run();
       await run();
       expect(calls, 3);
       expect(sent.single.$1, 'reports');
@@ -232,6 +241,7 @@ void main() {
       generate: generate,
     );
     expect(calls, isEmpty);
+    await ResearchCredential(a).setReportSharing(desk.archive.db, true);
     await desk.runDueReports(
       a,
       eligible: () => true,
