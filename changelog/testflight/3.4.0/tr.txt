@@ -1,5 +1,5 @@
-• Notu kaydetmeden düzenleyin. Saatine, ardından geçerli rapora dokunun. Taslağı ve okuma konumunu kontrol edin.
-• Haberlerden ajan ayarlarını açıp geri dönün. Filtreleri ve listedeki konumu kontrol edin. İki kez dokununca tek sayfa açılmalıdır.
+• Raporun altında puan ve not kaydedin. Silme işlemini iptal edip raporun ve notun korunduğunu doğrulayın.
+• Modeli kaldırma penceresinde yerel API anahtarı uyarısını ve yalnızca bağlantısı kaldırılacak ajanların listesini kontrol edin.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler hesap verilerini içeren biçim 4 yedeklerini içe aktaramaz. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

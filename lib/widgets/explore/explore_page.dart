@@ -82,6 +82,7 @@ part 'explore_memory.dart';
 part 'explore_history.dart';
 part 'explore_news.dart';
 part 'report_reader.dart';
+part 'report_tile.dart';
 part 'headlines.dart';
 part 'translation_settings.dart';
 part 'evidence_details.dart';

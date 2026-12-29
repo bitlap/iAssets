@@ -50,6 +50,12 @@ const Map<String, String> stringsTr = {
   "refreshOnOpen": "Açılışta",
   "reportNews": "Haberler",
   "noteMemory": "Uzun süreli bellek",
+  "removeModelKey": "Bu cihazdaki API anahtarı da silinecek.",
+  "removeModel": "Modeli kaldır",
+  "unlinkModelAgents": "Yalnızca bağlantıyı kaldır",
+  "deleteReport": "Raporu sil",
+  "deleteReportNotes":
+      "Bu raporda oluşturulan notlar da kalıcı olarak silinecek.",
   "currentReport": "Geçerli rapor",
   "noteOrigin": "Kaynak rapor",
   "reportsLinked": "Bağlı",

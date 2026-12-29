@@ -48,6 +48,12 @@ const Map<String, String> stringsAr = {
   "refreshOnOpen": "عند الفتح",
   "reportNews": "أخبار",
   "noteMemory": "الذاكرة طويلة الأمد",
+  "removeModelKey": "سيُحذف أيضًا مفتاح API من هذا الجهاز.",
+  "removeModel": "إزالة النموذج",
+  "unlinkModelAgents": "إلغاء الربط فقط",
+  "deleteReport": "حذف التقرير",
+  "deleteReportNotes":
+      "ستُحذف أيضًا الملاحظات التي أنشأتها في هذا التقرير نهائيًا.",
   "currentReport": "التقرير الحالي",
   "noteOrigin": "التقرير الأصلي",
   "reportsLinked": "مرتبطة",

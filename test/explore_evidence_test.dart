@@ -570,17 +570,24 @@ void main() {
     expect(edited.revision, first.revision + 1);
     await t.enterText(input, '');
     await t.pump();
-    await t.ensureVisible(key('delete-report'));
+    expect(key('report-actions'), findsNothing);
+    await tap('delete-report');
+    expect(find.textContaining(L10n.t('deleteReportNotes')), findsOneWidget);
+    await t.tap(find.text(L10n.t('btnCancel')).last);
+    await t.pumpAndSettle();
+    expect((await store.load()).single.notes.single.text, 'second');
+    expect(t.widget<TextField>(input).controller!.text, isEmpty);
+    expect(canSave(), isTrue);
+    await t.ensureVisible(key('save-contributions'));
     await t.pumpAndSettle();
     final noteSave = t.getRect(key('save-contributions'));
-    final delete = t.getRect(key('delete-report'));
+    expect(t.widget<TextButton>(key('delete-report')).onPressed, isNotNull);
+    expect(t.getRect(key('delete-report')).top, greaterThan(noteSave.bottom));
     final notePanel = t.getRect(
       find.ancestor(of: input, matching: find.byType(DetailPanel)).first,
     );
     expect(noteSave.left, notePanel.left);
     expect(noteSave.right, notePanel.right);
-    expect(delete.left, noteSave.left);
-    expect(delete.size, noteSave.size);
     expect(
       find.descendant(
         of: key('save-contributions'),
@@ -603,6 +610,12 @@ void main() {
     );
     await tap('save-contributions');
     expect(report.feedback, isNull);
+    await tap('delete-report');
+    expect(find.textContaining(L10n.t('deleteReportNotes')), findsNothing);
+    await t.tap(find.text(L10n.t('btnDelete')).last);
+    await t.pumpAndSettle();
+    expect(desk.journal(agent.id).reports, isEmpty);
+    expect(key('delete-report'), findsNothing);
   });
 
   test(

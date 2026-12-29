@@ -162,61 +162,17 @@ class _HistoryState extends State<_History> {
                         separatorBuilder: (_, _) => _gap,
                         itemBuilder: (_, index) {
                           final r = rows[index];
-                          final feedback = r.feedback;
                           final count = r.linkedNotes(current).length;
                           return _options([
-                            appOptionTile(
-                              title: _ReadingText(
-                                widget.desk,
-                                r.claims.first.text,
-                                maxLines: 2,
-                              ),
-                              subtitle: _tileDetail(
-                                Column(
-                                  spacing: AppLayout.listItemGap,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      [
-                                        if (_ReportType.of(r) ==
-                                            _ReportType.news)
-                                          L10n.t('reportNews'),
-                                        widget.scope(r),
-                                        if (count > 0)
-                                          _countLabel('exploreNotes', count),
-                                      ].join(' · '),
-                                      style: _ExploreText.detail,
-                                    ),
-                                    Text(
-                                      [
-                                        r.model,
-                                        if (r.locale !=
-                                            L10n.currentLocale.toLanguageTag())
-                                          r.locale,
-                                      ].join(' · '),
-                                      style: _ExploreText.detail,
-                                    ),
-                                    Text(
-                                      AppDateTime.timestamp(r.time),
-                                      style: _ExploreText.detail,
-                                    ),
-                                    if (feedback != null)
-                                      Text(
-                                        [
-                                          if (feedback.rating > 0)
-                                            '★' * feedback.rating,
-                                          feedback.comment,
-                                        ].join(' ').trim(),
-                                        style: TextStyles.body13.copyWith(
-                                          color: AppColors.accent,
-                                        ),
-                                        maxLines: 2,
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                  ],
-                                ),
-                              ),
-                              trailing: _disclosure,
+                            _reportTile(
+                              widget.desk,
+                              r,
+                              scope: widget.scope(r),
+                              details: [
+                                if (count > 0)
+                                  _countLabel('exploreNotes', count),
+                              ],
+                              showFeedback: true,
                               onTap: () async {
                                 FocusScope.of(context).unfocus();
                                 await widget.open(r, origin: context);

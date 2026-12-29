@@ -48,6 +48,12 @@ const Map<String, String> stringsRo = {
   "refreshOnOpen": "La deschidere",
   "reportNews": "Știri",
   "noteMemory": "Memorie pe termen lung",
+  "removeModelKey": "Se va șterge și cheia API de pe acest dispozitiv.",
+  "removeModel": "Elimină modelul",
+  "unlinkModelAgents": "Doar deconectare",
+  "deleteReport": "Șterge raportul",
+  "deleteReportNotes":
+      "Și notițele create în acest raport vor fi șterse definitiv.",
   "currentReport": "Raportul curent",
   "noteOrigin": "Raport inițial",
   "reportsLinked": "Asociate",

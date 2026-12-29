@@ -1,7 +1,11 @@
 import 'package:assets/ai/core/research_presets.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/services/demo/demo_research.dart';
+import 'package:assets/utils/date_time_util.dart';
+import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
+import 'package:assets/widgets/common/app_ui.dart';
+import 'package:assets/widgets/common/detail_panel.dart';
 import 'package:assets/widgets/common/dialog_utils.dart';
 import 'package:assets/widgets/explore/explore_page.dart';
 import 'package:assets/widgets/usage_guide.dart';
@@ -121,6 +125,7 @@ void main() {
       await tap(find.text(L10n.t('exploreCompany')));
       expect(find.textContaining('0.3%'), findsOneWidget);
       await tap(key('latest-report'));
+      expect(key('delete-report'), findsNothing);
       await tap(find.text('[1]'));
       expect(find.text('Quarterly sales rise 8%'), findsOneWidget);
       final dialog = find.byType(InfoDialog);
@@ -208,7 +213,56 @@ void main() {
       expect(find.text('Quarterly sales rise 8%'), findsOneWidget);
       final report = previewPage.desk!.journal('preset.company').reports.first;
       final original = previewPage.desk!.journal('preset.company').reports.last;
-      expect(find.textContaining(L10n.t('currentReport')), findsOneWidget);
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      await t.binding.setSurfaceSize(const Size(320, 1100));
+      await t.pumpAndSettle();
+      final current = find.textContaining(L10n.t('currentReport'));
+      final label = t.widget<Text>(current);
+      final spans = (label.textSpan! as TextSpan).children!.cast<TextSpan>();
+      expect(spans.first.style?.color, AppColors.accent);
+      expect(label.style?.color, TextStyles.body13Grey.color);
+      expect(spans.last.style?.color, isNull);
+      expect(
+        t.getBottomLeft(demoNote).dy,
+        lessThan(
+          t.getTopLeft(find.textContaining(L10n.t('activityEnabled')).first).dy,
+        ),
+      );
+      final lastCard = find
+          .ancestor(
+            of: key('note-report-${original.key}'),
+            matching: find.byType(DetailPanel),
+          )
+          .first;
+      final sources = find.textContaining('${L10n.t("exploreFeed")} ·');
+      expect(
+        t.getTopLeft(sources).dy - t.getBottomLeft(lastCard).dy,
+        closeTo(AppLayout.sectionGap, 1),
+      );
+      for (final item in [report, original]) {
+        final tile = key('note-report-${item.key}');
+        final model = find.descendant(
+          of: tile,
+          matching: find.textContaining(item.model),
+        );
+        final date = find.descendant(
+          of: tile,
+          matching: find.text(AppDateTime.timestamp(item.time)),
+        );
+        expect(
+          t.getTopLeft(date).dy - t.getBottomLeft(model).dy,
+          closeTo(AppLayout.listItemGap, 0.01),
+        );
+        expect(
+          find.descendant(
+            of: key('note-report-${item.key}'),
+            matching: find.byIcon(Icons.chevron_right),
+          ),
+          findsOneWidget,
+        );
+      }
+      await t.binding.setSurfaceSize(null);
+      await t.pumpAndSettle();
       await tap(key('note-report-${original.key}'));
       expect(find.byKey(const ValueKey('report-evidence')), findsOneWidget);
       expect(find.byKey(const ValueKey('report-selection')), findsOneWidget);

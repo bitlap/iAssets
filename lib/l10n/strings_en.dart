@@ -47,6 +47,12 @@ const Map<String, String> stringsEn = {
   "refreshOnOpen": "On open",
   "reportNews": "News",
   "noteMemory": "Long-term memory",
+  "removeModelKey": "The API key on this device will also be deleted.",
+  "removeModel": "Delete model",
+  "unlinkModelAgents": "Unlink only",
+  "deleteReport": "Delete report",
+  "deleteReportNotes":
+      "Notes created on this report will also be permanently deleted.",
   "currentReport": "Current report",
   "noteOrigin": "Original report",
   "reportsLinked": "Linked",

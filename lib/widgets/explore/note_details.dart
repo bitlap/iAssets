@@ -19,15 +19,21 @@ Widget _noteTile(
     overflow: TextOverflow.ellipsis,
   ),
   subtitle: _tileDetail(
-    Text(
-      [
-        AppDateTime.timestamp(note.created),
-        if (origin) L10n.t("noteOrigin"),
-        _noteStatus(note),
-        if (version != null && version != note.revision)
-          '${_revision(version)} → ${_revision(note.revision)}',
-      ].join('  ·  '),
-      style: _ExploreText.detail,
+    Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: AppLayout.listItemGap,
+      children: [
+        Text(
+          [
+            if (origin) L10n.t("noteOrigin"),
+            _noteStatus(note),
+            if (version != null && version != note.revision)
+              '${_revision(version)} → ${_revision(note.revision)}',
+          ].join(' · '),
+          style: _ExploreText.detail,
+        ),
+        Text(AppDateTime.timestamp(note.created), style: _ExploreText.detail),
+      ],
     ),
   ),
   trailing: _disclosure,
@@ -88,98 +94,68 @@ class _NoteDetailsState extends State<_NoteDetails>
         final items = sources.values.toList();
         final panel = DetailPanel(
           children: [
-            Text(
-              '${AppDateTime.timestamp(note.created)} · ${_revision(note.revision)}',
-              style: _ExploreText.detail,
-            ),
-            Text(_noteStatus(note), style: _ExploreText.detail),
             SensitiveText(note.text, style: _ExploreText.body),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: AppLayout.listItemGap,
+              children: [
+                Text(
+                  '${_revision(note.revision)} · ${_noteStatus(note)}',
+                  style: _ExploreText.detail,
+                ),
+                Text(
+                  AppDateTime.timestamp(note.created),
+                  style: _ExploreText.detail,
+                ),
+              ],
+            ),
           ],
         );
-        final heading = _heading(
+        final heading = _sectionHeading(
           Icons.auto_awesome,
-          'exploreReport',
-          reports.length,
+          _countLabel('exploreReport', reports.length),
         );
         if (reports.isEmpty) {
           return _emptyResults(
             icon: Icons.description_outlined,
             title: L10n.t('profitNoData'),
-            header: [panel, heading],
+            header: [panel, _gap, heading],
           );
         }
-        return ListView.builder(
+        final sourceStart = reports.length + 2;
+        return ListView.separated(
           padding: _pagePadding,
-          itemCount: 3 + reports.length + items.length,
+          itemCount: sourceStart + (items.isEmpty ? 0 : items.length + 1),
+          separatorBuilder: (_, _) => _gap,
           itemBuilder: (_, index) {
             if (index == 0) return panel;
             if (index == 1) return heading;
-            if (index < reports.length + 2) {
-              final report = reports[index - 2];
-              final current = ResearchNavigation.of(context)
-                  .contains(_reportDestination(desk, agent.id, report));
-              return Padding(
-                padding: const EdgeInsets.only(bottom: AppLayout.sectionGap),
-                child: _options([
-                  appOptionTile(
-                    key: ValueKey(
-                      'note-report-${report.time.microsecondsSinceEpoch}',
-                    ),
-                    title: report.claims.isEmpty
-                        ? Text(scopeName(report), style: _ExploreText.title)
-                        : _ReadingText(
-                            desk,
-                            report.claims.first.text,
-                            maxLines: 3,
-                            style: _ExploreText.title,
-                          ),
-                    subtitle: _tileDetail(
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: AppLayout.listItemGap,
-                        children: [
-                          Text(
-                            [
-                              if (current) L10n.t('currentReport'),
-                              if (report.key == note.origin)
-                                L10n.t('noteOrigin'),
-                              if (report.noteVersions[note.id]
-                                  case final int version)
-                                _revision(version),
-                            ].join(' · '),
-                            style: current
-                                ? _ExploreText.detail.copyWith(
-                                    color: AppColors.accent,
-                                  )
-                                : _ExploreText.detail,
-                          ),
-                          Text(
-                            '${AppDateTime.timestamp(report.time)} · ${_modelName(report)}',
-                            style: _ExploreText.detail,
-                          ),
-                        ],
-                      ),
-                    ),
-                    trailing: current
-                        ? Icon(
-                            Icons.arrow_back_rounded,
-                            size: 18,
-                            color: AppColors.accent,
-                          )
-                        : _disclosure,
-                    onTap: () => _report(report, fromNote: true),
-                  ),
-                ]),
+            if (index == sourceStart) {
+              return _sectionHeading(
+                Icons.rss_feed,
+                _countLabel('exploreFeed', items.length),
               );
             }
-            final offset = index - reports.length - 2;
-            if (offset == 0) {
-              return _heading(Icons.rss_feed, 'exploreFeed', items.length);
+            if (index > sourceStart) {
+              return _options([_row(items[index - sourceStart - 1])]);
             }
-            return Padding(
-              padding: const EdgeInsets.only(bottom: AppLayout.sectionGap),
-              child: _options([_row(items[offset - 1])]),
-            );
+            final report = reports[index - 2];
+            return _options([
+              _reportTile(
+                desk,
+                report,
+                key: ValueKey('note-report-${report.key}'),
+                scope: scopeName(report),
+                current: ResearchNavigation.of(context)
+                    .contains(_reportDestination(desk, agent.id, report)),
+                details: [
+                  if (report.key == note.origin) L10n.t('noteOrigin'),
+                  if (report.noteVersions[note.id] case final int version)
+                    _revision(version),
+                ],
+                onTap: () => _report(report, fromNote: true),
+              ),
+            ]);
           },
         );
       },
@@ -195,10 +171,5 @@ class _NoteDetailsState extends State<_NoteDetails>
             ),
           ]
         : null,
-  );
-
-  Widget _heading(IconData icon, String key, int count) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: AppLayout.sectionGap),
-    child: _sectionHeading(icon, _countLabel(key, count)),
   );
 }

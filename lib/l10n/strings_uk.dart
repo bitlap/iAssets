@@ -49,6 +49,12 @@ const Map<String, String> stringsUk = {
   "refreshOnOpen": "Під час відкриття",
   "reportNews": "Новини",
   "noteMemory": "Довготривала пам’ять",
+  "removeModelKey": "Ключ API на цьому пристрої також буде видалено.",
+  "removeModel": "Видалити модель",
+  "unlinkModelAgents": "Лише від’єднання",
+  "deleteReport": "Видалити звіт",
+  "deleteReportNotes":
+      "Нотатки, створені в цьому звіті, також буде видалено назавжди.",
   "currentReport": "Поточний звіт",
   "noteOrigin": "Початковий звіт",
   "reportsLinked": "Пов’язані",

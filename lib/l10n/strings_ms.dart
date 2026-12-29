@@ -49,6 +49,12 @@ const Map<String, String> stringsMs = {
   "refreshOnOpen": "Apabila dibuka",
   "reportNews": "Berita",
   "noteMemory": "Ingatan jangka panjang",
+  "removeModelKey": "Kunci API pada peranti ini juga akan dipadamkan.",
+  "removeModel": "Buang model",
+  "unlinkModelAgents": "Nyahpaut sahaja",
+  "deleteReport": "Padam laporan",
+  "deleteReportNotes":
+      "Nota yang dibuat dalam laporan ini juga akan dipadamkan secara kekal.",
   "currentReport": "Laporan semasa",
   "noteOrigin": "Laporan asal",
   "reportsLinked": "Dipautkan",

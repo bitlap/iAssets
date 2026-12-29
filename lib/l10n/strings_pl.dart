@@ -49,6 +49,12 @@ const Map<String, String> stringsPl = {
   "refreshOnOpen": "Przy otwarciu",
   "reportNews": "Wiadomości",
   "noteMemory": "Pamięć długotrwała",
+  "removeModelKey": "Klucz API na tym urządzeniu również zostanie usunięty.",
+  "removeModel": "Usuń model",
+  "unlinkModelAgents": "Tylko odłącz",
+  "deleteReport": "Usuń raport",
+  "deleteReportNotes":
+      "Notatki utworzone w tym raporcie również zostaną trwale usunięte.",
   "currentReport": "Bieżący raport",
   "noteOrigin": "Raport źródłowy",
   "reportsLinked": "Powiązane",

@@ -5,6 +5,15 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   tearDown(() => L10n.applyLanguage(L10n.langZh));
 
+  test('list punctuation follows the app language', () {
+    for (final lang in [L10n.langZh, L10n.langZhHant]) {
+      L10n.applyLanguage(lang);
+      expect(L10n.listSeparator, '，');
+    }
+    L10n.applyLanguage(L10n.langEn);
+    expect(L10n.listSeparator, ', ');
+  });
+
   test('unsupported system languages fall back to English', () {
     for (final code in ['zz', 'eo', 'sw']) {
       expect(L10n.resolveSystemLang(Locale(code)), L10n.langEn);

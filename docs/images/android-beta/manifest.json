@@ -385,9 +385,9 @@
     }
   ],
   "review": {
-    "uiSha256": "e8640c4843457bb83304963a26f156d2845f0cc45e36e2ded1574c40b18eea9c",
+    "uiSha256": "eb356a9c1777495440d90ce054dc751cfd10b404087d11cb94b46eaa7eda62ea",
     "iosManifestSha256": "cbd66a0c3c96da1ff4d2d7157f8bf233ab5f7567ae3f2150063f21d2d13ca070",
     "androidCaptureSha256": "067d6b939b5b37cbe3fa601d5bf3b5b6e9f46496d30d0ab0ffd4ebb6abd51ae0",
-    "reason": "已复核 iOS 和 Android 手机、平板三语共 72 张展示图。投研内部跳转和评价布局不影响六个展示场景。"
+    "reason": "AI 投研模型删除确认复用红色按钮并简化提示，不影响六个展示场景。"
   }
 }

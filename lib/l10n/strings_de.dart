@@ -48,6 +48,12 @@ const Map<String, String> stringsDe = {
   "refreshOnOpen": "Beim Öffnen",
   "reportNews": "Nachrichten",
   "noteMemory": "Langzeitgedächtnis",
+  "removeModelKey":
+      "Der API-Schlüssel auf diesem Gerät wird ebenfalls gelöscht.",
+  "removeModel": "Modell entfernen",
+  "unlinkModelAgents": "Nur Verknüpfung aufheben",
+  "deleteReport": "Bericht löschen",
+  "deleteReportNotes": "Die in diesem Bericht erstellten Notizen werden ebenfalls endgültig gelöscht.",
   "currentReport": "Aktueller Bericht",
   "noteOrigin": "Ursprünglicher Bericht",
   "reportsLinked": "Verknüpft",

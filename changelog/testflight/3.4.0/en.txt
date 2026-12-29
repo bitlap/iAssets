@@ -1,5 +1,5 @@
-• Edit a saved note without saving. Tap its timestamp, then Current report. Check your draft and reading position.
-• Open agent settings from the news list and go back. Check the filters and scroll position. Tapping twice should open only one page.
+• Save a rating and note at the bottom of a report. Tap Delete, then cancel and check that the report and note remain.
+• Open the model deletion dialog. Check the local API key notice and the list of agents that will only be unlinked.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

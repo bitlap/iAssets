@@ -47,6 +47,12 @@ const Map<String, String> stringsFi = {
   "refreshOnOpen": "Avattaessa",
   "reportNews": "Uutiset",
   "noteMemory": "Pitkäkestoinen muisti",
+  "removeModelKey": "Myös laitteen API-avain poistetaan.",
+  "removeModel": "Poista malli",
+  "unlinkModelAgents": "Poista vain yhteys",
+  "deleteReport": "Poista raportti",
+  "deleteReportNotes":
+      "Myös tähän raporttiin tehdyt muistiinpanot poistetaan pysyvästi.",
   "currentReport": "Nykyinen raportti",
   "noteOrigin": "Alkuperäinen raportti",
   "reportsLinked": "Linkitetyt",

@@ -48,6 +48,12 @@ const Map<String, String> stringsNb = {
   "refreshOnOpen": "Ved åpning",
   "reportNews": "Nyheter",
   "noteMemory": "Langtidsminne",
+  "removeModelKey": "API-nøkkelen på denne enheten slettes også.",
+  "removeModel": "Fjern modell",
+  "unlinkModelAgents": "Bare koble fra",
+  "deleteReport": "Slett rapport",
+  "deleteReportNotes":
+      "Notater opprettet i denne rapporten slettes også permanent.",
   "currentReport": "Gjeldende rapport",
   "noteOrigin": "Opprinnelig rapport",
   "reportsLinked": "Tilknyttet",

@@ -1,5 +1,5 @@
-• Edite uma nota sem salvar. Toque na data e em “Relatório atual”. Confira o rascunho e a posição de leitura.
-• Abra as configurações do agente nas notícias e volte. Confira os filtros e a posição na lista. Dois toques devem abrir uma única página.
+• Salve uma avaliação e uma nota no fim do relatório. Cancele a exclusão e confira se o relatório e a nota foram mantidos.
+• Na janela de exclusão do modelo, confira o aviso sobre a chave de API local e a lista de agentes que serão apenas desvinculados.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

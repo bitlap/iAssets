@@ -1,5 +1,5 @@
-• Wijzig een notitie zonder op te slaan. Tik op het tijdstip en daarna op het huidige rapport. Controleer het concept en de leespositie.
-• Open de agentinstellingen vanuit het nieuws en ga terug. Controleer de filters en de positie in de lijst. Twee keer tikken mag maar één pagina openen.
+• Sla onderaan het rapport een beoordeling en een notitie op. Annuleer het verwijderen en controleer of het rapport en de notitie behouden blijven.
+• Controleer in het venster voor het verwijderen van het model de melding over de lokale API-sleutel en de lijst met agents die alleen worden losgekoppeld.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

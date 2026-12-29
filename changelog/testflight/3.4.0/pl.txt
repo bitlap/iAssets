@@ -1,5 +1,5 @@
-• Zmień notatkę bez zapisywania. Stuknij godzinę, a następnie bieżący raport. Sprawdź wersję roboczą i pozycję czytania.
-• Otwórz ustawienia agenta z listy wiadomości i wróć. Sprawdź filtry i pozycję na liście. Dwukrotne stuknięcie powinno otworzyć tylko jedną stronę.
+• Zapisz ocenę i notatkę u dołu raportu. Anuluj usuwanie i sprawdź, czy raport i notatka pozostały na miejscu.
+• W oknie usuwania modelu sprawdź komunikat o lokalnym kluczu API i listę agentów, którzy zostaną tylko odłączeni.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

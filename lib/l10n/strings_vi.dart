@@ -49,6 +49,12 @@ const Map<String, String> stringsVi = {
   "refreshOnOpen": "Khi mở",
   "reportNews": "Tin tức",
   "noteMemory": "Bộ nhớ dài hạn",
+  "removeModelKey": "Khóa API trên thiết bị này cũng sẽ bị xóa.",
+  "removeModel": "Xóa mô hình",
+  "unlinkModelAgents": "Chỉ hủy liên kết",
+  "deleteReport": "Xóa báo cáo",
+  "deleteReportNotes":
+      "Các ghi chú được tạo trong báo cáo này cũng sẽ bị xóa vĩnh viễn.",
   "currentReport": "Báo cáo hiện tại",
   "noteOrigin": "Báo cáo gốc",
   "reportsLinked": "Đã liên kết",

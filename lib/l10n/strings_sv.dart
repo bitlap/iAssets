@@ -48,6 +48,12 @@ const Map<String, String> stringsSv = {
   "refreshOnOpen": "Vid öppning",
   "reportNews": "Nyheter",
   "noteMemory": "Långtidsminne",
+  "removeModelKey": "API-nyckeln på den här enheten raderas också.",
+  "removeModel": "Ta bort modell",
+  "unlinkModelAgents": "Koppla endast från",
+  "deleteReport": "Radera rapport",
+  "deleteReportNotes":
+      "Anteckningar som skapats i den här rapporten raderas också permanent.",
   "currentReport": "Aktuell rapport",
   "noteOrigin": "Ursprunglig rapport",
   "reportsLinked": "Länkade",

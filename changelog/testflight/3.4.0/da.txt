@@ -1,5 +1,5 @@
-• Rediger en note uden at gemme. Tryk på tidspunktet og derefter på den aktuelle rapport. Tjek kladden og læsepositionen.
-• Åbn agentens indstillinger fra nyhedslisten, og gå tilbage. Tjek filtre og position på listen. To tryk bør kun åbne én side.
+• Gem en vurdering og en note nederst i rapporten. Annuller sletningen, og tjek, at rapporten og noten stadig er der.
+• Tjek beskeden om den lokale API-nøgle og listen over agenter, der kun frakobles, i dialogen til fjernelse af modellen.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

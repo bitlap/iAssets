@@ -1,5 +1,5 @@
-• Edite uma nota sem guardar. Toque na data e em «Relatório atual». Verifique o rascunho e a posição de leitura.
-• Abra as definições do agente nas notícias e volte atrás. Verifique os filtros e a posição na lista. Dois toques devem abrir apenas uma página.
+• Guarde uma avaliação e uma nota no fim do relatório. Cancele a eliminação e confirme que o relatório e a nota se mantêm.
+• Na janela de remoção do modelo, verifique o aviso sobre a chave de API local e a lista de agentes que serão apenas desassociados.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

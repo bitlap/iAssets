@@ -300,7 +300,33 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
             !TickerMode.valuesOf(context).enabled)) {
       return;
     }
-    final target = L10n.currentLocale.toLanguageTag();
+    final book = notebook;
+    Future<void> deleteReport(BuildContext ctx, _ReportNotebook book) async {
+      final attached = book.read().notes.where((n) => n.origin == r.key).length;
+      final confirmed = await ConfirmDeleteDialog.show(
+        ctx,
+        title: L10n.t('deleteReport'),
+        content: [
+          L10n.t('deleteConfirm').replaceAll('{name}', L10n.t('exploreReport')),
+          if (attached > 0) ...[
+            L10n.t('deleteReportNotes'),
+            _countLabel('exploreNotes', attached),
+          ],
+        ].join('\n'),
+      );
+      if (!confirmed || !ctx.mounted) return;
+      try {
+        await desk.report(owner, r, remove: true);
+        book.removed(r);
+        if (ctx.mounted && ModalRoute.of(ctx)?.isCurrent == true) {
+          Navigator.pop(ctx);
+        }
+      } catch (_) {
+        if (ctx.mounted) {
+          CenterToast.error(ctx, L10n.t('operationStorageError'));
+        }
+      }
+    }
 
     final closed = navigation.push<void>(
       destination,
@@ -321,11 +347,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                       spacing: AppLayout.listItemGap,
                       children: [
                         Text(
-                          [
-                            _modelName(r, reused: reused),
-                            if (r.claims.isNotEmpty && target != r.locale)
-                              r.locale,
-                          ].join(' · '),
+                          _reportModelLabel(r, reused: reused),
                           style: _ExploreText.detail,
                         ),
                         Text(
@@ -466,32 +488,11 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                     count: inputs.length,
                     item: (i) {
                       final input = inputs[i];
-                      return appOptionTile(
+                      return _reportTile(
+                        desk,
+                        input,
                         key: ValueKey('report-input-${input.key}'),
-                        title: Text(
-                          scopeName(input),
-                          style: _ExploreText.title,
-                        ),
-                        subtitle: _tileDetail(
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            spacing: AppLayout.listItemGap,
-                            children: [
-                              if (input.claims.isNotEmpty)
-                                _ReadingText(
-                                  desk,
-                                  input.claims.first.text,
-                                  style: _ExploreText.body,
-                                  maxLines: 2,
-                                ),
-                              Text(
-                                AppDateTime.timestamp(input.time),
-                                style: _ExploreText.detail,
-                              ),
-                            ],
-                          ),
-                        ),
-                        trailing: _disclosure,
+                        scope: scopeName(input),
                         onTap: () =>
                             _report(input, origin: ctx, fromNote: fromNote),
                       );
@@ -526,50 +527,12 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                   desk,
                   agent,
                   r,
-                  notebook,
+                  book,
                   fromNote: fromNote,
+                  onDelete: !preview && !fromNote && book != null
+                      ? () => deleteReport(ctx, book)
+                      : null,
                 ),
-                if (!preview) _gap,
-                if (!preview && !fromNote)
-                  AppActionButton(
-                    buttonKey: const ValueKey('delete-report'),
-                    text: L10n.t('btnDelete'),
-                    background: AppColors.destructiveButton,
-                    onTap: () async {
-                      final attached = notebook!
-                          .read()
-                          .notes
-                          .where((n) => n.origin == r.key)
-                          .length;
-                      if (!await ConfirmDeleteDialog.show(
-                        ctx,
-                        title: L10n.t('btnDelete'),
-                        content: L10n.t('deleteConfirm').replaceAll(
-                          '{name}',
-                          [
-                            L10n.t('exploreReport'),
-                            if (attached > 0)
-                              _countLabel('exploreNotes', attached),
-                          ].join(' + '),
-                        ),
-                      )) {
-                        return;
-                      }
-                      if (!ctx.mounted) return;
-                      try {
-                        await desk.report(agent.id, r, remove: true);
-                        notebook!.removed(r);
-                        if (ctx.mounted) Navigator.pop(ctx);
-                      } catch (_) {
-                        if (ctx.mounted) {
-                          CenterToast.error(
-                            ctx,
-                            L10n.t('operationStorageError'),
-                          );
-                        }
-                      }
-                    },
-                  ),
               ],
             );
           },
@@ -649,12 +612,14 @@ class _ReportContributions extends StatefulWidget {
     this.report,
     this.book, {
     required this.fromNote,
+    required this.onDelete,
   });
   final ResearchDesk desk;
   final ResearchAgent agent;
   final ResearchReport report;
   final _ReportNotebook? book;
   final bool fromNote;
+  final VoidCallback? onDelete;
   @override
   State<_ReportContributions> createState() => _ReportContributionsState();
 }
@@ -777,6 +742,12 @@ class _ReportContributionsState extends State<_ReportContributions>
             autoLoading: false,
             onTap: busy || !dirty ? null : save,
           ),
+          if (widget.onDelete != null)
+            _deleteAction(
+              L10n.t('btnDelete'),
+              busy ? null : widget.onDelete,
+              key: const ValueKey('delete-report'),
+            ),
         ],
       ),
     );

@@ -1092,7 +1092,16 @@ void main() {
       expect(find.text('Alpha'), findsNothing);
       expect(find.text('gpt-test'), findsOneWidget);
       await tap(find.byIcon(Icons.delete_outline));
+      expect(find.text('OpenAI · gpt-test'), findsOneWidget);
+      expect(find.text('删除模型'), findsOneWidget);
+      expect(find.text('同时删除本机密钥'), findsOneWidget);
+      expect(find.text('Alpha，Beta'), findsOneWidget);
+      expect(find.text('仅解除关联'), findsOneWidget);
+      await tap(find.text('取消'));
+      expect(await store.loadModels(), hasLength(1));
+      await tap(find.byIcon(Icons.delete_outline));
       await tap(find.text('删除').last);
+      expect((await store.load()).map((a) => a.id), ['a', 'b']);
       expect(await store.loadModels(), isEmpty);
       expect(
         (await store.load()).every(

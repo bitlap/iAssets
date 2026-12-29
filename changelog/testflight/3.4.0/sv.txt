@@ -1,5 +1,5 @@
-• Redigera en anteckning utan att spara. Tryck på tiden och sedan på aktuell rapport. Kontrollera utkastet och läspositionen.
-• Öppna agentinställningarna från nyheterna och gå tillbaka. Kontrollera filtren och platsen i listan. Två tryck ska bara öppna en sida.
+• Spara ett betyg och en anteckning längst ned i rapporten. Avbryt raderingen och kontrollera att rapporten och anteckningen finns kvar.
+• Kontrollera meddelandet om den lokala API-nyckeln och listan över agenter som bara kopplas från i dialogrutan för att ta bort modellen.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

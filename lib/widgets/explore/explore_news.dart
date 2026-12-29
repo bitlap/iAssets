@@ -470,11 +470,6 @@ String _summary(ResearchReport r) {
   ].join('\n');
 }
 
-String _modelName(ResearchReport report, {bool reused = false}) => [
-  report.model,
-  if (reused || report.cached) L10n.t('exchangeRateCached'),
-].join(' · ');
-
 mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
   ManualReportTask? get task => desk.manualReport(agent.id);
   bool get generating => desk.generatingReport(agent.id);
@@ -743,11 +738,20 @@ class _NewsState extends State<_News>
                     Row(
                       children: [
                         Expanded(
-                          child: Text(
-                            preview
-                                ? '${_modelName(latest)}\n${AppDateTime.timestamp(latest.time)}'
-                                : _modelName(latest),
-                            style: _ExploreText.detail,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            spacing: AppLayout.listItemGap,
+                            children: [
+                              Text(
+                                _reportModelLabel(latest),
+                                style: _ExploreText.detail,
+                              ),
+                              if (preview)
+                                Text(
+                                  AppDateTime.timestamp(latest.time),
+                                  style: _ExploreText.detail,
+                                ),
+                            ],
                           ),
                         ),
                         _disclosure,

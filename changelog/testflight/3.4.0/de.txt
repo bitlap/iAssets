@@ -1,5 +1,5 @@
-• Ändere eine Notiz, ohne zu speichern. Tippe auf den Zeitstempel und dann auf „Aktueller Bericht“. Prüfe Entwurf und Leseposition.
-• Öffne die Agenteneinstellungen aus der Nachrichtenliste. Prüfe nach der Rückkehr Filter und Listenposition. Doppeltes Tippen sollte nur eine Seite öffnen.
+• Speichere unten im Bericht eine Bewertung und eine Notiz. Brich das Löschen ab und prüfe, ob Bericht und Notiz erhalten bleiben.
+• Prüfe im Dialog zum Löschen des Modells den Hinweis zum lokalen API-Schlüssel und die Liste der Agenten, deren Verknüpfung aufgehoben wird.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

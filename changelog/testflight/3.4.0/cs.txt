@@ -1,5 +1,5 @@
-• Upravte poznámku bez uložení. Klepněte na čas a poté na aktuální zprávu. Zkontrolujte koncept a místo, kde jste četli.
-• Ze seznamu zpráv otevřete nastavení agenta a vraťte se. Zkontrolujte filtry a pozici v seznamu. Dvojí klepnutí má otevřít jen jednu stránku.
+• Dole ve zprávě uložte hodnocení a poznámku. Zrušte smazání a ověřte, že zpráva i poznámka zůstaly uložené.
+• V dialogu pro odebrání modelu zkontrolujte upozornění na místní klíč API a seznam agentů, kteří se pouze odpojí.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

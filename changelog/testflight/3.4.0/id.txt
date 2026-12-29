@@ -1,5 +1,5 @@
-• Edit catatan tanpa menyimpan. Ketuk waktu lalu pilih laporan saat ini. Periksa draf dan posisi baca.
-• Buka pengaturan agen dari berita lalu kembali. Periksa filter dan posisi daftar. Dua ketukan seharusnya hanya membuka satu halaman.
+• Simpan penilaian dan catatan di bagian bawah laporan. Batalkan penghapusan dan pastikan laporan serta catatan tetap ada.
+• Di dialog penghapusan model, periksa pemberitahuan kunci API lokal dan daftar agen yang hanya akan diputus dari model.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

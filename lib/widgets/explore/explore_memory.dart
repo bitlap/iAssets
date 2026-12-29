@@ -273,23 +273,11 @@ class _MemoryPageState extends State<_MemoryPage>
         _gap,
         if (last != null && !showAction) ...[
           _options([
-            appOptionTile(
-              leading: Icon(
-                Icons.description_outlined,
-                color: AppColors.accent,
-              ),
-              title: Text(L10n.t('memoryLast'), style: _ExploreText.title),
-              subtitle: _tileDetail(
-                _ReadingText(
-                  desk,
-                  last.claims.first.text,
-                  style: _ExploreText.detail,
-                  maxLines: 3,
-                ),
-              ),
-              trailing: showAction
-                  ? _disclosure
-                  : _historyAction(_ReportType.trend),
+            _reportTile(
+              desk,
+              last,
+              scope: L10n.t('memoryLast'),
+              trailing: _historyAction(_ReportType.trend),
               onTap: () => _report(last),
             ),
           ]),

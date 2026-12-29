@@ -1,5 +1,5 @@
-• Rediger et notat uten å lagre. Trykk på tidspunktet og deretter på gjeldende rapport. Sjekk utkastet og leseposisjonen.
-• Åpne agentinnstillingene fra nyhetslisten og gå tilbake. Sjekk filtre og plassering i listen. To trykk skal bare åpne én side.
+• Lagre en vurdering og et notat nederst i rapporten. Avbryt slettingen og sjekk at rapporten og notatet fortsatt er der.
+• Se etter meldingen om den lokale API-nøkkelen og listen over agenter som bare kobles fra, i dialogen for fjerning av modellen.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

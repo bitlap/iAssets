@@ -1,5 +1,5 @@
-• Edita una nota sin guardar. Toca su fecha y luego «Informe actual». Comprueba el borrador y la posición de lectura.
-• Abre los ajustes del agente desde las noticias y vuelve. Comprueba los filtros y la posición en la lista. Dos toques solo deben abrir una página.
+• Guarda una valoración y una nota al pie del informe. Cancela la eliminación y comprueba que se conservan el informe y la nota.
+• En el diálogo de eliminación del modelo, revisa el aviso sobre la clave API local y la lista de agentes que solo se desvincularán.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no pueden importar copias con datos de cuentas en formato 4. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

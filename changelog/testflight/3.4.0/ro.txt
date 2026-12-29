@@ -1,5 +1,5 @@
-• Editează o notă fără a salva. Atinge ora, apoi raportul curent. Verifică schița și poziția de citire.
-• Deschide setările agentului din știri și revino. Verifică filtrele și poziția în listă. Două atingeri ar trebui să deschidă o singură pagină.
+• Salvează o evaluare și o notiță la finalul raportului. Anulează ștergerea și verifică dacă raportul și notița au rămas.
+• În fereastra de eliminare a modelului, verifică mesajul despre cheia API locală și lista agenților care vor fi doar deconectați.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 
