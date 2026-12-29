@@ -48,6 +48,7 @@ const Map<String, String> stringsHe = {
   "refreshOnOpen": "בפתיחה",
   "reportNews": "חדשות",
   "noteMemory": "זיכרון לטווח ארוך",
+  "currentReport": "הדוח הנוכחי",
   "noteOrigin": "דוח מקורי",
   "reportsLinked": "מקושרות",
   "reportsUnlinked": "לא מקושרות",

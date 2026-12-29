@@ -1,5 +1,5 @@
-• Gem vurdering, kommentar og analysenote samlet nederst i rapporten. Tryk på notens tidspunkt for at se detaljer.
-• Skift kun indstillingen for langtidshukommelse. Åbn rapporten igen med og uden at gemme, og tjek, at kun gemte ændringer træder i kraft.
+• Rediger en note uden at gemme. Tryk på tidspunktet og derefter på den aktuelle rapport. Tjek kladden og læsepositionen.
+• Åbn agentens indstillinger fra nyhedslisten, og gå tilbage. Tjek filtre og position på listen. To tryk bør kun åbne én side.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

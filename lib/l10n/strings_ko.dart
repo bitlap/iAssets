@@ -48,6 +48,7 @@ const Map<String, String> stringsKo = {
   "refreshOnOpen": "열 때",
   "reportNews": "뉴스",
   "noteMemory": "장기 기억",
+  "currentReport": "현재 보고서",
   "noteOrigin": "원본 보고서",
   "reportsLinked": "연결됨",
   "reportsUnlinked": "미연결",

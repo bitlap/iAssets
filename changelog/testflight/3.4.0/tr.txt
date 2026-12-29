@@ -1,5 +1,5 @@
-• Raporun altında puanı, yorumu ve araştırma notunu birlikte kaydedin. Ayrıntılar için notun saatine dokunun.
-• Yalnızca uzun süreli bellek ayarını değiştirin. Raporu önce kaydetmeden, sonra kaydederek yeniden açın. Yalnızca kaydedilen değişikliklerin uygulandığını doğrulayın.
+• Notu kaydetmeden düzenleyin. Saatine, ardından geçerli rapora dokunun. Taslağı ve okuma konumunu kontrol edin.
+• Haberlerden ajan ayarlarını açıp geri dönün. Filtreleri ve listedeki konumu kontrol edin. İki kez dokununca tek sayfa açılmalıdır.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler hesap verilerini içeren biçim 4 yedeklerini içe aktaramaz. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

@@ -1,5 +1,5 @@
-• Save the rating, comment and research note together at the bottom of a report. Tap the note’s timestamp to see details.
-• Change only the long-term memory switch. Reopen the report with and without saving to check that only saved changes take effect.
+• Edit a saved note without saving. Tap its timestamp, then Current report. Check your draft and reading position.
+• Open agent settings from the news list and go back. Check the filters and scroll position. Tapping twice should open only one page.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

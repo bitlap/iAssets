@@ -47,6 +47,7 @@ const Map<String, String> stringsFi = {
   "refreshOnOpen": "Avattaessa",
   "reportNews": "Uutiset",
   "noteMemory": "Pitkäkestoinen muisti",
+  "currentReport": "Nykyinen raportti",
   "noteOrigin": "Alkuperäinen raportti",
   "reportsLinked": "Linkitetyt",
   "reportsUnlinked": "Ei linkkiä",

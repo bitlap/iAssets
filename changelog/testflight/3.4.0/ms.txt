@@ -1,5 +1,5 @@
-• Simpan penilaian, komen dan nota penyelidikan serentak di bahagian bawah laporan. Ketik masa nota untuk melihat butiran.
-• Tukar tetapan ingatan jangka panjang sahaja. Buka semula laporan dengan dan tanpa menyimpan. Pastikan hanya perubahan yang disimpan digunakan.
+• Edit nota tanpa menyimpan. Ketik masa nota, kemudian laporan semasa. Semak draf dan kedudukan bacaan.
+• Buka tetapan ejen daripada berita dan kembali. Semak penapis dan kedudukan senarai. Dua ketikan sepatutnya membuka satu halaman sahaja.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

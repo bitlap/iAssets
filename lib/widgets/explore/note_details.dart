@@ -41,12 +41,12 @@ Future<bool> _openNote(
   required _ReportNotebook book,
   bool editable = false,
 }) async =>
-    await Navigator.push<bool>(
-      context,
-      MaterialPageRoute(
-        builder: (_) => _NoteDetails(desk, note, editable, book),
-      ),
-    ) ??
+    await ResearchNavigation.of(context).push<bool>((
+      'note',
+      desk,
+      book.read().id,
+      note.id,
+    ), (_) => _NoteDetails(desk, note, editable, book)) ??
     false;
 
 class _NoteDetails extends StatefulWidget {
@@ -116,6 +116,8 @@ class _NoteDetailsState extends State<_NoteDetails>
             if (index == 1) return heading;
             if (index < reports.length + 2) {
               final report = reports[index - 2];
+              final current = ResearchNavigation.of(context)
+                  .contains(_reportDestination(desk, agent.id, report));
               return Padding(
                 padding: const EdgeInsets.only(bottom: AppLayout.sectionGap),
                 child: _options([
@@ -129,23 +131,42 @@ class _NoteDetailsState extends State<_NoteDetails>
                             desk,
                             report.claims.first.text,
                             maxLines: 3,
-
                             style: _ExploreText.title,
                           ),
                     subtitle: _tileDetail(
-                      Text(
-                        [
-                          AppDateTime.timestamp(report.time),
-                          _modelName(report),
-                          if (report.key == note.origin) L10n.t('noteOrigin'),
-                          if (report.noteVersions[note.id]
-                              case final int version)
-                            _revision(version),
-                        ].join(' · '),
-                        style: _ExploreText.detail,
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: AppLayout.listItemGap,
+                        children: [
+                          Text(
+                            [
+                              if (current) L10n.t('currentReport'),
+                              if (report.key == note.origin)
+                                L10n.t('noteOrigin'),
+                              if (report.noteVersions[note.id]
+                                  case final int version)
+                                _revision(version),
+                            ].join(' · '),
+                            style: current
+                                ? _ExploreText.detail.copyWith(
+                                    color: AppColors.accent,
+                                  )
+                                : _ExploreText.detail,
+                          ),
+                          Text(
+                            '${AppDateTime.timestamp(report.time)} · ${_modelName(report)}',
+                            style: _ExploreText.detail,
+                          ),
+                        ],
                       ),
                     ),
-                    trailing: _disclosure,
+                    trailing: current
+                        ? Icon(
+                            Icons.arrow_back_rounded,
+                            size: 18,
+                            color: AppColors.accent,
+                          )
+                        : _disclosure,
                     onTap: () => _report(report, fromNote: true),
                   ),
                 ]),

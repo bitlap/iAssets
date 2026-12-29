@@ -1,5 +1,5 @@
-• Speichere Bewertung, Kommentar und Forschungsnotiz zusammen am Ende des Berichts. Tippe für Details auf die Uhrzeit der Notiz.
-• Ändere nur die Einstellung für das Langzeitgedächtnis. Öffne den Bericht einmal ohne und einmal nach dem Speichern erneut. Nur gespeicherte Änderungen sollten übernommen werden.
+• Ändere eine Notiz, ohne zu speichern. Tippe auf den Zeitstempel und dann auf „Aktueller Bericht“. Prüfe Entwurf und Leseposition.
+• Öffne die Agenteneinstellungen aus der Nachrichtenliste. Prüfe nach der Rückkehr Filter und Listenposition. Doppeltes Tippen sollte nur eine Seite öffnen.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

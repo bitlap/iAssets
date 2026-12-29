@@ -385,9 +385,9 @@
     }
   ],
   "review": {
-    "uiSha256": "2f691e4e4c6b020fb734f67f4a43d391e265cd182d34bda6d506e2a3a8215d16",
+    "uiSha256": "e8640c4843457bb83304963a26f156d2845f0cc45e36e2ded1574c40b18eea9c",
     "iosManifestSha256": "cbd66a0c3c96da1ff4d2d7157f8bf233ab5f7567ae3f2150063f21d2d13ca070",
     "androidCaptureSha256": "067d6b939b5b37cbe3fa601d5bf3b5b6e9f46496d30d0ab0ffd4ebb6abd51ae0",
-    "reason": "投研报告下方保存和删除按钮对齐卡片边缘，不影响已复核的三语手机和平板六个展示场景。"
+    "reason": "已复核 iOS 和 Android 手机、平板三语共 72 张展示图。投研内部跳转和评价布局不影响六个展示场景。"
   }
 }

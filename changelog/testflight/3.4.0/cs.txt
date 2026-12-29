@@ -1,5 +1,5 @@
-• Dole v přehledu uložte hodnocení, komentář a poznámku najednou. Klepnutím na čas poznámky zobrazíte podrobnosti.
-• Změňte jen nastavení dlouhodobé paměti. Znovu otevřete přehled bez uložení i po uložení a ověřte, že se projeví jen uložené změny.
+• Upravte poznámku bez uložení. Klepněte na čas a poté na aktuální zprávu. Zkontrolujte koncept a místo, kde jste četli.
+• Ze seznamu zpráv otevřete nastavení agenta a vraťte se. Zkontrolujte filtry a pozici v seznamu. Dvojí klepnutí má otevřít jen jednu stránku.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

@@ -37,10 +37,8 @@ class _ModelListState extends State<_ModelList> {
   }
 
   Future<void> search() => run(() async {
-    final model = await Navigator.push<ModelProfile>(
-      context,
-      MaterialPageRoute(builder: (_) => const _ModelPicker()),
-    );
+    final model = await ResearchNavigation.of(context)
+        .push<ModelProfile>('model-search', (_) => const _ModelPicker());
     if (!mounted || model == null) return;
     final existing = widget.models().where(model.matches).firstOrNull;
     if (widget.selection != null &&

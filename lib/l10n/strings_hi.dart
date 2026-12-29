@@ -47,6 +47,7 @@ const Map<String, String> stringsHi = {
   "refreshOnOpen": "खोलने पर",
   "reportNews": "समाचार",
   "noteMemory": "दीर्घकालिक स्मृति",
+  "currentReport": "वर्तमान रिपोर्ट",
   "noteOrigin": "मूल रिपोर्ट",
   "reportsLinked": "संबद्ध",
   "reportsUnlinked": "असंबद्ध",

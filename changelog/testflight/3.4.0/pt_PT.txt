@@ -1,5 +1,5 @@
-• Guarde a avaliação, o comentário e a nota de investigação de uma só vez no fim do relatório. Toque na data da nota para ver os detalhes.
-• Altere apenas a memória de longo prazo. Volte a abrir o relatório com e sem guardar e confirme que só as alterações guardadas são aplicadas.
+• Edite uma nota sem guardar. Toque na data e em «Relatório atual». Verifique o rascunho e a posição de leitura.
+• Abra as definições do agente nas notícias e volte atrás. Verifique os filtros e a posição na lista. Dois toques devem abrir apenas uma página.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

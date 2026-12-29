@@ -1,5 +1,5 @@
-• Lưu cùng lúc điểm đánh giá, bình luận và ghi chú nghiên cứu ở cuối báo cáo. Chạm vào thời gian của ghi chú để xem chi tiết.
-• Chỉ đổi cài đặt bộ nhớ dài hạn. Mở lại báo cáo khi chưa lưu và sau khi lưu để kiểm tra xem chỉ các thay đổi đã lưu mới có hiệu lực.
+• Sửa ghi chú nhưng chưa lưu. Chạm vào thời gian rồi chọn báo cáo hiện tại. Kiểm tra bản nháp và vị trí đọc.
+• Mở cài đặt tác nhân từ danh sách tin rồi quay lại. Kiểm tra bộ lọc và vị trí trong danh sách. Chạm hai lần chỉ nên mở một trang.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

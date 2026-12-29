@@ -46,6 +46,7 @@ const Map<String, String> stringsZh = {
   "refreshOnOpen": "打开时",
   "reportNews": "资讯",
   "noteMemory": "长期记忆",
+  "currentReport": "当前报告",
   "noteOrigin": "原始报告",
   "reportsLinked": "已关联",
   "reportsUnlinked": "未关联",

@@ -1,5 +1,5 @@
-• Tallenna arvio, kommentti ja tutkimusmuistiinpano kerralla raportin lopussa. Näet tiedot napauttamalla muistiinpanon aikaleimaa.
-• Muuta vain pitkäkestoisen muistin asetusta. Avaa raportti uudelleen ensin tallentamatta ja sitten tallentamisen jälkeen. Vain tallennettujen muutosten pitäisi tulla voimaan.
+• Muokkaa muistiinpanoa tallentamatta. Napauta aikaleimaa ja sitten nykyistä raporttia. Tarkista luonnos ja lukukohta.
+• Avaa agentin asetukset uutisista ja palaa takaisin. Tarkista suodattimet ja sijainti luettelossa. Kahden napautuksen pitäisi avata vain yksi sivu.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

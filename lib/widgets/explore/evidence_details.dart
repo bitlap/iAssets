@@ -8,6 +8,7 @@ String? _relatedReports(int? count) =>
 
 mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
   Future<void> _showEvidence(PublicEvidence event) async {
+    final owner = agent.id;
     try {
       final versions = desk.transient
           ? const <MemoryEntry>[]
@@ -24,23 +25,26 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
                 corrected: journal.changes.contains(event.id),
               ),
             ];
-      if (!mounted) return;
+      if (!mounted ||
+          agent.id != owner ||
+          ModalRoute.of(context)?.isCurrent != true) {
+        return;
+      }
       var filter = _ReportType.all;
-      await Navigator.push(
-        context,
-        MaterialPageRoute<void>(
-          builder: (ctx) => _HeadlinePage(
-            desk,
-            L10n.t('exploreNews'),
-            ListenableBuilder(
-              listenable: desk,
-              builder: (_, _) => StatefulBuilder(
-                builder: (_, rebuild) => _evidenceDetails(
-                  event.id,
-                  rows,
-                  filter,
-                  (value) => rebuild(() => filter = value),
-                ),
+      await ResearchNavigation.of(context).push<void>(
+        ('article', desk, agent.id, event.id),
+        (ctx) => _HeadlinePage(
+          desk,
+          L10n.t('exploreNews'),
+          ListenableBuilder(
+            listenable: desk,
+            builder: (_, _) => StatefulBuilder(
+              builder: (source, rebuild) => _evidenceDetails(
+                source,
+                event.id,
+                rows,
+                filter,
+                (value) => rebuild(() => filter = value),
               ),
             ),
           ),
@@ -52,6 +56,7 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
   }
 
   Widget _evidenceDetails(
+    BuildContext source,
     String id,
     List<MemoryEntry> versions,
     _ReportType filter,
@@ -194,7 +199,7 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
                             ),
                           ),
                           trailing: _disclosure,
-                          onTap: () => _report(report),
+                          onTap: () => _report(report, origin: source),
                         ),
                       ]),
                     );

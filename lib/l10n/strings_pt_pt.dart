@@ -47,6 +47,7 @@ const Map<String, String> stringsPtPt = {
   "refreshOnOpen": "Ao abrir",
   "reportNews": "Notícias",
   "noteMemory": "Memória de longo prazo",
+  "currentReport": "Relatório atual",
   "noteOrigin": "Relatório original",
   "reportsLinked": "Associadas",
   "reportsUnlinked": "Sem ligação",

@@ -47,6 +47,7 @@ const Map<String, String> stringsJa = {
   "refreshOnOpen": "開いたとき",
   "reportNews": "ニュース",
   "noteMemory": "長期記憶",
+  "currentReport": "現在のレポート",
   "noteOrigin": "元のレポート",
   "reportsLinked": "関連あり",
   "reportsUnlinked": "関連なし",

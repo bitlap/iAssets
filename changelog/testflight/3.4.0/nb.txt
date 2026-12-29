@@ -1,5 +1,5 @@
-• Lagre vurdering, kommentar og analysenotat samlet nederst i rapporten. Trykk på tidspunktet for notatet for å se detaljer.
-• Endre bare innstillingen for langtidsminne. Åpne rapporten på nytt med og uten å lagre, og sjekk at bare lagrede endringer trer i kraft.
+• Rediger et notat uten å lagre. Trykk på tidspunktet og deretter på gjeldende rapport. Sjekk utkastet og leseposisjonen.
+• Åpne agentinnstillingene fra nyhetslisten og gå tilbake. Sjekk filtre og plassering i listen. To trykk skal bare åpne én side.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

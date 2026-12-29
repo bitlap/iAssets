@@ -207,14 +207,16 @@ void main() {
       expect(find.byKey(const ValueKey('edit-note')), findsOneWidget);
       expect(find.text('Quarterly sales rise 8%'), findsOneWidget);
       final report = previewPage.desk!.journal('preset.company').reports.first;
-      await tap(key('note-report-${report.time.microsecondsSinceEpoch}'));
+      final original = previewPage.desk!.journal('preset.company').reports.last;
+      expect(find.textContaining(L10n.t('currentReport')), findsOneWidget);
+      await tap(key('note-report-${original.key}'));
       expect(find.byKey(const ValueKey('report-evidence')), findsOneWidget);
       expect(find.byKey(const ValueKey('report-selection')), findsOneWidget);
       expect(find.byKey(const ValueKey('report-input-counts')), findsOneWidget);
       await t.pageBack();
       await t.pumpAndSettle();
-      await t.pageBack();
-      await t.pumpAndSettle();
+      expect(key('edit-note'), findsOneWidget);
+      await tap(key('note-report-${report.key}'));
       final input = key('report-note');
       expect(key('add-note'), findsNothing);
       expect(t.widget<TextField>(input).controller!.text, isEmpty);
@@ -230,11 +232,15 @@ void main() {
         lessThan(t.getTopLeft(input).dy),
       );
       await tap(key('save-contributions'));
+      await t.enterText(input, 'unsaved draft');
+      await t.pumpAndSettle();
+      final controller = t.widget<TextField>(input).controller;
       await tap(key('note-details'));
       expect(find.textContaining(L10n.t('noteOrigin')), findsOneWidget);
       expect(find.textContaining(L10n.t('activityEnabled')), findsOneWidget);
-      await t.pageBack();
-      await t.pumpAndSettle();
+      await tap(key('note-report-${report.key}'));
+      expect(t.widget<TextField>(input).controller, same(controller));
+      expect(controller!.text, 'unsaved draft');
       await t.enterText(input, 'edited note');
       await tap(key('report-memory'));
       await tap(key('save-contributions'));

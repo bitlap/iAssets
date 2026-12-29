@@ -170,18 +170,16 @@ class _EditorState extends State<_Editor> {
   final discovered = <FeedSpec>{};
 
   Future<void> discover() async {
-    final result = await Navigator.push<Set<FeedSpec>>(
-      context,
-      MaterialPageRoute(
-        builder: (_) => _DiscoverFeeds(stocks, {
-          for (final f in [
-            ...widget.library.values,
-            ...selectedFeeds,
-            ...discovered,
-          ])
-            f.address,
-        }, widget.protocols),
-      ),
+    final result = await ResearchNavigation.of(context).push<Set<FeedSpec>>(
+      'discover',
+      (_) => _DiscoverFeeds(stocks, {
+        for (final f in [
+          ...widget.library.values,
+          ...selectedFeeds,
+          ...discovered,
+        ])
+          f.address,
+      }, widget.protocols),
     );
     if (!mounted || result == null || result.isEmpty) return;
     setState(() {
@@ -610,14 +608,12 @@ class _EditorState extends State<_Editor> {
     final existing = global
         ? drafts.values
         : [...widget.library.values, ...discovered, ...selectedFeeds];
-    final result = await Navigator.push<Set<FeedSpec>>(
-      context,
-      MaterialPageRoute(
-        builder: (_) => _FeedPicker(
-          {for (final f in existing) f.address: f},
-          inLibrary: widget.library.values.map((f) => f.address).toSet(),
-          linked: global ? null : selectedFeeds.map((f) => f.address).toSet(),
-        ),
+    final result = await ResearchNavigation.of(context).push<Set<FeedSpec>>(
+      'feeds',
+      (_) => _FeedPicker(
+        {for (final f in existing) f.address: f},
+        inLibrary: widget.library.values.map((f) => f.address).toSet(),
+        linked: global ? null : selectedFeeds.map((f) => f.address).toSet(),
       ),
     );
     if (!mounted || result == null || result.isEmpty) return;
@@ -1014,16 +1010,15 @@ class _EditorState extends State<_Editor> {
               icon: const Icon(Icons.search),
               label: Text(L10n.t('addStockBySearch')),
               onPressed: () async {
-                final result = await Navigator.push<List<ResearchStock>>(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => _ResearchPicker(
-                      stocks,
-                      widget.holdingName,
-                      widget.companies,
-                    ),
-                  ),
-                );
+                final result = await ResearchNavigation.of(context)
+                    .push<List<ResearchStock>>(
+                      'stocks',
+                      (_) => _ResearchPicker(
+                        stocks,
+                        widget.holdingName,
+                        widget.companies,
+                      ),
+                    );
                 if (mounted && result != null) {
                   setState(() {
                     replaceStocks(result);

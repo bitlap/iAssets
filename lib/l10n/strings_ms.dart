@@ -49,6 +49,7 @@ const Map<String, String> stringsMs = {
   "refreshOnOpen": "Apabila dibuka",
   "reportNews": "Berita",
   "noteMemory": "Ingatan jangka panjang",
+  "currentReport": "Laporan semasa",
   "noteOrigin": "Laporan asal",
   "reportsLinked": "Dipautkan",
   "reportsUnlinked": "Tiada pautan",

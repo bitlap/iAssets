@@ -48,6 +48,7 @@ const Map<String, String> stringsTh = {
   "refreshOnOpen": "เมื่อเปิด",
   "reportNews": "ข่าว",
   "noteMemory": "ความจำระยะยาว",
+  "currentReport": "รายงานปัจจุบัน",
   "noteOrigin": "รายงานต้นฉบับ",
   "reportsLinked": "เชื่อมโยงแล้ว",
   "reportsUnlinked": "ไม่เชื่อมโยง",

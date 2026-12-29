@@ -55,7 +55,7 @@ class _History extends StatefulWidget {
   final ResearchDesk desk;
   final Journal journal;
   final String Function(ResearchReport) scope;
-  final Future<void> Function(ResearchReport) open;
+  final Future<void> Function(ResearchReport, {BuildContext? origin}) open;
   @override
   State<_History> createState() => _HistoryState();
 }
@@ -219,7 +219,7 @@ class _HistoryState extends State<_History> {
                               trailing: _disclosure,
                               onTap: () async {
                                 FocusScope.of(context).unfocus();
-                                await widget.open(r);
+                                await widget.open(r, origin: context);
                                 if (mounted) setState(() {});
                               },
                             ),

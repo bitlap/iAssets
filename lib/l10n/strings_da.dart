@@ -48,6 +48,7 @@ const Map<String, String> stringsDa = {
   "refreshOnOpen": "Ved åbning",
   "reportNews": "Nyheder",
   "noteMemory": "Langtidshukommelse",
+  "currentReport": "Aktuel rapport",
   "noteOrigin": "Oprindelig rapport",
   "reportsLinked": "Tilknyttet",
   "reportsUnlinked": "Ikke tilknyttet",

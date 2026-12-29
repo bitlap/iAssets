@@ -48,6 +48,7 @@ const Map<String, String> stringsRo = {
   "refreshOnOpen": "La deschidere",
   "reportNews": "Știri",
   "noteMemory": "Memorie pe termen lung",
+  "currentReport": "Raportul curent",
   "noteOrigin": "Raport inițial",
   "reportsLinked": "Asociate",
   "reportsUnlinked": "Neasociate",

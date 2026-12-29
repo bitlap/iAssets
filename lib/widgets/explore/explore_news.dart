@@ -407,38 +407,6 @@ class ExploreUnreadDot extends StatelessWidget {
   );
 }
 
-void _openNews(
-  BuildContext context, {
-  required ResearchAgent agent,
-  required ResearchDesk desk,
-  required _ReportNotebook notebook,
-  required bool needsModel,
-  required VoidCallback edit,
-  String? initialSource,
-}) {
-  Navigator.push<void>(
-    context,
-    MaterialPageRoute(
-      builder: (_) => _HeadlinePage(
-        desk,
-        L10n.t('exploreNews'),
-        _News(
-          agent: agent,
-          desk: desk,
-          detail: true,
-          initialSource: initialSource,
-          notebook: notebook,
-          needsModel: needsModel,
-          edit: () {
-            Navigator.pop(context);
-            edit();
-          },
-        ),
-      ),
-    ),
-  );
-}
-
 class _News extends StatefulWidget {
   const _News({
     super.key,
@@ -447,11 +415,13 @@ class _News extends StatefulWidget {
     required this.needsModel,
     required this.edit,
     required this.notebook,
+    this.openList,
     this.initialSource,
     this.detail = false,
     this.showHistory = true,
   });
   final VoidCallback edit;
+  final VoidCallback? openList;
   final _ReportNotebook notebook;
   final String? initialSource;
   final bool detail, showHistory, needsModel;
@@ -645,15 +615,6 @@ class _NewsState extends State<_News>
   ResearchAgent get agent => widget.agent;
   @override
   ResearchDesk get desk => widget.desk;
-
-  void _list() => _openNews(
-    context,
-    agent: agent,
-    desk: desk,
-    notebook: notebook,
-    needsModel: widget.needsModel,
-    edit: widget.edit,
-  );
 
   Future<void> _refresh([String? id]) async {
     if (generating || desk.busy(agent.id)) return;
@@ -864,7 +825,7 @@ class _NewsState extends State<_News>
               style: _ExploreText.title,
             ),
             subtitle: _tileDetail(_refreshStatus(busy)),
-            onTap: _list,
+            onTap: widget.openList,
             trailing: _disclosure,
           ),
           if (!desk.transient)
@@ -880,12 +841,11 @@ class _NewsState extends State<_News>
                 Text(L10n.t('memoryHint'), style: _ExploreText.detail),
               ),
               trailing: _disclosure,
-              onTap: () => Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => _MemoryPage(agent, desk, notebook),
-                ),
-              ),
+              onTap: () => ResearchNavigation.of(context).push<void>((
+                'trends',
+                desk,
+                agent.id,
+              ), (_) => _MemoryPage(agent, desk, notebook)),
             ),
           if (widget.showHistory)
             appOptionTile(
@@ -1210,6 +1170,7 @@ class _NewsState extends State<_News>
           ),
           if (feeds.isEmpty)
             TextButton.icon(
+              key: const ValueKey('news-edit-sources'),
               onPressed: widget.edit,
               icon: const Icon(Icons.add),
               label: Text(L10n.t('researchSources')),

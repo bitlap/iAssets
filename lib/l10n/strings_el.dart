@@ -48,6 +48,7 @@ const Map<String, String> stringsEl = {
   "refreshOnOpen": "Στο άνοιγμα",
   "reportNews": "Ειδήσεις",
   "noteMemory": "Μακροπρόθεσμη μνήμη",
+  "currentReport": "Τρέχουσα έκθεση",
   "noteOrigin": "Αρχική αναφορά",
   "reportsLinked": "Συνδεδεμένα",
   "reportsUnlinked": "Χωρίς σύνδεση",

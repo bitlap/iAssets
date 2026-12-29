@@ -47,6 +47,7 @@ const Map<String, String> stringsCs = {
   "refreshOnOpen": "Při otevření",
   "reportNews": "Zprávy",
   "noteMemory": "Dlouhodobá paměť",
+  "currentReport": "Aktuální zpráva",
   "noteOrigin": "Původní zpráva",
   "reportsLinked": "Propojené",
   "reportsUnlinked": "Nepropojené",

@@ -16,11 +16,12 @@ import 'package:assets/l10n/l10n.dart';
 import 'package:assets/utils/date_time_util.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
+import 'package:assets/widgets/common/detail_panel.dart';
 import 'package:assets/widgets/common/empty_state_widget.dart';
+import 'package:assets/widgets/common/form_sheet.dart';
 import 'package:assets/widgets/explore/explore_page.dart';
 import 'package:assets/widgets/explore/report_progress.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:assets/widgets/common/detail_panel.dart';
 import 'package:material_ui/material_ui.dart';
 
 class _Archive extends ResearchArchive {
@@ -363,6 +364,46 @@ void main() {
     },
   );
 
+  testWidgets(
+    'double taps open one news page and settings return to that page',
+    (t) async {
+      L10n.applyLanguage('zh');
+      final store = _ReadyStore();
+      await store.save([
+        ResearchAgent(
+          id: 'navigation',
+          name: 'Research',
+          plan: const ResearchPlan(paused: true, subscriptions: []),
+        ),
+      ]);
+      await t.pumpWidget(
+        MaterialApp(
+          home: ExplorePage(store: store, desk: ResearchDesk(transient: true)),
+        ),
+      );
+      await t.pumpAndSettle();
+      final open = find.byKey(const ValueKey('open-news'));
+      final edit = find.byKey(const ValueKey('news-edit-sources'));
+      await t.ensureVisible(open);
+      await t.pumpAndSettle();
+      final navigate = t.widget<ListTile>(open).onTap!;
+      navigate();
+      navigate();
+      await t.pumpAndSettle();
+      final news = t.element(edit);
+      await t.tap(edit);
+      await t.pumpAndSettle();
+      expect(edit, findsNothing);
+      await t.pageBack();
+      await t.pumpAndSettle();
+      expect(t.element(edit), same(news));
+      await t.pageBack();
+      await t.pumpAndSettle();
+      expect(open, findsOneWidget);
+      expect(edit, findsNothing);
+    },
+  );
+
   testWidgets('new feedback remembers by default, opt-out survives reopening', (
     t,
   ) async {
@@ -438,6 +479,12 @@ void main() {
     expect(report.remembers(agent), isTrue);
     expect(report.feedback, isNull);
     expect((await store.load()).single.notes, isEmpty);
+    expect(
+      t.getTopLeft(key('report-comment')).dy -
+          t.getBottomLeft(key('rating-5')).dy,
+      closeTo(AppFormSpacing.label, 0.01),
+    );
+    expect(t.getSize(key('rating-5')).width, greaterThanOrEqualTo(44));
     await tap('rating-5');
     expect(t.widget<SwitchListTile>(key('report-memory')).value, isTrue);
     expect(
@@ -478,6 +525,21 @@ void main() {
     expect(report.feedback!.sharedWith(model), isFalse);
     expect(report.feedback!.comment, 'comment');
     expect(desk.journal(agent.id).feedbackFor(model), isEmpty);
+    expect(
+      t.getTopLeft(input).dy - t.getBottomLeft(key('note-details')).dy,
+      closeTo(AppFormSpacing.label, 0.01),
+    );
+    expect(t.getSize(key('note-details')).height, greaterThanOrEqualTo(44));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    await t.binding.setSurfaceSize(const Size(320, 850));
+    await t.pumpAndSettle();
+    expect(t.takeException(), isNull);
+    expect(
+      t.getBottomLeft(key('rating-5')).dy,
+      lessThan(t.getTopLeft(key('report-comment')).dy),
+    );
+    await t.binding.setSurfaceSize(null);
+    await t.pumpAndSettle();
     final first = (await store.load()).single.notes.single;
     expect(first.origin, report.key);
     expect(first.remember, isFalse);

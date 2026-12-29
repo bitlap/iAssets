@@ -1,5 +1,5 @@
-• Simpan rating, komentar, dan catatan riset sekaligus di bagian bawah laporan. Ketuk waktu catatan untuk melihat detail.
-• Ubah hanya pengaturan memori jangka panjang. Buka kembali laporan dengan dan tanpa menyimpan. Pastikan hanya perubahan yang disimpan yang diterapkan.
+• Edit catatan tanpa menyimpan. Ketuk waktu lalu pilih laporan saat ini. Periksa draf dan posisi baca.
+• Buka pengaturan agen dari berita lalu kembali. Periksa filter dan posisi daftar. Dua ketukan seharusnya hanya membuka satu halaman.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

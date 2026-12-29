@@ -48,6 +48,7 @@ const Map<String, String> stringsSv = {
   "refreshOnOpen": "Vid öppning",
   "reportNews": "Nyheter",
   "noteMemory": "Långtidsminne",
+  "currentReport": "Aktuell rapport",
   "noteOrigin": "Ursprunglig rapport",
   "reportsLinked": "Länkade",
   "reportsUnlinked": "Ej länkade",

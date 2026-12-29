@@ -1,5 +1,5 @@
-• Zapisz ocenę, komentarz i notatkę jednocześnie na dole raportu. Stuknij godzinę notatki, aby zobaczyć szczegóły.
-• Zmień tylko ustawienie pamięci długotrwałej. Otwórz raport ponownie bez zapisywania i po zapisaniu. Sprawdź, czy działają tylko zapisane zmiany.
+• Zmień notatkę bez zapisywania. Stuknij godzinę, a następnie bieżący raport. Sprawdź wersję roboczą i pozycję czytania.
+• Otwórz ustawienia agenta z listy wiadomości i wróć. Sprawdź filtry i pozycję na liście. Dwukrotne stuknięcie powinno otworzyć tylko jedną stronę.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

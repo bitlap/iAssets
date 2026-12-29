@@ -48,6 +48,7 @@ const Map<String, String> stringsAr = {
   "refreshOnOpen": "عند الفتح",
   "reportNews": "أخبار",
   "noteMemory": "الذاكرة طويلة الأمد",
+  "currentReport": "التقرير الحالي",
   "noteOrigin": "التقرير الأصلي",
   "reportsLinked": "مرتبطة",
   "reportsUnlinked": "غير مرتبطة",

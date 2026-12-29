@@ -50,6 +50,7 @@ const Map<String, String> stringsTr = {
   "refreshOnOpen": "Açılışta",
   "reportNews": "Haberler",
   "noteMemory": "Uzun süreli bellek",
+  "currentReport": "Geçerli rapor",
   "noteOrigin": "Kaynak rapor",
   "reportsLinked": "Bağlı",
   "reportsUnlinked": "Bağlı değil",

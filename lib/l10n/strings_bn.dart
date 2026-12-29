@@ -47,6 +47,7 @@ const Map<String, String> stringsBn = {
   "refreshOnOpen": "খোলার সময়",
   "reportNews": "সংবাদ",
   "noteMemory": "দীর্ঘমেয়াদি স্মৃতি",
+  "currentReport": "বর্তমান প্রতিবেদন",
   "noteOrigin": "মূল প্রতিবেদন",
   "reportsLinked": "সংযুক্ত",
   "reportsUnlinked": "অসংযুক্ত",

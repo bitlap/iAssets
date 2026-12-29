@@ -1,5 +1,5 @@
-• Spara betyg, kommentar och analysanteckning samtidigt längst ned i rapporten. Tryck på anteckningens tidsstämpel för detaljer.
-• Ändra bara inställningen för långtidsminnet. Öppna rapporten igen med och utan att spara och kontrollera att bara sparade ändringar gäller.
+• Redigera en anteckning utan att spara. Tryck på tiden och sedan på aktuell rapport. Kontrollera utkastet och läspositionen.
+• Öppna agentinställningarna från nyheterna och gå tillbaka. Kontrollera filtren och platsen i listan. Två tryck ska bara öppna en sida.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

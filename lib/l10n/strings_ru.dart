@@ -49,6 +49,7 @@ const Map<String, String> stringsRu = {
   "refreshOnOpen": "При открытии",
   "reportNews": "Новости",
   "noteMemory": "Долговременная память",
+  "currentReport": "Текущий отчёт",
   "noteOrigin": "Исходный отчёт",
   "reportsLinked": "Связанные",
   "reportsUnlinked": "Без связи",

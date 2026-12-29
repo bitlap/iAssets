@@ -47,6 +47,7 @@ const Map<String, String> stringsFr = {
   "refreshOnOpen": "À l’ouverture",
   "reportNews": "Actualités",
   "noteMemory": "Mémoire à long terme",
+  "currentReport": "Rapport actuel",
   "noteOrigin": "Rapport d’origine",
   "reportsLinked": "Liées",
   "reportsUnlinked": "Non liées",

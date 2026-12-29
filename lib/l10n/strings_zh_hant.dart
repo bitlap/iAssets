@@ -46,6 +46,7 @@ const Map<String, String> stringsZhHant = {
   "refreshOnOpen": "開啟時",
   "reportNews": "資訊",
   "noteMemory": "長期記憶",
+  "currentReport": "目前的報告",
   "noteOrigin": "原始報告",
   "reportsLinked": "已關聯",
   "reportsUnlinked": "未關聯",

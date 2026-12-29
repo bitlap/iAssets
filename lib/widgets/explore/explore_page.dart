@@ -11,6 +11,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'model_usage_panel.dart';
 import 'explore_unread_badge.dart';
+import 'research_navigation.dart';
 import 'report_progress.dart';
 import '../../ai/feeds/company_sources.dart';
 import '../../ai/feeds/article_reader.dart';
@@ -122,11 +123,18 @@ Widget _noMatches() =>
 
 const _sectionIconSize = 18.0;
 
-Widget _sectionHeading(IconData icon, String title, {Widget? trailing}) => Row(
+Widget _sectionHeading(
+  IconData icon,
+  String title, {
+  Widget? trailing,
+  bool compact = false,
+}) => Row(
+  mainAxisSize: compact ? MainAxisSize.min : MainAxisSize.max,
   spacing: AppLayout.sectionGap,
   children: [
     Icon(icon, size: _sectionIconSize, color: AppColors.accent),
-    Expanded(
+    Flexible(
+      fit: compact ? FlexFit.loose : FlexFit.tight,
       child: Semantics(
         header: true,
         child: Text(title, style: TextStyles.sectionTitle),
@@ -217,10 +225,8 @@ Widget _options(List<Widget> items) => DetailPanel.list(
 
 Future<bool> showResearchPreview(BuildContext context) async {
   final preview = ExplorePage.preview(canStart: true);
-  return await Navigator.push<bool>(
-        context,
-        MaterialPageRoute(builder: (_) => preview),
-      ) ??
+  return await ResearchNavigation.of(context)
+          .push<bool>('preview', (_) => preview) ??
       false;
 }
 
@@ -414,15 +420,7 @@ class _ExplorePageState extends State<ExplorePage>
                 _agent.id != target.agentId) {
               return;
             }
-            _openNews(
-              context,
-              agent: _agent,
-              desk: desk,
-              notebook: _notebook,
-              needsModel: !desk.transient && !_ready(_agent.profile),
-              edit: () => _edit(_Section.agent),
-              initialSource: target.sourceId,
-            );
+            _openNews(target.sourceId);
           });
         }
         if (loaded.isNotEmpty) unawaited(_refreshOnOpen(_agent));
@@ -430,6 +428,45 @@ class _ExplorePageState extends State<ExplorePage>
     } catch (_) {
       if (mounted) setState(() => _error = true);
     }
+  }
+
+  void _openNews([String? initialSource]) {
+    final owner = _agent.id;
+    ResearchNavigation.of(context).push<void>(
+      ('news', desk, owner),
+      (page) => _HeadlinePage(
+        desk,
+        L10n.t('exploreNews'),
+        StatefulBuilder(
+          builder: (_, refresh) {
+            if (_agents!.isEmpty || _agent.id != owner) {
+              return const SizedBox.shrink();
+            }
+            return _News(
+              agent: _agent,
+              desk: desk,
+              detail: true,
+              initialSource: initialSource,
+              notebook: _notebook,
+              needsModel: !desk.transient && !_ready(_agent.profile),
+              edit: () async {
+                await _edit(_Section.agent);
+                if (!mounted ||
+                    !page.mounted ||
+                    ModalRoute.isCurrentOf(page) != true) {
+                  return;
+                }
+                if (_agents!.isEmpty || _agent.id != owner) {
+                  Navigator.pop(page);
+                } else {
+                  refresh(() {});
+                }
+              },
+            );
+          },
+        ),
+      ),
+    );
   }
 
   _ReportNotebook get _notebook => (
@@ -478,27 +515,21 @@ class _ExplorePageState extends State<ExplorePage>
   }
 
   Future<ModelProfile?> _openModels(ModelProfile? selection) =>
-      Navigator.push<ModelProfile>(
-        context,
-        MaterialPageRoute<ModelProfile>(
-          builder: (_) => _ModelList(
-            selection: selection,
-            ready: _ready,
-            models: () => models,
-            users: (m) => _agents!
-                .where((a) => m.matches(a.profile))
-                .map((a) => a.name)
-                .toList(),
-            edit: (initial, replacing) async {
-              await _edit(
-                _Section.model,
-                initial: initial,
-                replacing: replacing,
-              );
-              await _refreshReady();
-            },
-            remove: (old) => _changeLibrary(old, null),
-          ),
+      ResearchNavigation.of(context).push<ModelProfile>(
+        'models',
+        (_) => _ModelList(
+          selection: selection,
+          ready: _ready,
+          models: () => models,
+          users: (m) => _agents!
+              .where((a) => m.matches(a.profile))
+              .map((a) => a.name)
+              .toList(),
+          edit: (initial, replacing) async {
+            await _edit(_Section.model, initial: initial, replacing: replacing);
+            await _refreshReady();
+          },
+          remove: (old) => _changeLibrary(old, null),
         ),
       );
 
@@ -571,7 +602,9 @@ class _ExplorePageState extends State<ExplorePage>
             alerts: !desk.transient && await NotificationAccess.defaultAlerts(),
           )
         : agent.plan;
-    if (!mounted) return;
+    if (!mounted || (creating && ModalRoute.isCurrentOf(context) != true)) {
+      return;
+    }
     Future<void> save(ResearchAgent? updated, FeedLibrary? sources) async {
       if (section == _Section.model) {
         await _changeLibrary(replacing, updated!.profile);
@@ -664,42 +697,41 @@ class _ExplorePageState extends State<ExplorePage>
       }
     }
 
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => ValueListenableBuilder(
-          valueListenable: L10n.notifier,
-          builder: (_, _, _) {
-            final localized = _localized(original);
-            final current = localized.isEmpty ? agent : localized[position];
-            return _Editor(
-              desk: desk,
-              initialPlan: creating ? initialPlan : current.plan,
-              section: section,
-              demo: desk.transient,
-              protocols: desk.protocols,
-              calls: section == _Section.model && !desk.transient
-                  ? ModelCalls(desk.archive.db, agent.id)
-                  : null,
-              original: current,
-              template: template != null
-                  ? _localized([template]).single
-                  : template,
-              chooseModel: _openModels,
-              ready: _ready,
-              initialModel: initial,
-              replacing: replacing,
-              library: library,
-              holdingName: widget.holdingName,
-              companies: _companies,
-              note: note,
-              names: localized
-                  .where((a) => section == _Section.create || a.id != agent.id)
-                  .map((a) => a.name.toLowerCase())
-                  .toSet(),
-              save: save,
-            );
-          },
-        ),
+    await ResearchNavigation.of(context).push<void>(
+      ('editor', section),
+      (_) => ValueListenableBuilder(
+        valueListenable: L10n.notifier,
+        builder: (_, _, _) {
+          final localized = _localized(original);
+          final current = localized.isEmpty ? agent : localized[position];
+          return _Editor(
+            desk: desk,
+            initialPlan: creating ? initialPlan : current.plan,
+            section: section,
+            demo: desk.transient,
+            protocols: desk.protocols,
+            calls: section == _Section.model && !desk.transient
+                ? ModelCalls(desk.archive.db, agent.id)
+                : null,
+            original: current,
+            template: template != null
+                ? _localized([template]).single
+                : template,
+            chooseModel: _openModels,
+            ready: _ready,
+            initialModel: initial,
+            replacing: replacing,
+            library: library,
+            holdingName: widget.holdingName,
+            companies: _companies,
+            note: note,
+            names: localized
+                .where((a) => section == _Section.create || a.id != agent.id)
+                .map((a) => a.name.toLowerCase())
+                .toSet(),
+            save: save,
+          );
+        },
       ),
     );
   }
@@ -730,10 +762,9 @@ class _ExplorePageState extends State<ExplorePage>
         entry(Icons.rss_feed, 'exploreFeed', () => _edit(_Section.feed)),
         if (desk.headlines.available)
           entry(Icons.language_rounded, 'translationSettings', () {
-            Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => _TranslationSettings(desk.headlines),
-              ),
+            ResearchNavigation.of(context).push<void>(
+              'translation',
+              (_) => _TranslationSettings(desk.headlines),
             );
           }),
       ],
@@ -873,6 +904,7 @@ class _ExplorePageState extends State<ExplorePage>
       _News(
         key: ValueKey(agent.id),
         showHistory: !split,
+        openList: _openNews,
         agent: agent,
         desk: desk,
         notebook: _notebook,
@@ -1017,10 +1049,8 @@ class _ExplorePageState extends State<ExplorePage>
   }
 
   Future<void> _browse(_AgentList mode) async {
-    final choice = await Navigator.push<_AgentEntry>(
-      context,
-      MaterialPageRoute(builder: (_) => _AgentDirectory(_agents!, mode)),
-    );
+    final choice = await ResearchNavigation.of(context)
+        .push<_AgentEntry>('agents', (_) => _AgentDirectory(_agents!, mode));
     if (!mounted || choice == null) return;
     if (mode == _AgentList.mine) {
       _selectAgent(_agents!.indexWhere((a) => a.id == choice.agent!.id));
@@ -1034,6 +1064,8 @@ class _ExplorePageState extends State<ExplorePage>
           ? sectorTemplate(template, library)
           : resolveTemplate(template, library);
     }
-    if (mounted) await _edit(_Section.create, template: template);
+    if (mounted && ModalRoute.isCurrentOf(context) == true) {
+      await _edit(_Section.create, template: template);
+    }
   }
 }

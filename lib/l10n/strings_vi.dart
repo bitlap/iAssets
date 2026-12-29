@@ -49,6 +49,7 @@ const Map<String, String> stringsVi = {
   "refreshOnOpen": "Khi mở",
   "reportNews": "Tin tức",
   "noteMemory": "Bộ nhớ dài hạn",
+  "currentReport": "Báo cáo hiện tại",
   "noteOrigin": "Báo cáo gốc",
   "reportsLinked": "Đã liên kết",
   "reportsUnlinked": "Chưa liên kết",

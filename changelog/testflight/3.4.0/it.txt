@@ -1,5 +1,5 @@
-• Salva insieme valutazione, commento e nota di ricerca in fondo al report. Tocca la data della nota per i dettagli.
-• Modifica solo la memoria a lungo termine. Riapri il report prima senza salvare e poi dopo aver salvato. Verifica che vengano applicate solo le modifiche salvate.
+• Modifica una nota senza salvare. Tocca la data, poi «Rapporto attuale». Controlla la bozza e la posizione di lettura.
+• Apri le impostazioni dell’agente dalle notizie e torna indietro. Controlla i filtri e la posizione nell’elenco. Due tocchi devono aprire una sola pagina.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

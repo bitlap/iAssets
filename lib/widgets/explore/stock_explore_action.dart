@@ -15,6 +15,7 @@ import '../common/demo_scope.dart';
 import '../common/floating_bottom_bar.dart';
 import '../pro/pro_page.dart';
 import 'explore_page.dart';
+import 'research_navigation.dart';
 import 'explore_unread_badge.dart';
 
 class StockExploreAction extends StatelessWidget {
@@ -134,12 +135,13 @@ class StockExploreAction extends StatelessWidget {
           );
     if (existingPane != null) {
       if (existingPane.mounted) {
-        existingPane.push(MaterialPageRoute<void>(builder: (_) => page));
+        final navigation = ResearchNavigation.forNavigator(existingPane);
+        navigation.push<void>(('unread', target), (_) => page);
       }
       return;
     }
     if (present?.call(page) == true) return;
-    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
+    ResearchNavigation.of(context).push<void>('research', (_) => page);
   }
 }
 

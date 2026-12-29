@@ -49,6 +49,7 @@ const Map<String, String> stringsUk = {
   "refreshOnOpen": "Під час відкриття",
   "reportNews": "Новини",
   "noteMemory": "Довготривала пам’ять",
+  "currentReport": "Поточний звіт",
   "noteOrigin": "Початковий звіт",
   "reportsLinked": "Пов’язані",
   "reportsUnlinked": "Без зв’язку",

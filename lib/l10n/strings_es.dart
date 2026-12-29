@@ -48,6 +48,7 @@ const Map<String, String> stringsEs = {
   "refreshOnOpen": "Al abrir",
   "reportNews": "Noticias",
   "noteMemory": "Memoria a largo plazo",
+  "currentReport": "Informe actual",
   "noteOrigin": "Informe original",
   "reportsLinked": "Vinculadas",
   "reportsUnlinked": "Sin vincular",

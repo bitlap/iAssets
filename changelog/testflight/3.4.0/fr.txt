@@ -1,5 +1,5 @@
-• Enregistrez la note, le commentaire et le mémo de recherche en une fois en bas du rapport. Touchez la date du mémo pour voir les détails.
-• Modifiez uniquement la mémoire à long terme. Rouvrez le rapport avec et sans enregistrement pour vérifier que seuls les changements enregistrés sont conservés.
+• Modifiez une note sans enregistrer. Touchez sa date, puis « Rapport actuel ». Vérifiez le brouillon et la position de lecture.
+• Ouvrez les paramètres de l’agent depuis les actualités, puis revenez vérifier les filtres et la position dans la liste. Deux appuis ne doivent ouvrir qu’une page.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

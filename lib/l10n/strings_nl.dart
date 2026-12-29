@@ -49,6 +49,7 @@ const Map<String, String> stringsNl = {
   "refreshOnOpen": "Bij openen",
   "reportNews": "Nieuws",
   "noteMemory": "Langetermijngeheugen",
+  "currentReport": "Huidig rapport",
   "noteOrigin": "Oorspronkelijk rapport",
   "reportsLinked": "Gekoppeld",
   "reportsUnlinked": "Niet gekoppeld",
