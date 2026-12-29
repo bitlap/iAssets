@@ -227,8 +227,7 @@ const Map<String, String> stringsPtPt = {
   "reportWeekly": "Semanal",
   "reportTime": "Hora",
   "reportAlert": "Aviso de relatório",
-  "reportAlertHint":
-      "Avisar quando um relatório manual ou automático estiver pronto.",
+  "reportAlertHint": "Um aviso por ciclo automático. Relatórios manuais só geram aviso se terminarem em segundo plano.",
   "reportScheduleFee": "O modelo pode ter custos. As tarefas atrasadas são executadas ao abrir a aplicação.",
   "autoNewsHint":
       "Gerar relatórios por fonte com notícias novas ou corrigidas.",
@@ -236,7 +235,7 @@ const Map<String, String> stringsPtPt = {
       "Resumir os relatórios de notícias existentes quando houver novos.",
   "autoTrendHint": "Analisar 90 dias de notícias por tema seguido ou todas se não seguir nenhum.",
   "feedAlerts": "Alertas de notícias",
-  "feedAlertsHint": "Sem alerta na primeira atualização. Depois, no máximo um a cada 8 horas para notícias novas ou corrigidas.",
+  "feedAlertsHint": "Sem aviso na primeira atualização. Notícias e correções de todos os agentes num só aviso, no máximo a cada 8 horas.",
   "exploreUpdate": "Subscrição atualizada",
   "exploreCompany": "Análise de empresas",
   "researchCompanyDesc": "Avalie resultados, atividade, comunicados e riscos.",

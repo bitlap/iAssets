@@ -59,17 +59,29 @@ class ReportInput {
 typedef GenerateScheduled = Future<ResearchReport?> Function(ReportInput input);
 
 extension ReportAutomation on ResearchDesk {
-  Future<void> reportAlert(
-    ResearchAgent agent,
-    ReportKind kind,
-    int count,
-  ) async {
-    if (transient || count == 0 || !agent.plan.schedule(kind).notify) return;
-    await _alert(
-      agent.id,
-      '${L10n.t("exploreReport")} · ${L10n.t(kind.label)} · ${L10n.t("operationCompleted")} · ${NumberFormat.decimalPattern(L10n.intlLocale).format(count)}',
-      category: kind.name,
-    );
+  Future<void> runReportBatch(
+    Iterable<ResearchAgent> agents, {
+    required bool Function() eligible,
+    DateTime? now,
+    DateTime? deadline,
+    GenerateScheduled? generate,
+  }) async {
+    final batch = _AlertBatch();
+    try {
+      for (final agent in agents) {
+        if (!eligible()) break;
+        await _runDueReports(
+          batch,
+          agent,
+          eligible: eligible,
+          now: now,
+          deadline: deadline,
+          generate: generate,
+        );
+      }
+    } finally {
+      if (eligible()) await _sendReports(batch);
+    }
   }
 
   Stream<ReportInput> _inputs(
@@ -138,6 +150,21 @@ extension ReportAutomation on ResearchDesk {
     DateTime? now,
     DateTime? deadline,
     GenerateScheduled? generate,
+  }) => runReportBatch(
+    [agent],
+    eligible: eligible,
+    now: now,
+    deadline: deadline,
+    generate: generate,
+  );
+
+  Future<void> _runDueReports(
+    _AlertBatch batch,
+    ResearchAgent agent, {
+    required bool Function() eligible,
+    DateTime? now,
+    DateTime? deadline,
+    GenerateScheduled? generate,
   }) async {
     final id = agent.id,
         epoch = _epoch,
@@ -196,7 +223,7 @@ extension ReportAutomation on ResearchDesk {
         final previous = await ledger.claim(slot);
         _attempted[key] = slot;
         if (previous == null) continue;
-        var created = 0;
+        final created = <int>{};
         var complete = true;
         automationErrors.remove(key);
         try {
@@ -274,7 +301,7 @@ extension ReportAutomation on ResearchDesk {
                   result != old &&
                   (generate != null ||
                       journal(id).reports.firstOrNull == result)) {
-                created++;
+                created.add(result.key);
               }
             } catch (error) {
               automationErrors[key] = error is LimitReached
@@ -292,8 +319,8 @@ extension ReportAutomation on ResearchDesk {
             _attempted.remove(key);
             await ledger.release(slot);
           }
-          if (created > 0 && await authorized()) {
-            await reportAlert(agent, kind, created);
+          if (created.isNotEmpty && await authorized()) {
+            batch.addReports(agent, kind, created);
           }
         }
       }

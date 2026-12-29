@@ -87,7 +87,7 @@ class ResearchArchive {
   ) {
     final journals = <String, Journal>{};
     for (final r in d.select(
-      'SELECT agent,origin,checked,manual_at,feed_key,unread_at,attempted,alert FROM checkpoints',
+      'SELECT agent,origin,checked,manual_at,feed_key,unread_at,attempted FROM checkpoints',
     )) {
       final j = journals.putIfAbsent(r['agent'], Journal.new);
       j.checked[r['origin']] = r['checked'];
@@ -95,7 +95,6 @@ class ResearchArchive {
       if (r['unread_at'] case final int time) j.unread[r['origin']] = time;
       if (r['manual_at'] case final int time) j.manualAt[r['origin']] = time;
       j.attempts[r['origin']] = r['attempted'];
-      if (j.lastAlert < r['alert']) j.lastAlert = r['alert'];
     }
     for (final pair in journals.entries) {
       final j = pair.value;
@@ -173,14 +172,20 @@ class ResearchArchive {
         }
       });
 
-  Future<({bool alert, int updates, int added, List<PublicEvidence> accepted})>
+  Future<
+    ({
+      Set<String> stories,
+      int updates,
+      int added,
+      List<PublicEvidence> accepted,
+    })
+  >
   ingest(
     ResearchAgent agent,
     String origin,
     List<PublicEvidence> batch,
     Map<String, String> bodies,
-    int now,
-    int lastAlert, {
+    int now, {
     FeedSource? scheduledFeed,
     String? feedKey,
     Map<String, String> guids = const {},
@@ -203,14 +208,11 @@ class ResearchArchive {
         throw const _SubscriptionChanged();
       }
       final checkpoint = d.select(
-        'SELECT MAX(alert) AS latest, MAX(CASE WHEN origin=? THEN checked END) AS checked FROM checkpoints WHERE agent=?',
+        'SELECT MAX(checked) AS checked FROM checkpoints WHERE origin=? AND agent=?',
         [origin, id],
       ).single;
       if ((checkpoint['checked'] ?? 0) >= now) {
         throw const _SubscriptionChanged();
-      }
-      if ((checkpoint['latest'] ?? 0) > lastAlert) {
-        lastAlert = checkpoint['latest'];
       }
     }
     final first = d.select(
@@ -218,6 +220,7 @@ class ResearchArchive {
       [id, origin],
     ).isEmpty;
     final accepted = <PublicEvidence>[];
+    final stories = <String>{};
     var updates = 0;
     var added = 0;
     for (final e in const ResearchRuntime().select(batch)) {
@@ -266,16 +269,16 @@ class ResearchArchive {
           (old != null ||
               now - published < const Duration(days: 1).inMilliseconds)) {
         updates++;
+        if (agent.plan.alerts) {
+          final url = ResearchPlan.canonicalFeedUrl(e.source.toString());
+          stories.add(researchId(jsonEncode([url, e.fact, body])));
+        }
       }
     }
-    final alert =
-        updates > 0 &&
-        agent.plan.alerts &&
-        now - lastAlert > const Duration(hours: 8).inMilliseconds;
     d.execute(
-      '''INSERT INTO checkpoints(agent,origin,checked,attempted,alert,manual_at,batch,unread_at,feed_key,publisher_ids)
-      VALUES(?,?,?,?,?,?,?,?,?,?) ON CONFLICT(agent,origin) DO UPDATE SET
-      feed_key=excluded.feed_key,publisher_ids=excluded.publisher_ids,batch=excluded.batch,checked=excluded.checked, attempted=excluded.attempted, alert=excluded.alert,
+      '''INSERT INTO checkpoints(agent,origin,checked,attempted,manual_at,batch,unread_at,feed_key,publisher_ids)
+      VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(agent,origin) DO UPDATE SET
+      feed_key=excluded.feed_key,publisher_ids=excluded.publisher_ids,batch=excluded.batch,checked=excluded.checked, attempted=excluded.attempted,
       unread_at=COALESCE(excluded.unread_at,checkpoints.unread_at),
       manual_at=COALESCE(excluded.manual_at,checkpoints.manual_at)''',
       [
@@ -283,7 +286,6 @@ class ResearchArchive {
         origin,
         now,
         now,
-        alert ? now : lastAlert,
         manual ? now : null,
         jsonEncode([for (final e in accepted) e.id]),
         updates > 0 ? now : null,
@@ -291,19 +293,60 @@ class ResearchArchive {
         jsonEncode({for (final e in accepted) e.id: ?guids[e.id]}),
       ],
     );
-    return (alert: alert, updates: updates, added: added, accepted: accepted);
+    return (
+      stories: stories,
+      updates: updates,
+      added: added,
+      accepted: accepted,
+    );
   });
 
-  // A failed handoff must not suppress the next update. A concurrent worker
-  // may already have posted a newer alert, so only revert this reservation.
-  Future<void> releaseAlert(String agent, int reserved, int previous) =>
-      db.run((d) {
-        d.execute('UPDATE checkpoints SET alert=? WHERE agent=? AND alert=?', [
-          previous,
-          agent,
-          reserved,
-        ]);
-      });
+  // BEGIN IMMEDIATE serializes foreground and background engines. Store
+  // only content hashes, never headlines, in the device-wide cooldown.
+  Future<({int previous, Set<String> stories})?> reserveAlert(
+    int now,
+    Set<String> candidates,
+  ) => db.run((d) {
+    final previous =
+        d
+                .select(
+                  "SELECT COALESCE((SELECT sent FROM feed_alerts WHERE digest=''),MAX(alert),0) AS last FROM checkpoints",
+                )
+                .single['last']
+            as int;
+    if (now - previous < const Duration(hours: 8).inMilliseconds) return null;
+    d.execute("DELETE FROM feed_alerts WHERE digest<>'' AND sent<=?", [
+      now - const Duration(days: 1).inMilliseconds,
+    ]);
+    final seen = {
+      for (final row in d.select("SELECT digest FROM feed_alerts"))
+        row['digest'] as String,
+    };
+    final stories = candidates.difference(seen);
+    if (stories.isEmpty) return null;
+    final insert = d.prepare(
+      'INSERT OR REPLACE INTO feed_alerts(digest,sent) VALUES(?,?)',
+    );
+    try {
+      insert.execute(['', now]);
+      for (final key in stories) {
+        insert.execute([key, now]);
+      }
+    } finally {
+      insert.close();
+    }
+    return (previous: previous, stories: stories);
+  });
+
+  Future<void> releaseAlert(int reserved, int previous) => db.run((d) {
+    d.execute("UPDATE feed_alerts SET sent=? WHERE digest='' AND sent=?", [
+      previous,
+      reserved,
+    ]);
+    d.execute("DELETE FROM feed_alerts WHERE digest<>'' AND sent=?", [
+      reserved,
+    ]);
+  });
 
   Future<void> follow(String id, String query, int? cursor) => db.run((d) {
     final term = query.trim();

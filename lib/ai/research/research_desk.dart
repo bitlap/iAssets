@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart' show WidgetsBinding, AppLifecycleState;
 import 'package:intl/intl.dart';
 import 'package:sqlite3/sqlite3.dart' show Database, Row;
 import 'package:workmanager/workmanager.dart';
@@ -37,6 +38,7 @@ export '../platform/research_channel.dart';
 export 'research_journal.dart';
 
 part 'research_memory.dart';
+part 'research_alerts.dart';
 part 'report_generation.dart';
 part 'report_cache.dart';
 part 'manual_report.dart';
@@ -66,8 +68,10 @@ class ResearchDesk extends ChangeNotifier {
     this.directory,
     this.transient = false,
     this.fetcher,
+    this.alertSender,
     this.protocols = FeedProtocols.standard,
   });
+  final Future<void> Function(String category, String body)? alertSender;
   final FeedProtocols protocols;
   static final shared = ResearchDesk();
   final Directory? directory;
@@ -86,11 +90,39 @@ class ResearchDesk extends ChangeNotifier {
   final _progress = <String, FeedRefreshProgress>{};
   FeedRefreshProgress? refreshProgress(String id) => _progress[id];
   final alertFailures = <String>{};
+  void _setAlertFailure(Set<String> ids, bool failed) {
+    final before = alertFailures.length;
+    if (failed) {
+      alertFailures.addAll(ids);
+    } else {
+      alertFailures.removeAll(ids);
+    }
+    if (alertFailures.length != before) notifyListeners();
+  }
+
+  // Opening an agent can overlap a stock pull or a scheduled refresh.
+  // Flush only once the last participant has committed its updates.
+  _AlertBatch _feedAlerts = _AlertBatch();
+  int _feedPasses = 0;
+  Future<void> _withFeedAlerts(Future<void> Function(_AlertBatch) run) async {
+    _feedPasses++;
+    try {
+      await run(_feedAlerts);
+    } finally {
+      if (--_feedPasses == 0) {
+        final completed = _feedAlerts;
+        _feedAlerts = _AlertBatch();
+        await _sendFeeds(completed);
+      }
+    }
+  }
+
   final failed = <String>{};
   final _failures = <String, Map<String, ResearchFailure>>{};
   Map<String, ResearchFailure> failures(String agent) =>
       Map.unmodifiable(_failures[agent] ?? const <String, ResearchFailure>{});
   void _resetErrors(String id) {
+    _feedAlerts.feeds.remove(id);
     final task = _manual[id];
     if (task != null) {
       if (task.running) {
@@ -246,6 +278,7 @@ class ResearchDesk extends ChangeNotifier {
 
   Future<void> edited(ResearchAgent before, ResearchAgent? after) async {
     _revision++;
+    _feedAlerts.feeds.clear();
     final id = before.id;
     _generation[id] = (_generation[id] ?? 0) + 1;
     _resetErrors(id);
@@ -337,6 +370,24 @@ class ResearchDesk extends ChangeNotifier {
     bool onOpen = false,
     String? sourceId,
     DateTime? deadline,
+  }) => _withFeedAlerts(
+    (batch) => _refresh(
+      batch,
+      a,
+      manual: manual,
+      onOpen: onOpen,
+      sourceId: sourceId,
+      deadline: deadline,
+    ),
+  );
+
+  Future<void> _refresh(
+    _AlertBatch batch,
+    ResearchAgent a, {
+    bool manual = false,
+    bool onOpen = false,
+    String? sourceId,
+    DateTime? deadline,
   }) async {
     if (transient ||
         (!manual && (a.plan.paused || (!onOpen && a.plan.hours == 0))) ||
@@ -346,8 +397,8 @@ class ResearchDesk extends ChangeNotifier {
     final foreground = manual || onOpen;
     final interval = Duration(hours: a.plan.hours == 0 ? 24 : a.plan.hours)
         .inMilliseconds;
-    var completed = 0, added = 0, changedFeeds = 0, changedItems = 0;
-    int? previousAlert, reservedAlert;
+    var completed = 0, added = 0;
+    final stories = <String>{};
     var total = 0;
     void record() =>
         _progress[a.id] = (completed: completed, total: total, added: added);
@@ -445,7 +496,6 @@ class ResearchDesk extends ChangeNotifier {
             local.events,
             local.bodies,
             now,
-            j.lastAlert,
             feedKey: key,
             guids: local.guids,
             manual: manual,
@@ -467,16 +517,10 @@ class ResearchDesk extends ChangeNotifier {
           j.feedKeys[feed.id] = key;
           if (manual) j.manualAt[feed.id] = now;
           added += committed.added;
-          final alert = committed.alert;
           issues.remove(feed.id);
-          if (alert) {
-            previousAlert ??= j.lastAlert;
-            reservedAlert = j.lastAlert = now;
-          }
           if (committed.updates > 0) {
             j.unread[feed.id] = now;
-            changedFeeds++;
-            changedItems += committed.updates;
+            stories.addAll(committed.stories);
           }
         } on _SubscriptionChanged {
           return;
@@ -498,18 +542,7 @@ class ResearchDesk extends ChangeNotifier {
         }
       }
       if (valid()) {
-        if (reservedAlert != null && _mobile) {
-          final format = NumberFormat.decimalPattern(L10n.intlLocale);
-          final sent = await _alert(
-            a.id,
-            [
-              L10n.t('exploreUpdate'),
-              '${L10n.t("exploreFeed")} · ${format.format(changedFeeds)}',
-              '${L10n.t("reportNews")} · ${format.format(changedItems)}',
-            ].join('  '),
-          );
-          if (sent) reservedAlert = null;
-        }
+        batch.addFeed(a, stories);
         if (issues.isNotEmpty) {
           failed.add(a.id);
         } else {
@@ -520,36 +553,8 @@ class ResearchDesk extends ChangeNotifier {
       if (foreground && (!valid() || completed != total)) {
         _progress.remove(a.id);
       }
-      try {
-        if (_mobile && reservedAlert != null) {
-          final j = _journals[a.id];
-          if (j != null && j.lastAlert == reservedAlert) {
-            j.lastAlert = previousAlert!;
-          }
-          await archive.releaseAlert(a.id, reservedAlert, previousAlert!);
-        }
-      } finally {
-        _busy.remove(a.id);
-        notifyListeners();
-      }
-    }
-  }
-
-  Future<bool> _alert(
-    String id,
-    String body, {
-    String category = 'feed',
-  }) async {
-    try {
-      await exploreChannel.invokeMethod('alert', {
-        'id': '$id.$category',
-        'body': body,
-      });
-      alertFailures.remove(id);
-      return true;
-    } catch (_) {
-      alertFailures.add(id);
-      return false;
+      _busy.remove(a.id);
+      notifyListeners();
     }
   }
 
@@ -628,13 +633,19 @@ class ResearchDesk extends ChangeNotifier {
     int last(ResearchAgent a) =>
         journal(a.id).attempts.values.fold(0, (a, b) => a > b ? a : b);
     active.sort((a, b) => last(a).compareTo(last(b)));
-    for (final a in active) {
-      if (!eligible() ||
-          (deadline != null && DateTime.now().isAfter(deadline))) {
-        break;
+    await _withFeedAlerts((batch) async {
+      for (final a in active) {
+        if (!eligible() ||
+            (deadline != null && DateTime.now().isAfter(deadline))) {
+          break;
+        }
+        await _refresh(batch, a, deadline: deadline);
+        if (!eligible()) {
+          batch.feeds.remove(a.id);
+          break;
+        }
       }
-      await refresh(a, deadline: deadline);
-    }
+    });
     return !active.any((a) => failed.contains(a.id));
   }
 
@@ -716,14 +727,11 @@ class ResearchDesk extends ChangeNotifier {
       if (agents.any((a) => a.plan.hasReports)) {
         final pro = ProService.instance;
         if (background && !pro.isPro) await pro.refresh();
-        for (final agent in agents) {
-          if (epoch != _epoch || revision != _revision || !pro.isPro) break;
-          await runDueReports(
-            agent,
-            eligible: () => pro.isPro,
-            deadline: deadline,
-          );
-        }
+        await runReportBatch(
+          agents,
+          eligible: () => epoch == _epoch && revision == _revision && pro.isPro,
+          deadline: deadline,
+        );
       }
       return epoch == _epoch && feedsOk;
     } catch (_) {
@@ -777,6 +785,7 @@ class ResearchDesk extends ChangeNotifier {
     exploreChannel.setMethodCallHandler((call) async {
       if (call.method == 'expired') {
         _epoch++;
+        _feedAlerts.feeds.clear();
         return null;
       }
       if (call.method == 'refresh') {

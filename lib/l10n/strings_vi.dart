@@ -232,7 +232,7 @@ const Map<String, String> stringsVi = {
   "reportWeekly": "Hàng tuần",
   "reportTime": "Giờ tạo",
   "reportAlert": "Thông báo báo cáo",
-  "reportAlertHint": "Thông báo khi tạo xong báo cáo thủ công hoặc tự động.",
+  "reportAlertHint": "Một thông báo mỗi đợt tự động. Báo cáo thủ công chỉ thông báo khi hoàn tất trong nền.",
   "reportScheduleFee":
       "Mô hình có thể tính phí. Tác vụ bị trễ sẽ chạy khi mở ứng dụng.",
   "autoNewsHint": "Tạo báo cáo cho từng nguồn có tin mới hoặc đính chính.",
@@ -240,7 +240,7 @@ const Map<String, String> stringsVi = {
       "Tổng hợp các báo cáo tin tức hiện có khi có báo cáo mới.",
   "autoTrendHint": "Phân tích tin trong 90 ngày theo chủ đề theo dõi hoặc toàn bộ nếu không theo dõi chủ đề nào.",
   "feedAlerts": "Thông báo tin tức",
-  "feedAlertsHint": "Không thông báo lần đầu làm mới. Sau đó, tối đa một thông báo mỗi 8 giờ khi có tin mới hoặc đính chính.",
+  "feedAlertsHint": "Lần làm mới đầu tiên không thông báo. Tin mới và đính chính của mọi tác nhân được gộp vào một thông báo tối đa mỗi 8 giờ.",
   "exploreUpdate": "Có cập nhật mới",
   "exploreCompany": "Phân tích doanh nghiệp",
   "researchCompanyDesc": "Đánh giá kết quả, hoạt động, công bố và rủi ro.",

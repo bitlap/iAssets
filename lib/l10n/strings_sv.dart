@@ -235,7 +235,7 @@ const Map<String, String> stringsSv = {
   "reportWeekly": "Varje vecka",
   "reportTime": "Tidpunkt",
   "reportAlert": "Rapportnotis",
-  "reportAlertHint": "Meddela när en manuell eller automatisk rapport är klar.",
+  "reportAlertHint": "En notis per automatisk körning. Manuella rapporter aviseras bara om de blir klara i bakgrunden.",
   "reportScheduleFee": "Modellen kan medföra avgifter. Försenade uppgifter körs när appen öppnas.",
   "autoNewsHint": "Skapa rapporter per källa med nya eller rättade nyheter.",
   "autoCombinedHint":
@@ -243,7 +243,7 @@ const Map<String, String> stringsSv = {
   "autoTrendHint":
       "Analysera 90 dagars nyheter för följda ämnen eller alla om inga följs.",
   "feedAlerts": "Nyhetsnotiser",
-  "feedAlertsHint": "Ingen notis vid första uppdateringen. Därefter högst en var åttonde timme vid nya eller rättade nyheter.",
+  "feedAlertsHint": "Inget meddelande vid första uppdateringen. Nyheter och rättelser från alla agenter samlas i en notis högst var åttonde timme.",
   "exploreUpdate": "Prenumerationen har uppdaterats",
   "exploreCompany": "Företagsanalys",
   "researchCompanyDesc": "Granska resultat, verksamhet, besked och risker.",

@@ -232,14 +232,13 @@ const Map<String, String> stringsNl = {
   "reportWeekly": "Wekelijks",
   "reportTime": "Tijdstip",
   "reportAlert": "Rapportmelding",
-  "reportAlertHint":
-      "Meld wanneer een handmatig of automatisch rapport klaar is.",
+  "reportAlertHint": "Eén melding per automatische ronde. Handmatige rapporten alleen bij voltooiing op de achtergrond.",
   "reportScheduleFee": "Het model kan kosten in rekening brengen. Vertraagde taken starten bij het openen van de app.",
   "autoNewsHint": "Maak rapporten per bron bij nieuwe berichten of correcties.",
   "autoCombinedHint": "Vat bestaande nieuwsrapporten samen als er nieuwe zijn.",
   "autoTrendHint": "Analyseer 90 dagen nieuws per gevolgd onderwerp, of alles als je niets volgt.",
   "feedAlerts": "Nieuwsmeldingen",
-  "feedAlertsHint": "Geen melding bij de eerste keer. Daarna hoogstens één per 8 uur bij nieuwe of gecorrigeerde berichten.",
+  "feedAlertsHint": "Geen melding bij de eerste keer. Hoogstens één gezamenlijke melding per 8 uur voor nieuws en correcties van alle agenten.",
   "exploreUpdate": "Abonnement bijgewerkt",
   "exploreCompany": "Bedrijfsanalyse",
   "researchCompanyDesc":

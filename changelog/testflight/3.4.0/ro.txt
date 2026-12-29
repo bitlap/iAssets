@@ -1,5 +1,5 @@
-• Actualizează de la versiunea 151 fără a șterge aplicația și verifică modelul fiecărui agent. Cercetările din 133 sau mai vechi nu se transferă.
-• Verifică actualizarea automată și utilizarea offline a calendarului, rezultatul zilnic în vacanțe prelungite, redeschiderea și mesajele necitite ale fiecărui agent.
+• Actualizează de la versiunea 152 fără a șterge aplicația și verifică modelul fiecărui agent. Cercetările din 133 sau mai vechi nu se transferă.
+• Verificați alertele grupate pentru știri și rapoarte, contoarele separate ale agenților și graficul de profit și pierdere al acțiunilor SUA la miezul nopții.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

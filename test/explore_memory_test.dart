@@ -274,7 +274,6 @@ void main() {
       events,
       {},
       date.millisecondsSinceEpoch,
-      0,
     );
     await desk.report(
       agent.id,
@@ -334,7 +333,6 @@ void main() {
         [item(n)],
         {},
         n,
-        0,
         scheduledFeed: feed,
       );
     }
@@ -399,7 +397,6 @@ void main() {
           batch,
           {},
           date.millisecondsSinceEpoch,
-          0,
         );
       }
       final reopened = (await desk.archive.load())[a.id]!;
@@ -437,14 +434,10 @@ void main() {
     'archive beyond the 250-entry view, FTS and equal previous window',
     () async {
       final events = List.generate(360, (i) => item(i));
-      await desk.archive.ingest(
-        agent,
-        feed.id,
-        events,
-        {'event-351': '芯片产量 Advanced Packaging', 'event-1': 'Visible excerpt'},
-        date.millisecondsSinceEpoch,
-        0,
-      );
+      await desk.archive.ingest(agent, feed.id, events, {
+        'event-351': '芯片产量 Advanced Packaging',
+        'event-1': 'Visible excerpt',
+      }, date.millisecondsSinceEpoch);
       final reopened = ResearchDesk(directory: root);
       await reopened.load();
       expect(reopened.journal(agent.id).events, hasLength(250));
@@ -559,7 +552,7 @@ void main() {
   test('watch survives restart, only changed evidence increments, clear keeps reports', () async {
     final archive = desk.archive;
     final t = date.millisecondsSinceEpoch;
-    await archive.ingest(agent, feed.id, [item(2)], {}, t, 0);
+    await archive.ingest(agent, feed.id, [item(2)], {}, t);
     final initial = await archive.review(agent, query: 'chip', now: date);
     await archive.follow(agent.id, 'chip', initial.cursor);
     final report = ResearchReport(
@@ -571,7 +564,7 @@ void main() {
       topic: 'chip',
     );
     await desk.report(agent.id, report);
-    await archive.ingest(agent, feed.id, [item(2)], {}, t + 1, 0);
+    await archive.ingest(agent, feed.id, [item(2)], {}, t + 1);
     expect((await archive.review(agent, now: date)).tracking.single.unread, 0);
     await archive.ingest(
       agent,
@@ -579,9 +572,8 @@ void main() {
       [item(2, title: 'Chip correction', edition: 2), item(1)],
       {},
       t + 2,
-      0,
     );
-    await archive.ingest(agent, feed.id, [item(2)], {}, t + 3, 0);
+    await archive.ingest(agent, feed.id, [item(2)], {}, t + 3);
     final next = ResearchDesk(directory: root);
     await next.load();
     final result = await next.archive.review(agent, query: 'chip', now: date);
@@ -646,7 +638,6 @@ void main() {
         [item(2)],
         {},
         date.millisecondsSinceEpoch,
-        0,
       );
       await desk.archive.follow(agent.id, 'test', 0);
       await expectLater(store.save([agent, agent]), throwsFormatException);

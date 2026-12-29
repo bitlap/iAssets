@@ -13,7 +13,10 @@ import 'us_equity_session.dart';
 abstract final class ExchangeSession {
   static String? exchangeZone(StockModel stock) {
     if (stock.isCustom) return null;
-    return zoneForMarket(stock.marketType);
+    // Providers may return a more specific venue label (e.g. NYSE Arca).
+    // Trust a recognized market first, then the provider's exchange ID.
+    return zoneForMarket(stock.marketType) ??
+        (MarketUtil.hasUSSecurityId(stock.secid) ? 'America/New_York' : null);
   }
 
   static String? zoneForMarket(String market) {

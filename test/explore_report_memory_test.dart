@@ -68,7 +68,6 @@ void main() {
       [event],
       {},
       now.millisecondsSinceEpoch,
-      0,
     );
     await desk.load();
     packet = desk.journal(agent.id).events.values.toList();

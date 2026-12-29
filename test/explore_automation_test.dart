@@ -80,6 +80,83 @@ void main() {
     );
     expect(const ResearchPlan().hasReports, isFalse);
   });
+  test(
+    'one report alert per pass counts only enabled agents and new reports',
+    () async {
+      final dir = await Directory.systemTemp.createTemp('report-alerts-');
+      addTearDown(() => dir.delete(recursive: true));
+      final now = DateTime.now();
+      const f = (
+        branch: ResearchBranch.industry,
+        address: 'https://example.com/rss',
+        purpose: '',
+      );
+      final agents = [
+        for (final id in ['a', 'b', 'silent'])
+          ResearchAgent(
+            id: id,
+            name: id,
+            profile: const ModelProfile(
+              service: ModelService.openAI,
+              model: 'gpt-4o',
+            ),
+            plan: ResearchPlan(
+              subscriptions: const [f],
+              reports: {
+                ReportKind.news: ReportSchedule(
+                  enabledSince: 1,
+                  notify: id != 'silent',
+                ),
+              },
+            ),
+          ),
+      ];
+      await SqliteResearchStore(directory: dir).save(agents);
+      final sent = <(String, String)>[];
+      final desk = ResearchDesk(
+        directory: dir,
+        alertSender: (id, body) async {
+          sent.add((id, body));
+        },
+      );
+      for (final a in agents) {
+        await desk.archive.ingest(
+          a,
+          FeedSource(f.address, f.branch).id,
+          [
+            (
+              id: 'abc',
+              version: 1,
+              branch: f.branch,
+              publishedAt: now,
+              source: Uri.parse('https://example.com/abc'),
+              fact: 'Story',
+            ),
+          ],
+          {},
+          now.millisecondsSinceEpoch,
+        );
+      }
+      var calls = 0;
+      Future<void> run() => desk.runReportBatch(
+        agents,
+        eligible: () => true,
+        now: now,
+        generate: (input) async {
+          calls++;
+          return ResearchReport(now, 'model', input.events, [
+            (text: 'Summary', evidenceIds: {'abc'}),
+          ], sourceId: input.scope);
+        },
+      );
+      await run();
+      await run();
+      expect(calls, 3);
+      expect(sent.single.$1, 'reports');
+      expect(sent.single.$2, endsWith('· 2'));
+    },
+  );
+
   test('SQLite persists per-kind choices, serializes jobs and skips unchanged inputs', () async {
     final dir = await Directory.systemTemp.createTemp('report-jobs-');
     addTearDown(() => dir.delete(recursive: true));
@@ -121,21 +198,13 @@ void main() {
       source: Uri.parse('https://example.com/abc'),
       fact: 'Example story',
     );
-    await desk.archive.ingest(
-      a,
-      feed.id,
-      [e],
-      {},
-      now.millisecondsSinceEpoch,
-      0,
-    );
+    await desk.archive.ingest(a, feed.id, [e], {}, now.millisecondsSinceEpoch);
     final duplicate = await desk.archive.ingest(
       a,
       feed.id,
       [e],
       {},
       now.millisecondsSinceEpoch,
-      0,
     );
     expect(duplicate.updates, 0);
     final calls = <ReportKind>[];
@@ -196,7 +265,6 @@ void main() {
       [revision],
       {},
       now.millisecondsSinceEpoch + 100,
-      0,
     );
     expect(changes.updates, 1);
     expect(changes.added, 0);

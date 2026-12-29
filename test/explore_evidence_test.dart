@@ -39,19 +39,26 @@ class _Archive extends ResearchArchive {
   @override
   Future<Map<String, String>> reportIndex(String id) async => {};
   @override
-  Future<({bool alert, int updates, int added, List<PublicEvidence> accepted})>
+  Future<
+    ({
+      Set<String> stories,
+      int updates,
+      int added,
+      List<PublicEvidence> accepted,
+    })
+  >
   ingest(
     ResearchAgent agent,
     String origin,
     List<PublicEvidence> batch,
     Map<String, String> bodies,
-    int now,
-    int lastAlert, {
+    int now, {
     FeedSource? scheduledFeed,
     String? feedKey,
     Map<String, String> guids = const {},
     bool manual = false,
-  }) async => (alert: false, updates: 0, added: batch.length, accepted: batch);
+  }) async =>
+      (stories: <String>{}, updates: 0, added: batch.length, accepted: batch);
 
   final MemoryEntry row = (
     event: (

@@ -232,8 +232,7 @@ const Map<String, String> stringsDe = {
   "reportWeekly": "Wöchentlich",
   "reportTime": "Uhrzeit",
   "reportAlert": "Bericht fertig",
-  "reportAlertHint":
-      "Bei neuen manuellen und automatischen Berichten benachrichtigen.",
+  "reportAlertHint": "Eine Meldung pro automatischem Durchlauf. Manuelle Berichte nur bei Abschluss im Hintergrund.",
   "reportScheduleFee": "Automatische Berichte können Modellkosten verursachen. Verzögerte Aufgaben werden beim Öffnen der App nachgeholt.",
   "autoNewsHint":
       "Ein Bericht pro Quelle mit neuen oder korrigierten Nachrichten.",
@@ -241,7 +240,7 @@ const Map<String, String> stringsDe = {
       "Vorhandene Nachrichtenberichte zusammenfassen, sobald neue vorliegen.",
   "autoTrendHint": "90 Tage Nachrichten pro gefolgtem Thema auswerten. Ohne Themen alle Nachrichten nutzen.",
   "feedAlerts": "Nachrichtenhinweise",
-  "feedAlertsHint": "Beim ersten Abruf kein Hinweis. Danach höchstens alle 8 Stunden bei neuen oder korrigierten Meldungen.",
+  "feedAlertsHint": "Beim ersten Abruf keine Meldung. Nachrichten und Korrekturen aller Agenten werden höchstens alle 8 Stunden gebündelt gemeldet.",
   "exploreUpdate": "Abo aktualisiert",
   "exploreCompany": "Unternehmensanalyse",
   "researchCompanyDesc":

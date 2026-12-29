@@ -1,5 +1,5 @@
-• Atualize a partir da compilação 151 sem apagar a aplicação e verifique o modelo de cada agente. As pesquisas da 133 ou anteriores não serão importadas.
-• Verifique a atualização automática e o uso do calendário sem ligação, o resultado diário em feriados prolongados, a reabertura e as mensagens por ler de cada agente.
+• Atualize a partir da compilação 152 sem apagar a aplicação e verifique o modelo de cada agente. As pesquisas da 133 ou anteriores não serão importadas.
+• Verifique os avisos agrupados de notícias e relatórios, os contadores por agente e a continuidade do gráfico de ganhos e perdas das ações dos EUA à meia-noite.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

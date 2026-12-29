@@ -229,15 +229,14 @@ const Map<String, String> stringsEn = {
   "reportWeekly": "Weekly",
   "reportTime": "Generation time",
   "reportAlert": "Report ready alert",
-  "reportAlertHint":
-      "Notify me when a new manual or automatic report is ready.",
+  "reportAlertHint": "One alert per automatic run across agents. Manual reports only notify when completed in the background.",
   "reportScheduleFee": "Automatic reports use your model and may cost money. If the system delays a run, the app catches up when opened.",
   "autoNewsHint": "Generate one report per source with new or corrected news.",
   "autoCombinedHint":
       "Combine existing news reports. Skip if there are no new reports.",
   "autoTrendHint": "Analyze 90 days of news by tracked topic, or all news if none are tracked.",
   "feedAlerts": "News alerts",
-  "feedAlertsHint": "No alert on the first refresh. After that, get at most one alert every 8 hours for new or corrected news.",
+  "feedAlertsHint": "The first refresh is silent. All agents share one alert for news and corrections every 8 hours at most.",
   "exploreUpdate": "Subscription updated",
   "exploreCompany": "Company analysis",
   "researchCompanyDesc": "Assess earnings, business developments, disclosures and operating risks.",

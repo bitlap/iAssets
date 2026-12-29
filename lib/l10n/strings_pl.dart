@@ -234,8 +234,7 @@ const Map<String, String> stringsPl = {
   "reportWeekly": "Co tydzień",
   "reportTime": "Godzina",
   "reportAlert": "Powiadomienie o raporcie",
-  "reportAlertHint":
-      "Powiadamiaj po ręcznym lub automatycznym utworzeniu raportu.",
+  "reportAlertHint": "Jedno powiadomienie na cykl automatyczny. Raporty ręczne tylko po ukończeniu w tle.",
   "reportScheduleFee": "Model może naliczać opłaty. Opóźnione zadania ruszą po otwarciu aplikacji.",
   "autoNewsHint":
       "Generuj raporty dla źródeł z nowymi lub poprawionymi wiadomościami.",
@@ -243,7 +242,7 @@ const Map<String, String> stringsPl = {
       "Podsumuj dostępne raporty informacyjne, gdy pojawią się nowe.",
   "autoTrendHint": "Analizuj wiadomości z 90 dni dla śledzonych tematów lub wszystkie, jeśli nie śledzisz żadnego.",
   "feedAlerts": "Powiadomienia o wiadomościach",
-  "feedAlertsHint": "Pierwsze odświeżenie bez powiadomienia. Następnie najwyżej jedno co 8 godzin o nowych lub poprawionych wiadomościach.",
+  "feedAlertsHint": "Pierwsze odświeżenie bez powiadomienia. Wiadomości i korekty wszystkich agentów w jednym powiadomieniu najwyżej co 8 godzin.",
   "exploreUpdate": "Aktualizacja subskrypcji",
   "exploreCompany": "Analiza spółek",
   "researchCompanyDesc": "Oceń wyniki, rozwój, komunikaty i ryzyko.",

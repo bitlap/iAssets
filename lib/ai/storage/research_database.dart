@@ -84,6 +84,9 @@ class ResearchDatabase {
       db.execute(
         'CREATE INDEX IF NOT EXISTS feed_url_time ON checkpoints(feed_key,checked DESC)',
       );
+      db.execute(
+        'CREATE TABLE IF NOT EXISTS feed_alerts(digest TEXT PRIMARY KEY,sent INTEGER NOT NULL)',
+      );
       ArticleFiles.install(db);
       final result = action(db);
       db.execute('COMMIT');

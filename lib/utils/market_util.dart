@@ -122,6 +122,13 @@ class MarketUtil {
     secidUS107: exchangeAMEX,
   };
 
+  static bool hasUSSecurityId(String secid) {
+    final dot = secid.indexOf('.');
+    return dot > 0 &&
+        dot < secid.length - 1 &&
+        _usExchanges.containsKey(secid.substring(0, dot));
+  }
+
   static const _legacyExchanges = {
     searchMarketHK: exchangeHK,
     searchMarketJP: exchangeJPX,

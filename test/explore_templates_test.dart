@@ -229,16 +229,11 @@ void main() {
     final time = now.millisecondsSinceEpoch;
     for (final agent in [a, b, all]) {
       await archive.follow(agent.id, 'GPU', 0);
-      await archive.ingest(agent, origin, [], {}, time - 1000, 0);
-      final result = await archive.ingest(
-        agent,
-        origin,
-        batch,
-        {'story1': 'NVIDIA update'},
-        time,
-        0,
-      );
-      expect(result.alert, isTrue);
+      await archive.ingest(agent, origin, [], {}, time - 1000);
+      final result = await archive.ingest(agent, origin, batch, {
+        'story1': 'NVIDIA update',
+      }, time);
+      expect(result.stories, isNotEmpty);
       const count = 3;
       final review = await archive.review(agent);
       expect(review.current, count);

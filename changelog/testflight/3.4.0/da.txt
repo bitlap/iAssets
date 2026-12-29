@@ -1,5 +1,5 @@
-• Opdater fra build 151 uden at slette appen, og tjek agenternes modeller. Analyser fra build 133 og tidligere overføres ikke.
-• Tjek automatisk opdatering af handelskalenderen og offlinebrug, dagens resultat over lange ferier, genåbningstider og ulæste beskeder pr. agent.
+• Opdater fra build 152 uden at slette appen, og tjek agenternes modeller. Analyser fra build 133 og tidligere overføres ikke.
+• Tjek samlede beskeder om nyheder og rapporter, separate ulæste tal pr. agent og afkastgrafen for amerikanske aktier hen over midnat.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

@@ -1,5 +1,5 @@
-• Mettez à jour depuis le build 151 sans supprimer l’app et vérifiez le modèle de chaque agent. Les recherches du build 133 ou antérieur ne seront pas importées.
-• Vérifiez le calendrier automatique et hors ligne, le résultat du jour pendant les congés prolongés, la réouverture et le nombre de messages non lus par agent.
+• Mettez à jour depuis le build 152 sans supprimer l’app et vérifiez le modèle de chaque agent. Les recherches du build 133 ou antérieur ne seront pas importées.
+• Vérifiez les alertes groupées des actualités et rapports, les compteurs par agent et la courbe des gains et pertes des actions américaines au passage de minuit.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

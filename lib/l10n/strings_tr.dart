@@ -236,8 +236,7 @@ const Map<String, String> stringsTr = {
   "reportWeekly": "Haftalık",
   "reportTime": "Oluşturma saati",
   "reportAlert": "Rapor bildirimi",
-  "reportAlertHint":
-      "Elle veya otomatik oluşturulan rapor hazır olduğunda bildir.",
+  "reportAlertHint": "Her otomatik çalıştırmada tek bildirim. Manuel raporlar yalnızca arka planda tamamlanırsa bildirilir.",
   "reportScheduleFee":
       "Model ücretli olabilir. Geciken görevler uygulama açıldığında çalışır.",
   "autoNewsHint":
@@ -245,7 +244,7 @@ const Map<String, String> stringsTr = {
   "autoCombinedHint": "Yeni haber raporları varsa mevcut raporları özetle.",
   "autoTrendHint": "Takip edilen konular için son 90 günlük haberleri, konu yoksa tümünü analiz et.",
   "feedAlerts": "Haber bildirimleri",
-  "feedAlertsHint": "İlk yenilemede bildirim gönderilmez. Sonrasında yeni veya düzeltilmiş haberler için 8 saatte en fazla bir bildirim gönderilir.",
+  "feedAlertsHint": "İlk yenileme sessizdir. Tüm ajanların haber ve düzeltmeleri için 8 saatte en fazla bir toplu bildirim gönderilir.",
   "exploreUpdate": "Abonelik güncellendi",
   "exploreCompany": "Şirket analizi",
   "researchCompanyDesc":

@@ -221,31 +221,37 @@ void main() {
         plan: ResearchPlan(subscriptions: plan.sources, alerts: true),
       );
       final start = event.publishedAt.millisecondsSinceEpoch;
-      final previous = start - const Duration(hours: 9).inMilliseconds;
-      Future<bool> update(int offset, int last) async {
+      Future<Set<String>> update(int offset) async {
         final result = await archive.ingest(
           a,
           feed.id,
           [event],
           {event.id: 'revision $offset'},
           start + offset,
-          last,
         );
-        return result.alert;
+        return result.stories;
       }
 
-      Future<int> restored() async =>
-          (await ResearchDesk(directory: dir).archive.load())[a.id]!.lastAlert;
-
-      expect(await update(0, previous), isFalse);
-      expect(await update(1, previous), isTrue);
-      await archive.releaseAlert(a.id, start + 1, previous);
-      expect(await restored(), previous);
-      expect(await update(1, previous), isFalse);
-      expect(await update(2, previous), isTrue);
-      await archive.releaseAlert(a.id, start + 1, previous);
-      expect(await restored(), start + 2);
-      expect(await update(3, await restored()), isFalse);
+      expect(await update(0), isEmpty);
+      final first = await update(1);
+      expect(first, isNotEmpty);
+      final claim = await archive.reserveAlert(start + 1, first);
+      expect(claim, isNotNull);
+      await archive.releaseAlert(start + 1, claim!.previous);
+      expect(await update(1), isEmpty);
+      final restored = ResearchDesk(directory: dir).archive;
+      final next = await update(2);
+      expect(await restored.reserveAlert(start + 2, next), isNotNull);
+      await archive.releaseAlert(start + 1, claim.previous);
+      expect(await archive.reserveAlert(start + 3, await update(3)), isNull);
+      final later = start + const Duration(hours: 9).inMilliseconds;
+      expect(await restored.reserveAlert(later, next), isNull);
+      final corrected = await update(4);
+      final concurrent = await Future.wait([
+        archive.reserveAlert(later, corrected),
+        restored.reserveAlert(later, corrected),
+      ]);
+      expect(concurrent.whereType<Object>(), hasLength(1));
     },
   );
 

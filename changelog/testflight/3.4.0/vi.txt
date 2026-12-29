@@ -1,5 +1,5 @@
-• Cập nhật từ bản 151 mà không xóa ứng dụng và kiểm tra mô hình của từng tác nhân. Nghiên cứu từ bản 133 trở về trước sẽ không được nhập.
-• Kiểm tra lịch giao dịch tự cập nhật và chế độ ngoại tuyến, lãi lỗ trong ngày khi nghỉ lễ dài, giờ mở cửa trở lại và số tin chưa đọc của từng tác nhân.
+• Cập nhật từ bản 152 mà không xóa ứng dụng và kiểm tra mô hình của từng tác nhân. Nghiên cứu từ bản 133 trở về trước sẽ không được nhập.
+• Kiểm tra thông báo gộp cho tin tức và báo cáo, số chưa đọc riêng từng tác nhân và biểu đồ lãi lỗ cổ phiếu Mỹ qua nửa đêm.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

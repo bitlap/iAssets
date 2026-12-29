@@ -1,5 +1,5 @@
-• Atualize a partir da compilação 151 sem apagar o app e confira o modelo de cada agente. Pesquisas da 133 ou anteriores não serão importadas.
-• Verifique o calendário automático e offline, o resultado diário em feriados prolongados, a reabertura e as mensagens não lidas de cada agente.
+• Atualize a partir da compilação 152 sem apagar o app e confira o modelo de cada agente. Pesquisas da 133 ou anteriores não serão importadas.
+• Confira os avisos agrupados de notícias e relatórios, os contadores por agente e a continuidade do gráfico de lucros e perdas das ações dos EUA à meia-noite.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

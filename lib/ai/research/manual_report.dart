@@ -114,8 +114,12 @@ extension ManualReports on ResearchDesk {
       } else {
         task.result = result;
         task.reused = previous == result || j.reports.firstOrNull != result;
-        if (!task.reused) {
-          await reportAlert(agent, kind, 1);
+        if (!task.reused &&
+            WidgetsBinding.instance.lifecycleState ==
+                AppLifecycleState.paused) {
+          await _sendReports(
+            _AlertBatch()..addReports(agent, kind, {result.key}),
+          );
         }
       }
     } catch (error) {

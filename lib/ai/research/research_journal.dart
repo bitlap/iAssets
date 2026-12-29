@@ -41,7 +41,6 @@ class Journal {
     unread.clear();
     feedKeys.clear();
     changes.clear();
-    lastAlert = 0;
   }
 
   List<ResearchReport> reportsFor(ResearchNote note) => [
@@ -134,7 +133,6 @@ class Journal {
   final excerpts = <String, String>{};
   final origins = <String, String>{};
   final changes = <String>{};
-  int lastAlert = 0;
   List<PublicEvidence> visible(
     ResearchAgent agent, {
     String? origin,
@@ -174,7 +172,6 @@ class Journal {
     'attempts': attempts,
     'changes': changes.toList(),
     'reports': reports.map((e) => e.toJson()).toList(),
-    'lastAlert': lastAlert,
   };
   factory Journal.fromJson(Json j) {
     final journal = Journal();
@@ -190,8 +187,7 @@ class Journal {
       ..reports.addAll(
         (j['reports'] as List).cast<Json>().map(ResearchReport.fromJson),
       )
-      ..changes.addAll((j['changes'] as List).cast<String>())
-      ..lastAlert = j['lastAlert'];
+      ..changes.addAll((j['changes'] as List).cast<String>());
   }
 
   /// First import is silent. Equal timestamps with a corrected title still

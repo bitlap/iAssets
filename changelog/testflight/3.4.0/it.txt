@@ -1,5 +1,5 @@
-• Aggiorna dalla build 151 senza eliminare l’app e verifica il modello di ciascun agente. Le ricerche della build 133 o precedenti non vengono importate.
-• Verifica gli aggiornamenti automatici del calendario e l’uso offline, il risultato giornaliero durante le festività, la riapertura e i messaggi non letti per agente.
+• Aggiorna dalla build 152 senza eliminare l’app e verifica il modello di ciascun agente. Le ricerche della build 133 o precedenti non vengono importate.
+• Verifica gli avvisi raggruppati per notizie e report, i contatori separati per agente e la continuità del grafico di profitti e perdite delle azioni USA a mezzanotte.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

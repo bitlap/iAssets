@@ -1,9 +1,12 @@
+import 'dart:io';
+
 import 'package:assets/utils/market_hours.dart';
 import 'package:assets/config/stock_config.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/models/stock_search_models.dart';
 import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/services/serde/closed_position.dart';
+import 'package:assets/services/serde/reliable_profit_store.dart';
 import 'package:assets/services/serde/stock_snapshot.dart';
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/services/stock_session_profit.dart';
@@ -62,6 +65,90 @@ void main() {
       StockSession.at('Asia/Hong_Kong', now).open,
       DateTime.utc(2026, 12, 28, 1, 30),
     );
+  });
+  test('美股 ETF 的交易所别名不应让组合在北京时间午夜退回本地日', () async {
+    final etf = stock(symbol: 'VUG')
+        .copyWith(marketType: 'NYSE Arca', secid: '107.VUG');
+    final data = StockSnapshot(
+      [stock(), etf],
+      {
+        'TEST': [trade()],
+        'VUG': [trade()],
+      },
+      {},
+    );
+    for (final time in [before, now]) {
+      final result = await StockSessionProfit.calculate(
+        ledger: data,
+        stocks: data.stocks,
+        quotes: {for (final s in data.stocks) s.secid: quote(time)},
+        service: StockQuoteService(),
+        now: time,
+      );
+      expect(result?.amount, 40);
+      expect(result?.start, DateTime.utc(2026, 12, 28, 14, 30));
+    }
+    expect(ExchangeSession.exchangeZone(stock(custom: true)), isNull);
+    expect(
+      ExchangeSession.exchangeZone(
+        stock().copyWith(marketType: 'Unknown', secid: '999.TEST'),
+      ),
+      isNull,
+    );
+  });
+  test('跨午夜同步无交易时段的采样后保留美股曲线，下一次开盘不沿用', () async {
+    final dir = await Directory.systemTemp.createTemp('us-midnight-');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final store = ReliableProfitStore(
+      (await Directory('${dir.path}/a').create()).path,
+    );
+    final other = ReliableProfitStore(
+      (await Directory('${dir.path}/b').create()).path,
+    );
+    final ledger = StockSnapshot(
+      [stock()],
+      {
+        'TEST': [trade()],
+      },
+      {},
+    );
+    final window = StockSession.at('America/New_York', before);
+    Future<void> sample(DateTime time, double amount) async {
+      await store.record(
+        460 + amount,
+        localDay: true,
+        clock: () => time,
+        session: SessionProfit(
+          window.open,
+          window.nextOpen,
+          amount,
+          1000,
+          schedule: MarketHours.signature(['America/New_York']),
+        ),
+      );
+    }
+
+    await sample(before.subtract(const Duration(minutes: 15)), 40);
+    await sample(before, 50);
+    await other.record(510, localDay: true, clock: () => now);
+    store.cloudDirectory = other.cloudDirectory = (await Directory(
+      '${dir.path}/cloud',
+    ).create()).path;
+    await other.synchronize();
+    await store.synchronize();
+    final series = await ReliableProfitStore('${dir.path}/a')
+        .localToday(now: now, stocks: ledger);
+    expect(series.points.map((p) => p.totalProfit), [40, 50]);
+    expect(series.latest?.totalProfit, 50);
+    expect(series.baseline, 0);
+    expect(
+      (await store.localToday(now: window.nextOpen, stocks: ledger)).latest,
+      isNull,
+    );
+    final later = now.add(const Duration(minutes: 15));
+    await sample(later, 53);
+    final updated = await store.localToday(now: later, stocks: ledger);
+    expect(updated.points.map((p) => p.totalProfit), [40, 50, 53]);
   });
   test('同一证券多个账户、碎股、当日买卖和手续费独立核算', () async {
     final a = stock(shares: 8).openIn('a'), b = stock(shares: .5).openIn('b');

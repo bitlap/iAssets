@@ -44,14 +44,10 @@ void main() {
   );
   final items = [event(1), event(2), event(3)];
   Future<void> ingest(ResearchAgent agent, String text) async {
-    await desk.archive.ingest(
-      agent,
-      origin,
-      items,
-      {'story1': text, 'story2': 'second'},
-      date.millisecondsSinceEpoch,
-      0,
-    );
+    await desk.archive.ingest(agent, origin, items, {
+      'story1': text,
+      'story2': 'second',
+    }, date.millisecondsSinceEpoch);
   }
 
   setUp(() async {
@@ -71,14 +67,7 @@ void main() {
     for (final agent in agents) {
       final time = stamp + (agent.id == 'a' ? 1 : 2);
       for (final offset in [0, 10]) {
-        await desk.archive.ingest(
-          agent,
-          origin,
-          [event(4)],
-          {},
-          time + offset,
-          0,
-        );
+        await desk.archive.ingest(agent, origin, [event(4)], {}, time + offset);
       }
     }
     final restored = ResearchDesk(directory: root);
@@ -91,7 +80,6 @@ void main() {
       [event(5)],
       {},
       stamp + 30,
-      0,
     );
     await restored.markSourceRead('b', origin, stamp + 2);
     final newer = ResearchDesk(directory: root);
@@ -134,7 +122,6 @@ void main() {
         packet,
         {},
         date.millisecondsSinceEpoch,
-        0,
       );
       final requested = <int>[];
       await cache.context(

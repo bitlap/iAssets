@@ -230,14 +230,14 @@ const Map<String, String> stringsRo = {
   "reportWeekly": "Săptămânal",
   "reportTime": "Ora generării",
   "reportAlert": "Alertă de raport",
-  "reportAlertHint": "Anunță când este gata un raport manual sau automat.",
+  "reportAlertHint": "O alertă per rulare automată. Rapoartele manuale sunt anunțate doar dacă se finalizează în fundal.",
   "reportScheduleFee": "Modelul poate implica taxe. Sarcinile întârziate pornesc la deschiderea aplicației.",
   "autoNewsHint": "Generează rapoarte pe surse cu știri noi sau corectate.",
   "autoCombinedHint":
       "Rezumă rapoartele de știri existente când apar altele noi.",
   "autoTrendHint": "Analizează știrile pe 90 de zile pentru temele urmărite sau toate dacă nu urmărești nicio temă.",
   "feedAlerts": "Alerte de știri",
-  "feedAlertsHint": "Prima actualizare nu trimite alerte. Apoi primești cel mult una la 8 ore pentru știri noi sau corectate.",
+  "feedAlertsHint": "Prima actualizare nu trimite alerte. Știrile și corecțiile tuturor agenților sunt grupate într-o alertă la cel mult o dată la 8 ore.",
   "exploreUpdate": "Abonament actualizat",
   "exploreCompany": "Analiza companiilor",
   "researchCompanyDesc":

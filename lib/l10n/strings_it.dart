@@ -230,15 +230,14 @@ const Map<String, String> stringsIt = {
   "reportWeekly": "Ogni settimana",
   "reportTime": "Ora di generazione",
   "reportAlert": "Avviso di report pronto",
-  "reportAlertHint":
-      "Avvisa quando è pronto un nuovo report manuale o automatico.",
+  "reportAlertHint": "Un avviso per ciclo automatico. Per i report manuali solo se completati in background.",
   "reportScheduleFee": "Il modello può addebitare costi per i report automatici. Le attività in ritardo riprendono all’apertura dell’app.",
   "autoNewsHint": "Un report per fonte con notizie nuove o corrette.",
   "autoCombinedHint":
       "Riunisce i report di notizie esistenti solo se ce ne sono di nuovi.",
   "autoTrendHint": "Analizza 90 giorni di notizie per argomento seguito o tutte le notizie se non segui argomenti.",
   "feedAlerts": "Avvisi sulle notizie",
-  "feedAlertsHint": "Nessun avviso al primo aggiornamento. Poi al massimo uno ogni 8 ore per notizie nuove o corrette.",
+  "feedAlertsHint": "Nessun avviso al primo aggiornamento. Un avviso unico per notizie e rettifiche di tutti gli agenti al massimo ogni 8 ore.",
   "exploreUpdate": "Abbonamento aggiornato",
   "exploreCompany": "Analisi aziendale",
   "researchCompanyDesc": "Valuta risultati, attività, comunicati e rischi.",

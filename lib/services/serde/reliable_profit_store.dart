@@ -1,4 +1,5 @@
 import '../../utils/exchange_session.dart';
+import '../../utils/market_hours.dart';
 import '../closed_profit.dart';
 import 'stock_snapshot.dart';
 
@@ -486,9 +487,31 @@ class ReliableProfitStore {
     StockSnapshot? stocks,
   ]) {
     final day = localPortfolioDay(now);
-    final last = history
-        .where((p) => p.verifiedIntraday && !p.time.isAfter(now))
-        .lastOrNull;
+    final recent = history.reversed.where(
+      (p) => p.verifiedIntraday && !p.time.isAfter(now),
+    );
+    var last = recent.firstOrNull;
+    // A synced cumulative valuation without session metadata must not
+    // replace an exchange curve with a device-midnight delta.
+    if (last != null &&
+        last.session == null &&
+        !last.finalClose &&
+        !last.awaitingClose &&
+        stocks != null) {
+      final zones = stocks.stocks
+          .where((s) => s.shares > 0)
+          .map(ExchangeSession.exchangeZone)
+          .toSet();
+      if (zones.isNotEmpty && !zones.contains(null)) {
+        final prior = recent
+            .where((p) => p.session != null || p.finalClose || p.awaitingClose)
+            .firstOrNull;
+        if (prior?.session?.schedule ==
+            MarketHours.signature(zones.cast<String>())) {
+          last = prior;
+        }
+      }
+    }
     if (last?.awaitingClose == true) {
       return (
         day: day,

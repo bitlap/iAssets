@@ -133,6 +133,137 @@ void main() {
     expect(reopened.unreadSourceCount, 1);
   });
 
+  test(
+    'shared alerts count a story once and keep muted agent badges',
+    () async {
+      await setTestPro();
+      addTearDown(() => setTestPro(enabled: false));
+      final agents = [
+        for (final id in ['one', 'two', 'muted'])
+          ResearchAgent(
+            id: id,
+            name: id,
+            plan: ResearchPlan(
+              alerts: id != 'muted',
+              subscriptions: [
+                (
+                  branch: id == 'one'
+                      ? ResearchBranch.company
+                      : ResearchBranch.macro,
+                  address: 'https://example.org/feed',
+                  purpose: id,
+                ),
+              ],
+            ),
+          ),
+      ];
+      await SqliteResearchStore(directory: dir).save(agents);
+      final sent = <(String, String)>[];
+      final desk = ResearchDesk(
+        directory: dir,
+        alertSender: (id, body) async {
+          sent.add((id, body));
+        },
+        fetcher: (feed) async => [
+          (
+            id: feed.eventId('a'),
+            version: 1,
+            branch: feed.branch,
+            source: Uri.parse('https://example.org/story'),
+            fact: 'A story',
+            publishedAt: now,
+          ),
+        ],
+      );
+      for (final a in agents) {
+        final f = a.plan.sources.single;
+        await desk.archive.ingest(
+          a,
+          FeedSource(f.address, f.branch).id,
+          [],
+          {},
+          now.subtract(const Duration(hours: 5)).millisecondsSinceEpoch,
+        );
+      }
+      await desk.checkStockNews();
+      expect(sent.single.$1, 'feed');
+      expect(sent.single.$2, contains('· 2'));
+      expect(sent.single.$2, endsWith('· 1'));
+      for (final agent in agents) {
+        expect(desk.agentUnreadSourceCount(agent.id), 1);
+      }
+      expect(desk.unreadSourceCount, 1);
+    },
+  );
+
+  test('overlapping refreshes share a notification and expose delivery failures immediately', () async {
+    final gate = Completer<void>();
+    final agents = [
+      for (final id in ['first', 'second'])
+        ResearchAgent(
+          id: id,
+          name: id,
+          plan: ResearchPlan(
+            alerts: true,
+            subscriptions: [
+              (
+                branch: ResearchBranch.company,
+                address: 'https://example.org/$id',
+                purpose: id,
+              ),
+            ],
+          ),
+        ),
+    ];
+    final bodies = <String>[];
+    final desk = ResearchDesk(
+      directory: dir,
+      alertSender: (id, body) async {
+        bodies.add(body);
+        throw StateError('denied');
+      },
+      fetcher: (feed) async {
+        await gate.future;
+        return [
+          (
+            id: feed.address,
+            version: 1,
+            branch: feed.branch,
+            source: Uri.parse(feed.address),
+            fact: 'Example',
+            publishedAt: now,
+          ),
+        ];
+      },
+    );
+    var feedback = false;
+    desk.addListener(() {
+      feedback = desk.alertFailures.length == 2;
+    });
+    for (final agent in agents) {
+      final f = agent.plan.sources.single;
+      await desk.archive.ingest(
+        agent,
+        FeedSource(f.address, f.branch).id,
+        [],
+        {},
+        now.subtract(const Duration(hours: 4)).millisecondsSinceEpoch,
+      );
+    }
+    final work = agents.map((a) => desk.refresh(a, onOpen: true)).toList();
+    gate.complete();
+    await Future.wait(work);
+    expect(bodies.single, endsWith('· 2'));
+    expect(feedback, isTrue);
+    expect(desk.unreadSourceCount, 2);
+    expect(
+      await desk.archive.reserveAlert(DateTime.now().millisecondsSinceEpoch, {
+        'another',
+      }),
+      isNotNull,
+    );
+  });
+
   test('stock pulls merge, respect Pro, intervals and cooldown, and update unread only for new items', () async {
     await setTestPro(enabled: false);
     addTearDown(() => setTestPro(enabled: false));
@@ -189,7 +320,6 @@ void main() {
       [],
       {},
       now.subtract(const Duration(hours: 4)).millisecondsSinceEpoch,
-      0,
     );
     await desk.checkStockNews();
     expect(requests, isEmpty);

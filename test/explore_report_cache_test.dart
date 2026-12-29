@@ -48,14 +48,7 @@ void main() {
         source: Uri.parse('https://example.com/abc'),
         fact: 'Example story',
       );
-      await desk.archive.ingest(
-        a,
-        origin,
-        [e],
-        {},
-        now.millisecondsSinceEpoch,
-        0,
-      );
+      await desk.archive.ingest(a, origin, [e], {}, now.millisecondsSinceEpoch);
       await desk.load();
       final packet = desk.journal(a.id).events.values.toList();
       final calls = ModelCalls(
@@ -370,7 +363,6 @@ void main() {
         [items[i]],
         {},
         now.millisecondsSinceEpoch,
-        0,
       );
     }
     await desk.load();
@@ -514,7 +506,6 @@ void main() {
           [e],
           {},
           now.millisecondsSinceEpoch,
-          0,
         );
         final report = ResearchReport(
           now.subtract(Duration(seconds: i + 1)),

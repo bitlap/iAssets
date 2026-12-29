@@ -1,5 +1,5 @@
-• Uygulamayı silmeden 151 numaralı derlemeden güncelleyin ve her ajanın modelini kontrol edin. 133 ve önceki derlemelerdeki araştırmalar aktarılmaz.
-• İşlem takviminin otomatik güncellenmesini ve çevrimdışı kullanımını, uzun tatillerde günlük kâr/zararı, yeniden açılış saatini ve her ajanın okunmamış ileti sayısını kontrol edin.
+• Uygulamayı silmeden 152 numaralı derlemeden güncelleyin ve her ajanın modelini kontrol edin. 133 ve önceki derlemelerdeki araştırmalar aktarılmaz.
+• Toplu haber ve rapor bildirimlerini, ajanların ayrı okunmamış sayaçlarını ve gece yarısında ABD hisselerinin kâr/zarar grafiğini kontrol edin.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler hesap verilerini içeren biçim 4 yedeklerini içe aktaramaz. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

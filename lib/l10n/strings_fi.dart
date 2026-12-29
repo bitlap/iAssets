@@ -229,8 +229,7 @@ const Map<String, String> stringsFi = {
   "reportWeekly": "Viikoittain",
   "reportTime": "Luontiaika",
   "reportAlert": "Raportti valmis",
-  "reportAlertHint":
-      "Ilmoita uudesta käsin tai automaattisesti luodusta raportista.",
+  "reportAlertHint": "Yksi ilmoitus automaattista ajoa kohti. Manuaalisista raporteista ilmoitetaan vain niiden valmistuessa taustalla.",
   "reportScheduleFee": "Automaattiset raportit voivat aiheuttaa mallikuluja. Viivästyneet tehtävät suoritetaan sovelluksen avautuessa.",
   "autoNewsHint":
       "Raportti kustakin lähteestä, jossa on uusia tai korjattuja uutisia.",
@@ -238,7 +237,7 @@ const Map<String, String> stringsFi = {
       "Yhdistä uutisraportit vain, kun uusia raportteja on saatavilla.",
   "autoTrendHint": "Analysoi 90 päivän uutiset seurattavista aiheista tai kaikki uutiset, jos aiheita ei ole.",
   "feedAlerts": "Uutisilmoitukset",
-  "feedAlertsHint": "Ensimmäinen päivitys on hiljainen. Sen jälkeen uusista tai korjatuista uutisista ilmoitetaan enintään kerran 8 tunnissa.",
+  "feedAlertsHint": "Ensimmäinen päivitys ei lähetä ilmoitusta. Uutiset ja korjaukset kootaan yhteen ilmoitukseen enintään 8 tunnin välein.",
   "exploreUpdate": "Tilaus päivitetty",
   "exploreCompany": "Yritysanalyysi",
   "researchCompanyDesc": "Arvioi tuloksia, toimintaa, tiedotteita ja riskejä.",
