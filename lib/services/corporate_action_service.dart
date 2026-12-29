@@ -271,7 +271,9 @@ class CorporateActionService {
         stamp.isAfter(now.add(const Duration(minutes: 2)))) {
       return false;
     }
-    return !stamp.isBefore(StockSession.at('America/New_York', now).open);
+    return !stamp.isBefore(
+      StockSession.at('America/New_York', now, official: true).open,
+    );
   }
 
   static List<CorporateAction> parseYahoo(

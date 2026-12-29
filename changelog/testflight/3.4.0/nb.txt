@@ -1,5 +1,5 @@
-• Oppdater fra bygg 150 uten å slette appen, og sjekk modellen til hver agent. Analyser fra bygg 133 eller eldre overføres ikke.
-• Sjekk amerikanske aksjer ved midnatt og i helgen, handler, gebyrer, lukkede posisjoner og grafen.
+• Oppdater fra bygg 151 uten å slette appen, og sjekk modellen til hver agent. Analyser fra bygg 133 eller eldre overføres ikke.
+• Sjekk automatisk oppdatering av handelskalenderen og bruk uten nett, dagsresultatet i lange ferier, gjenåpningstider og antall uleste meldinger per agent.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

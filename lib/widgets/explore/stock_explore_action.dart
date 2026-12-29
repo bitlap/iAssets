@@ -15,6 +15,7 @@ import '../common/demo_scope.dart';
 import '../common/floating_bottom_bar.dart';
 import '../pro/pro_page.dart';
 import 'explore_page.dart';
+import 'explore_unread_badge.dart';
 
 class StockExploreAction extends StatelessWidget {
   const StockExploreAction(
@@ -86,32 +87,15 @@ class StockExploreAction extends StatelessWidget {
                     PositionedDirectional(
                       top: -5,
                       end: 0,
-                      child: _unreadBadge(count),
+                      child: ExploreUnreadBadge(
+                        count,
+                        key: const ValueKey('stock-explore-unread'),
+                      ),
                     ),
                 ],
               );
             },
           ),
-  );
-
-  Widget _unreadBadge(int count) => Semantics(
-    label: '${L10n.t("exploreUpdate")} · $count',
-    excludeSemantics: true,
-    child: Container(
-      key: const ValueKey('stock-explore-unread'),
-      alignment: Alignment.center,
-      constraints: const BoxConstraints(minWidth: 18, minHeight: 18),
-      padding: const EdgeInsets.symmetric(horizontal: 4),
-      decoration: BoxDecoration(
-        color: AppColors.danger,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Text(
-        count > 99 ? '99+' : '$count',
-        textScaler: TextScaler.noScaling,
-        style: TextStyles.valueSmall.copyWith(color: Colors.white, height: 1),
-      ),
-    ),
   );
 
   Future<void> openExplore(

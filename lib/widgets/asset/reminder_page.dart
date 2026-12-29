@@ -1,3 +1,4 @@
+import '../common/app_switch.dart';
 import '../common/scroll_edges.dart';
 import '../common/notification_prompt.dart';
 import '../../services/notification_access.dart';
@@ -25,11 +26,8 @@ String _lead(int days) => days == 0
     ? L10n.t('activityDisabled')
     : CurrencyUtil.formatDecimal(days.toDouble(), digits: 0);
 const _gap = SizedBox(height: AppLayout.sectionGap);
-Widget _toggle(bool value, ValueChanged<bool>? change) => Switch.adaptive(
-  value: value,
-  activeTrackColor: AppColors.primaryButton,
-  onChanged: change,
-);
+Widget _toggle(bool value, ValueChanged<bool>? change) =>
+    appSwitch(value: value, onChanged: change);
 Widget _choice(String label, bool selected, VoidCallback select, {Key? key}) =>
     InkWell(
       key: key,
@@ -376,19 +374,9 @@ class _ReminderPageState extends State<ReminderPage>
                           value: AppDateTime.timeOfDay(s.minutes),
                           color: Colors.deepPurpleAccent,
                           tap: () async {
-                            final time = await showTimePicker(
-                              context: context,
-                              builder: (context, child) => MediaQuery(
-                                data: MediaQuery.of(context).copyWith(
-                                  alwaysUse24HourFormat:
-                                      AppDateTime.uses24HourFormat,
-                                ),
-                                child: child!,
-                              ),
-                              initialTime: TimeOfDay(
-                                hour: s.minutes ~/ 60,
-                                minute: s.minutes % 60,
-                              ),
+                            final time = await showAppTimePicker(
+                              context,
+                              s.minutes,
                             );
                             if (time != null && mounted) {
                               _save(

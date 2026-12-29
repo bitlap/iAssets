@@ -119,6 +119,8 @@ class AppTheme {
       ),
       scaffoldBackgroundColor: surface,
       appBarTheme: AppBarTheme(
+        centerTitle: true,
+        scrolledUnderElevation: 0,
         systemOverlayStyle: AppSystemBars.style(brightness),
         backgroundColor: surface,
         foregroundColor: textPrimary,
@@ -135,6 +137,25 @@ class AppTheme {
             color: isDark ? AppColors.darkPanelBorder : const Color(0xFFD1D1D6),
             width: AppBorders.width,
           ),
+        ),
+      ),
+      timePickerTheme: TimePickerThemeData(
+        backgroundColor: isDark ? AppColors.darkPanel : surface,
+        dialHandColor: AppColors.primaryButton,
+        hourMinuteColor: WidgetStateColor.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? AppColors.primaryButton
+              : surfaceElevated,
+        ),
+        hourMinuteTextColor: WidgetStateColor.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? AppColors.onAccent
+              : textPrimary,
+        ),
+        dialTextColor: WidgetStateColor.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? AppColors.onAccent
+              : textPrimary,
         ),
       ),
       datePickerTheme: DatePickerThemeData(
@@ -183,6 +204,14 @@ class AppTheme {
         constraints: BoxConstraints(maxWidth: double.infinity),
       ),
       checkboxTheme: CheckboxThemeData(
+        checkColor: const WidgetStatePropertyAll(AppColors.onAccent),
+        fillColor: WidgetStateProperty.resolveWith(
+          (states) =>
+              states.contains(WidgetState.selected) &&
+                  !states.contains(WidgetState.disabled)
+              ? AppColors.primaryButton
+              : null,
+        ),
         side: WidgetStateBorderSide.resolveWith(
           (states) => AppBorders.side(
             color: states.contains(WidgetState.error)

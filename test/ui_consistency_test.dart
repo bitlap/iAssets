@@ -1,3 +1,4 @@
+import 'package:assets/utils/date_time_util.dart';
 import 'package:assets/widgets/common/form_sheet.dart';
 
 import 'dart:async';
@@ -31,6 +32,61 @@ void main() {
   setUpAll(() async => storage = await initializeTestStorage());
   tearDownAll(() => storage.deleteSync(recursive: true));
   tearDown(() => L10n.applyLanguage(L10n.langZh));
+
+  test('深浅主题的导航栏、时间选择与勾选使用公共样式', () {
+    for (final brightness in Brightness.values) {
+      final theme = AppTheme.data(brightness);
+      expect(theme.appBarTheme.centerTitle, isTrue);
+      expect(theme.appBarTheme.scrolledUnderElevation, 0);
+      expect(theme.timePickerTheme.dialHandColor, AppColors.primaryButton);
+      const selected = {WidgetState.selected};
+      expect(
+        theme.checkboxTheme.fillColor!.resolve(selected),
+        AppColors.primaryButton,
+      );
+      expect(
+        theme.checkboxTheme.checkColor!.resolve(selected),
+        AppColors.onAccent,
+      );
+    }
+  });
+
+  testWidgets('时间选择器与应用时制一致，保留初始时间', (tester) async {
+    for (final lang in [L10n.langZh, L10n.langEn]) {
+      L10n.applyLanguage(lang);
+      await tester.pumpWidget(
+        MaterialApp(
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(alwaysUse24HourFormat: !AppDateTime.uses24HourFormat),
+            child: child!,
+          ),
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => TextButton(
+                onPressed: () => showAppTimePicker(context, 930),
+                child: const Text('time'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('time'));
+      await tester.pumpAndSettle();
+      final dialog = find.byType(TimePickerDialog);
+      expect(
+        tester.widget<TimePickerDialog>(dialog).initialTime,
+        const TimeOfDay(hour: 15, minute: 30),
+      );
+      final context = tester.element(dialog);
+      expect(
+        MediaQuery.alwaysUse24HourFormatOf(context),
+        AppDateTime.uses24HourFormat,
+      );
+      Navigator.pop(context);
+      await tester.pumpAndSettle();
+    }
+  });
 
   test('关闭开关时滑块与轨道在深浅主题下均清晰可辨', () {
     final previous = AppColors.isDark ? Brightness.dark : Brightness.light;

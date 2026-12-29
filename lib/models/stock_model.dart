@@ -343,13 +343,21 @@ class DividendRecord {
 class SessionProfit {
   final DateTime start, end;
   final double amount, capital;
-  const SessionProfit(this.start, this.end, this.amount, this.capital);
+  final String schedule;
+  const SessionProfit(
+    this.start,
+    this.end,
+    this.amount,
+    this.capital, {
+    this.schedule = '',
+  });
   bool contains(DateTime t) => !t.isBefore(start) && t.isBefore(end);
   Map<String, dynamic> toJson() => {
     'start': start.toUtc().toIso8601String(),
     'end': end.toUtc().toIso8601String(),
     'amount': amount,
     'capital': capital,
+    if (schedule.isNotEmpty) 'schedule': schedule,
   };
   factory SessionProfit.fromJson(Map json) {
     final s = SessionProfit(
@@ -357,6 +365,7 @@ class SessionProfit {
       DateTime.parse(json['end'] as String),
       (json['amount'] as num).toDouble(),
       (json['capital'] as num).toDouble(),
+      schedule: json['schedule'] as String? ?? '',
     );
     if (!s.start.isUtc ||
         !s.end.isUtc ||

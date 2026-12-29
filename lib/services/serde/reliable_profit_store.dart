@@ -1,3 +1,4 @@
+import '../../utils/exchange_session.dart';
 import '../closed_profit.dart';
 import 'stock_snapshot.dart';
 
@@ -498,7 +499,7 @@ class ReliableProfitStore {
     }
     final active = last?.session;
     if (active != null) {
-      if (!active.contains(now)) {
+      if (!StockSession.isCurrent(active, now)) {
         return (
           day: day,
           baseline: null,
@@ -522,6 +523,7 @@ class ReliableProfitStore {
           for (final p in history)
             if (!p.chartHidden &&
                 !p.time.isAfter(now) &&
+                p.session?.schedule == active.schedule &&
                 p.session?.start == active.start &&
                 p.session?.end == active.end)
               project(p),
@@ -643,6 +645,7 @@ class ReliableProfitStore {
     }
     final sameSession =
         (latest?.awaitingClose ?? false) == awaitingClose &&
+        latest?.session?.schedule == session?.schedule &&
         latest?.session?.start == session?.start &&
         latest?.session?.end == session?.end &&
         latest?.session?.amount == session?.amount &&
@@ -666,7 +669,11 @@ class ReliableProfitStore {
       if (localDay || point.verifiedIntraday) {
         // UTC identities keep the same points usable in different time zones.
         // Retain enough days for yesterday after a time-zone change.
-        if (point.time.isBefore(now.subtract(const Duration(days: 4)))) {
+        // Preserve the entire active chart through a long exchange closure.
+        if (point.session?.contains(now) != true &&
+            !(point.session != null &&
+                point.session!.start == series.latest?.session?.start) &&
+            point.time.isBefore(now.subtract(const Duration(days: 4)))) {
           remove.add(_pointId('intraday', point.time));
         }
         continue;
@@ -691,7 +698,9 @@ class ReliableProfitStore {
         (lastCloseAt == null || !lastCloseAt.isAfter(last.time)) &&
         (!now.isAfter(last.time) ||
             ((session != null || last.totalProfit == amount) &&
-                now.difference(last.time) < const Duration(minutes: 10)));
+                now.difference(last.time) < const Duration(minutes: 10)) ||
+            (session != null &&
+                StockSession.allClosedAt(session.schedule, last.time)));
     // Dividend-only changes must not insert a flat point into Today's chart.
     // Refresh only the holding breakdown on the deduplicated sample.
     final refreshBreakdown =

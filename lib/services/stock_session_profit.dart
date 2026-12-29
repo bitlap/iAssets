@@ -1,3 +1,4 @@
+import '../utils/market_hours.dart';
 import '../config/stock_config.dart';
 import '../models/stock_model.dart';
 import '../models/stock_search_models.dart';
@@ -56,12 +57,17 @@ abstract final class StockSessionProfit {
       cycles.add((stock: p.stock, rows: p.operations, session: window));
       if (!prices.containsKey(p.stock.secid) &&
           p.operations.any(
-            (r) => !(r.executedAt ?? r.date).isAfter(window.previousClose),
+            (r) => !(r.executedAt ?? r.date).isAfter(
+              sale.isAfter(window.close) ? window.close : window.previousClose,
+            ),
           )) {
         exits.add(p.stock);
       }
     }
     if (cycles.isEmpty) return null;
+    final schedule = MarketHours.signature(
+      cycles.map((c) => ExchangeSession.exchangeZone(c.stock)!),
+    );
     if (exits.isNotEmpty) {
       prices.addAll(
         await StockDataManager.fetchQuotes(service, exits, forSampling: true),
@@ -73,10 +79,13 @@ abstract final class StockSessionProfit {
       final s = c.stock, w = c.session;
       if (start.isBefore(w.open)) start = w.open;
       if (end.isAfter(w.nextOpen)) end = w.nextOpen;
+      final throughClose = <OperationRecord>[];
       final prior = <OperationRecord>[];
       double buys = 0;
       for (final r in c.rows) {
         final when = r.executedAt ?? r.date;
+        if (when.isAfter(w.close) && r.corporateAction == null) continue;
+        throughClose.add(r);
         // Confirmed splits express both quantities and the reference in current units.
         if (!when.isAfter(w.previousClose) || r.corporateAction != null) {
           prior.add(r);
@@ -85,20 +94,37 @@ abstract final class StockSessionProfit {
         }
       }
       final before = StockCalculator.calculateRecordStats(prior);
-      final after = StockCalculator.calculateRecordStats(c.rows);
+      final full = StockCalculator.calculateRecordStats(c.rows);
+      final after = throughClose.length == c.rows.length
+          ? full
+          : StockCalculator.calculateRecordStats(throughClose);
       if (c.rows.isEmpty ||
           before.hasShareDeficit ||
           after.hasShareDeficit ||
-          (after.currentShares - s.shares).abs() > 1e-6) {
+          full.hasShareDeficit ||
+          (full.currentShares - s.shares).abs() > 1e-6) {
         throw const FormatException('Incomplete session ledger');
       }
+      double valuation = after.currentShares * s.currentPrice;
       double opening = 0;
-      if (before.currentShares > 0 || s.shares > 0) {
+      if (before.currentShares > 0 || after.currentShares > 0) {
         final q = prices[s.secid];
         if (q == null ||
             !q.canSampleAt(now) ||
-            (q.marketTime?.isBefore(w.open) ?? false)) {
+            (q.marketTime?.isBefore(w.open) ?? false) ||
+            (after.currentShares > 0 &&
+                (q.marketTime?.isAfter(w.close) ?? false))) {
           throw const FormatException('Stale session price');
+        }
+        if (after.currentShares > 0 && s.shares == 0) {
+          final conversion = ExchangeRateService().cachedConversionRate(
+            q.currency,
+            s.currency,
+          );
+          if (conversion == null || q.currentPrice <= 0) {
+            throw const FormatException('Missing closing price');
+          }
+          valuation = after.currentShares * q.currentPrice * conversion;
         }
         if (before.currentShares > 0) {
           final price = q.previousClose;
@@ -118,7 +144,7 @@ abstract final class StockSessionProfit {
       );
       if (rate == null) throw const FormatException('Missing session rate');
       final change =
-          s.shares * s.currentPrice -
+          valuation -
           opening -
           (after.netCost - before.netCost) -
           (after.profitAdjustment - before.profitAdjustment);
@@ -128,6 +154,6 @@ abstract final class StockSessionProfit {
     if (!amount.isFinite || !capital.isFinite) {
       throw const FormatException('Invalid session value');
     }
-    return SessionProfit(start, end, amount, capital);
+    return SessionProfit(start, end, amount, capital, schedule: schedule);
   }
 }

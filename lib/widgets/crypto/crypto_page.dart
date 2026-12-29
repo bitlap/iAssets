@@ -1,3 +1,5 @@
+import '../common/app_option_tile.dart';
+import '../common/app_menu_selection.dart';
 import '../common/data_load_status.dart';
 import '../common/app_popup_menu.dart';
 import '../common/demo_scope.dart';
@@ -422,7 +424,7 @@ class CryptoPageState extends State<CryptoPage>
                         MergeSemantics(
                           child: AppTapSurface(
                             key: const ValueKey('crypto-small-balance-filter'),
-                            minimumSize: Size.zero,
+
                             scaleOnPress: false,
                             onTap: () =>
                                 setState(() => _hideSmall = !_hideSmall),
@@ -441,8 +443,6 @@ class CryptoPageState extends State<CryptoPage>
                                     materialTapTargetSize:
                                         MaterialTapTargetSize.shrinkWrap,
                                     visualDensity: VisualDensity.compact,
-                                    activeColor: AppColors.accent,
-                                    checkColor: AppColors.onAccent,
                                     value: _hideSmall,
                                     onChanged: (v) =>
                                         setState(() => _hideSmall = v!),
@@ -500,15 +500,22 @@ class CryptoPageState extends State<CryptoPage>
   ) {
     final selected =
         connection?.id == active || widget.store.connections.length == 1;
-    return ListTile(
+    return appOptionTile(
       key: ValueKey('account-option-${connection?.id}'),
-      selected: selected,
-      selectedColor: AppColors.accent,
-      selectedTileColor: AppColors.accent.withValues(alpha: .08),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      title: Text(label, style: TextStyles.subtitle),
-      subtitle: connection == null ? null : _accountTotal(connection),
-      trailing: selected ? Icon(Icons.check, color: AppColors.accent) : null,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+      title: AppMenuSelection(
+        selected: selected,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(label, style: TextStyles.bodyMedium),
+            if (connection != null) ...[
+              const SizedBox(height: 4),
+              _accountTotal(connection),
+            ],
+          ],
+        ),
+      ),
       onTap: () => setState(() => _connection = connection?.id),
     );
   }

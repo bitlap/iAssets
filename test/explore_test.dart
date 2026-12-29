@@ -1379,6 +1379,51 @@ void main() {
     },
   );
 
+  testWidgets('智能体角标按网址独立计数，切换和再次点击只清除当前智能体', (tester) async {
+    final desk = ResearchDesk(transient: true);
+    final store = _TestedStore();
+    await store.save([
+      ResearchAgent(id: 'alpha', name: 'Alpha'),
+      ResearchAgent(id: 'beta', name: 'Beta'),
+    ]);
+    final a = desk.journal('alpha'), b = desk.journal('beta');
+    a.unread.addAll({'a': 1, 'alias': 2, 'other': 3});
+    a.feedKeys.addAll({'a': 'shared', 'alias': 'shared'});
+    b.unread['b'] = 4;
+    b.feedKeys['b'] = 'shared';
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.data(Brightness.dark),
+        home: ExplorePage(store: store, desk: desk),
+      ),
+    );
+    await tester.pumpAndSettle();
+    Finder badge(String id) => find.byKey(ValueKey('agent-unread-$id'));
+    Finder count(String id, String n) =>
+        find.descendant(of: badge(id), matching: find.text(n));
+    expect(count('alpha', '2'), findsOneWidget);
+    expect(count('beta', '1'), findsOneWidget);
+    expect(desk.unreadSourceCount, 2);
+    await tester.tap(badge('beta'), warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(badge('beta'), findsNothing);
+    expect(count('alpha', '2'), findsOneWidget);
+    expect(desk.unreadSourceCount, 2);
+    expect(find.byKey(const ValueKey('researcher-beta')), findsOneWidget);
+    b.unread.addAll({for (var i = 0; i < 100; i++) 'feed-$i': i + 10});
+    await desk.markSourceRead('alpha', 'alias', 2);
+    await tester.pumpAndSettle();
+    expect(count('beta', '99+'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('agent-choice-beta')));
+    await tester.pumpAndSettle();
+    expect(badge('beta'), findsNothing);
+    expect(count('alpha', '2'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('agent-choice-alpha')));
+    await tester.pumpAndSettle();
+    expect(badge('alpha'), findsNothing);
+    expect(desk.unreadSourceCount, 0);
+  });
+
   testWidgets(
     'agents scroll horizontally and require taps, templates reuse settings without notes',
     (tester) async {

@@ -1,3 +1,4 @@
+import 'services/market_calendar_service.dart';
 import 'ai/research/research_desk.dart';
 import 'widgets/common/app_system_bars.dart';
 import 'widgets/common/app_glass.dart';
@@ -63,6 +64,7 @@ void main() async {
   if (Platform.isIOS) await AppGlass.bindTransparency();
   final fresh = await FirstUse.claim();
   await LogoCacher.ensureInit();
+  await MarketCalendarService.shared.restore();
   final info = await PackageInfo.fromPlatform();
   AppConfig.appVersion = info.version;
 
@@ -349,6 +351,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       return;
     }
     _loadDefaultCurrency();
+    unawaited(MarketCalendarService.shared.refresh());
     if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
       unawaited(ResearchDesk.shared.catchUp());
     }
@@ -524,7 +527,10 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     AppReview.instance.cancel();
     _foreground = state == AppLifecycleState.resumed;
     if (_foreground) {
-      if (_demo == null) unawaited(ResearchDesk.shared.catchUp());
+      if (_demo == null) {
+        unawaited(MarketCalendarService.shared.refresh());
+        unawaited(ResearchDesk.shared.catchUp());
+      }
       setState(() => _portfolioHistoryRevision++);
       _incomeChanged();
       unawaited(ProService.instance.refresh());

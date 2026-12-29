@@ -1,3 +1,4 @@
+import '../../utils/date_time_util.dart';
 import 'scroll_edges.dart';
 import 'app_glass.dart';
 import 'app_borders.dart';
@@ -44,6 +45,7 @@ Widget dialogFrame({
   Color? borderColor,
   EdgeInsets? padding,
   double? widthRatio,
+  Widget? footer,
 }) {
   final media = MediaQuery.of(context);
   final vInset = insetPadding?.vertical ?? 48;
@@ -77,7 +79,20 @@ Widget dialogFrame({
           padding: padding ?? const EdgeInsets.all(20),
           child: ConstrainedBox(
             constraints: BoxConstraints(maxHeight: maxContentHeight),
-            child: SingleChildScrollView(child: child).withScrollEdges(),
+            child: footer == null
+                ? SingleChildScrollView(child: child).withScrollEdges()
+                : Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Flexible(
+                        child: SingleChildScrollView(child: child)
+                            .withScrollEdges(),
+                      ),
+                      const SizedBox(height: 12),
+                      footer,
+                    ],
+                  ),
           ),
         ),
       ),
@@ -115,8 +130,8 @@ Widget confirmButton({
 );
 
 Widget actionButtonRow({
-  required VoidCallback onCancel,
-  required VoidCallback onConfirm,
+  required VoidCallback? onCancel,
+  required FutureOr<void> Function()? onConfirm,
   required String confirmText,
   Color? confirmBgColor,
   Gradient? confirmGradient,
@@ -198,11 +213,13 @@ class InfoDialog extends StatelessWidget {
   final Widget title;
   final Widget content;
   final String? closeText;
+  final bool pinClose;
   const InfoDialog({
     super.key,
     required this.title,
     required this.content,
     this.closeText,
+    this.pinClose = false,
   });
 
   static Future<void> show(
@@ -210,18 +227,34 @@ class InfoDialog extends StatelessWidget {
     required Widget title,
     required Widget content,
     String? closeText,
+    bool pinClose = false,
   }) {
     return showDialog(
       context: context,
-      builder: (_) =>
-          InfoDialog(title: title, content: content, closeText: closeText),
+      builder: (_) => InfoDialog(
+        title: title,
+        content: content,
+        closeText: closeText,
+        pinClose: pinClose,
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final fixed =
+        pinClose &&
+        MediaQuery.sizeOf(context).height -
+                MediaQuery.viewInsetsOf(context).bottom >
+            300;
+    final button = confirmButton(
+      onTap: () => Navigator.pop(context),
+      text: closeText ?? AppConfig.btnClose,
+      bgColor: AppColors.primaryButton,
+    );
     return dialogFrame(
       context: context,
+      footer: fixed ? button : null,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -229,12 +262,7 @@ class InfoDialog extends StatelessWidget {
           Center(child: title),
           const SizedBox(height: 16),
           content,
-          const SizedBox(height: 20),
-          confirmButton(
-            onTap: () => Navigator.pop(context),
-            text: closeText ?? AppConfig.btnClose,
-            bgColor: AppColors.primaryButton,
-          ),
+          if (!fixed) ...[const SizedBox(height: 20), button],
         ],
       ),
     );
@@ -284,6 +312,19 @@ class HintRow extends StatelessWidget {
   }
 }
 
+/// Use the app locale for both the time label and the picker, even when
+/// the device uses a different 12/24-hour preference.
+Future<TimeOfDay?> showAppTimePicker(BuildContext context, int minutes) =>
+    showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60),
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context)
+            .copyWith(alwaysUse24HourFormat: AppDateTime.uses24HourFormat),
+        child: child!,
+      ),
+    );
+
 /// 统一的日期选择器弹窗
 Future<DateTime?> showDatePickerDialog(
   BuildContext context, {
@@ -327,9 +368,11 @@ Future<void> showHelpDialog(
   required Widget content,
   IconData? icon,
   Color? iconColor,
+  bool pinClose = false,
 }) {
   return InfoDialog.show(
     context,
+    pinClose: pinClose,
     title: Column(
       mainAxisSize: MainAxisSize.min,
       children: [

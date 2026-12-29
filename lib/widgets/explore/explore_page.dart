@@ -1,3 +1,5 @@
+import '../common/dialog_utils.dart' show InfoDialog, showAppTimePicker;
+
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io' show Platform;
@@ -8,6 +10,7 @@ import 'package:intl/intl.dart' show DateFormat, NumberFormat;
 import 'package:url_launcher/url_launcher.dart';
 
 import 'model_usage_panel.dart';
+import 'explore_unread_badge.dart';
 import 'report_progress.dart';
 import '../../ai/feeds/company_sources.dart';
 import '../../ai/feeds/feed_catalog.dart';
@@ -46,7 +49,7 @@ import '../../utils/date_time_util.dart';
 import '../common/app_action_button.dart';
 import '../common/app_choice_chip.dart';
 import '../common/app_filter_dropdown.dart';
-import '../common/app_sliding_tab_track.dart';
+import '../common/app_filter_tabs.dart';
 import '../common/app_colors.dart';
 import '../common/app_button_style.dart';
 import '../common/app_glass.dart';
@@ -792,7 +795,9 @@ class _ExplorePageState extends State<ExplorePage>
   }
 
   void _selectAgent(int i) {
-    if (i == _index || i < 0 || i >= _agents!.length) return;
+    if (i < 0 || i >= _agents!.length) return;
+    unawaited(desk.markAgentRead(_agents![i].id));
+    if (i == _index) return;
     setState(() => _index = i);
     unawaited(_refreshOnOpen(_agent));
   }
@@ -818,6 +823,7 @@ class _ExplorePageState extends State<ExplorePage>
             Padding(
               padding: const EdgeInsets.only(bottom: AppLayout.sectionGap),
               child: _AgentStrip(
+                desk: desk,
                 agents: _agents!,
                 selectedId: agent.id,
                 onPick: _selectAgent,

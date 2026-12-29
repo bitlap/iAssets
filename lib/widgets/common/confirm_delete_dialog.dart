@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../config/app_config.dart';
+import 'app_borders.dart';
 import 'app_colors.dart';
 import 'app_ui.dart';
 import 'dialog_utils.dart';
@@ -115,5 +116,30 @@ class _ConfirmationDialog extends StatelessWidget {
         ),
       ],
     ),
+  );
+}
+
+class AppDeleteBackground extends StatelessWidget {
+  const AppDeleteBackground({
+    super.key,
+    required this.margin,
+    required this.radius,
+  });
+  final EdgeInsetsGeometry margin;
+  final double radius;
+  @override
+  Widget build(BuildContext context) => Container(
+    margin: margin,
+    decoration: BoxDecoration(
+      color: AppColors.danger.withValues(alpha: 0.2),
+      borderRadius: BorderRadius.circular(radius),
+      border: Border.all(
+        color: AppColors.danger.withValues(alpha: 0.4),
+        width: AppBorders.width,
+      ),
+    ),
+    alignment: AlignmentDirectional.centerEnd,
+    padding: const EdgeInsetsDirectional.only(end: 20),
+    child: Icon(Icons.delete, color: AppColors.danger, size: 22),
   );
 }

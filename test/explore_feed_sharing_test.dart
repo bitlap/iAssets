@@ -121,6 +121,16 @@ void main() {
     expect(saved, 2);
     expect(last.journal('two').events.values.single.fact, 'Story 2');
     expect(last.journal('one').events.values.single.fact, 'Story 1');
+    expect(last.agentUnreadSourceCount('both'), 1);
+    final other = Map.of(last.journal('two').unread);
+    expect(other, isNotEmpty);
+    await last.markAgentRead('both');
+    final reopened = open();
+    await reopened.load();
+    expect(reopened.journal('both').unread, isEmpty);
+    expect(reopened.journal('two').unread, other);
+    expect(reopened.agentUnreadSourceCount('two'), 1);
+    expect(reopened.unreadSourceCount, 1);
   });
 
   test('stock pulls merge, respect Pro, intervals and cooldown, and update unread only for new items', () async {

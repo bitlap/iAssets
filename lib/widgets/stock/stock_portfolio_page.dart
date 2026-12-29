@@ -43,6 +43,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../models/stock_model.dart';
 import '../../models/stock_search_models.dart';
+import '../../utils/market_hours.dart';
 import '../../utils/exchange_session.dart';
 import '../../models/calculator_models.dart';
 import '../../config/app_config.dart';
@@ -540,7 +541,9 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   TodayProfitSeries? get _currentSeries {
     final session = _today?.latest?.session;
     final now = _profitNow();
-    if (session != null) return session.contains(now) ? _today : null;
+    if (session != null) {
+      return StockSession.isCurrent(session, now) ? _today : null;
+    }
     return _today?.day == localPortfolioDay(now) ? _today : null;
   }
 
@@ -592,6 +595,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       return;
     }
     WidgetsBinding.instance.addObserver(this);
+    MarketHours.revision.addListener(_hoursChanged);
     L10n.notifier.addListener(_onLanguageChanged);
     IcloudStorage.dataRevision.addListener(_reloadAfterRecovery);
     StockDataManager.loadSettings()
@@ -848,8 +852,32 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     }
   }
 
+  void _hoursChanged() {
+    if (!mounted) return;
+    final held = stocks.where((s) => s.shares > 0);
+    if (held.any((s) => ExchangeSession.exchangeZone(s) == null)) return;
+    final recent = _profitNow().subtract(const Duration(days: 30));
+    final relevant = held.followedBy(
+      _storageBase?.closed
+              .where(
+                (p) => !(p.sale.executedAt ?? p.sale.date).isBefore(recent),
+              )
+              .map((p) => p.stock) ??
+          const <StockModel>[],
+    );
+    if (!relevant.any(
+      (s) => MarketHours.changed(ExchangeSession.exchangeZone(s)),
+    )) {
+      return;
+    }
+    _lastFullQuoteRequest = null;
+    setState(() => _today = null);
+    unawaited(_refreshAll(forceQuotes: true));
+  }
+
   @override
   void dispose() {
+    MarketHours.revision.removeListener(_hoursChanged);
     L10n.notifier.removeListener(_onLanguageChanged);
     IcloudStorage.dataRevision.removeListener(_reloadAfterRecovery);
     WidgetsBinding.instance.removeObserver(this);

@@ -2,6 +2,7 @@ import 'package:assets/ai/core/research_presets.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/services/demo/demo_research.dart';
 import 'package:assets/widgets/common/app_theme.dart';
+import 'package:assets/widgets/common/dialog_utils.dart';
 import 'package:assets/widgets/explore/explore_page.dart';
 import 'package:assets/widgets/usage_guide.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -122,7 +123,11 @@ void main() {
       await tap(key('latest-report'));
       await tap(find.text('[1]'));
       expect(find.text('Quarterly sales rise 8%'), findsOneWidget);
-      await tap(find.byType(TextButton).last);
+      final dialog = find.byType(InfoDialog);
+      await tap(
+        find.descendant(of: dialog, matching: find.byType(FilledButton)),
+      );
+      expect(dialog, findsNothing);
       await tap(key('report-prompts'));
       expect(find.text('角色提示词'), findsOneWidget);
       expect(find.text('综合报告提示词'), findsOneWidget);

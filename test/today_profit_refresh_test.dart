@@ -1,6 +1,7 @@
 import 'package:assets/ai/research/research_desk.dart';
 import 'package:assets/widgets/common/portfolio_panes.dart';
 import 'package:assets/l10n/l10n.dart';
+import 'package:assets/utils/exchange_session.dart';
 
 import 'dart:async';
 import 'dart:io';
@@ -49,6 +50,9 @@ class _Quotes implements StockQuoteService {
       return {};
     }
     if (!returnsCached) time = DateTime.now();
+    // A fresh request outside market hours still returns the last regular trade.
+    final close = StockSession.at('America/New_York', time!).close;
+    final tradeTime = time!.isAfter(close) ? close : time;
     final result = {
       for (final s in stocks)
         s.secid: StockQuote(
@@ -56,7 +60,7 @@ class _Quotes implements StockQuoteService {
           name: s.name,
           currentPrice: price,
           previousClose: previousClose,
-          marketTime: previousClose == null ? null : time,
+          marketTime: previousClose == null ? null : tradeTime,
           fromProvider: previousClose != null,
           changePercent: 1,
           market: s.market,

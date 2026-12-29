@@ -184,18 +184,28 @@ class ResearchDesk extends ChangeNotifier {
     return target;
   }
 
-  Future<void> markSourceRead(String agent, String source, int stamp) async {
+  Future<void> markSourceRead(String agent, String source, int stamp) =>
+      _acknowledge(agent, {source: stamp});
+
+  // Snapshot before selection starts a refresh. Later arrivals stay unread.
+  Future<void> markAgentRead(String agent) =>
+      _acknowledge(agent, {...?_journals[agent]?.unread});
+
+  Future<void> _acknowledge(String agent, Map<String, int> stamps) async {
     final unread = _journals[agent]?.unread;
-    if (unread == null || unread[source] != stamp) return;
+    if (unread == null || stamps.isEmpty) return;
+    stamps.removeWhere((source, stamp) => unread[source] != stamp);
+    if (stamps.isEmpty) return;
     try {
-      if (!transient) await archive.markRead(agent, source, stamp);
+      if (!transient) await archive.markRead(agent, stamps);
     } catch (_) {
       // Keep the indicator until the acknowledgement can be persisted.
       return;
     }
-    if (unread[source] != stamp) return;
-    unread.remove(source);
-    notifyListeners();
+    if (!identical(unread, _journals[agent]?.unread)) return;
+    final before = unread.length;
+    unread.removeWhere((source, stamp) => stamps[source] == stamp);
+    if (before != unread.length) notifyListeners();
   }
 
   Future<void> setFeedback(
@@ -721,11 +731,16 @@ class ResearchDesk extends ChangeNotifier {
     }
   }
 
-  int get unreadSourceCount => {
-    for (final journal in _journals.values)
-      for (final source in journal.unread.keys)
-        journal.feedKeys[source] ?? source,
-  }.length;
+  Iterable<String> _unreadKeys(Journal journal) =>
+      journal.unread.keys.map((source) => journal.feedKeys[source] ?? source);
+
+  int agentUnreadSourceCount(String agent) {
+    final journal = _journals[agent];
+    return journal == null ? 0 : _unreadKeys(journal).toSet().length;
+  }
+
+  int get unreadSourceCount =>
+      _journals.values.expand(_unreadKeys).toSet().length;
 
   bool _loaded = false, _badgeEnabled = false;
   int? _badgeCount;

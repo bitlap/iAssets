@@ -304,10 +304,7 @@ class _ProPageState extends State<ProPage> {
     builder: (context, _) => Scaffold(
       backgroundColor: AppColors.surface,
       appBar: AppBar(
-        title: const Text(
-          'iAssets Pro',
-          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
-        ),
+        title: Text('iAssets Pro', style: TextStyles.appBarTitle),
         actions: _testAccess
             ? null
             : [

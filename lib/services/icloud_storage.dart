@@ -33,6 +33,7 @@ import 'serde/reliable_profit_store.dart';
 import 'asset_history.dart';
 import 'sample_write_result.dart';
 import 'profit_history_fx.dart';
+import '../utils/market_hours.dart';
 import 'settings_service.dart';
 import 'platform/cloud_backend.dart';
 
@@ -1401,7 +1402,8 @@ class IcloudStorage {
     try {
       await ensureInit();
       return await StorageTransaction.guard(_localPath!, () async {
-        if (isCurrent?.call() == false) {
+        if (isCurrent?.call() == false ||
+            (session != null && !MarketHours.matches(session.schedule))) {
           return SampleWriteResult.skippedIncomplete;
         }
         if (stockSource != null || finalClose) {

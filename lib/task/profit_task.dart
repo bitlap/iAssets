@@ -1,3 +1,5 @@
+import '../services/market_calendar_service.dart';
+
 import 'dart:async';
 import 'dart:io';
 
@@ -37,6 +39,7 @@ void callbackDispatcher() {
         }
         return true;
       }
+      await MarketCalendarService.shared.restore();
       if (task == stockCloseHistoryTask) {
         // Sync or provider failures wait for the next scheduled attempt.
         await StockCloseBackfill().check(hourly: true);

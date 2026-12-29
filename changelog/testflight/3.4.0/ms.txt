@@ -1,5 +1,5 @@
-• Kemas kini daripada binaan 150 tanpa memadamkan aplikasi dan semak model setiap ejen. Penyelidikan daripada binaan 133 atau lebih awal tidak diimport.
-• Semak saham AS pada tengah malam dan hujung minggu, urus niaga, yuran, kedudukan ditutup dan carta.
+• Kemas kini daripada binaan 151 tanpa memadamkan aplikasi dan semak model setiap ejen. Penyelidikan daripada binaan 133 atau lebih awal tidak diimport.
+• Semak kemas kini automatik kalendar dagangan dan penggunaan luar talian, untung rugi harian semasa cuti panjang, waktu pembukaan semula dan bilangan mesej belum dibaca bagi setiap ejen.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

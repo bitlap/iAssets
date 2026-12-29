@@ -23,14 +23,9 @@ class TradeExecutionTimeField extends StatelessWidget {
     final initial = value?.toLocal() ?? DateTime.now();
     final date = await showDatePickerDialog(context, initialDate: initial);
     if (!context.mounted || date == null) return;
-    final time = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay.fromDateTime(initial),
-      builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(context)
-            .copyWith(alwaysUse24HourFormat: AppDateTime.uses24HourFormat),
-        child: child!,
-      ),
+    final time = await showAppTimePicker(
+      context,
+      initial.hour * 60 + initial.minute,
     );
     if (!context.mounted || time == null) return;
     onChanged?.call(

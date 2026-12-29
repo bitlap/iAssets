@@ -1,7 +1,7 @@
 import '../utils/market_util.dart';
 import '../utils/stock_name.dart';
 import '../utils/trading_day_util.dart';
-import '../utils/us_equity_session.dart';
+import '../utils/exchange_session.dart';
 
 /// 股票搜索结果模型
 class StockSearchResult {
@@ -90,15 +90,19 @@ class StockQuote {
     final time = marketTime;
     if (time == null) return !fromProvider;
     final age = now.difference(time);
-    if (age < const Duration(minutes: -2) || age > const Duration(days: 10)) {
+    if (age < const Duration(minutes: -2)) return false;
+    final zone = ExchangeSession.zoneForMarket(market);
+    if (zone != null) {
+      final window = StockSession.at(zone, now, official: true);
+      if (time.isBefore(window.open)) return false;
+      if (!now.isBefore(window.close)) {
+        // A known holiday can span more than ten days. Only the last
+        // regular session is eligible, never a holiday or after-hours tick.
+        return !time.isAfter(window.close);
+      }
+      if (zone == 'America/New_York') return age <= const Duration(minutes: 45);
+    } else if (age > const Duration(days: 10)) {
       return false;
-    }
-
-    if (MarketUtil.isUSMarket(market)) {
-      final current = UsEquitySession.forInstant(now);
-      if (current == null || now.isBefore(current.open)) return true;
-      if (time.isBefore(current.open)) return false;
-      return !now.isBefore(current.close) || age <= const Duration(minutes: 45);
     }
     final session = regularSession;
     final trading =
@@ -111,17 +115,13 @@ class StockQuote {
   }
 
   bool _normallyTrading(DateTime time) {
-    final us = MarketUtil.isUSMarket(market);
     final hk =
         market == MarketUtil.exchangeHK || market == MarketUtil.searchMarketHK;
     final cn = MarketUtil.isChineseMarket(market);
-    if (!us && !hk && !cn) return false;
-    final local = us
-        ? TradingDayUtil.toEastern(time)
-        : time.toUtc().add(const Duration(hours: 8));
+    if (!hk && !cn) return false;
+    final local = time.toUtc().add(const Duration(hours: 8));
     if (local.weekday > DateTime.friday) return false;
     final minute = local.hour * 60 + local.minute;
-    if (us) return minute >= 9 * 60 + 45 && minute < 16 * 60;
     return (minute >= 9 * 60 + 45 && minute < (hk ? 12 * 60 : 11 * 60 + 30)) ||
         (minute >= 13 * 60 + 15 && minute < (hk ? 16 : 15) * 60);
   }

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'serde/storage_transaction.dart';
+import '../utils/market_hours.dart';
 
 import 'dart:convert';
 import 'dart:io';
@@ -78,6 +79,7 @@ class SettingsService {
     if (hasPendingWrites || generation != _generation) return false;
     _cache = _copy(data)..remove(_retiredKeepStockKey);
     _persisted = _copy(_cache!);
+    MarketHours.apply(_persisted!);
     dividendEstimatesRevision.value++;
     return true;
   }
@@ -137,6 +139,7 @@ class SettingsService {
           await pending.rename(file.path);
         }
         _persisted = _copy(_cache!);
+        MarketHours.apply(_persisted!);
         return _cache!;
       } catch (e) {
         debugPrint('[SettingsService] ===> 读取设置失败: $e');
@@ -144,6 +147,7 @@ class SettingsService {
     }
     _cache = {};
     _persisted = {};
+    MarketHours.apply({});
     return _cache!;
   }
 
@@ -165,6 +169,7 @@ class SettingsService {
         _generation++;
         _persisted = _copy(committed);
         _cache = _withPending(committed, desired, pending);
+        MarketHours.apply(committed);
       } catch (error) {
         _cache = null;
         if (requireSuccess) rethrow;
@@ -174,6 +179,15 @@ class SettingsService {
     }();
     if (!_exclusive) _writes = future.catchError((Object _) {});
     return future;
+  }
+
+  static Future<void> setMarketHours(String zone, Hours hours) async {
+    if (!MarketHours.valid(hours) || !MarketHours.presets.containsKey(zone)) {
+      throw ArgumentError.value(hours);
+    }
+    final settings = await _load();
+    settings[MarketHours.key(zone)] = [hours.open, hours.close];
+    await _save();
   }
 
   /// 强制重载文件（iCloud 同步后调用）

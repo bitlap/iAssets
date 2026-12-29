@@ -68,18 +68,11 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
 
   Future<void> _open(PublicEvidence e) async {
     if (preview) {
-      await showDialog<void>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          title: Text(L10n.t('demoResearch')),
-          content: Text(e.fact),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx),
-              child: Text(MaterialLocalizations.of(ctx).closeButtonLabel),
-            ),
-          ],
-        ),
+      await InfoDialog.show(
+        context,
+        title: Text(L10n.t('demoResearch'), style: TextStyles.dialogTitle),
+        content: Text(e.fact, style: TextStyles.bodyRegular),
+        closeText: MaterialLocalizations.of(context).closeButtonLabel,
       );
       return;
     }

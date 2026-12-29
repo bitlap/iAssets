@@ -1,5 +1,5 @@
-• Werk bij vanaf build 150 zonder de app te verwijderen en controleer het model van elke agent. Onderzoek uit build 133 of ouder wordt niet overgenomen.
-• Controleer Amerikaanse aandelen rond middernacht en in het weekend, transacties, kosten, gesloten posities en de grafiek.
+• Werk bij vanaf build 151 zonder de app te verwijderen en controleer het model van elke agent. Onderzoek uit build 133 of ouder wordt niet overgenomen.
+• Controleer automatische kalenderupdates en offlinegebruik, het dagresultaat tijdens lange feestdagen, de heropening en het aantal ongelezen berichten per agent.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

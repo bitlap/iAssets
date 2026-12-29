@@ -280,73 +280,17 @@ class _ForecastState extends State<_ForecastPage> {
   Widget controls() => GestureDetector(
     behavior: HitTestBehavior.opaque,
     onHorizontalDragUpdate: (_) {},
-    child: AppSlidingTabTrack(
-      child: Padding(
-        padding: const EdgeInsets.all(3),
-        child: IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              for (int i = 0; i < 3; i++)
-                Expanded(
-                  child: Semantics(
-                    selected: i == mode,
-                    child: AppTapSurface(
-                      onTap: () {
-                        if (i != mode) change(() => mode = i);
-                      },
-                      minimumSize: const Size(
-                        0,
-                        AppSlidingTabTrack.minSelectionHeight,
-                      ),
-                      child: AnimatedContainer(
-                        duration: AppButtonStyle.duration(context, 180),
-                        alignment: Alignment.center,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 3,
-                          vertical: 6,
-                        ),
-                        decoration: BoxDecoration(
-                          borderRadius: AppSlidingTabTrack.selectionRadius,
-                          color: i == mode
-                              ? (AppColors.isDark
-                                    ? AppColors.surfaceElevated
-                                    : Colors.white)
-                              : Colors.transparent,
-                          boxShadow: i == mode
-                              ? const [
-                                  BoxShadow(
-                                    color: Color(0x20000000),
-                                    blurRadius: 4,
-                                    offset: Offset(0, 1),
-                                  ),
-                                ]
-                              : null,
-                        ),
-                        child: Text(
-                          t(
-                            [
-                              'forecastMode',
-                              'forecastCompare',
-                              'forecastBacktest',
-                            ][i],
-                          ),
-                          textAlign: TextAlign.center,
-                          style: AppSlidingTabTrack.labelStyle(context)
-                              .copyWith(
-                                color: i == mode
-                                    ? AppColors.textPrimary
-                                    : AppColors.textSecondary,
-                              ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
+    child: AppFilterTabs<int>(
+      prefix: 'forecast-mode',
+      nested: true,
+      options: const [0, 1, 2],
+      value: mode,
+      label: (i) =>
+          t(const ['forecastMode', 'forecastCompare', 'forecastBacktest'][i]),
+      onChanged: (i) => setState(() {
+        focus = null;
+        mode = i;
+      }),
     ),
   );
   Widget ranges() => Row(
@@ -354,7 +298,7 @@ class _ForecastState extends State<_ForecastPage> {
       for (final n in terms.take(test ? 3 : 5))
         Expanded(
           child: AppTapSurface(
-            minimumSize: const Size(0, 36),
+            minimumSize: const Size(0, 44),
             onTap: () {
               if (n == (test ? back : requestedMonths)) return;
               change(() {
@@ -366,22 +310,25 @@ class _ForecastState extends State<_ForecastPage> {
                 }
               });
             },
-            child: Container(
-              alignment: Alignment.center,
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-                color: (test ? back : months) == n
-                    ? AppColors.accent.withValues(alpha: .13)
-                    : null,
-              ),
-              child: Text(
-                period(n),
-                textAlign: TextAlign.center,
-                style: TextStyles.body13.copyWith(
+            child: Semantics(
+              selected: (test ? back : months) == n,
+              child: Container(
+                alignment: Alignment.center,
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10),
                   color: (test ? back : months) == n
-                      ? AppColors.accent
-                      : AppColors.textSecondary,
+                      ? AppColors.accent.withValues(alpha: .13)
+                      : null,
+                ),
+                child: Text(
+                  period(n),
+                  textAlign: TextAlign.center,
+                  style: TextStyles.body13.copyWith(
+                    color: (test ? back : months) == n
+                        ? AppColors.accent
+                        : AppColors.textSecondary,
+                  ),
                 ),
               ),
             ),

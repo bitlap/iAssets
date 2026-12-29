@@ -131,13 +131,7 @@ class _AutomationSettingsState extends State<_AutomationSettings> {
             style: _ExploreText.title.copyWith(color: AppColors.accent),
           ),
           onTap: () async {
-            final time = await showTimePicker(
-              context: context,
-              initialTime: TimeOfDay(
-                hour: schedule.minute ~/ 60,
-                minute: schedule.minute % 60,
-              ),
-            );
+            final time = await showAppTimePicker(context, schedule.minute);
             if (mounted && time != null) {
               update(schedule.change(minute: time.hour * 60 + time.minute));
             }

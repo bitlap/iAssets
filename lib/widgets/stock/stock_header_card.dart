@@ -1,3 +1,4 @@
+import '../common/stock_trading_hours.dart';
 import '../../services/closed_profit.dart';
 import '../../services/serde/stock_snapshot.dart';
 import '../common/data_load_status.dart';
@@ -256,6 +257,7 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
   void _showTodayProfitHelpDialog() {
     _helpDialogFrame(
       title: StockConfig.assetTodayProfit,
+      pinClose: true,
       icon: Icons.today,
       iconColor: ProfitUtil.colorOf(widget.todayProfit),
       children: [
@@ -263,6 +265,7 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
           StockConfig.assetTodayProfitHelp,
           style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
         ),
+        StockTradingHours(widget.ledger?.stocks ?? const []),
       ],
     );
   }
@@ -308,10 +311,12 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
     required IconData icon,
     Color? iconColor,
     required List<Widget> children,
+    bool pinClose = false,
   }) {
     showHelpDialog(
       context,
       title: title,
+      pinClose: pinClose,
       icon: icon,
       iconColor: iconColor,
       content: Column(mainAxisSize: MainAxisSize.min, children: children),

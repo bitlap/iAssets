@@ -1,9 +1,11 @@
+import 'market_calendar.dart';
+
 import 'package:timezone/timezone.dart' as tz;
 
 import '../models/corporate_action.dart';
 
 /// US equities regular session. Published NYSE exceptions are used for
-/// 2026–2028; recurring exchange rules cover other years.
+/// 2026–2029; recurring exchange rules cover other years.
 class UsEquitySession {
   const UsEquitySession(this.day, this.open, this.close);
 
@@ -23,18 +25,24 @@ class UsEquitySession {
 
   static UsEquitySession? forDate(DateTime civilDate) {
     final day = DateTime.utc(civilDate.year, civilDate.month, civilDate.day);
-    if (day.weekday > DateTime.friday || _closed(day)) return null;
-    final early = _earlyClose(day);
+    final special = MarketCalendar.exception('America/New_York', day);
+    if (day.weekday > DateTime.friday || (special?.closed ?? _closed(day))) {
+      return null;
+    }
+    DateTime stamp(int minutes) => tz.TZDateTime(
+      _newYork,
+      day.year,
+      day.month,
+      day.day,
+      minutes ~/ 60,
+      minutes % 60,
+    ).toUtc();
     return UsEquitySession(
       day.toIso8601String().substring(0, 10),
-      tz.TZDateTime(_newYork, day.year, day.month, day.day, 9, 30).toUtc(),
-      tz.TZDateTime(
-        _newYork,
-        day.year,
-        day.month,
-        day.day,
-        early ? 13 : 16,
-      ).toUtc(),
+      stamp(special?.open ?? 570),
+      stamp(
+        special?.close ?? (special == null && _earlyClose(day) ? 780 : 960),
+      ),
     );
   }
 
@@ -99,7 +107,6 @@ class UsEquitySession {
       _weekday(year, 9, DateTime.monday, 1),
       _weekday(year, 11, DateTime.thursday, 4),
       _observed(year, 12, 25),
-      DateTime.utc(2025, 1, 9),
     }.contains(date);
   }
 

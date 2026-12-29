@@ -158,7 +158,7 @@ void main() {
         await tester.pump();
       }
       await tester.pumpAndSettle();
-      final compare = find.text(L10n.t('forecastCompare'));
+      final compare = find.byKey(const ValueKey('forecast-mode-1'));
       expect(compare, findsOneWidget);
       await tester.drag(compare, const Offset(-200, 0));
       await tester.pumpAndSettle();
@@ -184,7 +184,15 @@ void main() {
       await tester.tap(compare);
       await tester.pumpAndSettle();
       expect(find.text('3 / 5'), findsOneWidget);
-      await tester.tap(find.text(L10n.t('forecastBacktest')));
+      final backtest = find.byKey(const ValueKey('forecast-mode-2'));
+      if (backtest.hitTestable().evaluate().isEmpty) {
+        final rtl =
+            Directionality.of(tester.element(compare)) == TextDirection.rtl;
+        await tester.drag(compare, Offset(rtl ? 180 : -180, 0));
+        await tester.pumpAndSettle();
+        expect(find.text('3 / 5'), findsOneWidget);
+      }
+      await tester.tap(backtest);
       await tester.pumpAndSettle();
       expect(find.text('MAPE'), findsOneWidget);
       PrivacyService.instance.hideAmounts.value = true;

@@ -1,5 +1,5 @@
-• Uppdatera från bygge 150 utan att radera appen och kontrollera varje agents modell. Analyser från bygge 133 eller äldre överförs inte.
-• Kontrollera amerikanska aktier vid midnatt och på helgen, affärer, avgifter, stängda positioner och diagrammet.
+• Uppdatera från bygge 151 utan att radera appen och kontrollera varje agents modell. Analyser från bygge 133 eller äldre överförs inte.
+• Kontrollera automatiska kalenderuppdateringar och offlineläge, dagens resultat under långhelger, när handeln öppnar igen och antalet olästa meddelanden per agent.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

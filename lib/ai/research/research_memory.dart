@@ -73,11 +73,13 @@ class ResearchArchive {
   Future<ArticleIndex> articleIndex(String id, List<PublicEvidence> events) =>
       ArticleCache(db).index(id, events);
 
-  Future<void> markRead(String agent, String origin, int stamp) => db.run((d) {
-    d.execute(
-      'UPDATE checkpoints SET unread_at=NULL WHERE agent=? AND origin=? AND unread_at=?',
-      [agent, origin, stamp],
-    );
+  Future<void> markRead(String agent, Map<String, int> stamps) => db.run((d) {
+    for (final entry in stamps.entries) {
+      d.execute(
+        'UPDATE checkpoints SET unread_at=NULL WHERE agent=? AND origin=? AND unread_at=?',
+        [agent, entry.key, entry.value],
+      );
+    }
   });
 
   Future<Map<String, Journal>> load({bool includeReports = true}) => db.run((

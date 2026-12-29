@@ -1,3 +1,4 @@
+import 'stock/market_hours_page.dart';
 import 'common/scroll_edges.dart';
 import '../services/platform/cloud_backend.dart';
 import '../services/platform/platform_services.dart';
@@ -207,7 +208,7 @@ class _SettingsPageState extends State<SettingsPage> {
         scrolledUnderElevation: 0,
         title: Text(
           SettingsConfig.settingsTitle,
-          style: TextStyles.sectionTitle.copyWith(fontSize: 17),
+          style: TextStyles.appBarTitle,
         ),
         centerTitle: true,
       ),
@@ -679,7 +680,20 @@ class _SettingsPageState extends State<SettingsPage> {
         borderRadius: BorderRadius.circular(14),
         clipBehavior: Clip.antiAlias,
         child: Column(
-          children: [_buildFeeTile(), _buildGroupDivider(), _buildSortTile()],
+          children: [
+            _buildFeeTile(),
+            _buildGroupDivider(),
+            _buildGroupItem(
+              icon: Icons.schedule_rounded,
+              iconColor: AppColors.accent,
+              label: L10n.t('marketHours'),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const MarketHoursPage()),
+              ),
+            ),
+            _buildGroupDivider(),
+            _buildSortTile(),
+          ],
         ),
       ),
     );

@@ -1,3 +1,4 @@
+import 'package:assets/utils/market_hours.dart';
 import 'package:assets/config/stock_config.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/models/stock_search_models.dart';
@@ -165,6 +166,26 @@ void main() {
     expect(series.points.map((p) => p.totalProfit), [10, 20]);
     expect(series.baseline, 0);
     expect(series.latest!.session!.capital, 100);
+    const hk = 'Asia/Hong_Kong';
+    await SettingsService.setMarketHours(hk, (open: 600, close: 900));
+    expect(
+      (await IcloudStorage.loadLocalTodayProfit(now: now)).latest!.totalProfit,
+      20,
+    );
+    await SettingsService.setMarketHours(hk, MarketHours.presets[hk]!.hours);
+    await SettingsService.setMarketHours('America/New_York', (
+      open: 570,
+      close: 955,
+    ));
+    expect((await IcloudStorage.loadLocalTodayProfit(now: now)).latest, isNull);
+    await SettingsService.setMarketHours('America/New_York', (
+      open: 570,
+      close: 960,
+    ));
+    expect(
+      (await IcloudStorage.loadLocalTodayProfit(now: now)).latest!.totalProfit,
+      20,
+    );
     final hidden = await IcloudStorage.clearLocalTodayProfit(
       series.day,
       0,
@@ -178,5 +199,93 @@ void main() {
       )).latest,
       isNull,
     );
+  });
+
+  test('六个市场按当地时间配置，特别收盘和历史收盘不变', () {
+    addTearDown(() => MarketHours.apply({}));
+    const zone = 'America/New_York';
+    final officialClose = ExchangeSession.closeOn(zone, now);
+    MarketHours.apply({
+      for (final z in MarketHours.presets.keys) MarketHours.key(z): [600, 840],
+    });
+    for (final z in MarketHours.presets.keys) {
+      final w = StockSession.at(z, DateTime.utc(2026, 12, 29, 16));
+      expect(w.close.difference(w.open), const Duration(hours: 4), reason: z);
+      expect(
+        StockSession.at(
+          z,
+          w.open.subtract(const Duration(seconds: 1)),
+        ).nextOpen,
+        w.open,
+      );
+      expect(StockSession.at(z, w.open).open, w.open);
+    }
+    expect(
+      StockSession.at('Europe/London', now).close,
+      DateTime.utc(2026, 12, 24, 12, 30),
+    );
+    final us = StockSession.at(zone, now);
+    expect(us.open, DateTime.utc(2026, 12, 28, 15));
+    expect(us.previousClose, DateTime.utc(2026, 12, 24, 18));
+    expect(us.close, DateTime.utc(2026, 12, 28, 19));
+    expect(ExchangeSession.closeOn(zone, now), officialClose);
+    expect(
+      StockSession.at(
+        zone,
+        now,
+        official: true,
+      ).close.isAtSameMomentAs(officialClose!),
+      isTrue,
+    );
+    MarketHours.apply({
+      MarketHours.key(zone): [600, 600],
+    });
+    expect(MarketHours.get(zone), MarketHours.presets[zone]!.hours);
+  });
+  test('持久化时间，按前收时间分配成交，拒绝越界报价，恢复默认后按原时段计算', () async {
+    const zone = 'America/New_York';
+    await SettingsService.setSyncSettings(false);
+    final defaults = MarketHours.presets[zone]!.hours;
+    addTearDown(() => SettingsService.setMarketHours(zone, defaults));
+    await expectLater(
+      SettingsService.setMarketHours(zone, (open: 700, close: 600)),
+      throwsArgumentError,
+    );
+    final data = StockSnapshot(
+      [stock(price: 12)],
+      {
+        'TEST': [
+          trade(price: 9).copyWith(date: DateTime.utc(2026, 12, 28, 20, 30)),
+        ],
+      },
+      {},
+    );
+    final t = DateTime.utc(2026, 12, 29, 16);
+    Future<SessionProfit?> result() => StockSessionProfit.calculate(
+      ledger: data,
+      stocks: data.stocks,
+      quotes: {'105.TEST': quote(t)},
+      service: StockQuoteService(),
+      now: t,
+    );
+    expect((await result())!.amount, 20);
+    await SettingsService.setMarketHours(zone, (open: 600, close: 900));
+    MarketHours.apply({});
+    await SettingsService.reload();
+    expect(MarketHours.get(zone), (open: 600, close: 900));
+    final updated = (await result())!;
+    expect(updated.amount, 30);
+    expect(
+      SessionProfit.fromJson(updated.toJson()).schedule,
+      MarketHours.signature([zone]),
+    );
+    await SettingsService.setMarketHours(zone, (open: 600, close: 660));
+    expect((await result())!.amount, 30);
+    await SettingsService.setMarketHours(zone, (open: 600, close: 659));
+    await expectLater(result(), throwsFormatException);
+    await SettingsService.setMarketHours(zone, (open: 680, close: 960));
+    await expectLater(result(), throwsFormatException);
+    await SettingsService.setMarketHours(zone, defaults);
+    expect((await result())!.amount, 20);
   });
 }

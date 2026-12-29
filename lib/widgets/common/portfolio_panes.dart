@@ -18,14 +18,17 @@ final _revealTickers = Expando<Ticker>();
 void revealVertically(BuildContext anchor, {double alignment = 0}) {
   final render = anchor.findRenderObject();
   if (render == null || !render.attached) return;
+  var targetBox = render;
   ScrollableState? state;
   anchor.visitAncestorElements((element) {
     final widget = element.widget;
-    if (widget is Scrollable &&
-        axisDirectionToAxis(widget.axisDirection) == Axis.vertical) {
+    if (widget is! Scrollable) return true;
+    if (axisDirectionToAxis(widget.axisDirection) == Axis.vertical) {
       state = (element as StatefulElement).state as ScrollableState;
       return false;
     }
+    // Reveal the horizontal strip as a unit in its parent vertical viewport.
+    targetBox = element.findRenderObject() ?? targetBox;
     return true;
   });
   final scrollable = state;
@@ -36,9 +39,9 @@ void revealVertically(BuildContext anchor, {double alignment = 0}) {
       !position.hasContentDimensions) {
     return;
   }
-  final viewport = RenderAbstractViewport.maybeOf(render);
+  final viewport = RenderAbstractViewport.maybeOf(targetBox);
   if (viewport == null) return;
-  final target = viewport.getOffsetToReveal(render, alignment).offset;
+  final target = viewport.getOffsetToReveal(targetBox, alignment).offset;
   final start = position.pixels;
   double end() =>
       target.clamp(position.minScrollExtent, position.maxScrollExtent);

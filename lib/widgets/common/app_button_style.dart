@@ -7,6 +7,13 @@ import 'app_borders.dart';
 class AppButtonStyle {
   AppButtonStyle._();
 
+  static ButtonStyle inlineAction(TextStyle textStyle) => TextButton.styleFrom(
+    padding: EdgeInsets.zero,
+    minimumSize: const Size.square(44),
+    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+    textStyle: textStyle,
+  );
+
   static Duration duration(BuildContext context, [int milliseconds = 160]) =>
       Duration(
         milliseconds: MediaQuery.disableAnimationsOf(context)

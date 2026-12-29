@@ -27,6 +27,8 @@
 - [ ] Apple 操作前回读在售版、目标草稿、审核队列、处理中及已上传构建。核对 `pubspec.yaml`、构建参数和后台，避免本地与 CI 号段冲突。复用包须核实源码与正式配置、验证证据、构建 ID、处理状态 `VALID` 和分发资格。内部专用包不能转外测或送审。
 - [ ] 数据格式或同步协议变化时，先验证升级、备份恢复、失败回滚和新旧客户端边界。预先确定异常时如何暂停分阶段发布、修正文案或发修复版。移动 tag 无法回退已安装的 App。
 
+- [ ] 发布 App 构建前对照[交易所日历](docs/sync-storage.md#交易所日历)核查新增年度、临时休市、半日市及延迟开盘。按公告更新[静态文件与内置副本](docs/market-calendar.md)，回读远端并核对覆盖范围，运行 `flutter test test/services/market_calendar_test.dart test/services/holiday_session_test.dart test/services/exchange_close_test.dart test/services/stock_session_profit_test.dart`。
+
 ## 2. 新构建检查与上传
 
 - [ ] 先查磁盘空间、Flutter、Xcode 和 SDK 版本及 Apple 上传期限、证书与描述文件有效期、团队和 API 权限。审查依赖、许可、锁文件、最低系统、隐私清单、权限用途及日志脱敏。核对[生产 Pro 配置](scripts/README.md#pro-发布配置)，排除演示或测试参数。

@@ -1,5 +1,5 @@
-• Perbarui dari build 150 tanpa menghapus aplikasi dan periksa model setiap agen. Riset dari build 133 atau lebih lama tidak diimpor.
-• Periksa saham AS saat tengah malam dan akhir pekan, transaksi, biaya, posisi ditutup, dan grafik.
+• Perbarui dari build 151 tanpa menghapus aplikasi dan periksa model setiap agen. Riset dari build 133 atau lebih lama tidak diimpor.
+• Periksa pembaruan otomatis kalender bursa dan mode offline, laba rugi harian selama libur panjang, waktu buka kembali, dan jumlah pesan belum dibaca per agen.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

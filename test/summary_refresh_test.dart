@@ -894,7 +894,12 @@ void main() {
       final collapse = tester.getRect(
         find.widgetWithIcon(TextButton, Icons.expand_less),
       );
-      expect(collapse.size, toggleRect.size);
+      expect(collapse.size, Size(toggleRect.width, 44));
+      final help = tester.getRect(
+        find.byKey(const ValueKey('profit-chart-help')),
+      );
+      expect(help.height, 44);
+      expect(help.center.dy, collapse.center.dy);
       expect(collapse.top - ranges.bottom, closeTo(2, .01));
       expect(
         tester.getRect(find.byType(SummaryCardFrame)).bottom - collapse.bottom,

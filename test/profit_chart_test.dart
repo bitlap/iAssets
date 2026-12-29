@@ -651,7 +651,7 @@ void main() {
                     .bottom,
             closeTo(2, .01),
           );
-          expect(expandedRect.size, rect.size);
+          expect(expandedRect.size, Size(rect.width, 44));
           expect(expandedRect.top, greaterThan(rect.top));
           expect(
             expandedRect.bottom,

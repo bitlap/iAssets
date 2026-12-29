@@ -31,6 +31,14 @@ class AppSlidingTabTrack extends StatelessWidget {
 
   final Widget child;
 
+  static BoxDecoration get nestedSelectionDecoration => BoxDecoration(
+    color: AppColors.isDark ? AppColors.surfaceElevated : Colors.white,
+    borderRadius: selectionRadius,
+    boxShadow: const [
+      BoxShadow(color: Color(0x20000000), blurRadius: 4, offset: Offset(0, 1)),
+    ],
+  );
+
   static BoxDecoration get selectionDecoration => BoxDecoration(
     color: AppColors.primaryButton,
     gradient: LinearGradient(

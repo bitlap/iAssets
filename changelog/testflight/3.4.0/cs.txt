@@ -1,5 +1,5 @@
-• Aktualizujte ze sestavení 150 bez smazání aplikace a ověřte modely agentů. Výzkum ze sestavení 133 a starších se nepřenese.
-• Ověřte výsledek amerických akcií přes půlnoc a víkend, obchody, poplatky, uzavřené pozice a graf.
+• Aktualizujte ze sestavení 151 bez smazání aplikace a ověřte modely agentů. Výzkum ze sestavení 133 a starších se nepřenese.
+• Ověřte automatickou aktualizaci kalendáře i režim offline, denní zisk a ztrátu o svátcích, čas otevření a počet nepřečtených zpráv u každého agenta.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

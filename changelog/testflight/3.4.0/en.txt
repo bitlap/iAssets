@@ -1,5 +1,5 @@
-• Update from build 150 without deleting the app and check each agent’s linked model. Research from build 133 or earlier won’t transfer.
-• Check US stock P&L across midnight and weekends. Verify trades, fees, closed positions and the chart.
+• Update from build 151 without deleting the app and check each agent’s linked model. Research from build 133 or earlier won’t transfer.
+• Check automatic and offline market calendars, daily P&L over long holidays, reopening times and unread counts per agent.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

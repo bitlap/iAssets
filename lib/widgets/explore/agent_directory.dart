@@ -219,7 +219,9 @@ class _AgentDirectoryState extends State<_AgentDirectory> {
 }
 
 class _AgentStrip extends StatefulWidget {
+  final ResearchDesk desk;
   const _AgentStrip({
+    required this.desk,
     required this.agents,
     required this.selectedId,
     required this.onPick,
@@ -250,21 +252,60 @@ class _AgentStripState extends State<_AgentStrip> {
   @override
   Widget build(BuildContext context) => SingleChildScrollView(
     scrollDirection: Axis.horizontal,
-    child: Row(
-      spacing: AppLayout.sectionGap,
+    child: ListenableBuilder(
+      listenable: widget.desk,
+      builder: (context, _) => Row(
+        spacing: AppLayout.sectionGap,
+        children: [
+          for (final (i, a) in widget.agents.indexed)
+            KeyedSubtree(
+              key: a.id == widget.selectedId ? selected : null,
+              child: _choice(i, a),
+            ),
+        ],
+      ),
+    ),
+  );
+
+  Widget _choice(int index, ResearchAgent agent) {
+    final count = widget.desk.agentUnreadSourceCount(agent.id);
+    return Stack(
+      alignment: AlignmentDirectional.centerStart,
       children: [
-        for (final (i, a) in widget.agents.indexed)
-          KeyedSubtree(
-            key: a.id == widget.selectedId ? selected : null,
-            child: appChoiceChip(
-              embedded: true,
-              key: ValueKey('agent-choice-${a.id}'),
-              label: Text(a.name, maxLines: 1, overflow: TextOverflow.ellipsis),
-              selected: a.id == widget.selectedId,
-              onSelected: (_) => widget.onPick(i),
+        appChoiceChip(
+          embedded: true,
+          key: ValueKey('agent-choice-${agent.id}'),
+          label: Padding(
+            padding: EdgeInsetsDirectional.only(
+              end: count > 99
+                  ? 20
+                  : count > 9
+                  ? 13
+                  : count > 0
+                  ? 8
+                  : 0,
+            ),
+            child: Text(
+              agent.name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          selected: agent.id == widget.selectedId,
+          onSelected: (_) => widget.onPick(index),
+        ),
+        if (count > 0)
+          PositionedDirectional(
+            top: 0,
+            end: 0,
+            child: IgnorePointer(
+              child: ExploreUnreadBadge(
+                count,
+                key: ValueKey('agent-unread-${agent.id}'),
+              ),
             ),
           ),
       ],
-    ),
-  );
+    );
+  }
 }

@@ -10,6 +10,7 @@ import 'package:assets/services/stock_quote_service.dart';
 import 'package:assets/services/stock_search_service.dart';
 import 'package:assets/services/tencent_quote_service.dart';
 import 'package:assets/services/yahoo_quote_service.dart';
+import 'package:assets/utils/exchange_session.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -48,7 +49,9 @@ void main() {
 
   test('可展示无行情时间的价格，采样则回退到带时间的来源并拒绝倒退', () async {
     final s = stock('TIME_SAMPLE', market: 'NASDAQ', id: '105');
-    final latest = DateTime.now().toUtc().subtract(const Duration(minutes: 1));
+    final now = DateTime.now().toUtc();
+    final session = StockSession.at('America/New_York', now, official: true);
+    final latest = now.isAfter(session.close) ? session.close : now;
     var timestamp = latest;
     var fallbackCalls = 0;
     await http.runWithClient(

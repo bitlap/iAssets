@@ -9,6 +9,7 @@ import '../../utils/annual_dividend_contribution.dart';
 import '../../utils/annual_income.dart';
 import '../../utils/currency_util.dart';
 import '../common/app_colors.dart';
+import '../common/app_button_style.dart';
 import '../common/app_ui.dart';
 import '../dividend/dividend_receipt_card.dart';
 
@@ -71,12 +72,7 @@ class AnnualDividendCard extends StatelessWidget {
       action: TextButton(
         key: const ValueKey('annual-view-dividend-records'),
         onPressed: onViewRecords,
-        style: TextButton.styleFrom(
-          padding: EdgeInsets.zero,
-          minimumSize: const Size(44, 0),
-          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-          textStyle: TextStyles.body13Bold,
-        ),
+        style: AppButtonStyle.inlineAction(TextStyles.body13Bold),
         child: Text(L10n.t('dividendOverviewTitle')),
       ),
     );
