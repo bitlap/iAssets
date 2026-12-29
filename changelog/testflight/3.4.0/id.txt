@@ -1,5 +1,5 @@
-• Simpan penilaian dan catatan di bagian bawah laporan. Batalkan penghapusan dan pastikan laporan serta catatan tetap ada.
-• Di dialog penghapusan model, periksa pemberitahuan kunci API lokal dan daftar agen yang hanya akan diputus dari model.
+• Baca petunjuk di bawah laporan. Tulis hal yang terlewat di komentar dan indikator yang ingin dipantau di catatan.
+• Aktifkan memori jangka panjang dan simpan. Periksa apakah laporan terkait berikutnya membahas hal yang terlewat dan menilai indikator dengan data baru.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

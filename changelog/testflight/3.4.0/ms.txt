@@ -1,5 +1,5 @@
-• Simpan penilaian dan nota di bahagian bawah laporan. Batalkan pemadaman dan pastikan laporan serta nota masih ada.
-• Dalam dialog pembuangan model, semak notis kunci API setempat dan senarai ejen yang hanya akan dinyahpaut.
+• Baca panduan di bawah laporan. Nyatakan perkara yang terlepas dalam komen dan catat penunjuk untuk dipantau.
+• Aktifkan ingatan jangka panjang dan simpan. Semak sama ada laporan berkaitan seterusnya membincangkan perkara itu dan menilai penunjuk berdasarkan data baharu.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

@@ -753,24 +753,22 @@ class _ReportContributionsState extends State<_ReportContributions>
     );
   }
 
-  Widget _reportInput(
-    bool note,
-    TextEditingController controller,
-    int limit, {
-    String? hint,
-  }) => TextField(
-    key: ValueKey(note ? 'report-note' : 'report-comment'),
-    style: TextStyles.inputText,
-    controller: controller,
-    enabled: !busy,
-    enableSuggestions: false,
-    autocorrect: false,
-    maxLength: limit,
-    minLines: 2,
-    maxLines: 5,
-    decoration: appInputDecoration().copyWith(hintText: hint),
-    onChanged: (_) => setState(() {}),
-  );
+  Widget _reportInput(bool note, TextEditingController controller, int limit) =>
+      TextField(
+        key: ValueKey(note ? 'report-note' : 'report-comment'),
+        style: TextStyles.inputText,
+        controller: controller,
+        enabled: !busy,
+        enableSuggestions: false,
+        autocorrect: false,
+        maxLength: limit,
+        minLines: 2,
+        maxLines: 5,
+        decoration: appInputDecoration(
+          hintText: L10n.t(note ? 'researchNoteHint' : 'reportComment'),
+        ).copyWith(hintMaxLines: 5),
+        onChanged: (_) => setState(() {}),
+      );
 
   Widget _contributionField({
     required IconData icon,
@@ -840,12 +838,7 @@ class _ReportContributionsState extends State<_ReportContributions>
                 ),
             ],
           ),
-          input: _reportInput(
-            false,
-            comment,
-            500,
-            hint: L10n.t('reportComment'),
-          ),
+          input: _reportInput(false, comment, 500),
         ),
       ],
     );

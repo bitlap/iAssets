@@ -1,5 +1,5 @@
-• Salva una valutazione e una nota in fondo al report. Annulla l’eliminazione e verifica che il report e la nota siano ancora presenti.
-• Nella finestra di eliminazione del modello controlla l’avviso sulla chiave API locale e l’elenco degli agenti che verranno solo scollegati.
+• Leggi i suggerimenti in fondo al report. Segnala una lacuna nel commento e annota un indicatore da seguire.
+• Attiva la memoria a lungo termine e salva. Verifica se il prossimo report pertinente affronta la lacuna e confronta l’indicatore con i nuovi dati.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

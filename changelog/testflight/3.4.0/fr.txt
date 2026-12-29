@@ -1,5 +1,5 @@
-• Enregistrez une évaluation et une note en bas du rapport. Annulez la suppression et vérifiez que le rapport et la note sont conservés.
-• Dans la boîte de dialogue de suppression du modèle, vérifiez le message sur la clé API locale et la liste des agents à dissocier.
+• Consultez les indications sous le rapport. Signalez un oubli dans votre commentaire et notez un indicateur à suivre.
+• Activez la mémoire à long terme et enregistrez. Vérifiez si le prochain rapport pertinent traite cet oubli et examine l’indicateur à partir de nouvelles données.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

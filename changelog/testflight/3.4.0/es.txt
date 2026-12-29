@@ -1,5 +1,5 @@
-• Guarda una valoración y una nota al pie del informe. Cancela la eliminación y comprueba que se conservan el informe y la nota.
-• En el diálogo de eliminación del modelo, revisa el aviso sobre la clave API local y la lista de agentes que solo se desvincularán.
+• Revisa las sugerencias al pie del informe. Señala una omisión en tu comentario y anota un indicador que quieras seguir.
+• Activa la memoria a largo plazo y guarda los cambios. Comprueba si el siguiente informe relacionado aborda la omisión y contrasta el indicador con datos nuevos.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no pueden importar copias con datos de cuentas en formato 4. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

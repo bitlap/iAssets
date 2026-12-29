@@ -1,5 +1,5 @@
-• Tallenna arvio ja muistiinpano raportin lopussa. Peru poisto ja tarkista, että raportti ja muistiinpano säilyvät.
-• Tarkista mallin poistoikkunassa paikallista API-avainta koskeva ilmoitus ja luettelo agenteista, joilta poistetaan vain yhteys malliin.
+• Lue raportin alla olevat vihjeet. Kerro kommentissa, mitä puuttui, ja kirjaa muistiinpanoon seurattava tunnusluku.
+• Ota pitkäkestoinen muisti käyttöön ja tallenna. Tarkista, käsitelläänkö puute seuraavassa aiheeseen liittyvässä raportissa ja arvioidaanko tunnuslukua uusien tietojen avulla.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

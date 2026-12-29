@@ -1,5 +1,5 @@
-• Zapisz ocenę i notatkę u dołu raportu. Anuluj usuwanie i sprawdź, czy raport i notatka pozostały na miejscu.
-• W oknie usuwania modelu sprawdź komunikat o lokalnym kluczu API i listę agentów, którzy zostaną tylko odłączeni.
+• Sprawdź podpowiedzi pod raportem. W komentarzu wskaż, co pominięto, a w notatce zapisz wskaźnik do śledzenia.
+• Włącz pamięć długoterminową i zapisz zmiany. Sprawdź, czy kolejny powiązany raport uwzględnia pominiętą kwestię i ocenia wskaźnik na podstawie nowych danych.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

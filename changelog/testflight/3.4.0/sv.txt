@@ -1,5 +1,5 @@
-• Spara ett betyg och en anteckning längst ned i rapporten. Avbryt raderingen och kontrollera att rapporten och anteckningen finns kvar.
-• Kontrollera meddelandet om den lokala API-nyckeln och listan över agenter som bara kopplas från i dialogrutan för att ta bort modellen.
+• Läs tipsen under rapporten. Påpeka en brist i kommentaren och skriv ett nyckeltal att följa i anteckningen.
+• Aktivera långtidsminnet och spara. Kontrollera om nästa relevanta rapport tar upp bristen och granskar nyckeltalet med nya uppgifter.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

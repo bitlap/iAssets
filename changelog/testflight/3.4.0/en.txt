@@ -1,5 +1,5 @@
-• Save a rating and note at the bottom of a report. Tap Delete, then cancel and check that the report and note remain.
-• Open the model deletion dialog. Check the local API key notice and the list of agents that will only be unlinked.
+• Check the hints below a report. Flag an omission in your feedback and record a metric to track in your notes.
+• Enable long-term memory and save. In the next related report, check whether the analysis addresses the gap and reviews the metric against new evidence.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

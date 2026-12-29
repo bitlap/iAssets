@@ -484,6 +484,14 @@ void main() {
           t.getBottomLeft(key('rating-5')).dy,
       closeTo(AppFormSpacing.label, 0.01),
     );
+    for (final field in {
+      'report-comment': 'reportComment',
+      'report-note': 'researchNoteHint',
+    }.entries) {
+      final input = t.widget<TextField>(key(field.key));
+      expect(input.decoration!.hintText, L10n.t(field.value));
+      expect(input.controller!.text, isEmpty);
+    }
     expect(t.getSize(key('rating-5')).width, greaterThanOrEqualTo(44));
     await tap('rating-5');
     expect(t.widget<SwitchListTile>(key('report-memory')).value, isTrue);

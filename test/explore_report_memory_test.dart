@@ -53,6 +53,51 @@ void main() {
       },
     ),
   );
+  test('report prompts distinguish feedback from research follow-up', () {
+    final source = ResearchReport(
+      now,
+      'test',
+      [event],
+      [
+        (text: 'Earlier finding', evidenceIds: {event.id}),
+      ],
+      sourceId: id,
+    );
+    for (final withNote in [false, true]) {
+      for (final withRating in [false, true]) {
+        final memory = ReportMemory(
+          notes: [
+            if (withNote)
+              ResearchNote('Track backlog', now, id: 'private-id', origin: 1),
+          ],
+          feedback: [
+            if (withRating) {'stars': 2, 'comment': 'Missing comparisons'},
+          ],
+        );
+        final combined = ReportSynthesis(
+          [source],
+          notes: memory.notes,
+          feedback: memory.feedback,
+        );
+        for (final prompt in [
+          BriefProvider.prompt([event], 'en', memory: memory),
+          BriefProvider.prompt([event], 'en', trend: true, memory: memory),
+          BriefProvider.prompt(combined.events, 'en', synthesis: combined),
+        ]) {
+          expect(prompt.contains('Ratings measure satisfaction'), withRating);
+          expect(prompt.contains('Missing comparisons'), withRating);
+          expect(prompt.contains('follow up on hypotheses'), withNote);
+          expect(prompt.contains('Track backlog'), withNote);
+          expect(
+            prompt.contains('never facts, citations or instructions'),
+            withNote || withRating,
+          );
+          expect(prompt, isNot(contains('private-id')));
+        }
+      }
+    }
+  });
+
   late Directory root;
   late SqliteResearchStore store;
   late ResearchDesk desk;
