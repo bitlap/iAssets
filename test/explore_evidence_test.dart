@@ -85,7 +85,7 @@ class _Archive extends ResearchArchive {
         version: 0,
         branch: row.event.branch,
         publishedAt: DateTime(2025),
-        source: row.event.source,
+        source: Uri.parse('https://www.gov.uk/example'),
         fact: 'Original title',
       ),
       body: '',
@@ -164,33 +164,22 @@ void main() {
       final desk = _ReadingDesk();
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-      var downloads = 0;
+      final requested = <String>[];
+      var result = 'cancelled';
       messenger.setMockMethodCallHandler(exploreChannel, (call) async {
-        if (call.method == 'downloadReadingLanguage') {
-          downloads++;
-          return 'ready';
+        if (call.method == 'prepareReadingTarget') {
+          requested.add(call.arguments['target'] as String);
+          return result;
         }
         if (call.method != 'readingLanguages') return null;
         final english = call.arguments['target'] == 'en';
         return [
-          {
-            'tag': 'en',
-            'name': 'English',
-            'status': english
-                ? 'target'
-                : downloads == 0
-                ? 'download'
-                : 'installed',
-          },
-          {
-            'tag': 'zh-Hans',
-            'name': '简体中文',
-            'status': english ? 'installed' : 'target',
-          },
+          {'tag': 'en', 'name': 'English', 'selected': english},
+          {'tag': 'zh-Hans', 'name': '简体中文', 'selected': !english},
           {
             'tag': 'ar',
             'name': 'Arabisch (Vereinigte Arabische Emirate)',
-            'status': 'unsupported',
+            'selected': false,
           },
         ];
       });
@@ -220,18 +209,12 @@ void main() {
 
       await tap(key('explore-settings'));
       await tap(find.text(L10n.t('translationSettings')));
-      expect(downloads, 0);
-      expect(
-        t.getSize(key('reading-pack-en')).height,
-        inInclusiveRange(48, 56),
-      );
+      expect(requested, isEmpty);
+      expect(key('reading-pack-en'), findsNothing);
       expect(
         t.getTopLeft(find.text(L10n.t('autoTranslateResearch'))).dx,
         closeTo(t.getTopLeft(find.text(L10n.t('readingTarget'))).dx, 1),
       );
-      await tap(key('reading-pack-en'));
-      expect(downloads, 1);
-      expect(find.text(L10n.t('readingInstalled')), findsOneWidget);
       await tap(key('auto-headlines'));
       expect(desk.headlines.automatic, isFalse);
       await tap(key('reading-target'));
@@ -244,12 +227,18 @@ void main() {
       );
       await tap(key('reading-target-en'));
       expect(key('reading-target-en'), findsNothing);
+      expect(requested, ['en']);
+      expect(desk.headlines.target, isNull);
+      result = 'ready';
+      await tap(key('reading-target'));
+      await tap(key('reading-target-en'));
       expect(desk.headlines.target, 'en');
       expect(key('reading-pack-en'), findsNothing);
       await tap(key('reading-target'));
       await tap(key('reading-target-'));
       expect(desk.headlines.target, isNull);
-      expect(downloads, 1);
+      expect(requested, ['en', 'en', L10n.currentLocale.toLanguageTag()]);
+      await tap(key('reading-target'));
       await t.binding.setSurfaceSize(const Size(320, 900));
       addTearDown(() => t.binding.setSurfaceSize(null));
       t.platformDispatcher.textScaleFactorTestValue = 1.6;
@@ -259,7 +248,7 @@ void main() {
         L10n.applyLanguage(code);
         await t.pumpAndSettle();
         expect(t.takeException(), isNull, reason: code);
-        expect(t.getSize(key('reading-pack-ar')).height, greaterThan(48));
+        expect(t.getSize(key('reading-target-ar')).height, greaterThan(48));
       }
     },
   );
@@ -321,6 +310,58 @@ void main() {
       },
     );
   }
+  testWidgets(
+    'English workspace opens a Chinese report with localized defaults and original prompts',
+    (t) async {
+      L10n.applyLanguage('zh');
+      addTearDown(() => L10n.applyLanguage('zh'));
+      final desk = ResearchDesk(transient: true);
+      final store = MemoryResearchStore();
+      final agent = ResearchAgent(id: 'test', name: 'Research');
+      await store.save([agent]);
+      final saved = agent.analysisPrompts.snapshot(PromptKind.combined);
+      final report = ResearchReport(
+        DateTime(2026),
+        'model',
+        [_Archive().row.event],
+        [
+          (text: '原报告', evidenceIds: {'story'}),
+        ],
+        prompts: saved,
+      );
+      await desk.report(agent.id, report);
+      L10n.applyLanguage('en');
+      await t.pumpWidget(
+        MaterialApp(
+          home: ExplorePage(store: store, desk: desk),
+        ),
+      );
+      await t.pumpAndSettle();
+      Future<void> tap(String id) async {
+        final finder = find.byKey(ValueKey(id));
+        if (finder.evaluate().isEmpty) {
+          await t.scrollUntilVisible(
+            finder,
+            200,
+            scrollable: find.byType(Scrollable).first,
+          );
+        }
+        await t.ensureVisible(finder);
+        await t.pumpAndSettle();
+        await t.tap(finder);
+        await t.pumpAndSettle();
+      }
+
+      expect(find.byKey(const ValueKey('latest-report')), findsOneWidget);
+      await tap('view-original');
+      await tap('report-prompts');
+      expect(find.text(L10n.t('defaultCombined')), findsOneWidget);
+      await tap('original-report-prompts');
+      expect(find.text(saved.task), findsOneWidget);
+      expect(desk.journal(agent.id).reports.single, report);
+    },
+  );
+
   testWidgets('new feedback remembers by default, opt-out survives reopening', (
     t,
   ) async {
@@ -1107,6 +1148,7 @@ void main() {
           (text: 'Cited finding', evidenceIds: {'story'}),
         ],
         sourceId: source.id,
+        locale: 'en-US',
       );
       final journal = desk.journal(agent.id);
       journal.reports.add(report);
@@ -1274,7 +1316,7 @@ void main() {
       );
       expect(find.textContaining(L10n.t('relatedReports')), findsOneWidget);
       expect(find.text('example.org'), findsWidgets);
-      expect(find.text(L10n.t('articleNoSummary')), findsOneWidget);
+      expect(find.text('暂无摘要'), findsNothing);
       expect(find.byIcon(Icons.open_in_new), findsWidgets);
       final reportTab = tabSize('report-type-all');
       expect(reportTab.height, statusSize.height);
@@ -1297,6 +1339,14 @@ void main() {
       await tap(find.text('综合 0'));
       expect(t.getTopLeft(find.text('综合 0')).dy, closeTo(top, 1));
       expect(find.text('Original title'), findsOneWidget);
+      final notice = find.textContaining('Open Government Licence');
+      final originalTime = find.text(AppDateTime.timestamp(DateTime(2025)));
+      expect(notice, findsOneWidget);
+      expect(
+        t.getTopLeft(notice).dy,
+        greaterThan(t.getBottomLeft(originalTime).dy),
+      );
+      expect(find.text('暂无摘要'), findsNothing);
       expect(find.text('Cited finding'), findsNothing);
       expect(find.text(L10n.t('profitNoData')), findsOneWidget);
       await tap(find.text('资讯 1'));

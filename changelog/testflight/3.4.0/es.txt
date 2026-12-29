@@ -1,5 +1,5 @@
-• Abre una noticia traducida y comprueba que el titular y el resumen aparezcan en ambos idiomas. Toca el dominio para abrir el artículo completo.
-• En iOS 26 o posterior, cambia el idioma de destino y descarga un paquete de idioma. Vuelve al texto original de las noticias y los informes.
+• Activa el uso compartido antes de probar la conexión de un modelo nuevo. Desactívalo al editarlo y comprueba que no afecte a otros modelos.
+• Cambia el idioma de la app, abre un informe anterior y compara las instrucciones predefinidas con las originales.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no pueden importar copias con datos de cuentas en formato 4. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

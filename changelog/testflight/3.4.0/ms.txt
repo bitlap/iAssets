@@ -1,5 +1,5 @@
-• Buka berita terjemahan dan semak tajuk serta ringkasan dalam kedua-dua bahasa. Ketik domain untuk membaca artikel penuh.
-• Pada iOS 26 atau lebih baharu, tukar bahasa sasaran dan muat turun pek bahasa. Kembali ke teks asal berita dan laporan.
+• Hidupkan perkongsian sebelum menguji sambungan model baharu. Matikan semasa menyunting dan pastikan model lain tidak terjejas.
+• Tukar bahasa aplikasi, buka laporan terdahulu dan bandingkan arahan pratetap dengan teks asal.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

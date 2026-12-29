@@ -169,15 +169,11 @@ const Map<String, String> stringsDe = {
   "translationSettings": "Übersetzungseinstellungen",
   "readingTarget": "Zielsprache",
   "readingFollowApp": "App-Sprache verwenden",
-  "readingPacks": "Offline-Sprachen",
-  "readingInstalled": "Installiert",
-  "readingDownload": "Laden",
   "readingUnsupported": "Nicht unterstützt",
   "translationSameLanguage": "Der Text ist bereits in der Zielsprache",
   "translationUnavailable":
       "Übersetzung nicht verfügbar. Prüfe die geladenen Sprachen.",
   "articleAiNotice": "Von KI erstellt. Fehler sind möglich. Bitte mit dem Original abgleichen.",
-  "articleNoSummary": "Keine Zusammenfassung verfügbar",
   "inputSummary": "Kurzfassungen",
   "inputHeadline": "Nur Titel",
   "originalsRead": "Abgerufene Originale",
@@ -208,7 +204,9 @@ const Map<String, String> stringsDe = {
   "webToolsHint": "Das Modell kann öffentliche Titel und Links suchen.",
   "webArticleHint": "iAssets kann Auszüge öffentlicher Artikel an das Modell senden. Zusatzkosten sind möglich.",
   "allowSharing": "Freigabe erlauben",
-  "modelSharing": "Dürfen alle Agenten mit diesem Modell Daten für manuelle und geplante Berichte senden? Du kannst die Freigabe im Datenschutzbereich widerrufen.",
+  "modelSharing":
+      "Aktiviere die Freigabe für dieses Modell unter „KI-Modelle“.",
+  "modelSharingScope": "Gilt für alle Agenten, die dieses Modell nutzen, auch für geplante Berichte.",
   "addNewsSource": "Nachrichtenquelle hinzufügen",
   "exploreModel": "KI-Modelle",
   "shareReportNotes":
@@ -266,7 +264,6 @@ const Map<String, String> stringsDe = {
   "exploreCompany": "Unternehmensanalyse",
   "researchCompanyDesc":
       "Ergebnisse, Geschäftsentwicklung, Meldungen und Risiken prüfen.",
-  "researchPrivacy": "Datenschutz",
   "researchDisclaimer": "Recherchen werden auf dem Gerät gespeichert. Für Berichte erhält das Modell Namen und Kürzel verknüpfter Aktien, öffentliche Nachrichten, Anweisungen und freigegebene Notizen und Bewertungen. Externe Dienste können Gebühren erheben und Daten speichern. Keine Anlageberatung.",
   "exploreReport": "Recherchebericht",
   "exploreNotice": "Die KI-Research kann Fehler enthalten und ist keine Anlageberatung. Prüfe die Originalquellen.",

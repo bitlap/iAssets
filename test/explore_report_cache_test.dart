@@ -57,19 +57,11 @@ void main() {
         a.id,
         budget: ResearchCredential(a).budget,
       );
-      var promptsShown = 0;
-      final denied = await desk.requestReport(
-        a,
-        packet,
-        sourceId: origin,
-        requestSharing: () async {
-          promptsShown++;
-          return false;
-        },
+      final denied = await desk.requestReport(a, packet, sourceId: origin);
+      expect(
+        denied!.failure,
+        isA<ResearchFailure>().having((e) => e.key, 'reason', 'modelSharing'),
       );
-      expect(denied!.cancelled, isTrue);
-      expect(promptsShown, 1);
-      expect(desk.manualReport(a.id), isNull);
       expect((await calls.usage()).total, 0);
       final prompts = a.prompts.resolved();
       final language = L10n.currentLocale.toLanguageTag();
@@ -95,14 +87,7 @@ void main() {
       await seed(
         ModelRequest(profile, packet, language, null, prompts: prompts),
       );
-      final first = await desk.requestReport(
-        a,
-        packet,
-        sourceId: origin,
-        requestSharing: () async {
-          fail('A cache hit must not request permission');
-        },
-      );
+      final first = await desk.requestReport(a, packet, sourceId: origin);
       expect(first!.failure, isNull);
       final source = first.result!;
       final syn = ReportSynthesis([source]);

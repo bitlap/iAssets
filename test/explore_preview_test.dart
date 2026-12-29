@@ -172,12 +172,13 @@ void main() {
       expect(find.textContaining('sample-1.invalid'), findsNothing);
       await t.pageBack();
       await t.pumpAndSettle();
-      await tap(find.text(L10n.t('exploreReport')));
       await tap(key('history-news'));
       expect(find.text('资讯 2'), findsOneWidget);
       expect(find.textContaining(L10n.t('researchReview')), findsNothing);
       await t.pageBack();
       await t.pumpAndSettle();
+      await tap(find.text(L10n.t('exploreReport')));
+      expect(key('history-news'), findsNothing);
       await tap(key('rating-5'));
       await tap(key('save-feedback'));
       final desk = t

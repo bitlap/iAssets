@@ -129,6 +129,9 @@ final class ExploreBridge {
     return locale
   }
 
+  // Only retain the language code in memory, never the article text.
+  private static var recentReadingSource: String?
+
   @available(iOS 26.0, *)
   private static func prepareReading(_ lines: [String], target tag: String, cancel: String) async -> String {
     let availability = LanguageAvailability()
@@ -170,30 +173,21 @@ final class ExploreBridge {
   }
 
   @available(iOS 26.0, *)
-  static func readingLanguages(target tag: String, locale: String) async -> [[String: String]] {
+  static func readingLanguages(target tag: String, locale: String) async -> [[String: Any]] {
     let availability = LanguageAvailability()
     let display = Locale(identifier: locale)
     let supported = await availability.supportedLanguages
     let target = readingLanguage(tag, supported: supported)
-    var rows = [[String: String]]()
+    var rows = [[String: Any]]()
     for language in supported {
       let id = language.languageCode?.identifier == "zh"
         ? (language.script?.identifier == "Hant" ? "zh-Hant" : "zh-Hans")
         : language.minimalIdentifier
       let name = display.localizedString(forIdentifier: id) ?? id
-      let status: String
-      if language.minimalIdentifier == target.minimalIdentifier {
-        status = "target"
-      } else {
-        switch await availability.status(from: language, to: target) {
-        case .installed: status = "installed"
-        case .supported: status = "download"
-        default: status = "unsupported"
-        }
-      }
-      rows.append(["tag": id, "name": name, "status": status])
+      rows.append(["tag": id, "name": name,
+                   "selected": language.minimalIdentifier == target.minimalIdentifier])
     }
-    return rows.sorted { ($0["name"] ?? "").compare($1["name"] ?? "", locale: display) == .orderedAscending }
+    return rows.sorted { ($0["name"] as? String ?? "").compare($1["name"] as? String ?? "", locale: display) == .orderedAscending }
   }
 
   // Automatic translation never prompts or downloads language packs.
@@ -208,6 +202,9 @@ final class ExploreBridge {
       let source = readingLanguage(language.rawValue, supported: supported)
       if source.languageCode == target.languageCode && source.script == target.script { continue }
       batches[language.rawValue, default: []].append(.init(sourceText: text))
+    }
+    if let mostFrequent = batches.max(by: { $0.value.count < $1.value.count }) {
+      recentReadingSource = mostFrequent.key
     }
     var translated = [String: String]()
     for (identifier, requests) in batches {
@@ -251,19 +248,26 @@ final class ExploreBridge {
       }
       #endif
       result([])
-    case "downloadReadingLanguage":
+    case "prepareReadingTarget":
       #if canImport(Translation)
       if #available(iOS 26.0, *), let target = args["target"] as? String,
-         let source = args["source"] as? String, let cancel = args["cancel"] as? String {
+         let locale = args["locale"] as? String, let cancel = args["cancel"] as? String {
         let availability = LanguageAvailability()
         let supported = await availability.supportedLanguages
-        let from = Self.readingLanguage(source, supported: supported)
         let to = Self.readingLanguage(target, supported: supported)
-        switch await availability.status(from: from, to: to) {
-        case .installed: return result("ready")
-        case .supported: return result(await Self.downloadReading(from, to, cancel))
-        default: break
+        // iOS prepares a language pair. Avoid guessing another source when
+        // the current app language is also the requested target.
+        for tag in [Self.recentReadingSource, locale].compactMap({ $0 }) {
+          let from = Self.readingLanguage(tag, supported: supported)
+          if from.languageCode == to.languageCode && from.script == to.script { continue }
+          guard supported.contains(where: { $0.minimalIdentifier == from.minimalIdentifier }) else { continue }
+          switch await availability.status(from: from, to: to) {
+          case .installed: return result("ready")
+          case .supported: return result(await Self.downloadReading(from, to, cancel))
+          default: return result("unsupported")
+          }
         }
+        return result("deferred")
       }
       #endif
       result("unavailable")

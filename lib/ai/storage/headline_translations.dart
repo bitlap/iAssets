@@ -12,7 +12,7 @@ typedef TranslateBatch = Future<Map<String, String>> Function(
   String target,
 );
 
-typedef ReadingLanguage = ({String tag, String name, String status});
+typedef ReadingLanguage = ({String tag, String name, bool selected});
 
 /// Only public headlines may be persisted. Other reading translations stay in memory.
 class HeadlineTranslations extends ChangeNotifier {
@@ -99,15 +99,19 @@ class HeadlineTranslations extends ChangeNotifier {
         (
           tag: row['tag'] as String,
           name: row['name'] as String,
-          status: row['status'] as String,
+          selected: row['selected'] == true,
         ),
     ];
   }
 
-  Future<String> download(String source, String locale, String cancel) async =>
-      await exploreChannel.invokeMethod<String>('downloadReadingLanguage', {
-        'source': source,
-        'target': resolve(locale),
+  Future<String> prepareTarget(
+    String? next,
+    String locale,
+    String cancel,
+  ) async =>
+      await exploreChannel.invokeMethod<String>('prepareReadingTarget', {
+        'locale': locale,
+        'target': next ?? locale,
         'cancel': cancel,
       }) ??
       'unavailable';

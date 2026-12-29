@@ -167,16 +167,12 @@ const Map<String, String> stringsRo = {
   "translationSettings": "Setări de traducere",
   "readingTarget": "Traducere în",
   "readingFollowApp": "Limba aplicației",
-  "readingPacks": "Limbi offline",
-  "readingInstalled": "Instalată",
-  "readingDownload": "Descarcă",
   "readingUnsupported": "Incompatibilă",
   "translationSameLanguage": "Textul este deja în limba aleasă",
   "translationUnavailable":
       "Traducerea nu este disponibilă. Verifică limbile descărcate.",
   "articleAiNotice":
       "Text generat de IA. Poate conține erori. Verifică originalul.",
-  "articleNoSummary": "Niciun rezumat disponibil",
   "inputSummary": "Rezumate",
   "inputHeadline": "Doar titlul",
   "originalsRead": "Articole consultate",
@@ -205,7 +201,8 @@ const Map<String, String> stringsRo = {
   "webToolsHint": "Modelul poate căuta titluri și linkuri publice.",
   "webArticleHint": "iAssets poate trimite modelului fragmente din articole publice. Se pot aplica taxe suplimentare.",
   "allowSharing": "Permite partajarea",
-  "modelSharing": "Permiți tuturor agenților care folosesc acest model să trimită date pentru rapoarte manuale și programate? Poți opri partajarea în secțiunea de confidențialitate.",
+  "modelSharing": "Activează partajarea pentru acest model în Modele AI.",
+  "modelSharingScope": "Se aplică tuturor agenților care folosesc acest model, inclusiv rapoartelor programate.",
   "addNewsSource": "Adaugă o sursă de știri",
   "exploreModel": "Modele AI",
   "shareReportNotes":
@@ -264,7 +261,6 @@ const Map<String, String> stringsRo = {
   "exploreCompany": "Analiza companiilor",
   "researchCompanyDesc":
       "Evaluează rezultatele, activitatea, anunțurile și riscurile.",
-  "researchPrivacy": "Confidențialitate",
   "researchDisclaimer": "Cercetarea se salvează pe dispozitiv. Pentru rapoarte, modelul primește numele și simbolurile acțiunilor asociate, știri publice, instrucțiuni și notițele și evaluările partajate. Serviciile externe pot percepe taxe și păstra date. Rapoartele nu sunt recomandări de investiții.",
   "exploreReport": "Raport",
   "exploreNotice": "Analiza AI poate conține erori și nu reprezintă o recomandare de investiții. Verifică sursele originale.",

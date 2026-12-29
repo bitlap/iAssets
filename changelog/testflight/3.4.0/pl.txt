@@ -1,5 +1,5 @@
-• Otwórz przetłumaczoną wiadomość i sprawdź, czy nagłówek i podsumowanie widać w obu językach. Stuknij domenę, aby otworzyć cały artykuł.
-• W systemie iOS 26 lub nowszym zmień język docelowy i pobierz pakiet językowy. Wróć do oryginalnej treści wiadomości i raportów.
+• Włącz udostępnianie przed testem połączenia nowego modelu. Wyłącz je podczas edycji i sprawdź, czy nie wpływa to na inne modele.
+• Zmień język aplikacji, otwórz wcześniejszy raport i porównaj domyślne instrukcje z oryginałami.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

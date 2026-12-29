@@ -1,5 +1,20 @@
 part of 'research_journal.dart';
 
+/// Journal entries are newest first. Reading a saved report can fall back
+/// across locales, unlike model cache hits which require the requested locale.
+extension ReadableReports on Iterable<ResearchReport> {
+  ResearchReport? get forReading {
+    final locale = L10n.currentLocale.toLanguageTag();
+    ResearchReport? fallback;
+    for (final report in this) {
+      if (report.claims.isEmpty) continue;
+      if (report.locale == locale) return report;
+      fallback ??= report;
+    }
+    return fallback;
+  }
+}
+
 Json _encode(PublicEvidence e) => {
   'id': e.id,
   'version': e.version,

@@ -613,11 +613,6 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
     final job = await desk.requestReport(
       snapshot,
       events,
-      requestSharing: () async =>
-          mounted &&
-          agent.id == owner &&
-          agent.profile.matches(snapshot.profile) &&
-          await _requestModelSharing(context, desk, snapshot.profile),
       sourceId: sourceId,
       review: review,
       topic: topic,
@@ -743,11 +738,7 @@ class _NewsState extends State<_News>
   Widget _top(List<PublicEvidence> events, bool busy) {
     final reports = journal.reports.where((r) => r.claims.isNotEmpty).toList();
 
-    final latest = reports
-        .where(
-          (r) => r.isCombined && r.locale == L10n.currentLocale.toLanguageTag(),
-        )
-        .firstOrNull;
+    final latest = reports.where((r) => r.isCombined).forReading;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -1047,15 +1038,22 @@ class _NewsState extends State<_News>
               ),
             if (sourceItems.isNotEmpty) ...[
               if (preview)
-                TextButton.icon(
-                  icon: const Icon(Icons.article_outlined),
-                  label: Text(L10n.t('exploreReport')),
-                  onPressed: () {
-                    final report = journal.reports
-                        .where((r) => r.sourceId == id)
-                        .firstOrNull;
-                    if (report != null) _report(report);
-                  },
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextButton.icon(
+                        icon: const Icon(Icons.article_outlined),
+                        label: Text(L10n.t('exploreReport')),
+                        onPressed: () {
+                          final report = journal.reports
+                              .where((r) => r.sourceId == id)
+                              .firstOrNull;
+                          if (report != null) _report(report);
+                        },
+                      ),
+                    ),
+                    _historyAction(_ReportType.news),
+                  ],
                 )
               else ...[
                 const AppDivider(height: 1),
@@ -1066,14 +1064,8 @@ class _NewsState extends State<_News>
                       : null,
                   action: _ReportAction.source,
                   previous: journal.reports
-                      .where(
-                        (r) =>
-                            r.sourceId == id &&
-                            r.review == null &&
-                            r.claims.isNotEmpty &&
-                            r.locale == L10n.currentLocale.toLanguageTag(),
-                      )
-                      .firstOrNull,
+                      .where((r) => r.sourceId == id && r.review == null)
+                      .forReading,
                   inputs: _ReportInputs(
                     agent: agent,
                     journal: journal,

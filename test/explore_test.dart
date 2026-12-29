@@ -1691,11 +1691,12 @@ void main() {
       'KO',
     ]);
     await tester.scrollUntilVisible(
-      find.text('数据与隐私'),
+      find.byKey(const ValueKey('agent-settings')),
       200,
       scrollable: find.byType(Scrollable).first,
     );
-    expect(find.textContaining('不构成投资建议'), findsOneWidget);
+    expect(find.text('数据与隐私'), findsNothing);
+    expect(find.text(L10n.t('researchDisclaimer')), findsNothing);
     expect(find.textContaining('Open Government Licence'), findsNothing);
     expect(find.text('GOV.UK'), findsNothing);
     expect(find.text('Federal Reserve Board'), findsNothing);

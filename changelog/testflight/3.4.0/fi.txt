@@ -1,5 +1,5 @@
-• Tarkista, että käännetyn uutisen otsikko ja tiivistelmä näkyvät molemmilla kielillä. Avaa koko artikkeli napauttamalla verkkotunnusta.
-• Vaihda kohdekieli iOS 26:ssa tai uudemmassa ja lataa kielipaketti. Palaa uutisten ja raporttien alkuperäiseen tekstiin.
+• Salli jakaminen ennen uuden mallin yhteyden testaamista. Poista jakaminen käytöstä muokkausnäkymässä ja tarkista, ettei muutos vaikuta muihin malleihin.
+• Vaihda sovelluksen kieli, avaa aiempi raportti ja vertaa oletuskehotteita alkuperäisiin.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

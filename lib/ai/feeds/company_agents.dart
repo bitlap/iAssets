@@ -50,6 +50,17 @@ class CompanyAgent {
   }
 
   static List<CompanyAgent>? _cached;
+  static Iterable<String> presetTopics(String template) sync* {
+    if (!template.startsWith('us.')) return;
+    for (final company in _cached ?? const <CompanyAgent>[]) {
+      if (template != 'us.${company.stock.code}') continue;
+      for (final name in {company.alias, company.stock.name}) {
+        yield '$name (${company.stock.code}) · ${company.focus}';
+      }
+      return;
+    }
+  }
+
   static Future<List<CompanyAgent>> load() async {
     if (_cached case final cached?) return cached;
     final index = await CompanySources.load();

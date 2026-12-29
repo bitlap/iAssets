@@ -131,16 +131,53 @@ class AgentPrompts {
   final String template, focus;
   final Map<PromptKind, String> overrides;
 
-  String preset(PromptKind kind) {
+  String preset(PromptKind kind) => _preset(kind, L10n.t);
+
+  String _preset(PromptKind kind, String Function(String) t) {
     final task = AgentPreset.byId(template);
     return [
-      L10n.t(kind.preset),
-      if (kind == PromptKind.role && task != null) task.describe(L10n.t),
+      t(kind.preset),
+      if (kind == PromptKind.role && task != null) task.describe(t),
       if (kind == PromptKind.role && focus.isNotEmpty) ...[
-        L10n.t('researchCompanyDesc'),
+        t('researchCompanyDesc'),
         focus,
       ],
     ].join(' ');
+  }
+
+  // Only exact built-in text can be localized. The archived text remains
+  // authoritative even if the agent has since been edited.
+  String localizedSnapshot(
+    PromptKind kind,
+    String saved, {
+    Iterable<String> companyTopics = const [],
+  }) {
+    for (final strings in L10n.translations.values) {
+      String t(String key) => strings[key] ?? key;
+      if (saved == _preset(kind, t)) return preset(kind);
+      if (kind != PromptKind.role) continue;
+      final base = t(kind.preset);
+      if (saved == base) return L10n.t(kind.preset);
+      final prefix = '$base\n${t("researchDescription")} · ';
+      if (!saved.startsWith(prefix)) continue;
+      final objective = saved.substring(prefix.length);
+      var localized = objective;
+      for (final item in AgentPreset.values) {
+        if (objective == jsonEncode(item.describe(t))) {
+          localized = jsonEncode(item.describe(L10n.t));
+          break;
+        }
+      }
+      if (focus.isNotEmpty &&
+          companyTopics.any(
+            (topic) =>
+                objective == jsonEncode('$topic\n${t("researchCompanyDesc")}'),
+          )) {
+        localized = jsonEncode('$focus\n${L10n.t("researchCompanyDesc")}');
+      }
+      return '${L10n.t(kind.preset)}\n${L10n.t("researchDescription")} · $localized';
+    }
+    return saved;
   }
 
   String operator [](PromptKind kind) => overrides[kind] ?? preset(kind);
@@ -178,14 +215,30 @@ class AgentPrompts {
     for (final kind in PromptKind.values)
       if (overrides.containsKey(kind)) kind.name: overrides[kind],
   };
-  factory AgentPrompts.fromJson(Json data) => AgentPrompts(
-    template: data['template'] ?? '',
-    focus: data['focus'] ?? '',
-    overrides: Map.unmodifiable({
-      for (final kind in PromptKind.values)
-        if (data[kind.name] is String) kind: data[kind.name] as String,
-    }),
-  );
+  factory AgentPrompts.fromJson(Json data) {
+    final defaults = AgentPrompts(
+      template: data['template'] ?? '',
+      focus: data['focus'] ?? '',
+    );
+    final overrides = <PromptKind, String>{};
+    for (final kind in PromptKind.values) {
+      final value = data[kind.name];
+      if (value is! String) continue;
+      // Some saved settings contain an already rendered preset.
+      if (L10n.translations.values.any(
+        (strings) =>
+            value == defaults._preset(kind, (key) => strings[key] ?? key),
+      )) {
+        continue;
+      }
+      overrides[kind] = value;
+    }
+    return AgentPrompts(
+      template: defaults.template,
+      focus: defaults.focus,
+      overrides: Map.unmodifiable(overrides),
+    );
+  }
 }
 
 class ResearchAgent {

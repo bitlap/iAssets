@@ -1,5 +1,5 @@
-• Abra uma notícia traduzida e confira se o título e o resumo aparecem nos dois idiomas. Toque no domínio para ler a matéria completa.
-• No iOS 26 ou posterior, mude o idioma de destino e baixe um pacote de idiomas. Volte ao texto original das notícias e dos relatórios.
+• Ative o compartilhamento antes de testar a conexão de um novo modelo. Desative-o ao editar o modelo e confira se os demais não foram afetados.
+• Mude o idioma do app, abra um relatório anterior e compare os prompts predefinidos com os originais.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

@@ -59,20 +59,20 @@ void main() {
         if (call.method == 'readingLanguages') {
           expect(call.arguments['locale'], 'en');
           return [
-            {'tag': 'ja', 'name': 'Japanese', 'status': 'download'},
+            {'tag': 'ja', 'name': 'Japanese', 'selected': false},
           ];
         }
-        expect(call.arguments['source'], 'ja');
+        expect(call.arguments['locale'], 'en');
         return 'ready';
       });
       addTearDown(
         () => messenger.setMockMethodCallHandler(exploreChannel, null),
       );
       final rows = await service.languages('en');
-      expect(rows.single.status, 'download');
+      expect(rows.single.selected, isFalse);
       expect(calls, ['readingLanguages']);
-      expect(await service.download(rows.single.tag, 'en', 'Cancel'), 'ready');
-      expect(calls.last, 'downloadReadingLanguage');
+      expect(await service.prepareTarget('fr', 'en', 'Cancel'), 'ready');
+      expect(calls.last, 'prepareReadingTarget');
     },
   );
 

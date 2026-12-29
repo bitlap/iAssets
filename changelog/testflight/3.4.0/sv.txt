@@ -1,5 +1,5 @@
-• Öppna en översatt nyhet och kontrollera att rubriken och sammanfattningen visas på båda språken. Tryck på domänen för att läsa hela artikeln.
-• Ändra målspråk i iOS 26 eller senare och hämta ett språkpaket. Växla tillbaka till originaltexten i nyheter och rapporter.
+• Aktivera delning innan du testar anslutningen för en ny modell. Stäng av delning vid redigering och kontrollera att övriga modeller inte påverkas.
+• Byt språk i appen, öppna en tidigare rapport och jämför de förinställda instruktionerna med originalen.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 
