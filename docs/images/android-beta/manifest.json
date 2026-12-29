@@ -385,9 +385,9 @@
     }
   ],
   "review": {
-    "uiSha256": "69a4a6bc865b288b602607d23a70ae1092c5f650a449104d836173a502485e65",
+    "uiSha256": "896d17e31f52797caff00f196c2dc44409bfca5e0a54fe5444124e3563094629",
     "iosManifestSha256": "cbd66a0c3c96da1ff4d2d7157f8bf233ab5f7567ae3f2150063f21d2d13ca070",
     "androidCaptureSha256": "067d6b939b5b37cbe3fa601d5bf3b5b6e9f46496d30d0ab0ffd4ebb6abd51ae0",
-    "reason": "已复核手机和平板三语展示图。移除 AI 投研首页隐私卡片不影响六个展示场景。"
+    "reason": "研究报告的输入提示及内置指令调整，不影响六个主打展示场景。"
   }
 }

@@ -31,7 +31,6 @@ class _Editor extends StatefulWidget {
     this.holdingName,
     required this.companies,
     this.note,
-    this.report,
   });
   final bool demo;
   final FeedProtocols protocols;
@@ -45,7 +44,6 @@ class _Editor extends StatefulWidget {
   final Future<ModelProfile?> Function(ModelProfile) chooseModel;
   final _Section section;
   final ResearchNote? note;
-  final ResearchReport? report;
   final Set<String> names;
   final FeedLibrary library;
   final String? Function(ResearchStock)? holdingName;
@@ -136,7 +134,6 @@ class _EditorState extends State<_Editor> {
       (service == ModelService.custom && widget.replacing == null);
   late String name = section == _Section.create ? '' : agent.name;
   late String model = seed.model, endpoint = seed.endpoint;
-  late bool remember = widget.note?.remember ?? (widget.report != null);
   late String note = widget.note?.text ?? '';
   bool saving = false;
   late final feeds = {
@@ -173,18 +170,16 @@ class _EditorState extends State<_Editor> {
   final discovered = <FeedSpec>{};
 
   Future<void> discover() async {
-    final result = await Navigator.push<Set<FeedSpec>>(
-      context,
-      MaterialPageRoute(
-        builder: (_) => _DiscoverFeeds(stocks, {
-          for (final f in [
-            ...widget.library.values,
-            ...selectedFeeds,
-            ...discovered,
-          ])
-            f.address,
-        }, widget.protocols),
-      ),
+    final result = await ResearchNavigation.of(context).push<Set<FeedSpec>>(
+      'discover',
+      (_) => _DiscoverFeeds(stocks, {
+        for (final f in [
+          ...widget.library.values,
+          ...selectedFeeds,
+          ...discovered,
+        ])
+          f.address,
+      }, widget.protocols),
     );
     if (!mounted || result == null || result.isEmpty) return;
     setState(() {
@@ -340,9 +335,7 @@ class _EditorState extends State<_Editor> {
               name != agent.name ||
               !mapEquals(prompts.overrides, agent.prompts.overrides) ||
               jsonEncode(plan.toJson()) != jsonEncode(agent.plan.toJson())),
-    _Section.note =>
-      note.trim().isNotEmpty &&
-          (note != widget.note?.text || remember != widget.note?.remember),
+    _Section.note => note.trim().isNotEmpty && note != widget.note?.text,
     _Section.model =>
       profile.valid && !(widget.replacing?.matches(profile) ?? false),
   };
@@ -387,15 +380,8 @@ class _EditorState extends State<_Editor> {
       case _Section.note:
         return agent.copyWith(
           notes: [
-            if (!remove)
-              widget.note?.edited(note, remember: remember) ??
-                  ResearchNote(
-                    note,
-                    DateTime.now(),
-                    origin: widget.report!.key,
-                    remember: remember,
-                  ),
-            ...agent.notes.where((n) => n != widget.note),
+            if (!remove) widget.note!.edited(note),
+            ...agent.notes.where((n) => n.id != widget.note!.id),
           ],
         );
     }
@@ -622,14 +608,12 @@ class _EditorState extends State<_Editor> {
     final existing = global
         ? drafts.values
         : [...widget.library.values, ...discovered, ...selectedFeeds];
-    final result = await Navigator.push<Set<FeedSpec>>(
-      context,
-      MaterialPageRoute(
-        builder: (_) => _FeedPicker(
-          {for (final f in existing) f.address: f},
-          inLibrary: widget.library.values.map((f) => f.address).toSet(),
-          linked: global ? null : selectedFeeds.map((f) => f.address).toSet(),
-        ),
+    final result = await ResearchNavigation.of(context).push<Set<FeedSpec>>(
+      'feeds',
+      (_) => _FeedPicker(
+        {for (final f in existing) f.address: f},
+        inLibrary: widget.library.values.map((f) => f.address).toSet(),
+        linked: global ? null : selectedFeeds.map((f) => f.address).toSet(),
       ),
     );
     if (!mounted || result == null || result.isEmpty) return;
@@ -1026,16 +1010,15 @@ class _EditorState extends State<_Editor> {
               icon: const Icon(Icons.search),
               label: Text(L10n.t('addStockBySearch')),
               onPressed: () async {
-                final result = await Navigator.push<List<ResearchStock>>(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => _ResearchPicker(
-                      stocks,
-                      widget.holdingName,
-                      widget.companies,
-                    ),
-                  ),
-                );
+                final result = await ResearchNavigation.of(context)
+                    .push<List<ResearchStock>>(
+                      'stocks',
+                      (_) => _ResearchPicker(
+                        stocks,
+                        widget.holdingName,
+                        widget.companies,
+                      ),
+                    );
                 if (mounted && result != null) {
                   setState(() {
                     replaceStocks(result);
@@ -1203,18 +1186,6 @@ class _EditorState extends State<_Editor> {
             (s) => note = s,
             limit: 1200,
             multi: true,
-          ),
-          appSwitchTile(
-            key: const ValueKey('remember-note'),
-            contentPadding: EdgeInsets.zero,
-            title: Text(L10n.t('noteMemory'), style: _ExploreText.title),
-            subtitle: _tileDetail(
-              Text(L10n.t('shareReportNotes'), style: _ExploreText.detail),
-            ),
-            value: remember,
-            onChanged: saving
-                ? null
-                : (value) => setState(() => remember = value),
           ),
         ];
       case _Section.model:

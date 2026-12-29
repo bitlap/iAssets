@@ -1,7 +1,11 @@
 import 'package:assets/ai/core/research_presets.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/services/demo/demo_research.dart';
+import 'package:assets/utils/date_time_util.dart';
+import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
+import 'package:assets/widgets/common/app_ui.dart';
+import 'package:assets/widgets/common/detail_panel.dart';
 import 'package:assets/widgets/common/dialog_utils.dart';
 import 'package:assets/widgets/explore/explore_page.dart';
 import 'package:assets/widgets/usage_guide.dart';
@@ -121,6 +125,7 @@ void main() {
       await tap(find.text(L10n.t('exploreCompany')));
       expect(find.textContaining('0.3%'), findsOneWidget);
       await tap(key('latest-report'));
+      expect(key('delete-report'), findsNothing);
       await tap(find.text('[1]'));
       expect(find.text('Quarterly sales rise 8%'), findsOneWidget);
       final dialog = find.byType(InfoDialog);
@@ -180,7 +185,7 @@ void main() {
       await tap(find.text(L10n.t('exploreReport')));
       expect(key('history-news'), findsNothing);
       await tap(key('rating-5'));
-      await tap(key('save-feedback'));
+      await tap(key('save-contributions'));
       final desk = t
           .widget<ExplorePage>(find.byType(ExplorePage, skipOffstage: false))
           .desk!;
@@ -198,31 +203,103 @@ void main() {
       final previewPage = t.widget<ExplorePage>(find.byType(ExplorePage));
       final demoNote = find.text(L10n.t('demoMemo'));
       await tap(key('latest-report'));
+      await t.scrollUntilVisible(
+        demoNote,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tap(demoNote);
       expect(find.byKey(const ValueKey('edit-note')), findsOneWidget);
       expect(find.text('Quarterly sales rise 8%'), findsOneWidget);
       final report = previewPage.desk!.journal('preset.company').reports.first;
-      await tap(key('note-report-${report.time.microsecondsSinceEpoch}'));
+      final original = previewPage.desk!.journal('preset.company').reports.last;
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      await t.binding.setSurfaceSize(const Size(320, 1100));
+      await t.pumpAndSettle();
+      final current = find.textContaining(L10n.t('currentReport'));
+      final label = t.widget<Text>(current);
+      final spans = (label.textSpan! as TextSpan).children!.cast<TextSpan>();
+      expect(spans.first.style?.color, AppColors.accent);
+      expect(label.style?.color, TextStyles.body13Grey.color);
+      expect(spans.last.style?.color, isNull);
+      expect(
+        t.getBottomLeft(demoNote).dy,
+        lessThan(
+          t.getTopLeft(find.textContaining(L10n.t('activityEnabled')).first).dy,
+        ),
+      );
+      final lastCard = find
+          .ancestor(
+            of: key('note-report-${original.key}'),
+            matching: find.byType(DetailPanel),
+          )
+          .first;
+      final sources = find.textContaining('${L10n.t("exploreFeed")} ·');
+      expect(
+        t.getTopLeft(sources).dy - t.getBottomLeft(lastCard).dy,
+        closeTo(AppLayout.sectionGap, 1),
+      );
+      for (final item in [report, original]) {
+        final tile = key('note-report-${item.key}');
+        final model = find.descendant(
+          of: tile,
+          matching: find.textContaining(item.model),
+        );
+        final date = find.descendant(
+          of: tile,
+          matching: find.text(AppDateTime.timestamp(item.time)),
+        );
+        expect(
+          t.getTopLeft(date).dy - t.getBottomLeft(model).dy,
+          closeTo(AppLayout.listItemGap, 0.01),
+        );
+        expect(
+          find.descendant(
+            of: key('note-report-${item.key}'),
+            matching: find.byIcon(Icons.chevron_right),
+          ),
+          findsOneWidget,
+        );
+      }
+      await t.binding.setSurfaceSize(null);
+      await t.pumpAndSettle();
+      await tap(key('note-report-${original.key}'));
       expect(find.byKey(const ValueKey('report-evidence')), findsOneWidget);
       expect(find.byKey(const ValueKey('report-selection')), findsOneWidget);
       expect(find.byKey(const ValueKey('report-input-counts')), findsOneWidget);
       await t.pageBack();
       await t.pumpAndSettle();
-      await t.pageBack();
-      await t.pumpAndSettle();
-      await tap(key('add-note'));
-      await t.enterText(find.byType(TextField), 'preview note');
+      expect(key('edit-note'), findsOneWidget);
+      await tap(key('note-report-${report.key}'));
+      final input = key('report-note');
+      expect(key('add-note'), findsNothing);
+      expect(t.widget<TextField>(input).controller!.text, isEmpty);
+      expect(
+        t.widget<FilledButton>(key('save-contributions')).onPressed,
+        isNull,
+      );
+      await t.enterText(input, 'preview note');
       await t.pump();
-      expect(t.widget<SwitchListTile>(key('remember-note')).value, isTrue);
-      await tap(find.text(L10n.t('btnSave')));
-      expect(find.text('preview note'), findsOneWidget);
-      await tap(find.text('preview note'));
+      expect(t.widget<SwitchListTile>(key('report-memory')).value, isTrue);
+      expect(
+        t.getBottomLeft(key('report-memory')).dy,
+        lessThan(t.getTopLeft(input).dy),
+      );
+      await tap(key('save-contributions'));
+      await t.enterText(input, 'unsaved draft');
+      await t.pumpAndSettle();
+      final controller = t.widget<TextField>(input).controller;
+      await tap(key('note-details'));
       expect(find.textContaining(L10n.t('noteOrigin')), findsOneWidget);
       expect(find.textContaining(L10n.t('activityEnabled')), findsOneWidget);
-      await tap(key('edit-note'));
-      await tap(key('remember-note'));
-      await tap(find.text(L10n.t('btnSave')));
-      await tap(find.text('preview note'));
+      await tap(key('note-report-${report.key}'));
+      expect(t.widget<TextField>(input).controller, same(controller));
+      expect(controller!.text, 'unsaved draft');
+      await t.enterText(input, 'edited note');
+      await tap(key('report-memory'));
+      await tap(key('save-contributions'));
+      await tap(key('note-details'));
+      expect(find.text('edited note'), findsOneWidget);
       expect(find.textContaining(L10n.t('activityDisabled')), findsOneWidget);
       await t.pageBack();
       await t.pumpAndSettle();

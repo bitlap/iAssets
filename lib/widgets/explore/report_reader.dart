@@ -3,9 +3,16 @@ part of 'explore_page.dart';
 typedef _ReportNotebook = ({
   ResearchAgent Function() read,
   Future<void> Function() stopSharing,
-  Future<void> Function(ResearchReport, ResearchNote?) edit,
+  Future<void> Function(String, ResearchReport, ReportDraft) save,
+  Future<void> Function(ResearchNote) edit,
   ValueChanged<ResearchReport> removed,
 });
+
+Object _reportDestination(
+  ResearchDesk desk,
+  String owner,
+  ResearchReport report,
+) => ('report', desk, owner, report.key);
 
 mixin _ReportReader<T extends StatefulWidget> on State<T> {
   ResearchAgent get agent;
@@ -13,17 +20,15 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
   ResearchDesk get desk;
   Journal get journal => desk.journal(agent.id);
   void _history([_ReportType type = _ReportType.all]) {
-    Navigator.push(
-      context,
-      MaterialPageRoute<void>(
-        builder: (_) => _History(
-          desk,
-          journal,
-          scopeName,
-          _report,
-          notebook!,
-          initialFilter: type,
-        ),
+    ResearchNavigation.of(context).push<void>(
+      ('history', desk, agent.id),
+      (_) => _History(
+        desk,
+        journal,
+        scopeName,
+        _report,
+        notebook!,
+        initialFilter: type,
       ),
     );
   }
@@ -254,8 +259,14 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
     VoidCallback? onOpened,
     bool reused = false,
     bool fromNote = false,
+    BuildContext? origin,
   }) async {
     final owner = agent.id;
+    final source = origin ?? context;
+    if (!source.mounted || ModalRoute.of(source)?.isCurrent != true) return;
+    final destination = _reportDestination(desk, owner, r);
+    final navigation = ResearchNavigation.of(source);
+    if (navigation.returnTo(destination)) return;
     final cited = r.citations;
     final prior = r.previousIn(journal.reports);
     final sourceCounts = r.review?.sources.entries.toList(growable: false);
@@ -277,335 +288,254 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
             return latest != null &&
                 (latest.version != e.version || latest.fact != e.fact);
           });
-    if (!mounted || agent.id != owner) return;
+    if (!mounted ||
+        !source.mounted ||
+        agent.id != owner ||
+        ModalRoute.of(source)?.isCurrent != true ||
+        !journal.reports.contains(r)) {
+      return;
+    }
     if (onOpened != null &&
         (ModalRoute.of(context)?.isCurrent != true ||
             !TickerMode.valuesOf(context).enabled)) {
       return;
     }
-    final target = L10n.currentLocale.toLanguageTag();
+    final book = notebook;
+    Future<void> deleteReport(BuildContext ctx, _ReportNotebook book) async {
+      final attached = book.read().notes.where((n) => n.origin == r.key).length;
+      final confirmed = await ConfirmDeleteDialog.show(
+        ctx,
+        title: L10n.t('deleteReport'),
+        content: [
+          L10n.t('deleteConfirm').replaceAll('{name}', L10n.t('exploreReport')),
+          if (attached > 0) ...[
+            L10n.t('deleteReportNotes'),
+            _countLabel('exploreNotes', attached),
+          ],
+        ].join('\n'),
+      );
+      if (!confirmed || !ctx.mounted) return;
+      try {
+        await desk.report(owner, r, remove: true);
+        book.removed(r);
+        if (ctx.mounted && ModalRoute.of(ctx)?.isCurrent == true) {
+          Navigator.pop(ctx);
+        }
+      } catch (_) {
+        if (ctx.mounted) {
+          CenterToast.error(ctx, L10n.t('operationStorageError'));
+        }
+      }
+    }
 
-    final closed = Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (ctx) => _HeadlinePage(
-          desk,
-          L10n.t('exploreReport'),
-          Builder(
-            builder: (_) {
-              final insights = r.claims;
-              return ListView(
-                padding: _pagePadding,
-                children: [
-                  DetailPanel(
-                    children: [
-                      _sectionHeading(Icons.article_outlined, scopeName(r)),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: AppLayout.listItemGap,
-                        children: [
-                          Text(
-                            [
-                              _modelName(r, reused: reused),
-                              if (r.claims.isNotEmpty && target != r.locale)
-                                r.locale,
-                            ].join(' · '),
-                            style: _ExploreText.detail,
-                          ),
-                          Text(
-                            [
-                              AppDateTime.timestamp(r.time),
-                              if (r.generationTime case final duration?)
-                                '${L10n.t("reportElapsed")} ${reportDuration(duration)}',
-                            ].join(' · '),
-                            style: _ExploreText.detail,
-                          ),
-                          if (r.insufficientSources.isNotEmpty)
-                            Text(
-                              '${L10n.t("weakEvidence")} · ${r.insufficientSources.join(" · ")}',
-                              style: _ExploreText.detail,
-                            ),
-                          if (r.omittedSources.isNotEmpty)
-                            Text(
-                              '${L10n.t("reportOmitted")} · ${r.omittedSources.join(" · ")}',
-                              style: _ExploreText.detail.copyWith(
-                                color: AppColors.warningText,
-                              ),
-                            ),
-                          if (r.review != null)
-                            Text(_summary(r), style: _ExploreText.detail),
-                          if (r.selection case final stats?)
-                            Wrap(
-                              key: const ValueKey('report-selection'),
-                              spacing: AppLayout.sectionGap,
-                              runSpacing: AppLayout.listItemGap,
-                              children: [
-                                for (final (label, n) in [
-                                  ('reportCandidates', stats.candidates),
-                                  (
-                                    r.review == null
-                                        ? 'reportSelected'
-                                        : 'reportSample',
-                                    stats.selected,
-                                  ),
-                                  ('citedStories', r.citations.length),
-                                ])
-                                  Text(
-                                    _countLabel(label, n),
-                                    style: _ExploreText.detail,
-                                  ),
-                              ],
-                            ),
-                          if (r.selectionCounts case final counts?)
-                            Wrap(
-                              key: const ValueKey('report-input-counts'),
-                              spacing: AppLayout.sectionGap,
-                              runSpacing: AppLayout.listItemGap,
-                              children: [
-                                for (final (label, n) in [
-                                  ('inputOriginal', counts.originals),
-                                  ('inputSummary', counts.summaries),
-                                  ('inputHeadline', counts.titles),
-                                ])
-                                  Text(
-                                    '${L10n.t(label)} · ${_count(n)}',
-                                    style: _ExploreText.detail,
-                                  ),
-                              ],
-                            )
-                          else if (r.originalCount case final n?)
-                            Text(
-                              '${L10n.t("originalsRead")} · ${_count(n)} / ${_count(r.events.length)}',
-                              style: _ExploreText.detail,
-                            ),
-                        ],
-                      ),
-                      if (insights.isNotEmpty) const AppDivider(height: 1),
-                      if (stale)
+    final closed = navigation.push<void>(
+      destination,
+      (ctx) => _HeadlinePage(
+        desk,
+        L10n.t('exploreReport'),
+        Builder(
+          builder: (_) {
+            final insights = r.claims;
+            return ListView(
+              padding: _pagePadding,
+              children: [
+                DetailPanel(
+                  children: [
+                    _sectionHeading(Icons.article_outlined, scopeName(r)),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: AppLayout.listItemGap,
+                      children: [
                         Text(
-                          L10n.t('exploreRevised'),
-                          style: _ExploreText.title.copyWith(
-                            color: AppColors.warningText,
-                          ),
+                          _reportModelLabel(r, reused: reused),
+                          style: _ExploreText.detail,
                         ),
-
-                      if (insights.isNotEmpty) _explanation('exploreNotice'),
-                      for (final (i, c) in insights.indexed) ...[
-                        if (i > 0) const AppDivider(height: 1),
-                        SelectionArea(
-                          child: _ReadingText(
-                            desk,
-                            c.text,
-                            style:
-                                (i == 0
-                                        ? _ExploreText.title
-                                        : _ExploreText.body)
-                                    .copyWith(height: 1.48),
-                          ),
+                        Text(
+                          [
+                            AppDateTime.timestamp(r.time),
+                            if (r.generationTime case final duration?)
+                              '${L10n.t("reportElapsed")} ${reportDuration(duration)}',
+                          ].join(' · '),
+                          style: _ExploreText.detail,
                         ),
-                        Wrap(
-                          spacing: AppLayout.sectionGap,
-                          children: [
-                            for (final (index, event) in cited.indexed)
-                              if (c.evidenceIds.contains(event.id))
-                                ActionChip(
-                                  backgroundColor: AppColors.surfaceMuted,
-                                  surfaceTintColor: Colors.transparent,
-                                  side: BorderSide.none,
-                                  labelStyle: TextStyles.filterLabel.copyWith(
-                                    color: AppColors.textPrimary,
-                                  ),
-                                  label: Text(
-                                    '[${index + 1}]',
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                  tooltip: event.fact,
-                                  visualDensity: VisualDensity.compact,
-                                  onPressed: () => _open(event),
+                        if (r.insufficientSources.isNotEmpty)
+                          Text(
+                            '${L10n.t("weakEvidence")} · ${r.insufficientSources.join(" · ")}',
+                            style: _ExploreText.detail,
+                          ),
+                        if (r.omittedSources.isNotEmpty)
+                          Text(
+                            '${L10n.t("reportOmitted")} · ${r.omittedSources.join(" · ")}',
+                            style: _ExploreText.detail.copyWith(
+                              color: AppColors.warningText,
+                            ),
+                          ),
+                        if (r.review != null)
+                          Text(_summary(r), style: _ExploreText.detail),
+                        if (r.selection case final stats?)
+                          Wrap(
+                            key: const ValueKey('report-selection'),
+                            spacing: AppLayout.sectionGap,
+                            runSpacing: AppLayout.listItemGap,
+                            children: [
+                              for (final (label, n) in [
+                                ('reportCandidates', stats.candidates),
+                                (
+                                  r.review == null
+                                      ? 'reportSelected'
+                                      : 'reportSample',
+                                  stats.selected,
                                 ),
-                          ],
-                        ),
-                      ],
-                    ],
-                  ),
-                  _gap,
-                  if (!preview && r.claims.isNotEmpty) ...[
-                    _interactivePanel(_audit(r, stale, prior)),
-                    _gap,
-                  ],
-                  if (cited.isNotEmpty) ...[
-                    _ReportItems(
-                      sectionKey: 'report-evidence',
-                      title: L10n.t('analysisSource'),
-                      icon: Icons.library_books_outlined,
-                      subtitle: r.review == null ? _summary(r) : null,
-                      count: cited.length,
-                      item: (i) => _row(cited[i], number: i + 1),
-                    ),
-                    _gap,
-                  ],
-                  if (inputs.isNotEmpty) ...[
-                    _ReportItems(
-                      sectionKey: 'report-inputs',
-                      title: L10n.t('relatedReports'),
-                      icon: Icons.description_outlined,
-                      count: inputs.length,
-                      item: (i) {
-                        final input = inputs[i];
-                        return appOptionTile(
-                          key: ValueKey('report-input-${input.key}'),
-                          title: Text(
-                            scopeName(input),
-                            style: _ExploreText.title,
-                          ),
-                          subtitle: _tileDetail(
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              spacing: AppLayout.listItemGap,
-                              children: [
-                                if (input.claims.isNotEmpty)
-                                  _ReadingText(
-                                    desk,
-                                    input.claims.first.text,
-                                    style: _ExploreText.body,
-                                    maxLines: 2,
-                                  ),
+                                ('citedStories', r.citations.length),
+                              ])
                                 Text(
-                                  AppDateTime.timestamp(input.time),
+                                  _countLabel(label, n),
                                   style: _ExploreText.detail,
                                 ),
-                              ],
-                            ),
+                            ],
                           ),
-                          trailing: _disclosure,
-                          onTap: () => _report(input),
-                        );
-                      },
+                        if (r.selectionCounts case final counts?)
+                          Wrap(
+                            key: const ValueKey('report-input-counts'),
+                            spacing: AppLayout.sectionGap,
+                            runSpacing: AppLayout.listItemGap,
+                            children: [
+                              for (final (label, n) in [
+                                ('inputOriginal', counts.originals),
+                                ('inputSummary', counts.summaries),
+                                ('inputHeadline', counts.titles),
+                              ])
+                                Text(
+                                  '${L10n.t(label)} · ${_count(n)}',
+                                  style: _ExploreText.detail,
+                                ),
+                            ],
+                          )
+                        else if (r.originalCount case final n?)
+                          Text(
+                            '${L10n.t("originalsRead")} · ${_count(n)} / ${_count(r.events.length)}',
+                            style: _ExploreText.detail,
+                          ),
+                      ],
                     ),
-                    _gap,
-                  ],
-                  if (sourceCounts != null && sourceCounts.isNotEmpty) ...[
-                    _ReportItems(
-                      sectionKey: 'report-review-sources',
-                      title: L10n.t('exploreFeed'),
-                      icon: Icons.rss_feed_rounded,
-                      count: sourceCounts.length,
-                      item: (i) {
-                        final e = sourceCounts[i];
-                        return Padding(
-                          padding: const EdgeInsets.symmetric(
-                            vertical: AppLayout.sectionGap,
-                          ),
-                          child: Text(
-                            '${e.key} · ${_count(e.value)}',
-                            style: _ExploreText.body,
-                          ),
-                        );
-                      },
-                    ),
-                    _gap,
-                  ],
-                  _reportPrompts(r),
-                  _gap,
-                  if (!fromNote && notebook != null)
-                    StatefulBuilder(
-                      builder: (context, rebuild) {
-                        final book = notebook!;
-                        final current = book.read();
-                        final notes = r.linkedNotes(current);
-                        Future<void> edit(ResearchNote? note) async {
-                          await book.edit(r, note);
-                          if (context.mounted) rebuild(() {});
-                        }
+                    if (insights.isNotEmpty) const AppDivider(height: 1),
+                    if (stale)
+                      Text(
+                        L10n.t('exploreRevised'),
+                        style: _ExploreText.title.copyWith(
+                          color: AppColors.warningText,
+                        ),
+                      ),
 
-                        return Column(
-                          children: [
-                            _sectionHeading(
-                              Icons.edit_note_rounded,
-                              L10n.t('exploreNotes'),
-                              trailing: _sectionAction(
-                                Icons.add_circle_outline,
-                                L10n.t('btnAdd'),
-                                () => edit(null),
-                                key: const ValueKey('add-note'),
+                    if (insights.isNotEmpty) _explanation('exploreNotice'),
+                    for (final (i, c) in insights.indexed) ...[
+                      if (i > 0) const AppDivider(height: 1),
+                      SelectionArea(
+                        child: _ReadingText(
+                          desk,
+                          c.text,
+                          style:
+                              (i == 0 ? _ExploreText.title : _ExploreText.body)
+                                  .copyWith(height: 1.48),
+                        ),
+                      ),
+                      Wrap(
+                        spacing: AppLayout.sectionGap,
+                        children: [
+                          for (final (index, event) in cited.indexed)
+                            if (c.evidenceIds.contains(event.id))
+                              ActionChip(
+                                backgroundColor: AppColors.surfaceMuted,
+                                surfaceTintColor: Colors.transparent,
+                                side: BorderSide.none,
+                                labelStyle: TextStyles.filterLabel.copyWith(
+                                  color: AppColors.textPrimary,
+                                ),
+                                label: Text(
+                                  '[${index + 1}]',
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                tooltip: event.fact,
+                                visualDensity: VisualDensity.compact,
+                                onPressed: () => _open(event),
                               ),
-                            ),
-                            _gap,
-                            if (notes.isEmpty)
-                              EmptyStateWidget(
-                                icon: Icons.edit_note_rounded,
-                                title: L10n.t('exploreEmpty'),
-                              )
-                            else
-                              _options([
-                                for (final n in notes)
-                                  _noteTile(
-                                    n,
-                                    () async {
-                                      final change = await _openNote(
-                                        ctx,
-                                        current,
-                                        desk,
-                                        n,
-                                        editable: true,
-                                      );
-                                      if (change && context.mounted) {
-                                        await edit(n);
-                                      }
-                                    },
-                                    origin: n.origin == r.key,
-                                    version: r.noteVersions[n.id],
-                                  ),
-                              ]),
-                            _gap,
-                          ],
-                        );
-                      },
-                    ),
-                  _FeedbackPanel(desk, agent, r),
-                  if (!preview) _gap,
-                  if (!preview && !fromNote)
-                    AppActionButton(
-                      text: L10n.t('btnDelete'),
-                      background: AppColors.destructiveButton,
-                      onTap: () async {
-                        final attached = notebook!
-                            .read()
-                            .notes
-                            .where((n) => n.origin == r.key)
-                            .length;
-                        if (!await ConfirmDeleteDialog.show(
-                          ctx,
-                          title: L10n.t('btnDelete'),
-                          content: L10n.t('deleteConfirm').replaceAll(
-                            '{name}',
-                            [
-                              L10n.t('exploreReport'),
-                              if (attached > 0)
-                                _countLabel('exploreNotes', attached),
-                            ].join(' + '),
-                          ),
-                        )) {
-                          return;
-                        }
-                        if (!ctx.mounted) return;
-                        try {
-                          await desk.report(agent.id, r, remove: true);
-                          notebook!.removed(r);
-                          if (ctx.mounted) Navigator.pop(ctx);
-                        } catch (_) {
-                          if (ctx.mounted) {
-                            CenterToast.error(
-                              ctx,
-                              L10n.t('operationStorageError'),
-                            );
-                          }
-                        }
-                      },
-                    ),
+                        ],
+                      ),
+                    ],
+                  ],
+                ),
+                _gap,
+                if (!preview && r.claims.isNotEmpty) ...[
+                  _interactivePanel(_audit(r, stale, prior)),
+                  _gap,
                 ],
-              );
-            },
-          ),
+                if (cited.isNotEmpty) ...[
+                  _ReportItems(
+                    sectionKey: 'report-evidence',
+                    title: L10n.t('analysisSource'),
+                    icon: Icons.library_books_outlined,
+                    subtitle: r.review == null ? _summary(r) : null,
+                    count: cited.length,
+                    item: (i) => _row(cited[i], number: i + 1),
+                  ),
+                  _gap,
+                ],
+                if (inputs.isNotEmpty) ...[
+                  _ReportItems(
+                    sectionKey: 'report-inputs',
+                    title: L10n.t('relatedReports'),
+                    icon: Icons.description_outlined,
+                    count: inputs.length,
+                    item: (i) {
+                      final input = inputs[i];
+                      return _reportTile(
+                        desk,
+                        input,
+                        key: ValueKey('report-input-${input.key}'),
+                        scope: scopeName(input),
+                        onTap: () =>
+                            _report(input, origin: ctx, fromNote: fromNote),
+                      );
+                    },
+                  ),
+                  _gap,
+                ],
+                if (sourceCounts != null && sourceCounts.isNotEmpty) ...[
+                  _ReportItems(
+                    sectionKey: 'report-review-sources',
+                    title: L10n.t('exploreFeed'),
+                    icon: Icons.rss_feed_rounded,
+                    count: sourceCounts.length,
+                    item: (i) {
+                      final e = sourceCounts[i];
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: AppLayout.sectionGap,
+                        ),
+                        child: Text(
+                          '${e.key} · ${_count(e.value)}',
+                          style: _ExploreText.body,
+                        ),
+                      );
+                    },
+                  ),
+                  _gap,
+                ],
+                _reportPrompts(r),
+                _gap,
+                _ReportContributions(
+                  desk,
+                  agent,
+                  r,
+                  book,
+                  fromNote: fromNote,
+                  onDelete: !preview && !fromNote && book != null
+                      ? () => deleteReport(ctx, book)
+                      : null,
+                ),
+              ],
+            );
+          },
         ),
       ),
     );
@@ -673,4 +603,310 @@ class _ReportItemsState extends State<_ReportItems> {
       ),
     ),
   );
+}
+
+class _ReportContributions extends StatefulWidget {
+  const _ReportContributions(
+    this.desk,
+    this.agent,
+    this.report,
+    this.book, {
+    required this.fromNote,
+    required this.onDelete,
+  });
+  final ResearchDesk desk;
+  final ResearchAgent agent;
+  final ResearchReport report;
+  final _ReportNotebook? book;
+  final bool fromNote;
+  final VoidCallback? onDelete;
+  @override
+  State<_ReportContributions> createState() => _ReportContributionsState();
+}
+
+class _ReportContributionsState extends State<_ReportContributions>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
+  ResearchAgent get agent => widget.book?.read() ?? widget.agent;
+  ResearchNote? get saved =>
+      agent.notes.where((n) => n.origin == widget.report.key).firstOrNull;
+  bool get editNote => !widget.fromNote && widget.book != null;
+  late final comment = TextEditingController(
+    text: widget.report.feedback?.comment,
+  );
+  late final noteText = TextEditingController(text: saved?.text);
+  late int rating = widget.report.feedback?.rating ?? 0;
+  late bool remember = widget.report.remembers(agent);
+  bool busy = false;
+  bool didSave = false;
+
+  @override
+  void dispose() {
+    comment.dispose();
+    noteText.dispose();
+    super.dispose();
+  }
+
+  Future<void> save() async {
+    if (busy) return;
+    setState(() => busy = true);
+    final book = widget.book;
+    final report = widget.report;
+    final text = comment.text.trim();
+    try {
+      if (book != null) {
+        await book.save(widget.agent.id, report, (
+          remember: remember,
+          rating: rating,
+          comment: text,
+          note: editNote ? noteText.text.trim() : null,
+        ));
+      } else {
+        await widget.desk.setFeedback(
+          agent.id,
+          report,
+          rating == 0 && text.isEmpty
+              ? null
+              : ReportFeedback(
+                  rating: rating,
+                  comment: text,
+                  updated: DateTime.now(),
+                  rememberFor: remember ? agent.profile : null,
+                ),
+        );
+      }
+      if (!mounted) return;
+      FocusScope.of(context).unfocus();
+      comment.text = text;
+      if (editNote) noteText.text = noteText.text.trim();
+      didSave = true;
+      CenterToast.success(context, L10n.t('operationCompleted'));
+    } catch (_) {
+      if (mounted) CenterToast.error(context, L10n.t('operationStorageError'));
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
+    final book = widget.book;
+    final report = widget.report;
+    final dirty =
+        rating != (report.feedback?.rating ?? 0) ||
+        comment.text.trim() != (report.feedback?.comment ?? '') ||
+        (editNote && noteText.text.trim() != (saved?.text ?? '')) ||
+        (book != null && remember != report.remembers(agent));
+    final hasSaved =
+        didSave || report.feedback != null || (editNote && saved != null);
+    return AbsorbPointer(
+      absorbing: busy,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppLayout.sectionGap,
+        children: [
+          if (book != null)
+            DetailPanel(
+              children: [
+                Material(
+                  type: MaterialType.transparency,
+                  child: appSwitchTile(
+                    key: const ValueKey('report-memory'),
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(
+                      L10n.t('noteMemory'),
+                      style: _ExploreText.title,
+                    ),
+                    subtitle: _tileDetail(
+                      Text(
+                        L10n.t('reportMemoryScope'),
+                        style: _ExploreText.detail,
+                      ),
+                    ),
+                    value: remember,
+                    onChanged: busy
+                        ? null
+                        : (enabled) => setState(() => remember = enabled),
+                  ),
+                ),
+              ],
+            ),
+          _feedbackPanel(),
+          if (editNote && book != null) _notePanel(book),
+          AppActionButton(
+            buttonKey: const ValueKey('save-contributions'),
+            text: L10n.t(hasSaved && !dirty ? 'toastSaved' : 'btnSave'),
+            loading: busy,
+            autoLoading: false,
+            onTap: busy || !dirty ? null : save,
+          ),
+          if (widget.onDelete != null)
+            _deleteAction(
+              L10n.t('btnDelete'),
+              busy ? null : widget.onDelete,
+              key: const ValueKey('delete-report'),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _reportInput(bool note, TextEditingController controller, int limit) =>
+      TextField(
+        key: ValueKey(note ? 'report-note' : 'report-comment'),
+        style: TextStyles.inputText,
+        controller: controller,
+        enabled: !busy,
+        enableSuggestions: false,
+        autocorrect: false,
+        maxLength: limit,
+        minLines: 2,
+        maxLines: 5,
+        decoration: appInputDecoration(
+          hintText: L10n.t(note ? 'researchNoteHint' : 'reportComment'),
+        ).copyWith(hintMaxLines: 5),
+        onChanged: (_) => setState(() {}),
+      );
+
+  Widget _contributionField({
+    required IconData icon,
+    required String title,
+    required Widget input,
+    Widget? action,
+    VoidCallback? openNote,
+  }) {
+    final header = OverflowBar(
+      alignment: MainAxisAlignment.spaceBetween,
+      spacing: AppLayout.sectionGap,
+      overflowSpacing: AppLayout.listItemGap,
+      children: [_sectionHeading(icon, title, compact: true), ?action],
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppFormSpacing.label,
+      children: [
+        if (openNote == null)
+          header
+        else
+          Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              key: const ValueKey('note-details'),
+              onTap: openNote,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 44),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: SizedBox(width: double.infinity, child: header),
+                ),
+              ),
+            ),
+          ),
+        input,
+      ],
+    );
+  }
+
+  Widget _feedbackPanel() {
+    return DetailPanel(
+      children: [
+        _contributionField(
+          icon: Icons.rate_review_outlined,
+          title: L10n.t('reportFeedback'),
+          action: Wrap(
+            children: [
+              for (int i = 1; i <= 5; i++)
+                IconButton(
+                  key: ValueKey('rating-$i'),
+                  style: IconButton.styleFrom(
+                    minimumSize: const Size.square(44),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                  tooltip: '$i / 5',
+                  onPressed: busy
+                      ? null
+                      : () => setState(() => rating = rating == i ? 0 : i),
+                  color: i <= rating ? AppColors.warningText : AppColors.accent,
+                  icon: Icon(
+                    i <= rating
+                        ? Icons.star_rounded
+                        : Icons.star_outline_rounded,
+                    size: 26,
+                  ),
+                ),
+            ],
+          ),
+          input: _reportInput(false, comment, 500),
+        ),
+      ],
+    );
+  }
+
+  Widget _notePanel(_ReportNotebook book) {
+    final others = widget.report
+        .linkedNotes(agent)
+        .where((n) => n.id != saved?.id);
+    final note = saved;
+    return DetailPanel(
+      children: [
+        _contributionField(
+          icon: Icons.edit_note_rounded,
+          title: L10n.t('exploreNotes'),
+          action: note == null
+              ? null
+              : Row(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: AppLayout.listItemGap,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        AppDateTime.timestamp(note.created),
+                        style: _ExploreText.detail,
+                      ),
+                    ),
+                    _disclosure,
+                  ],
+                ),
+          openNote: note == null
+              ? null
+              : () => _openNote(context, widget.desk, note, book: book),
+          input: _reportInput(true, noteText, 1200),
+        ),
+        if (others.isNotEmpty)
+          Material(
+            type: MaterialType.transparency,
+            child: AppOptionList(
+              children: [
+                for (final n in others)
+                  _noteTile(
+                    n,
+                    () async {
+                      final change = await _openNote(
+                        context,
+                        widget.desk,
+                        n,
+                        book: book,
+                        editable: true,
+                      );
+                      if (change && mounted) {
+                        final latest = book
+                            .read()
+                            .notes
+                            .where((item) => item.id == n.id)
+                            .firstOrNull;
+                        if (latest != null) await book.edit(latest);
+                        if (mounted) setState(() {});
+                      }
+                    },
+                    origin: n.origin == widget.report.key,
+                    version: widget.report.noteVersions[n.id],
+                  ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
 }

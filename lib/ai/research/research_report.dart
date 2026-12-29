@@ -236,6 +236,13 @@ class ResearchReport {
     return List.unmodifiable(events.where((event) => used.contains(event.id)));
   }
 
+  // Remember an opt-out even before any feedback or note exists.
+  bool _memoryOff = false;
+  bool remembers(ResearchAgent agent) =>
+      !_memoryOff &&
+      (feedback?.sharedWith(agent.profile) ?? true) &&
+      !agent.notes.any((n) => n.origin == key && !n.remember);
+
   ReportFeedback? _feedback;
   ReportFeedback? get feedback => _feedback;
 
@@ -273,6 +280,7 @@ class ResearchReport {
   final List<PublicEvidence> events;
   final List<ResearchClaim> claims;
   Json get metadata => {
+    if (_memoryOff) 'memoryOff': true,
     'review': review?.toJson(),
     if (generationTime case final duration?)
       'elapsedMs': duration.inMilliseconds,
@@ -355,6 +363,7 @@ class ResearchReport {
           cached: j['cached'] == true,
           topic: j['topic'],
         )
+        .._memoryOff = j['memoryOff'] == true
         .._feedback = j['feedback'] is Json
             ? ReportFeedback.fromJson(j['feedback'])
             : null;

@@ -8,6 +8,7 @@ String? _relatedReports(int? count) =>
 
 mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
   Future<void> _showEvidence(PublicEvidence event) async {
+    final owner = agent.id;
     try {
       final versions = desk.transient
           ? const <MemoryEntry>[]
@@ -24,23 +25,26 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
                 corrected: journal.changes.contains(event.id),
               ),
             ];
-      if (!mounted) return;
+      if (!mounted ||
+          agent.id != owner ||
+          ModalRoute.of(context)?.isCurrent != true) {
+        return;
+      }
       var filter = _ReportType.all;
-      await Navigator.push(
-        context,
-        MaterialPageRoute<void>(
-          builder: (ctx) => _HeadlinePage(
-            desk,
-            L10n.t('exploreNews'),
-            ListenableBuilder(
-              listenable: desk,
-              builder: (_, _) => StatefulBuilder(
-                builder: (_, rebuild) => _evidenceDetails(
-                  event.id,
-                  rows,
-                  filter,
-                  (value) => rebuild(() => filter = value),
-                ),
+      await ResearchNavigation.of(context).push<void>(
+        ('article', desk, agent.id, event.id),
+        (ctx) => _HeadlinePage(
+          desk,
+          L10n.t('exploreNews'),
+          ListenableBuilder(
+            listenable: desk,
+            builder: (_, _) => StatefulBuilder(
+              builder: (source, rebuild) => _evidenceDetails(
+                source,
+                event.id,
+                rows,
+                filter,
+                (value) => rebuild(() => filter = value),
               ),
             ),
           ),
@@ -52,6 +56,7 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
   }
 
   Widget _evidenceDetails(
+    BuildContext source,
     String id,
     List<MemoryEntry> versions,
     _ReportType filter,
@@ -158,46 +163,29 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
             padding: _pagePadding.copyWith(top: AppLayout.sectionGap),
             sliver: SliverMainAxisGroup(
               slivers: [
-                SliverList.builder(
+                SliverList.separated(
                   itemCount: links.length,
+                  separatorBuilder: (_, _) => _gap,
                   itemBuilder: (_, index) {
                     final link = links[index];
                     final report = link.report;
                     final revision = revisions[link.event];
-                    return Padding(
-                      padding: const EdgeInsets.only(
-                        bottom: AppLayout.sectionGap,
+                    return _options([
+                      _reportTile(
+                        desk,
+                        report,
+                        key: ValueKey('evidence-report-${report.key}'),
+                        scope: scopeName(report),
+                        finding: link.finding,
+                        details: [
+                          if (revision == null)
+                            L10n.t('exploreRevised')
+                          else if (versions.length > 1)
+                            _revision(revision),
+                        ],
+                        onTap: () => _report(report, origin: source),
                       ),
-                      child: _options([
-                        appOptionTile(
-                          key: ValueKey('evidence-report-${report.key}'),
-                          title: _ReadingText(
-                            desk,
-                            link.finding,
-                            maxLines: 3,
-
-                            style: _ExploreText.title,
-                          ),
-                          subtitle: _tileDetail(
-                            Text(
-                              [
-                                if (_ReportType.of(report) == _ReportType.news)
-                                  L10n.t('reportNews'),
-                                scopeName(report),
-                                AppDateTime.timestamp(report.time),
-                                if (revision == null)
-                                  L10n.t('exploreRevised')
-                                else if (versions.length > 1)
-                                  'v$revision',
-                              ].join(' · '),
-                              style: _ExploreText.detail,
-                            ),
-                          ),
-                          trailing: _disclosure,
-                          onTap: () => _report(report),
-                        ),
-                      ]),
-                    );
+                    ]);
                   },
                 ),
                 SliverList.builder(

@@ -37,10 +37,8 @@ class _ModelListState extends State<_ModelList> {
   }
 
   Future<void> search() => run(() async {
-    final model = await Navigator.push<ModelProfile>(
-      context,
-      MaterialPageRoute(builder: (_) => const _ModelPicker()),
-    );
+    final model = await ResearchNavigation.of(context)
+        .push<ModelProfile>('model-search', (_) => const _ModelPicker());
     if (!mounted || model == null) return;
     final existing = widget.models().where(model.matches).firstOrNull;
     if (widget.selection != null &&
@@ -53,18 +51,36 @@ class _ModelListState extends State<_ModelList> {
   });
 
   Future<void> remove(ModelProfile model) => run(() async {
+    final users = widget.users(model);
     final confirmed = await ConfirmDeleteDialog.show(
       context,
-      title: L10n.t('btnDelete'),
-      content: L10n.t('deleteConfirm').replaceAll(
-        '{name}',
-        [
-          ...widget.users(model),
-          model.vendorLabel,
-          if (model.remote) model.model,
-          if (model.remote) 'API Key',
-        ].join(' · '),
-      ),
+      title: L10n.t('removeModel'),
+      content: [model.vendorLabel, if (model.remote) model.model].join(' · '),
+      details: !model.remote && users.isEmpty
+          ? null
+          : Column(
+              spacing: AppLayout.listItemGap,
+              children: [
+                if (model.remote)
+                  Text(
+                    L10n.t('removeModelKey'),
+                    textAlign: TextAlign.center,
+                    style: _ExploreText.body,
+                  ),
+                if (users.isNotEmpty) ...[
+                  Text(
+                    L10n.t('unlinkModelAgents'),
+                    textAlign: TextAlign.center,
+                    style: _ExploreText.detail,
+                  ),
+                  Text(
+                    users.join(L10n.listSeparator),
+                    textAlign: TextAlign.center,
+                    style: _ExploreText.title,
+                  ),
+                ],
+              ],
+            ),
     );
     if (mounted && confirmed) await widget.remove(model);
   });

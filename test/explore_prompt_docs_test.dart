@@ -119,9 +119,9 @@ Future<String> _render() async {
   }
   example('两类工具共用的输入', WebResearch.input({1: events.first}));
   final memory = ReportMemory(
-    notes: [ResearchNote('检查应收账款变化。', date, id: 'local-note', origin: 1)],
+    notes: [ResearchNote('下季度跟踪应收账款周转天数。', date, id: 'local-note', origin: 1)],
     feedback: const [
-      {'priorFinding': '回款有所改善。', 'stars': 4, 'comment': '关注改善能否持续。'},
+      {'priorFinding': '回款有所改善。', 'stars': 4, 'comment': '没区分回款和收入增长。'},
     ],
   );
   example(
@@ -143,6 +143,7 @@ Future<String> _render() async {
       events,
       'zh-CN',
       trend: true,
+      memory: memory,
       trendDays: ResearchLimits.defaultTrendDays,
       boundary: date.subtract(
         const Duration(days: ResearchLimits.defaultTrendDays),

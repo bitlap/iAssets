@@ -155,6 +155,13 @@ class L10n {
     const Locale('zh', 'HK'),
   ];
 
+  static String get listSeparator => switch (currentLang) {
+    langZh || langZhHant => '，',
+    'ja' => '、',
+    'ar' => '، ',
+    _ => ', ',
+  };
+
   static bool get isRtl => const {'ar', 'he'}.contains(currentLang);
   static String get intlLocale {
     // 本地符号同步装载，独立组件首次格式化时也能使用默认语言。

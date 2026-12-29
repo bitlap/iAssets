@@ -4,6 +4,12 @@
 
 3.4.0 草稿和 TestFlight 共享介绍已完成[各 32 个地区的回读](../../docs/release-checks/3.4.0-pro-copy.md)。
 
+[3.4.0（164）](../../docs/release-checks/3.4.0-164-testflight.md) 仅供内测。验证报告底部保存、取消删除和模型解除关联提示。
+
+[3.4.0（163）](../../docs/release-checks/3.4.0-163-testflight.md) 仅供内测。验证笔记返回原报告、草稿保留、设置返回和连点防重。
+
+[3.4.0（162）](../../docs/release-checks/3.4.0-162-testflight.md) 仅供内测。验证报告底部统一保存、开关生效时机和笔记时间入口。
+
 [3.4.0（161）](../../docs/release-checks/3.4.0-161-testflight.md) 仅供内测。验证模型独立授权与撤销，切换语言后查看已有报告及原始提示词。
 
 [3.4.0（160）](../../docs/release-checks/3.4.0-160-testflight.md) 仅供内测。在 iOS 26 及以上验证语言包下载、切换目标语言与原文显示。

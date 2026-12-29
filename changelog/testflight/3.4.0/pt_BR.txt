@@ -1,5 +1,5 @@
-• Ative o compartilhamento antes de testar a conexão de um novo modelo. Desative-o ao editar o modelo e confira se os demais não foram afetados.
-• Mude o idioma do app, abra um relatório anterior e compare os prompts predefinidos com os originais.
+• Confira as dicas no fim do relatório. Aponte uma omissão no comentário e anote um indicador para acompanhar.
+• Ative a memória de longo prazo e salve. Confira se o próximo relatório relacionado aborda a omissão e verifica o indicador com dados novos.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

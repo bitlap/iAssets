@@ -1,5 +1,5 @@
-• Slå deling til, før du tester forbindelsen til en ny model. Slå den fra under redigering, og tjek, at andre modeller ikke påvirkes.
-• Skift appens sprog, åbn en tidligere rapport, og sammenlign de forudindstillede instruktioner med originalerne.
+• Læs hjælpeteksterne under rapporten. Påpeg en mangel i kommentaren, og skriv et nøgletal i noten.
+• Slå langtidshukommelse til, og gem. Tjek, om den næste relevante rapport tager højde for manglen og vurderer nøgletallet ud fra nye data.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

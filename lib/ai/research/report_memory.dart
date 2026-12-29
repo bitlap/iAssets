@@ -117,7 +117,18 @@ extension ReportMemorySelection on Journal {
         ? r.sourceId == sourceId
         : trend?.matches(r, text) ?? true;
 
-    final shared = const ResearchRuntime().reportNotes(agent);
+    // Older reports could have separate choices. Never share a partially opted-out report.
+    final disabled = <int>{
+      for (final n in agent.notes)
+        if (!n.remember && n.origin != null) n.origin!,
+      for (final r in reports)
+        if (r._memoryOff || r.feedback?.sharedWith(agent.profile) == false)
+          r.key,
+    };
+    final shared = const ResearchRuntime()
+        .reportNotes(agent)
+        .where((n) => !disabled.contains(n.origin))
+        .toList();
     final combined = sourceId == null && trend == null;
     final origins = {for (final n in shared) n.origin};
     final originals = <int, ResearchReport>{
@@ -136,7 +147,8 @@ extension ReportMemorySelection on Journal {
             ],
       feedback: feedbackFor(
         agent.profile,
-        matches: (r) => matches(r, r.feedback!.comment),
+        matches: (r) =>
+            !disabled.contains(r.key) && matches(r, r.feedback!.comment),
       ),
     );
   }

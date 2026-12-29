@@ -1,5 +1,5 @@
-• Activez le partage avant de tester la connexion d’un nouveau modèle. Désactivez-le ensuite et vérifiez que les autres modèles ne sont pas affectés.
-• Changez la langue de l’app et ouvrez un ancien rapport. Comparez les instructions prédéfinies avec les originales.
+• Consultez les indications sous le rapport. Signalez un oubli dans votre commentaire et notez un indicateur à suivre.
+• Activez la mémoire à long terme et enregistrez. Vérifiez si le prochain rapport pertinent traite cet oubli et examine l’indicateur à partir de nouvelles données.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

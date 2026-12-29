@@ -1,5 +1,5 @@
-• Activează partajarea înainte de a testa conexiunea unui model nou. Dezactiveaz-o la editare și verifică dacă celelalte modele rămân neschimbate.
-• Schimbă limba aplicației, deschide un raport anterior și compară instrucțiunile prestabilite cu cele originale.
+• Citește sugestiile de sub raport. Semnalează o omisiune în comentariu și notează un indicator de urmărit.
+• Activează memoria pe termen lung și salvează. Verifică dacă următorul raport relevant abordează omisiunea și evaluează indicatorul pe baza datelor noi.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 
