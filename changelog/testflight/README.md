@@ -4,6 +4,8 @@
 
 3.4.0 草稿和 TestFlight 共享介绍已完成[各 32 个地区的回读](../../docs/release-checks/3.4.0-pro-copy.md)。
 
+[3.4.0（154）](../../docs/release-checks/3.4.0-154-testflight.md) 仅供内测。检查美股收盘后的今日盈亏、总览涨跌和点按横杠后的缺失提示。
+
 [3.4.0（153）](../../docs/release-checks/3.4.0-153-testflight.md) 仅供内测。检查跨智能体合并提醒、独立未读角标和美股跨午夜盈亏曲线。
 
 [3.4.0（152）](../../docs/release-checks/3.4.0-152-testflight.md) 仅供内测。检查日历自动更新、离线回退、长假盈亏和智能体未读角标。
