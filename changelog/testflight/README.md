@@ -4,6 +4,8 @@
 
 3.4.0 草稿和 TestFlight 共享介绍已完成[各 32 个地区的回读](../../docs/release-checks/3.4.0-pro-copy.md)。
 
+[3.4.0（152）](../../docs/release-checks/3.4.0-152-testflight.md) 仅供内测。检查日历自动更新、离线回退、长假盈亏和智能体未读角标。
+
 [3.4.0（151）](../../docs/release-checks/3.4.0-151-testflight.md) 仅供内测。检查美股跨午夜与周末的今日盈亏，核对手续费、平仓与曲线。
 
 [3.4.0（150）](../../docs/release-checks/3.4.0-150-testflight.md) 仅供内测。检查下拉刷新时总资产位置、美股今日盈亏和跨分类重复来源的未读数。
