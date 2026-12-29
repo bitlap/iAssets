@@ -443,7 +443,23 @@ class _ExplorePageState extends State<ExplorePage>
         ],
       );
     },
-    edit: (report, note) => _edit(_Section.note, note: note, report: report),
+    edit: (note) => _edit(_Section.note, note: note),
+    save: (owner, report, draft) async {
+      if (_agent.id != owner) throw StateError('Agent changed');
+      final updated = await desk.saveContributions(
+        _agent,
+        report,
+        draft,
+        saveDemo: (a) => widget.store.save([..._agents!]..[_index] = a),
+      );
+      if (mounted) {
+        setState(
+          () => _agents = [
+            for (final a in _agents!) a.id == updated.id ? updated : a,
+          ],
+        );
+      }
+    },
     removed: (report) {
       if (!mounted) return;
       final kept = _agent.notes.where((n) => n.origin != report.key).toList();
@@ -540,7 +556,6 @@ class _ExplorePageState extends State<ExplorePage>
     _Section section, {
     ResearchAgent? template,
     ResearchNote? note,
-    ResearchReport? report,
     ModelProfile? initial,
     ModelProfile? replacing,
   }) async {
@@ -677,7 +692,6 @@ class _ExplorePageState extends State<ExplorePage>
               holdingName: widget.holdingName,
               companies: _companies,
               note: note,
-              report: report,
               names: localized
                   .where((a) => section == _Section.create || a.id != agent.id)
                   .map((a) => a.name.toLowerCase())

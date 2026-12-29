@@ -3,7 +3,8 @@ part of 'explore_page.dart';
 typedef _ReportNotebook = ({
   ResearchAgent Function() read,
   Future<void> Function() stopSharing,
-  Future<void> Function(ResearchReport, ResearchNote?) edit,
+  Future<void> Function(String, ResearchReport, ReportDraft) save,
+  Future<void> Function(ResearchNote) edit,
   ValueChanged<ResearchReport> removed,
 });
 
@@ -506,65 +507,17 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                   ],
                   _reportPrompts(r),
                   _gap,
-                  if (!fromNote && notebook != null)
-                    StatefulBuilder(
-                      builder: (context, rebuild) {
-                        final book = notebook!;
-                        final current = book.read();
-                        final notes = r.linkedNotes(current);
-                        Future<void> edit(ResearchNote? note) async {
-                          await book.edit(r, note);
-                          if (context.mounted) rebuild(() {});
-                        }
-
-                        return Column(
-                          children: [
-                            _sectionHeading(
-                              Icons.edit_note_rounded,
-                              L10n.t('exploreNotes'),
-                              trailing: _sectionAction(
-                                Icons.add_circle_outline,
-                                L10n.t('btnAdd'),
-                                () => edit(null),
-                                key: const ValueKey('add-note'),
-                              ),
-                            ),
-                            _gap,
-                            if (notes.isEmpty)
-                              EmptyStateWidget(
-                                icon: Icons.edit_note_rounded,
-                                title: L10n.t('exploreEmpty'),
-                              )
-                            else
-                              _options([
-                                for (final n in notes)
-                                  _noteTile(
-                                    n,
-                                    () async {
-                                      final change = await _openNote(
-                                        ctx,
-                                        current,
-                                        desk,
-                                        n,
-                                        editable: true,
-                                      );
-                                      if (change && context.mounted) {
-                                        await edit(n);
-                                      }
-                                    },
-                                    origin: n.origin == r.key,
-                                    version: r.noteVersions[n.id],
-                                  ),
-                              ]),
-                            _gap,
-                          ],
-                        );
-                      },
-                    ),
-                  _FeedbackPanel(desk, agent, r),
+                  _ReportContributions(
+                    desk,
+                    agent,
+                    r,
+                    notebook,
+                    fromNote: fromNote,
+                  ),
                   if (!preview) _gap,
                   if (!preview && !fromNote)
                     AppActionButton(
+                      buttonKey: const ValueKey('delete-report'),
                       text: L10n.t('btnDelete'),
                       background: AppColors.destructiveButton,
                       onTap: () async {
@@ -673,4 +626,247 @@ class _ReportItemsState extends State<_ReportItems> {
       ),
     ),
   );
+}
+
+class _ReportContributions extends StatefulWidget {
+  const _ReportContributions(
+    this.desk,
+    this.agent,
+    this.report,
+    this.book, {
+    required this.fromNote,
+  });
+  final ResearchDesk desk;
+  final ResearchAgent agent;
+  final ResearchReport report;
+  final _ReportNotebook? book;
+  final bool fromNote;
+  @override
+  State<_ReportContributions> createState() => _ReportContributionsState();
+}
+
+class _ReportContributionsState extends State<_ReportContributions>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
+  ResearchAgent get agent => widget.book?.read() ?? widget.agent;
+  ResearchNote? get saved =>
+      agent.notes.where((n) => n.origin == widget.report.key).firstOrNull;
+  bool get editNote => !widget.fromNote && widget.book != null;
+  late final comment = TextEditingController(
+    text: widget.report.feedback?.comment,
+  );
+  late final noteText = TextEditingController(text: saved?.text);
+  late int rating = widget.report.feedback?.rating ?? 0;
+  late bool remember = widget.report.remembers(agent);
+  bool busy = false;
+  bool didSave = false;
+
+  @override
+  void dispose() {
+    comment.dispose();
+    noteText.dispose();
+    super.dispose();
+  }
+
+  Future<void> save() async {
+    if (busy) return;
+    setState(() => busy = true);
+    final book = widget.book;
+    final report = widget.report;
+    final text = comment.text.trim();
+    try {
+      if (book != null) {
+        await book.save(widget.agent.id, report, (
+          remember: remember,
+          rating: rating,
+          comment: text,
+          note: editNote ? noteText.text.trim() : null,
+        ));
+      } else {
+        await widget.desk.setFeedback(
+          agent.id,
+          report,
+          rating == 0 && text.isEmpty
+              ? null
+              : ReportFeedback(
+                  rating: rating,
+                  comment: text,
+                  updated: DateTime.now(),
+                  rememberFor: remember ? agent.profile : null,
+                ),
+        );
+      }
+      if (!mounted) return;
+      FocusScope.of(context).unfocus();
+      comment.text = text;
+      if (editNote) noteText.text = noteText.text.trim();
+      didSave = true;
+      CenterToast.success(context, L10n.t('operationCompleted'));
+    } catch (_) {
+      if (mounted) CenterToast.error(context, L10n.t('operationStorageError'));
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
+    final book = widget.book;
+    final report = widget.report;
+    final dirty =
+        rating != (report.feedback?.rating ?? 0) ||
+        comment.text.trim() != (report.feedback?.comment ?? '') ||
+        (editNote && noteText.text.trim() != (saved?.text ?? '')) ||
+        (book != null && remember != report.remembers(agent));
+    final hasSaved =
+        didSave || report.feedback != null || (editNote && saved != null);
+    return AbsorbPointer(
+      absorbing: busy,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppLayout.sectionGap,
+        children: [
+          if (book != null)
+            DetailPanel(
+              children: [
+                Material(
+                  type: MaterialType.transparency,
+                  child: appSwitchTile(
+                    key: const ValueKey('report-memory'),
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(
+                      L10n.t('noteMemory'),
+                      style: _ExploreText.title,
+                    ),
+                    subtitle: _tileDetail(
+                      Text(
+                        L10n.t('reportMemoryScope'),
+                        style: _ExploreText.detail,
+                      ),
+                    ),
+                    value: remember,
+                    onChanged: busy
+                        ? null
+                        : (enabled) => setState(() => remember = enabled),
+                  ),
+                ),
+              ],
+            ),
+          _feedbackPanel(),
+          if (editNote && book != null) _notePanel(book),
+          AppActionButton(
+            buttonKey: const ValueKey('save-contributions'),
+            text: L10n.t(hasSaved && !dirty ? 'toastSaved' : 'btnSave'),
+            loading: busy,
+            autoLoading: false,
+            onTap: busy || !dirty ? null : save,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _reportInput(
+    bool note,
+    TextEditingController controller,
+    int limit, {
+    String? hint,
+  }) => TextField(
+    key: ValueKey(note ? 'report-note' : 'report-comment'),
+    style: TextStyles.inputText,
+    controller: controller,
+    enabled: !busy,
+    enableSuggestions: false,
+    autocorrect: false,
+    maxLength: limit,
+    minLines: 2,
+    maxLines: 5,
+    decoration: appInputDecoration().copyWith(hintText: hint),
+    onChanged: (_) => setState(() {}),
+  );
+
+  Widget _feedbackPanel() {
+    return DetailPanel(
+      children: [
+        _sectionHeading(Icons.rate_review_outlined, L10n.t('reportFeedback')),
+        Wrap(
+          children: [
+            for (int i = 1; i <= 5; i++)
+              IconButton(
+                key: ValueKey('rating-$i'),
+                tooltip: '$i / 5',
+                onPressed: busy
+                    ? null
+                    : () => setState(() => rating = rating == i ? 0 : i),
+                color: i <= rating ? AppColors.warningText : AppColors.accent,
+                icon: Icon(
+                  i <= rating ? Icons.star_rounded : Icons.star_outline_rounded,
+                  size: 29,
+                ),
+              ),
+          ],
+        ),
+        _reportInput(false, comment, 500, hint: L10n.t('reportComment')),
+      ],
+    );
+  }
+
+  Widget _notePanel(_ReportNotebook book) {
+    final others = widget.report
+        .linkedNotes(agent)
+        .where((n) => n.id != saved?.id);
+    return DetailPanel(
+      children: [
+        _sectionHeading(Icons.edit_note_rounded, L10n.t('exploreNotes')),
+        if (saved case final note?)
+          Material(
+            type: MaterialType.transparency,
+            child: appOptionTile(
+              key: const ValueKey('note-details'),
+              title: Text(
+                AppDateTime.timestamp(note.created),
+                style: _ExploreText.detail,
+              ),
+              trailing: _disclosure,
+              onTap: () => _openNote(context, widget.desk, note, book: book),
+            ),
+          ),
+        _reportInput(true, noteText, 1200),
+        if (others.isNotEmpty)
+          Material(
+            type: MaterialType.transparency,
+            child: AppOptionList(
+              children: [
+                for (final n in others)
+                  _noteTile(
+                    n,
+                    () async {
+                      final change = await _openNote(
+                        context,
+                        widget.desk,
+                        n,
+                        book: book,
+                        editable: true,
+                      );
+                      if (change && mounted) {
+                        final latest = book
+                            .read()
+                            .notes
+                            .where((item) => item.id == n.id)
+                            .firstOrNull;
+                        if (latest != null) await book.edit(latest);
+                        if (mounted) setState(() {});
+                      }
+                    },
+                    origin: n.origin == widget.report.key,
+                    version: widget.report.noteVersions[n.id],
+                  ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
 }

@@ -1,5 +1,5 @@
-• Schakel delen in voordat je de verbinding van een nieuw model test. Schakel het bij het bewerken uit en controleer of andere modellen ongewijzigd blijven.
-• Wijzig de taal van de app, open een eerder rapport en vergelijk de standaardprompts met de originele tekst.
+• Bewaar de beoordeling, reactie en onderzoeksnotitie samen onderaan het rapport. Tik op het tijdstip van de notitie voor details.
+• Wijzig alleen het langetermijngeheugen. Open het rapport opnieuw met en zonder opslaan en controleer of alleen opgeslagen wijzigingen worden toegepast.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

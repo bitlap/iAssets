@@ -1,5 +1,5 @@
-• Attiva la condivisione prima di testare la connessione di un nuovo modello. Disattivala in modifica e verifica che gli altri modelli non ne risentano.
-• Cambia la lingua dell’app, apri un report precedente e confronta i prompt predefiniti con gli originali.
+• Salva insieme valutazione, commento e nota di ricerca in fondo al report. Tocca la data della nota per i dettagli.
+• Modifica solo la memoria a lungo termine. Riapri il report prima senza salvare e poi dopo aver salvato. Verifica che vengano applicate solo le modifiche salvate.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

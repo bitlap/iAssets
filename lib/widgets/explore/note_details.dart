@@ -36,22 +36,22 @@ Widget _noteTile(
 
 Future<bool> _openNote(
   BuildContext context,
-  ResearchAgent agent,
   ResearchDesk desk,
   ResearchNote note, {
+  required _ReportNotebook book,
   bool editable = false,
 }) async =>
     await Navigator.push<bool>(
       context,
       MaterialPageRoute(
-        builder: (_) => _NoteDetails(agent, desk, note, editable),
+        builder: (_) => _NoteDetails(desk, note, editable, book),
       ),
     ) ??
     false;
 
 class _NoteDetails extends StatefulWidget {
-  const _NoteDetails(this.agent, this.desk, this.note, this.editable);
-  final ResearchAgent agent;
+  const _NoteDetails(this.desk, this.note, this.editable, this.book);
+  final _ReportNotebook book;
   final ResearchDesk desk;
   final ResearchNote note;
   final bool editable;
@@ -62,7 +62,9 @@ class _NoteDetails extends StatefulWidget {
 class _NoteDetailsState extends State<_NoteDetails>
     with _ReportReader<_NoteDetails> {
   @override
-  ResearchAgent get agent => widget.agent;
+  ResearchAgent get agent => widget.book.read();
+  @override
+  _ReportNotebook get notebook => widget.book;
   @override
   ResearchDesk get desk => widget.desk;
 
@@ -73,7 +75,9 @@ class _NoteDetailsState extends State<_NoteDetails>
     ListenableBuilder(
       listenable: desk,
       builder: (_, _) {
-        final note = widget.note;
+        final note =
+            agent.notes.where((n) => n.id == widget.note.id).firstOrNull ??
+            widget.note;
         final reports = journal.reportsFor(note);
         final sources = <(Uri, String), PublicEvidence>{};
         for (final report in reports) {

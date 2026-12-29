@@ -97,6 +97,114 @@ void main() {
         updated: now.add(Duration(minutes: n)),
         rememberFor: profile,
       );
+  test(
+    'one report switch persists across restart and isolates other reports',
+    () async {
+      final a = report(1), b = report(2);
+      await desk.report(agent.id, a);
+      await desk.report(agent.id, b);
+      final before = agent.copyWith(
+        notes: [
+          ResearchNote('first', now, origin: a.key),
+          ResearchNote('other', now, origin: b.key),
+        ],
+      );
+      await store.save([before]);
+      await desk.setFeedback(agent.id, a, rating(1));
+      await desk.setReportMemory(before, a, false);
+      final reopened = ResearchDesk(directory: root);
+      await reopened.load();
+      final loaded = (await store.load()).single;
+      final journal = reopened.journal(agent.id);
+      final current = journal.reports.firstWhere((r) => r.key == a.key);
+      expect(current.remembers(loaded), isFalse);
+      expect(journal.memoryFor(loaded).feedback, isEmpty);
+      expect(journal.memoryFor(loaded).notes.single.text, 'other');
+      final updated = await reopened.setReportMemory(loaded, current, true);
+      expect(current.remembers(updated), isTrue);
+      expect(journal.memoryFor(updated).feedback.single['stars'], 4);
+      expect(journal.memoryFor(updated).notes, hasLength(2));
+      expect(current.feedback!.updated, rating(1).updated);
+      final blank = report(3);
+      await reopened.report(agent.id, blank);
+      await reopened.setReportMemory(updated, blank, false);
+      final again = ResearchDesk(directory: root);
+      await again.load();
+      expect(
+        again
+            .journal(agent.id)
+            .reports
+            .firstWhere((r) => r.key == blank.key)
+            .remembers(updated),
+        isFalse,
+      );
+    },
+  );
+  test(
+    'save report contributions together and roll back a stale edit',
+    () async {
+      final r = report(1);
+      await store.save([agent]);
+      await desk.report(agent.id, r);
+      final first = await desk.saveContributions(agent, r, (
+        remember: true,
+        rating: 3,
+        comment: 'first',
+        note: 'note',
+      ));
+      final edited = await desk.saveContributions(first, r, (
+        remember: false,
+        rating: 4,
+        comment: 'changed',
+        note: 'edited',
+      ));
+      await expectLater(
+        desk.saveContributions(first, r, (
+          remember: true,
+          rating: 5,
+          comment: 'stale',
+          note: 'stale',
+        )),
+        throwsStateError,
+      );
+      final reopened = ResearchDesk(directory: root);
+      await reopened.load();
+      final loaded = (await store.load()).single;
+      final current = reopened.journal(agent.id).reports.single;
+      expect(loaded.notes.single.text, 'edited');
+      expect(loaded.notes.single.revision, edited.notes.single.revision);
+      expect(loaded.notes.single.remember, isFalse);
+      expect(current.feedback!.rating, 4);
+      expect(current.feedback!.comment, 'changed');
+      expect(current.remembers(loaded), isFalse);
+      await reopened.saveContributions(loaded, current, (
+        remember: true,
+        rating: 0,
+        comment: '',
+        note: '',
+      ));
+      expect((await store.load()).single.notes, isEmpty);
+      expect(current.feedback, isNull);
+    },
+  );
+  test('a mixed legacy choice excludes both notes and ratings until explicitly enabled', () async {
+    final r = report(4);
+    await desk.report(agent.id, r);
+    final mixed = agent.copyWith(
+      notes: [
+        ResearchNote('private', now, origin: r.key, remember: false),
+        ResearchNote('earlier', now, origin: r.key),
+      ],
+    );
+    await store.save([mixed]);
+    await desk.setFeedback(agent.id, r, rating(4));
+    final journal = desk.journal(agent.id);
+    expect(r.remembers(mixed), isFalse);
+    expect(journal.memoryFor(mixed).digest, isEmpty);
+    final enabled = await desk.setReportMemory(mixed, r, true);
+    expect(journal.memoryFor(enabled).notes, hasLength(2));
+    expect(journal.memoryFor(enabled).feedback.single['stars'], 4);
+  });
   const msft = ResearchStock('105.MSFT', 'MSFT', '微软', 'Microsoft');
   const amd = ResearchStock('105.AMD', 'AMD', 'AMD');
   ResearchAgent linked(List<ResearchStock> stocks) => agent.copyWith(
@@ -193,7 +301,8 @@ void main() {
         (text: 'Azure revenue grew', evidenceIds: {other.id}),
       ],
     );
-    j.reports.addAll([one, two, three]);
+    final privateReport = report(4, related: false);
+    j.reports.addAll([one, two, three, privateReport]);
     j.updateFeedback(one, rating(1));
     j.updateFeedback(
       two,
@@ -213,7 +322,7 @@ void main() {
         ResearchNote(
           'private Azure 毛利率',
           now,
-          origin: two.key,
+          origin: privateReport.key,
           remember: false,
         ),
         ResearchNote('watch revenue', now, origin: three.key),
@@ -294,7 +403,8 @@ void main() {
         await comment('Private', shared: false);
         await run(7, changed, false);
         final private = changed.edited('Public sample', remember: false);
-        await run(8, private, true);
+        // Opting out through feedback already excluded this report’s notes on day 6.
+        await run(8, private, false);
         await run(9, private.edited('Public update'), false);
       },
     );

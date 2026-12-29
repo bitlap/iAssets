@@ -57,7 +57,7 @@ const Map<String, String> stringsNb = {
   "historySearch": "Søk i rapporter, kilder eller kommentarer",
   "reportFeedback": "Vurder rapporten",
   "reportComment": "Hva bør beholdes eller rettes?",
-  "rememberFeedback": "Legg til i minnet. For relevante rapporter får modellen de 3 siste relevante vurderingene, kommentarene og den første konklusjonen fra hver rapport.",
+  "reportMemoryScope": "Den valgte modellen kan bruke vurderingen, kommentarene og notatene til denne rapporten i relaterte rapporter.",
   "memoryLast": "Siste rapport",
   "memoryTrack": "Følg",
   "memoryStop": "Slutt å følge",
@@ -208,8 +208,6 @@ const Map<String, String> stringsNb = {
   "modelSharingScope": "Gjelder alle agenter som bruker denne modellen, også planlagte rapporter.",
   "addNewsSource": "Legg til nyhetskilde",
   "exploreModel": "KI-modeller",
-  "shareReportNotes":
-      "Send dette notatet til modellen for relevante rapporter.",
   "newsRefreshHint": "Nyhetene oppdateres uten KI. De kan være forsinkede eller ufullstendige.",
   "autoTranslateResearch": "Automatisk oversettelse",
   "showOriginalText": "Vis original",

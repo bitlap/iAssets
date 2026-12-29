@@ -1,5 +1,5 @@
-• Activa el uso compartido antes de probar la conexión de un modelo nuevo. Desactívalo al editarlo y comprueba que no afecte a otros modelos.
-• Cambia el idioma de la app, abre un informe anterior y compara las instrucciones predefinidas con las originales.
+• Guarda la valoración, el comentario y la nota de investigación a la vez al final del informe. Toca la fecha de la nota para ver los detalles.
+• Cambia solo la memoria a largo plazo. Vuelve a abrir el informe con y sin guardar para comprobar que solo se aplican los cambios guardados.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no pueden importar copias con datos de cuentas en formato 4. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

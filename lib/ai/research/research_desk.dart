@@ -59,6 +59,13 @@ typedef FeedBatch = ({
   int fetched,
 });
 
+typedef ReportDraft = ({
+  bool remember,
+  int rating,
+  String comment,
+  String? note,
+});
+
 typedef FeedRefreshProgress = ({int completed, int total, int added});
 
 /// Android workers have a separate engine. iOS reuses the foreground engine.
@@ -240,6 +247,85 @@ class ResearchDesk extends ChangeNotifier {
     final before = unread.length;
     unread.removeWhere((source, stamp) => stamps[source] == stamp);
     if (before != unread.length) notifyListeners();
+  }
+
+  Future<ResearchAgent> setReportMemory(
+    ResearchAgent agent,
+    ResearchReport report,
+    bool enabled,
+  ) => saveContributions(agent, report, (
+    remember: enabled,
+    rating: report.feedback?.rating ?? 0,
+    comment: report.feedback?.comment ?? '',
+    note: null,
+  ));
+
+  Future<ResearchAgent> saveContributions(
+    ResearchAgent agent,
+    ResearchReport report,
+    ReportDraft draft, {
+    Future<void> Function(ResearchAgent)? saveDemo,
+  }) async {
+    final id = agent.id;
+    if (!journal(id).reports.contains(report)) {
+      throw StateError('Report not found');
+    }
+    final enabled = draft.remember;
+    final old = report.feedback;
+    final feedback = draft.rating == 0 && draft.comment.isEmpty
+        ? null
+        : ReportFeedback(
+            rating: draft.rating,
+            comment: draft.comment,
+            updated:
+                old != null &&
+                    old.rating == draft.rating &&
+                    old.comment == draft.comment
+                ? old.updated
+                : DateTime.now(),
+            rememberFor: enabled ? agent.profile : null,
+          );
+    // A missing editor leaves the original note intact. Empty text removes it.
+    final previous = agent.notes
+        .where((n) => n.origin == report.key)
+        .firstOrNull;
+    final text = draft.note;
+    final changed = text != null && text != (previous?.text ?? '');
+    final replacement = !changed || text.isEmpty
+        ? null
+        : previous?.edited(text, remember: enabled) ??
+              ResearchNote(
+                text,
+                DateTime.now(),
+                origin: report.key,
+                remember: enabled,
+              );
+    final updated = agent.copyWith(
+      notes: [
+        ?replacement,
+        for (final n in agent.notes)
+          if (!changed || n != previous)
+            n.origin == report.key && n.remember != enabled
+                ? n.edited(n.text, remember: enabled)
+                : n,
+      ],
+    );
+    _memoryChanged(id);
+    if (transient) {
+      await saveDemo?.call(updated);
+    } else {
+      await archive.saveContributions(
+        id,
+        report.key,
+        enabled,
+        feedback,
+        changed ? previous : null,
+        replacement,
+      );
+    }
+    journal(id).updateMemory(report, enabled, feedback);
+    notifyListeners();
+    return updated;
   }
 
   Future<void> setFeedback(

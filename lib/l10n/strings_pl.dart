@@ -58,7 +58,7 @@ const Map<String, String> stringsPl = {
   "historySearch": "Szukaj raportów, źródeł lub komentarzy",
   "reportFeedback": "Ocena raportu",
   "reportComment": "Co zachować lub poprawić?",
-  "rememberFeedback": "Dodaj do pamięci. W przypadku powiązanych raportów model otrzyma do 3 ostatnich pasujących ocen, komentarze i pierwszy wniosek z każdego raportu.",
+  "reportMemoryScope": "Bieżący model może wykorzystywać ocenę, komentarze i notatki do tego raportu w powiązanych raportach.",
   "memoryLast": "Ostatni raport",
   "memoryTrack": "Śledź",
   "memoryStop": "Przestań śledzić",
@@ -208,8 +208,6 @@ const Map<String, String> stringsPl = {
   "modelSharingScope": "Zgoda dotyczy wszystkich agentów korzystających z tego modelu, w tym raportów cyklicznych.",
   "addNewsSource": "Dodaj źródło wiadomości",
   "exploreModel": "Modele AI",
-  "shareReportNotes":
-      "Wyślij tę notatkę do modelu na potrzeby powiązanych raportów.",
   "newsRefreshHint": "Odświeżanie wiadomości nie wymaga AI. Informacje mogą być opóźnione lub niepełne.",
   "autoTranslateResearch": "Tłumaczenie automatyczne",
   "showOriginalText": "Pokaż oryginał",

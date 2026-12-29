@@ -57,7 +57,7 @@ const Map<String, String> stringsSv = {
   "historySearch": "Sök rapporter, källor eller kommentarer",
   "reportFeedback": "Betygsätt rapport",
   "reportComment": "Vad bör behållas eller rättas?",
-  "rememberFeedback": "Lägg till i minnet. För relevanta rapporter får modellen de 3 senaste matchande betygen, kommentarerna och den första slutsatsen från varje rapport.",
+  "reportMemoryScope": "Den valda modellen kan använda rapportens betyg, kommentarer och anteckningar i relaterade rapporter.",
   "memoryLast": "Senaste rapporten",
   "memoryTrack": "Följ",
   "memoryStop": "Sluta följa",
@@ -211,8 +211,6 @@ const Map<String, String> stringsSv = {
       "Gäller alla agenter som använder modellen, även schemalagda rapporter.",
   "addNewsSource": "Lägg till nyhetskälla",
   "exploreModel": "AI-modeller",
-  "shareReportNotes":
-      "Skicka anteckningen till modellen för relevanta rapporter.",
   "newsRefreshHint": "Nyheterna uppdateras utan AI. De kan vara försenade eller ofullständiga.",
   "autoTranslateResearch": "Automatisk översättning",
   "showOriginalText": "Visa original",

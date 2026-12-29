@@ -57,7 +57,7 @@ const Map<String, String> stringsHe = {
   "historySearch": "חיפוש בדוחות, במקורות או בתגובות",
   "reportFeedback": "משוב על הדוח",
   "reportComment": "מה לשמר או לתקן?",
-  "rememberFeedback": "הוספה לזיכרון. עבור דוחות קשורים, המודל הנוכחי יקבל עד 3 דירוגים מתאימים אחרונים, תגובות ואת המסקנה הראשונה מכל דוח.",
+  "reportMemoryScope": "המודל הנוכחי יכול להשתמש בדירוג, בתגובות ובהערות המחקר של דוח זה בדוחות קשורים.",
   "memoryLast": "דוח אחרון",
   "memoryTrack": "מעקב",
   "memoryStop": "הפסקת מעקב",
@@ -204,7 +204,6 @@ const Map<String, String> stringsHe = {
       "האישור חל על כל הסוכנים המשתמשים במודל זה, כולל דוחות מתוזמנים.",
   "addNewsSource": "הוספת מקור חדשות",
   "exploreModel": "מודלי AI",
-  "shareReportNotes": "שליחת ההערה למודל לצורך הכנת דוחות קשורים.",
   "newsRefreshHint":
       "רענון החדשות אינו משתמש בבינה מלאכותית. ייתכנו עיכובים או פרטים חסרים.",
   "autoTranslateResearch": "תרגום אוטומטי",

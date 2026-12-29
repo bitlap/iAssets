@@ -57,7 +57,7 @@ const Map<String, String> stringsDa = {
   "historySearch": "Søg i rapporter, kilder eller kommentarer",
   "reportFeedback": "Vurder rapport",
   "reportComment": "Hvad bør bevares eller rettes?",
-  "rememberFeedback": "Føj til hukommelsen. Ved relevante rapporter modtager modellen de 3 seneste relevante bedømmelser, kommentarer og den første konklusion fra hver rapport.",
+  "reportMemoryScope": "Den aktuelle model kan bruge denne rapports bedømmelse, kommentarer og noter i relaterede rapporter.",
   "memoryLast": "Sidste rapport",
   "memoryTrack": "Følg",
   "memoryStop": "Stop med at følge",
@@ -208,7 +208,6 @@ const Map<String, String> stringsDa = {
       "Gælder alle agenter, der bruger denne model, også planlagte rapporter.",
   "addNewsSource": "Tilføj nyhedskilde",
   "exploreModel": "AI-modeller",
-  "shareReportNotes": "Send denne note til modellen ved relevante rapporter.",
   "newsRefreshHint":
       "Nyheder opdateres uden AI. De kan være forsinkede eller ufuldstændige.",
   "autoTranslateResearch": "Automatisk oversættelse",

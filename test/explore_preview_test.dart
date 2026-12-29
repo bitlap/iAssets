@@ -180,7 +180,7 @@ void main() {
       await tap(find.text(L10n.t('exploreReport')));
       expect(key('history-news'), findsNothing);
       await tap(key('rating-5'));
-      await tap(key('save-feedback'));
+      await tap(key('save-contributions'));
       final desk = t
           .widget<ExplorePage>(find.byType(ExplorePage, skipOffstage: false))
           .desk!;
@@ -198,6 +198,11 @@ void main() {
       final previewPage = t.widget<ExplorePage>(find.byType(ExplorePage));
       final demoNote = find.text(L10n.t('demoMemo'));
       await tap(key('latest-report'));
+      await t.scrollUntilVisible(
+        demoNote,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tap(demoNote);
       expect(find.byKey(const ValueKey('edit-note')), findsOneWidget);
       expect(find.text('Quarterly sales rise 8%'), findsOneWidget);
@@ -210,19 +215,31 @@ void main() {
       await t.pumpAndSettle();
       await t.pageBack();
       await t.pumpAndSettle();
-      await tap(key('add-note'));
-      await t.enterText(find.byType(TextField), 'preview note');
+      final input = key('report-note');
+      expect(key('add-note'), findsNothing);
+      expect(t.widget<TextField>(input).controller!.text, isEmpty);
+      expect(
+        t.widget<FilledButton>(key('save-contributions')).onPressed,
+        isNull,
+      );
+      await t.enterText(input, 'preview note');
       await t.pump();
-      expect(t.widget<SwitchListTile>(key('remember-note')).value, isTrue);
-      await tap(find.text(L10n.t('btnSave')));
-      expect(find.text('preview note'), findsOneWidget);
-      await tap(find.text('preview note'));
+      expect(t.widget<SwitchListTile>(key('report-memory')).value, isTrue);
+      expect(
+        t.getBottomLeft(key('report-memory')).dy,
+        lessThan(t.getTopLeft(input).dy),
+      );
+      await tap(key('save-contributions'));
+      await tap(key('note-details'));
       expect(find.textContaining(L10n.t('noteOrigin')), findsOneWidget);
       expect(find.textContaining(L10n.t('activityEnabled')), findsOneWidget);
-      await tap(key('edit-note'));
-      await tap(key('remember-note'));
-      await tap(find.text(L10n.t('btnSave')));
-      await tap(find.text('preview note'));
+      await t.pageBack();
+      await t.pumpAndSettle();
+      await t.enterText(input, 'edited note');
+      await tap(key('report-memory'));
+      await tap(key('save-contributions'));
+      await tap(key('note-details'));
+      expect(find.text('edited note'), findsOneWidget);
       expect(find.textContaining(L10n.t('activityDisabled')), findsOneWidget);
       await t.pageBack();
       await t.pumpAndSettle();

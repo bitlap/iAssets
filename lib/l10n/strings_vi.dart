@@ -58,7 +58,7 @@ const Map<String, String> stringsVi = {
   "historySearch": "Tìm báo cáo, nguồn hoặc nhận xét",
   "reportFeedback": "Đánh giá báo cáo",
   "reportComment": "Nên giữ lại hay sửa điều gì?",
-  "rememberFeedback": "Thêm vào bộ nhớ. Với báo cáo liên quan, mô hình này nhận tối đa 3 đánh giá phù hợp gần nhất, nhận xét và kết luận đầu tiên của mỗi báo cáo.",
+  "reportMemoryScope": "Mô hình hiện tại có thể dùng điểm đánh giá, bình luận và ghi chú nghiên cứu của báo cáo này trong các báo cáo liên quan.",
   "memoryLast": "Báo cáo trước",
   "memoryTrack": "Theo dõi",
   "memoryStop": "Bỏ theo dõi",
@@ -208,7 +208,6 @@ const Map<String, String> stringsVi = {
   "modelSharingScope": "Áp dụng cho mọi tác nhân dùng mô hình này, bao gồm cả báo cáo theo lịch.",
   "addNewsSource": "Thêm nguồn tin",
   "exploreModel": "Mô hình AI",
-  "shareReportNotes": "Gửi ghi chú này cho mô hình khi tạo báo cáo liên quan.",
   "newsRefreshHint":
       "Làm mới tin không dùng AI. Tin có thể đến chậm hoặc không đầy đủ.",
   "autoTranslateResearch": "Dịch tự động",

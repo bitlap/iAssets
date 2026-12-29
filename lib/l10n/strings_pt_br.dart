@@ -57,7 +57,7 @@ const Map<String, String> stringsPtBr = {
   "historySearch": "Buscar relatórios, fontes ou comentários",
   "reportFeedback": "Avaliar relatório",
   "reportComment": "O que manter ou corrigir?",
-  "rememberFeedback": "Adicionar à memória. Para relatórios relacionados, este modelo recebe as 3 avaliações pertinentes mais recentes, os comentários e a primeira conclusão de cada relatório.",
+  "reportMemoryScope": "O modelo atual pode usar a avaliação, os comentários e as anotações deste relatório em relatórios relacionados.",
   "memoryLast": "Último relatório",
   "memoryTrack": "Acompanhar",
   "memoryStop": "Parar de acompanhar",
@@ -206,8 +206,6 @@ const Map<String, String> stringsPtBr = {
   "modelSharingScope": "Vale para todos os agentes que usam este modelo, inclusive para relatórios agendados.",
   "addNewsSource": "Adicionar fonte de notícias",
   "exploreModel": "Modelos de IA",
-  "shareReportNotes":
-      "Enviar esta nota ao modelo para relatórios relacionados.",
   "newsRefreshHint": "A atualização das notícias não usa IA. As informações podem chegar com atraso ou estar incompletas.",
   "autoTranslateResearch": "Tradução automática",
   "showOriginalText": "Mostrar original",

@@ -1,5 +1,5 @@
-• Yeni modelin bağlantısını test etmeden önce paylaşımı açın. Düzenleme ekranında kapatıp diğer modellerin etkilenmediğini doğrulayın.
-• Uygulama dilini değiştirin, önceki bir raporu açın ve hazır istemleri özgün metinlerle karşılaştırın.
+• Raporun altında puanı, yorumu ve araştırma notunu birlikte kaydedin. Ayrıntılar için notun saatine dokunun.
+• Yalnızca uzun süreli bellek ayarını değiştirin. Raporu önce kaydetmeden, sonra kaydederek yeniden açın. Yalnızca kaydedilen değişikliklerin uygulandığını doğrulayın.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler hesap verilerini içeren biçim 4 yedeklerini içe aktaramaz. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

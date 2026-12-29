@@ -57,7 +57,7 @@ const Map<String, String> stringsDe = {
   "historySearch": "Berichte, Quellen oder Kommentare suchen",
   "reportFeedback": "Bericht bewerten",
   "reportComment": "Was sollte bleiben oder korrigiert werden?",
-  "rememberFeedback": "Im Gedächtnis speichern. Für passende Berichte erhält dieses Modell bis zu 3 aktuelle Bewertungen mit Kommentaren und der ersten Erkenntnis des jeweiligen Berichts.",
+  "reportMemoryScope": "Das aktuelle Modell kann die Bewertung, Kommentare und Notizen zu diesem Bericht für verwandte Berichte verwenden.",
   "memoryLast": "Letzter Bericht",
   "memoryTrack": "Folgen",
   "memoryStop": "Entfolgen",
@@ -209,8 +209,6 @@ const Map<String, String> stringsDe = {
   "modelSharingScope": "Gilt für alle Agenten, die dieses Modell nutzen, auch für geplante Berichte.",
   "addNewsSource": "Nachrichtenquelle hinzufügen",
   "exploreModel": "KI-Modelle",
-  "shareReportNotes":
-      "Diese Notiz für relevante Berichte an das Modell senden.",
   "newsRefreshHint": "Nachrichten werden ohne KI aktualisiert. Sie können verspätet oder unvollständig sein.",
   "autoTranslateResearch": "Automatisch übersetzen",
   "showOriginalText": "Original anzeigen",

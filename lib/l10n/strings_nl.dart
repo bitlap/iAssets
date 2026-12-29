@@ -58,7 +58,7 @@ const Map<String, String> stringsNl = {
   "historySearch": "Zoek rapporten, bronnen of reacties",
   "reportFeedback": "Rapport beoordelen",
   "reportComment": "Wat moet blijven of veranderen?",
-  "rememberFeedback": "Voeg toe aan het geheugen. Voor relevante rapporten ontvangt dit model de 3 meest recente passende beoordelingen, opmerkingen en de eerste bevinding van elk rapport.",
+  "reportMemoryScope": "Het huidige model kan de beoordeling, opmerkingen en notities bij dit rapport gebruiken voor gerelateerde rapporten.",
   "memoryLast": "Vorig rapport",
   "memoryTrack": "Volgen",
   "memoryStop": "Ontvolgen",
@@ -206,8 +206,6 @@ const Map<String, String> stringsNl = {
   "modelSharingScope": "Geldt voor alle agenten die dit model gebruiken, ook voor geplande rapporten.",
   "addNewsSource": "Nieuwsbron toevoegen",
   "exploreModel": "AI-modellen",
-  "shareReportNotes":
-      "Stuur deze notitie naar het model voor relevante rapporten.",
   "newsRefreshHint": "Nieuws wordt zonder AI bijgewerkt. Berichten kunnen vertraagd of onvolledig zijn.",
   "autoTranslateResearch": "Automatisch vertalen",
   "showOriginalText": "Origineel tonen",

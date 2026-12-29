@@ -1,5 +1,5 @@
-• Włącz udostępnianie przed testem połączenia nowego modelu. Wyłącz je podczas edycji i sprawdź, czy nie wpływa to na inne modele.
-• Zmień język aplikacji, otwórz wcześniejszy raport i porównaj domyślne instrukcje z oryginałami.
+• Zapisz ocenę, komentarz i notatkę jednocześnie na dole raportu. Stuknij godzinę notatki, aby zobaczyć szczegóły.
+• Zmień tylko ustawienie pamięci długotrwałej. Otwórz raport ponownie bez zapisywania i po zapisaniu. Sprawdź, czy działają tylko zapisane zmiany.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

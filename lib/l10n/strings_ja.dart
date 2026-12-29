@@ -56,8 +56,7 @@ const Map<String, String> stringsJa = {
   "historySearch": "レポート、出典、コメントを検索",
   "reportFeedback": "レポートの評価",
   "reportComment": "残すべき点や修正点は？",
-  "rememberFeedback":
-      "長期記憶に追加します。関連レポートの作成時に、該当する直近 3 件までの評価、コメント、各レポートの最初の結論を現在のモデルに送信します。",
+  "reportMemoryScope": "関連レポートの作成時に、現在のモデルがこのレポートの評価、コメント、調査メモを利用できます。",
   "memoryLast": "前回のレポート",
   "memoryTrack": "追跡する",
   "memoryStop": "追跡を停止",
@@ -200,7 +199,6 @@ const Map<String, String> stringsJa = {
   "modelSharingScope": "このモデルを使うすべてのエージェントと定期レポートに適用されます。",
   "addNewsSource": "ニュースソースを追加",
   "exploreModel": "AI モデル",
-  "shareReportNotes": "関連レポートの作成時にこのメモをモデルに送信します。",
   "newsRefreshHint": "ニュースの更新に AI は使いません。情報に遅れや抜けがある場合があります。",
   "autoTranslateResearch": "自動翻訳",
   "showOriginalText": "原文を表示",

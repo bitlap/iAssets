@@ -115,6 +115,61 @@ class ResearchArchive {
     return journals;
   });
 
+  Future<void> saveContributions(
+    String id,
+    int key,
+    bool enabled,
+    ReportFeedback? feedback,
+    ResearchNote? previous,
+    ResearchNote? replacement,
+  ) => db.run((d) {
+    final snapshot = jsonDecode(
+      d.select('SELECT snapshot FROM reports WHERE agent=? AND created=?', [
+        id,
+        key,
+      ]).single['snapshot'],
+    ) as Json;
+    if (enabled) {
+      snapshot.remove('memoryOff');
+    } else {
+      snapshot['memoryOff'] = true;
+    }
+    d.execute('UPDATE reports SET snapshot=? WHERE agent=? AND created=?', [
+      jsonEncode(snapshot),
+      id,
+      key,
+    ]);
+    d.execute('UPDATE notes SET remember=? WHERE agent=? AND origin=?', [
+      enabled ? 1 : 0,
+      id,
+      key,
+    ]);
+    if (previous != null) {
+      d.execute(
+        'DELETE FROM notes WHERE agent=? AND origin=? AND note_id=? AND revision=?',
+        [id, key, previous.id, previous.revision],
+      );
+      if (d.updatedRows != 1) throw StateError('Note changed');
+    }
+    if (replacement != null) {
+      d.execute(
+        '''INSERT INTO notes(agent,ordinal,content,created,note_id,revision,origin,remember)
+        SELECT ?,COALESCE(MIN(ordinal),1)-1,?,?,?,?,?,? FROM notes WHERE agent=?''',
+        [
+          id,
+          replacement.text,
+          replacement.created.toUtc().toIso8601String(),
+          replacement.id,
+          replacement.revision,
+          key,
+          enabled ? 1 : 0,
+          id,
+        ],
+      );
+    }
+    ReportStore.setFeedback(d, id, key, feedback);
+  });
+
   Future<void> setFeedback(
     String id,
     ResearchReport report,

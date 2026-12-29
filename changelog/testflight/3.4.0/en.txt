@@ -1,5 +1,5 @@
-• When adding a model, enable sharing before testing the connection. Turn it off in the editor and check that other models are unaffected.
-• Change the app language, open an existing report and compare the localized preset prompts with the originals.
+• Save the rating, comment and research note together at the bottom of a report. Tap the note’s timestamp to see details.
+• Change only the long-term memory switch. Reopen the report with and without saving to check that only saved changes take effect.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

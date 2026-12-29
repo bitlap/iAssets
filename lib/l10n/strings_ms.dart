@@ -58,7 +58,7 @@ const Map<String, String> stringsMs = {
   "historySearch": "Cari laporan, sumber atau komen",
   "reportFeedback": "Penilaian laporan",
   "reportComment": "Apa yang perlu dikekalkan atau dibetulkan?",
-  "rememberFeedback": "Tambah pada ingatan. Untuk laporan berkaitan, model ini menerima sehingga 3 penilaian terkini yang sepadan, ulasan dan dapatan pertama setiap laporan.",
+  "reportMemoryScope": "Model semasa boleh menggunakan penilaian, komen dan nota kajian laporan ini dalam laporan berkaitan.",
   "memoryLast": "Laporan terakhir",
   "memoryTrack": "Jejaki",
   "memoryStop": "Hentikan",
@@ -206,7 +206,6 @@ const Map<String, String> stringsMs = {
   "modelSharingScope": "Kebenaran ini meliputi semua ejen yang menggunakan model ini, termasuk laporan berjadual.",
   "addNewsSource": "Tambah sumber berita",
   "exploreModel": "Model AI",
-  "shareReportNotes": "Hantar nota ini kepada model untuk laporan berkaitan.",
   "newsRefreshHint":
       "Berita dikemas kini tanpa AI. Berita mungkin lewat atau tidak lengkap.",
   "autoTranslateResearch": "Terjemah automatik",

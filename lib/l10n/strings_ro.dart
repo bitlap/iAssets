@@ -57,7 +57,7 @@ const Map<String, String> stringsRo = {
   "historySearch": "Caută rapoarte, surse sau comentarii",
   "reportFeedback": "Evaluarea raportului",
   "reportComment": "Ce trebuie păstrat sau corectat?",
-  "rememberFeedback": "Adaugă în memorie. Pentru rapoartele relevante, modelul primește cel mult 3 evaluări recente relevante, comentariile și prima concluzie din fiecare raport.",
+  "reportMemoryScope": "Modelul actual poate folosi evaluarea, comentariile și notițele acestui raport în rapoarte conexe.",
   "memoryLast": "Ultimul raport",
   "memoryTrack": "Urmărește",
   "memoryStop": "Oprește",
@@ -205,8 +205,6 @@ const Map<String, String> stringsRo = {
   "modelSharingScope": "Se aplică tuturor agenților care folosesc acest model, inclusiv rapoartelor programate.",
   "addNewsSource": "Adaugă o sursă de știri",
   "exploreModel": "Modele AI",
-  "shareReportNotes":
-      "Trimite această notă modelului pentru rapoartele relevante.",
   "newsRefreshHint": "Știrile se actualizează fără AI. Pot apărea întârzieri sau informații incomplete.",
   "autoTranslateResearch": "Traducere automată",
   "showOriginalText": "Arată originalul",

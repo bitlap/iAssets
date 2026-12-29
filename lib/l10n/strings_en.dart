@@ -56,7 +56,7 @@ const Map<String, String> stringsEn = {
   "historySearch": "Search reports, sources, comments or notes",
   "reportFeedback": "Report feedback",
   "reportComment": "What should be kept or corrected?",
-  "rememberFeedback": "Add to memory. For relevant reports, this model receives up to 3 recent matching ratings, comments and the first finding from each report.",
+  "reportMemoryScope": "The current model can use this report’s rating, comments and research notes in related reports.",
   "memoryLast": "Last report",
   "memoryTrack": "Track topic",
   "memoryStop": "Stop tracking",
@@ -203,7 +203,6 @@ const Map<String, String> stringsEn = {
   "modelSharingScope": "This applies to all agents using this model, including scheduled reports.",
   "addNewsSource": "Add a news source",
   "exploreModel": "AI models",
-  "shareReportNotes": "Send this note to the model for relevant reports.",
   "newsRefreshHint":
       "Refreshing news doesn’t use AI. Updates may be delayed or incomplete.",
   "autoTranslateResearch": "Auto-translate",

@@ -1,5 +1,5 @@
-• Aktifkan berbagi sebelum menguji koneksi model baru. Nonaktifkan saat mengedit model dan pastikan model lain tidak terpengaruh.
-• Ganti bahasa aplikasi, buka laporan sebelumnya, lalu bandingkan perintah bawaan dengan teks aslinya.
+• Simpan rating, komentar, dan catatan riset sekaligus di bagian bawah laporan. Ketuk waktu catatan untuk melihat detail.
+• Ubah hanya pengaturan memori jangka panjang. Buka kembali laporan dengan dan tanpa menyimpan. Pastikan hanya perubahan yang disimpan yang diterapkan.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

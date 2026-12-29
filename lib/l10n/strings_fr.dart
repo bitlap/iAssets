@@ -56,7 +56,7 @@ const Map<String, String> stringsFr = {
   "historySearch": "Rechercher rapports, sources ou avis",
   "reportFeedback": "Évaluer le rapport",
   "reportComment": "Que conserver ou corriger ?",
-  "rememberFeedback": "Ajouter à la mémoire. Pour les rapports concernés, ce modèle reçoit les 3 dernières évaluations pertinentes, les commentaires et la première conclusion de chaque rapport.",
+  "reportMemoryScope": "Le modèle actuel peut utiliser la note, les commentaires et les observations de ce rapport dans les rapports connexes.",
   "memoryLast": "Dernier rapport",
   "memoryTrack": "Suivre",
   "memoryStop": "Ne plus suivre",
@@ -207,8 +207,6 @@ const Map<String, String> stringsFr = {
   "modelSharingScope": "Cette autorisation couvre tous les agents utilisant ce modèle, y compris les rapports planifiés.",
   "addNewsSource": "Ajouter une source",
   "exploreModel": "Modèles d’IA",
-  "shareReportNotes":
-      "Envoyer cette note au modèle pour les rapports pertinents.",
   "newsRefreshHint": "L’actualisation se fait sans IA. Les actualités peuvent être tardives ou incomplètes.",
   "autoTranslateResearch": "Traduction automatique",
   "showOriginalText": "Afficher l’original",

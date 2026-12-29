@@ -1,5 +1,5 @@
-• Aktiviere beim Hinzufügen eines Modells die Freigabe vor dem Verbindungstest. Deaktiviere sie beim Bearbeiten und prüfe, ob andere Modelle unverändert bleiben.
-• Wechsle die App-Sprache, öffne einen früheren Bericht und vergleiche die voreingestellten Prompts mit den Originalen.
+• Speichere Bewertung, Kommentar und Forschungsnotiz zusammen am Ende des Berichts. Tippe für Details auf die Uhrzeit der Notiz.
+• Ändere nur die Einstellung für das Langzeitgedächtnis. Öffne den Bericht einmal ohne und einmal nach dem Speichern erneut. Nur gespeicherte Änderungen sollten übernommen werden.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

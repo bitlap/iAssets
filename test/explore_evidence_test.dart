@@ -20,6 +20,7 @@ import 'package:assets/widgets/common/empty_state_widget.dart';
 import 'package:assets/widgets/explore/explore_page.dart';
 import 'package:assets/widgets/explore/report_progress.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:assets/widgets/common/detail_panel.dart';
 import 'package:material_ui/material_ui.dart';
 
 class _Archive extends ResearchArchive {
@@ -403,22 +404,143 @@ void main() {
     }
 
     await tap('latest-report');
+    bool canSave() =>
+        t.widget<FilledButton>(key('save-contributions')).onPressed != null;
+    Future<void> reopenMemory() async {
+      await t.pageBack();
+      await t.pumpAndSettle();
+      await tap('latest-report');
+      await t.scrollUntilVisible(
+        key('report-memory'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+    }
+
+    // Switching alone is a draft, even with no rating, comment or note.
+    await tap('report-memory');
+    expect(canSave(), isTrue);
+    expect(report.remembers(agent), isTrue);
+    await reopenMemory();
+    expect(t.widget<SwitchListTile>(key('report-memory')).value, isTrue);
+    expect(canSave(), isFalse);
+    await tap('report-memory');
+    expect(canSave(), isTrue);
+    await tap('save-contributions');
+    expect(report.remembers(agent), isFalse);
+    expect(canSave(), isFalse);
+    await reopenMemory();
+    expect(t.widget<SwitchListTile>(key('report-memory')).value, isFalse);
+    await tap('report-memory');
+    expect(canSave(), isTrue);
+    expect(report.remembers(agent), isFalse);
+    await tap('save-contributions');
+    expect(report.remembers(agent), isTrue);
+    expect(report.feedback, isNull);
+    expect((await store.load()).single.notes, isEmpty);
     await tap('rating-5');
-    expect(t.widget<Switch>(key('remember-feedback')).value, isTrue);
-    await tap('save-feedback');
+    expect(t.widget<SwitchListTile>(key('report-memory')).value, isTrue);
+    expect(
+      t.getBottomLeft(key('report-memory')).dy,
+      lessThanOrEqualTo(t.getTopLeft(key('rating-5')).dy),
+    );
+    expect(
+      t.getBottomLeft(key('report-memory')).dy,
+      lessThan(t.getTopLeft(key('report-comment')).dy),
+    );
+    expect(
+      t.getBottomLeft(key('report-comment')).dy,
+      lessThan(t.getTopLeft(key('save-contributions')).dy),
+    );
+    await tap('save-contributions');
     expect(report.feedback!.sharedWith(model), isTrue);
-    await tap('remember-feedback');
-    await tap('save-feedback');
+    final memory = desk.journal(agent.id).feedbackFor(model).single;
+    expect(memory['stars'], 5);
+    expect(memory.containsKey('comment'), isFalse);
+    await tap('report-memory');
+    expect(key('remember-feedback'), findsNothing);
+    expect(key('remember-note'), findsNothing);
+    expect(report.feedback!.sharedWith(model), isTrue);
+    expect(key('save-contributions'), findsOneWidget);
+    await t.enterText(key('report-comment'), 'comment');
+    final input = key('report-note');
+    await t.enterText(input, 'first');
+    await t.pump();
+    await tap('save-contributions');
+    expect(t.widget<FilledButton>(key('save-contributions')).onPressed, isNull);
+    expect(
+      find.descendant(
+        of: key('save-contributions'),
+        matching: find.text(L10n.t('toastSaved')),
+      ),
+      findsOneWidget,
+    );
     expect(report.feedback!.sharedWith(model), isFalse);
+    expect(report.feedback!.comment, 'comment');
+    expect(desk.journal(agent.id).feedbackFor(model), isEmpty);
+    final first = (await store.load()).single.notes.single;
+    expect(first.origin, report.key);
+    expect(first.remember, isFalse);
+
     await t.pageBack();
     await t.pumpAndSettle();
     await tap('latest-report');
     await t.scrollUntilVisible(
-      key('remember-feedback'),
+      key('report-memory'),
       200,
       scrollable: find.byType(Scrollable).first,
     );
-    expect(t.widget<Switch>(key('remember-feedback')).value, isFalse);
+    expect(t.widget<SwitchListTile>(key('report-memory')).value, isFalse);
+    await t.scrollUntilVisible(
+      input,
+      150,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(t.widget<TextField>(input).controller!.text, 'first');
+    final feedbackTime = report.feedback!.updated;
+    await t.enterText(input, 'second');
+    await t.pump();
+    await tap('save-contributions');
+    final edited = (await store.load()).single.notes.single;
+    expect(report.feedback!.updated, feedbackTime);
+    expect(edited.id, first.id);
+    expect(edited.text, 'second');
+    expect(edited.revision, first.revision + 1);
+    await t.enterText(input, '');
+    await t.pump();
+    await t.ensureVisible(key('delete-report'));
+    await t.pumpAndSettle();
+    final noteSave = t.getRect(key('save-contributions'));
+    final delete = t.getRect(key('delete-report'));
+    final notePanel = t.getRect(
+      find.ancestor(of: input, matching: find.byType(DetailPanel)).first,
+    );
+    expect(noteSave.left, notePanel.left);
+    expect(noteSave.right, notePanel.right);
+    expect(delete.left, noteSave.left);
+    expect(delete.size, noteSave.size);
+    expect(
+      find.descendant(
+        of: key('save-contributions'),
+        matching: find.text(L10n.t('btnSave')),
+      ),
+      findsOneWidget,
+    );
+    await tap('save-contributions');
+    expect((await store.load()).single.notes, isEmpty);
+    expect(t.widget<FilledButton>(key('save-contributions')).onPressed, isNull);
+    await tap('rating-5');
+    await t.enterText(key('report-comment'), '');
+    await t.pump();
+    expect(
+      find.descendant(
+        of: key('save-contributions'),
+        matching: find.text(L10n.t('btnSave')),
+      ),
+      findsOneWidget,
+    );
+    await tap('save-contributions');
+    expect(report.feedback, isNull);
   });
 
   test(
@@ -1357,7 +1479,14 @@ void main() {
       expect(citation.labelStyle!.color, AppColors.textPrimary);
       expect(citation.side, BorderSide.none);
       expect(find.byKey(const ValueKey('report-evidence')), findsOneWidget);
-      expect(find.byKey(const ValueKey('add-note')), findsOneWidget);
+      final noteField = find.byKey(const ValueKey('report-note'));
+      await t.scrollUntilVisible(
+        noteField,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await t.pumpAndSettle();
+      expect(noteField.hitTestable(), findsOneWidget);
       await t.pageBack();
       await t.pumpAndSettle();
       desk.clearReports(agent.id);

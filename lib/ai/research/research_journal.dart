@@ -79,6 +79,15 @@ class Journal {
     }
   }
 
+  void updateMemory(
+    ResearchReport report,
+    bool enabled,
+    ReportFeedback? feedback,
+  ) {
+    updateFeedback(report, feedback);
+    report._memoryOff = !enabled;
+  }
+
   void updateFeedback(ResearchReport report, ReportFeedback? feedback) {
     if (!reports.contains(report)) throw StateError('Report not found');
     report._feedback = feedback;
