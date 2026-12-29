@@ -20,16 +20,13 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
           desk,
           journal,
           scopeName,
-          _openHistorical,
+          _report,
           notebook!,
           initialFilter: type,
         ),
       ),
     );
   }
-
-  Future<void> _openHistorical(ResearchReport report) =>
-      _report(report, fromHistory: true);
 
   Widget _historyAction(_ReportType type) => IconButton(
     key: ValueKey('history-${type.name}'),
@@ -145,6 +142,14 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
     if (saved == null) {
       return DetailPanel(children: [title, _explanation('promptsNotRecorded')]);
     }
+    final localized = (
+      role: agent.prompts.localizedSnapshot(
+        PromptKind.role,
+        saved.role,
+        companyTopics: CompanyAgent.presetTopics(agent.prompts.template),
+      ),
+      task: agent.prompts.localizedSnapshot(report.promptKind, saved.task),
+    );
     return DetailPanel.list(
       child: ExpansionTile(
         key: const ValueKey('report-prompts'),
@@ -156,13 +161,33 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
         title: title,
         children: [
           for (final (kind, text) in [
-            (PromptKind.role, saved.role),
-            (report.promptKind, saved.task),
+            (PromptKind.role, localized.role),
+            (report.promptKind, localized.task),
           ]) ...[
             _gap,
             Text(L10n.t(kind.label), style: _ExploreText.title),
             _tileDetail(SelectableText(text, style: _ExploreText.body)),
           ],
+          if (localized != saved)
+            ExpansionTile(
+              key: const ValueKey('original-report-prompts'),
+              tilePadding: EdgeInsets.zero,
+              shape: const Border(),
+              collapsedShape: const Border(),
+              expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+              title: Text(
+                '${L10n.t("showOriginalText")} · ${report.locale}',
+                style: _ExploreText.detail,
+              ),
+              children: [
+                if (localized.role != saved.role)
+                  SelectableText(saved.role, style: _ExploreText.body),
+                if (localized.task != saved.task)
+                  _tileDetail(
+                    SelectableText(saved.task, style: _ExploreText.body),
+                  ),
+              ],
+            ),
         ],
       ),
     );
@@ -229,7 +254,6 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
     VoidCallback? onOpened,
     bool reused = false,
     bool fromNote = false,
-    bool fromHistory = false,
   }) async {
     final owner = agent.id;
     final cited = r.citations;
@@ -582,9 +606,6 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
               );
             },
           ),
-          actions: !fromHistory && !r.isCombined && notebook != null
-              ? [_historyAction(_ReportType.of(r))]
-              : null,
         ),
       ),
     );

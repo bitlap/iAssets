@@ -1,5 +1,5 @@
-• Deschide o știre tradusă și verifică dacă titlul și rezumatul apar în ambele limbi. Atinge domeniul pentru articolul complet.
-• Pe iOS 26 sau o versiune ulterioară, schimbă limba de traducere și descarcă un pachet lingvistic. Revino la textul original al știrilor și rapoartelor.
+• Activează partajarea înainte de a testa conexiunea unui model nou. Dezactiveaz-o la editare și verifică dacă celelalte modele rămân neschimbate.
+• Schimbă limba aplicației, deschide un raport anterior și compară instrucțiunile prestabilite cu cele originale.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

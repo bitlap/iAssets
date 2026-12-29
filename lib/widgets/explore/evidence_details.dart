@@ -77,22 +77,13 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
             ].join(' · '),
             style: _ExploreText.detail,
           ),
-          _ReadingText(desk, row.event.fact, publicTitle: true, detail: true),
-          if (row == versions.first || row.body.trim().isNotEmpty)
-            _ArticleSummary(
-              key: ValueKey((agent.id, row.event.id, row.sequence)),
-              desk: desk,
-              agent: agent.id,
-              row: row,
-              canUseCache: !preview && !desk.transient && row == versions.first,
-            ),
-          if (publisher != null)
-            Text(
-              publisher == FeedRights.ogl
-                  ? '${publisher.credit} · ${FeedRights.notice}'
-                  : publisher.credit,
-              style: _ExploreText.detail,
-            ),
+          _ArticleText(
+            key: ValueKey((agent.id, row.event.id, row.sequence)),
+            desk: desk,
+            agent: agent.id,
+            row: row,
+            canUseCache: !preview && !desk.transient && row == versions.first,
+          ),
           TextButton.icon(
             onPressed: () => _open(row.event),
             icon: Icon(
@@ -104,6 +95,15 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
             ),
           ),
           _publishedAt(row.event),
+          if (publisher != null) ...[
+            const AppDivider(height: 1),
+            Text(
+              publisher == FeedRights.ogl
+                  ? '${publisher.credit} · ${FeedRights.notice}'
+                  : publisher.credit,
+              style: TextStyles.caption.copyWith(height: 1.4),
+            ),
+          ],
         ],
       );
     }
@@ -215,8 +215,8 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
   }
 }
 
-class _ArticleSummary extends StatefulWidget {
-  const _ArticleSummary({
+class _ArticleText extends StatefulWidget {
+  const _ArticleText({
     super.key,
     required this.desk,
     required this.agent,
@@ -228,12 +228,11 @@ class _ArticleSummary extends StatefulWidget {
   final MemoryEntry row;
   final bool canUseCache;
   @override
-  State<_ArticleSummary> createState() => _ArticleSummaryState();
+  State<_ArticleText> createState() => _ArticleTextState();
 }
 
-class _ArticleSummaryState extends State<_ArticleSummary> {
+class _ArticleTextState extends State<_ArticleText> {
   ArticleContext? material;
-  bool checking = false;
   @override
   void initState() {
     super.initState();
@@ -243,7 +242,6 @@ class _ArticleSummaryState extends State<_ArticleSummary> {
     } else if (widget.canUseCache &&
         widget.row.sequence > 0 &&
         ArticleReader.eligible(widget.row.event)) {
-      checking = true;
       unawaited(_loadCached());
     }
   }
@@ -262,12 +260,11 @@ class _ArticleSummaryState extends State<_ArticleSummary> {
       // A missing or unreadable cache must not hide the publisher link.
     }
     if (!mounted) return;
-    setState(() {
-      checking = false;
-      material = result?.text.trim() == widget.row.event.fact.trim()
-          ? null
-          : result;
-    });
+    final text = result?.text.trim();
+    if (text == null || text.isEmpty || text == widget.row.event.fact.trim()) {
+      return;
+    }
+    setState(() => material = result);
   }
 
   @override
@@ -278,9 +275,15 @@ class _ArticleSummaryState extends State<_ArticleSummary> {
         ? '${String.fromCharCodes(text.runes.take(600)).trimRight()}…'
         : text;
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: AppLayout.listItemGap,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppLayout.sectionGap,
       children: [
+        _ReadingText(
+          widget.desk,
+          widget.row.event.fact,
+          publicTitle: true,
+          detail: true,
+        ),
         if (display != null) ...[
           _ReadingText(
             widget.desk,
@@ -289,8 +292,7 @@ class _ArticleSummaryState extends State<_ArticleSummary> {
             style: _ExploreText.body,
           ),
           if (value!.kind.modelGenerated) _explanation('articleAiNotice'),
-        ] else if (!checking)
-          _explanation('articleNoSummary'),
+        ],
       ],
     );
   }

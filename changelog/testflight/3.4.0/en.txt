@@ -1,5 +1,5 @@
-• Open a translated news item. Check that the headline and summary show both languages. Tap the domain to open the full article.
-• On iOS 26 or later, change the target language in AI Research and download a language pack. Switch news and reports back to the original text.
+• When adding a model, enable sharing before testing the connection. Turn it off in the editor and check that other models are unaffected.
+• Change the app language, open an existing report and compare the localized preset prompts with the originals.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

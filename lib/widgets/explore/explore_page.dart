@@ -1,5 +1,4 @@
-import '../common/dialog_utils.dart'
-    show InfoDialog, showAppTimePicker, dialogFrame, actionButtonRow;
+import '../common/dialog_utils.dart' show InfoDialog, showAppTimePicker;
 
 import 'dart:async';
 import 'dart:convert';
@@ -73,7 +72,6 @@ import '../common/detail_panel.dart';
 import '../common/sensitive_text.dart';
 
 part 'agent_directory.dart';
-part 'model_sharing.dart';
 part 'explore_feedback.dart';
 part 'explore_style.dart';
 part 'explore_editor.dart';
@@ -89,6 +87,7 @@ part 'evidence_details.dart';
 part 'explore_filter_tabs.dart';
 part 'note_details.dart';
 part 'model_picker.dart';
+part 'model_sharing.dart';
 part 'model_badges.dart';
 part 'feed_picker.dart';
 part 'discover_feeds.dart';
@@ -462,29 +461,30 @@ class _ExplorePageState extends State<ExplorePage>
     if (mounted) setState(() {});
   }
 
-  Future<ModelProfile?> _openModels(
-    ModelProfile? selection,
-  ) => Navigator.push<ModelProfile>(
-    context,
-    MaterialPageRoute<ModelProfile>(
-      builder: (_) => _ModelList(
-        selection: selection,
-        ready: _ready,
-        models: () => models,
-        users: (m) => _agents!
-            .where((a) => m.matches(a.profile))
-            .map((a) => a.name)
-            .toList(),
-        edit: (initial, replacing) async {
-          await _edit(_Section.model, initial: initial, replacing: replacing);
-          await _refreshReady();
-          // Replacing a key clears the grant even if the model ID is unchanged.
-          _sharingRevision.value++;
-        },
-        remove: (old) => _changeLibrary(old, null),
-      ),
-    ),
-  );
+  Future<ModelProfile?> _openModels(ModelProfile? selection) =>
+      Navigator.push<ModelProfile>(
+        context,
+        MaterialPageRoute<ModelProfile>(
+          builder: (_) => _ModelList(
+            selection: selection,
+            ready: _ready,
+            models: () => models,
+            users: (m) => _agents!
+                .where((a) => m.matches(a.profile))
+                .map((a) => a.name)
+                .toList(),
+            edit: (initial, replacing) async {
+              await _edit(
+                _Section.model,
+                initial: initial,
+                replacing: replacing,
+              );
+              await _refreshReady();
+            },
+            remove: (old) => _changeLibrary(old, null),
+          ),
+        ),
+      );
 
   Future<void> _changeLibrary(
     ModelProfile? old,
@@ -870,18 +870,6 @@ class _ExplorePageState extends State<ExplorePage>
         _options([_agentSettings(agent, setup: false)]),
       ],
     ];
-    final privacy = DetailPanel(
-      children: [
-        _sectionHeading(Icons.shield_outlined, L10n.t('researchPrivacy')),
-        _explanation('researchDisclaimer'),
-        if (!desk.transient && _ready(agent.profile))
-          _ModelSharingPanel(
-            key: ValueKey(ResearchCredential(agent).account),
-            profile: agent.profile,
-            desk: desk,
-          ),
-      ],
-    );
     final panes = Row(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -897,15 +885,14 @@ class _ExplorePageState extends State<ExplorePage>
                 _gap,
               ],
               ...overview,
-              _gap,
-              if (!widget.preview)
-                privacy
-              else if (widget.canStart)
+              if (widget.preview && widget.canStart) ...[
+                _gap,
                 AppActionButton(
                   key: const ValueKey('start-explore'),
                   text: '${L10n.t("exploreTitle")} · Pro',
                   onTap: () => Navigator.pop(context, true),
                 ),
+              ],
             ],
           ),
         ),
@@ -916,7 +903,7 @@ class _ExplorePageState extends State<ExplorePage>
               desk,
               journal,
               scopeName,
-              _openHistorical,
+              _report,
               notebook,
               key: ValueKey(agent.id),
               embedded: true,

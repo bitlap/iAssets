@@ -167,15 +167,11 @@ const Map<String, String> stringsNl = {
   "translationSettings": "Vertaalinstellingen",
   "readingTarget": "Vertalen naar",
   "readingFollowApp": "Taal van de app",
-  "readingPacks": "Offline talen",
-  "readingInstalled": "Geïnstalleerd",
-  "readingDownload": "Downloaden",
   "readingUnsupported": "Niet ondersteund",
   "translationSameLanguage": "De tekst is al in de gekozen taal",
   "translationUnavailable":
       "Vertaling niet beschikbaar. Controleer de gedownloade talen.",
   "articleAiNotice": "Gegenereerd door AI. De tekst kan fouten bevatten. Controleer het origineel.",
-  "articleNoSummary": "Geen samenvatting beschikbaar",
   "inputSummary": "Samenvattingen",
   "inputHeadline": "Alleen kop",
   "originalsRead": "Opgehaalde artikelen",
@@ -206,7 +202,8 @@ const Map<String, String> stringsNl = {
   "webToolsHint": "Het model kan openbare koppen en links zoeken.",
   "webArticleHint": "iAssets kan fragmenten van openbare artikelen naar het model sturen. Extra kosten zijn mogelijk.",
   "allowSharing": "Delen toestaan",
-  "modelSharing": "Mogen alle agents met dit model gegevens verzenden voor handmatige en geplande rapporten? Je kunt delen uitzetten bij privacy.",
+  "modelSharing": "Schakel delen voor dit model in bij AI-modellen.",
+  "modelSharingScope": "Geldt voor alle agenten die dit model gebruiken, ook voor geplande rapporten.",
   "addNewsSource": "Nieuwsbron toevoegen",
   "exploreModel": "AI-modellen",
   "shareReportNotes":
@@ -264,7 +261,6 @@ const Map<String, String> stringsNl = {
   "exploreCompany": "Bedrijfsanalyse",
   "researchCompanyDesc":
       "Beoordeel resultaten, activiteiten, berichten en risico’s.",
-  "researchPrivacy": "Gegevensprivacy",
   "researchDisclaimer": "Onderzoek wordt op dit apparaat opgeslagen. Voor rapporten ontvangt het model namen en symbolen van gekoppelde aandelen, openbaar nieuws, instructies en gedeelde notities en beoordelingen. Externe diensten kunnen kosten rekenen en gegevens bewaren. Rapporten zijn geen beleggingsadvies.",
   "exploreReport": "Onderzoeksrapport",
   "exploreNotice": "De AI-analyse kan fouten bevatten en is geen beleggingsadvies. Controleer de oorspronkelijke bronnen.",

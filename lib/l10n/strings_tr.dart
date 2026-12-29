@@ -172,15 +172,11 @@ const Map<String, String> stringsTr = {
   "translationSettings": "Çeviri ayarları",
   "readingTarget": "Hedef dil",
   "readingFollowApp": "Uygulama dilini kullan",
-  "readingPacks": "Çevrimdışı diller",
-  "readingInstalled": "Yüklü",
-  "readingDownload": "İndir",
   "readingUnsupported": "Desteklenmiyor",
   "translationSameLanguage": "Metin zaten seçilen dilde",
   "translationUnavailable":
       "Çeviri kullanılamıyor. İndirilen dilleri kontrol edin.",
   "articleAiNotice": "Yapay zekâ tarafından oluşturulan metin hatalar içerebilir. Asıl metni kontrol edin.",
-  "articleNoSummary": "Özet yok",
   "inputSummary": "Özet",
   "inputHeadline": "Yalnızca başlık",
   "originalsRead": "Alınan orijinal metinler",
@@ -210,7 +206,10 @@ const Map<String, String> stringsTr = {
   "webToolsHint": "Model herkese açık başlık ve bağlantıları arayabilir.",
   "webArticleHint": "iAssets herkese açık yazılardan alıntıları modele gönderebilir. Ek ücret alınabilir.",
   "allowSharing": "Paylaşıma izin ver",
-  "modelSharing": "Bu modeli kullanan tüm ajanlar elle oluşturulan ve zamanlanmış raporlar için veri gönderebilsin mi? Paylaşımı gizlilik bölümünden kapatabilirsiniz.",
+  "modelSharing":
+      "Yapay zekâ modelleri bölümünde bu model için paylaşımı açın.",
+  "modelSharingScope":
+      "Bu modeli kullanan tüm ajanlar ve zamanlanmış raporlar için geçerlidir.",
   "addNewsSource": "Haber kaynağı ekle",
   "exploreModel": "Yapay zekâ modelleri",
   "shareReportNotes": "İlgili raporlar için bu notu modele gönder.",
@@ -271,7 +270,6 @@ const Map<String, String> stringsTr = {
   "exploreCompany": "Şirket analizi",
   "researchCompanyDesc":
       "Sonuçları, gelişmeleri, duyuruları ve riskleri inceleyin.",
-  "researchPrivacy": "Veri gizliliği",
   "researchDisclaimer": "Araştırmalar cihazda saklanır. Raporlar için modele bağlı hisselerin adları ve kodları, kamuya açık haberler, talimatlar ve paylaştığınız notlar ile değerlendirmeler gönderilir. Harici hizmetler ücret alabilir ve verileri saklayabilir. Raporlar yatırım tavsiyesi değildir.",
   "exploreReport": "Araştırma raporu",
   "exploreNotice": "Yapay zekâ analizi hatalar içerebilir ve yatırım tavsiyesi değildir. Asıl kaynakları kontrol edin.",

@@ -215,10 +215,7 @@ class _MemoryPageState extends State<_MemoryPage>
           r.claims.isNotEmpty &&
           r.topic == term.toLowerCase(),
     );
-    final previous = reports
-        .where((r) => r.locale == L10n.currentLocale.toLanguageTag())
-        .firstOrNull;
-    final last = previous ?? reports.firstOrNull;
+    final last = reports.forReading;
     final showAction =
         (!generating || task?.kind == ReportKind.trend) &&
         v.packet.isNotEmpty &&
@@ -274,7 +271,7 @@ class _MemoryPageState extends State<_MemoryPage>
           ),
 
         _gap,
-        if (last != null && (!showAction || previous == null)) ...[
+        if (last != null && !showAction) ...[
           _options([
             appOptionTile(
               leading: Icon(
@@ -290,7 +287,9 @@ class _MemoryPageState extends State<_MemoryPage>
                   maxLines: 3,
                 ),
               ),
-              trailing: _disclosure,
+              trailing: showAction
+                  ? _disclosure
+                  : _historyAction(_ReportType.trend),
               onTap: () => _report(last),
             ),
           ]),
@@ -307,7 +306,7 @@ class _MemoryPageState extends State<_MemoryPage>
             children: [
               _ReportButton(
                 action: _ReportAction.review,
-                previous: previous,
+                previous: last,
                 progress: task?.kind == ReportKind.trend && task!.running
                     ? _taskStatus(task!)
                     : null,

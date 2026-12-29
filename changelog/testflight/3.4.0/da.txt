@@ -1,5 +1,5 @@
-• Åbn en oversat nyhed, og tjek overskrift og resumé på begge sprog. Tryk på domænet for at læse hele artiklen.
-• Skift målsprog i iOS 26 eller nyere, og hent en sprogpakke. Skift tilbage til originalteksten i nyheder og rapporter.
+• Slå deling til, før du tester forbindelsen til en ny model. Slå den fra under redigering, og tjek, at andre modeller ikke påvirkes.
+• Skift appens sprog, åbn en tidligere rapport, og sammenlign de forudindstillede instruktioner med originalerne.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

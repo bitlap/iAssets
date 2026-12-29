@@ -38,6 +38,40 @@ void main() {
     ], sourceId: 's'),
   ]);
 
+  test('cross-language reading prefers current reports without modifying archived prompts', () {
+    L10n.applyLanguage('zh');
+    addTearDown(() => L10n.applyLanguage('zh'));
+    final agent = researchPresets(L10n.t).first;
+    final prompts = agent.analysisPrompts.snapshot(PromptKind.combined);
+    final saved = ResearchReport(DateTime.utc(2026), 'test', events, [
+      (text: '中文报告', evidenceIds: {'e1'}),
+    ], prompts: prompts);
+    final json = agent.prompts.resolved().toJson();
+    json['source'] = '自定义资讯提示词';
+    L10n.applyLanguage('en');
+    final loaded = AgentPrompts.fromJson(json);
+    expect(loaded.overrides, {PromptKind.source: '自定义资讯提示词'});
+    expect(loaded[PromptKind.trend], L10n.t('defaultTrend'));
+    expect(
+      loaded.localizedSnapshot(PromptKind.combined, prompts.task),
+      L10n.t('defaultCombined'),
+    );
+    expect(
+      loaded.localizedSnapshot(PromptKind.role, prompts.role),
+      researchPresets(L10n.t).first.analysisPrompts[PromptKind.role],
+    );
+    expect(loaded.localizedSnapshot(PromptKind.source, '自定义资讯提示词'), '自定义资讯提示词');
+    expect(saved.prompts, prompts);
+    expect([saved].forReading, saved);
+    final english = ResearchReport(
+      DateTime.utc(2025),
+      'test',
+      events,
+      saved.claims,
+    );
+    expect([saved, english].forReading, english);
+  });
+
   test('saved report keeps resolved prompts after edits, feedback and language changes', () async {
     L10n.applyLanguage('zh');
     addTearDown(() => L10n.applyLanguage('zh'));

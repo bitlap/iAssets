@@ -129,6 +129,11 @@ class _EditorState extends State<_Editor> {
   }
 
   late ModelService service = seed.service;
+  bool get _showModelFields =>
+      widget.calls == null ||
+      !profile.remote ||
+      !profile.valid ||
+      (service == ModelService.custom && widget.replacing == null);
   late String name = section == _Section.create ? '' : agent.name;
   late String model = seed.model, endpoint = seed.endpoint;
   late bool remember = widget.note?.remember ?? (widget.report != null);
@@ -396,7 +401,10 @@ class _EditorState extends State<_Editor> {
     }
   }
 
-  Future<void> submit({bool remove = false}) async {
+  Future<void> submit({
+    bool remove = false,
+    ResearchCredential? shareAfterSave,
+  }) async {
     if (saving) return;
     if (!remove && section == _Section.agent) {
       final kept = plan.sources.toSet();
@@ -471,18 +479,20 @@ class _EditorState extends State<_Editor> {
           updated.plan.hasReports &&
           (updated.plan.startsReportComparedTo(initial) ||
               !updated.profile.matches(agent.profile))) {
-        final accepted = await _requestModelSharing(
-          context,
-          widget.desk,
-          updated.profile,
-        );
+        final accepted =
+            !updated.profile.remote ||
+            widget.desk.transient ||
+            await ResearchCredential.forModel(updated.profile)
+                .allowsReports(widget.desk.archive.db);
         if (!mounted) return;
         if (!accepted) {
+          CenterToast.error(context, L10n.t('modelSharing'));
           setState(() => saving = false);
           return;
         }
       }
       await widget.save(updated, section == _Section.feed ? drafts : null);
+      await shareAfterSave?.setReportSharing(widget.desk.archive.db, true);
       if (mounted) Navigator.pop(context);
     } catch (_) {
       if (!mounted) return;
@@ -1248,9 +1258,9 @@ class _EditorState extends State<_Editor> {
           children: [
             if (section == _Section.create || section == _Section.agent)
               Column(spacing: AppLayout.sectionGap, children: fields())
-            else
+            else if (section != _Section.model || _showModelFields)
               _formCard(fields()),
-            _gap,
+            if (section != _Section.model || _showModelFields) _gap,
             if (section == _Section.model && profile.remote) ...[
               if (widget.calls == null)
                 _explanation('demoHint')
@@ -1262,7 +1272,7 @@ class _EditorState extends State<_Editor> {
                     ResearchCredential.forModel(profile).budget,
                   ),
                   key: ValueKey(jsonEncode(profile.toJson())),
-                  onCommit: () => submit(),
+                  onCommit: (credential) => submit(shareAfterSave: credential),
                 ),
             ] else
               AppActionButton(

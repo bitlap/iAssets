@@ -169,16 +169,12 @@ const Map<String, String> stringsSv = {
   "translationSettings": "Översättningsinställningar",
   "readingTarget": "Översätt till",
   "readingFollowApp": "Använd appens språk",
-  "readingPacks": "Offlinespråk",
-  "readingInstalled": "Installerat",
-  "readingDownload": "Hämta",
   "readingUnsupported": "Stöds inte",
   "translationSameLanguage": "Texten är redan på det valda språket",
   "translationUnavailable":
       "Översättning är inte tillgänglig. Kontrollera hämtade språk.",
   "articleAiNotice":
       "Skapad av AI. Texten kan innehålla fel. Kontrollera originalet.",
-  "articleNoSummary": "Ingen sammanfattning",
   "inputSummary": "Sammanfattningar",
   "inputHeadline": "Endast rubrik",
   "originalsRead": "Hämtade original",
@@ -210,7 +206,9 @@ const Map<String, String> stringsSv = {
   "webToolsHint": "Modellen kan söka efter offentliga rubriker och länkar.",
   "webArticleHint": "iAssets kan skicka utdrag ur offentliga artiklar till modellen. Avgifter kan tillkomma.",
   "allowSharing": "Tillåt delning",
-  "modelSharing": "Får alla agenter med den här modellen skicka data för manuella och schemalagda rapporter? Du kan stänga av delningen under integritet.",
+  "modelSharing": "Aktivera delning för den här modellen under AI-modeller.",
+  "modelSharingScope":
+      "Gäller alla agenter som använder modellen, även schemalagda rapporter.",
   "addNewsSource": "Lägg till nyhetskälla",
   "exploreModel": "AI-modeller",
   "shareReportNotes":
@@ -269,7 +267,6 @@ const Map<String, String> stringsSv = {
   "exploreUpdate": "Prenumerationen har uppdaterats",
   "exploreCompany": "Företagsanalys",
   "researchCompanyDesc": "Granska resultat, verksamhet, besked och risker.",
-  "researchPrivacy": "Dataskydd",
   "researchDisclaimer": "Analyser sparas på enheten. För rapporter får modellen namn och symboler för kopplade aktier, offentliga nyheter, instruktioner samt anteckningar och omdömen du delar. Externa tjänster kan ta betalt och spara data. Rapporterna är inte investeringsråd.",
   "exploreReport": "Rapport",
   "exploreNotice": "AI-analysen kan innehålla fel och är inte investeringsrådgivning. Kontrollera originalkällorna.",

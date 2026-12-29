@@ -15,7 +15,7 @@ class _TranslationSettingsState extends State<_TranslationSettings> {
   final picker = ExpansibleController();
   int revision = 0;
   bool loading = true;
-  String? downloading;
+  bool preparing = false;
   late final AppLifecycleListener lifecycle;
 
   @override
@@ -35,7 +35,7 @@ class _TranslationSettingsState extends State<_TranslationSettings> {
   }
 
   Future<void> _refresh() async {
-    if (downloading != null) return;
+    if (preparing) return;
     final ticket = ++revision;
     setState(() => loading = true);
     List<ReadingLanguage> rows;
@@ -60,11 +60,38 @@ class _TranslationSettingsState extends State<_TranslationSettings> {
   }
 
   Future<void> _pick(String? next) async {
-    if (service.saving || downloading != null || loading) return;
+    if (service.saving || preparing || loading) return;
     picker.collapse();
-    if (next == service.target) return;
-    await _save(service.setTarget(next));
-    if (mounted) await _refresh();
+    setState(() => preparing = true);
+    try {
+      final status = await service.prepareTarget(
+        next,
+        locale,
+        L10n.t('btnCancel'),
+      );
+      if (!mounted || status == 'cancelled') return;
+      if (status != 'ready' && status != 'deferred') {
+        CenterToast.warning(
+          context,
+          L10n.t(
+            status == 'unsupported'
+                ? 'readingUnsupported'
+                : 'translationUnavailable',
+          ),
+        );
+        return;
+      }
+      await _save(service.setTarget(next));
+    } catch (_) {
+      if (mounted) {
+        CenterToast.warning(context, L10n.t('translationUnavailable'));
+      }
+    } finally {
+      if (mounted) {
+        preparing = false;
+        await _refresh();
+      }
+    }
   }
 
   Widget _languagePicker(String name, bool busy) => Theme(
@@ -73,6 +100,12 @@ class _TranslationSettingsState extends State<_TranslationSettings> {
       key: const ValueKey('reading-target'),
       controller: picker,
       enabled: !busy && !loading,
+      trailing: preparing || loading
+          ? const SizedBox.square(
+              dimension: 18,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
+          : null,
       minTileHeight: AppOptionSpacing.height,
       tilePadding: const EdgeInsets.symmetric(horizontal: 4),
       leading: Icon(Icons.language_rounded, color: AppColors.accent),
@@ -92,108 +125,20 @@ class _TranslationSettingsState extends State<_TranslationSettings> {
           SettingsSelectableItem(
             key: ValueKey('reading-target-${row.tag}'),
             label: row.name,
-            isSelected: service.target != null && row.status == 'target',
+            isSelected: service.target != null && row.selected,
             onTap: () => _pick(row.tag),
           ),
       ],
     ),
   );
 
-  Widget _pack(ReadingLanguage row, bool busy) {
-    final available = row.status == 'download';
-    final active = downloading == row.tag;
-    final label = L10n.t(switch (row.status) {
-      'installed' => 'readingInstalled',
-      'download' => 'readingDownload',
-      _ => 'readingUnsupported',
-    });
-    final color = available && !busy
-        ? AppColors.accent
-        : AppColors.textSecondary;
-    final content = Container(
-      alignment: AlignmentDirectional.centerStart,
-      constraints: const BoxConstraints(minHeight: 48),
-      padding: const EdgeInsets.symmetric(
-        horizontal: 4,
-        vertical: AppOptionSpacing.vertical,
-      ),
-      child: OverflowBar(
-        alignment: MainAxisAlignment.spaceBetween,
-        spacing: AppOptionSpacing.gap,
-        overflowSpacing: 4,
-        overflowAlignment: OverflowBarAlignment.start,
-        children: [
-          Text(row.name, style: TextStyles.bodyMedium),
-          if (active)
-            const SizedBox.square(
-              dimension: 18,
-              child: CircularProgressIndicator(strokeWidth: 2),
-            )
-          else
-            Text.rich(
-              TextSpan(
-                children: [
-                  if (available)
-                    WidgetSpan(
-                      alignment: PlaceholderAlignment.middle,
-                      child: Padding(
-                        padding: const EdgeInsetsDirectional.only(end: 4),
-                        child: Icon(
-                          Icons.download_rounded,
-                          size: 17,
-                          color: color,
-                        ),
-                      ),
-                    ),
-                  TextSpan(text: label),
-                ],
-              ),
-              style: TextStyles.body13Grey.copyWith(color: color),
-            ),
-        ],
-      ),
-    );
-    final key = ValueKey('reading-pack-${row.tag}');
-    return available
-        ? AppTapSurface(
-            key: key,
-            onTap: busy ? null : () => _download(row),
-            child: content,
-          )
-        : KeyedSubtree(key: key, child: content);
-  }
-
-  Future<void> _download(ReadingLanguage row) async {
-    if (downloading != null) return;
-    setState(() => downloading = row.tag);
-    try {
-      final result = await service.download(
-        row.tag,
-        locale,
-        L10n.t('btnCancel'),
-      );
-      if (mounted && result != 'cancelled' && result != 'ready') {
-        CenterToast.warning(context, L10n.t('translationUnavailable'));
-      }
-    } catch (_) {
-      if (mounted) {
-        CenterToast.warning(context, L10n.t('translationUnavailable'));
-      }
-    } finally {
-      if (mounted) {
-        downloading = null;
-        await _refresh();
-      }
-    }
-  }
-
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: service,
     builder: (_, _) {
-      final target = languages.where((l) => l.status == 'target').firstOrNull;
+      final target = languages.where((l) => l.selected).firstOrNull;
       final name = target?.name ?? service.resolve(locale);
-      final busy = downloading != null || service.saving;
+      final busy = preparing || service.saving;
       return _frame(
         context,
         L10n.t('translationSettings'),
@@ -219,26 +164,11 @@ class _TranslationSettingsState extends State<_TranslationSettings> {
               ),
               _languagePicker(name, busy),
             ]),
-            _gap,
-            _sectionHeading(
-              Icons.download_for_offline_outlined,
-              L10n.t('readingPacks'),
-            ),
-            _gap,
-            if (loading)
-              const SearchLoadingIndicator()
-            else if (languages.isEmpty)
+            if (!loading && languages.isEmpty)
               TextButton(
                 onPressed: _refresh,
                 child: Text(L10n.t('activityRetry')),
-              )
-            else if (target == null)
-              _explanation('translationUnavailable')
-            else
-              _options([
-                for (final row in languages)
-                  if (row.status != 'target') _pack(row, busy),
-              ]),
+              ),
           ],
         ),
       );

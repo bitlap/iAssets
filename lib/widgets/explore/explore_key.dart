@@ -234,7 +234,7 @@ class _ModelKey extends StatefulWidget {
     super.key,
     required this.onCommit,
   });
-  final Future<void> Function() onCommit;
+  final Future<void> Function(ResearchCredential) onCommit;
   final ModelProfile profile;
   final ModelCalls calls;
   @override
@@ -252,6 +252,27 @@ class _ModelKeyState extends State<_ModelKey>
   CallLimit mode = CallLimit.unlimited;
   Object? failure;
   bool pending = false, saved = false, tested = false, loadFailed = false;
+  bool granted = false, draftGrant = false;
+  bool get replacingKey => saved && controller.text.trim().isNotEmpty;
+  bool get sharing => saved && !replacingKey ? granted : draftGrant;
+
+  Future<void> _toggleSharing(bool value) async {
+    if (pending) return;
+    if (!saved || replacingKey) {
+      setState(() => draftGrant = value);
+      return;
+    }
+    setState(() => pending = true);
+    try {
+      await credential.setReportSharing(widget.calls.db, value);
+      if (mounted) setState(() => granted = value);
+    } catch (_) {
+      if (mounted) CenterToast.error(context, L10n.t('operationStorageError'));
+    } finally {
+      if (mounted) setState(() => pending = false);
+    }
+  }
+
   int get cap =>
       mode == CallLimit.unlimited ? 0 : int.tryParse(limit.text.trim()) ?? 0;
   bool get dirty => mode != usage?.mode || cap != usage?.cap;
@@ -266,6 +287,7 @@ class _ModelKeyState extends State<_ModelKey>
     try {
       final state = await widget.calls.usage();
       final exists = await credential.exists();
+      final allowed = exists && await credential.allowsReports(widget.calls.db);
       final capabilities = exists
           ? await credential.capabilities(widget.calls.db)
           : const <ModelFeature>{};
@@ -275,6 +297,7 @@ class _ModelKeyState extends State<_ModelKey>
         mode = state.mode;
         if (state.cap > 0) limit.text = state.cap.toString();
         saved = exists;
+        granted = allowed;
         verified = capabilities;
       });
     } catch (_) {
@@ -316,6 +339,7 @@ class _ModelKeyState extends State<_ModelKey>
   }
 
   Future<void> _test() async {
+    if (!sharing) return;
     setState(() => tested = false);
     final typed = controller.text.trim();
     final token = typed.isEmpty && saved ? await credential.read() : typed;
@@ -329,6 +353,7 @@ class _ModelKeyState extends State<_ModelKey>
     } on ResearchFailure catch (error) {
       if (typed.isEmpty && saved && error.status == 401) {
         await credential.clearVerification(widget.calls.db);
+        granted = false;
         verified = const {};
       }
       rethrow;
@@ -341,7 +366,8 @@ class _ModelKeyState extends State<_ModelKey>
 
   Future<void> _save() => _perform(() async {
     final token = controller.text.trim();
-    if (token.isEmpty ||
+    if (!sharing ||
+        token.isEmpty ||
         !tested ||
         !widget.calls.verified(widget.profile, token)) {
       throw StateError('Test required');
@@ -350,7 +376,7 @@ class _ModelKeyState extends State<_ModelKey>
     if (!mounted) return;
     await credential.saveTested(widget.calls, widget.profile, token);
     if (!mounted) return;
-    await widget.onCommit();
+    if (mounted) await widget.onCommit(credential);
   });
 
   @override
@@ -372,7 +398,7 @@ class _ModelKeyState extends State<_ModelKey>
       final access = DetailPanel(
         children: [
           _sectionHeading(Icons.key_outlined, 'API Key *'),
-          Text(BriefProvider.target(p).toString(), style: _ExploreText.detail),
+
           TextField(
             style: TextStyles.inputText,
             key: const ValueKey('model-secret'),
@@ -386,6 +412,7 @@ class _ModelKeyState extends State<_ModelKey>
               hintText: saved ? '••••••••' : 'API Key / API Secret',
             ),
             onChanged: (_) => setState(() {
+              if (saved && controller.text.trim().isEmpty) draftGrant = false;
               tested = false;
               failure = null;
             }),
@@ -405,6 +432,7 @@ class _ModelKeyState extends State<_ModelKey>
               loading: pending,
               onTap:
                   pending ||
+                      !sharing ||
                       tested ||
                       dirty ||
                       state.exhausted ||
@@ -415,7 +443,7 @@ class _ModelKeyState extends State<_ModelKey>
           if (tested && controller.text.trim().isNotEmpty)
             AppActionButton(
               text: L10n.t('btnSave'),
-              onTap: dirty || pending ? null : _save,
+              onTap: !sharing || dirty || pending ? null : _save,
             ),
         ],
       );
@@ -498,6 +526,11 @@ class _ModelKeyState extends State<_ModelKey>
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppLayout.sectionGap,
         children: [
+          _ModelSharingPanel(
+            profile: p,
+            allowed: sharing,
+            onChanged: pending ? null : _toggleSharing,
+          ),
           access,
           _capabilityPanel(
             p,

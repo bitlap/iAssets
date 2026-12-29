@@ -7,7 +7,6 @@ extension ReportGeneration on ResearchDesk {
     List<PublicEvidence> events, {
     required bool Function() isActive,
     Future<bool> Function()? stillAuthorized,
-    Future<bool> Function()? requestSharing,
     void Function(String, String)? progress,
     void Function(String)? onSource,
     void Function()? onEmpty,
@@ -71,18 +70,11 @@ extension ReportGeneration on ResearchDesk {
     }
 
     final credential = ResearchCredential(snapshot);
-    // Only a cache miss can ask. Never re-prompt after a mid-report revocation.
+    // Recheck before each external call, including after waiting in the queue.
     Future<bool> permitted(List<PublicEvidence> packet) async {
       if (!await valid(packet)) return false;
       if (remote && !await credential.allowsReports(calls.db)) {
-        if (token != null ||
-            requestSharing == null ||
-            !active() ||
-            !await requestSharing() ||
-            !await credential.allowsReports(calls.db)) {
-          throw const ResearchFailure('modelSharing');
-        }
-        if (!await valid(packet)) return false;
+        throw const ResearchFailure('modelSharing');
       }
       return active();
     }

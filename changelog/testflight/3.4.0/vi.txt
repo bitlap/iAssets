@@ -1,5 +1,5 @@
-• Mở tin đã dịch và kiểm tra xem tiêu đề và tóm tắt có hiển thị cả hai ngôn ngữ không. Chạm vào tên miền để đọc toàn bài.
-• Trên iOS 26 trở lên, đổi ngôn ngữ đích và tải gói ngôn ngữ. Chuyển về văn bản gốc của tin tức và báo cáo.
+• Bật chia sẻ trước khi kiểm tra kết nối mô hình mới. Tắt chia sẻ khi chỉnh sửa và kiểm tra xem các mô hình khác có bị ảnh hưởng không.
+• Đổi ngôn ngữ ứng dụng, mở báo cáo cũ và so sánh lời nhắc cài sẵn với bản gốc.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 
