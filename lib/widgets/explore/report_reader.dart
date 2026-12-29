@@ -256,7 +256,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
 
   Future<void> _report(
     ResearchReport r, {
-    VoidCallback? onOpened,
+    bool autoOpen = false,
     bool reused = false,
     bool fromNote = false,
     BuildContext? origin,
@@ -295,7 +295,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
         !journal.reports.contains(r)) {
       return;
     }
-    if (onOpened != null &&
+    if (autoOpen &&
         (ModalRoute.of(context)?.isCurrent != true ||
             !TickerMode.valuesOf(context).enabled)) {
       return;
@@ -539,7 +539,6 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
         ),
       ),
     );
-    onOpened?.call();
     await closed;
   }
 }

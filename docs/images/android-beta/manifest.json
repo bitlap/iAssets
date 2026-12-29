@@ -385,9 +385,9 @@
     }
   ],
   "review": {
-    "uiSha256": "896d17e31f52797caff00f196c2dc44409bfca5e0a54fe5444124e3563094629",
+    "uiSha256": "e2674c8557e5ccc5f87286cde1a887bead27cba7b3f2e22ff267e6485253b342",
     "iosManifestSha256": "cbd66a0c3c96da1ff4d2d7157f8bf233ab5f7567ae3f2150063f21d2d13ca070",
     "androidCaptureSha256": "067d6b939b5b37cbe3fa601d5bf3b5b6e9f46496d30d0ab0ffd4ebb6abd51ae0",
-    "reason": "研究报告的输入提示及内置指令调整，不影响六个主打展示场景。"
+    "reason": "核对两端手机和平板三语六场景，按钮按压和滚动定位调整不影响展示图的静态选中状态，报告任务提示位于投研详情，沿用原图。"
   }
 }

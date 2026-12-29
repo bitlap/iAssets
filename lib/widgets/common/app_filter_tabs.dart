@@ -92,6 +92,7 @@ class AppFilterTabs<T extends Object> extends StatelessWidget {
                     child: Semantics(
                       selected: i == selected,
                       child: AppTapSurface(
+                        scaleOnPress: false,
                         key: ValueKey(
                           '$prefix-${option is Enum ? option.name : option}',
                         ),
@@ -156,9 +157,17 @@ class _ScrollableFilterTrack extends StatefulWidget {
   final double width, viewport;
   final Widget child;
 
-  double get offset => (width * (selected + .5) / count - viewport / 2)
-      .clamp(0.0, width - viewport)
-      .toDouble();
+  double revealOffset(double current) {
+    const inset = AppSlidingTabTrack.inset;
+    final itemWidth = (width - 2 * inset) / count;
+    final start = selected * itemWidth;
+    final end = start + itemWidth + 2 * inset;
+    // 选项完整可见时保留滚动位置，超宽选项才需要居中。
+    final offset = end - viewport > start
+        ? (start + end - viewport) / 2
+        : current.clamp(end - viewport, start);
+    return offset.clamp(0.0, width - viewport).toDouble();
+  }
 
   @override
   State<_ScrollableFilterTrack> createState() => _ScrollableFilterTrackState();
@@ -166,16 +175,23 @@ class _ScrollableFilterTrack extends StatefulWidget {
 
 class _ScrollableFilterTrackState extends State<_ScrollableFilterTrack> {
   late final controller = ScrollController(
-    initialScrollOffset: widget.offset,
+    initialScrollOffset: widget.revealOffset(0),
     keepScrollOffset: false,
   );
 
   @override
   void didUpdateWidget(_ScrollableFilterTrack oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.offset == widget.offset) return;
+    if (oldWidget.selected == widget.selected &&
+        oldWidget.count == widget.count &&
+        oldWidget.width == widget.width &&
+        oldWidget.viewport == widget.viewport) {
+      return;
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && controller.hasClients) controller.jumpTo(widget.offset);
+      if (!mounted || !controller.hasClients) return;
+      final target = widget.revealOffset(controller.offset);
+      if (target != controller.offset) controller.jumpTo(target);
     });
   }
 

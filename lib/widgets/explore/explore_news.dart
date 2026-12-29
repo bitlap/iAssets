@@ -522,22 +522,6 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
         ),
       );
     }
-    final result = job.result;
-    if (result != null) {
-      return TextButton.icon(
-        key: const ValueKey('completed-report'),
-        icon: const Icon(Icons.description_outlined),
-        label: Text(
-          [
-            scopeName(result),
-            if (job.reused || result.cached) L10n.t('exchangeRateCached'),
-            AppDateTime.timestamp(result.time),
-          ].join(' · '),
-          textAlign: TextAlign.center,
-        ),
-        onPressed: () => _openResult(job, result),
-      );
-    }
     return Row(
       children: [
         Expanded(
@@ -554,15 +538,6 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
           onPressed: () => desk.acknowledgeReport(agent.id, job),
         ),
       ],
-    );
-  }
-
-  Future<void> _openResult(ManualReportTask job, ResearchReport result) {
-    final owner = agent.id;
-    return _report(
-      result,
-      reused: job.reused,
-      onOpened: () => desk.acknowledgeReport(owner, job),
     );
   }
 
@@ -594,9 +569,9 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
       CenterToast.warning(context, L10n.t('aiGenerating'));
       return;
     }
-    if (task != job || job.cancelled) return;
+    if (task != null || job.cancelled) return;
     if (job.result case final result?) {
-      await _openResult(job, result);
+      await _report(result, reused: job.reused, autoOpen: true);
     }
     // Errors remain next to the request until dismissed or retried.
   }

@@ -234,17 +234,35 @@ class _AgentStrip extends StatefulWidget {
 }
 
 class _AgentStripState extends State<_AgentStrip> {
-  final selected = GlobalKey();
+  final _anchors = <String, GlobalKey>{};
+
   @override
   void initState() {
     super.initState();
+    _revealSelection();
+  }
+
+  @override
+  void didUpdateWidget(_AgentStrip oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final ids = widget.agents.map((agent) => agent.id).toSet();
+    _anchors.removeWhere((id, _) => !ids.contains(id));
+    if (oldWidget.selectedId != widget.selectedId) _revealSelection();
+  }
+
+  void _revealSelection() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final current = selected.currentContext;
-      if (current != null) {
-        Scrollable.of(
-          current,
-          axis: Axis.horizontal,
-        ).position.ensureVisible(current.findRenderObject()!, alignment: .5);
+      if (!mounted) return;
+      final current = _anchors[widget.selectedId]?.currentContext;
+      if (current == null) return;
+      final position = Scrollable.of(current, axis: Axis.horizontal).position;
+      final target = current.findRenderObject()!;
+      // 只补齐越过左右边缘的部分，不把可见按钮重新居中。
+      for (final policy in [
+        ScrollPositionAlignmentPolicy.keepVisibleAtStart,
+        ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+      ]) {
+        position.ensureVisible(target, alignmentPolicy: policy);
       }
     });
   }
@@ -256,13 +274,7 @@ class _AgentStripState extends State<_AgentStrip> {
       listenable: widget.desk,
       builder: (context, _) => Row(
         spacing: AppLayout.sectionGap,
-        children: [
-          for (final (i, a) in widget.agents.indexed)
-            KeyedSubtree(
-              key: a.id == widget.selectedId ? selected : null,
-              child: _choice(i, a),
-            ),
-        ],
+        children: [for (final (i, a) in widget.agents.indexed) _choice(i, a)],
       ),
     ),
   );
@@ -270,21 +282,15 @@ class _AgentStripState extends State<_AgentStrip> {
   Widget _choice(int index, ResearchAgent agent) {
     final count = widget.desk.agentUnreadSourceCount(agent.id);
     return Stack(
+      key: _anchors.putIfAbsent(agent.id, GlobalKey.new),
       alignment: AlignmentDirectional.centerStart,
       children: [
         appChoiceChip(
           embedded: true,
           key: ValueKey('agent-choice-${agent.id}'),
           label: Padding(
-            padding: EdgeInsetsDirectional.only(
-              end: count > 99
-                  ? 20
-                  : count > 9
-                  ? 13
-                  : count > 0
-                  ? 8
-                  : 0,
-            ),
+            // 角标数量变化或清零时，标题和相邻按钮的位置保持不变。
+            padding: const EdgeInsets.symmetric(horizontal: 8),
             child: Text(
               agent.name,
               maxLines: 1,

@@ -19,6 +19,8 @@ Widget appChoiceChip({
 }) => Builder(
   // 触控热区包含透明留白，填充与边框只由同一个胶囊绘制。
   builder: (context) => ChoiceChip(
+    elevation: 0,
+    pressElevation: 0,
     chipAnimationStyle: ChipAnimationStyle(
       selectAnimation: AnimationStyle(
         duration: AppButtonStyle.duration(context),
