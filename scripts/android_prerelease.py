@@ -183,6 +183,7 @@ def publish(run, evidence, files, hashes):
     note_sync.verify_state(release, state, version)
     transitional = {**state, 'replaced': previous} if previous and previous != state else state
     base = notes.render(version, include_android=False)
+    base = notes.preserve_draft(base, notes.split_android(release['body'] or '')[0])
     body = notes.compose(base, version, transitional, draft_tag=release['tag_name'])
     changes = {'body': body, 'name': 'v' + version}
     if any(release.get(k) != v for k, v in changes.items()):
@@ -208,7 +209,7 @@ def retire_legacy(version, run, evidence, state):
     legacy = matches[0]
     base = f'https://github.com/{REPO}/releases/download/{tag}/'
     expected_body = f'[Download APK / 下载 APK]({base}{state["apk"]})\n\n'
-    expected_body += (ROOT / 'changelog/android-test.md').read_text().strip()
+    expected_body += (ROOT / 'release-copy/android-test.md').read_text().strip()
     expected_body += f'\n\n[Source / 源码](https://github.com/{REPO}/commit/{run["head_sha"]})\n'
     if (not legacy['prerelease'] or legacy['name'] != f'Android Test Pro {evidence["version"]} ({state["build"]})'
             or legacy['body'] != expected_body or len(legacy['assets']) != 1):

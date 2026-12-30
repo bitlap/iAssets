@@ -1,6 +1,7 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsUk = {
+  "newsReportLabel": "Огляди новин",
   "stockImpactTitle": "Вплив на компанії",
   "impact_positive": "Позитивний",
   "impact_negative": "Негативний",
@@ -20,7 +21,9 @@ const Map<String, String> stringsUk = {
   "goalPrivacy": "Мета передається моделі. Не вводьте особисті дані.",
   "noComparison": "Дані лише за один період. Порівняння неможливе.",
   "combinedInput": "Об’єднує звіти без повторного читання статей",
-  "viewCached": "Відкрити збережений звіт",
+  "viewCached": "Переглянути звіт",
+  "reportCreated": "Створено новий звіт",
+  "reportReused": "Дані не змінилися. Використано попередній звіт.",
   "cacheFree": "Без виклику моделі",
   "generateCombined": "Створити зведення",
   "updateReport": "Оновити звіт",

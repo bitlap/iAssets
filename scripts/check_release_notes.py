@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 
 from testflight_description import descriptions
+from release_translation import entries, localized
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -22,12 +23,12 @@ def languages():
 
 
 def product_path(code):
-    return ROOT / 'changelog' / 'app_store' / f'{code}.txt'
+    return ROOT / 'release-copy' / 'app_store' / f'{code}.txt'
 
 
 def validate_store_metadata():
     """核对本地来源的语言映射和字段，不将本地通过视为平台保存成功。"""
-    base = ROOT / 'changelog' / 'app_store'
+    base = ROOT / 'release-copy' / 'app_store'
     metadata = json.loads((base / 'metadata.json').read_text())
     keywords = json.loads((base / 'keywords.json').read_text())
     expected = {code for code, _ in languages()}
@@ -75,7 +76,7 @@ def validate_store_metadata():
             raise ValueError('English locales differ from shared source')
 
 
-def validate(version):
+def validate(version, translations_dir=None):
     if version == 'unreleased':
         path = ROOT / 'changelog' / 'UNRELEASED.md'
         heading = '# 未发布\n'
@@ -90,28 +91,13 @@ def validate(version):
     sections = re.split(r'^## (.+)\n', source, flags=re.M)
     headings, texts = sections[1::2], sections[2::2]
     expected = languages()
-    # 新版本日志仅维护中简、中繁、英文；历史全语言日志仍可校验。
-    notes_languages = [row for row in expected if row[0] in ('zh', 'zh_Hant', 'en')]
-    legacy = version != 'unreleased' and tuple(map(int, version.split('.'))) < (2, 3, 0)
-    if legacy and headings == [name for _, name in expected]:
-        notes_languages = expected
-    if headings != [name for _, name in notes_languages]:
-        missing = set(name for _, name in notes_languages) - set(headings)
-        extra = set(headings) - set(name for _, name in notes_languages)
-        raise ValueError(f'Language headings/order differ from registry; missing={sorted(missing)}, extra={sorted(extra)}')
-    counts = []
-    english = texts[[code for code, _ in notes_languages].index('en')].strip()
-    for (code, name), text in zip(notes_languages, texts):
-        items = re.findall(r'^- (.+)$', text, re.M)
-        if not items or any(not item.strip() for item in items):
-            raise ValueError(f'{name}: missing update entries')
-        if re.search(r'No changes|\bTODO\b|\bTBD\b|ZXQ', text, re.I):
-            raise ValueError(f'{name}: placeholder text')
-        if code != 'en' and text.strip() == english:
-            raise ValueError(f'{name}: copied English fallback is not a translation')
-        counts.append(len(items))
-    if len(set(counts)) != 1:
-        raise ValueError(f'Entry counts differ by language: {counts}')
+    if headings != ['简体中文'] or sections[0].strip() != heading.strip():
+        raise ValueError('Language headings: expected only 简体中文')
+    count = len(entries(texts[0]))
+    if translations_dir is not None:
+        for code, language in expected:
+            localized(version, source, code, language, translations_dir)
+        print(f'{len(expected)} release languages checked against review records.')
     # 产品描述继续覆盖 App 的全部语言，与版本日志范围分开检查。
     for code, name in expected:
         product = product_path(code)
@@ -149,7 +135,7 @@ def validate(version):
                 raise ValueError(f'{code}: missing Pro label on feature {index}')
     validate_store_metadata()
     descriptions(ROOT)
-    print(f'{version}: {len(notes_languages)} changelog languages, {counts[0]} entries each; {len(expected)} product-copy languages and App Store metadata validated.')
+    print(f'{version}: Chinese changelog, {count} entries; {len(expected)} product-copy languages and App Store metadata validated.')
     print('Structural validation only; translation quality and platform publishing need separate verification.')
 
 
@@ -157,6 +143,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--version', help='Current release version; defaults to pubspec.yaml')
     parser.add_argument('--unreleased', action='store_true', help='仅核对未发布更新日志')
+    parser.add_argument('--translations-dir', type=Path, help='核对全部语言译文与逐语言审校记录')
     args = parser.parse_args()
     version = 'unreleased' if args.unreleased else args.version
     if version is None:
@@ -166,7 +153,7 @@ def main():
             parser.error('Cannot read pubspec.yaml version')
         version = match.group(1)
     try:
-        validate(version)
+        validate(version, args.translations_dir)
         if version != 'unreleased' and (ROOT / 'changelog/UNRELEASED.md').exists():
             validate('unreleased')
     except (ValueError, OSError, KeyError, TypeError) as error:

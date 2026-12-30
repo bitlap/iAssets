@@ -749,6 +749,17 @@ void main() {
       tester.getTopLeft(find.text(L10n.t('exploreNotice'))).dy,
       lessThan(tester.getTopLeft(find.text('供需尚待验证')).dy),
     );
+    for (final (key, title) in [
+      ('report-evidence', 'analysisSource'),
+      ('report-inputs', 'relatedReports'),
+    ]) {
+      final tile = find.byKey(ValueKey(key));
+      expect(
+        find.descendant(of: tile, matching: find.text(L10n.t(title))),
+        findsOneWidget,
+      );
+      expect(tester.widget<ExpansionTile>(tile).subtitle, isNotNull);
+    }
     await tap(find.byKey(const ValueKey('report-evidence')));
     expect(find.text('[1] Chip supply & demand'), findsOneWidget);
     expect(find.textContaining('Uncited headline'), findsNothing);

@@ -1,6 +1,7 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsNl = {
+  "newsReportLabel": "Nieuwsrapporten",
   "stockImpactTitle": "Impact per aandeel",
   "impact_positive": "Positief",
   "impact_negative": "Negatief",
@@ -21,7 +22,10 @@ const Map<String, String> stringsNl = {
   "noComparison":
       "Slechts één periode met gegevens. Geen vergelijking mogelijk.",
   "combinedInput": "Bundelt rapporten zonder artikelen opnieuw te lezen",
-  "viewCached": "Opgeslagen rapport openen",
+  "viewCached": "Rapport bekijken",
+  "reportCreated": "Nieuw rapport gemaakt",
+  "reportReused":
+      "De gegevens zijn ongewijzigd. Het vorige rapport is hergebruikt.",
   "cacheFree": "Geen modelaanroep",
   "generateCombined": "Overzicht maken",
   "updateReport": "Rapport bijwerken",

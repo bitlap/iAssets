@@ -1,6 +1,7 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明.
 // 其余文案仍需母语使用者审校.
 const Map<String, String> stringsKo = {
+  "newsReportLabel": "뉴스 보고서",
   "stockImpactTitle": "종목별 영향",
   "impact_positive": "호재",
   "impact_negative": "악재",
@@ -21,7 +22,9 @@ const Map<String, String> stringsKo = {
   "goalPrivacy": "목표는 모델로 전송됩니다. 개인 정보는 제외하세요.",
   "noComparison": "한 기간에만 자료가 있어 비교할 수 없습니다.",
   "combinedInput": "원문을 다시 읽지 않고 보고서를 종합합니다",
-  "viewCached": "저장된 보고서 보기",
+  "viewCached": "보고서 보기",
+  "reportCreated": "새 보고서를 생성했습니다",
+  "reportReused": "분석 자료가 같아 이전 보고서를 다시 사용했습니다",
   "cacheFree": "모델 호출 없음",
   "generateCombined": "종합 보고서 생성",
   "updateReport": "보고서 업데이트",

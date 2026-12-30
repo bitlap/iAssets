@@ -1,6 +1,7 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsMs = {
+  "newsReportLabel": "Laporan berita",
   "stockImpactTitle": "Kesan mengikut saham",
   "impact_positive": "Positif",
   "impact_negative": "Negatif",
@@ -20,7 +21,10 @@ const Map<String, String> stringsMs = {
   "goalPrivacy": "Matlamat dihantar kepada model. Elakkan maklumat peribadi.",
   "noComparison": "Data hanya untuk satu tempoh. Tiada perbandingan.",
   "combinedInput": "Gabungkan laporan tanpa membaca semula artikel",
-  "viewCached": "Lihat laporan tersimpan",
+  "viewCached": "Lihat laporan",
+  "reportCreated": "Laporan baharu dijana",
+  "reportReused":
+      "Data analisis tidak berubah. Laporan terdahulu digunakan semula.",
   "cacheFree": "Tiada panggilan model",
   "generateCombined": "Jana laporan gabungan",
   "updateReport": "Kemas kini laporan",

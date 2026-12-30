@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Regression checks for localized, build-specific TestFlight metadata."""
 import re
+import hashlib
 import json
 import tempfile
 import unittest
@@ -41,39 +42,49 @@ class TestFlightReleaseNotesTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Missing localized'):
             renderer.render('3.0.0', '99', 'ja')
         with tempfile.TemporaryDirectory() as temp:
-            path = Path(temp) / 'ja.md'
-            path.write_text('# 3.0.0\n\n## 日本語\n' + '- 翻訳済みの更新項目\n' * 12)
-            result = renderer.render('3.0.0', '99', 'ja', Path(temp))
-            self.assertEqual(result.count('- 翻訳済みの更新項目'), 12)
+            directory = Path(temp)
+            path = directory / 'ja.md'
+            path.write_text('# 3.0.0\n\n## 日本語\n- 変更点\n')
+            with self.assertRaisesRegex(ValueError, 'entry count'):
+                renderer.render('3.0.0', '99', 'ja', directory)
             path.write_text(path.read_text().replace('# 3.0.0', '# 2.2.0', 1))
             with self.assertRaisesRegex(ValueError, 'Translation version'):
-                renderer.render('3.0.0', '99', 'ja', Path(temp))
+                renderer.render('3.0.0', '99', 'ja', directory)
 
-    def test_github_emphasis_becomes_plain_text_for_apple(self):
+    def test_review_binds_both_texts_and_apple_strips_emphasis(self):
         original = renderer.ROOT
         github_original = github_renderer.ROOT
         with tempfile.TemporaryDirectory() as temp:
             renderer.ROOT = github_renderer.ROOT = Path(temp)
-            try:
-                notes = renderer.ROOT / 'changelog/2.2.0.md'
-                notes.parent.mkdir()
-                notes.write_text('# 2.2.0\n\n' + '\n\n'.join(
-                    f'## {language}\n\n- **Monthly review** compares income. '
-                    '**Update all devices first.**'
-                    for language in github_renderer.GITHUB_LANGUAGES
-                ) + '\n')
-                focus = renderer.ROOT / 'changelog/testflight/2.2.0/en.txt'
-                focus.parent.mkdir(parents=True)
-                focus.write_text((original / 'changelog/testflight/2.2.0/en.txt').read_text())
-                github = github_renderer.render('2.2.0')
-                apple = renderer.render('2.2.0', '99', 'en')
-                self.assertEqual(github.count('**Monthly review**'), 3)
-                self.assertIn('**Update all devices first.**', github)
-                self.assertIn('- Monthly review compares income. Update all devices first.', apple)
-                self.assertNotIn('**', apple)
-            finally:
-                renderer.ROOT = original
-                github_renderer.ROOT = github_original
+            self.addCleanup(setattr, renderer, 'ROOT', original)
+            self.addCleanup(setattr, github_renderer, 'ROOT', github_original)
+            notes = renderer.ROOT / 'changelog/2.2.0.md'
+            notes.parent.mkdir()
+            notes.write_text('# 2.2.0\n\n## 简体中文\n\n- **更新设备**。\n')
+            focus = renderer.ROOT / 'release-copy/testflight/2.2.0/en.txt'
+            focus.parent.mkdir(parents=True)
+            focus.write_text((original / 'release-copy/testflight/2.2.0/en.txt').read_text())
+            reviews = {}
+            for code, label, text in [('en', 'English', '**Update all devices.**'),
+                                      ('zh_Hant', '繁體中文', '**更新裝置**。')]:
+                file = renderer.ROOT / f'{code}.md'
+                file.write_text(f'# 2.2.0\n\n## {label}\n\n- {text}\n')
+                reviews[code] = {'source_sha256': hashlib.sha256(notes.read_bytes()).hexdigest(),
+                                 'translation_sha256': hashlib.sha256(file.read_bytes()).hexdigest(),
+                                 'review': 'Checked device terminology'}
+            (renderer.ROOT / 'review.json').write_text(json.dumps(reviews))
+            def publish():
+                return github_renderer.render('2.2.0', draft=False, translations_dir=renderer.ROOT)
+            self.assertIn('**Update all devices.**', publish())
+            apple = renderer.render('2.2.0', '99', 'en', renderer.ROOT)
+            self.assertIn('- Update all devices.', apple)
+            self.assertNotIn('**', apple)
+            for file in (notes, renderer.ROOT / 'en.md'):
+                saved = file.read_text()
+                file.write_text(saved + ' ')
+                with self.assertRaisesRegex(ValueError, 'outdated'):
+                    publish()
+                file.write_text(saved)
 
     def test_historical_build_requires_original_source(self):
         for build in ('32', '45', '47'):
@@ -89,15 +100,15 @@ class TestFlightReleaseNotesTests(unittest.TestCase):
                 target = renderer.ROOT / 'changelog/2.2.0.md'
                 target.parent.mkdir()
                 target.write_text((original / 'changelog/2.2.0.md').read_text())
-                scope = renderer.ROOT / 'changelog/testflight/2.2.0/builds.json'
+                scope = renderer.ROOT / 'release-copy/testflight/2.2.0/builds.json'
                 scope.parent.mkdir(parents=True)
                 scope.write_text(json.dumps({'22': {'includeChangelog': 'false'}}))
                 with self.assertRaisesRegex(ValueError, 'boolean'):
-                    renderer.render('2.2.0', '22', 'en')
+                    renderer.render('2.2.0', '22', 'zh')
                 for start, end in [(0, 1), (2, 1), (1, 999), (True, 2)]:
                     scope.write_text(json.dumps({'22': {'entryStart': start, 'entryEnd': end}}))
                     with self.assertRaisesRegex(ValueError, 'range'):
-                        renderer.render('2.2.0', '22', 'en')
+                        renderer.render('2.2.0', '22', 'zh')
             finally:
                 renderer.ROOT = original
 
@@ -117,7 +128,7 @@ class TestFlightReleaseNotesTests(unittest.TestCase):
                 target.parent.mkdir()
                 target.write_text((original / 'changelog/2.2.0.md').read_text())
                 with self.assertRaises(OSError):
-                    renderer.render('2.2.0', '22', 'en')
+                    renderer.render('2.2.0', '22', 'zh')
             finally:
                 renderer.ROOT = original
 
@@ -128,11 +139,11 @@ class TestFlightReleaseNotesTests(unittest.TestCase):
             try:
                 (renderer.ROOT / 'changelog').mkdir()
                 (renderer.ROOT / 'changelog/2.2.0.md').write_text((original / 'changelog/2.2.0.md').read_text())
-                target = renderer.ROOT / 'changelog/testflight/2.2.0/en.txt'
+                target = renderer.ROOT / 'release-copy/testflight/2.2.0/zh.txt'
                 target.parent.mkdir(parents=True)
-                target.write_text((original / 'changelog/testflight/2.2.0/en.txt').read_text() + 'x' * 4000)
+                target.write_text((original / 'release-copy/testflight/2.2.0/zh.txt').read_text() + 'x' * 4000)
                 with self.assertRaisesRegex(ValueError, '4000'):
-                    renderer.render('2.2.0', '22', 'en')
+                    renderer.render('2.2.0', '22', 'zh')
             finally:
                 renderer.ROOT = original
 

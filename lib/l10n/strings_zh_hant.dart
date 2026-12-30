@@ -1,5 +1,6 @@
 /// 繁体中文字符串表
 const Map<String, String> stringsZhHant = {
+  "newsReportLabel": "資訊報告",
   "stockImpactTitle": "個股影響",
   "impact_positive": "利多",
   "impact_negative": "利空",
@@ -19,7 +20,9 @@ const Map<String, String> stringsZhHant = {
   "goalPrivacy": "篩選與分析時會將研究目標傳送給模型，請勿填寫私人資訊。",
   "noComparison": "僅一個時期有樣本，無法比較趨勢。",
   "combinedInput": "彙整各來源的資訊報告",
-  "viewCached": "查看原報告",
+  "viewCached": "查看報告",
+  "reportCreated": "已產生新報告",
+  "reportReused": "分析資料未變，已沿用原報告",
   "cacheFree": "使用本機報告，不呼叫模型",
   "generateCombined": "產生綜合報告",
   "updateReport": "更新報告",

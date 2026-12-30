@@ -1,6 +1,0 @@
-• Vérifiez que l’impact par action apparaît après le texte et les références dans les trois types de rapports.
-• Comparez l’espace au-dessus des champs de commentaire et de note avant et après l’enregistrement d’une note.
-
-Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
-
-https://github.com/bitlap/iAssets/issues

@@ -1,6 +1,7 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsPtBr = {
+  "newsReportLabel": "Relatórios de notícias",
   "stockImpactTitle": "Impacto por ação",
   "impact_positive": "Positivo",
   "impact_negative": "Negativo",
@@ -20,7 +21,9 @@ const Map<String, String> stringsPtBr = {
   "goalPrivacy": "O objetivo é enviado ao modelo. Evite dados privados.",
   "noComparison": "Dados de um só período. Não é possível comparar.",
   "combinedInput": "Reúne relatórios sem reler artigos",
-  "viewCached": "Ver relatório salvo",
+  "viewCached": "Ver relatório",
+  "reportCreated": "Novo relatório gerado",
+  "reportReused": "Os dados não mudaram. O relatório anterior foi reutilizado.",
   "cacheFree": "Sem chamar o modelo",
   "generateCombined": "Gerar relatório geral",
   "updateReport": "Atualizar relatório",

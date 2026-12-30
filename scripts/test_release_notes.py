@@ -21,56 +21,30 @@ class ReleaseNotesTests(unittest.TestCase):
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(self.original / name, target)
         shutil.copytree(self.original / 'changelog', self.root / 'changelog')
+        shutil.copytree(self.original / 'release-copy', self.root / 'release-copy')
         checker.ROOT = self.root
         self.notes = self.root / 'changelog/2.2.0.md'
         # 发布后草稿可能已归档，使用真实历史文案构造独立的草稿校验样例。
         draft = self.root / 'changelog/UNRELEASED.md'
         if not draft.exists():
-            draft.write_text(self.notes.read_text().split('## 日本語', 1)[0].replace('# 2.2.0\n', '# 未发布\n', 1))
+            draft.write_text(self.notes.read_text().replace('# 2.2.0\n', '# 未发布\n', 1))
 
     def tearDown(self):
         checker.ROOT = self.original
         self.temp.cleanup()
 
-    def test_current_release_uses_three_languages(self):
-        with contextlib.redirect_stdout(io.StringIO()):
-            checker.validate('3.0.0')
+    def test_chinese_only_source(self):
+        for version in ('unreleased', '2.2.0', '3.0.0'):
+            with contextlib.redirect_stdout(io.StringIO()):
+                checker.validate(version)
+        for path in (self.notes, self.root / 'changelog/UNRELEASED.md'):
+            path.write_text(path.read_text() + '\n## English\n- Added.\n')
+            with self.assertRaisesRegex(ValueError, 'Language headings'):
+                checker.validate('unreleased' if path.stem == 'UNRELEASED' else path.stem)
 
-    def test_new_release_rejects_full_legacy_language_set(self):
-        notes = self.root / 'changelog/3.0.0.md'
-        notes.write_text(self.notes.read_text().replace('# 2.2.0\n', '# 3.0.0\n', 1))
-        with self.assertRaisesRegex(ValueError, 'Language headings'):
-            checker.validate('3.0.0')
-
-    def test_legacy_release_covers_the_complete_registry(self):
-        with contextlib.redirect_stdout(io.StringIO()):
-            checker.validate('2.2.0')
-
-    def test_unreleased_notes_cover_the_registry(self):
-        with contextlib.redirect_stdout(io.StringIO()):
-            checker.validate('unreleased')
-
-    def test_unreleased_notes_reject_missing_languages(self):
-        notes = self.root / 'changelog/UNRELEASED.md'
-        notes.write_text(notes.read_text().split('## English', 1)[0])
-        with self.assertRaisesRegex(ValueError, 'Language headings'):
-            checker.validate('unreleased')
-
-    def test_three_language_changelog_keeps_all_product_copy_checks(self):
-        self.notes.write_text(self.notes.read_text().split('## 日本語', 1)[0])
-        with contextlib.redirect_stdout(io.StringIO()):
-            checker.validate('2.2.0')
-        checker.product_path('ja').unlink()
-        with self.assertRaises(OSError):
-            checker.validate('2.2.0')
-
-    def test_english_fallback_is_not_a_translation(self):
-        source = self.notes.read_text()
-        english = source.split('## English\n', 1)[1].split('\n## ', 1)[0]
-        german = source.split('## Deutsch\n', 1)[1].split('\n## ', 1)[0]
-        self.notes.write_text(source.replace(german, english))
-        with self.assertRaisesRegex(ValueError, 'copied English'):
-            checker.validate('2.2.0')
+    def test_missing_translation_blocks_full_review(self):
+        with self.assertRaises(FileNotFoundError):
+            checker.validate('2.2.0', self.root)
 
     def test_missing_product_copy_is_rejected(self):
         checker.product_path('ja').unlink()
@@ -162,13 +136,12 @@ class ReleaseNotesTests(unittest.TestCase):
             checker.validate('2.2.0')
 
     def test_mismatched_entry_count_is_rejected(self):
-        source = self.notes.read_text().replace('## 日本語\n', '## 日本語\n\n- 追加項目\n', 1)
-        self.notes.write_text(source)
-        with self.assertRaisesRegex(ValueError, 'Entry counts differ'):
-            checker.validate('2.2.0')
+        (self.root / 'ja.md').write_text('# 2.2.0\n\n## 日本語\n\n- 変更点\n')
+        with self.assertRaisesRegex(ValueError, 'entry count'):
+            checker.localized('2.2.0', self.notes.read_text(), 'ja', '日本語', self.root)
 
     def change_metadata(self, change):
-        path = self.root / 'changelog/app_store/metadata.json'
+        path = self.root / 'release-copy/app_store/metadata.json'
         data = json.loads(path.read_text())
         change(data)
         path.write_text(json.dumps(data, ensure_ascii=False))
@@ -189,7 +162,7 @@ class ReleaseNotesTests(unittest.TestCase):
             checker.validate_store_metadata()
 
     def test_extra_store_description_is_rejected(self):
-        (self.root / 'changelog/app_store/fa.txt').write_text('stale')
+        (self.root / 'release-copy/app_store/fa.txt').write_text('stale')
         with self.assertRaisesRegex(ValueError, 'descriptions: language coverage'):
             checker.validate_store_metadata()
 
@@ -199,7 +172,7 @@ class ReleaseNotesTests(unittest.TestCase):
             checker.validate_store_metadata()
 
     def test_multibyte_keyword_limit_is_checked_as_bytes(self):
-        path = self.root / 'changelog/app_store/keywords.json'
+        path = self.root / 'release-copy/app_store/keywords.json'
         data = json.loads(path.read_text())
         data['zh'] = '股' * 34
         path.write_text(json.dumps(data, ensure_ascii=False))

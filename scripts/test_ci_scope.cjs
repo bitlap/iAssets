@@ -7,7 +7,7 @@ test('documentation, screenshots and store metadata skip Flutter', () => {
   assert.equal(needsFlutter(files('README.md', 'README.en.md', 'AGENTS.md',
     'docs/release-checks/index.md', 'docs/images/en/stock.webp',
     'docs/images/manifest.json', 'changelog/3.0.0.md',
-    'changelog/app_store/en.txt', 'changelog/app_store/metadata.json')), false);
+    'release-copy/app_store/en.txt', 'release-copy/app_store/metadata.json')), false);
 });
 
 test('code, dependencies, workflows, scripts and unknown paths run Flutter', () => {

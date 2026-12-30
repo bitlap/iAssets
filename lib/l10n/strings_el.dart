@@ -1,6 +1,7 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsEl = {
+  "newsReportLabel": "Αναφορές ειδήσεων",
   "stockImpactTitle": "Επίδραση ανά μετοχή",
   "impact_positive": "Θετική",
   "impact_negative": "Αρνητική",
@@ -21,7 +22,10 @@ const Map<String, String> stringsEl = {
       "Ο στόχος αποστέλλεται στο μοντέλο. Αποφύγετε προσωπικά στοιχεία.",
   "noComparison": "Δεδομένα μόνο μίας περιόδου. Δεν γίνεται σύγκριση.",
   "combinedInput": "Σύνθεση αναφορών χωρίς νέα ανάγνωση άρθρων",
-  "viewCached": "Δείτε την αποθηκευμένη αναφορά",
+  "viewCached": "Προβολή αναφοράς",
+  "reportCreated": "Δημιουργήθηκε νέα αναφορά",
+  "reportReused":
+      "Τα δεδομένα δεν άλλαξαν. Χρησιμοποιήθηκε η προηγούμενη αναφορά.",
   "cacheFree": "Χωρίς κλήση μοντέλου",
   "generateCombined": "Δημιουργία σύνοψης",
   "updateReport": "Ενημέρωση αναφοράς",

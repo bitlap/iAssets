@@ -272,15 +272,15 @@ class _MemoryPageState extends State<_MemoryPage>
 
         _gap,
         if (last != null && !showAction) ...[
-          _options([
-            _reportTile(
-              desk,
-              last,
-              scope: L10n.t('memoryLast'),
-              trailing: _historyAction(_ReportType.trend),
-              onTap: () => _report(last),
-            ),
-          ]),
+          DetailPanel(
+            children: [
+              _SavedReportAction(
+                last,
+                (r) => _report(r, reused: true),
+                history: _historyAction(_ReportType.trend),
+              ),
+            ],
+          ),
           _gap,
         ],
         if (task case final job?

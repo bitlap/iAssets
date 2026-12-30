@@ -55,23 +55,23 @@ flutter build ios --simulator --debug --no-codesign --no-pub
 - [ ] App Store 正式送审、上架核对时执行 `bash scripts/check_release_tools.sh --official`。官网部署前执行 `bash site/check.sh`。两处都要[复核 Android 截图](site/README.md#android-截图复核)，对照当前界面检查 iPhone、iPad、Android 手机和平板的简中、繁中、英文各 6 个场景。共享界面有变化时同步检查两端，更新过期图片，核对 README 手机图、平板链接和官网切换结果。Android 保留内测标识，仅 Apple 图上传 App Store。
 - [ ] 每次发布对照在售版和目标变更检查[官网](https://bitlap.org/iAssets/)三语功能、免费与 Pro 范围、截图及下载入口。仍准确时记录理由，未上线功能标明范围。按需更新，按[网站维护说明](site/README.md)检查和部署，核对仓库主页与商店营销网址。涉及官网的变更合入 `master` 后，核对自动部署或内容相同跳过的结果及线上回读。
 - [ ] 对照实际功能及限制核对 README、文档、支持、隐私和 EULA 链接。界面变化影响现有图片时按[商店优化说明](docs/app-store-optimization.md)更新对应语言和设备截图、清单及 README 引用。
-- [ ] 重要功能同步更新 `changelog/app_store/` 全语言产品描述及关键词。按[多语言规则](docs/localization.md)核对注册表、平台映射、译文、回退和缺失原因。区分本地校验、人工审校及后台回读。单改文案可用 `python3 scripts/check_release_notes.py`，已跑完整工具检查时免重复。
+- [ ] 重要功能同步更新 `release-copy/app_store/` 全语言产品描述及关键词。按[多语言规则](docs/localization.md)核对注册表、平台映射、译文、回退和缺失原因。区分本地校验、人工审校及后台回读。准备商店更新说明时，按[译文审校流程](docs/localization.md#版本日志译文审校)逐语言核验，再执行 `python3 scripts/check_release_notes.py --translations-dir <译文目录>`。单改产品描述可用 `python3 scripts/check_release_notes.py`，已跑完整工具检查时免重复。
 
 - [ ] 按[地区化文案规则](docs/localization.md#地区化文案规则)检查新增或修改的 App 文案和受影响流程。在实际页面核对适用地区的用词、语气、操作含义、日期和金额格式、长文案显示及回退。领域术语核对当地行业用法和实际字段。发布记录注明覆盖地区、页面、验证方式及未验证项。本次无相关变化时标为不适用。
 
 ### Changelog 写作规则
 
-- `changelog/<版本>.md` 及 GitHub Release 只保留简体中文、繁体中文和英文，含义与顺序一致。只写目标版本实际包含的变化，不批量改写历史。
+- `changelog/<版本>.md` 只保留简体中文。GitHub 正式发布时补齐经审校的繁中和英文。只写目标版本实际包含的变化，不批量改写历史。
 - 版本日志、GitHub Release 和 App Store Connect「此版本的新内容」都只挑用户能感知的重要变化。先写新增能力，再写主要修复，每条用一至两句说明用户能做什么或解决了什么问题。
 - Markdown 版本日志和 GitHub Release 草稿对重要功能的关键词、关键使用提醒加粗，不整段加粗。GitHub 说明保留原有强调；Apple 平台生成纯文本，去除加粗标记，不把星号原样写入平台说明。
 - 同一功能的多次改动合并为一条。间距、对齐、按钮样式等细节合并为一条「细节优化」，不逐项罗列。保留影响输入、数据兼容、权益或语言支持的提醒。实现细节、提交号和测试结果放发布记录。
-- 商店各地区沿用三语日志的重点和顺序，可按语言进一步精简。先与在售版逐地区比对，排除新草稿沿用的旧版内容。获准更新后回读每个地区的 `whatsNew`，核对译文与目标版本。
-- Apple 平台按需另译，保存各语言译文与回读证据，不写回三语日志。产品描述讲整体能力，更新说明讲本版变化，What to Test 讲测试重点及限制。
+- 商店各地区沿用中文源稿的重点和顺序，可按语言进一步精简。先与在售版逐地区比对，排除新草稿沿用的旧版内容。获准更新后回读每个地区的 `whatsNew`，核对译文与目标版本。
+- Apple 平台按需另译，保存各语言译文与回读证据，不写回版本日志。产品描述讲整体能力，更新说明讲本版变化，What to Test 讲测试重点及限制。
 
 ## 4. TestFlight
 
-- [ ] 首次分发采用独立研究库的 3.4 内测构建时，在[测试说明](changelog/testflight/README.md)提示旧研究数据不迁移，并按[本机数据验收](docs/ai-explore/review.md#本机数据验收)核对资产与研究记录。
-- [ ] 确认内部或外部组、分发资格及有效期。用实际构建号生成[测试说明](changelog/testflight/README.md)，逐个支持的 locale 保存并回读，核对共享 Beta 描述、反馈、营销与隐私信息对旧包的影响。
+- [ ] 首次分发采用独立研究库的 3.4 内测构建时，在[测试说明](release-copy/testflight/README.md)提示旧研究数据不迁移，并按[本机数据验收](docs/ai-explore/review.md#本机数据验收)核对资产与研究记录。
+- [ ] 确认内部或外部组、分发资格及有效期。用实际构建号生成[测试说明](release-copy/testflight/README.md)，逐个支持的 locale 保存并回读，核对共享 Beta 描述、反馈、营销与隐私信息对旧包的影响。
 - [ ] 外测另核对 Beta 审核。确认目标组实际可获取更新，真机安装结果独立记录，未测场景列入测试重点。
 
 ## 5. App Store 正式发布
@@ -95,7 +95,7 @@ flutter build ios --simulator --debug --no-codesign --no-pub
 ## 6. GitHub tag 与 Release
 
 - [ ] 先查远端 tag、草稿、公开 Release 和 Latest。正式 tag 为 `v<版本>`，历史版本对准原始 SHA。预发布使用独立标识及 Pre-release。不得自动移动、覆盖或重复创建，获准修正时记录前后完整 SHA。
-- [ ] 用 `python3 scripts/github_release_notes.py --version <版本>` 核对三语主说明及 Android 章节，拒绝空白或 `No changes`。主说明从实际正式归档生成；通过 `--base-only` 提取主说明，正式发布时使用已核验 Android 状态文件及 `--published` 生成公开 APK 链接。Android 元数据在章节内保留实际构建、完整 SHA 和摘要，不能用当前 master 冒充任一归档。
+- [ ] 用 `python3 scripts/github_release_notes.py --version <版本> --translations-dir <译文目录>` 核对三语主说明及 Android 章节，拒绝空白或 `No changes`。主说明从实际正式归档生成；通过 `--base-only` 提取主说明，正式发布时使用已核验 Android 状态文件及 `--published` 生成公开 APK 链接。Android 元数据在章节内保留实际构建、完整 SHA 和摘要，不能用当前 master 冒充任一归档。
 - [ ] 推送前核对目标提交中的 `.github/workflows/`。当前版本仅手动上传 TestFlight，历史版本可能在推送 tag 时自动上传。仅发布源码时，先确认不会触发未授权上传。
 - [ ] 正式上架同步时，用实际 Apple 归档完整 SHA 创建附注标签。已有标签先解析到提交，指向一致才复用。复用同版本草稿，三语主说明与实际归档一致，保留并核验 Android 章节及同版本测试 APK；APK 的来源可以不同，须明确标示，不能当作正式 iOS 二进制。只允许源码与已核验测试 APK，最新正式版设为 Latest；未知附件、重复草稿或冲突保留现场并报告，超时先回读再补缺失步骤。
 - [ ] 分别回读 tag 指向、标题、正文、源码和比较链接、可见性与 Latest。GitHub 状态与 Apple 状态分别报告。

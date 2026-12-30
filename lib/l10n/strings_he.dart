@@ -1,6 +1,7 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsHe = {
+  "newsReportLabel": "דוחות חדשות",
   "stockImpactTitle": "השפעה לפי מניה",
   "impact_positive": "חיובית",
   "impact_negative": "שלילית",
@@ -21,7 +22,9 @@ const Map<String, String> stringsHe = {
   "goalPrivacy": "המטרה נשלחת למודל. אין להזין מידע פרטי.",
   "noComparison": "יש נתונים רק לתקופה אחת. אי אפשר להשוות.",
   "combinedInput": "מיזוג דוחות ללא קריאה חוזרת של הכתבות",
-  "viewCached": "הצגת דוח שמור",
+  "viewCached": "הצגת דוח",
+  "reportCreated": "נוצר דוח חדש",
+  "reportReused": "הנתונים לא השתנו ולכן נעשה שימוש בדוח הקודם.",
   "cacheFree": "ללא פנייה למודל",
   "generateCombined": "יצירת דוח משולב",
   "updateReport": "עדכון הדוח",

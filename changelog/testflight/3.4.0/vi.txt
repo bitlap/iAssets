@@ -1,6 +1,0 @@
-• Kiểm tra xem tác động theo từng cổ phiếu có xuất hiện sau nội dung và trích dẫn trong cả ba loại báo cáo không.
-• So sánh khoảng cách phía trên ô nhận xét và ô ghi chú trước và sau khi lưu ghi chú.
-
-Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
-
-https://github.com/bitlap/iAssets/issues

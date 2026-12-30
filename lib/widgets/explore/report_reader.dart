@@ -157,11 +157,15 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
   }
 
   Widget _reportPrompts(ResearchReport report) {
-    final title = _sectionHeading(Icons.tune_rounded, L10n.t('reportPrompts'));
     final saved = report.prompts;
-    if (saved == null) {
-      return DetailPanel(children: [title, _explanation('promptsNotRecorded')]);
-    }
+    Widget panel(String subtitle, List<Widget> children) => _reportSection(
+      sectionKey: 'report-prompts',
+      icon: Icons.tune_rounded,
+      title: L10n.t('reportPrompts'),
+      subtitle: subtitle,
+      children: children,
+    );
+    if (saved == null) return panel(L10n.t('promptsNotRecorded'), const []);
     final localized = (
       role: agent.prompts.localizedSnapshot(
         PromptKind.role,
@@ -170,48 +174,42 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
       ),
       task: agent.prompts.localizedSnapshot(report.promptKind, saved.task),
     );
-    return DetailPanel.list(
-      child: ExpansionTile(
-        minTileHeight: AppOptionSpacing.height,
-        key: const ValueKey('report-prompts'),
-        tilePadding: EdgeInsets.zero,
-        shape: const Border(),
-        collapsedShape: const Border(),
-        expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
-        childrenPadding: const EdgeInsets.only(bottom: AppFormSpacing.action),
-        title: title,
-        children: [
-          for (final (kind, text) in [
-            (PromptKind.role, localized.role),
-            (report.promptKind, localized.task),
-          ]) ...[
-            _gap,
-            Text(L10n.t(kind.label), style: _ExploreText.title),
-            _tileDetail(SelectableText(text, style: _ExploreText.body)),
-          ],
-          if (localized != saved)
-            ExpansionTile(
-              minTileHeight: AppOptionSpacing.height,
-              key: const ValueKey('original-report-prompts'),
-              tilePadding: EdgeInsets.zero,
-              shape: const Border(),
-              collapsedShape: const Border(),
-              expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
-              title: Text(
-                '${L10n.t("showOriginalText")} · ${report.locale}',
-                style: _ExploreText.title,
-              ),
-              children: [
-                if (localized.role != saved.role)
-                  SelectableText(saved.role, style: _ExploreText.body),
-                if (localized.task != saved.task)
-                  _tileDetail(
-                    SelectableText(saved.task, style: _ExploreText.body),
-                  ),
-              ],
-            ),
+    return panel(
+      [
+        PromptKind.role,
+        report.promptKind,
+      ].map((kind) => L10n.t(kind.label)).join(' · '),
+      [
+        for (final (kind, text) in [
+          (PromptKind.role, localized.role),
+          (report.promptKind, localized.task),
+        ]) ...[
+          _gap,
+          Text(L10n.t(kind.label), style: _ExploreText.title),
+          _tileDetail(SelectableText(text, style: _ExploreText.body)),
         ],
-      ),
+        if (localized != saved)
+          ExpansionTile(
+            minTileHeight: AppOptionSpacing.height,
+            key: const ValueKey('original-report-prompts'),
+            tilePadding: EdgeInsets.zero,
+            shape: const Border(),
+            collapsedShape: const Border(),
+            expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+            title: Text(L10n.t('showOriginalText'), style: _ExploreText.title),
+            subtitle: _tileDetail(
+              Text(report.locale, style: _ExploreText.detail),
+            ),
+            children: [
+              if (localized.role != saved.role)
+                SelectableText(saved.role, style: _ExploreText.body),
+              if (localized.task != saved.task)
+                _tileDetail(
+                  SelectableText(saved.task, style: _ExploreText.body),
+                ),
+            ],
+          ),
+      ],
     );
   }
 
@@ -219,21 +217,12 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
     final audit = ReportAudit(r, stale: stale);
     final delta = prior == null ? null : r.changesFrom(prior);
     final domains = audit.hosts.toList()..sort();
-    return ExpansionTile(
-      minTileHeight: AppOptionSpacing.height,
-      key: ValueKey('audit-${r.key}'),
-      tilePadding: EdgeInsets.zero,
-      childrenPadding: const EdgeInsets.only(bottom: AppFormSpacing.action),
-      shape: const Border(),
-      collapsedShape: const Border(),
-      title: _sectionHeading(Icons.fact_check_outlined, L10n.t(audit.label)),
-      subtitle: _tileDetail(
-        Text(
+    return _reportSection(
+      sectionKey: 'audit-${r.key}',
+      icon: Icons.fact_check_outlined,
+      title: L10n.t(audit.label),
+      subtitle:
           '${_countLabel("citedStories", r.citations.length)} · ${_countLabel("publisherDomains", domains.length)}',
-          style: _ExploreText.detail,
-        ),
-      ),
-      expandedCrossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(L10n.t('evidenceHint'), style: _ExploreText.detail),
         if (!audit.comparable) ...[
@@ -359,13 +348,26 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
               children: [
                 DetailPanel(
                   children: [
-                    _sectionHeading(Icons.article_outlined, scopeName(r)),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       spacing: AppLayout.listItemGap,
                       children: [
+                        _sectionHeading(
+                          Icons.article_outlined,
+                          r.isCombined
+                              ? L10n.t('combinedReport')
+                              : scopeName(r),
+                        ),
+                        if (autoOpen)
+                          Text(
+                            L10n.t(reused ? 'reportReused' : 'reportCreated'),
+                            key: const ValueKey('report-result'),
+                            style: _ExploreText.detail.copyWith(
+                              color: AppColors.accent,
+                            ),
+                          ),
                         Text(
-                          _reportModelLabel(r, reused: reused),
+                          _reportModelLabel(r, reused: reused && !autoOpen),
                           style: _ExploreText.detail,
                         ),
                         Text(
@@ -376,6 +378,11 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                           ].join(' · '),
                           style: _ExploreText.detail,
                         ),
+                        if (r.isCombined && r.feedbackCount > 0)
+                          Text(
+                            _countLabel('reportFeedback', r.feedbackCount),
+                            style: _ExploreText.detail,
+                          ),
                         if (r.insufficientSources.isNotEmpty)
                           Text(
                             '${L10n.t("weakEvidence")} · ${r.insufficientSources.join(" · ")}',
@@ -464,15 +471,15 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                         ],
                       ),
                     ],
-                    if (r.impacts.isNotEmpty) ...[
-                      const AppDivider(height: 1),
-                      _ReportImpacts(desk, r, _open),
-                    ],
                   ],
                 ),
                 _gap,
+                if (r.impacts.isNotEmpty) ...[
+                  _ReportImpacts(desk, r, _open),
+                  _gap,
+                ],
                 if (!preview && r.claims.isNotEmpty) ...[
-                  _interactivePanel(_audit(r, stale, prior)),
+                  _audit(r, stale, prior),
                   _gap,
                 ],
                 if (cited.isNotEmpty) ...[
@@ -480,7 +487,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                     sectionKey: 'report-evidence',
                     title: L10n.t('analysisSource'),
                     icon: Icons.library_books_outlined,
-                    subtitle: r.review == null ? _summary(r) : null,
+                    subtitle: _citationSummary(r),
                     count: cited.length,
                     item: (i) => _row(cited[i], number: i + 1),
                   ),
@@ -491,6 +498,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                     sectionKey: 'report-inputs',
                     title: L10n.t('relatedReports'),
                     icon: Icons.description_outlined,
+                    subtitle: _countLabel('newsReportLabel', inputs.length),
                     count: inputs.length,
                     item: (i) {
                       final input = inputs[i];
@@ -511,6 +519,8 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                     sectionKey: 'report-review-sources',
                     title: L10n.t('exploreFeed'),
                     icon: Icons.rss_feed_rounded,
+                    subtitle:
+                        '${_countLabel("publisherDomains", sourceCounts.length)} · ${_countLabel("memoryCurrent", sourceCounts.fold<int>(0, (total, entry) => total + entry.value))}',
                     count: sourceCounts.length,
                     item: (i) {
                       final e = sourceCounts[i];
@@ -549,6 +559,41 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
   }
 }
 
+/// Counts and context belong below the heading in every report section.
+Widget _reportSection({
+  required String sectionKey,
+  required IconData icon,
+  required String title,
+  required String subtitle,
+  required List<Widget> children,
+}) {
+  final heading = _sectionHeading(icon, title);
+  final detail = _tileDetail(Text(subtitle, style: _ExploreText.detail));
+  return _interactivePanel(
+    children.isEmpty
+        ? ListTile(
+            minTileHeight: AppOptionSpacing.height,
+            contentPadding: EdgeInsets.zero,
+            title: heading,
+            subtitle: detail,
+          )
+        : ExpansionTile(
+            key: ValueKey(sectionKey),
+            minTileHeight: AppOptionSpacing.height,
+            tilePadding: EdgeInsets.zero,
+            childrenPadding: const EdgeInsets.only(
+              bottom: AppFormSpacing.action,
+            ),
+            shape: const Border(),
+            collapsedShape: const Border(),
+            expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+            title: heading,
+            subtitle: detail,
+            children: children,
+          ),
+  );
+}
+
 /// Only construct the first page when the reader expands a section.
 class _ReportItems extends StatefulWidget {
   const _ReportItems({
@@ -557,10 +602,9 @@ class _ReportItems extends StatefulWidget {
     required this.title,
     required this.count,
     required this.item,
-    this.subtitle,
+    required this.subtitle,
   });
-  final String sectionKey, title;
-  final String? subtitle;
+  final String sectionKey, title, subtitle;
   final IconData icon;
   final int count;
   final Widget Function(int) item;
@@ -573,39 +617,25 @@ class _ReportItemsState extends State<_ReportItems> {
   static const page = 12;
   int limit = page;
   @override
-  Widget build(BuildContext context) => DetailPanel.list(
-    child: Material(
-      type: MaterialType.transparency,
-      child: ExpansionTile(
-        minTileHeight: AppOptionSpacing.height,
-        key: ValueKey(widget.sectionKey),
-        tilePadding: EdgeInsets.zero,
-        shape: const Border(),
-        collapsedShape: const Border(),
-        title: _sectionHeading(
-          widget.icon,
-          '${widget.title} · ${_count(widget.count)}',
+  Widget build(BuildContext context) => _reportSection(
+    sectionKey: widget.sectionKey,
+    icon: widget.icon,
+    title: widget.title,
+    subtitle: widget.subtitle,
+    children: [
+      Builder(
+        builder: (_) => AppOptionList(
+          children: [
+            for (var i = 0; i < limit && i < widget.count; i++) widget.item(i),
+          ],
         ),
-        subtitle: widget.subtitle == null
-            ? null
-            : _tileDetail(Text(widget.subtitle!, style: _ExploreText.detail)),
-        children: [
-          Builder(
-            builder: (_) => AppOptionList(
-              children: [
-                for (var i = 0; i < limit && i < widget.count; i++)
-                  widget.item(i),
-              ],
-            ),
-          ),
-          if (widget.count > limit)
-            TextButton(
-              onPressed: () => setState(() => limit += page),
-              child: Text(L10n.t('profitExpand')),
-            ),
-        ],
       ),
-    ),
+      if (widget.count > limit)
+        TextButton(
+          onPressed: () => setState(() => limit += page),
+          child: Text(L10n.t('profitExpand')),
+        ),
+    ],
   );
 }
 

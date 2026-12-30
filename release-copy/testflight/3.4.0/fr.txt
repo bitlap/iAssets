@@ -1,0 +1,6 @@
+• Vérifiez que l’impact par action apparaît après le texte et les références dans les trois types de rapports.
+• Dépliez la section. Vérifiez que toutes les actions s’affichent en une fois et que leur nombre figure sous le titre.
+
+Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
+
+https://github.com/bitlap/iAssets/issues

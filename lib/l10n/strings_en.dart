@@ -1,5 +1,6 @@
 /// 英文字符串表
 const Map<String, String> stringsEn = {
+  "newsReportLabel": "News reports",
   "stockImpactTitle": "Impact by stock",
   "impact_positive": "Positive",
   "impact_negative": "Negative",
@@ -19,7 +20,9 @@ const Map<String, String> stringsEn = {
   "goalPrivacy": "The model receives this objective for screening and analysis. Omit personal information.",
   "noComparison": "Only one period has samples. No comparison is possible.",
   "combinedInput": "Combines reports from individual sources",
-  "viewCached": "View saved report",
+  "viewCached": "View report",
+  "reportCreated": "New report generated",
+  "reportReused": "Same inputs. Reused the previous report.",
   "cacheFree": "Opens locally without calling the model",
   "generateCombined": "Generate combined report",
   "updateReport": "Update report",

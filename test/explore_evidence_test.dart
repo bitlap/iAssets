@@ -45,6 +45,12 @@ class _Archive extends ResearchArchive {
   @override
   Future<Map<String, String>> reportIndex(String id) async => {};
   @override
+  Future<({int added, int corrected})> updatedCandidates(
+    String agent,
+    List<PublicEvidence> items,
+    DateTime since,
+  ) async => (added: items.length, corrected: 0);
+  @override
   Future<
     ({
       Set<String> stories,
@@ -168,7 +174,7 @@ class _ReadingDesk extends ResearchDesk {
 void main() {
   for (final language in ['en', 'ar', 'de', 'zh']) {
     testWidgets(
-      'Impact rows expand, localize and keep evidence on a narrow $language screen',
+      'Impact section expands all rows and keeps localized evidence on a narrow $language screen',
       (t) async {
         L10n.applyLanguage(language);
         addTearDown(() => L10n.applyLanguage('zh'));
@@ -250,18 +256,36 @@ void main() {
           await t.pumpAndSettle();
         }
 
+        expect(find.text(L10n.t('viewCached')), findsOneWidget);
         await tap('view-original');
+        expect(find.byKey(const ValueKey('report-result')), findsNothing);
         await t.pump(const Duration(seconds: 1));
         await t.pumpAndSettle();
-        final impacts = find.text(L10n.t('stockImpactTitle'));
+        final impacts = find.byKey(const ValueKey('report-impacts'));
+        final heading = find.descendant(
+          of: impacts,
+          matching: find.text(L10n.t('stockImpactTitle')),
+        );
+        final subtitle = t.widget<ExpansionTile>(impacts).subtitle!;
+        expect(
+          t.getTopLeft(find.byWidget(subtitle)).dy,
+          greaterThanOrEqualTo(t.getBottomLeft(heading).dy),
+        );
         expect(impacts, findsOneWidget);
         expect(
           t.getTopLeft(impacts).dy,
           greaterThan(t.getBottomLeft(find.text('正文末段')).dy),
         );
+        expect(find.text(L10n.t('impact_positive')), findsNothing);
+        await tap('report-impacts');
+        await t.ensureVisible(find.text('风险0'));
+        await t.pumpAndSettle();
+        await t.pump(const Duration(seconds: 1));
+        await t.pumpAndSettle();
         expect(find.text(L10n.t('impact_positive')), findsOneWidget);
-        expect(find.text('ABC3'), findsNothing);
-        for (var index = 0; index < 3; index++) {
+        expect(find.text('ABC3'), findsOneWidget);
+        for (var index = 0; index < 4; index++) {
+          expect(find.text('风险$index'), findsOneWidget);
           final row = find.byKey(ValueKey('impact-$index'));
           expect(
             t.getSize(row).height,
@@ -281,10 +305,19 @@ void main() {
           await tap('toggle-headlines');
           expect(find.text('新增订单0'), findsOneWidget);
         }
-        await tap('impact-more');
+        expect(find.byKey(const ValueKey('impact-more')), findsNothing);
         expect(find.text(L10n.t('impact_uncertain')), findsOneWidget);
-        await tap('impact-1');
         expect(find.text('新增订单1'), findsOneWidget);
+        final header = find.descendant(
+          of: impacts,
+          matching: find.textContaining(L10n.t('stockImpactTitle')),
+        );
+        await t.ensureVisible(header);
+        await t.pumpAndSettle();
+        await t.tap(header);
+        await t.pumpAndSettle();
+        expect(find.text('新增订单1'), findsNothing);
+        expect(find.text('ABC3'), findsNothing);
         expect(t.takeException(), isNull);
       },
     );
@@ -500,6 +533,10 @@ void main() {
 
       expect(find.byKey(const ValueKey('latest-report')), findsOneWidget);
       await tap('view-original');
+      expect(
+        find.text("${L10n.t('promptRole')} · ${L10n.t('promptCombined')}"),
+        findsOneWidget,
+      );
       await tap('report-prompts');
       expect(find.text(L10n.t('defaultCombined')), findsOneWidget);
       await tap('original-report-prompts');
@@ -1058,7 +1095,6 @@ void main() {
         topic: '',
       );
       desk.journal(a.id).reports.add(cached);
-      final pending = desk.archive.pending = Completer<bool>();
       await t.pumpWidget(
         MaterialApp(
           home: ExplorePage(store: store, desk: desk),
@@ -1074,6 +1110,20 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(link);
       await t.pumpAndSettle();
+      final view = find.byKey(const ValueKey('view-original'));
+      expect(view, findsOneWidget);
+      expect(find.text(L10n.t('updateReport')), findsOneWidget);
+      expect(find.textContaining("${L10n.t('reportNews')} +1"), findsOneWidget);
+      await t.ensureVisible(view);
+      await t.pumpAndSettle();
+      await t.tap(view);
+      await t.pumpAndSettle();
+      expect(find.textContaining('Cached trend'), findsWidgets);
+      expect(find.byKey(const ValueKey('report-result')), findsNothing);
+      expect(desk.manualReport(a.id), isNull);
+      await t.pageBack();
+      await t.pumpAndSettle();
+      final pending = desk.archive.pending = Completer<bool>();
       final button = find.byKey(const ValueKey('get-report'));
       await t.ensureVisible(button);
       await t.pumpAndSettle();
@@ -1090,6 +1140,7 @@ void main() {
       if (!leave) {
         expect(desk.manualReport(a.id), isNull);
         expect(find.textContaining('Cached trend'), findsWidgets);
+        expect(find.text(L10n.t('reportReused')), findsOneWidget);
         await t.pageBack();
         await t.pumpAndSettle();
         expect(button, findsOneWidget);
@@ -1679,12 +1730,10 @@ void main() {
       expect(related, findsOneWidget);
       expect(t.getTopLeft(published).dy, greaterThan(t.getTopLeft(related).dy));
       if (entry == 'open-news') {
+        expect(find.byKey(const ValueKey('view-original')), findsOneWidget);
         expect(
-          find.descendant(
-            of: find.byKey(const ValueKey('view-original')),
-            matching: find.text(AppDateTime.timestamp(report.time)),
-          ),
-          findsOneWidget,
+          find.textContaining(AppDateTime.timestamp(report.time)),
+          findsWidgets,
         );
         expect(find.textContaining('公司行动'), findsOneWidget);
         expect(find.text('关联报告 · 1'), findsOneWidget);

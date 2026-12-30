@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 def descriptions(root):
-    store = Path(root) / 'changelog' / 'app_store'
+    store = Path(root) / 'release-copy' / 'app_store'
     locales = json.loads((store / 'metadata.json').read_text())['localizations']
     result = {}
     for locale, fields in locales.items():

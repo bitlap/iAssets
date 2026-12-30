@@ -1,0 +1,6 @@
+• Nos três tipos de relatório, verifique se o impacto por ação aparece após o texto e as referências.
+• Expanda a seção e confira se todas as ações aparecem de uma vez e se o total fica abaixo do título.
+
+Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
+
+https://github.com/bitlap/iAssets/issues

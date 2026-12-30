@@ -1,6 +1,7 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsTr = {
+  "newsReportLabel": "Haber raporları",
   "stockImpactTitle": "Hisse bazında etki",
   "impact_positive": "Olumlu",
   "impact_negative": "Olumsuz",
@@ -20,7 +21,9 @@ const Map<String, String> stringsTr = {
   "goalPrivacy": "Hedef modele gönderilir. Özel bilgi girmeyin.",
   "noComparison": "Yalnızca bir dönem için veri var. Karşılaştırma yapılamaz.",
   "combinedInput": "Makaleleri tekrar okumadan raporları birleştirir",
-  "viewCached": "Kayıtlı raporu aç",
+  "viewCached": "Raporu görüntüle",
+  "reportCreated": "Yeni rapor oluşturuldu",
+  "reportReused": "Veriler değişmedi. Önceki rapor yeniden kullanıldı.",
   "cacheFree": "Model çağrılmaz",
   "generateCombined": "Özet oluştur",
   "updateReport": "Raporu güncelle",

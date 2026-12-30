@@ -1,6 +1,7 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsTh = {
+  "newsReportLabel": "รายงานข่าว",
   "stockImpactTitle": "ผลกระทบรายหุ้น",
   "impact_positive": "เชิงบวก",
   "impact_negative": "เชิงลบ",
@@ -21,7 +22,9 @@ const Map<String, String> stringsTh = {
   "goalPrivacy": "ระบบจะส่งเป้าหมายให้โมเดล โปรดอย่าใส่ข้อมูลส่วนตัว",
   "noComparison": "มีข้อมูลเพียงช่วงเดียว จึงเปรียบเทียบไม่ได้",
   "combinedInput": "รวมรายงานโดยไม่อ่านบทความซ้ำ",
-  "viewCached": "ดูรายงานที่บันทึก",
+  "viewCached": "ดูรายงาน",
+  "reportCreated": "สร้างรายงานใหม่แล้ว",
+  "reportReused": "ข้อมูลที่ใช้วิเคราะห์ไม่เปลี่ยนแปลง จึงใช้รายงานเดิม",
   "cacheFree": "ไม่เรียกใช้โมเดล",
   "generateCombined": "สร้างรายงานรวม",
   "updateReport": "อัปเดตรายงาน",

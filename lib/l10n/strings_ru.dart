@@ -1,6 +1,7 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsRu = {
+  "newsReportLabel": "Обзоры новостей",
   "stockImpactTitle": "Влияние на компании",
   "impact_positive": "Положительное",
   "impact_negative": "Отрицательное",
@@ -20,7 +21,9 @@ const Map<String, String> stringsRu = {
   "goalPrivacy": "Цель передаётся модели. Не вводите личные данные.",
   "noComparison": "Данные только за один период. Сравнение невозможно.",
   "combinedInput": "Объединяет отчёты без повторного чтения статей",
-  "viewCached": "Открыть сохранённый отчёт",
+  "viewCached": "Открыть отчёт",
+  "reportCreated": "Создан новый отчёт",
+  "reportReused": "Данные не изменились. Использован предыдущий отчёт.",
   "cacheFree": "Без вызова модели",
   "generateCombined": "Создать сводку",
   "updateReport": "Обновить отчёт",

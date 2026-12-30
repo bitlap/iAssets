@@ -1,6 +1,7 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsCs = {
+  "newsReportLabel": "Zprávy ze zdrojů",
   "stockImpactTitle": "Dopad na jednotlivé akcie",
   "impact_positive": "Pozitivní",
   "impact_negative": "Negativní",
@@ -20,7 +21,9 @@ const Map<String, String> stringsCs = {
   "goalPrivacy": "Cíl se odešle modelu. Nezadávejte soukromé údaje.",
   "noComparison": "Data jen za jedno období. Nelze porovnat.",
   "combinedInput": "Spojuje analýzy bez dalšího čtení článků",
-  "viewCached": "Zobrazit uloženou analýzu",
+  "viewCached": "Zobrazit zprávu",
+  "reportCreated": "Nová zpráva je připravena",
+  "reportReused": "Podklady se nezměnily. Použili jsme předchozí zprávu.",
   "cacheFree": "Bez volání modelu",
   "generateCombined": "Vytvořit souhrn",
   "updateReport": "Aktualizovat zprávu",

@@ -1,6 +1,7 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsHi = {
+  "newsReportLabel": "समाचार रिपोर्ट",
   "stockImpactTitle": "शेयर के अनुसार असर",
   "impact_positive": "सकारात्मक",
   "impact_negative": "नकारात्मक",
@@ -20,7 +21,10 @@ const Map<String, String> stringsHi = {
   "goalPrivacy": "उद्देश्य मॉडल को भेजा जाता है। निजी जानकारी न डालें।",
   "noComparison": "केवल एक अवधि के आँकड़े हैं। तुलना संभव नहीं है।",
   "combinedInput": "लेख दोबारा पढ़े बिना रिपोर्ट मिलाता है",
-  "viewCached": "सहेजी रिपोर्ट देखें",
+  "viewCached": "रिपोर्ट देखें",
+  "reportCreated": "नई रिपोर्ट तैयार है",
+  "reportReused":
+      "विश्लेषण की जानकारी नहीं बदली। पिछली रिपोर्ट का इस्तेमाल किया गया है।",
   "cacheFree": "मॉडल कॉल नहीं होगी",
   "generateCombined": "समग्र रिपोर्ट बनाएँ",
   "updateReport": "रिपोर्ट अपडेट करें",

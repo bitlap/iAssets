@@ -1,6 +1,0 @@
-• Controleer of de impact per aandeel na de tekst en bronverwijzingen staat in alle drie de rapporttypen.
-• Vergelijk de ruimte boven de velden voor opmerkingen en notities voor en na het opslaan van een notitie.
-
-Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
-
-https://github.com/bitlap/iAssets/issues

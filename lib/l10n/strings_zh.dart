@@ -1,5 +1,6 @@
 /// 简体中文字符串表
 const Map<String, String> stringsZh = {
+  "newsReportLabel": "资讯报告",
   "stockImpactTitle": "个股影响",
   "impact_positive": "利多",
   "impact_negative": "利空",
@@ -19,7 +20,9 @@ const Map<String, String> stringsZh = {
   "goalPrivacy": "筛选和分析时会把研究目标发送给模型，请勿填写隐私信息。",
   "noComparison": "仅一个时期有样本，无法比较趋势。",
   "combinedInput": "汇总各来源的资讯报告",
-  "viewCached": "查看原报告",
+  "viewCached": "查看报告",
+  "reportCreated": "已生成新报告",
+  "reportReused": "分析材料未变，已复用原报告",
   "cacheFree": "使用本机报告，不调用模型",
   "generateCombined": "生成综合报告",
   "updateReport": "更新报告",

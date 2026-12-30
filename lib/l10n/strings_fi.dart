@@ -1,6 +1,7 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFi = {
+  "newsReportLabel": "Uutisraportit",
   "stockImpactTitle": "Vaikutus osakkeittain",
   "impact_positive": "Myönteinen",
   "impact_negative": "Kielteinen",
@@ -20,7 +21,9 @@ const Map<String, String> stringsFi = {
   "goalPrivacy": "Tavoite lähetetään mallille. Älä lisää yksityisiä tietoja.",
   "noComparison": "Tietoja vain yhdeltä jaksolta. Vertailu ei onnistu.",
   "combinedInput": "Yhdistää raportit lukematta artikkeleita uudelleen",
-  "viewCached": "Näytä tallennettu raportti",
+  "viewCached": "Näytä raportti",
+  "reportCreated": "Uusi raportti on valmis",
+  "reportReused": "Lähtötiedot eivät muuttuneet. Käytössä on aiempi raportti.",
   "cacheFree": "Ei mallikutsua",
   "generateCombined": "Luo yhteenveto",
   "updateReport": "Päivitä raportti",

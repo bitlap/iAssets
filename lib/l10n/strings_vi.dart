@@ -1,6 +1,7 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsVi = {
+  "newsReportLabel": "Báo cáo tin tức",
   "stockImpactTitle": "Tác động theo cổ phiếu",
   "impact_positive": "Tích cực",
   "impact_negative": "Tiêu cực",
@@ -21,7 +22,9 @@ const Map<String, String> stringsVi = {
       "Mục tiêu được gửi tới mô hình. Không nhập thông tin riêng tư.",
   "noComparison": "Chỉ có dữ liệu một kỳ nên không thể so sánh.",
   "combinedInput": "Tổng hợp báo cáo mà không đọc lại bài",
-  "viewCached": "Xem báo cáo đã lưu",
+  "viewCached": "Xem báo cáo",
+  "reportCreated": "Đã tạo báo cáo mới",
+  "reportReused": "Dữ liệu phân tích không đổi. Đã dùng lại báo cáo trước.",
   "cacheFree": "Không gọi mô hình",
   "generateCombined": "Tạo báo cáo tổng hợp",
   "updateReport": "Cập nhật báo cáo",

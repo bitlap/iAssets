@@ -1,0 +1,6 @@
+• Sjekk at påvirkningen per aksje vises etter teksten og kildehenvisningene i alle tre rapporttypene.
+• Utvid delen og sjekk at alle aksjene vises med én gang, og at antallet står under overskriften.
+
+Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
+
+https://github.com/bitlap/iAssets/issues

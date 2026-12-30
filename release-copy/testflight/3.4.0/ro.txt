@@ -1,0 +1,6 @@
+• Verifică dacă impactul pe acțiune apare după text și referințe în toate cele trei tipuri de rapoarte.
+• Extinde secțiunea și verifică dacă apar toate acțiunile deodată, iar numărul lor este afișat sub titlu.
+
+Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
+
+https://github.com/bitlap/iAssets/issues

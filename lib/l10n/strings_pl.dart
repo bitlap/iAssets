@@ -1,6 +1,7 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsPl = {
+  "newsReportLabel": "Raporty informacyjne",
   "stockImpactTitle": "Wpływ na spółki",
   "impact_positive": "Pozytywny",
   "impact_negative": "Negatywny",
@@ -20,7 +21,9 @@ const Map<String, String> stringsPl = {
   "goalPrivacy": "Cel jest wysyłany do modelu. Pomiń dane prywatne.",
   "noComparison": "Dane tylko z jednego okresu. Brak porównania.",
   "combinedInput": "Łączy raporty bez ponownego czytania artykułów",
-  "viewCached": "Zobacz zapisany raport",
+  "viewCached": "Wyświetl raport",
+  "reportCreated": "Utworzono nowy raport",
+  "reportReused": "Dane się nie zmieniły. Użyto poprzedniego raportu.",
   "cacheFree": "Bez wywołania modelu",
   "generateCombined": "Utwórz raport zbiorczy",
   "updateReport": "Aktualizuj raport",

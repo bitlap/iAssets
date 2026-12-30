@@ -1,6 +1,7 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsRo = {
+  "newsReportLabel": "Rapoarte de știri",
   "stockImpactTitle": "Impact pe acțiune",
   "impact_positive": "Pozitiv",
   "impact_negative": "Negativ",
@@ -20,7 +21,9 @@ const Map<String, String> stringsRo = {
   "goalPrivacy": "Obiectivul este trimis modelului. Evită datele private.",
   "noComparison": "Date pentru o singură perioadă. Comparație indisponibilă.",
   "combinedInput": "Combină rapoarte fără a reciti articolele",
-  "viewCached": "Vezi raportul salvat",
+  "viewCached": "Vezi raportul",
+  "reportCreated": "S-a generat un raport nou",
+  "reportReused": "Datele nu s-au schimbat. S-a reutilizat raportul anterior.",
   "cacheFree": "Fără apel la model",
   "generateCombined": "Generează sinteza",
   "updateReport": "Actualizează raportul",

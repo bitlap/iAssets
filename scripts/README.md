@@ -127,13 +127,13 @@ Flutter 3.50 的界面库按[官方迁移指南](https://docs.flutter.dev/releas
 
 ## GitHub Release 草稿
 
-Release Drafter 工作流使用 `scripts/release_notes_sync.py` 维护一个 `v<版本>` 草稿。三语主说明从 `changelog/<版本>.md` 读取；Android 测试说明作为其中一个章节，不创建独立 Android Release。master／手动触发刷新草稿时保留已核验 APK 状态；同版本已公开后不将普通 master 改动写回正式主说明。
+Release Drafter 工作流使用 `scripts/release_notes_sync.py` 维护一个 `v<版本>` 草稿。草稿读取 `changelog/<版本>.md` 的简体中文，中文未变时保留草稿已有的繁中和英文；Android 测试说明作为其中一个章节，不创建独立 Android Release。master／手动触发刷新草稿时保留已核验 APK 状态；同版本已公开后不将普通 master 改动写回正式主说明。
 
 推送正式 `v<版本>` tag 或 Release 发布时自动更新 Android 章节。tag 对应的主说明从该 tag 解析到的实际归档读取，不用当前 HEAD 代替；历史 tag 的 Flutter CI 成功后也会补查。该流程不创建或移动 tag，不公开草稿，不上传 TestFlight，不改变 Latest。
 
 Android 构建成功后，[APK 同步工作流](../.github/workflows/android-prerelease.yml)将验证过的三个架构 APK 附到同版本草稿，和草稿刷新共用串行锁。下载文件名采用 `iAssets-<版本>-beta-<架构>.apk`，例如 `iAssets-3.3.0-beta-arm64-v8a.apk`。应用 ID 和签名沿用原内测配置。同版本草稿更新时，先将旧包改为带构建信息的临时名称，新包验证通过后再清理。APK 来源、构建号、文件大小和各包摘要保留在托管章节内，校验文件继续留在 CI。日常构建仅更新草稿，不覆盖已公开版本的测试附件；旧任务不能回退更高构建号。草稿内 APK 未公开时，日常测试使用 Actions 产物。
 
-重要功能和关键提醒继续在三语日志中加粗；Apple 文案生成器不包含 GitHub 的 Android 章节。`python3 scripts/github_release_notes.py --version <版本> --base-only` 输出主说明，`--android-state <JSON> --published` 用已核验状态生成正式版本的公开 APK 章节。`release_notes_sync.py --version <版本> --tag v<版本>` 可安全重跑，仅更新该版本章节。
+重要功能和关键提醒继续在中文源稿和译文中加粗；Apple 文案生成器不包含 GitHub 的 Android 章节。`python3 scripts/github_release_notes.py --version <版本> --translations-dir <译文目录> --base-only` 输出三语主说明，译文须先完成[逐语言审校](../docs/localization.md#版本日志译文审校)。将 `--base-only` 换成 `--android-state <JSON> --published` 用已核验状态生成正式版本的公开 APK 章节。`release_notes_sync.py --version <版本> --tag v<版本>` 可安全重跑，仅更新该版本章节。
 
 ## App Store 上架后同步 GitHub Release
 
@@ -147,14 +147,14 @@ Android 构建成功后，[APK 同步工作流](../.github/workflows/android-pre
    - 每次查询附加 `&_=` 和当前毫秒时间戳，避免固定网址的旧缓存。核对 `trackId` 为 `6790114856`、`bundleId` 为 `org.bitlap.assets`、`trackViewUrl` 地区与请求一致，且 `version` 与后台在售版本完全一致。
    - 查询失败、无结果或版本落后时，直接核对[美区页面](https://apps.apple.com/us/app/id6790114856)或[港区页面](https://apps.apple.com/hk/app/id6790114856)。确认最终网址的地区与 App ID 后，可用页面当前版本作为公开证据。排除历史版本、搜索摘要及更新说明中的版本号。
    - 记录两区结果、查询时间、确认地区和缓存差异。任一区达标后仍须核验以下归档、标签、草稿和附件，另一地区随后更新时跳过已同步的版本。
-2. 从相应构建的归档记录确认源码，核对该提交的 `pubspec.yaml`、三语版本日志和 tag 触发的工作流。即使 `master` 已推进，附注标签 `v<版本>` 仍指向归档提交。
-3. 用户已授权该任务在满足上述条件后自动同步，无需逐版本再次确认。核对并复用同版本草稿，从实际 Apple 归档提交的三语日志生成主说明，核验并保留草稿的 Android 章节及同版本测试 APK，生成公开 APK 链接后随主版本发布并设为 Latest，保留其他版本草稿。Android APK 的实际 SHA 独立记录，不冒充正式 iOS 归档；只允许源码与已核验 APK 附件。回读标签指向、正文、源码与比较链接、公开状态和 Latest，单独记录上架与源码发布结果。已有正确的公开版本时跳过，出现冲突或归档来源缺失时保留现场并报告；超时先回读再补缺失步骤，不猜测或移动标签。
+2. 从相应构建的归档记录确认源码，核对该提交的 `pubspec.yaml`、中文版本日志和 tag 触发的工作流。即使 `master` 已推进，附注标签 `v<版本>` 仍指向归档提交。
+3. 用户已授权该任务在满足上述条件后自动同步，无需逐版本再次确认。核对并复用同版本草稿，用实际 Apple 归档的中文日志和本轮审校过的译文生成三语主说明，核验并保留草稿的 Android 章节及同版本测试 APK，生成公开 APK 链接后随主版本发布并设为 Latest，保留其他版本草稿。Android APK 的实际 SHA 独立记录，不冒充正式 iOS 归档；只允许源码与已核验 APK 附件。回读标签指向、正文、源码与比较链接、公开状态和 Latest，单独记录上架与源码发布结果。已有正确的公开版本时跳过，出现冲突或归档来源缺失时保留现场并报告；超时先回读再补缺失步骤，不猜测或移动标签。
 
 ## App Store 与 TestFlight 文案
 
-App Store 产品描述和 TestFlight Beta 产品描述使用 `changelog/app_store/<App 语言代码>.txt`。产品描述先列总览、收益日历、股票与基金、存款与理财、隐私与同步、设备支持，再列资产预测、加密货币和 AI 投研。标题只保留功能名和适用的 Pro 标记。TestFlight 以推广文本开场，仅在总览正文与推广文本相同时省略重复段落，并去掉商店购买方案。名称、副标题与推广文本使用同目录 `metadata.json`，其中 31 种 App 语言对应 32 个商店地区，英美共用英文。使用前运行发布文案检查。重要功能变更同时维护全部语言的产品描述与 `keywords.json`，不得仅更新版本日志或测试重点；每次发布比较本地来源与后台现状，按授权更新并回读共享产品描述。版本更新说明只维护 `changelog/<版本>.md` 的中简、中繁、英文三段；App Store/TestFlight 发布时按平台需要另行翻译其他语言，译文及回读结果保存在本次发布证据目录，不要求写回版本日志。
+App Store 产品描述和 TestFlight Beta 产品描述使用 `release-copy/app_store/<App 语言代码>.txt`。产品描述先列总览、收益日历、股票与基金、存款与理财、隐私与同步、设备支持，再列资产预测、加密货币和 AI 投研。标题只保留功能名和适用的 Pro 标记。TestFlight 以推广文本开场，仅在总览正文与推广文本相同时省略重复段落，并去掉商店购买方案。名称、副标题与推广文本使用同目录 `metadata.json`，其中 31 种 App 语言对应 32 个商店地区，英美共用英文。使用前运行发布文案检查。重要功能变更同时维护全部语言的产品描述与 `keywords.json`，不得仅更新版本日志或测试重点；每次发布比较本地来源与后台现状，按授权更新并回读共享产品描述。版本更新说明只维护 `changelog/<版本>.md` 的中简、中繁、英文三段；App Store/TestFlight 发布时按平台需要另行翻译其他语言，译文及回读结果保存在本次发布证据目录，不要求写回版本日志。
 
-TestFlight 的 What to Test 保留两条测试重点与必要限制，可按构建选择省略重复的版本日志。生成方式、历史构建保护和翻译规则见 [测试说明维护](../changelog/testflight/README.md)。
+TestFlight 的 What to Test 保留两条测试重点与必要限制，可按构建选择省略重复的版本日志。生成方式、历史构建保护和翻译规则见 [测试说明维护](../release-copy/testflight/README.md)。
 
 ```bash
 python3 scripts/testflight_release_notes.py --version <版本> --build <构建号> --language en
@@ -185,7 +185,7 @@ python3 scripts/test_testflight_release_notes.py
 
 `PRO_PRIVACY_URL` 默认使用 `https://bitlap.org/iAssets/privacy/`，可覆盖为其他已发布的 HTTPS 隐私政策，购买页同时提供 Apple 标准 EULA、恢复购买与管理订阅。分界时间缺失或隐私政策链接无效时购买按钮不可用，发布脚本会停止。
 
-自动续期订阅的 App Store 产品页也必须显示使用条款链接。提交审核前，核对 `changelog/app_store/<App 语言代码>.txt` 中对应平台支持语言的每份产品描述均包含 Apple 标准 EULA 链接：`https://www.apple.com/legal/internet-services/itunes/dev/stdeula/`。应用内购买页的链接不能替代商店描述中的链接。
+自动续期订阅的 App Store 产品页也必须显示使用条款链接。提交审核前，核对 `release-copy/app_store/<App 语言代码>.txt` 中对应平台支持语言的每份产品描述均包含 Apple 标准 EULA 链接：`https://www.apple.com/legal/internet-services/itunes/dev/stdeula/`。应用内购买页的链接不能替代商店描述中的链接。
 
 首次使用新地址前，先按[官网隐私政策迁移说明](../site/README.md#隐私政策)核对线上正文与链接。
 
