@@ -1,5 +1,5 @@
-• Atinge notificarea de știri. Verifică dacă se deschide sursa corectă și dacă celelalte rămân marcate ca necitite.
-• Deschide raportul din notificare. Schimbă limba aplicației și verifică denumirile acțiunilor în secțiunea despre impact.
+• Atinge un card din portofel, schimbă-i aspectul din paletă și trage cardul în jos pentru a-l restrânge.
+• Ține apăsat un grup sau un cont și trage pentru a schimba ordinea. Verifică ordinea și soldurile în listă.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

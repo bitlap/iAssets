@@ -1,3 +1,4 @@
+import 'package:assets/widgets/common/record_card_frame.dart';
 import 'package:assets/widgets/common/app_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -49,9 +50,15 @@ void main() {
           final detail = tester.getRect(find.text('账户余额'));
           final card = tester.getRect(find.byType(AssetCardFrame));
           expect(find.byType(AppDivider), findsNothing);
-          expect(card.bottom - detail.bottom - .5, closeTo(8, .01));
+          expect(
+            card.bottom - detail.bottom - .5,
+            closeTo(RecordCardFrame.padding, .01),
+          );
           expect(title.height, closeTo(currency.height, .01));
-          expect(title.top - card.top - .5, closeTo(8, .01));
+          expect(
+            title.top - card.top - .5,
+            closeTo(RecordCardFrame.padding, .01),
+          );
           expect(amount.top - title.bottom, closeTo(4, .01));
           if (width == 320 || scale > 1.2) {
             expect(detail.top - amount.bottom, closeTo(4, .01));

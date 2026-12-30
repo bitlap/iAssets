@@ -10,7 +10,7 @@ Aksjer, fond og ETF-er
 • Finn aksjer, fond og ETF-er i flere markeder. Registrer kjøp og salg, se gevinst og tap atskilt fra nettoutbytte og følg aksjesplitter og spleiser. Se handler og utbytte også etter at du har solgt hele beholdningen. Registrer samme aksje på flere kontoer og sammenlign kostnader og utbytte per konto.
 
 Formue i flere valutaer
-• Sorter kontanter, innskudd og investeringer i egne kategorier. Få påminnelser før forfall og se hvordan endrede valutakurser kan påvirke totalen. Registrer økninger, reduksjoner og overføringer mellom aktivakontoer i samme valuta. Se dem i endringshistorikken.
+• Se eiendeler og siste endringer per konto som kort eller i en liste. Trykk og hold for å flytte kontoer. Sorter kontanter, innskudd og investeringer i egne kategorier. Få påminnelser før forfall og se hvordan endrede valutakurser kan påvirke totalen. Registrer økninger, reduksjoner og overføringer mellom aktivakontoer i samme valuta. Se dem i endringshistorikken.
 Trykk eller dra på oversiktsgrafen for å se den samlede verdien av eiendelene per dato. Ved valutabytte brukes de lagrede dagskursene.
 
 Personvern og sikkerhet

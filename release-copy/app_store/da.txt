@@ -10,7 +10,7 @@ Aktier, fonde og ETF’er
 • Find aktier, fonde og ETF’er på flere markeder. Registrér køb og salg, se gevinster og tab adskilt fra nettoudbytte, og følg aktiesplit og aktiesammenlægninger. Se handler og udbytte, selv efter at du har solgt hele beholdningen. Registrer samme aktie på flere konti, og sammenlign omkostninger og udbytte pr. konto.
 
 Formue i flere valutaer
-• Inddel kontanter, indskud og investeringer i egne kategorier. Få påmindelser før udløb, og se, hvad ændrede valutakurser kan betyde for din samlede formue. Registrér stigninger, fald og overførsler mellem aktivkonti i samme valuta, og se dem i ændringshistorikken.
+• Se aktiver og seneste ændringer for hver konto som kort eller på en liste. Hold fingeren nede, og træk for at ændre rækkefølgen. Inddel kontanter, indskud og investeringer i egne kategorier. Få påmindelser før udløb, og se, hvad ændrede valutakurser kan betyde for din samlede formue. Registrér stigninger, fald og overførsler mellem aktivkonti i samme valuta, og se dem i ændringshistorikken.
 Tryk eller træk på oversigtsgrafen for at se aktivernes samlede værdi pr. dato. Ved valutaskift bruges de gemte dagskurser.
 
 Privatliv og sikkerhed

@@ -1,5 +1,5 @@
-• Tryk på en nyhedsnotifikation. Tjek, at den rigtige kilde åbnes, og at de øvrige stadig er markeret som ulæste.
-• Åbn rapporten fra notifikationen. Skift sprog i appen, og tjek aktienavnene i afsnittet om påvirkning af de enkelte aktier.
+• Tryk på et kort i tegnebogen, skift design med paletten, og træk kortet ned for at folde det sammen.
+• Hold fingeren på en gruppe eller konto, og træk den på plads. Tjek rækkefølge og saldi i listevisningen.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

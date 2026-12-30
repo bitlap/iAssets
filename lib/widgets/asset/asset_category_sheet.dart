@@ -492,14 +492,13 @@ Future<String?> showRenameAssetCategoryDialog(
     ? Future.value(null)
     : showAppBottomSheet<String>(
         context: context,
-        builder: (dialogContext) => _RenameCategoryDialog(category: category),
+        builder: (_) =>
+            _RenameCategoryDialog(name: AssetConfig.labelForCategory(category)),
       );
 
 class _RenameCategoryDialog extends StatefulWidget {
-  final AssetCategory category;
-
-  const _RenameCategoryDialog({required this.category});
-
+  final String name;
+  const _RenameCategoryDialog({required this.name});
   @override
   State<_RenameCategoryDialog> createState() => _RenameCategoryDialogState();
 }
@@ -510,9 +509,7 @@ class _RenameCategoryDialogState extends State<_RenameCategoryDialog> {
   @override
   void initState() {
     super.initState();
-    controller = TextEditingController(
-      text: AssetConfig.labelForCategory(widget.category),
-    );
+    controller = TextEditingController(text: widget.name);
     controller.addListener(_refresh);
   }
 
@@ -530,8 +527,7 @@ class _RenameCategoryDialogState extends State<_RenameCategoryDialog> {
     confirmText: AssetConfig.categorySave,
     confirmEnabled:
         controller.text.trim().isNotEmpty &&
-        controller.text.trim() !=
-            AssetConfig.labelForCategory(widget.category).trim(),
+        controller.text.trim() != widget.name.trim(),
     onConfirm: () => Navigator.of(context).pop(controller.text.trim()),
     fields: [
       AppFormFieldGroup(

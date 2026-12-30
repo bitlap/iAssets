@@ -1,3 +1,6 @@
+import '../common/record_card_frame.dart';
+import '../common/form_sheet.dart';
+import '../common/dialog_utils.dart';
 import '../common/app_popup_menu.dart';
 import '../../config/institution.dart';
 import 'reminder_page.dart';
@@ -20,8 +23,11 @@ import 'asset_details.dart';
 import '../../models/asset_movement.dart';
 
 import 'dart:async';
+import 'dart:convert';
 
-import 'package:flutter/rendering.dart' show RenderSliverMultiBoxAdaptor;
+import 'package:flutter/rendering.dart'
+    show RenderSliverMultiBoxAdaptor, RenderAbstractViewport;
+import 'package:flutter/gestures.dart' show Drag;
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
@@ -51,7 +57,17 @@ import 'asset_category_sheet.dart';
 import '../../services/pro_service.dart';
 import '../pro/pro_page.dart';
 
+import '../common/detail_panel.dart';
+import 'wallet_card.dart';
+import 'wallet_row.dart';
+import 'wallet_account.dart';
+
+part 'wallet_view.dart';
+part 'wallet_fold.dart';
+part 'wallet_account_view.dart';
+
 class AssetsPage extends StatefulWidget {
+  final bool wallet;
   final List<StockModel> stocks;
   final ValueChanged<int>? onViewTab;
   final double stockTotalValue;
@@ -66,6 +82,7 @@ class AssetsPage extends StatefulWidget {
 
   const AssetsPage({
     super.key,
+    this.wallet = false,
     required this.stockTotalValue,
     this.stocks = const [],
     this.onViewTab,
@@ -93,6 +110,10 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
   Future<void> _writeAssets(List<AssetBase> assets, {AssetSnapshot? base}) =>
       _demo?.saveAssets(assets) ??
       AssetDataManager.saveAssets(assets, requireSuccess: true, base: base);
+  Map<String, String> _display = {};
+  bool _managing = false;
+  void _changeWallet(VoidCallback update) => setState(update);
+  bool get _showWallet => widget.wallet && !_managing;
   List<AssetBase> _assets = [];
   bool _isLoading = false;
   bool _hasLoaded = false;
@@ -101,14 +122,26 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
   bool _assetDialogOpen = false;
   AssetBase? _inlineMovement;
   String? _inlineDetailsId;
+  String? _selectedAccount;
+  String? _expandedAccount;
+  double? _beforeExpansion;
+  String? _revealExpanded;
+  final _walletRevision = ValueNotifier<int>(0);
+  void _notifyWallet() {
+    if (!widget.wallet) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _walletRevision.value++;
+    });
+  }
+
   final _movementFormKey = GlobalKey();
   Timer? _autoRenewTimer;
   Future<void>? _refreshInFlight;
   // 本地资产没有行情接口；只展示估值所用外部数据的请求时间。
   DateTime? get _lastRefreshTime {
     final times = [
-      widget.stockUpdatedAt,
-      widget.cryptoUpdatedAt,
+      if (!widget.wallet) widget.stockUpdatedAt,
+      if (!widget.wallet) widget.cryptoUpdatedAt,
       ExchangeRateService().lastUpdatedAt,
     ].whereType<DateTime>().toList()..sort();
     return times.isEmpty ? null : times.first;
@@ -124,8 +157,10 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
   int _assetRevealRequest = 0;
 
   bool get _usesExchangeRates =>
-      widget.stockUsesExchangeRates ||
-      (widget.cryptoTotalValue != 0 && widget.currency != 'USD') ||
+      (!widget.wallet && widget.stockUsesExchangeRates) ||
+      (!widget.wallet &&
+          widget.cryptoTotalValue != 0 &&
+          widget.currency != 'USD') ||
       _assets.any(
         (a) =>
             ExchangeRateService.requiresExchangeRate(
@@ -137,9 +172,9 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
 
   double get _totalAssets => AssetCalculator.calculateTotalAssets(
     _assets,
-    widget.stockTotalValue,
+    widget.wallet ? 0 : widget.stockTotalValue,
     widget.currency,
-    cryptoTotalValue: widget.cryptoTotalValue,
+    cryptoTotalValue: widget.wallet ? 0 : widget.cryptoTotalValue,
   );
   String get headerSubtitle => _buildSubtitle();
 
@@ -159,6 +194,14 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
   }
 
   void _rebuildFlatItems() {
+    if (_expandedAccount != null &&
+        !_assets.any(
+          (a) =>
+              WalletAccount.keyFor(a.institutionId, a.id) == _expandedAccount,
+        )) {
+      _resetExpansion();
+    }
+    _notifyWallet();
     _flatItems = AssetDataManager.buildCategoryFlatItems(
       _assets,
       _categories,
@@ -174,16 +217,19 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
     if (_demo == null) {
       IcloudStorage.dataRevision.addListener(_reloadAfterRecovery);
     }
+    if (widget.wallet && _demo == null) _readDisplay();
     _load();
   }
 
   void _reloadAfterRecovery() {
+    if (widget.wallet && _demo == null) _readDisplay();
     _load(preserveExpansion: true);
   }
 
   @override
   void dispose() {
     IcloudStorage.dataRevision.removeListener(_reloadAfterRecovery);
+    _walletRevision.dispose();
     _autoRenewTimer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
@@ -409,7 +455,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
           onClose: () => Navigator.pop(sheetContext, saved),
         ),
       );
-      if (completed == true && mounted) {
+      if (completed == true && mounted && !_showWallet) {
         await Navigator.push<void>(
           context,
           MaterialPageRoute(builder: (_) => const AssetActivityPage()),
@@ -431,6 +477,10 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       builder: (sheetContext) => AssetDetails(
         asset: asset,
         name: _assetInfo(asset).$1,
+
+        actions: _showWallet
+            ? _accountActions(asset, wide, () => Navigator.pop(sheetContext))
+            : null,
         onClose: () => Navigator.pop(sheetContext),
       ),
     );
@@ -440,11 +490,21 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
     final asset = _assets
         .where((asset) => asset.id == _inlineDetailsId)
         .firstOrNull;
-    if (asset == null || !AssetDetails.supports(asset)) return null;
+    if (asset == null || (!_showWallet && !AssetDetails.supports(asset))) {
+      return null;
+    }
     return AssetDetails(
       asset: asset,
       name: _assetInfo(asset).$1,
       embedded: true,
+
+      actions: _showWallet
+          ? _accountActions(
+              asset,
+              true,
+              () => setState(() => _inlineDetailsId = null),
+            )
+          : null,
       onClose: () => setState(() => _inlineDetailsId = null),
     );
   }
@@ -791,6 +851,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       return;
     }
     setState(() {
+      _managing = widget.wallet;
       _expandedCategories.add(asset.categoryKey);
       _rebuildFlatItems();
     });
@@ -1093,28 +1154,42 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       children: [
         LayoutBuilder(
           builder: (context, box) {
-            final wide = PortfolioPanes.fits(context, box);
+            final wide = PortfolioPanes.fits(
+              context,
+              box,
+              minWidth: widget.wallet ? 780 : 840,
+            );
+            final groups = _showWallet ? _groupedAccounts() : null;
+            final selected = wide && groups != null
+                ? _activeAccount(groups)
+                : null;
             final detailPane = _movementPane() ?? _detailsPane();
             if (!wide && detailPane != null) return detailPane;
             return PortfolioPanes(
               onRefresh: _refreshAssets,
               showRefreshStatus: _refreshInFlight != null,
               history: wide
-                  ? detailPane ?? AssetActivityPage(inlineAssets: _assets)
+                  ? detailPane ??
+                        (selected != null
+                            ? _accountBody(selected, true)
+                            : AssetActivityPage(inlineAssets: _assets))
                   : null,
               slivers: [
                 SliverToBoxAdapter(
                   child: AssetHeader(
+                    wallet: widget.wallet,
                     usesExchangeRates: _usesExchangeRates,
                     assets: _assets,
-                    stocks: widget.stocks,
+                    stocks: widget.wallet ? const [] : widget.stocks,
                     onViewTab: widget.onViewTab,
                     onViewAsset: (asset) => revealAsset(asset.id),
                     deposits: _assets.whereType<TimeDeposit>().toList(),
                     totalAssets: _totalAssets,
-                    stockTotalValue: widget.stockTotalValue,
-                    cryptoTotalValue: widget.cryptoTotalValue,
-                    cryptoIncomplete: widget.cryptoIncomplete,
+                    stockTotalValue: widget.wallet ? 0 : widget.stockTotalValue,
+                    cryptoTotalValue: widget.wallet
+                        ? 0
+                        : widget.cryptoTotalValue,
+                    cryptoIncomplete: !widget.wallet && widget.cryptoIncomplete,
                     cryptoUpdatedAt: widget.cryptoUpdatedAt,
                     currency: widget.currency,
                     totalsByType: _totalByType(widget.currency),
@@ -1122,49 +1197,52 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                     totalsByCategory: _totalByCategory(widget.currency),
                   ),
                 ),
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsetsDirectional.fromSTEB(
-                      16,
-                      AppLayout.sectionGap,
-                      16,
-                      0,
-                    ),
-                    child: PortfolioSectionHeading(
-                      key: const ValueKey('asset-list-heading'),
-                      title: Text.rich(
-                        TextSpan(
-                          children: [
-                            TextSpan(text: L10n.t('assetListTitle')),
-                            TextSpan(
-                              text: ' (${_assets.length})',
-                              style: TextStyles.body13.copyWith(
-                                fontSize: 14,
-                                color: AppColors.textSecondary,
-                                fontWeight: FontWeight.normal,
-                              ),
-                            ),
-                          ],
-                        ),
-                        style: TextStyles.sectionTitle.copyWith(fontSize: 18),
+                if (widget.wallet && (_managing || _assets.isEmpty))
+                  SliverToBoxAdapter(child: _walletToolbar(wide)),
+                if (!widget.wallet)
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                        16,
+                        AppLayout.sectionGap,
+                        16,
+                        0,
                       ),
-                      action: wide
-                          ? null
-                          : PortfolioHistoryButton(
-                              key: const ValueKey('asset-activity'),
-                              label: L10n.t('activityTitle'),
-                              fontSize: 18,
-                              onPressed: () => Navigator.push(
-                                context,
-                                MaterialPageRoute<void>(
-                                  builder: (_) => const AssetActivityPage(),
+                      child: PortfolioSectionHeading(
+                        key: const ValueKey('asset-list-heading'),
+                        title: Text.rich(
+                          TextSpan(
+                            children: [
+                              TextSpan(text: L10n.t('assetListTitle')),
+                              TextSpan(
+                                text: ' (${_assets.length})',
+                                style: TextStyles.body13.copyWith(
+                                  fontSize: 14,
+                                  color: AppColors.textSecondary,
+                                  fontWeight: FontWeight.normal,
                                 ),
                               ),
-                            ),
+                            ],
+                          ),
+                          style: TextStyles.sectionTitle.copyWith(fontSize: 18),
+                        ),
+                        action: wide
+                            ? null
+                            : PortfolioHistoryButton(
+                                key: const ValueKey('asset-activity'),
+                                label: L10n.t('activityTitle'),
+                                fontSize: 18,
+                                onPressed: () => Navigator.push(
+                                  context,
+                                  MaterialPageRoute<void>(
+                                    builder: (_) => const AssetActivityPage(),
+                                  ),
+                                ),
+                              ),
+                      ),
                     ),
                   ),
-                ),
-                if (_flatItems.isEmpty)
+                if (_showWallet ? _assets.isEmpty : _flatItems.isEmpty)
                   SliverEmptyState(
                     bottomInset: FloatingBottomBar.contentInset(context),
                     child: EmptyStateWidget(
@@ -1172,6 +1250,8 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                       title: AssetConfig.emptyTitle,
                     ),
                   )
+                else if (groups != null)
+                  ..._walletGroups(wide, groups, selected?.id)
                 else
                   SliverReorderableList(
                     key: _assetListKey,
@@ -1235,69 +1315,66 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
           scaleOnPress: false,
           minimumSize: const Size.square(44),
           onTap: () => _toggleSection(categoryId),
-          child: LayoutBuilder(
-            builder: (context, constraints) => Row(
-              children: [
-                Icon(
-                  assetCategoryIcon(category),
-                  size: 18,
-                  color: assetCategoryColor(category),
-                ),
-                const SizedBox(width: 6),
-                Expanded(
-                  child: Text.rich(
-                    TextSpan(
-                      children: [
-                        TextSpan(
-                          text: label,
-                          style: TextStyles.listTileTitle.copyWith(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        TextSpan(
-                          text: ' ($count)',
-                          style: TextStyles.body13.copyWith(
-                            fontSize: 14,
-                            color: AppColors.textSecondary,
-                          ),
-                        ),
-                      ],
-                    ),
-                    softWrap: true,
+          child: RecordCardFrame(
+            bottomGap: 0,
+            accent: assetCategoryColor(category),
+            logo: Icon(
+              assetCategoryIcon(category),
+              size: 21,
+              color: assetCategoryColor(category),
+            ),
+            child: LayoutBuilder(
+              builder: (context, box) {
+                final title = Text(
+                  '$label ($count)',
+                  style: RecordCardFrame.titleStyle,
+                );
+                final amount = SensitiveText(
+                  CurrencyUtil.formatMoney(
+                    total,
+                    widget.currency,
+                    compact: true,
                   ),
-                ),
-                const SizedBox(width: 12),
-                ConstrainedBox(
-                  // 金额只占实际所需宽度；极端金额或大字时限宽缩放，给名称保留空间。
-                  constraints: BoxConstraints(
-                    maxWidth:
-                        (constraints.maxWidth - 60).clamp(0, double.infinity) /
-                        2,
-                  ),
-                  child: SensitiveText(
-                    CurrencyUtil.formatMoney(
-                      total,
-                      widget.currency,
-                      compact: true,
+                  style: RecordCardFrame.summaryStyle(AppColors.textPrimary),
+                  textAlign: TextAlign.end,
+                  fitWidth: true,
+                );
+                final stacked =
+                    box.maxWidth < 222 ||
+                    MediaQuery.textScalerOf(context).scale(14) > 18;
+                return Row(
+                  spacing: AppLayout.listItemGap,
+                  children: [
+                    Expanded(
+                      child: stacked
+                          ? Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              spacing: AppLayout.listItemGap,
+                              children: [title, amount],
+                            )
+                          : Row(
+                              spacing: RecordCardFrame.columnGap,
+                              children: [
+                                Expanded(child: title),
+                                ConstrainedBox(
+                                  constraints: BoxConstraints(
+                                    maxWidth: box.maxWidth * .48,
+                                  ),
+                                  child: amount,
+                                ),
+                              ],
+                            ),
                     ),
-                    style: TextStyles.listTileTitle.copyWith(
-                      fontSize: 17,
-                      fontWeight: FontWeight.w600,
+                    Icon(
+                      expanded
+                          ? Icons.keyboard_arrow_up
+                          : Icons.keyboard_arrow_down,
+                      size: 18,
+                      color: AppColors.textTertiary,
                     ),
-                    textAlign: TextAlign.end,
-                    fitWidth: true,
-                  ),
-                ),
-                const SizedBox(width: 6),
-                Icon(
-                  expanded
-                      ? Icons.keyboard_arrow_up
-                      : Icons.keyboard_arrow_down,
-                  size: 18,
-                  color: AppColors.textTertiary,
-                ),
-              ],
+                  ],
+                );
+              },
             ),
           ),
         ),
@@ -1315,7 +1392,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
         key: ValueKey('del_${asset.id}'),
         direction: DismissDirection.endToStart,
         background: const AppDeleteBackground(
-          radius: 18,
+          radius: 12,
           margin: EdgeInsets.fromLTRB(16, AppLayout.listItemGap, 16, 0),
         ),
         confirmDismiss: (_) async {
@@ -1328,7 +1405,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
         },
         child: Container(
           margin: const EdgeInsets.fromLTRB(16, AppLayout.listItemGap, 16, 0),
-          child: _buildAssetCard(asset, index, wide: wide),
+          child: _buildAssetCard(asset, wide: wide),
         ),
       ),
     );
@@ -1384,7 +1461,40 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       () => _onEditProvidentFund(account),
     ),
   };
-  Widget _buildAssetCard(AssetBase asset, int index, {required bool wide}) {
+
+  List<(IconData, String, VoidCallback)> _assetActions(
+    AssetBase asset,
+    VoidCallback edit,
+  ) => <(IconData, String, VoidCallback)>[
+    (Icons.edit_outlined, L10n.t('assetEdit'), edit),
+    if (_moveDestinations(asset).isNotEmpty)
+      (
+        Icons.category_outlined,
+        AssetConfig.categoryMove,
+        () {
+          _onChangeCategory(asset);
+        },
+      ),
+    if (asset is TimeDeposit) ...[
+      if (!DateUtils.dateOnly(asset.endDate)
+          .isAfter(DateUtils.dateOnly(DateTime.now())))
+        (
+          Icons.autorenew,
+          AssetConfig.depositRollover,
+          () => _onRolloverTD(asset),
+        ),
+      if (_demo == null)
+        (
+          Icons.notifications_outlined,
+          L10n.t('reminderTitle'),
+          () {
+            showDepositReminder(context, asset);
+          },
+        ),
+    ],
+  ];
+
+  Widget _buildAssetCard(AssetBase asset, {required bool wide}) {
     final (name, value, edit) = _assetInfo(asset);
     String? detail;
     Color? detailColor;
@@ -1410,47 +1520,14 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
         labelKey: asset.type.name,
       ),
     );
-    final actions = <(IconData, String, VoidCallback)>[
-      (Icons.edit_outlined, L10n.t('assetEdit'), edit),
-      if (_moveDestinations(asset).isNotEmpty)
-        (
-          Icons.category_outlined,
-          AssetConfig.categoryMove,
-          () {
-            _onChangeCategory(asset);
-          },
-        ),
-      if (asset is TimeDeposit) ...[
-        if (!DateUtils.dateOnly(asset.endDate)
-            .isAfter(DateUtils.dateOnly(DateTime.now())))
-          (
-            Icons.autorenew,
-            AssetConfig.depositRollover,
-            () => _onRolloverTD(asset),
-          ),
-        if (_demo == null)
-          (
-            Icons.notifications_outlined,
-            L10n.t('reminderTitle'),
-            () {
-              showDepositReminder(context, asset);
-            },
-          ),
-      ],
-    ];
+    final actions = _assetActions(asset, edit);
     return AssetCardFrame(
       institution: Institution.find(asset.institutionId),
-      leading: ReorderableDragStartListener(
-        index: index,
-        child: SizedBox(
-          width: 28,
-          height: 50,
-          child: Icon(
-            Icons.drag_indicator,
-            size: 20,
-            color: AppColors.iconMuted,
-          ),
-        ),
+      // The entire row uses the same long press, including this visual hint.
+      leading: SizedBox(
+        width: 28,
+        height: 50,
+        child: Icon(Icons.drag_indicator, size: 20, color: AppColors.iconMuted),
       ),
       categoryColor: assetCategoryColor(category),
       name: name,

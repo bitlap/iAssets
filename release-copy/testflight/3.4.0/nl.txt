@@ -1,5 +1,5 @@
-• Tik op een nieuwsmelding. Controleer of de juiste bron opent en andere bronnen als ongelezen gemarkeerd blijven.
-• Open het rapport via de melding. Wijzig de taal van de app en controleer de namen van de aandelen bij de impact per aandeel.
+• Tik op een kaart in de portemonnee, pas het ontwerp aan met het kleurenpalet en sleep de kaart omlaag om deze in te klappen.
+• Houd een groep of rekening ingedrukt en sleep om de volgorde te wijzigen. Controleer de volgorde en de saldi in de lijst.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

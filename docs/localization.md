@@ -26,6 +26,8 @@ App Store 搜索与转化文案见 [ASO 维护说明](app-store-optimization.md)
 
 ## 金融术语依据
 
+钱包导航沿用各语言的 `institutionWalletType`，资产本身仍用原资产术语。证券账户与银行账户按 [机构目录](../lib/config/institution.dart) 中的券商和银行类型区分，其他资产沿用 `assetCategoryOther`。账户详情的标题、操作、资产明细和最近变动随 App 语言切换。机构按目录 ID 合并，三大分组名称随 App 语言切换，自定义资产分类和资产名称保留原文。
+
 AI 投研的[个股影响](ai-explore/report-data.md#如何看个股影响)沿用产品定义的经营影响量表。方向由 [ImpactDirection](../lib/ai/core/stock_impact.dart) 决定。简中和台湾繁体用「利多／利空」，香港繁体用「利好／利淡」，英文用 Positive / Negative。星级表示影响程度，不对应券商买卖评级、持仓方向或股价预测。「无明显影响」有证据支持，「待判断」表示证据不足或存在分歧。
 
 股票设置的「开盘」「收盘」对应交易所当地常规交易时段的首开和终收，香港地区使用「開市」「收市」。设置显示交易所城市和当前 UTC 时差，帮助按设备时区显示各市场的开盘、收盘及下次开盘时间。设置和盈亏帮助共用 `marketCalendarHint`，说明夏令时自动切换和特殊时段优先。各市场时区、预置值和公告依据见[市场交易时间](sync-storage.md#市场交易时间)及[交易所日历](sync-storage.md#交易所日历)。

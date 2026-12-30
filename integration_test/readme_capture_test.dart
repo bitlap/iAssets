@@ -14,7 +14,7 @@ import 'package:assets/services/exchange_rate_service.dart';
 import 'package:assets/widgets/common/demo_scope.dart';
 import 'package:assets/services/deposit_reminders.dart';
 import 'package:assets/widgets/asset/reminder_page.dart';
-import 'package:assets/widgets/asset/institution_picker.dart';
+
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/floating_bottom_bar.dart';
@@ -277,32 +277,21 @@ void main() {
                 }
               }
               await navigation(2);
-              final cash = find.byKey(const ValueKey('section_cash'));
-              if (find
-                  .descendant(
-                    of: cash,
-                    matching: find.byIcon(Icons.keyboard_arrow_down),
-                  )
-                  .evaluate()
-                  .isNotEmpty) {
-                await tester.tap(cash);
-                await tester.pumpAndSettle();
-              }
-              // Keep bank, wallet and brokerage examples in the visible cash rows.
-              final visible = tester.widgetList<InstitutionIcon>(
-                find.byType(InstitutionIcon).hitTestable(),
-              );
-              expect(
-                visible.map((icon) => icon.item.id),
-                containsAll(['CHASE', 'WECHATPAY', 'FUTU']),
-              );
+              final cash = find.byKey(const ValueKey('wallet-cash-0'));
+              expect(cash, findsOneWidget);
               await capture('$prefix-light-assets');
               if (review && !inlineHistory) {
-                final history = find.byKey(const ValueKey('asset-activity'));
+                await tester.tap(cash);
+                await tester.pumpAndSettle();
+                final history = find.byKey(const ValueKey('wallet-history'));
+                await tester.ensureVisible(history);
+                await tester.pumpAndSettle();
                 final navigator = Navigator.of(tester.element(cash));
                 await tester.tap(history);
                 await tester.pumpAndSettle();
                 await capture('$prefix-light-asset-activity');
+                navigator.pop();
+                await tester.pumpAndSettle();
                 navigator.pop();
                 await tester.pumpAndSettle();
               }

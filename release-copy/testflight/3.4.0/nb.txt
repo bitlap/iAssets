@@ -1,5 +1,5 @@
-• Trykk på et nyhetsvarsel. Sjekk at riktig kilde åpnes, og at de andre kildene fortsatt er merket som ulest.
-• Åpne rapporten fra varselet. Bytt språk i appen og sjekk aksjenavnene i delen om hvordan enkeltaksjer påvirkes.
+• Trykk på et kort i lommeboken, endre utseendet med fargepaletten og dra kortet ned for å lukke detaljene.
+• Trykk og hold på en gruppe eller konto, og dra den på plass. Sjekk rekkefølgen og saldoene i listevisningen.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

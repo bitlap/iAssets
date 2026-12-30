@@ -1,3 +1,4 @@
+import 'wallet_row.dart';
 import '../../models/stock_model.dart';
 import '../../utils/currency_exposure.dart';
 import 'currency_distribution.dart';
@@ -24,6 +25,7 @@ import 'asset_category_sheet.dart';
 // 顶部资产汇总卡片
 
 class AssetHeader extends StatelessWidget {
+  final bool wallet;
   final List<TimeDeposit> deposits;
   final List<StockModel> stocks;
   final List<AssetBase> assets;
@@ -42,6 +44,7 @@ class AssetHeader extends StatelessWidget {
 
   const AssetHeader({
     super.key,
+    this.wallet = false,
     this.deposits = const [],
     this.assets = const [],
     this.stocks = const [],
@@ -69,6 +72,7 @@ class AssetHeader extends StatelessWidget {
       gradient: AssetStyle.summaryGradient,
       borderColor: AssetStyle.summaryBorder,
       child: PortfolioSummaryContent(
+        titleLabel: wallet ? L10n.t('walletTotal') : null,
         usesExchangeRates: usesExchangeRates,
         actionLabel: StockConfig.assetPositionRatioLabel,
         onHelp: () => _showDistribution(context),
@@ -80,53 +84,57 @@ class AssetHeader extends StatelessWidget {
         footer: income.deposits.isEmpty
             ? null
             : DepositIncomeRow(summary: income),
-        metrics: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _summaryChip(
-              Icons.show_chart,
-              StockConfig.tabStock,
-              CurrencyUtil.formatCompact(stockTotalValue),
-              iconColor: AppColors.accent,
-            ),
-            const SizedBox(width: 8),
-            _summaryChip(
-              Icons.currency_bitcoin,
-              L10n.t('cryptoTitle'),
-              cryptoIncomplete && cryptoUpdatedAt == null
-                  ? '—'
-                  : CurrencyUtil.formatCompact(cryptoTotalValue),
-              iconColor: AssetStyle.crypto,
-            ),
-            const SizedBox(width: 8),
-            _summaryChip(
-              Icons.account_balance,
-              AssetConfig.depositWealthLabel,
-              CurrencyUtil.formatCompact(
-                totalAssets - stockTotalValue - cryptoTotalValue,
+        metrics: wallet
+            ? null
+            : Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _summaryChip(
+                    Icons.show_chart,
+                    StockConfig.tabStock,
+                    CurrencyUtil.formatCompact(stockTotalValue),
+                    iconColor: AppColors.accent,
+                  ),
+                  const SizedBox(width: 8),
+                  _summaryChip(
+                    Icons.currency_bitcoin,
+                    L10n.t('cryptoTitle'),
+                    cryptoIncomplete && cryptoUpdatedAt == null
+                        ? '—'
+                        : CurrencyUtil.formatCompact(cryptoTotalValue),
+                    iconColor: AssetStyle.crypto,
+                  ),
+                  const SizedBox(width: 8),
+                  _summaryChip(
+                    Icons.account_balance,
+                    AssetConfig.depositWealthLabel,
+                    CurrencyUtil.formatCompact(
+                      totalAssets - stockTotalValue - cryptoTotalValue,
+                    ),
+                    iconColor: AssetStyle.deposit,
+                  ),
+                ],
               ),
-              iconColor: AssetStyle.deposit,
-            ),
-          ],
-        ),
       ),
     );
   }
 
   void _showDistribution(BuildContext context) {
     final entries = <(IconData, Color, String, double)>[
-      (
-        Icons.currency_bitcoin,
-        AssetStyle.crypto,
-        L10n.t('cryptoTitle'),
-        cryptoTotalValue,
-      ),
-      (
-        Icons.show_chart,
-        AppColors.accent,
-        StockConfig.tabStock,
-        stockTotalValue,
-      ),
+      if (!wallet) ...[
+        (
+          Icons.currency_bitcoin,
+          AssetStyle.crypto,
+          L10n.t('cryptoTitle'),
+          cryptoTotalValue,
+        ),
+        (
+          Icons.show_chart,
+          AppColors.accent,
+          StockConfig.tabStock,
+          stockTotalValue,
+        ),
+      ],
     ];
     if (categories.isNotEmpty) {
       entries.addAll([
@@ -191,6 +199,7 @@ class AssetHeader extends StatelessWidget {
     showAppBottomSheet<void>(
       context: context,
       builder: (_) => CurrencyDistribution(
+        wallet: wallet,
         groups: groups,
         total: totalAssets,
         base: currency,
@@ -199,26 +208,43 @@ class AssetHeader extends StatelessWidget {
         onViewAsset: onViewAsset,
         category: (a) =>
             labels[a.categoryKey] ?? AssetConfig.labelForType(a.type),
-        types: DetailPanel(
-          children: [
-            DetailNote(StockConfig.assetOverallAssetsHelp),
-            const AppDivider(height: 1),
-            for (final (icon, color, label, value) in entries)
-              Row(
+        types: wallet && entries.isNotEmpty
+            ? Column(
                 children: [
-                  Icon(icon, size: 18, color: color),
-                  const SizedBox(width: AppLayout.sectionGap),
-                  Expanded(
-                    child: DetailRow(
-                      label,
-                      CurrencyUtil.formatRatio(value, totalAssets),
-                      sensitive: true,
+                  for (final (icon, color, label, value) in entries)
+                    WalletRow(
+                      title: label,
+                      icon: icon,
+                      color: color,
+                      amount: CurrencyUtil.formatMoney(value, currency),
+                      trailing: CurrencyUtil.formatRatio(value, totalAssets),
+                      sensitiveTrailing: true,
                     ),
-                  ),
+                ],
+              )
+            : DetailPanel(
+                children: [
+                  if (!wallet) ...[
+                    DetailNote(StockConfig.assetOverallAssetsHelp),
+                    const AppDivider(height: 1),
+                  ] else if (entries.isEmpty)
+                    DetailNote(AssetConfig.emptyTitle),
+                  for (final (icon, color, label, value) in entries)
+                    Row(
+                      children: [
+                        Icon(icon, size: 18, color: color),
+                        const SizedBox(width: AppLayout.sectionGap),
+                        Expanded(
+                          child: DetailRow(
+                            label,
+                            CurrencyUtil.formatRatio(value, totalAssets),
+                            sensitive: true,
+                          ),
+                        ),
+                      ],
+                    ),
                 ],
               ),
-          ],
-        ),
       ),
     );
   }

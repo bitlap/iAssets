@@ -1,6 +1,6 @@
 import '../../config/institution.dart';
 import 'institution_picker.dart';
-import '../common/app_borders.dart';
+import '../common/record_card_frame.dart';
 
 import 'package:material_ui/material_ui.dart';
 
@@ -50,7 +50,7 @@ class AssetCardFrame extends StatelessWidget {
       name,
       maxLines: bank == null ? 2 : 1,
       overflow: TextOverflow.ellipsis,
-      style: TextStyles.subtitle.copyWith(height: 20 / 14),
+      style: RecordCardFrame.titleStyle.copyWith(height: 20 / 13),
     );
     if (bank == null) return title;
 
@@ -87,156 +87,109 @@ class AssetCardFrame extends StatelessWidget {
   Widget build(BuildContext context) {
     final bank = institution;
     final color = categoryColor ?? AssetStyle.nameColor(colorSeed);
-    return Container(
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: Color.alphaBlend(
-          color.withValues(alpha: AppColors.isDark ? .12 : .08),
-          AppColors.surface,
-        ),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: selected
-              ? AppColors.accent.withValues(alpha: .55)
-              : color.withValues(alpha: .16),
-          width: AppBorders.width,
-        ),
-      ),
-      child: Stack(
-        children: [
-          PositionedDirectional(
-            top: 0,
-            bottom: 0,
-            start: 0,
-            child: ColoredBox(
-              color: color.withValues(alpha: .65),
-              child: const SizedBox(width: 3),
-            ),
-          ),
-          GestureDetector(
-            onTap: onTap,
-            behavior: HitTestBehavior.opaque,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                vertical: AppLayout.sectionGap,
-              ),
-              child: Row(
-                children: [
-                  leading ?? const SizedBox(width: 16),
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsetsDirectional.only(end: 14),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Row(
-                            children: [
-                              Expanded(child: _title(bank)),
-                              if (bank == null) ...[
-                                const SizedBox(width: 8),
-                                Text(
-                                  currency,
-                                  style: TextStyles.label.copyWith(
-                                    color: AppColors.textSecondary,
-                                    height: 20 / 10,
-                                  ),
-                                ),
-                              ] else if (trailing != null)
-                                const SizedBox(width: 8),
-                              ?trailing,
-                            ],
-                          ),
-                          const SizedBox(height: AppLayout.listItemGap),
-                          LayoutBuilder(
-                            builder: (context, constraints) {
-                              final stacked =
-                                  !fitDetailLines &&
-                                  (constraints.maxWidth < 310 ||
-                                      MediaQuery.textScalerOf(context)
-                                              .scale(1) >
-                                          1.2);
-                              final amountValue = FittedBox(
-                                fit: BoxFit.scaleDown,
-                                alignment: AlignmentDirectional.centerStart,
-                                child: SensitiveText(
-                                  amount,
-                                  style: TextStyles.sectionTitle.copyWith(
-                                    fontSize: 25,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              );
-                              final amountText = amountCaption == null
-                                  ? amountValue
-                                  : Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      spacing: AppLayout.listItemGap,
-                                      children: [
-                                        amountValue,
-                                        SensitiveText(
-                                          amountCaption!,
-                                          style: TextStyles.caption,
-                                        ),
-                                      ],
-                                    );
-                              if (detail == null) return amountText;
-                              final detailText = SensitiveText(
-                                detail!,
-                                maxLines: detailMaxLines,
-                                softWrap: !fitDetailLines,
-                                overflow: detailMaxLines == null
-                                    ? TextOverflow.visible
-                                    : TextOverflow.ellipsis,
-                                textAlign: stacked
-                                    ? TextAlign.start
-                                    : TextAlign.end,
-                                style: TextStyles.caption.copyWith(
-                                  color: detailColor ?? AppColors.textSecondary,
-                                ),
-                              );
-                              if (stacked) {
-                                return Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    amountText,
-                                    const SizedBox(
-                                      height: AppLayout.listItemGap,
-                                    ),
-                                    detailText,
-                                  ],
-                                );
-                              }
-                              return Row(
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  Expanded(flex: 3, child: amountText),
-                                  const SizedBox(width: 12),
-                                  Expanded(
-                                    flex: 2,
-                                    child: fitDetailLines
-                                        ? FittedBox(
-                                            fit: BoxFit.scaleDown,
-                                            alignment:
-                                                AlignmentDirectional.centerEnd,
-                                            child: detailText,
-                                          )
-                                        : detailText,
-                                  ),
-                                ],
-                              );
-                            },
-                          ),
-                        ],
-                      ),
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: RecordCardFrame(
+        logo:
+            leading ??
+            Icon(Icons.account_balance_wallet_outlined, color: color, size: 21),
+        accent: leading == null ? color : null,
+        bottomGap: 0,
+        selected: selected,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              children: [
+                Expanded(child: _title(bank)),
+                if (bank == null) ...[
+                  const SizedBox(width: 8),
+                  Text(
+                    currency,
+                    style: TextStyles.label.copyWith(
+                      color: AppColors.textSecondary,
+                      height: 20 / 10,
                     ),
                   ),
-                ],
-              ),
+                ] else if (trailing != null)
+                  const SizedBox(width: 8),
+                ?trailing,
+              ],
             ),
-          ),
-        ],
+            const SizedBox(height: AppLayout.listItemGap),
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final stacked =
+                    !fitDetailLines &&
+                    (constraints.maxWidth < 278 ||
+                        MediaQuery.textScalerOf(context).scale(1) > 1.2);
+                final amountValue = FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: SensitiveText(
+                    amount,
+                    style: RecordCardFrame.summaryStyle(AppColors.textPrimary),
+                  ),
+                );
+                final amountText = amountCaption == null
+                    ? amountValue
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: AppLayout.listItemGap,
+                        children: [
+                          amountValue,
+                          SensitiveText(
+                            amountCaption!,
+                            style: TextStyles.caption,
+                          ),
+                        ],
+                      );
+                if (detail == null) return amountText;
+                final detailText = SensitiveText(
+                  detail!,
+                  maxLines: detailMaxLines,
+                  softWrap: !fitDetailLines,
+                  overflow: detailMaxLines == null
+                      ? TextOverflow.visible
+                      : TextOverflow.ellipsis,
+                  textAlign: stacked ? TextAlign.start : TextAlign.end,
+                  style: TextStyles.caption.copyWith(
+                    color: detailColor ?? AppColors.textSecondary,
+                  ),
+                );
+                if (stacked) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      amountText,
+                      const SizedBox(height: AppLayout.listItemGap),
+                      detailText,
+                    ],
+                  );
+                }
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Expanded(flex: 3, child: amountText),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      flex: 2,
+                      child: fitDetailLines
+                          ? FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: AlignmentDirectional.centerEnd,
+                              child: detailText,
+                            )
+                          : detailText,
+                    ),
+                  ],
+                );
+              },
+            ),
+          ],
+        ),
       ),
     );
   }

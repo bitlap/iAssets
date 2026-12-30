@@ -1,5 +1,5 @@
-• Klepněte na oznámení o novinkách. Ověřte, že se otevře správný zdroj a ostatní zůstanou označené jako nepřečtené.
-• Otevřete zprávu z oznámení. Změňte jazyk aplikace a zkontrolujte názvy akcií v části o dopadu na jednotlivé akcie.
+• V peněžence klepněte na kartu, pomocí palety změňte její vzhled a tažením dolů ji sbalte.
+• Podržte skupinu nebo účet a přetažením změňte pořadí. V seznamu zkontrolujte pořadí a zůstatky.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

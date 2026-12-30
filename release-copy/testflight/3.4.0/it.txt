@@ -1,5 +1,5 @@
-• Tocca una notifica delle notizie. Verifica che si apra la fonte corretta e che le altre restino contrassegnate come non lette.
-• Apri il report dalla notifica. Cambia la lingua dell’app e controlla i nomi dei titoli nella sezione sull’impatto.
+• Tocca una carta nel portafoglio, cambia il design con la tavolozza e trascina la carta verso il basso per richiuderla.
+• Tieni premuto un gruppo o un conto e trascinalo per riordinarlo. Controlla l’ordine e i saldi nell’elenco.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

@@ -12,6 +12,7 @@ import '../../utils/date_time_util.dart';
 import '../common/app_borders.dart';
 import '../common/app_colors.dart';
 import '../common/app_ui.dart';
+import '../common/record_card_frame.dart';
 import '../common/sensitive_text.dart';
 import '../dividend/dividend_record_text.dart';
 import '../stock/company_action_notice.dart';
@@ -122,10 +123,8 @@ class RecordCardContent {
   bool get sensitiveTrailing => !isCorporateAction && !isDividend;
   bool get sensitiveFooter => !isCorporateAction;
 
-  TextStyle get titleStyle =>
-      TextStyles.body13.copyWith(fontWeight: FontWeight.w600);
-  TextStyle get summaryStyle =>
-      TextStyles.body13.copyWith(color: accent, fontWeight: FontWeight.bold);
+  TextStyle get titleStyle => RecordCardFrame.titleStyle;
+  TextStyle get summaryStyle => RecordCardFrame.summaryStyle(accent);
   TextStyle get trailingStyle => isDividend || isCorporateAction
       ? TextStyles.caption
       : TextStyles.smallBold.copyWith(color: accent);
@@ -133,10 +132,10 @@ class RecordCardContent {
 
 /// 两类记录共用内容高度；依当前宽度和系统字体计算，保留金额换行。
 class RecordCardSizing {
-  static const padding = 12.0;
-  static const logoSize = 36.0;
-  static const logoGap = 10.0;
-  static const columnGap = 12.0;
+  static const padding = RecordCardFrame.padding;
+  static const logoSize = RecordCardFrame.logoSize;
+  static const logoGap = RecordCardFrame.logoGap;
+  static const columnGap = RecordCardFrame.columnGap;
 
   static double height(
     BuildContext context,

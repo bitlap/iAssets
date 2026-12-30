@@ -1,3 +1,4 @@
+import 'package:assets/widgets/common/record_card_frame.dart';
 import 'package:assets/widgets/stock/market_badges.dart';
 import 'package:assets/config/institution.dart';
 import 'package:assets/widgets/asset/institution_picker.dart';
@@ -219,7 +220,7 @@ void main() {
           expect(
             find.descendant(
               of: cards.first,
-              matching: find.byIcon(Icons.chevron_right),
+              matching: find.byType(RecordCardFrame),
             ),
             findsOneWidget,
           );
@@ -578,18 +579,21 @@ void main() {
     final amounts = tester.getRect(find.byType(Table));
     expect(amounts.left, greaterThan(icon.right));
     expect(amounts.center.dy, closeTo(icon.center.dy, .01));
-    expect(icon.width, 40);
+    expect(icon.width, RecordCardFrame.logoSize);
     expect(
-      tester.getCenter(find.byIcon(Icons.chevron_right)).dy,
+      tester.getCenter(find.byType(RecordCardFrame)).dy,
       closeTo(tester.getRect(find.byType(AssetActivityCard)).center.dy, .01),
     );
     final title = tester.getRect(find.text('工资卡'));
     final subtitle = tester.getRect(find.text('编辑 · 现金'));
     expect((title.top + subtitle.bottom) / 2, closeTo(icon.center.dy, .01));
-    // 与平仓记录一致：名称和副标题都使用 1.2 倍行高，避免两行字整体偏移。
+    // 与钱包记录一致：名称和副标题都使用 1.2 倍行高，避免两行字整体偏移。
     expect(tester.widget<Text>(find.text('工资卡')).style?.height, 1.2);
     expect(tester.widget<Text>(find.text('编辑 · 现金')).style?.height, 1.2);
-    expect(title.height, closeTo(14 * 1.2, 1));
+    expect(
+      title.height,
+      closeTo(RecordCardFrame.titleStyle.fontSize! * 1.2, 1),
+    );
     expect(subtitle.height, closeTo(11 * 1.2, 1));
     expect(title.top - icon.top, closeTo(icon.bottom - subtitle.bottom, .01));
     expect(tester.takeException(), isNull);

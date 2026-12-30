@@ -98,58 +98,50 @@ class _ActivityIdentity extends StatelessWidget {
   Widget build(BuildContext context) {
     final id = item.asset.institutionId;
     final bank = Institution.find(id);
-    const size = StockColumns.logoWidth;
-    final body = Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      spacing: StockColumns.logoGap,
+    const size = RecordCardFrame.logoSize;
+    final logo = bank != null
+        ? InstitutionIcon(bank, size: size)
+        : Icon(
+            switch (item.asset.type) {
+              AssetType.cash => Icons.account_balance_wallet_outlined,
+              AssetType.current => Icons.account_balance_outlined,
+              AssetType.timeDeposit => Icons.savings_outlined,
+              AssetType.wealthProduct => Icons.trending_up,
+              AssetType.providentFund => Icons.home_outlined,
+            },
+            size: 21,
+            color: AppColors.accent,
+          );
+    final body = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: AppLayout.listItemGap,
       children: [
-        if (bank != null)
-          InstitutionIcon(bank, size: size)
-        else
-          Container(
-            width: size,
-            height: size,
-            decoration: BoxDecoration(
-              color: AppColors.accent.withValues(alpha: .1),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Icon(
-              switch (item.asset.type) {
-                AssetType.cash => Icons.account_balance_wallet_outlined,
-                AssetType.current => Icons.account_balance_outlined,
-                AssetType.timeDeposit => Icons.savings_outlined,
-                AssetType.wealthProduct => Icons.trending_up,
-                AssetType.providentFund => Icons.home_outlined,
-              },
-              size: 21,
-              color: AppColors.accent,
-            ),
-          ),
-        Expanded(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: AppLayout.listItemGap,
-            children: [
-              Text(
-                item.title,
-                style: TextStyles.subtitle.copyWith(height: 1.2),
-                maxLines: detail ? null : 2,
-                overflow: detail ? null : TextOverflow.ellipsis,
-              ),
-              Text(
-                [
-                  item.action.label,
-                  if (item.action != _Action.move) L10n.t(item.asset.type.name),
-                ].join(' · '),
-                style: TextStyles.caption,
-              ),
-            ],
-          ),
+        Text(
+          item.title,
+          style: (detail ? TextStyles.subtitle : RecordCardFrame.titleStyle)
+              .copyWith(height: 1.2),
+          maxLines: detail ? null : 2,
+          overflow: detail ? null : TextOverflow.ellipsis,
+        ),
+        Text(
+          [
+            item.action.label,
+            if (item.action != _Action.move) L10n.t(item.asset.type.name),
+          ].join(' · '),
+          style: TextStyles.caption,
         ),
       ],
     );
-    if (trailing == null) return body;
+    if (trailing == null) {
+      return Row(
+        spacing: RecordCardFrame.logoGap,
+        children: [
+          SizedBox.square(dimension: size, child: logo),
+          Expanded(child: body),
+        ],
+      );
+    }
     final content = LayoutBuilder(
       builder: (context, box) {
         final width = box.maxWidth;
@@ -173,7 +165,7 @@ class _ActivityIdentity extends StatelessWidget {
           }
           painter.dispose();
         }
-        if (width < scaler.scale(290) ||
+        if (width < scaler.scale(230) ||
             amountWidth > (width - AppLayout.sectionGap) * 7 / 12 * .6) {
           return Column(
             mainAxisSize: MainAxisSize.min,
@@ -191,13 +183,11 @@ class _ActivityIdentity extends StatelessWidget {
         );
       },
     );
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      spacing: AppLayout.listItemGap,
-      children: [
-        Expanded(child: content),
-        Icon(Icons.chevron_right, size: 18, color: AppColors.textSecondary),
-      ],
+    return RecordCardFrame(
+      logo: logo,
+      accent: AppColors.accent,
+      bottomGap: 0,
+      child: content,
     );
   }
 }
@@ -323,17 +313,6 @@ class AssetActivityCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final item = _ActivityDisplay(record);
     final identity = _ActivityIdentity(item, trailing: _summary(item));
-    return Material(
-      shape: RoundedRectangleBorder(
-        side: AppBorders.side(),
-        borderRadius: BorderRadius.circular(AppLayout.cardRadius),
-      ),
-      color: AppColors.surface,
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(padding: AppLayout.listCardPadding, child: identity),
-      ),
-    );
+    return AppTapSurface(onTap: onTap, child: identity);
   }
 }

@@ -472,11 +472,14 @@ void main() {
       final pageView = tester.widget<PageView>(find.byType(PageView).first);
       pageView.controller!.jumpToPage(3);
       await tester.pumpAndSettle();
+      await capture('$theme-assets-page');
+      await tester.tap(find.byKey(const ValueKey('wallet-manage')));
+      await tester.pumpAndSettle();
       if (find.byKey(ValueKey('asset_${cash.id}')).evaluate().isEmpty) {
         await tester.tap(find.byKey(const ValueKey('section_cash')));
         await tester.pumpAndSettle();
       }
-      await capture('$theme-assets-page');
+
       await tester.tap(find.byKey(ValueKey('asset-actions-${cash.id}')));
       await tester.pumpAndSettle();
       await tester.tap(find.text(AssetConfig.categoryMove));

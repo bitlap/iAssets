@@ -12,6 +12,8 @@ import 'package:assets/services/serde/reliable_asset_store.dart';
 import 'package:assets/widgets/asset/asset_card.dart';
 import 'package:assets/widgets/asset/asset_dialogs.dart';
 import 'package:assets/widgets/asset/institution_picker.dart';
+import 'package:assets/widgets/common/app_borders.dart';
+import 'package:assets/widgets/common/record_card_frame.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/app_ui.dart';
@@ -712,7 +714,10 @@ void main() {
           expect(logo.left, closeTo(line.right, 1));
           expect(label.left, closeTo(logo.right + 6, 1));
           expect(label.center.dy, closeTo(title.center.dy, 1));
-          expect(menu.right, closeTo(width - 14, 1));
+          expect(
+            menu.right,
+            closeTo(width - RecordCardFrame.padding - AppBorders.width, .01),
+          );
           expect(menu.left, greaterThan(label.right));
         }
       }

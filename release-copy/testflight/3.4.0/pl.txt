@@ -1,5 +1,5 @@
-• Stuknij powiadomienie o wiadomościach. Sprawdź, czy otwiera się właściwe źródło, a pozostałe nadal są oznaczone jako nieprzeczytane.
-• Otwórz raport z powiadomienia. Zmień język aplikacji i sprawdź nazwy akcji w sekcji dotyczącej wpływu na poszczególne akcje.
+• Stuknij kartę w portfelu, zmień jej wygląd za pomocą palety i przeciągnij kartę w dół, aby ją zwinąć.
+• Przytrzymaj grupę lub konto i przeciągnij, aby zmienić kolejność. Sprawdź kolejność i salda na liście.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

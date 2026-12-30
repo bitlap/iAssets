@@ -1,5 +1,5 @@
-• Tap a news alert. Check that the correct source opens and other sources stay unread.
-• Tap a report notification to open the matching report. Switch the app language and check the stock names in the impact section.
+• Tap a card in Wallet, use the palette to change its design, then pull the card down to collapse it.
+• Press and hold a group or account to reorder it. Switch to list view and check the order and balances.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

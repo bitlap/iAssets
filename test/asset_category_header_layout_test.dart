@@ -13,6 +13,7 @@ import 'package:assets/services/privacy_service.dart';
 import 'package:assets/widgets/asset/assets_page.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
+import 'package:assets/widgets/common/app_ui.dart';
 import 'package:assets/widgets/common/sensitive_text.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
@@ -122,14 +123,21 @@ void main() {
         expect(nameRect.right, lessThanOrEqualTo(sectionRect.right));
         expect(amountRect.left, greaterThanOrEqualTo(sectionRect.left));
         expect(amountRect.right, lessThanOrEqualTo(sectionRect.right));
-        if (sample.$3 == 'ar') {
+        if (sample.$2 >= 2) {
+          expect(
+            amountRect.top - nameRect.bottom,
+            closeTo(AppLayout.listItemGap, .01),
+          );
+          expect(amountRect.left, closeTo(nameRect.left, .01));
+          expect(amountRect.right, closeTo(nameRect.right, .01));
+        } else if (sample.$3 == 'ar') {
           expect(amountRect.right, lessThan(nameRect.left));
           expect(nameRect.left - amountRect.right, closeTo(12, .01));
         } else {
           expect(nameRect.right, lessThan(amountRect.left));
           expect(amountRect.left - nameRect.right, closeTo(12, .01));
         }
-        if (sample.$3 == 'en' && sample.$1 >= 390) {
+        if (sample.$3 == 'en' && sample.$1 >= 390 && sample.$2 < 2) {
           // Widget测试使用等宽Ahem字体；验证名称拿到剩余空间，不假定真机字宽。
           expect(nameRect.width, greaterThan(amountRect.width));
         }

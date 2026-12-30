@@ -1,5 +1,5 @@
-• Ketuk notifikasi berita. Pastikan sumber yang benar terbuka dan sumber lain tetap ditandai belum dibaca.
-• Buka laporan dari notifikasi. Ubah bahasa aplikasi dan periksa nama saham di bagian dampak pada masing-masing saham.
+• Ketuk kartu di dompet, ubah desainnya lewat palet warna, lalu tarik kartu ke bawah untuk menciutkannya.
+• Tekan lama grup atau akun, lalu seret untuk mengubah urutan. Periksa urutan dan saldo di tampilan daftar.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

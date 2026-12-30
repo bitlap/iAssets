@@ -267,6 +267,24 @@ class SettingsService {
     await _save();
   }
 
+  static Future<Map<String, String>> walletPreferences() async {
+    final data = (await _load())['walletDisplay'];
+    return data is Map
+        ? {
+            for (final entry in data.entries)
+              if (entry.key is String &&
+                  entry.value is String &&
+                  !const {'banks', 'brokerage', 'other'}.contains(entry.key))
+                entry.key as String: entry.value as String,
+          }
+        : {};
+  }
+
+  static Future<void> saveWalletPreferences(Map<String, String> values) async {
+    (await _load())['walletDisplay'] = Map<String, String>.of(values);
+    await _save();
+  }
+
   /// 读取资产分类顺序，默认 [cash, timeDeposit, wealthProduct]
   static Future<List<String>> getAssetSectionOrder() async {
     final settings = await _load();

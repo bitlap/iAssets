@@ -1,5 +1,5 @@
-• Tippe auf eine Nachrichtenmeldung. Öffnet sich die richtige Quelle und bleiben andere Quellen als ungelesen markiert?
-• Öffne den zugehörigen Bericht über die Mitteilung. Wechsle die App-Sprache und prüfe die Aktiennamen im Abschnitt zu den Auswirkungen.
+• Tippe in der Wallet auf eine Karte, ändere das Design über die Farbpalette und ziehe die Karte zum Einklappen nach unten.
+• Halte eine Gruppe oder ein Konto gedrückt und verschiebe es. Prüfe Reihenfolge und Kontostände in der Listenansicht.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

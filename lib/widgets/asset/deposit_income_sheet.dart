@@ -1,3 +1,6 @@
+import 'wallet_row.dart';
+import '../../config/institution.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
@@ -153,41 +156,16 @@ class _DepositIncomeSheetState extends State<DepositIncomeSheet> {
 
   Widget _deposit(TimeDeposit d) {
     final date = DateFormat.yMd(L10n.intlLocale).format(d.endDate);
-    return _pair(
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: AppLayout.listItemGap,
-        children: [
-          Text(
-            d.name.isEmpty ? AssetConfig.defaultNameTD : d.name,
-            style: TextStyles.subtitle,
-          ),
-          SensitiveText(
-            '${CurrencyUtil.formatMoney(d.principal, d.currency)} · ${CurrencyUtil.formatDecimal(d.annualRate)}%',
-            style: TextStyles.caption,
-          ),
-          Text(
-            AssetConfig.depositMaturityDate.replaceAll('{date}', date),
-            style: TextStyles.caption,
-          ),
-        ],
-      ),
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        spacing: AppLayout.listItemGap,
-        children: [
-          SensitiveText(
-            CurrencyUtil.formatMoney(DepositIncome.monthly(d), d.currency),
-            fitWidth: true,
-            style: TextStyles.subtitle,
-          ),
-          Text(
-            L10n.t('depositMonthlyAverage'),
-            style: TextStyles.caption,
-            textAlign: TextAlign.end,
-          ),
-        ],
-      ),
+    return WalletRow(
+      title: d.name.isEmpty ? AssetConfig.defaultNameTD : d.name,
+      institution: Institution.find(d.institutionId),
+      icon: Icons.savings_outlined,
+      amount: CurrencyUtil.formatMoney(DepositIncome.monthly(d), d.currency),
+      subtitle:
+          '${CurrencyUtil.formatMoney(d.principal, d.currency)} · ${CurrencyUtil.formatDecimal(d.annualRate)}%',
+      sensitiveSubtitle: true,
+      trailing: L10n.t('depositMonthlyAverage'),
+      footer: AssetConfig.depositMaturityDate.replaceAll('{date}', date),
     );
   }
 
@@ -277,12 +255,9 @@ class _DepositIncomeSheetState extends State<DepositIncomeSheet> {
             '${AssetConfig.timeDeposit} (${summary.deposits.length})',
             style: TextStyles.sectionTitle,
           ),
-          DetailPanel(
+          Column(
             children: [
-              for (final (index, deposit) in summary.deposits.indexed) ...[
-                if (index > 0) const AppDivider(height: 1),
-                _deposit(deposit),
-              ],
+              for (final deposit in summary.deposits) _deposit(deposit),
             ],
           ),
           DetailNote(L10n.t('depositIncomeNote')),

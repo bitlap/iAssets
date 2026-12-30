@@ -21,7 +21,7 @@ class PortfolioSummaryContent extends StatelessWidget {
   final String? actionLabel;
   final String amount;
   final bool fitAmount;
-  final Widget metrics;
+  final Widget? metrics;
   final Widget? chart;
   final Widget? footer;
   final VoidCallback? onHelp;
@@ -35,7 +35,7 @@ class PortfolioSummaryContent extends StatelessWidget {
     this.actionLabel,
     required this.amount,
     required this.fitAmount,
-    required this.metrics,
+    this.metrics,
     this.chart,
     this.footer,
     this.onHelp,
@@ -132,8 +132,7 @@ class PortfolioSummaryContent extends StatelessWidget {
               ),
             ],
           ),
-        const SizedBox(height: 8),
-        metrics,
+        if (metrics != null) ...[const SizedBox(height: 8), metrics!],
         if (chart != null) ...[
           const SizedBox(height: TrendLayout.plotGap),
           chart!,

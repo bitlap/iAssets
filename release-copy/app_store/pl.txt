@@ -10,7 +10,7 @@ Akcje, fundusze i ETF-y
 • Wyszukuj akcje, fundusze i ETF-y na różnych rynkach. Zapisuj zakupy i sprzedaż, przeglądaj zyski i straty oddzielnie od dywidend netto i sprawdzaj informacje o podziałach i scaleniach akcji. Historia transakcji i dywidend pozostaje dostępna po zamknięciu pozycji. Zapisuj akcje tej samej spółki na różnych rachunkach i porównuj koszty oraz dywidendy dla każdego z nich.
 
 Majątek w wielu walutach
-• Grupuj gotówkę, lokaty i inwestycje we własnych kategoriach. Ustaw przypomnienia o końcu lokat i sprawdź, jak zmiany kursów walut wpłynęłyby na całość majątku. Zapisuj zwiększenia i zmniejszenia salda oraz przesunięcia między rachunkami aktywów w tej samej walucie. Sprawdzaj je w historii zmian.
+• Przeglądaj aktywa i ostatnie zmiany na kontach w widoku kart lub listy. Przytrzymaj konto i przeciągnij je, aby zmienić kolejność. Grupuj gotówkę, lokaty i inwestycje we własnych kategoriach. Ustaw przypomnienia o końcu lokat i sprawdź, jak zmiany kursów walut wpłynęłyby na całość majątku. Zapisuj zwiększenia i zmniejszenia salda oraz przesunięcia między rachunkami aktywów w tej samej walucie. Sprawdzaj je w historii zmian.
 Dotknij wykresu podsumowania lub przesuń po nim palcem, aby zobaczyć łączną wartość aktywów według daty. Przy zmianie waluty obowiązują kursy zapisane danego dnia.
 
 Prywatność i bezpieczeństwo

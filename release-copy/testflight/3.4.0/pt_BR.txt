@@ -1,5 +1,5 @@
-• Toque em uma notificação de notícias. Confira se a fonte correta abre e se as outras continuam marcadas como não lidas.
-• Abra o relatório pela notificação. Mude o idioma do app e confira os nomes das ações na seção de impacto.
+• Toque em um cartão na carteira, mude o visual com a paleta e arraste o cartão para baixo para recolhê-lo.
+• Toque e segure um grupo ou uma conta e arraste para reordenar. Confira a ordem e os saldos na lista.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 
