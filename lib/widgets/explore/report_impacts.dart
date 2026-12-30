@@ -1,36 +1,46 @@
 part of 'explore_page.dart';
 
 class _ReportImpacts extends StatelessWidget {
-  const _ReportImpacts(this.desk, this.report, this.open);
+  const _ReportImpacts(this.desk, this.report, this.open, this.book);
+  final _ReportNotebook? book;
   final ResearchDesk desk;
   final ResearchReport report;
   final ValueChanged<PublicEvidence> open;
 
   @override
-  Widget build(BuildContext context) => _reportSection(
-    sectionKey: 'report-impacts',
-    icon: Icons.trending_up,
-    title: L10n.t('stockImpactTitle'),
-    subtitle: _stockCount(report.impacts.length),
-    children: [
-      Builder(
-        builder: (_) => Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _explanation('stockImpactGuide'),
-            for (final (index, impact) in report.impacts.indexed) ...[
-              if (index > 0) const AppDivider(height: 1),
-              _row(impact, index),
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: Listenable.merge([L10n.notifier, book?.companies]),
+    builder: (_, _) => _reportSection(
+      sectionKey: 'report-impacts',
+      icon: Icons.trending_up,
+      title: L10n.t('stockImpactTitle'),
+      subtitle: _stockCount(report.impacts.length),
+      children: [
+        Builder(
+          builder: (_) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _explanation('stockImpactGuide'),
+              for (final (index, impact) in report.impacts.indexed) ...[
+                if (index > 0) const AppDivider(height: 1),
+                _row(impact, index),
+              ],
             ],
-          ],
+          ),
         ),
-      ),
-    ],
+      ],
+    ),
   );
 
   Widget _row(StockImpact i, int index) {
     final stock = i.stock;
-    final name = localizedStockName(stock.name, stock.alias);
+    final name =
+        _knownStockName(
+          stock,
+          book?.holdingName?.call(stock),
+          book?.companies.value ?? const {},
+        ) ??
+        stock.name;
     final color = switch (i.direction) {
       ImpactDirection.positive => AppColors.rise,
       ImpactDirection.negative => AppColors.fall,

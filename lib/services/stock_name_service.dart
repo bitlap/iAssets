@@ -212,6 +212,9 @@ class StockNameService {
     };
   }
 
+  /// Report readers may reuse a verified name but never start a lookup.
+  String? cachedEnglishName(String secid) => _cached(secid)?.$2;
+
   (DateTime, String?)? _cached(String secid) {
     final cached = _cache[secid];
     final ttl = Duration(minutes: cached?.$2 == null ? 15 : 1440);

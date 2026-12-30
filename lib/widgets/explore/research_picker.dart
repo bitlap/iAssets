@@ -1,5 +1,21 @@
 part of 'explore_page.dart';
 
+// Use the same listing identity in saved reports and the stock picker.
+// A null result lets the picker fetch missing names, never the report reader.
+String? _knownStockName(
+  ResearchStock stock,
+  String? held,
+  Map<String, CompanyAgent> companies,
+) {
+  if (held != null && held.trim().isNotEmpty) return held;
+  final company = companies[CompanySources.issuerListing(stock)];
+  if (company != null) return company.displayName;
+  if (usesEnglishStockNames && stock.alias.trim().isEmpty) {
+    return StockNameService.instance.cachedEnglishName(stock.id);
+  }
+  return localizedStockName(stock.name, stock.alias);
+}
+
 class _StockLine extends StatelessWidget {
   const _StockLine(
     this.stock,
@@ -16,11 +32,7 @@ class _StockLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final held = holdingName?.call(stock);
-    final company = companies[CompanySources.listing(stock)];
-    final name =
-        held ??
-        company?.displayName ??
-        localizedStockName(stock.name, stock.alias);
+    final name = _knownStockName(stock, held, companies);
     return Row(
       children: [
         Expanded(
@@ -46,10 +58,7 @@ class _StockLine extends StatelessWidget {
                     ),
                 ],
               ),
-              if (held == null &&
-                  company == null &&
-                  usesEnglishStockNames &&
-                  stock.alias.isEmpty)
+              if (name == null)
                 _EnglishStockName(
                   stock,
                   market,

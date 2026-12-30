@@ -16,6 +16,8 @@ Widget _reportCitation(
 );
 
 typedef _ReportNotebook = ({
+  ValueNotifier<Map<String, CompanyAgent>> companies,
+  String? Function(ResearchStock)? holdingName,
   ResearchAgent Function() read,
   Future<void> Function() stopSharing,
   Future<void> Function(String, ResearchReport, ReportDraft) save,
@@ -415,7 +417,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                 ),
                 _gap,
                 if (r.impacts.isNotEmpty) ...[
-                  _ReportImpacts(desk, r, _open),
+                  _ReportImpacts(desk, r, _open, book),
                   _gap,
                 ],
                 if (!preview && r.claims.isNotEmpty) ...[

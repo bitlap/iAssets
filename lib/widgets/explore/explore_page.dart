@@ -293,7 +293,8 @@ class _ExplorePageState extends State<ExplorePage>
           ? ResearchDesk.shared
           : ResearchDesk(transient: true));
   List<ResearchAgent>? _agents;
-  final _companies = <String, CompanyAgent>{};
+  final _catalog = ValueNotifier<Map<String, CompanyAgent>>(const {});
+  Map<String, CompanyAgent> get _companies => _catalog.value;
 
   List<ResearchAgent> _localized(List<ResearchAgent> agents) => [
     for (final agent in localizedAgents(agents))
@@ -352,9 +353,9 @@ class _ExplorePageState extends State<ExplorePage>
     try {
       final companies = await CompanyAgent.load();
       if (!mounted) return;
-      for (final company in companies) {
-        _companies['US:${company.stock.code}'] = company;
-      }
+      _catalog.value = {
+        for (final company in companies) 'US:${company.stock.code}': company,
+      };
       _languageChanged();
     } catch (_) {
       // Keep the names already saved with each agent.
@@ -368,6 +369,7 @@ class _ExplorePageState extends State<ExplorePage>
   @override
   void dispose() {
     L10n.notifier.removeListener(_languageChanged);
+    _catalog.dispose();
     super.dispose();
   }
 
@@ -493,6 +495,8 @@ class _ExplorePageState extends State<ExplorePage>
   }
 
   _ReportNotebook get _notebook => (
+    companies: _catalog,
+    holdingName: widget.holdingName,
     read: () => _agent,
     stopSharing: () async {
       final updated = await desk.stopSharing(_agent);
