@@ -8,6 +8,10 @@
 	<array>
 		<string>profit-snapshot</string>
 		<string>explore-refresh</string>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER).report.0</string>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER).report.1</string>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER).report.2</string>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER).report.3</string>
 		<string>stock-close-history</string>
 	</array>
 	<key>CFBundleDevelopmentRegion</key>
@@ -84,9 +88,12 @@
 	</dict>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>
+		<string>processing</string>
 	</array>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>

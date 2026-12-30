@@ -9,8 +9,8 @@ Inkomstkalender
 Aktier, fonder och ETF:er
 • Sök efter aktier, fonder och ETF:er på flera marknader. Registrera köp och försäljningar, se vinster och förluster separat från nettoutdelningar och följ aktiesplittar och sammanläggningar. Du kan se affärer och utdelningar även efter att du sålt hela innehavet. Registrera samma aktie på flera konton och jämför kostnader och utdelningar per konto.
 
-Tillgångar i flera valutor
-• Ordna kontanter, sparande och investeringar i egna kategorier. Få påminnelser inför förfallodagar och se hur ändrade valutakurser skulle påverka totalen. Registrera saldoökningar, saldominskningar och överföringar mellan tillgångskonton i samma valuta. Se dem i ändringshistoriken.
+Plånbok
+• Filtrera på konto och visa saldon och de senaste ändringarna på kort eller i en lista. Skilj kort från samma bank åt med egna namn eller de fyra sista siffrorna. Håll ned och dra för att ändra ordningen. Registrera saldoändringar och överföringar i samma valuta. Se beräknad ränta och ställ in påminnelser om förfallodagar.
 Tryck eller dra på översiktsdiagrammet för att se tillgångarnas totala värde per datum. Vid valutabyte används de sparade dagskurserna.
 
 Integritet och säkerhet

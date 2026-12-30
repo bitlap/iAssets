@@ -254,7 +254,7 @@ Future<_SampleResult> _writeOverview(
   DateTime startedAt,
   DateTime Function() clock,
 ) async {
-  final (assets, categories, _) = await AssetDataManager.loadCategoryState();
+  final (assets, categories) = await AssetDataManager.loadCategoryState();
   final observation = PortfolioDay.current(
     assets,
     categories,

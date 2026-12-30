@@ -1,3 +1,8 @@
+import 'wallet_bank_cards.dart';
+import 'wallet_account.dart';
+import 'wallet_row.dart';
+import 'wallet_section_heading.dart';
+import '../common/record_card_frame.dart';
 import '../common/scroll_edges.dart';
 import '../common/data_load_status.dart';
 
@@ -18,7 +23,7 @@ import '../../utils/asset_calculator.dart';
 import '../../utils/center_toast.dart';
 import '../../utils/currency_util.dart';
 import '../../utils/date_time_util.dart';
-import '../common/app_borders.dart';
+import '../common/app_tap_surface.dart';
 import '../common/app_colors.dart';
 import '../common/app_filter_dropdown.dart';
 import '../common/app_ui.dart';
@@ -29,7 +34,6 @@ import '../common/form_sheet.dart';
 import '../common/portfolio_panes.dart';
 import '../common/sensitive_text.dart';
 import '../common/sliver_empty_state.dart';
-import '../stock/stock_columns.dart';
 
 import 'institution_picker.dart';
 
@@ -52,14 +56,28 @@ enum _Action {
 }
 
 class AssetActivityPage extends StatefulWidget {
+  final WalletAccount? account;
+  final Map<String, String> walletDisplay;
+  final bool recent;
+  final bool allAccounts;
   final String? assetId;
   final List<AssetBase>? inlineAssets;
-  const AssetActivityPage({super.key, this.assetId, this.inlineAssets});
+  const AssetActivityPage({
+    super.key,
+    this.assetId,
+    this.inlineAssets,
+    this.account,
+    this.walletDisplay = const {},
+    this.recent = false,
+    this.allAccounts = false,
+  });
   @override
   State<AssetActivityPage> createState() => _AssetActivityPageState();
 }
 
 class _AssetActivityPageState extends State<AssetActivityPage> {
+  static const _previewCount = 3;
+  bool _showAllRecent = false;
   List<AssetActivity> _records = [];
   List<AssetBase> _currentAssets = [];
   bool _loading = true, _failed = false, _refreshing = false;
@@ -78,6 +96,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
   void initState() {
     super.initState();
     _asset = widget.assetId;
+    if (widget.account != null || widget.allAccounts) _days = 0;
     _load(useSnapshot: widget.inlineAssets != null);
   }
 
@@ -115,11 +134,16 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
           snapshot?.activity.toList() ??
           await (demo?.loadAssetActivity ?? IcloudStorage.loadAssetActivity)();
       if (!mounted || generation != _generation) return;
-      records.removeWhere((row) => row.action == DepositTerm.action);
+      records.removeWhere(
+        (row) =>
+            row.action == DepositTerm.action ||
+            (widget.account != null && !widget.account!.includes(row)),
+      );
       records.sort((a, b) => b.time.compareTo(a.time));
       setState(() {
         _records = records;
-        _currentAssets = assets;
+        if (records.length <= _previewCount) _showAllRecent = false;
+        _currentAssets = widget.account?.assets ?? assets;
         if (_asset != null &&
             !assets.any((a) => a.id == _asset) &&
             !records.any(
@@ -153,6 +177,102 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
       MaterialPageRoute(
         builder: (_) => _ActivityDetail(item: item, onSaved: _load),
       ),
+    );
+  }
+
+  Widget _recent() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        WalletSectionHeading(
+          L10n.t('walletRecent'),
+          actions: [
+            TextButton(
+              key: const ValueKey('wallet-history'),
+              onPressed: () async {
+                await Navigator.push<void>(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => AssetActivityPage(
+                      account: widget.account,
+                      walletDisplay: widget.walletDisplay,
+                    ),
+                  ),
+                );
+                if (mounted) await _load();
+              },
+              child: Text(L10n.t('activityAll')),
+            ),
+          ],
+        ),
+        if (_loading)
+          const Center(child: CircularProgressIndicator())
+        else if (_failed)
+          TextButton(
+            onPressed: () => _load(),
+            child: Text(L10n.t('activityRetry')),
+          )
+        else if (_records.isEmpty)
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Text(
+              L10n.t('activityEmpty'),
+              style: TextStyles.body13Grey,
+              textAlign: TextAlign.center,
+            ),
+          )
+        else ...[
+          for (final row
+              in _showAllRecent ? _records : _records.take(_previewCount))
+            _recentRow(_ActivityDisplay(row, widget.walletDisplay)),
+          if (_records.length > _previewCount)
+            TextButton.icon(
+              key: const ValueKey('wallet-toggle-recent'),
+              onPressed: () => setState(() => _showAllRecent = !_showAllRecent),
+              icon: Icon(
+                _showAllRecent
+                    ? Icons.keyboard_arrow_up
+                    : Icons.keyboard_arrow_down,
+              ),
+              label: Text(
+                _showAllRecent
+                    ? L10n.t('profitCollapse')
+                    : "${L10n.t('profitExpand')} · ${NumberFormat.decimalPattern(L10n.intlLocale).format(_records.length)}",
+              ),
+            ),
+        ],
+      ],
+    );
+  }
+
+  Widget _recentRow(_ActivityDisplay item) {
+    final row = item.row;
+    var change = item.delta;
+    if (item.transfer) {
+      final account = widget.account!;
+      final incoming = account.owns(row.destinationAfter);
+      final outgoing = account.owns(row.after);
+      final amount = item.movedAmount;
+      change = incoming == outgoing || amount == null
+          ? null
+          : "${incoming ? '+' : '-'}$amount";
+    }
+    return WalletRow(
+      key: ValueKey('wallet-activity-${row.id}'),
+      icon: change == null
+          ? (item.transfer ? Icons.swap_horiz : Icons.receipt_long_outlined)
+          : change.startsWith('+')
+          ? Icons.south_west
+          : Icons.north_east,
+      title: item.title,
+      subtitle: '${item.action.label} · ${AppDateTime.timestamp(row.time)}',
+      amount: change ?? item.movedAmount ?? item.amount(item.asset),
+      color: change == null
+          ? null
+          : change.startsWith('+')
+          ? AppColors.success
+          : AppColors.danger,
+      onTap: () => _details(item),
     );
   }
 
@@ -236,6 +356,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.recent) return _recent();
     final assets = <String, String>{
       for (final asset in _currentAssets)
         asset.id: asset.name.trim().isNotEmpty
@@ -244,16 +365,16 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
     };
     // 已删除资产使用最新快照；同名资产共用选项，并保留全部相关记录。
     for (final record in _records) {
-      assets.putIfAbsent(
-        record.assetId,
-        () => _assetName(record.after ?? record.before!),
-      );
-      if (record.destinationId case final id?) {
-        assets.putIfAbsent(
-          id,
-          () =>
-              _assetName(record.destinationAfter ?? record.destinationBefore!),
-        );
+      for (final snapshot in [
+        ?record.after,
+        ?record.before,
+        ?record.destinationAfter,
+        ?record.destinationBefore,
+      ]) {
+        if (widget.account?.owns(snapshot) == false) continue;
+        if (snapshot['id'] case final String id) {
+          assets.putIfAbsent(id, () => _assetName(snapshot));
+        }
       }
     }
     final assetGroups = <String, String>{};
@@ -303,7 +424,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
         .toList();
     final embedded = widget.inlineAssets != null;
     return PortfolioHistory(
-      title: L10n.t('activityTitle'),
+      title: L10n.t(widget.allAccounts ? 'walletAllActivity' : 'activityTitle'),
       embedded: embedded,
       phase: _refreshing
           ? DataLoadPhase.refreshing
@@ -378,7 +499,10 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                         AssetActivityCard(
                           key: ValueKey('activity-card-${row.id}'),
                           record: row,
-                          onTap: () => _details(_ActivityDisplay(row)),
+                          walletDisplay: widget.walletDisplay,
+                          onTap: () => _details(
+                            _ActivityDisplay(row, widget.walletDisplay),
+                          ),
                         ),
                       ],
                     );

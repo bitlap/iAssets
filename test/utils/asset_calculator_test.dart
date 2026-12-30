@@ -82,17 +82,10 @@ void main() {
     expect(AssetCalculator.calculateTotalAssets([], 200, 'USD'), 200);
     expect(AssetCalculator.calculateTotalAssets([], 0, 'USD'), 0);
   });
-  test('type totals merge matching categories after currency conversion', () {
+  test('wallet total includes each account once after currency conversion', () {
     final items = assets()
       ..add(CashAccount(id: 'cash2', balance: 700, currency: 'CNY'));
-    expect(AssetCalculator.getTotalByType(items, 'USD'), {
-      AssetType.cash: 200.0,
-      AssetType.current: 100.0,
-      AssetType.providentFund: 100.0,
-      AssetType.timeDeposit: 106.0,
-      AssetType.wealthProduct: 100.0,
-    });
-    expect(AssetCalculator.getTotalByType([], 'USD'), isEmpty);
+    expect(AssetCalculator.calculateTotalAssets(items, 0, 'USD'), 606);
   });
   test('negative cash balances reduce total assets', () {
     expect(
@@ -102,52 +95,6 @@ void main() {
         'USD',
       ),
       -50,
-    );
-  });
-  test(
-    'amount sorting compares converted value and leaves source unchanged',
-    () {
-      final items = [
-        CashAccount(id: 'a', balance: 700, currency: 'CNY'),
-        CashAccount(id: 'b', balance: 200, currency: 'USD'),
-      ];
-      expect(
-        AssetCalculator.sortAssets(
-          items,
-          'amount',
-          false,
-          'USD',
-        ).map((a) => a.id),
-        ['b', 'a'],
-      );
-      expect(
-        AssetCalculator.sortAssets(
-          items,
-          'amount',
-          true,
-          'USD',
-        ).map((a) => a.id),
-        ['a', 'b'],
-      );
-      expect(items.map((a) => a.id), ['a', 'b']);
-    },
-  );
-  test('name sorting and manual order keep their documented behavior', () {
-    final items = [
-      CashAccount(id: 'a', name: 'Z'),
-      CashAccount(id: 'b', name: 'A'),
-    ];
-    expect(
-      AssetCalculator.sortAssets(items, 'name', true, 'USD').first.id,
-      'b',
-    );
-    expect(
-      AssetCalculator.sortAssets(items, 'name', false, 'USD').first.id,
-      'a',
-    );
-    expect(
-      AssetCalculator.sortAssets(items, null, false, 'USD').map((a) => a.id),
-      ['a', 'b'],
     );
   });
 }

@@ -100,7 +100,12 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text(StockConfig.opDeleteStock));
       await tester.pumpAndSettle();
-      expect(find.textContaining(L10n.t('analysisAnnual')), findsOneWidget);
+      expect(find.textContaining(L10n.t('analysisAnnual')), findsNothing);
+      expect(
+        find.textContaining(StockConfig.deleteConfirmContent.split('\n').first),
+        findsOneWidget,
+      );
+      expect(find.textContaining(L10n.t('entrySellAll')), findsOneWidget);
       await tester.tap(find.text(AppConfig.btnCancel));
       await tester.pumpAndSettle();
       expect(holdingDividends(), dividend().afterTaxAmount);
@@ -200,7 +205,7 @@ void main() {
       expect(key.currentState!.dividendRecords, isEmpty);
       expect(holdingDividends(), 0);
       expect(key.currentState!.closedPositions.single.id, archived.id);
-      // 上个周期的股息不能触发本次持仓的年度统计提示，也不能随本次删除。
+      // 删除新持仓不能影响上个周期的股息。
       tester
           .widget<StockCard>(find.byType(StockCard))
           .onMoreTap(tester.element(find.byType(StockCard)));

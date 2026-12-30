@@ -4,6 +4,22 @@
 
 3.4.0 草稿和 TestFlight 共享介绍已完成[各 32 个地区的回读](../../docs/release-checks/3.4.0-pro-copy.md)。
 
+[3.4.0（180）](../../docs/release-checks/3.4.0-180-testflight.md) 仅内部组可用。检查手动报告的实时活动、取消和短时后台回退。
+
+[3.4.0（179）](../../docs/release-checks/3.4.0-179-testflight.md) 仅内部组可用。重点检查账户筛选、平仓记录和钱包全部变动记录。
+
+[3.4.0（178）](../../docs/release-checks/3.4.0-178-testflight.md) 内测可用，公测申请受旧审核队列阻挡。检查股票、钱包与加密货币的筛选留白及窄屏布局。
+
+[3.4.0（177）](../../docs/release-checks/3.4.0-177-testflight.md) 内部组自动获得。钱包移除独立分类管理页，定期收益明细直达对应资产。
+
+[3.4.0（176）](../../docs/release-checks/3.4.0-176-testflight.md) 仅供内测。筛选后核对钱包总额，切换卡片和列表检查筛选与分组间距。
+
+[3.4.0（175）](../../docs/release-checks/3.4.0-175-testflight.md) 仅供内测。展开卡片后核对钱包总额，切换列表后检查顺序和资产笔数。
+
+[3.4.0（174）](../../docs/release-checks/3.4.0-174-testflight.md) 仅供内测。核对默认卡、多卡余额和三层拖拽排序。所有设备升级后再同步。
+
+[3.4.0（173）](../../docs/release-checks/3.4.0-173-testflight.md) 仅供内测。检查钱包卡面编辑、下拉收起、账户排序和余额。
+
 [3.4.0（172）](../../docs/release-checks/3.4.0-172-testflight.md) 已关联公测组，尚未送审。检查通知定位、返回及切换语言后的个股名称。
 
 [3.4.0（171）](../../docs/release-checks/3.4.0-171-testflight.md) 仅供内测。核对长报告展开与收起、短报告全文和数据来源统计。

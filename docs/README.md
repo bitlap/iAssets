@@ -13,7 +13,7 @@
 | [发布测试索引](release-testing.md) | 每项功能的测试入口、场景、设备与语言矩阵。 |
 | [发布记录索引](release-checks/index.md) | 最新内测、待审及 GitHub tag/Release 的时点与历史记录。 |
 | [iOS 发布指南](../scripts/README.md) | 签名、归档、TestFlight 上传及正式配置。 |
-| [资产分类](asset-categories.md) | 分类、模板、估值方式、排序与迁移。 |
+| [钱包与资产分类](asset-categories.md) | 账户筛选、多卡、余额调整、分类与排序。 |
 | [记录菜单](implementation-checks/record-choice-menu.md) | 交易与派息独立底部列表、移除 Tab、共用「操作」选项样式。 |
 | [同步、保存与恢复](sync-storage.md) | 原子保存、盈亏与自定义图片、同步时间、冲突处理、备份兼容与真机验证边界。 |
 | [统一操作结果提示](implementation-checks/2026-12-13-operation-feedback.md) | 底部 2 秒提示、主题与失败原因、入口覆盖及同步边界。 |
@@ -42,7 +42,7 @@
 
 [默认英文首页](../README.md)和[简体中文首页](../README.zh-CN.md)分别展示对应语言的六张 iPhone、六张 Android 手机图片。Android 独立标注「内测版／Beta」，README 中 iPad 和 Android 平板只提供截图链接。官网三语页面先切换 iOS／Android，再选择 iPhone／iPad 或 Android 手机／平板，直接展示对应设备的截图，截图语言随页面切换。
 
-[产品描述](../changelog/README.md#产品描述)先列基础功能，再列 Pro 功能。商店、官网和根目录 README 的截图依次展示总览、收益日历、资产预测、股票、加密货币和资产。[产品官网](https://bitlap.org/iAssets/zh-hans/)使用真实手机与 iPad 界面展示功能和下载入口，构建与部署见[网站维护说明](../site/README.md)。
+[产品描述](../changelog/README.md#产品描述)先列基础功能，再列 Pro 功能。商店、官网和根目录 README 的截图依次展示总览、收益日历、资产预测、股票、加密货币和钱包。[产品官网](https://bitlap.org/iAssets/zh-hans/)使用真实手机与 iPad 界面展示功能和下载入口，构建与部署见[网站维护说明](../site/README.md)。
 
 仓库只保存官网和根目录 README 使用的 72 张界面原图。三种语言、四类设备各有六张，来源与校验值见 [iOS 清单](images/manifest.json)和 [Android 清单](images/android-beta/manifest.json)。商店排版图和验收截图保存在本地 `output/`。
 

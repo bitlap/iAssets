@@ -6,6 +6,7 @@ extension ReportGeneration on ResearchDesk {
     ResearchAgent snapshot,
     List<PublicEvidence> events, {
     required bool Function() isActive,
+    ManualReportSession? session,
     Future<bool> Function()? stillAuthorized,
     void Function(String, String)? progress,
     void Function(String)? onSource,
@@ -32,14 +33,14 @@ extension ReportGeneration on ResearchDesk {
       config.model,
     ].where((s) => s.isNotEmpty).join(' · ');
     final remote = config.remote && !desk.transient;
+    bool active() =>
+        isActive() && language == L10n.currentLocale.toLanguageTag();
     final calls = ModelCalls(
       desk.archive.db,
       snapshot.id,
       budget: ResearchCredential(snapshot).budget,
     );
     String? token;
-    bool active() =>
-        isActive() && language == L10n.currentLocale.toLanguageTag();
     final journal = desk.journal(snapshot.id);
     final articlesCache = ArticleCache(desk.archive.db);
     final cache = _ReportCache(snapshot, language, prompts);
@@ -50,7 +51,12 @@ extension ReportGeneration on ResearchDesk {
     if (!active()) return null;
     final format = NumberFormat.decimalPattern(L10n.intlLocale);
     String count(int n) => format.format(n);
-    void stage(String key, String detail) => progress?.call(key, detail);
+    void stage(String key, String detail, {double? fraction}) {
+      if (!active()) return;
+      session?.progress(key, fraction: fraction);
+      progress?.call(key, detail);
+    }
+
     final observed = <ModelFeature>{};
     Future<void> recordFeatures(Set<ModelFeature> features) async {
       final added = features.difference(observed);
@@ -115,6 +121,8 @@ extension ReportGeneration on ResearchDesk {
         token: token ?? '',
         onTokens: remote ? calls.recordTokens : null,
         onCapabilities: recordFeatures,
+        modelDeadline: session?.waitForModel,
+        isActive: active,
         stocks: snapshot.plan.stocks,
         prompts: prompts,
       ).screen(config, batch, limit: batchLimit, summaries: summaries);
@@ -147,6 +155,8 @@ extension ReportGeneration on ResearchDesk {
             token: token ?? '',
             onTokens: remote ? calls.recordTokens : null,
             onCapabilities: recordFeatures,
+            modelDeadline: session?.waitForModel,
+            isActive: active,
             stocks: snapshot.plan.stocks,
             prompts: prompts,
             language: language,
@@ -253,11 +263,14 @@ extension ReportGeneration on ResearchDesk {
       if (cached != null) {
         claims = cached;
       } else {
-        stage(writing, description());
+        if (direct && online) {
+          stage('reportReading', description());
+        } else {
+          stage(writing, description());
+        }
         if (!await prepare(packet)) return null;
         var articles = <int, ArticleContext>{};
         Future<void> enrich() async {
-          if (online) stage('reportReading', description());
           articles = await articlesCache.context(
             packet,
             index,
@@ -280,6 +293,8 @@ extension ReportGeneration on ResearchDesk {
                                     token: token!,
                                     onTokens: calls.recordTokens,
                                     onCapabilities: recordFeatures,
+                                    modelDeadline: session?.waitForModel,
+                                    isActive: active,
                                   ).search(config, items),
                                   authorize: () => permitted(packet),
                                 ) ??
@@ -395,6 +410,7 @@ extension ReportGeneration on ResearchDesk {
       if (!regenerate) {
         if (cache[key] case final hit?) return hit;
       }
+      session?.segment(800, 1000);
       source = '';
       onSource?.call(source);
       final synthesis = await ReportSynthesis.reduce(
@@ -403,6 +419,7 @@ extension ReportGeneration on ResearchDesk {
         feedback: feedback,
         summarize: (batch, level, index, total) async {
           if (!active()) return null;
+          session?.segment(800, 900, index: index - 1, total: total);
           stage(
             'reportCombining',
             '${count(index)}/${count(total)} · ${L10n.t("exploreFeed")} ${count(batch.inputs.length)} · ${stories(count(batch.events.length))}',
@@ -426,6 +443,7 @@ extension ReportGeneration on ResearchDesk {
         },
       );
       if (synthesis == null || !await valid(evidence)) return null;
+      session?.segment(900, 1000);
       return analyze(
         synthesis.events,
         synthesis: synthesis,
@@ -492,7 +510,19 @@ extension ReportGeneration on ResearchDesk {
       final candidates = bounded
           ? ranking.candidates(sources)
           : sources.entries;
+      final candidateCount = candidates.length;
       for (final (i, entry) in candidates.indexed) {
+        session?.segment(
+          0,
+          bounded
+              ? 250
+              : combine
+              ? 800
+              : 1000,
+          index: i,
+          total: candidateCount,
+        );
+        session?.progress('reportScreening');
         if (!active()) return null;
         sourceStart = combine ? clock.elapsed : Duration.zero;
         source = [
@@ -527,7 +557,11 @@ extension ReportGeneration on ResearchDesk {
                   final range = total == 1
                       ? count(total)
                       : '${count(first)}–${count(last)}/${count(total)}';
-                  stage('reportScreening', '$source · ${stories(range)}');
+                  stage(
+                    'reportScreening',
+                    '$source · ${stories(range)}',
+                    fraction: (first - 1) / total * (bounded ? 1 : .3),
+                  );
                 },
               );
         } on FormatException {
@@ -554,6 +588,7 @@ extension ReportGeneration on ResearchDesk {
       if (bounded) {
         final winners = ranking.selected.toList();
         for (final (i, id) in winners.indexed) {
+          session?.segment(250, 800, index: i, total: winners.length);
           final packet = pending[id]!;
           sourceStart = clock.elapsed;
           source =

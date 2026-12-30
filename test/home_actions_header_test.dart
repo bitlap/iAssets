@@ -43,6 +43,27 @@ void main() {
     L10n.applyLanguage('zh');
     PrivacyService.instance.hideAmounts.value = false;
   });
+  testWidgets('钱包和股票的更多菜单均不显示管理分类', (tester) async {
+    final taps = <String>[];
+    for (final page in [0.0, 2.0]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: header(page: page, selected: taps.add),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('home-actions-menu')));
+      await tester.pumpAndSettle();
+      expect(find.text('管理分类'), findsNothing);
+      expect(find.text(L10n.t('homeMenuDisplayCurrency')), findsOneWidget);
+      expect(find.text(L10n.t('walletAllActivity')), findsNothing);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+    }
+    expect(taps, isEmpty);
+  });
   testWidgets('默认显示更新时间，收起后跨页保留，内容位置不变', (tester) async {
     L10n.applyLanguage('zh');
     final initial = L10n.deviceLocale;

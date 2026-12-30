@@ -1,5 +1,5 @@
-• Stuknij powiadomienie o wiadomościach. Sprawdź, czy otwiera się właściwe źródło, a pozostałe nadal są oznaczone jako nieprzeczytane.
-• Otwórz raport z powiadomienia. Zmień język aplikacji i sprawdź nazwy akcji w sekcji dotyczącej wpływu na poszczególne akcje.
+• W systemie iOS 26 lub nowszym uruchom ręcznie tworzenie raportu zbiorczego, raportu z wiadomości lub raportu trendów i przejdź do innej aplikacji.
+• Sprawdź postęp w aktywności na żywo i anuluj tworzenie raportu. Wróć do iAssets i sprawdź, czy proces nie zaczyna się od nowa.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

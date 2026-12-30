@@ -9,8 +9,8 @@ Gelir takvimi
 Hisseler, fonlar ve ETF’ler
 • Farklı piyasalarda hisse, fon ve ETF arayın. Alım satımları kaydedin, kâr ve zararı net temettülerden ayrı inceleyin. Hisse bölünmelerini ve birleştirmelerini takip edin. Pozisyonu kapattıktan sonra da işlem ve temettü geçmişini görebilirsiniz. Aynı hisseyi farklı hesaplarda kaydedin ve maliyetleri ve temettüleri hesap bazında karşılaştırın.
 
-Farklı para birimlerinde varlıklar
-• Nakit, mevduat ve yatırımlarınızı kendi kategorilerinize ayırın. Vade hatırlatıcıları ayarlayın ve döviz kuru değişimlerinin toplam değere etkisini hesaplayın. Bakiye artışlarını, azalışlarını ve aynı para birimindeki varlık hesapları arasındaki aktarımları kaydedin. Bunları değişiklik geçmişinde inceleyin.
+Cüzdan
+• Hesaba göre filtreleyin, bakiyeleri ve son hareketleri kart veya liste görünümünde inceleyin. Aynı bankaya ait kartları takma adlarıyla veya son dört haneyle ayırt edin. Sıralamak için basılı tutup sürükleyin. Bakiye değişikliklerini ve aynı para birimindeki transferleri kaydedin. Tahmini faizi kontrol edin ve vade hatırlatıcıları ayarlayın.
 Tarihe göre toplam varlık değerini görmek için genel bakış grafiğine dokunun veya parmağınızı üzerinde gezdirin. Para birimi değiştiğinde o gün kaydedilen kurlar kullanılır.
 
 Gizlilik ve güvenlik

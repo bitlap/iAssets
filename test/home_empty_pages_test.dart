@@ -65,7 +65,7 @@ void main() {
                     dividendRecords: {},
                     selectedCurrency: 'USD',
                   ),
-                  '资产' => const AssetsPage(stockTotalValue: 0, currency: 'USD'),
+                  '资产' => const AssetsPage(currency: 'USD'),
                   '加密货币' => CryptoPage(store: store, currency: 'USD'),
                   _ => const AssetActivityPage(),
                 },
@@ -83,6 +83,12 @@ void main() {
           );
           // 排空事务后再验证，避免旧测试留下锁等待。
           await drainTestStorage(tester);
+          if (page == '资产') {
+            final view = find.byKey(const ValueKey('wallet-view'));
+            final history = find.byKey(const ValueKey('wallet-all-activity'));
+            expect(history.hitTestable(), findsOneWidget);
+            expect(tester.getRect(history).left, tester.getRect(view).right);
+          }
           expect(find.byType(EmptyStateWidget), findsOneWidget);
           expect(
             find.descendant(

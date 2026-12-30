@@ -30,7 +30,7 @@ iAssets 是支持 iPhone、iPad 和 Android 手机／平板的开源资产管理
 - **资产预测（3.4 测试版 · Pro）**　根据每日记录估算未来 3 个月至 5 年的资产变化。从十种模型中选出最多五种进行比较，用[历史回测](docs/forecast.md)查看预测误差。
 - **股票**　按[交易账户](docs/trading-accounts.md)分别记录同一只股票的成本、盈亏和股息，查看[公司行动](docs/corporate-actions.md)。平仓后仍可查阅交易历史。
 - **加密货币（Pro）**　通过币安只读 API 查看现货、合约和带单资产，无需交易或转账权限。API 凭证不包含在 JSON 备份中。
-- **资产**　管理现金、存款、理财和[自定义资产](docs/asset-categories.md)，设置[到期提醒](docs/asset-categories.md#到期提醒)，按[币种](docs/asset-categories.md#币种分布)查看分布并试算汇率变化对总额的影响。
+- **[钱包](docs/asset-categories.md)（3.4 测试版）**　切换卡片或列表，查看余额和最近变动。筛选账户时，顶部仍显示全部账户总额。同一银行的多张卡可用别名或尾号区分。查看定期预计利息，设置[到期提醒](docs/asset-categories.md#到期提醒)。
 
 另有 [AI 投研](docs/ai-explore/README.md)（3.4 测试版 · Pro），可订阅资讯并用自选模型生成研究报告。模型与搜索服务可能收费。
 
@@ -46,9 +46,9 @@ iAssets 是支持 iPhone、iPad 和 Android 手机／平板的开源资产管理
 | --- | --- | --- |
 | [<img src="docs/images/iphone-17-pro/showcase/zh-light-overview.webp" width="220" alt="总览">](docs/images/iphone-17-pro/showcase/zh-light-overview.webp) | [<img src="docs/images/iphone-17-pro/showcase/zh-light-analysis-calendar.webp" width="220" alt="收益日历">](docs/images/iphone-17-pro/showcase/zh-light-analysis-calendar.webp) | [<img src="docs/images/iphone-17-pro/showcase/zh-light-analysis-forecast.webp" width="220" alt="资产预测 · Pro">](docs/images/iphone-17-pro/showcase/zh-light-analysis-forecast.webp) |
 
-| 股票 | 加密货币 · Pro | 资产 |
+| 股票 | 加密货币 · Pro | 钱包 |
 | --- | --- | --- |
-| [<img src="docs/images/iphone-17-pro/showcase/zh-light-stocks.webp" width="220" alt="股票">](docs/images/iphone-17-pro/showcase/zh-light-stocks.webp) | [<img src="docs/images/iphone-17-pro/showcase/zh-light-crypto.webp" width="220" alt="加密货币 · Pro">](docs/images/iphone-17-pro/showcase/zh-light-crypto.webp) | [<img src="docs/images/iphone-17-pro/showcase/zh-light-assets.webp" width="220" alt="资产">](docs/images/iphone-17-pro/showcase/zh-light-assets.webp) |
+| [<img src="docs/images/iphone-17-pro/showcase/zh-light-stocks.webp" width="220" alt="股票">](docs/images/iphone-17-pro/showcase/zh-light-stocks.webp) | [<img src="docs/images/iphone-17-pro/showcase/zh-light-crypto.webp" width="220" alt="加密货币 · Pro">](docs/images/iphone-17-pro/showcase/zh-light-crypto.webp) | [<img src="docs/images/iphone-17-pro/showcase/zh-light-assets.webp" width="220" alt="钱包">](docs/images/iphone-17-pro/showcase/zh-light-assets.webp) |
 
 [iPad 展示图](docs/images/ipad-air-13/showcase/zh-light-overview.webp) · [更多 iPhone 截图](docs/images/iphone-17-pro)
 
@@ -58,9 +58,9 @@ iAssets 是支持 iPhone、iPad 和 Android 手机／平板的开源资产管理
 | --- | --- | --- |
 | [<img src="docs/images/android-beta/phone/zh-light-overview.png" width="220" alt="总览">](docs/images/android-beta/phone/zh-light-overview.png) | [<img src="docs/images/android-beta/phone/zh-light-analysis-calendar.png" width="220" alt="收益日历">](docs/images/android-beta/phone/zh-light-analysis-calendar.png) | [<img src="docs/images/android-beta/phone/zh-light-analysis-forecast.png" width="220" alt="资产预测 · Pro">](docs/images/android-beta/phone/zh-light-analysis-forecast.png) |
 
-| 股票 | 加密货币 · Pro | 资产 |
+| 股票 | 加密货币 · Pro | 钱包 |
 | --- | --- | --- |
-| [<img src="docs/images/android-beta/phone/zh-light-stocks.png" width="220" alt="股票">](docs/images/android-beta/phone/zh-light-stocks.png) | [<img src="docs/images/android-beta/phone/zh-light-crypto.png" width="220" alt="加密货币 · Pro">](docs/images/android-beta/phone/zh-light-crypto.png) | [<img src="docs/images/android-beta/phone/zh-light-assets.png" width="220" alt="资产">](docs/images/android-beta/phone/zh-light-assets.png) |
+| [<img src="docs/images/android-beta/phone/zh-light-stocks.png" width="220" alt="股票">](docs/images/android-beta/phone/zh-light-stocks.png) | [<img src="docs/images/android-beta/phone/zh-light-crypto.png" width="220" alt="加密货币 · Pro">](docs/images/android-beta/phone/zh-light-crypto.png) | [<img src="docs/images/android-beta/phone/zh-light-assets.png" width="220" alt="钱包">](docs/images/android-beta/phone/zh-light-assets.png) |
 
 [平板展示图](docs/images/android-beta/tablet/zh-light-overview.png) · [更多 Android 截图](docs/images/android-beta/phone)
 

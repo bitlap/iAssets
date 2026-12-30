@@ -1,5 +1,5 @@
-• Klepněte na oznámení o novinkách. Ověřte, že se otevře správný zdroj a ostatní zůstanou označené jako nepřečtené.
-• Otevřete zprávu z oznámení. Změňte jazyk aplikace a zkontrolujte názvy akcií v části o dopadu na jednotlivé akcie.
+• V iOS 26 nebo novějším spusťte ručně tvorbu souhrnné zprávy, přehledu zpráv nebo analýzy trendů a přepněte do jiné aplikace.
+• V živé aktivitě zkontrolujte průběh a zrušte tvorbu zprávy. Po návratu do iAssets ověřte, že se proces znovu nespustí.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

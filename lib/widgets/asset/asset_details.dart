@@ -1,3 +1,5 @@
+import '../../utils/asset_calculator.dart';
+
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -18,15 +20,14 @@ class AssetDetails extends StatelessWidget {
     required this.name,
     required this.onClose,
     this.embedded = false,
+    this.actions,
   });
 
   final AssetBase asset;
   final String name;
   final VoidCallback onClose;
   final bool embedded;
-
-  static bool supports(AssetBase asset) =>
-      asset is TimeDeposit || asset is WealthProduct;
+  final Widget? actions;
 
   @override
   Widget build(BuildContext context) {
@@ -60,8 +61,10 @@ class AssetDetails extends StatelessWidget {
           calendar.format(deposit.endDate),
           sensitive: true,
         ),
-        if (deposit.autoRenew)
-          Text(AssetConfig.depositAutoRenew, style: TextStyles.caption),
+        DetailRow(
+          AssetConfig.depositAutoRenew,
+          L10n.t(deposit.autoRenew ? 'activityEnabled' : 'activityDisabled'),
+        ),
       ],
       WealthProduct product => [
         DetailAmount(L10n.t('recordsOpLabel'), money(product.totalValue)),
@@ -77,9 +80,24 @@ class AssetDetails extends StatelessWidget {
           sensitive: true,
         ),
       ],
-      _ => throw ArgumentError.value(asset.type, 'asset'),
+      _ => [
+        DetailAmount(
+          L10n.t('assetCategoryValueBalance'),
+          money(AssetCalculator.getAssetValue(asset, asset.currency)),
+        ),
+      ],
     };
-    final body = AppSheetBody(child: DetailPanel(children: rows));
+    final body = AppSheetBody(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppFormSpacing.inputField,
+        children: [
+          if (rows.isNotEmpty) DetailPanel(children: rows),
+          ?actions,
+        ],
+      ),
+    );
     if (!embedded) {
       return AppFormSheet(title: name, onClose: onClose, child: body);
     }

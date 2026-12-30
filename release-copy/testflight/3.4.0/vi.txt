@@ -1,5 +1,5 @@
-• Nhấn vào thông báo tin tức. Kiểm tra xem ứng dụng có mở đúng nguồn và các nguồn khác vẫn được đánh dấu là chưa đọc hay không.
-• Mở báo cáo từ thông báo. Đổi ngôn ngữ ứng dụng rồi kiểm tra tên cổ phiếu trong phần tác động đến từng cổ phiếu.
+• Trên iOS 26 trở lên, hãy tự bắt đầu tạo báo cáo tổng hợp, tin tức hoặc xu hướng rồi chuyển sang ứng dụng khác.
+• Xem tiến độ trong Hoạt động trực tiếp rồi hủy tạo báo cáo. Quay lại iAssets và kiểm tra xem quá trình có tự bắt đầu lại không.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

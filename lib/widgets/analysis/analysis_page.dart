@@ -113,7 +113,7 @@ enum ValuationStatus {
 }
 
 typedef DashboardInput = ({
-  Future<(List<AssetBase>, List<AssetCategory>, List<String>)> Function() load,
+  Future<(List<AssetBase>, List<AssetCategory>)> Function() load,
   double stockValue,
   double cryptoUsd,
   bool includeCrypto,
@@ -231,7 +231,7 @@ class AnalysisPageState extends State<AnalysisPage>
   final _pages = PageController(keepPage: false);
   int get _offset => widget.dashboard == null ? 0 : 2;
   late int _visibleTab = -_offset;
-  (List<AssetBase>, List<AssetCategory>, List<String>)? _balances;
+  (List<AssetBase>, List<AssetCategory>)? _balances;
   int _balanceRequest = 0;
   bool _balanceError = false;
   bool _balancesLoading = true;

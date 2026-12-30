@@ -1,5 +1,5 @@
-• Tryck på en nyhetsnotis. Kontrollera att rätt källa öppnas och att övriga källor fortfarande är markerade som olästa.
-• Öppna rapporten via notisen. Byt språk i appen och kontrollera aktienamnen i avsnittet om påverkan på enskilda aktier.
+• Starta en sammanfattande rapport, nyhetsrapport eller trendrapport manuellt i iOS 26 eller senare och byt till en annan app.
+• Följ förloppet i liveaktiviteten och avbryt rapporten. Gå tillbaka till iAssets och kontrollera att den inte startar igen.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

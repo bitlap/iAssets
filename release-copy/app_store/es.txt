@@ -9,8 +9,8 @@ Calendario de ingresos
 Acciones, fondos y ETF
 • Busca acciones, fondos y ETF en varios mercados. Registra compras y ventas, consulta las ganancias y pérdidas por separado de los dividendos netos y revisa los avisos de desdoblamientos y agrupaciones de acciones. Conserva el historial de operaciones y dividendos al cerrar una posición. Registra la misma acción en distintas cuentas y compara los costes y dividendos de cada una.
 
-Patrimonio en varias divisas
-• Agrupa efectivo, depósitos e inversiones en categorías propias. Activa recordatorios de vencimiento y simula cómo afectarían los cambios de divisa a tu patrimonio total. Registra aumentos y reducciones de saldo y traspasos entre cuentas de activos en la misma divisa. Revísalos en el historial de cambios.
+Monedero
+• Filtra por cuenta y alterna entre tarjetas y lista para consultar saldos y movimientos recientes. Distingue las tarjetas de un mismo banco por su alias o sus cuatro últimas cifras. Mantén pulsada una tarjeta para moverla. Registra ajustes de saldo y transferencias en la misma moneda. Consulta los intereses estimados y programa avisos de vencimiento.
 Toca o desliza el dedo por la gráfica de resumen para ver el valor total de los activos por fecha. Al cambiar de moneda se usan los tipos de cambio guardados ese día.
 
 Privacidad y seguridad

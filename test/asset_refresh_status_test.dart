@@ -129,7 +129,6 @@ void main() {
       MaterialApp(
         home: Scaffold(
           body: AssetsPage(
-            stockTotalValue: 0,
             currency: 'USD',
             onRefreshValuation: () => gate.future,
           ),

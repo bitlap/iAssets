@@ -1,5 +1,5 @@
-• Tippe auf eine Nachrichtenmeldung. Öffnet sich die richtige Quelle und bleiben andere Quellen als ungelesen markiert?
-• Öffne den zugehörigen Bericht über die Mitteilung. Wechsle die App-Sprache und prüfe die Aktiennamen im Abschnitt zu den Auswirkungen.
+• Starten Sie unter iOS 26 oder neuer manuell einen Gesamt-, Nachrichten- oder Trendbericht und wechseln Sie zu einer anderen App.
+• Prüfen Sie den Fortschritt in der Live-Aktivität und brechen Sie den Vorgang ab. Prüfen Sie in iAssets, dass er nicht erneut startet.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

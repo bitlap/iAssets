@@ -29,6 +29,7 @@ Future<String> researchRequest(
   int limit = 1500000,
   bool Function(Map<String, String>)? validateHeaders,
   Duration timeout = const Duration(seconds: 8),
+  Future<String> Function(Future<String>)? responseDeadline,
 }) async {
   final transport = client ?? http.Client();
   request.followRedirects = false;
@@ -73,7 +74,9 @@ Future<String> researchRequest(
         () => send().timeout(timeout),
       );
     }
-    return await send().timeout(timeout);
+    final response = send();
+    return await (responseDeadline?.call(response) ??
+        response.timeout(timeout));
   } finally {
     if (client == null) transport.close();
   }

@@ -2570,7 +2570,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                     ),
                     child: CompanyActionNotice(item: hint),
                   ),
-                const SizedBox(height: AppLayout.sectionGap),
+                const SizedBox(height: AppLayout.portfolioControlGap),
                 StockListHeader(
                   accountFilter: _hasAccounts
                       ? TradingAccountFilter(

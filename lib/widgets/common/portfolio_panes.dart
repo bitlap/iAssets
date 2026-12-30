@@ -102,8 +102,12 @@ class PortfolioPanes extends StatefulWidget {
   final bool showRefreshStatus;
   final bool reading;
 
-  static bool fits(BuildContext context, BoxConstraints box) =>
-      box.maxWidth >= 840 &&
+  static bool fits(
+    BuildContext context,
+    BoxConstraints box, {
+    double minWidth = 840,
+  }) =>
+      box.maxWidth >= minWidth &&
       box.maxHeight >= 460 &&
       MediaQuery.textScalerOf(context).scale(14) <= 20;
 

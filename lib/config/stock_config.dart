@@ -61,8 +61,7 @@ class StockConfig {
 
   // 底部标签页文案
   static String get tabStock => L10n.t('tabStock');
-  static String get tabAsset => L10n.t('tabAsset');
-  static String get assetComingSoon => L10n.t('assetComingSoon');
+  static String get tabAsset => L10n.t('institutionWalletType');
   static String get assetComingSoonDesc => L10n.t('assetComingSoonDesc');
 
   // 股票卡片文案

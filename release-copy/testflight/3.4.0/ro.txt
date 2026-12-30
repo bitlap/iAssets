@@ -1,5 +1,5 @@
-• Atinge notificarea de știri. Verifică dacă se deschide sursa corectă și dacă celelalte rămân marcate ca necitite.
-• Deschide raportul din notificare. Schimbă limba aplicației și verifică denumirile acțiunilor în secțiunea despre impact.
+• În iOS 26 sau o versiune ulterioară, pornește manual un raport de sinteză, de știri sau de tendințe și treci la altă aplicație.
+• Urmărește progresul în activitatea live și anulează generarea raportului. Revino în iAssets și verifică dacă procesul a rămas oprit.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

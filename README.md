@@ -29,7 +29,7 @@ Beta testing requires no purchase. Android is not on Google Play yet; the App St
 - **Asset forecast (3.4 beta · Pro)** — Project balances 3 months to 5 years ahead using daily snapshots. Compare up to five of ten models and [backtest](docs/forecast.md) them against past balances.
 - **Stocks** — Track costs, gains and dividends separately for each [trading account](docs/trading-accounts.md). Review [corporate actions](docs/corporate-actions.md) and keep your trade history after closing a position.
 - **Crypto (Pro)** — View Binance spot, futures and lead trader balances with read-only API access. No trading or transfer permissions are needed. JSON backups exclude credentials.
-- **Assets** — Track cash, deposits, investment products and [custom assets](docs/asset-categories.md). Set [maturity reminders](docs/asset-categories.md#到期提醒) and see how exchange rates affect your [balances by currency](docs/asset-categories.md#币种分布).
+- **[Wallet](docs/asset-categories.md) (3.4 beta)** — View balances and recent activity as cards or a list. The total at the top always includes all accounts, even when you filter by account. Use a nickname or the last four digits to tell cards from the same bank apart. Track interest and set [maturity reminders](docs/asset-categories.md#到期提醒).
 
 [AI Research](docs/ai-explore/README.md) (3.4 beta · Pro) follows news feeds and generates research reports with your chosen model. Model and search fees may apply.
 
@@ -45,9 +45,9 @@ Beta previews with sample data. Select an image to enlarge it.
 | --- | --- | --- |
 | [<img src="docs/images/iphone-17-pro/showcase/en-light-overview.webp" width="220" alt="Overview">](docs/images/iphone-17-pro/showcase/en-light-overview.webp) | [<img src="docs/images/iphone-17-pro/showcase/en-light-analysis-calendar.webp" width="220" alt="Earnings calendar">](docs/images/iphone-17-pro/showcase/en-light-analysis-calendar.webp) | [<img src="docs/images/iphone-17-pro/showcase/en-light-analysis-forecast.webp" width="220" alt="Asset forecast · Pro">](docs/images/iphone-17-pro/showcase/en-light-analysis-forecast.webp) |
 
-| Stocks | Crypto · Pro | Assets |
+| Stocks | Crypto · Pro | Wallet |
 | --- | --- | --- |
-| [<img src="docs/images/iphone-17-pro/showcase/en-light-stocks.webp" width="220" alt="Stocks">](docs/images/iphone-17-pro/showcase/en-light-stocks.webp) | [<img src="docs/images/iphone-17-pro/showcase/en-light-crypto.webp" width="220" alt="Crypto · Pro">](docs/images/iphone-17-pro/showcase/en-light-crypto.webp) | [<img src="docs/images/iphone-17-pro/showcase/en-light-assets.webp" width="220" alt="Assets">](docs/images/iphone-17-pro/showcase/en-light-assets.webp) |
+| [<img src="docs/images/iphone-17-pro/showcase/en-light-stocks.webp" width="220" alt="Stocks">](docs/images/iphone-17-pro/showcase/en-light-stocks.webp) | [<img src="docs/images/iphone-17-pro/showcase/en-light-crypto.webp" width="220" alt="Crypto · Pro">](docs/images/iphone-17-pro/showcase/en-light-crypto.webp) | [<img src="docs/images/iphone-17-pro/showcase/en-light-assets.webp" width="220" alt="Wallet">](docs/images/iphone-17-pro/showcase/en-light-assets.webp) |
 
 [iPad screenshots](docs/images/ipad-air-13/showcase/en-light-overview.webp) · [More iPhone screenshots](docs/images/iphone-17-pro)
 
@@ -57,9 +57,9 @@ Beta previews with sample data. Select an image to enlarge it.
 | --- | --- | --- |
 | [<img src="docs/images/android-beta/phone/en-light-overview.png" width="220" alt="Overview">](docs/images/android-beta/phone/en-light-overview.png) | [<img src="docs/images/android-beta/phone/en-light-analysis-calendar.png" width="220" alt="Earnings calendar">](docs/images/android-beta/phone/en-light-analysis-calendar.png) | [<img src="docs/images/android-beta/phone/en-light-analysis-forecast.png" width="220" alt="Asset forecast · Pro">](docs/images/android-beta/phone/en-light-analysis-forecast.png) |
 
-| Stocks | Crypto · Pro | Assets |
+| Stocks | Crypto · Pro | Wallet |
 | --- | --- | --- |
-| [<img src="docs/images/android-beta/phone/en-light-stocks.png" width="220" alt="Stocks">](docs/images/android-beta/phone/en-light-stocks.png) | [<img src="docs/images/android-beta/phone/en-light-crypto.png" width="220" alt="Crypto · Pro">](docs/images/android-beta/phone/en-light-crypto.png) | [<img src="docs/images/android-beta/phone/en-light-assets.png" width="220" alt="Assets">](docs/images/android-beta/phone/en-light-assets.png) |
+| [<img src="docs/images/android-beta/phone/en-light-stocks.png" width="220" alt="Stocks">](docs/images/android-beta/phone/en-light-stocks.png) | [<img src="docs/images/android-beta/phone/en-light-crypto.png" width="220" alt="Crypto · Pro">](docs/images/android-beta/phone/en-light-crypto.png) | [<img src="docs/images/android-beta/phone/en-light-assets.png" width="220" alt="Wallet">](docs/images/android-beta/phone/en-light-assets.png) |
 
 [Tablet screenshot](docs/images/android-beta/tablet/en-light-overview.png) · [More Android screenshots](docs/images/android-beta/phone)
 

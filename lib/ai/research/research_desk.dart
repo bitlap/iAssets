@@ -23,6 +23,7 @@ import '../models/model_calls.dart';
 import '../models/model_capabilities.dart';
 import '../models/research_models.dart';
 import '../models/web_research.dart';
+import '../platform/manual_report_session.dart';
 import '../platform/research_channel.dart';
 import '../storage/automation_ledger.dart';
 import '../storage/report_store.dart';
@@ -942,6 +943,12 @@ class ResearchDesk extends ChangeNotifier {
       _syncBadge();
     }
     exploreChannel.setMethodCallHandler((call) async {
+      if (call.method == 'manualReportStopped') {
+        for (final task in _manual.values.toList()) {
+          if (task._requestId == call.arguments) task.cancel();
+        }
+        return null;
+      }
       if (call.method == 'expired') {
         _epoch++;
         _feedAlerts.feeds.clear();

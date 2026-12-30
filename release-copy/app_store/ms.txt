@@ -9,8 +9,8 @@ Kalendar pendapatan
 Saham, dana dan ETF
 • Cari saham, dana dan ETF di pelbagai pasaran. Rekod belian dan jualan, semak untung rugi berasingan daripada dividen bersih serta ikuti pengumuman pecahan dan penggabungan saham. Sejarah urus niaga dan dividen masih boleh dilihat selepas kedudukan ditutup. Rekod saham yang sama dalam beberapa akaun dan bandingkan kos serta dividen mengikut akaun.
 
-Aset dalam pelbagai mata wang
-• Susun tunai, deposit dan pelaburan mengikut kategori sendiri. Tetapkan peringatan tarikh matang dan anggarkan kesan perubahan kadar tukaran terhadap jumlah aset. Rekod kenaikan dan pengurangan baki serta pindahan antara akaun aset dalam mata wang yang sama. Semak dalam sejarah perubahan.
+Dompet
+• Tapis mengikut akaun dan lihat baki serta aktiviti terkini dalam paparan kad atau senarai. Bezakan kad daripada bank yang sama dengan nama ringkas atau empat digit terakhir. Tekan lama dan seret untuk menyusun semula. Catat pelarasan baki dan pindahan dalam mata wang yang sama. Semak anggaran faedah dan tetapkan peringatan tarikh matang deposit.
 Ketik atau seret pada carta ringkasan untuk melihat jumlah nilai aset mengikut tarikh. Apabila mata wang ditukar, kadar yang disimpan bagi setiap hari digunakan.
 
 Privasi dan keselamatan

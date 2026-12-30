@@ -597,7 +597,7 @@ void main() {
       await IcloudStorage.saveAssets([
         CashAccount(id: 'checking', currency: 'USD', balance: cash),
       ]);
-      final (assets, _, _) = await AssetDataManager.loadCategoryState();
+      final (assets, _) = await AssetDataManager.loadCategoryState();
       final startedAt = DateTime.now();
       final frame = PortfolioDay.current(
         assets,
@@ -633,7 +633,7 @@ void main() {
       {},
     );
     final old = await IcloudStorage.loadStockSnapshot();
-    final (assets, _, _) = await AssetDataManager.loadCategoryState();
+    final (assets, _) = await AssetDataManager.loadCategoryState();
     final started = DateTime.now();
     final frame = PortfolioDay.current(
       assets,

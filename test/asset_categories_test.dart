@@ -5,13 +5,11 @@ import 'package:assets/l10n/l10n.dart';
 
 import 'package:assets/models/asset_account.dart';
 import 'package:assets/models/asset_category.dart';
-import 'package:assets/models/asset_flat_item.dart';
 import 'package:assets/services/asset_data_manager.dart';
 import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/services/pro_service.dart';
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/utils/asset_calculator.dart';
-import 'package:assets/utils/asset_reorder_util.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/core_fixtures.dart';
@@ -40,11 +38,9 @@ void main() {
     expect(old.toJson().containsKey('categoryId'), isFalse);
     expect(AssetCalculator.getAssetValue(old, old.currency), 1060);
     await IcloudStorage.saveAssets([old]);
-    final (assets, categories, order) =
-        await AssetDataManager.loadCategoryState();
+    final (assets, categories) = await AssetDataManager.loadCategoryState();
     expect(assets.single.categoryKey, 'timeDeposit');
     expect(categories.any((item) => item.id == 'timeDeposit'), isTrue);
-    expect(order, contains('timeDeposit'));
   });
 
   test('regional templates contain only their own categories', () {
@@ -110,7 +106,7 @@ void main() {
     }
   });
 
-  test('旧默认别名加载及排序保存不改资产、不补记分类变化', () async {
+  test('旧默认别名加载及分类保存不改资产、不补记分类变化', () async {
     final deposit = AssetCategory.builtIns.firstWhere(
       (c) => c.id == 'timeDeposit',
     );
@@ -128,8 +124,9 @@ void main() {
       ),
     ], restoredActivity: []);
     final before = (await IcloudStorage.loadAssets()).single.toJson();
-    final (assets, categories, order) =
-        await AssetDataManager.loadCategoryState(renewDeposits: false);
+    final (assets, categories) = await AssetDataManager.loadCategoryState(
+      renewDeposits: false,
+    );
     addTearDown(() => L10n.applyLanguage('zh'));
     L10n.applyLanguage('en');
     expect(
@@ -138,10 +135,7 @@ void main() {
       ),
       'Time Deposit',
     );
-    await AssetDataManager.saveCategoryState(
-      categories,
-      order.reversed.toList(),
-    );
+    await AssetDataManager.saveCategoryState(categories);
     expect(assets.single.toJson(), before);
     expect((await IcloudStorage.loadAssets()).single.toJson(), before);
     expect(await IcloudStorage.loadAssetActivity(), isEmpty);
@@ -163,19 +157,18 @@ void main() {
       durationMonths: 12,
     );
     final original = AssetCalculator.getAssetValue(asset, asset.currency);
-    await AssetDataManager.saveCategoryState(
-      [...AssetCategory.builtIns, category],
-      [...AssetType.values.map((type) => type.name), category.id],
-    );
+    await AssetDataManager.saveCategoryState([
+      ...AssetCategory.builtIns,
+      category,
+    ]);
     await IcloudStorage.saveAssets([asset]);
 
     final renamed = category.renamed('Pension');
-    await AssetDataManager.saveCategoryState(
-      [...AssetCategory.builtIns, renamed],
-      [...AssetType.values.map((type) => type.name), category.id],
-    );
-    final (assets, categories, order) =
-        await AssetDataManager.loadCategoryState();
+    await AssetDataManager.saveCategoryState([
+      ...AssetCategory.builtIns,
+      renamed,
+    ]);
+    final (assets, categories) = await AssetDataManager.loadCategoryState();
     expect(assets.single.categoryKey, category.id);
     expect(assets.single.type, AssetType.timeDeposit);
     expect(
@@ -186,11 +179,10 @@ void main() {
       categories.firstWhere((item) => item.id == category.id).customName,
       'Pension',
     );
-    expect(order.last, category.id);
     expect((await SettingsService.getAll())['asset_categories'], isA<List>());
   });
 
-  test('custom categories govern free quota and independent sorting', () {
+  test('custom categories govern free quota', () {
     final a = CashAccount(id: 'a', categoryId: 'template.property');
     final b = CashAccount(id: 'b', categoryId: 'template.property');
     final c = CashAccount(id: 'c');
@@ -207,42 +199,6 @@ void main() {
         categoryId: 'template.property',
       ),
       isFalse,
-    );
-    final categories = [
-      ...AssetCategory.builtIns,
-      AssetCategory.globalTemplates.firstWhere(
-        (category) => category.id == 'template.property',
-      ),
-    ];
-    final flat = AssetDataManager.buildCategoryFlatItems(
-      assets,
-      categories,
-      ['template.property', 'cash'],
-      {'template.property'},
-    );
-    expect(flat.whereType<SectionHeader>().map((item) => item.categoryId), [
-      'template.property',
-      'cash',
-    ]);
-    expect(findCategorySectionRange(flat, 'template.property'), (0, 3));
-    expect(
-      reorderCategorySectionOrder(
-        ['template.property', 'timeDeposit', 'cash'],
-        flat,
-        'template.property',
-        0,
-        3,
-      ),
-      ['cash', 'template.property', 'timeDeposit'],
-    );
-    expect(
-      reorderCategoryAssets(
-        assets,
-        a,
-        'template.property',
-        1,
-      ).map((item) => item.id),
-      ['b', 'a', 'c'],
     );
     expect(
       free.canAddAsset([

@@ -1,6 +1,7 @@
+import 'support/wallet_test_actions.dart';
+
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
-import 'package:assets/widgets/common/action_sheet.dart';
 
 import 'dart:convert';
 import 'dart:io';
@@ -54,23 +55,7 @@ Future<void> settleStorage(WidgetTester tester) async {
 }
 
 Future<void> openCardMenu(WidgetTester tester, String assetId) async {
-  final section = find.byKey(const ValueKey('section_custom.savings'));
-  await tester.tap(section);
-  await tester.pumpAndSettle();
-  final card = find.byKey(ValueKey('asset_$assetId'));
-  await tester.ensureVisible(card);
-  final trigger = find.byKey(ValueKey('asset-actions-$assetId'));
-  final anchor = tester.getRect(trigger);
-  await tester.tap(trigger);
-  await tester.pumpAndSettle();
-  final items = find.byType(AppSheetAction);
-  final bounds = tester
-      .getRect(items.first)
-      .expandToInclude(tester.getRect(items.last));
-  expect(
-    bounds.bottom <= anchor.top - 4 || bounds.top >= anchor.bottom + 4,
-    isTrue,
-  );
+  await openWalletAsset(tester, assetId);
 }
 
 void main() {
@@ -202,31 +187,21 @@ void main() {
         ];
         await tester.runAsync(() async {
           await IcloudStorage.saveAssets(originals);
-          await AssetDataManager.saveCategoryState(
-            [
-              ...AssetCategory.builtIns,
-              const AssetCategory(
-                id: 'custom.savings',
-                calculationType: AssetType.timeDeposit,
-                labelKey: 'timeDeposit',
-                customName: 'Savings category',
-              ),
-            ],
-            ['custom.savings'],
-          );
+          await AssetDataManager.saveCategoryState([
+            ...AssetCategory.builtIns,
+            const AssetCategory(
+              id: 'custom.savings',
+              calculationType: AssetType.timeDeposit,
+              labelKey: 'timeDeposit',
+              customName: 'Savings category',
+            ),
+          ]);
         });
-        await tester.pumpWidget(
-          host(const AssetsPage(stockTotalValue: 0, currency: 'USD')),
-        );
+        await tester.pumpWidget(host(const AssetsPage(currency: 'USD')));
         await settleStorage(tester);
         await openCardMenu(tester, 'deposit');
-        final actions = tester
-            .widgetList<AppSheetAction>(find.byType(AppSheetAction))
-            .toList();
-        expect(actions, hasLength(4));
-        expect(actions.first.title, L10n.t('assetEdit'));
+        expect(find.text(L10n.t('assetEdit')), findsOneWidget);
         expect(find.text(L10n.t('reminderTitle')), findsOneWidget);
-        expect(actions.every((action) => action.onTap != null), isTrue);
         expect(find.text(L10n.t('assetCategoryMove')), findsOneWidget);
         expect(find.byType(TextField), findsNothing);
         await tester.tap(find.text(L10n.t('depositRollover')));
@@ -280,13 +255,11 @@ void main() {
         CashAccount(id: 'cash', categoryId: 'custom.savings', balance: 50),
       ]),
     );
-    await tester.pumpWidget(
-      host(const AssetsPage(stockTotalValue: 0, currency: 'USD')),
-    );
+    await tester.pumpWidget(host(const AssetsPage(currency: 'USD')));
     await settleStorage(tester);
     await openCardMenu(tester, 'cash');
     expect(find.text(L10n.t('depositRollover')), findsNothing);
-    expect(find.byType(AppSheetAction), findsNWidgets(2));
+    expect(find.text(L10n.t('assetEdit')), findsOneWidget);
     expect(find.text(L10n.t('assetCategoryMove')), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());
     await drainTestStorage(tester);
@@ -296,9 +269,7 @@ void main() {
     await tester.runAsync(() async {
       await IcloudStorage.saveAssets([deposit(start: DateTime.now())]);
     });
-    await tester.pumpWidget(
-      host(const AssetsPage(stockTotalValue: 0, currency: 'USD')),
-    );
+    await tester.pumpWidget(host(const AssetsPage(currency: 'USD')));
     await settleStorage(tester);
     await openCardMenu(tester, 'deposit');
     expect(find.text(L10n.t('assetCategoryMove')), findsOneWidget);
@@ -312,9 +283,7 @@ void main() {
   ) async {
     final original = deposit();
     await tester.runAsync(() => IcloudStorage.saveAssets([original]));
-    await tester.pumpWidget(
-      host(const AssetsPage(stockTotalValue: 0, currency: 'USD')),
-    );
+    await tester.pumpWidget(host(const AssetsPage(currency: 'USD')));
     await settleStorage(tester);
     await openCardMenu(tester, 'deposit');
     await tester.tap(find.text(L10n.t('depositRollover')));

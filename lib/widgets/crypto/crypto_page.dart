@@ -6,7 +6,6 @@ import '../common/portfolio_panes.dart';
 import '../../utils/center_toast.dart';
 import '../common/app_borders.dart';
 import '../common/app_tap_surface.dart';
-import '../common/portfolio_section_heading.dart';
 import '../common/summary_metric.dart';
 import '../common/sliver_empty_state.dart';
 import '../common/floating_bottom_bar.dart';
@@ -291,13 +290,8 @@ class CryptoPageState extends State<CryptoPage>
                           ),
                         ),
                       ),
-                      const SizedBox(height: AppLayout.sectionGap),
-                      PortfolioSectionHeading(
-                        title: Text(
-                          L10n.exchangeAccount,
-                          style: TextStyles.sectionTitle,
-                        ),
-                      ),
+                      if (wide || widget.store.storageError != null)
+                        const SizedBox(height: AppLayout.portfolioControlGap),
                       if (widget.store.storageError != null)
                         Text(
                           cryptoError(widget.store.storageError!),
@@ -334,35 +328,39 @@ class CryptoPageState extends State<CryptoPage>
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   sliver: SliverList.list(
                     children: [
-                      if (!wide) const SizedBox(height: AppLayout.sectionGap),
+                      if (!wide)
+                        const SizedBox(height: AppLayout.portfolioControlGap),
                       if (!wide && connections.length > 1)
-                        AppFilterDropdown<String>(
-                          value: active,
-                          items: [
-                            DropdownMenuItem(
-                              value: null,
-                              child: Text(
-                                L10n.t('cryptoAll'),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                            ...connections.map(
-                              (c) => DropdownMenuItem(
-                                value: c.id,
+                        Semantics(
+                          label: L10n.exchangeAccount,
+                          child: AppFilterDropdown<String>(
+                            value: active,
+                            items: [
+                              DropdownMenuItem(
+                                value: null,
                                 child: Text(
-                                  '${cryptoExchangeName(c.exchange)}-${c.name}',
+                                  L10n.t('cryptoAll'),
                                   maxLines: 1,
-                                  softWrap: false,
                                   overflow: TextOverflow.ellipsis,
                                 ),
                               ),
-                            ),
-                          ],
-                          onChanged: (v) => setState(() => _connection = v),
+                              ...connections.map(
+                                (c) => DropdownMenuItem(
+                                  value: c.id,
+                                  child: Text(
+                                    '${cryptoExchangeName(c.exchange)}-${c.name}',
+                                    maxLines: 1,
+                                    softWrap: false,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                              ),
+                            ],
+                            onChanged: (v) => setState(() => _connection = v),
+                          ),
                         ),
                       if (!wide && connections.length > 1)
-                        const SizedBox(height: AppLayout.sectionGap),
+                        const SizedBox(height: AppLayout.portfolioControlGap),
                       SingleChildScrollView(
                         scrollDirection: Axis.horizontal,
                         child: Row(
@@ -391,7 +389,7 @@ class CryptoPageState extends State<CryptoPage>
                         ),
                       ),
                       if (_tab != 0)
-                        const SizedBox(height: AppLayout.sectionGap),
+                        const SizedBox(height: AppLayout.portfolioControlGap),
                       if (_tab != 0)
                         TextField(
                           controller: _searchController,
@@ -437,11 +435,13 @@ class CryptoPageState extends State<CryptoPage>
                             ),
                           ),
                         ),
-                      ...content.take(
-                        content.length - (trailingEmpty == null ? 0 : 1),
-                      ),
                     ],
                   ),
+                ),
+                SliverList.list(
+                  children: content
+                      .take(content.length - (trailingEmpty == null ? 0 : 1))
+                      .toList(),
                 ),
                 if (connections.isEmpty)
                   SliverEmptyState(
@@ -539,91 +539,107 @@ class CryptoPageState extends State<CryptoPage>
     // 账户标题到内容与主要组件一致，后续卡片使用紧凑间距。
     return [
       for (final (index, detail) in details.indexed) ...[
-        if (!last || detail is! _CryptoEmptyResults)
+        if (last && detail is _CryptoEmptyResults)
+          detail
+        else ...[
           SizedBox(
             height: index == 0 ? AppLayout.sectionGap : AppLayout.listItemGap,
           ),
-        detail,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: detail,
+          ),
+        ],
       ],
     ];
   }
 
-  Widget _connectionStatus(ExchangeConnection c, {required bool showTotal}) {
-    final error = widget.store.errors[c.id];
+  Future<void> _showConnectionMenu(
+    BuildContext anchor,
+    ExchangeConnection c,
+  ) async {
     final removeLabel = L10n.t('cryptoRemove');
-    final menuTextStyle = DefaultTextStyle.of(context).style
+    final menuTextStyle = DefaultTextStyle.of(anchor).style
         .merge(TextStyles.bodyRegular)
         .copyWith(color: AppColors.danger);
+    final action = await showAppMenu<String>(
+      context: anchor,
+      menuPadding: const EdgeInsets.symmetric(vertical: 4),
+      constraints: appTextMenuConstraints(anchor, [removeLabel], menuTextStyle),
+      items: [
+        PopupMenuItem(
+          value: 'remove',
+          height: 48,
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          child: Center(
+            child: Text(
+              removeLabel,
+              textAlign: TextAlign.center,
+              style: menuTextStyle,
+            ),
+          ),
+        ),
+      ],
+    );
+    if (anchor.mounted && action == 'remove') await _remove(c);
+  }
+
+  Widget _connectionStatus(ExchangeConnection c, {required bool showTotal}) {
+    final error = widget.store.errors[c.id];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: CryptoStyle.tint(
+        Padding(
+          padding: const EdgeInsetsDirectional.only(
+            start: 16,
+            end: AppLayout.portfolioActionInset,
+          ),
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: CryptoStyle.tint(
+                    c.role == CryptoAccountRole.lead
+                        ? CryptoStyle.lead
+                        : CryptoStyle.futures,
+                  ),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Icon(
                   c.role == CryptoAccountRole.lead
+                      ? Icons.groups_outlined
+                      : Icons.account_balance_wallet_outlined,
+                  size: 18,
+                  color: c.role == CryptoAccountRole.lead
                       ? CryptoStyle.lead
                       : CryptoStyle.futures,
                 ),
-                borderRadius: BorderRadius.circular(10),
               ),
-              child: Icon(
-                c.role == CryptoAccountRole.lead
-                    ? Icons.groups_outlined
-                    : Icons.account_balance_wallet_outlined,
-                size: 18,
-                color: c.role == CryptoAccountRole.lead
-                    ? CryptoStyle.lead
-                    : CryptoStyle.futures,
-              ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(c.name, style: TextStyles.subtitle),
-                  if (showTotal) _accountTotal(c),
-                ],
-              ),
-            ),
-            AppPopupMenuButton<String>(
-              key: ValueKey('account-menu-${c.id}'),
-              tooltip: L10n.t('opMoreActions'),
-              menuPadding: const EdgeInsets.symmetric(vertical: 4),
-              constraints: appTextMenuConstraints(context, [
-                removeLabel,
-              ], menuTextStyle),
-              onSelected: (_) => _remove(c),
-              itemBuilder: (_) => [
-                PopupMenuItem(
-                  value: 'remove',
-                  height: 48,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 10,
-                  ),
-                  child: Center(
-                    child: Text(
-                      removeLabel,
-                      textAlign: TextAlign.center,
-                      style: menuTextStyle,
-                    ),
-                  ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(c.name, style: TextStyles.subtitle),
+                    if (showTotal) _accountTotal(c),
+                  ],
                 ),
-              ],
-              child: SizedBox.square(
-                dimension: 44,
-                child: Icon(Icons.more_horiz, color: AppColors.textSecondary),
               ),
-            ),
-          ],
+              Builder(
+                builder: (anchor) => portfolioActionButton(
+                  key: ValueKey('account-menu-${c.id}'),
+                  tooltip: L10n.t('opMoreActions'),
+                  icon: Icons.more_horiz,
+                  onPressed: () => _showConnectionMenu(anchor, c),
+                ),
+              ),
+            ],
+          ),
         ),
         if (error != null)
           Padding(
-            padding: const EdgeInsets.only(top: AppLayout.sectionGap),
+            padding: const EdgeInsets.fromLTRB(16, AppLayout.sectionGap, 16, 0),
             child: Text(
               cryptoError(error),
               style: TextStyles.bodySmall.copyWith(color: AppColors.danger),

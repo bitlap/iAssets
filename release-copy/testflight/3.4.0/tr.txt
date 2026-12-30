@@ -1,5 +1,5 @@
-• Haber bildirimine dokunun. Doğru kaynağın açıldığını ve diğer kaynakların okunmadı olarak işaretli kaldığını kontrol edin.
-• Bildirime dokunarak ilgili raporu açın. Uygulama dilini değiştirip hisse bazında etki bölümündeki hisse adlarını kontrol edin.
+• iOS 26 veya daha yeni bir sürümde özet, haber veya eğilim raporunu elle başlatıp başka bir uygulamaya geçin.
+• Canlı Etkinlik’te ilerlemeyi kontrol edin ve raporu iptal edin. iAssets’a döndüğünüzde işlemin yeniden başlamadığını doğrulayın.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler hesap verilerini içeren biçim 4 yedeklerini içe aktaramaz. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

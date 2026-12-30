@@ -1,5 +1,5 @@
-• Toque em uma notificação de notícias. Confira se a fonte correta abre e se as outras continuam marcadas como não lidas.
-• Abra o relatório pela notificação. Mude o idioma do app e confira os nomes das ações na seção de impacto.
+• No iOS 26 ou posterior, inicie manualmente um relatório de síntese, notícias ou tendências e troque de app.
+• Confira o progresso na Atividade ao Vivo e cancele a geração. Volte ao iAssets e verifique se ela não recomeçou.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

@@ -9,8 +9,8 @@ Kalender pendapatan
 Saham, reksa dana, dan ETF
 • Cari saham, reksa dana, dan ETF di berbagai pasar. Catat pembelian dan penjualan, lihat laba rugi terpisah dari dividen bersih, serta pantau pemecahan dan penggabungan saham. Riwayat transaksi dan dividen tetap tersedia setelah posisi ditutup. Catat saham yang sama di beberapa akun dan bandingkan biaya serta dividen tiap akun.
 
-Aset dalam berbagai mata uang
-• Kelompokkan kas, deposito, dan investasi sesuai kebutuhan. Atur pengingat jatuh tempo dan simulasikan dampak perubahan kurs terhadap total aset. Catat penambahan dan pengurangan saldo serta pemindahan antar akun aset dengan mata uang yang sama. Lihat hasilnya di riwayat perubahan.
+Dompet
+• Filter berdasarkan rekening dan lihat saldo serta aktivitas terbaru dalam tampilan kartu atau daftar. Bedakan kartu dari bank yang sama dengan nama panggilan atau empat digit terakhir. Tekan lama lalu seret untuk mengubah urutan. Catat penyesuaian saldo dan transfer dalam mata uang yang sama. Lihat perkiraan bunga dan atur pengingat jatuh tempo deposito.
 Ketuk atau geser pada grafik ringkasan untuk melihat nilai total aset per tanggal. Saat mata uang berubah, kurs yang tersimpan untuk tiap hari digunakan.
 
 Privasi dan keamanan

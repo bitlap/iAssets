@@ -9,8 +9,8 @@ Calendar venituri
 Acțiuni, fonduri și ETF-uri
 • Caută acțiuni, fonduri și ETF-uri pe mai multe piețe. Notează cumpărările și vânzările, vezi câștigurile și pierderile separat de dividendele nete și urmărește divizările și consolidările de acțiuni. Istoricul tranzacțiilor și dividendelor rămâne disponibil după închiderea poziției. Înregistrează aceeași acțiune în mai multe conturi și compară costurile și dividendele pe cont.
 
-Active în mai multe valute
-• Grupează numerarul, depozitele și investițiile în categorii proprii. Setează mementouri pentru scadențe și estimează efectul cursului valutar asupra totalului. Înregistrează creșterile și scăderile de sold și transferurile între conturi de active în aceeași monedă. Verifică-le în istoricul modificărilor.
+Portofel
+• Filtrați după cont și consultați soldurile și tranzacțiile recente pe carduri sau într-o listă. Deosebiți cardurile aceleiași bănci după nume sau ultimele patru cifre. Apăsați lung și trageți pentru a schimba ordinea. Înregistrați ajustări de sold și transferuri în aceeași monedă. Verificați dobânda estimată și setați mementouri pentru scadența depozitelor.
 Atingeți graficul de ansamblu sau glisați pe el pentru a vedea valoarea totală a activelor pe zile. La schimbarea monedei se folosesc cursurile salvate în ziua respectivă.
 
 Confidențialitate și securitate

@@ -49,7 +49,6 @@ import 'services/pro_service.dart';
 import 'services/platform/platform_services.dart';
 import 'services/crypto/crypto_store.dart';
 import 'services/exchange_rate_service.dart';
-import 'utils/currency_util.dart';
 import 'utils/asset_calculator.dart';
 import 'widgets/crypto/crypto_page.dart';
 import 'utils/logo_cacher.dart';
@@ -771,7 +770,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     final cryptoUsd = includeCrypto ? _crypto.totalUsd.toDouble() : 0.0;
 
     final assetRevision = IcloudStorage.assetRevision.value;
-    final (assets, categories, _) = await AssetDataManager.loadCategoryState();
+    final (assets, categories) = await AssetDataManager.loadCategoryState();
     final fx = ExchangeRateService();
     if (!fx.canSample &&
         (assets.any(
@@ -859,8 +858,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       return;
     }
     try {
-      final (assets, categories, _) =
-          await AssetDataManager.loadCategoryState();
+      final (assets, categories) = await AssetDataManager.loadCategoryState();
       if (!mounted || generation != _widgetSnapshotGeneration) return;
       final other = AssetCalculator.calculateTotalAssets(
         assets,
@@ -891,15 +889,6 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     _syncStockTotalValue();
     _scheduleWidgetSnapshot();
     if (mounted) setState(() {});
-  }
-
-  DateTime? get _assetUpdatedAt {
-    final times = [
-      _stockKey.currentState?.lastRefreshedAt,
-      if (_showCrypto) _crypto.oldestUpdate,
-      ExchangeRateService().lastUpdatedAt,
-    ].whereType<DateTime>().toList()..sort();
-    return times.firstOrNull;
   }
 
   Future<void> _changeCurrency(String currency, {bool notify = true}) async {
@@ -1042,7 +1031,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                       cryptoTitle: L10n.t('cryptoTitle'),
                       cryptoUpdatedAt: _crypto.oldestUpdate,
                       assetTitle: StockConfig.tabAsset,
-                      assetUpdatedAt: _assetUpdatedAt,
+                      assetUpdatedAt: ExchangeRateService().lastUpdatedAt,
                       onBackup: () =>
                           _stockKey.currentState?.showBackupDialog(),
                       onSettings: () =>
@@ -1201,30 +1190,10 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                             ),
                             AssetsPage(
                               key: _assetKey,
-                              stocks:
-                                  _stockKey.currentState?.stocks ?? const [],
-                              onViewTab: _onTabChanged,
-                              stockTotalValue: _stockTotalValue,
-                              stockUsesExchangeRates:
-                                  _stockKey.currentState?.usesExchangeRates ??
-                                  false,
-                              stockUpdatedAt:
-                                  _stockKey.currentState?.lastRefreshedAt,
-                              cryptoTotalValue: CurrencyUtil.convertCurrency(
-                                _showCrypto ? _crypto.totalUsd.toDouble() : 0,
-                                'USD',
-                                _selectedCurrency,
-                              ),
-                              cryptoIncomplete:
-                                  _showCrypto && _crypto.incomplete,
-                              cryptoUpdatedAt: _showCrypto
-                                  ? _crypto.oldestUpdate
-                                  : null,
+                              stockCount:
+                                  _stockKey.currentState?.stocks.length ?? 0,
                               onRefreshValuation: () =>
-                                  _sampleOverviewFromCurrentInputs(
-                                    refreshCrypto: _showCrypto,
-                                    forceCrypto: _showCrypto,
-                                  ),
+                                  _sampleOverviewFromCurrentInputs(),
                               currency: _selectedCurrency,
                               onHeaderChanged: _refreshHeader,
                             ),

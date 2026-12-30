@@ -1,5 +1,5 @@
-• Tocca una notifica delle notizie. Verifica che si apra la fonte corretta e che le altre restino contrassegnate come non lette.
-• Apri il report dalla notifica. Cambia la lingua dell’app e controlla i nomi dei titoli nella sezione sull’impatto.
+• Su iOS 26 o versioni successive, avvia manualmente un report di sintesi, sulle notizie o sulle tendenze e passa a un’altra app.
+• Controlla l’avanzamento nell’attività in tempo reale e annulla la creazione. Torna in iAssets e verifica che non riparta.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

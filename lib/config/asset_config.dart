@@ -75,9 +75,6 @@ class AssetConfig {
   static String get deleteConfirm => L10n.t('deleteConfirm');
 
   // 定期存款
-  static String get daysRemaining => L10n.t('daysRemaining');
-  static String remainingDays(int days) =>
-      L10n.counted('daysRemaining', days, parameter: 'days');
   static String get expired => L10n.t('expired');
   static String get durationMonths => L10n.t('durationMonths');
   static String monthDuration(int months) =>
@@ -87,19 +84,15 @@ class AssetConfig {
   static String get depositMaturityDate => L10n.t('depositMaturityDate');
   static String get depositRollover => L10n.t('depositRollover');
   static String get depositRolloverHint => L10n.t('depositRolloverHint');
-  static String get assetActions => L10n.t('assetActions');
   static String get assetSaveFailed => L10n.t('assetSaveFailed');
 
   // 头部/卡片
   static String get assetCountLabel => L10n.t('assetCountLabel');
-  static String get assetSubtitleRefresh => L10n.t('assetSubtitleRefresh');
-  static String get depositWealthLabel => L10n.t('depositWealthLabel');
   static String get createdLabel => L10n.t('createdLabel');
   static String get updatedLabel => L10n.t('updatedLabel');
 
   // 展示分类
   static String get categoryChoose => L10n.t('assetCategoryChoose');
-  static String get categoryManage => L10n.t('assetCategoryManage');
   static String get categoryMove => L10n.t('assetCategoryMove');
   static String get categoryTemplates => L10n.t('assetCategoryTemplates');
   static String get categoryCustom => L10n.t('assetCategoryCustom');

@@ -177,11 +177,10 @@ void main() {
     () async {
       for (var month = 1; month <= 12; month++) {
         final demo = DemoPortfolio(DateTime(2028, month + 1, 0), seed: month);
-        final (assets, categories, order) = await demo.loadCategoryState(
+        final (assets, categories) = await demo.loadCategoryState(
           renewDeposits: false,
         );
         expect(assets.map((a) => a.id).toSet(), hasLength(assets.length));
-        expect(order, categories.map((c) => c.id));
         final ids = assets.map((a) => a.institutionId).whereType<String>();
         expect(
           ids,

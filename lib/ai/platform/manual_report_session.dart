@@ -1,0 +1,134 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../l10n/l10n.dart';
+import '../core/research_limits.dart';
+import 'research_channel.dart';
+
+/// A single Dart pipeline owns each request. The iOS host only extends its
+/// execution time and mirrors non-sensitive, localized progress.
+class ManualReportSession {
+  ManualReportSession._(this._id, this._continued);
+
+  final String? _id;
+  final bool _continued;
+  bool _finished = false;
+  final _pending = <Completer<String>>{};
+
+  static Future<ManualReportSession> begin({
+    required String requestId,
+    required String title,
+  }) async {
+    String? id;
+    try {
+      id = await exploreChannel.invokeMethod<String>('beginManualReport', {
+        'id': requestId,
+        'title': title,
+        'subtitle': L10n.t('aiGenerating'),
+      });
+    } on PlatformException {
+      // The report can still run in the foreground.
+    } on MissingPluginException {
+      // A host without background execution support.
+    }
+    return ManualReportSession._(id, id == requestId);
+  }
+
+  int _start = 0, _end = 1000, _units = 0;
+  String? _stage;
+
+  /// Divide a phase among real batches or sources. Index is zero-based.
+  void segment(int from, int to, {int index = 0, int total = 1}) {
+    if (total <= 0) return;
+    _start = from + (to - from) * index ~/ total;
+    _end = from + (to - from) * (index + 1) ~/ total;
+  }
+
+  void progress(String key, {double? fraction}) {
+    if (!_continued || _finished) return;
+    final part =
+        fraction ??
+        switch (key) {
+          'reportReading' => .30,
+          'reportWriting' || 'reportTrending' || 'reportCombining' => .55,
+          'reportSaving' => .95,
+          _ => 0.0,
+        };
+    final value = (_start + (_end - _start) * part).floor().clamp(_units, 999);
+    if (value == _units && key == _stage) return;
+    _units = value;
+    _stage = key;
+    unawaited(
+      _signal('manualReportProgress', {
+        'units': value,
+        'subtitle': L10n.t(key),
+      }),
+    );
+  }
+
+  Future<void> _signal(String name, Map<String, Object> fields) async {
+    if (_id == null) return;
+    try {
+      await exploreChannel.invokeMethod<void>(name, {'id': _id, ...fields});
+    } on PlatformException {
+      // A system UI update must not fail the model request.
+    } on MissingPluginException {
+      // The host detached.
+    }
+  }
+
+  Future<void> finish({bool success = false}) async {
+    if (_finished) return;
+    _finished = true;
+    for (final pending in _pending) {
+      if (!pending.isCompleted) {
+        pending.completeError(StateError('Report stopped'));
+      }
+    }
+    await _signal('endManualReport', {'success': success});
+  }
+
+  /// Keep receiving data in the background. Suspend only the local deadline,
+  /// retaining the foreground time already spent across multiple app switches.
+  Future<String> waitForModel(Future<String> response) {
+    const budget = ResearchLimits.modelTimeout;
+    final elapsed = Stopwatch();
+    final result = Completer<String>();
+    _pending.add(result);
+    Timer? timer;
+    void update(AppLifecycleState? state) {
+      if (state == AppLifecycleState.hidden ||
+          state == AppLifecycleState.paused) {
+        elapsed.stop();
+        timer?.cancel();
+        timer = null;
+      } else {
+        elapsed.start();
+        timer ??= Timer(budget - elapsed.elapsed, () {
+          if (!result.isCompleted) {
+            result.completeError(TimeoutException('Model request', budget));
+          }
+        });
+      }
+    }
+
+    final listener = AppLifecycleListener(onStateChange: update);
+    update(WidgetsBinding.instance.lifecycleState);
+    response.then(
+      (value) {
+        if (!result.isCompleted) result.complete(value);
+      },
+      onError: (Object error, StackTrace stack) {
+        if (!result.isCompleted) result.completeError(error, stack);
+      },
+    );
+    if (_finished) result.completeError(StateError('Report stopped'));
+    return result.future.whenComplete(() {
+      timer?.cancel();
+      _pending.remove(result);
+      listener.dispose();
+    });
+  }
+}

@@ -1,0 +1,211 @@
+import 'dart:async';
+
+import 'package:assets/ai/core/research_failure.dart';
+import 'package:assets/ai/core/research_limits.dart';
+import 'package:assets/ai/feeds/feed_source.dart';
+import 'package:assets/ai/platform/manual_report_session.dart';
+import 'package:assets/ai/platform/research_channel.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  final messenger =
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+  setUp(
+    () => messenger.setMockMethodCallHandler(exploreChannel, (_) async => null),
+  );
+  tearDown(() => messenger.setMockMethodCallHandler(exploreChannel, null));
+
+  void background(WidgetTester tester) {
+    for (final state in [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(state);
+    }
+  }
+
+  void foreground(WidgetTester tester) {
+    for (final state in [
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(state);
+    }
+  }
+
+  testWidgets('suspension does not expire or resend a manual model POST', (
+    tester,
+  ) async {
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    final released = <String>[];
+    messenger.setMockMethodCallHandler(exploreChannel, (call) async {
+      if (call.method == 'beginManualReport') return 'lease';
+      expect(call.method, 'endManualReport');
+      released.add(call.arguments['id'] as String);
+      return null;
+    });
+    final session = await ManualReportSession.begin(
+      requestId: 'lease',
+      title: 'Generate report',
+    );
+    final pending = Completer<http.Response>();
+    var sends = 0;
+    final result = researchRequest(
+      http.Request('POST', Uri.https('example.com', '/report')),
+      client: MockClient((_) {
+        sends++;
+        return pending.future;
+      }),
+      responseDeadline: session.waitForModel,
+    );
+    await tester.pump();
+    background(tester);
+    await tester.pump(const Duration(minutes: 2));
+    foreground(tester);
+    await tester.pump(const Duration(seconds: 1));
+    pending.complete(http.Response('done', 200));
+    expect(await result, 'done');
+    expect(sends, 1);
+    await session.finish();
+    expect(released, ['lease']);
+  });
+
+  testWidgets(
+    'background completion and service errors are delivered without waiting for resume',
+    (tester) async {
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      final session = await ManualReportSession.begin(
+        requestId: 'lease',
+        title: 'Generate report',
+      );
+      background(tester);
+      final response = Completer<String>();
+      final result = session.waitForModel(response.future);
+      await tester.pump(const Duration(minutes: 1));
+      response.complete('report');
+      expect(await result, 'report');
+      final error = ResearchFailure.httpStatus(504);
+      await expectLater(
+        session.waitForModel(Future.error(error)),
+        throwsA(same(error)),
+      );
+      foreground(tester);
+      await session.finish();
+    },
+  );
+
+  testWidgets(
+    'a stalled request still times out after returning and ignores late errors',
+    (tester) async {
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      final session = await ManualReportSession.begin(
+        requestId: 'lease',
+        title: 'Generate report',
+      );
+      final pending = Completer<String>();
+      final failure = expectLater(
+        session.waitForModel(pending.future),
+        throwsA(isA<TimeoutException>()),
+      );
+      background(tester);
+      await tester.pump(const Duration(minutes: 2));
+      foreground(tester);
+      await tester.pump(ResearchLimits.modelTimeout);
+      await failure;
+      pending.completeError(StateError('late'));
+      await tester.pump();
+      await session.finish();
+    },
+  );
+
+  testWidgets(
+    'system progress is monotonic, localized and omits private details',
+    (tester) async {
+      final units = <int>[];
+      final endings = <bool>[];
+      messenger.setMockMethodCallHandler(exploreChannel, (call) async {
+        final args = Map<String, dynamic>.from(call.arguments);
+        expect(args['id'], 'lease');
+        if (call.method == 'beginManualReport') return args['id'];
+        if (call.method == 'manualReportProgress') {
+          expect(args.keys, unorderedEquals(['id', 'units', 'subtitle']));
+          expect(args['subtitle'], isNotEmpty);
+          units.add(args['units']);
+        } else {
+          expect(call.method, 'endManualReport');
+          endings.add(args['success']);
+        }
+        return null;
+      });
+      final session = await ManualReportSession.begin(
+        requestId: 'lease',
+        title: 'Generate report',
+      );
+      session.segment(0, 800, index: 1, total: 2);
+      session.progress('reportReading');
+      session.progress('reportReading');
+      session.progress('reportWriting');
+      session.progress('reportScreening');
+      session.segment(900, 1000);
+      session.progress('reportSaving');
+      await session.finish(success: true);
+      session.progress('reportWriting');
+      await session.finish();
+      expect(units, [520, 620, 620, 995]);
+      expect(endings, [true]);
+    },
+  );
+
+  testWidgets(
+    'cancellation releases an in-flight request and ignores a late response',
+    (tester) async {
+      final ended = <String>[];
+      messenger.setMockMethodCallHandler(exploreChannel, (call) async {
+        if (call.method == 'beginManualReport') return 'lease';
+        expect(call.arguments['success'], false);
+        ended.add(call.arguments['id']);
+        return null;
+      });
+      final session = await ManualReportSession.begin(
+        requestId: 'lease',
+        title: 'Generate report',
+      );
+      final response = Completer<String>();
+      final waiting = expectLater(
+        session.waitForModel(response.future),
+        throwsStateError,
+      );
+      await session.finish();
+      await waiting;
+      response.complete('late');
+      await tester.pump();
+      expect(ended, ['lease']);
+    },
+  );
+
+  testWidgets(
+    'short background fallback has no progress messages or queued retry',
+    (tester) async {
+      final methods = <String>[];
+      messenger.setMockMethodCallHandler(exploreChannel, (call) async {
+        methods.add(call.method);
+        if (call.method == 'beginManualReport') return 'short';
+        expect(call.arguments['id'], 'short');
+        return null;
+      });
+      final session = await ManualReportSession.begin(
+        requestId: 'lease',
+        title: 'Generate report',
+      );
+      session.progress('reportReading');
+      await session.finish(success: true);
+      expect(methods, ['beginManualReport', 'endManualReport']);
+    },
+  );
+}

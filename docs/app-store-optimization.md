@@ -2,7 +2,7 @@
 
 关键词和描述按平台支持的语言分别维护。
 
-3.4.0 的展示图按总览、收益日历、资产预测、股票、加密货币、资产排序。产品描述先介绍基础功能，再列出资产预测、加密货币和 AI 投研三项 Pro 功能。
+3.4.0 的展示图按总览、收益日历、资产预测、股票、加密货币、钱包排序。产品描述先介绍基础功能，再列出资产预测、加密货币和 AI 投研三项 Pro 功能。
 
 3.4.0 草稿和 TestFlight 共享描述已更新，并完成[两个渠道各 32 个地区的回读](release-checks/3.4.0-pro-copy.md)。商店截图待送审前同步。
 
@@ -73,8 +73,8 @@ iPad 状态栏的日期跟随模拟器系统语言，应用内日期跟随 App �
 ## 自然流量与原生评分
 
 - [官网](https://bitlap.org/iAssets/)提供英文、简体中文和繁体中文单页，展示产品功能与 App Store 下载入口。[部署与验证](../site/README.md)由 GitHub Actions 在 `master` 的官网内容变更时自动执行。GitHub 仓库主页已指向官网。需要区分推广来源时，使用 [App Store Connect 生成的活动链接](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links/)。
-- 如需[自定产品页](https://developer.apple.com/app-store/custom-product-pages/)，股息主题优先展示收益日历、年度统计、股票，组合主题优先展示股票、资产预测、资产，资产主题优先展示资产、币种分布、到期提醒。应单独渲染顺序编号并核对对应语言。这里没有创建或发布自定产品页。
-- [系统评分](https://developer.apple.com/app-store/ratings-and-reviews/)按设备从首次进入已解锁界面开始计时，至少满 5 天且启动 6 次。股票交易、派息或手动资产表单保存成功后，股票页至少有 3 只持仓，资产页按手动资产和持仓合计至少 3 项。等待 3 秒后检查页面、键盘和同步冲突。新操作、切换标签、切到后台会取消。演示组合不参与。
+- 如需[自定产品页](https://developer.apple.com/app-store/custom-product-pages/)，股息主题优先展示收益日历、年度统计、股票，组合主题优先展示股票、资产预测、钱包，钱包主题优先展示钱包、账户详情和到期提醒。应单独渲染顺序编号并核对对应语言。这里没有创建或发布自定产品页。
+- [系统评分](https://developer.apple.com/app-store/ratings-and-reviews/)按设备从首次进入已解锁界面开始计时，至少满 5 天且启动 6 次。股票交易、派息或手动资产表单保存成功后，股票页至少有 3 只持仓，钱包页按手动资产和持仓合计至少 3 项。等待 3 秒后检查页面、键盘和同步冲突。新操作、切换标签、切到后台会取消。演示组合不参与。
 - 同一版本最多请求一次，跨版本至少相隔 120 天。只在应用支持目录保存启动次数、首次时间、请求版本与时间。系统决定是否展示，无法据此推断评分或满意度。测试时区分资格判断、StoreKit 调用和真实展示。
 - 设置 → 其他 →「给我们评分」通过 [App Store 评价链接](https://apps.apple.com/app/id6790114856?action=write-review)打开写评价页。手动入口不要求使用天数、启动次数、资产数量或 Pro 资格，也不计入自动请求次数。链接打不开时显示本地化错误提示。参考 [Apple 的评分入口说明](https://developer.apple.com/documentation/storekit/appstore/requestreview%28in%3A%29-1q8qs)。
 

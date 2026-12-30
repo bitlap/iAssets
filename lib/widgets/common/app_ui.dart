@@ -20,6 +20,11 @@ class AppLayout {
   // 参照股息页：主要组件留 8 点，卡片及分类内部使用 4 点。
   static const double sectionGap = 8;
   static const double listItemGap = 4;
+
+  // 汇总卡、账户选择和筛选按钮按可见边缘等距排列。
+  static const double portfolioControlGap = 14;
+  static const double portfolioActionHeight = 44;
+  static const double portfolioActionInset = 12;
   // 股票、平仓记录和资产变更记录共用列表卡片留白。
   static const EdgeInsets listCardPadding = EdgeInsets.symmetric(
     horizontal: 10,
@@ -314,6 +319,28 @@ class _DashedLinePainter extends CustomPainter {
 //  筛选/排序药丸按钮
 // ═══════════════════════════════════════
 
+IconButton portfolioActionButton({
+  required Key key,
+  required String tooltip,
+  required IconData icon,
+  required VoidCallback onPressed,
+}) => IconButton(
+  key: key,
+  tooltip: tooltip,
+  style: IconButton.styleFrom(
+    shape: const CircleBorder(),
+    side: BorderSide.none,
+    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+  ),
+  constraints: const BoxConstraints.tightFor(
+    width: AppLayout.portfolioActionHeight,
+    height: AppLayout.portfolioActionHeight,
+  ),
+  padding: EdgeInsets.zero,
+  icon: Icon(icon, size: 24, color: AppColors.accent),
+  onPressed: onPressed,
+);
+
 /// 可选中的药丸按钮
 class FilterPill extends StatelessWidget {
   final String label;
@@ -349,7 +376,9 @@ class FilterPill extends StatelessWidget {
       },
       child: AnimatedContainer(
         duration: AppButtonStyle.duration(context),
-        constraints: const BoxConstraints(minHeight: 44),
+        constraints: const BoxConstraints(
+          minHeight: AppLayout.portfolioActionHeight,
+        ),
         padding: EdgeInsets.symmetric(
           horizontal: compact ? 6 : 12,
           vertical: 6,

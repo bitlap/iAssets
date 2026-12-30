@@ -4,7 +4,6 @@ import 'support/material_finders.dart';
 
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
-import 'package:assets/widgets/common/portfolio_section_heading.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_localizations/flutter_localizations.dart'
@@ -19,7 +18,7 @@ import 'package:assets/widgets/stock/stock_card.dart';
 import 'package:assets/models/stock_model.dart';
 
 void main() {
-  testWidgets('平仓记录在所有语言下保持单行，空间不足时图标仍可点击', (tester) async {
+  testWidgets('平仓记录只显示图标，各语言均固定在市场筛选行末端', (tester) async {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
@@ -65,23 +64,22 @@ void main() {
           matching: find.byIcon(Icons.history),
         );
         expect(icon.hitTestable(), findsOneWidget, reason: reason);
-        if (label.evaluate().isEmpty) {
-          expect(
-            tester.widget<Icon>(icon).semanticLabel,
-            L10n.t('closedPositions'),
-            reason: reason,
-          );
-          expect(findTooltip(L10n.t('closedPositions')), findsOneWidget);
-        } else {
-          expect(label.hitTestable(), findsOneWidget, reason: reason);
-          expect(tester.widget<Text>(label).maxLines, 1);
-          expect(tester.widget<Text>(label).softWrap, isFalse);
-        }
-        final title = tester.getRect(find.text(StockConfig.stockMarketTitle));
+        expect(label, findsNothing);
+        expect(find.text(StockConfig.stockMarketTitle), findsNothing);
+        expect(findTooltip(L10n.t('closedPositions')), findsOneWidget);
+        final markets = tester.getRect(find.byType(SingleChildScrollView));
         final action = tester.getRect(button);
-        expect(action.overlaps(title), isFalse, reason: reason);
-        expect(action.left, greaterThanOrEqualTo(15.99), reason: reason);
-        expect(action.right, lessThanOrEqualTo(width - 15.99), reason: reason);
+        expect(action.center.dy, closeTo(markets.center.dy, .01));
+        expect(action.overlaps(markets), isFalse);
+        expect(action.size, const Size.square(44));
+        expect(tester.getSize(icon), const Size.square(24));
+        final style = tester.widget<IconButton>(button).style!;
+        expect(style.shape!.resolve({}), isA<CircleBorder>());
+        expect(style.side!.resolve({}), BorderSide.none);
+        if (scale == 1) expect(action.height, markets.height);
+        final rtl =
+            Directionality.of(tester.element(button)) == TextDirection.rtl;
+        expect(rtl ? action.left : width - action.right, closeTo(12, .01));
         await tester.tap(button);
         await tester.pumpAndSettle();
         expect(opened, isTrue, reason: reason);
@@ -162,6 +160,11 @@ void main() {
                   onMarketChanged: (value) => setState(() => market = value),
                   stockCount: 5,
                   heldMarkets: MarketUtil.holdingMarkets.toSet(),
+                  onHistory: () {},
+                  accountFilter: const SizedBox(
+                    height: 48,
+                    child: Text('Account'),
+                  ),
                 ),
               ),
             ),
@@ -172,20 +175,10 @@ void main() {
           of: find.byType(StockListHeader),
           matching: find.byType(SingleChildScrollView),
         );
-        final heading = tester.getRect(find.byType(PortfolioSectionHeading));
-        final headingText = tester.getRect(
-          find.text(StockConfig.stockMarketTitle),
-        );
-        expect(heading.height, closeTo(headingText.height, .01));
-        expect(heading.top, 0);
-        expect(heading.left, 16);
-        expect(headingText.center.dy, closeTo(heading.center.dy, .01));
-        expect(
-          tester.widget<Text>(find.text(StockConfig.stockMarketTitle)).style,
-          TextStyles.sectionTitle,
-        );
         final filtersRect = tester.getRect(filters);
-        expect(filtersRect.top - heading.bottom, 8);
+        expect(filtersRect.top, 48 + AppLayout.portfolioControlGap);
+        final history = find.byKey(const ValueKey('closed-positions'));
+        final initial = tester.getRect(history);
         for (final label in [
           StockConfig.homeStockHeader,
           StockConfig.homeHoldingHeader,
@@ -200,15 +193,11 @@ void main() {
           expect(bounds.height, greaterThanOrEqualTo(44));
           expect(bounds.top, greaterThanOrEqualTo(filtersRect.bottom));
         }
-        expect(filtersRect.width, 288);
+        expect(filtersRect.width, 292 - 44 - AppLayout.sectionGap);
         expect(filtersRect.height, greaterThanOrEqualTo(44));
         expect(
           tester.widget<SingleChildScrollView>(filters).scrollDirection,
           Axis.horizontal,
-        );
-        expect(
-          tester.getRect(find.text(StockConfig.stockMarketTitle)).bottom,
-          lessThan(filtersRect.top),
         );
         expect(
           tester.getRect(find.text(StockConfig.homeHoldingHeader)).top,
@@ -246,6 +235,7 @@ void main() {
           await tester.tap(option.last);
           await tester.pumpAndSettle();
           expect(market, target);
+          expect(tester.getRect(history), initial);
           expect(
             tester
                 .widget<FilterPill>(

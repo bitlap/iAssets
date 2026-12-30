@@ -9,8 +9,8 @@ Lịch thu nhập
 Cổ phiếu, chứng chỉ quỹ và ETF
 • Tìm cổ phiếu, chứng chỉ quỹ và ETF trên nhiều thị trường. Ghi lại giao dịch mua bán, xem lãi lỗ riêng với cổ tức sau thuế và theo dõi thông báo chia tách, gộp cổ phiếu. Bạn vẫn có thể xem giao dịch và cổ tức sau khi đóng vị thế. Ghi nhận cùng một cổ phiếu ở nhiều tài khoản và so sánh chi phí, cổ tức theo tài khoản.
 
-Tài sản theo loại tiền
-• Phân loại tiền mặt, tiền gửi và các khoản đầu tư theo ý bạn. Đặt lời nhắc đáo hạn và ước tính tác động của biến động tỷ giá lên tổng tài sản. Ghi lại các khoản tăng, giảm số dư và chuyển giữa các tài khoản tài sản cùng loại tiền. Xem lại trong lịch sử thay đổi.
+Ví
+• Lọc theo tài khoản và chuyển giữa dạng thẻ và danh sách để xem số dư cùng các thay đổi gần đây. Phân biệt thẻ cùng ngân hàng bằng tên gợi nhớ hoặc bốn số cuối. Nhấn giữ và kéo để đổi thứ tự. Ghi lại các lần điều chỉnh số dư và chuyển tiền cùng loại tiền tệ. Xem lãi dự kiến và đặt lời nhắc khi tiền gửi đến hạn.
 Chạm hoặc kéo trên biểu đồ tổng quan để xem tổng giá trị tài sản theo ngày. Khi đổi tiền tệ, ứng dụng dùng tỷ giá đã lưu của từng ngày.
 
 Quyền riêng tư và bảo mật

@@ -1,5 +1,5 @@
-• Napauta uutisilmoitusta. Tarkista, että oikea lähde avautuu ja muut lähteet pysyvät lukemattomina.
-• Avaa raportti ilmoituksesta. Vaihda sovelluksen kieltä ja tarkista osakkeiden nimet osakekohtaisia vaikutuksia käsittelevässä osiossa.
+• Aloita yhteenveto-, uutis- tai trendiraportin luonti käsin iOS 26:ssa tai uudemmassa ja vaihda toiseen appiin.
+• Seuraa edistymistä live-aktiviteetissa ja peru raportin luonti. Palaa iAssetsiin ja tarkista, ettei luonti käynnisty uudelleen.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

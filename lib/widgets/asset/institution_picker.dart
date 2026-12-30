@@ -381,7 +381,9 @@ class _PickerState extends State<InstitutionPicker> {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 18),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppFormSpacing.inset,
+              ),
               child: TextField(
                 controller: _input,
                 onChanged: (_) => _filter(_market),
@@ -415,7 +417,12 @@ class _PickerState extends State<InstitutionPicker> {
             if (_saving) const LinearProgressIndicator(minHeight: 2),
             if (_error != null)
               Padding(
-                padding: const EdgeInsets.fromLTRB(18, 8, 18, 0),
+                padding: const EdgeInsets.fromLTRB(
+                  AppFormSpacing.inset,
+                  8,
+                  AppFormSpacing.inset,
+                  0,
+                ),
                 child: Text(
                   _error!,
                   style: TextStyles.body13.copyWith(color: AppColors.danger),
@@ -428,7 +435,12 @@ class _PickerState extends State<InstitutionPicker> {
                     ScrollViewKeyboardDismissBehavior.onDrag,
                 slivers: [
                   SliverPadding(
-                    padding: const EdgeInsets.fromLTRB(18, 12, 18, 0),
+                    padding: const EdgeInsets.fromLTRB(
+                      AppFormSpacing.inset,
+                      12,
+                      AppFormSpacing.inset,
+                      0,
+                    ),
                     sliver: SliverToBoxAdapter(child: _header()),
                   ),
                   if (_results.isEmpty)
@@ -446,7 +458,12 @@ class _PickerState extends State<InstitutionPicker> {
                     )
                   else
                     SliverPadding(
-                      padding: const EdgeInsets.fromLTRB(18, 0, 18, 12),
+                      padding: const EdgeInsets.fromLTRB(
+                        AppFormSpacing.inset,
+                        0,
+                        AppFormSpacing.inset,
+                        12,
+                      ),
                       sliver: SliverList.builder(
                         itemCount: _results.length,
                         itemBuilder: (_, i) => _row(_results[i]),

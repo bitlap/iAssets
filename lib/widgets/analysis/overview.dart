@@ -1,7 +1,7 @@
 part of 'analysis_page.dart';
 
 typedef _Schedule = ({DateTime date, String name, String kind, String amount});
-typedef _Balance = (List<AssetBase>, List<AssetCategory>, List<String>);
+typedef _Balance = (List<AssetBase>, List<AssetCategory>);
 
 extension _DashboardPage on AnalysisPageState {
   Widget _overview() {

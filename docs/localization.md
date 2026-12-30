@@ -26,6 +26,8 @@ App Store 搜索与转化文案见 [ASO 维护说明](app-store-optimization.md)
 
 ## 金融术语依据
 
+钱包导航沿用各语言的 `institutionWalletType`，资产本身仍用原资产术语。证券账户与银行账户按 [机构目录](../lib/config/institution.dart) 中的券商和银行类型区分，其他资产沿用 `assetCategoryOther`。账户详情的标题、操作、资产明细和最近变动随 App 语言切换。机构按目录 ID 合并，三大分组名称随 App 语言切换，自定义资产分类和资产名称保留原文。
+
 AI 投研的[个股影响](ai-explore/report-data.md#如何看个股影响)沿用产品定义的经营影响量表。方向由 [ImpactDirection](../lib/ai/core/stock_impact.dart) 决定。简中和台湾繁体用「利多／利空」，香港繁体用「利好／利淡」，英文用 Positive / Negative。星级表示影响程度，不对应券商买卖评级、持仓方向或股价预测。「无明显影响」有证据支持，「待判断」表示证据不足或存在分歧。
 
 股票设置的「开盘」「收盘」对应交易所当地常规交易时段的首开和终收，香港地区使用「開市」「收市」。设置显示交易所城市和当前 UTC 时差，帮助按设备时区显示各市场的开盘、收盘及下次开盘时间。设置和盈亏帮助共用 `marketCalendarHint`，说明夏令时自动切换和特殊时段优先。各市场时区、预置值和公告依据见[市场交易时间](sync-storage.md#市场交易时间)及[交易所日历](sync-storage.md#交易所日历)。
@@ -38,7 +40,7 @@ AI 投研的[个股影响](ai-explore/report-data.md#如何看个股影响)沿�
 
 2026-12-18 股票卡片操作 `opChangeSecuritiesAccount` 按产品指定使用「修改证券账户」，只改变持仓的机构归属。英文 Change brokerage account 沿用 [Fidelity 证券账户介绍](https://www.fidelity.com/investing/brokerage-account) 的 Brokerage Account。股票与加密货币列表的共用标题仍为「交易账户」。其余语言为本应用菜单译文，未逐语种核对机构官网。
 
-2026-12-18 新增共用界面字段 `tradingAccount`。简中按产品约定使用「交易账户」。英文采用 Trading account，参照 [IBKR 账户说明](https://www.interactivebrokers.com/support/faq/content/ib-australia-account-types-product-1117409435) 中的 Trading Account。[币安演示交易说明](https://www.binance.com/en-NG/learn/binance-demo-trading) 分列 Spot 和 Futures Accounts。这里的标题用于股票机构归属和加密货币账户筛选，不改变产品名称、账户权限或现货及合约分类。其余语言为应用界面译文，未逐语种取得机构官方译名。
+2026-12-18 新增共用界面字段 `tradingAccount`。简中按产品约定使用「交易账户」。英文采用 Trading account，参照 [IBKR 账户说明](https://www.interactivebrokers.com/support/faq/content/ib-australia-account-types-product-1117409435) 中的 Trading Account。[币安演示交易说明](https://www.binance.com/en-NG/learn/binance-demo-trading) 分列 Spot 和 Futures Accounts。股票和加密货币首页的账户筛选框通过辅助功能朗读账户类型，框上方不重复显示标题。其余语言为应用界面译文，未逐语种取得机构官方译名。
 
 加密货币以币安官方帮助中心、交易界面及API字段定义为主要依据；OKX、Bybit专属账户和产品名称再核对各自官方文档。股票以Yahoo Finance帮助中心及证券交易所、券商等金融机构的术语为依据。不得用普通词典的字面含义替换行业惯用词，也不得因为界面中出现英文就认定漏译。修改须记录术语、目标语言、实际读取的来源正文、对应字段及理由。
 
@@ -80,7 +82,7 @@ App仍有持仓股票的盈亏包含部分卖出影响，并不等于纯未实�
 
 1. 导航和小组件使用同一短名称（`cryptoTitle`、`widgetCrypto`）。中英文、日文等分别沿用当地惯用词，避免把中文逐字翻译为数字形式的货币。
 2. 账户指用户已连接的交易所账户。`proBenefitCrypto` 和 `proFeatures` 保持一致。`proReasonCrypto`、`proCryptoTitle`、`proCryptoDescription`、`proBenefitCryptoDetail` 和 `proHeroSubtitle` 按句子处理单复数、词形和语气。连接说明明确只读范围，避免暗示能下单。
-3. `fxExposure` 与 `assetOverallAssetsHelp` 表示估值和分类，保留相应语言的资产类用语。英语标题用 Crypto，正文可用 cryptocurrency。法语可用 crypto 或 cryptomonnaie，不能把资产写作 cryptographie。葡语加密资产类别可写 criptoativos，账户用 contas de criptomoedas。阿拉伯语界面沿用商店文案的 العملات المشفرة，与来源的 العملات الرقمية 区分。
+3. `assetOverallAssetsHelp` 表示估值和分类，保留相应语言的资产类用语。英语标题用 Crypto，正文可用 cryptocurrency。法语可用 crypto 或 cryptomonnaie，不能把资产写作 cryptographie。葡语加密资产类别可写 criptoativos，账户用 contas de criptomoedas。阿拉伯语界面沿用商店文案的 العملات المشفرة，与来源的 العملات الرقمية 区分。
 4. 加密算法、API 凭证保护和备份加密按安全语境翻译。现货、合约、带单、跟单和 Long / Short 沿用交易所定义。语言切换不改变存储键、交易对代码、币种符号或估值方式。
 
 | 语言 | 导航与小组件 | Pro 权益 | 参考正文用词（按词形归纳） |
@@ -274,7 +276,7 @@ App仍有持仓股票的盈亏包含部分卖出影响，并不等于纯未实�
 
 ### 股票交易记录
 
-股票卡片的「记录」菜单使用「交易记录／交易記錄」，与英文 `recordsOpTab` 的 Trade records 对应。该列表包含[买卖与持仓校正](form-save-and-record-permissions.md)，派息另列。空状态、平仓详情和同步恢复沿用同一名称。资产页继续使用独立的 `activityTitle`「变更记录／變更紀錄」，英文为 Change history。
+股票卡片的「记录」菜单使用「交易记录／交易記錄」，与英文 `recordsOpTab` 的 Trade records 对应。该列表包含[买卖与持仓校正](form-save-and-record-permissions.md)，派息另列。空状态、平仓详情和同步恢复沿用同一名称。钱包页继续使用独立的 `activityTitle`「变更记录／變更紀錄」，英文为 Change history。
 
 2026-12-17 核对了 [IBKR 交易报表](https://www.ibkrguides.com/reportingreference/reportguide/trades.htm)中开仓与平仓交易的区别，以及 [IBKR 股息报表](https://www.ibkrguides.com/reportingreference/reportguide/dividends.htm)按派付日列示股息的方式。31 种语言的交易说明沿用[交易动作](../lib/config/stock_config.dart)中开仓、加仓、减仓、平仓和持仓校正的含义。派息删除提示复用 `analysisTitle` 指向[分析页](../lib/widgets/analysis/analysis_page.dart)，列表与确认框共用 `recordsDivDeleteImpact`。滑动方向跟随 `DismissDirection.endToStart`，阿拉伯语和希伯来语向右，其余语言向左。
 
@@ -282,7 +284,7 @@ App仍有持仓股票的盈亏包含部分卖出影响，并不等于纯未实�
 
 ### 股票删除提示
 
-删除范围以[持仓与平仓记录](dividend-analysis.md)为准。31 种语言的 `deleteConfirmContent` 沿用各自 `closedDelete` 和 `closeArchiveHint` 中的交易、派息与持仓术语。`stockDeleteImpact` 引用分析页的本地化标签，`stockDeleteKeepHistory` 引用菜单的 `opReducePosition` 和交易表单的 `entrySellAll`，便于用户找到保留记录的操作。平仓记录使用与详情页一致的本地时间格式。中文与繁体中文的 `deleteConfirmContent`、`closedDelete` 和 `stockDeleteKeepHistory` 用 `\n` 标出适合断句的换行位置，界面按可用宽度决定是否换行：窄屏在断句处换行，宽屏能放下时合并为一行，避免短句被拆成孤字。
+删除范围以[持仓与平仓记录](dividend-analysis.md)为准。31 种语言的 `deleteConfirmContent` 沿用 `closedDelete` 和 `closeArchiveHint` 的持仓术语，只说明删除不可恢复、记录不再计入分析。仅删除有派息的平仓记录时，通过 `stockDeleteImpact` 列出受影响的分析页面。`stockDeleteKeepHistory` 引用菜单的 `opReducePosition` 和交易表单的 `entrySellAll`，便于用户找到保留记录的操作。平仓记录使用与详情页一致的本地时间格式。中文与繁体中文的 `deleteConfirmContent`、`closedDelete` 和 `stockDeleteKeepHistory` 用 `\n` 标出适合断句的换行位置，界面按可用宽度决定是否换行：窄屏在断句处换行，宽屏能放下时合并为一行，避免短句被拆成孤字。
 
 ### 设置页说明
 
@@ -402,7 +404,7 @@ AI 投研的「个股影响」与关联股票优先采用持仓页名称，其�
 
 派息日期、除息日、存入日期和到期日属于业务日期，只按原年月日进行本地化展示，不将UTC零点转换到本地时区而提前或延后一天。日历、年度和月份标题保留相应语言的长日期格式；原生小组件使用语言对应的紧凑月日及含秒时间，并转换为本地时区。存储、API、备份时间及备份文件名继续使用稳定格式，不随界面语言重写。
 
-修改需覆盖所有 App 语言、时区跨日、大小屏与大字体；回归入口为 `test/date_time_display_test.dart`、`test/l10n_catalog_test.dart`、`test/asset_card_layout_test.dart`、记录／分析／汇率相关测试及原生 `testWidgetUpdateTimeUsesLocalizedDateAndSeconds`。自动化检查不代替所有语言的真机和辅助功能验收。
+修改需覆盖所有 App 语言、时区跨日、大小屏与大字体；回归入口为 `test/date_time_display_test.dart`、`test/l10n_catalog_test.dart`、`test/wallet_test.dart`、记录／分析／汇率相关测试及原生 `testWidgetUpdateTimeUsesLocalizedDateAndSeconds`。自动化检查不代替所有语言的真机和辅助功能验收。
 
 ## 更新与验证
 
@@ -490,3 +492,7 @@ TestFlight 测试重点覆盖全部 App 语言，按实际版本与构建生成�
 - `dashboardDailyHelp` 说明资金进出与汇率影响。葡萄牙语的取款分别采用[巴西央行的 saques](https://normativos.bcb.gov.br/Lists/Normativos/Attachments/50847/Res_4753_v3_P.pdf#page=2)和[葡萄牙央行的 levantamentos](https://clientebancario.bportugal.pt/pt-pt/abertura)，收盘用语区分 [B3 的 fechamento](https://borainvestir.b3.com.br/glossario/leilao-de-fechamento/) 与 [Euronext 的 fecho](https://www.euronext.com/sites/default/files/2025-02/harmonised_rulebook_pt_03032025.pdf)。
 - `test/refresh_locale_test.dart` 覆盖 31 种语言及香港繁中的日期占位符、说明和刷新提示，包含窄屏大字与从右至左布局。其余用语对照各语言现有字段，未逐地区完成母语审校。
 - TestFlight 操作说明中的总览、股票入口按 `cryptoOverview`、`tabStock` 核对，可按句法变格。155 的孟加拉语股票入口和印地语、西班牙语、法语、印尼语、马来语总览入口用了近义词。后续说明引用界面原词，保留已发构建记录。
+
+### 钱包名称
+
+底部导航、Pro 权益、商店描述和展示图使用 App 的 `institutionWalletType` 译名（钱包、錢包、Wallet）。`tabAsset` 表示记录对象，保留「资产」用于笔数、余额调整和备份数据类型。总资产、资产预测、资产分布仍按原有财务含义翻译。历史发布记录保留当时的页面名称。

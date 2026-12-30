@@ -1,5 +1,5 @@
-• Tap a news alert. Check that the correct source opens and other sources stay unread.
-• Tap a report notification to open the matching report. Switch the app language and check the stock names in the impact section.
+• On iOS 26 or later, start a combined, news or trend report manually, then switch to another app.
+• Check progress in the Live Activity and cancel the report. Return to iAssets and check that it didn’t restart.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

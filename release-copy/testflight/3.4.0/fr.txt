@@ -1,5 +1,5 @@
-• Touchez une notification d’actualité. Vérifiez que la bonne source s’ouvre et que les autres restent marquées comme non lues.
-• Ouvrez le rapport depuis sa notification. Changez la langue de l’app et vérifiez les noms des actions dans la section consacrée aux répercussions.
+• Sous iOS 26 ou version ultérieure, lancez manuellement un rapport de synthèse, d’actualité ou de tendance, puis changez d’app.
+• Suivez la progression dans l’activité en direct et annulez la création. Revenez dans iAssets et vérifiez qu’elle ne redémarre pas.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

@@ -210,7 +210,7 @@ class StockCalculator {
     // 持仓盈亏仅统计仍有持股的股票，包含这些股票部分卖出的盈亏。
     final totalProfit = openPositionPL;
 
-    // 股票当前资产只包含仍持有的股票。累计卖出是历史流水，所得现金由资产页单独记录。
+    // 股票当前资产只包含仍持有的股票。累计卖出是历史流水，所得现金由钱包单独记录。
     final totalAssets = totalMarketValue;
 
     // 持仓盈亏率以仍有持仓股票的有效投入基数为分母；校正修正成本，不增加真实买入流水。

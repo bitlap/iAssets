@@ -1,5 +1,5 @@
-• Ketik pemberitahuan berita. Pastikan sumber yang betul dibuka dan sumber lain masih ditandai sebagai belum dibaca.
-• Buka laporan melalui pemberitahuan. Tukar bahasa aplikasi dan semak nama saham dalam bahagian kesan terhadap setiap saham.
+• Pada iOS 26 atau lebih baharu, mulakan penjanaan laporan gabungan, berita atau trend secara manual, kemudian beralih ke aplikasi lain.
+• Semak kemajuan dalam Aktiviti Langsung dan batalkan penjanaan laporan. Kembali ke iAssets dan pastikan proses tidak bermula semula.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

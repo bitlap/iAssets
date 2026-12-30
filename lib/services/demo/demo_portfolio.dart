@@ -34,7 +34,6 @@ class DemoPortfolio {
   late final List<AssetActivity> _activity;
   late List<AssetBase> _assets;
   late List<AssetCategory> _categories;
-  late List<String> _order = _categories.map((c) => c.id).toList();
 
   DemoPortfolio(this.now, {int? seed})
     : seed = seed ?? math.Random.secure().nextInt(1 << 31) {
@@ -234,12 +233,10 @@ class DemoPortfolio {
     return _copy(_assets);
   }
 
-  Future<(List<AssetBase>, List<AssetCategory>, List<String>)>
-  loadCategoryState({bool renewDeposits = true}) async => (
-    await loadAssets(renewDeposits: renewDeposits),
-    List.of(_categories),
-    List.of(_order),
-  );
+  Future<(List<AssetBase>, List<AssetCategory>)> loadCategoryState({
+    bool renewDeposits = true,
+  }) async =>
+      (await loadAssets(renewDeposits: renewDeposits), List.of(_categories));
   Future<void> saveAssets(List<AssetBase> assets) async =>
       _replaceAssets(assets);
   Future<List<AssetBase>> recordAssetMovement(AssetMovement movement) async {
@@ -251,13 +248,9 @@ class DemoPortfolio {
     return _copy(_assets);
   }
 
-  Future<void> saveCategoryState(
-    List<AssetCategory> categories,
-    List<String> order,
-  ) async {
+  Future<void> saveCategoryState(List<AssetCategory> categories) async {
     final previous = _names;
     _categories = List.of(categories);
-    _order = List.of(order);
     _replaceAssets(_assets, previous: previous);
   }
 
