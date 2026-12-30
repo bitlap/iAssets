@@ -185,7 +185,10 @@ void main() {
           TextStyles.sectionTitle,
         );
         final filtersRect = tester.getRect(filters);
-        expect(filtersRect.top - heading.bottom, 8);
+        expect(
+          filtersRect.top - headingText.bottom,
+          AppLayout.portfolioTitleGap,
+        );
         for (final label in [
           StockConfig.homeStockHeader,
           StockConfig.homeHoldingHeader,

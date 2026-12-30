@@ -6,7 +6,7 @@
     "zh-hant"
   ],
   "theme": "light",
-  "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+  "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
   "captureFlavor": "internal",
   "demoSeed": "20261230",
   "note": "Android 内测模拟器原始 PNG，覆盖手机、平板和三语六场景。",
@@ -18,8 +18,8 @@
       "scene": "overview",
       "width": 1080,
       "height": 2424,
-      "sha256": "fbaf87daed3e17df8c25c43eeeaabedf45338bb91876573594bee01788cee36a",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sha256": "596360f6604444ac5d2fbdd42f3fbc0ac930c464d0168aeddb829935f40ec649",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -29,9 +29,9 @@
       "scene": "analysis-calendar",
       "width": 1080,
       "height": 2424,
-      "sha256": "056119b2686a18652e37e94cfab831d65ea19107462bcd415f53ade6ae081508",
+      "sha256": "407d60fec0914415258c8549a8d3e14258655fa782eac0ea6bb8f8fe679d0c1d",
       "originalCapture": "output/android/phone/en-light-analysis-calendar.png",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -41,9 +41,9 @@
       "scene": "analysis-forecast",
       "width": 1080,
       "height": 2424,
-      "sha256": "c592bdc9128dd9e7df6d8a185300d3ed7868b608afa8eb7a893ee1714b68e2d7",
+      "sha256": "a089ca7d7e0e79b77d102cd1ab82310f5eaba9db5553dacf30179b38b3863ac0",
       "originalCapture": "output/android/phone/en-light-analysis-forecast.png",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -53,8 +53,8 @@
       "scene": "stocks",
       "width": 1080,
       "height": 2424,
-      "sha256": "ff56d36d9259d56982690bc320cbf014d6a21c83e2d83d40f0cdbb3de6d1d204",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sha256": "9bba6384be7e010db083fc921e0ac6b1947219608c094dcc3fb2ee5e6efd21d0",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -64,9 +64,9 @@
       "scene": "crypto",
       "width": 1080,
       "height": 2424,
-      "sha256": "6b63ea8ad19ccf1679ea32f9d05970bf4efba06824ade3bee05afd358616742f",
+      "sha256": "7d26bc49126065d2c9b52b91a12520bb81ee2eaed13637db82f79cda0b5d6a38",
       "originalCapture": "output/android/phone/en-light-crypto.png",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -76,9 +76,9 @@
       "scene": "assets",
       "width": 1080,
       "height": 2424,
-      "sha256": "d35958f0cea37b04cd75c94d65f5c86b91db24c90814d8be7224c7a413812dd1",
+      "sha256": "dd878edcf8b056680d5a486b597bb67ec8af95d32a2599c6f168a06b2bb3a72c",
       "originalCapture": "output/android/phone/en-light-assets.png",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -88,8 +88,8 @@
       "scene": "overview",
       "width": 1080,
       "height": 2424,
-      "sha256": "781f9c30cfe724b012f4a52bc11533a26fa78bcf5ad21f88ec0933d66172e43b",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sha256": "c59e9f33949f522d6979100d82359eda40af47cfd356cd5802a7732f0f3ee2e3",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -99,9 +99,9 @@
       "scene": "analysis-calendar",
       "width": 1080,
       "height": 2424,
-      "sha256": "ca6f69354067055e058490de1c260624d70fe97d0089b570111a293e1da078ec",
+      "sha256": "43b6b02acb049369c8e195c09efdb2dfbcdc6c69868efb9fc93f62cdb286049e",
       "originalCapture": "output/android/phone/zh-light-analysis-calendar.png",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -111,9 +111,9 @@
       "scene": "analysis-forecast",
       "width": 1080,
       "height": 2424,
-      "sha256": "0b4285906fc83e9635d977a7fc4b1efabbc4c9ff8f594e57164054b28ee8c0b3",
+      "sha256": "33ec40bc9a24574f5a40af82cb15a862c100edf260fe008c7dc258f0e419407b",
       "originalCapture": "output/android/phone/zh-light-analysis-forecast.png",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -123,8 +123,8 @@
       "scene": "stocks",
       "width": 1080,
       "height": 2424,
-      "sha256": "999518191b8581c8c834cf3d809481b0cb5ecd5b7d3ff68da92d4c759d504a9b",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sha256": "fc41f3fa175242d68aa1068c4170672fb254d75cb48fcd5ad4f1b4c99c65e445",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -134,9 +134,9 @@
       "scene": "crypto",
       "width": 1080,
       "height": 2424,
-      "sha256": "a7f45d5a0cc6309bddea51adb09f7c073a479548b8593b8e6c9dc352ae826291",
+      "sha256": "25823e7f98588d4c73bfe8e37e65840fda7d76bc7ad5472bb9a3b9f18dc2797c",
       "originalCapture": "output/android/phone/zh-light-crypto.png",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -146,9 +146,9 @@
       "scene": "assets",
       "width": 1080,
       "height": 2424,
-      "sha256": "268a97ed518d09d6ef1f65b7155140936f5371e1ba9af4751a31e3fe482ab559",
+      "sha256": "b04b087f5329ee1e7e351d78c29d354a74c495d612e83ae5ac430471462a146d",
       "originalCapture": "output/android/phone/zh-light-assets.png",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -158,8 +158,8 @@
       "scene": "overview",
       "width": 1080,
       "height": 2424,
-      "sha256": "bf2c79fa75fb7267660945c8a68a78e01ea39c8f48784b8676922db3cb014a27",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sha256": "7e01bf49e2e5fc13a74766581be23456849c02eb16ff3cceef8da8e913d2d741",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -169,9 +169,9 @@
       "scene": "analysis-calendar",
       "width": 1080,
       "height": 2424,
-      "sha256": "77b3cd798d5f5a3defbefc5ac6918c9f09f9533a636e1209d5cbf5e351200689",
+      "sha256": "47515347505aa293c1f5d5d0c2ebd7e12a1fec9a6dbc186977653b980e3c9b2a",
       "originalCapture": "output/android/phone/zh-hant-light-analysis-calendar.png",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -181,9 +181,9 @@
       "scene": "analysis-forecast",
       "width": 1080,
       "height": 2424,
-      "sha256": "5fb39cb6a4857b831e632e8acd8dc411eeeaf1433610dcda1ec65193e0ffd868",
+      "sha256": "526e2610cc07a752c858bf14c17ed1ecb886eca2f5defaed3e259285279d88f4",
       "originalCapture": "output/android/phone/zh-hant-light-analysis-forecast.png",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -193,8 +193,8 @@
       "scene": "stocks",
       "width": 1080,
       "height": 2424,
-      "sha256": "c24c06dde3b2a8654bf5d47b0785eac7b8136d9042381642d8c98de24561e6f5",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sha256": "363beca7f468936df2d6e401017a5d2e5e41a885646a63cd61a3bf7f5b938674",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -204,9 +204,9 @@
       "scene": "crypto",
       "width": 1080,
       "height": 2424,
-      "sha256": "e7449ab10a8b53b94dac653ba79866ca18871a39ba7625502f6d0e84a567f12c",
+      "sha256": "4faa53c1678d94dba03400ea822e5e2acb9155f56654647048f797e459fb277a",
       "originalCapture": "output/android/phone/zh-hant-light-crypto.png",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -216,9 +216,9 @@
       "scene": "assets",
       "width": 1080,
       "height": 2424,
-      "sha256": "ccb13541ec38a6c912639ebab9d1e97a8f1a5bc9ae8e3af2056a7104ee79973e",
+      "sha256": "9d278b840b712b246256cbdd70c707b4434feeb777f93233e0a7c8373a7281dd",
       "originalCapture": "output/android/phone/zh-hant-light-assets.png",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -228,8 +228,8 @@
       "scene": "overview",
       "width": 2560,
       "height": 1600,
-      "sha256": "07bc0099f5d4122a5a10efba065077f962dfcc0caae19c5de66821cb50729284",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sha256": "199d2d914cc500095c1898a5263ebad19cb5a02102e1eae63d7f3bdc9181f56a",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -239,9 +239,9 @@
       "scene": "analysis-calendar",
       "width": 2560,
       "height": 1600,
-      "sha256": "1bdeee75b33503ca15ec6f5d72b3459948509dd8701a1568a6e0143391b1cebe",
+      "sha256": "e09fa1e089b7c3a8b2fd56455bc0d158b1e6b83187f8c58ae85e076dd7818e0d",
       "originalCapture": "output/android/tablet/en-light-analysis-calendar.png",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -251,9 +251,9 @@
       "scene": "analysis-forecast",
       "width": 2560,
       "height": 1600,
-      "sha256": "010315eea00e3ef5c0eed3bbab53ae8a7570b89a7f215dfcbfdc6fd2e426cac8",
+      "sha256": "884c046f3eb196c678017832464cf3dd078d59f12cf4a2c781f873773c828111",
       "originalCapture": "output/android/tablet/en-light-analysis-forecast.png",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -263,8 +263,8 @@
       "scene": "stocks",
       "width": 2560,
       "height": 1600,
-      "sha256": "00cde7849258ea39baa93bad86a488eb47e3f939a5f47192016bd87ddc9185f5",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sha256": "947e66fe517bc08144fad81c4f76070bfb402a478f0ec191f3a2af5af85df374",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -274,9 +274,9 @@
       "scene": "crypto",
       "width": 2560,
       "height": 1600,
-      "sha256": "707efad6b31a162767ef8bc519eefc05d6979d31ca5ebbcfc2fc19d10e495cbc",
+      "sha256": "cc7892c40f5dae4e58e0be5ef88ad5adbd696b2d0359949c363d823761785f7d",
       "originalCapture": "output/android/tablet/en-light-crypto.png",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -286,9 +286,9 @@
       "scene": "assets",
       "width": 2560,
       "height": 1600,
-      "sha256": "952d6ae70c54d861d0d62f5806f321fb9822fddfc34a490461d09bb134319d20",
+      "sha256": "24a191c72cf7332d411cd69260a3321e68a5774adc7f7b7a768408a04d38c713",
       "originalCapture": "output/android/tablet/en-light-assets.png",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -298,8 +298,8 @@
       "scene": "overview",
       "width": 2560,
       "height": 1600,
-      "sha256": "197d317688f2fe138e1c9d90d32ae5b40976820b493905e2c1e4a07d56389790",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sha256": "d2de794cdeea9248429e91f89a53d9c16cb6fa825b52ef79229c6785b4a83174",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -309,9 +309,9 @@
       "scene": "analysis-calendar",
       "width": 2560,
       "height": 1600,
-      "sha256": "1690910edf1ad12db03e49a549ec6e834362387614ef18fc0731ad49d4b1599b",
+      "sha256": "662d9606b22df4ddde3b1642dc74e8002960f12c1f80c2063ace6e8287db66f7",
       "originalCapture": "output/android/tablet/zh-light-analysis-calendar.png",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -321,9 +321,9 @@
       "scene": "analysis-forecast",
       "width": 2560,
       "height": 1600,
-      "sha256": "390f86d98fd8be26458a51232e6e27d7878b907cadc1de131d88831f3cb68556",
+      "sha256": "4b15779195660c1c85e925dd7b007790a5ee2b4d9afd7b39b91ac3bbf0929a65",
       "originalCapture": "output/android/tablet/zh-light-analysis-forecast.png",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -333,8 +333,8 @@
       "scene": "stocks",
       "width": 2560,
       "height": 1600,
-      "sha256": "eb24e01aba9f498e95f12713ae369dfa8d8924034ccd4bfe27fadd2009c15e59",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sha256": "0990f39e55d15584337662ce6094cd0b2693a37c6e5ef088af4b397e4803656b",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -344,9 +344,9 @@
       "scene": "crypto",
       "width": 2560,
       "height": 1600,
-      "sha256": "8f6135a8c184f9d2b350069c745cd69a3d99c32976b5159e4cc4802e73346a6e",
+      "sha256": "2135826a9a841d28d3b8d25ee37e249ed207cbd93243a99565f0c636ed3214d1",
       "originalCapture": "output/android/tablet/zh-light-crypto.png",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -356,9 +356,9 @@
       "scene": "assets",
       "width": 2560,
       "height": 1600,
-      "sha256": "1077c4c0c76405cbe0ebbf9654886365f7a0c840537fc4310d38b1c502b805aa",
+      "sha256": "75e7233e7e115d47b39d6b87c636750deb4f38cb0e83bff2c869059b2b582d86",
       "originalCapture": "output/android/tablet/zh-light-assets.png",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -368,8 +368,8 @@
       "scene": "overview",
       "width": 2560,
       "height": 1600,
-      "sha256": "9c7f10a16bd0ecacd388978d9f169da4350991296e32f35193e35722afd3efb5",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sha256": "68c04421be591ce7211c72095f15638a6141d2b28bf7436af01c36330d1d23eb",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -379,9 +379,9 @@
       "scene": "analysis-calendar",
       "width": 2560,
       "height": 1600,
-      "sha256": "b1ee9b815b89c90204203d597577797a7bc06d138fd64c64021823694c109e8a",
+      "sha256": "6698ff7a4dc1f13242d9e729ae8abbc643829a77e7329b484a6960c3fbf92b61",
       "originalCapture": "output/android/tablet/zh-hant-light-analysis-calendar.png",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -391,9 +391,9 @@
       "scene": "analysis-forecast",
       "width": 2560,
       "height": 1600,
-      "sha256": "106bdce34f6051769ab42aad15d1a19b20e7a542840758ad11e30e4d787f9d3f",
+      "sha256": "f18802102bfd0333ceced5119ef362585cba6c6d86bcd902293fe2f57ccdec3d",
       "originalCapture": "output/android/tablet/zh-hant-light-analysis-forecast.png",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -403,8 +403,8 @@
       "scene": "stocks",
       "width": 2560,
       "height": 1600,
-      "sha256": "9c37f19c9bacc9f5141ad873901da3732db2e24f0cbac330074ee64804a5bd5d",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sha256": "2372f82215451f9497a5dfdd7026c609cb3b9851af865bc255ba9d75c5e7e5ce",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -414,9 +414,9 @@
       "scene": "crypto",
       "width": 2560,
       "height": 1600,
-      "sha256": "d9eeb21c38fdd6fdeb356cddfa84b30103f2091c53f57215c2ddd85728346de4",
+      "sha256": "79550ba116caa535efe433eda9878fbf481e1a1757ed6a04fa0609a51b235742",
       "originalCapture": "output/android/tablet/zh-hant-light-crypto.png",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     },
     {
@@ -426,16 +426,16 @@
       "scene": "assets",
       "width": 2560,
       "height": 1600,
-      "sha256": "aa5f2eab39edf513e853b06e6c23a92f94d1ef643d6e0a4c8227d96db760d122",
+      "sha256": "b7603fa5c8f03fe735c50afa190722df27a2414bd35de745c2af44a4ef25c952",
       "originalCapture": "output/android/tablet/zh-hant-light-assets.png",
-      "sourceSHA": "f441c967b4c0ec3d9748ec5dd1164f2a4f5107c4",
+      "sourceSHA": "8e9499b6740754e95f93c96d18624ab85aefbf58",
       "demoSeed": "20261230"
     }
   ],
   "review": {
-    "uiSha256": "befea8f02a9a21fc214f283bad8635d8e662cee3c38c0b18581a6d29b7c80c8b",
-    "iosManifestSha256": "c61d34ac24e81919ce62b0eaacb35ce6128a3eb177f1723c15be77cc48030558",
-    "androidCaptureSha256": "f7c6ce591fb5b0f19870d5ea3c72f41e95282c79c49999e436678fc4624b2be8",
-    "reason": "以 f441c967 重拍 Android 手机与平板三语 36 张，对照同批 iPhone 和 iPad 六场景。核对股票与钱包筛选、排序和标题行上下 8 点、连续记录 4 点及钱包卡面叠放。"
+    "uiSha256": "0f0aa6f3b3acce43078c7c5abcfa1fec00b7fdddd7f2aee2f52cdac3ed8d65af",
+    "iosManifestSha256": "b1a3908dac96bbf97cb3c364f7d09399e4ffd50409742fed7ea978dbe33d43cd",
+    "androidCaptureSha256": "2ecb098a2f4f40bfed3e7e73f5310b6967249825ebcd6f520c5b31aeb3e41aea",
+    "reason": "以 8e9499b6 重新采集 Android 手机与平板三语 36 张。与同批 iPhone 和 iPad 对照，逐组核对钱包、股票与加密货币筛选区，标题间距计入文字与图标的可见留白。"
   }
 }
