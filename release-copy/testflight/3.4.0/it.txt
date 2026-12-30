@@ -1,0 +1,6 @@
+• Espandi e comprimi l’analisi di un rapporto lungo. I rapporti brevi dovrebbero apparire subito per intero.
+• Nelle fonti, verifica per quanti articoli è stato usato il testo, il riassunto o solo il titolo.
+
+Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
+
+https://github.com/bitlap/iAssets/issues

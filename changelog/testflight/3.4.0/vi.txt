@@ -1,6 +1,0 @@
-• Xem gợi ý bên dưới báo cáo. Nêu điểm còn thiếu trong nhận xét và ghi lại chỉ số cần theo dõi trong ghi chú.
-• Bật bộ nhớ dài hạn và lưu. Kiểm tra xem báo cáo liên quan tiếp theo có đề cập đến điểm còn thiếu và đánh giá chỉ số bằng dữ liệu mới không.
-
-Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
-
-https://github.com/bitlap/iAssets/issues

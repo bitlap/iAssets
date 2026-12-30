@@ -188,7 +188,7 @@ class _AgentDirectoryState extends State<_AgentDirectory> {
                         keyboardDismissBehavior:
                             ScrollViewKeyboardDismissBehavior.onDrag,
                         itemCount: results.length,
-                        separatorBuilder: (_, _) => const Divider(height: 1),
+                        separatorBuilder: (_, _) => const AppDivider(height: 1),
                         itemBuilder: (context, i) {
                           final e = results[i];
                           return appOptionTile(
@@ -198,11 +198,13 @@ class _AgentDirectoryState extends State<_AgentDirectory> {
                             title: Text(e.title, style: _ExploreText.title),
                             subtitle: e.detail.isEmpty
                                 ? null
-                                : Text(
-                                    e.detail,
-                                    style: _ExploreText.detail,
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
+                                : _tileDetail(
+                                    Text(
+                                      e.detail,
+                                      style: _ExploreText.detail,
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
                                   ),
                             trailing: _disclosure,
                             onTap: () => Navigator.pop(context, e),

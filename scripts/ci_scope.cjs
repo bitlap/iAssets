@@ -4,7 +4,7 @@ function lightweight(path) {
     path === 'scripts/README.md' || path === '.github/workflows/website.yml' ||
     path.startsWith('site/') ||
     /^docs\/.*\.(md|png|webp|jpg|jpeg|json)$/.test(path) ||
-    /^changelog\/.*\.(md|txt|json)$/.test(path);
+    /^(?:changelog|release-copy)\/.*\.(md|txt|json)$/.test(path);
 }
 
 function needsFlutter(files, { force = false, incomplete = false } = {}) {

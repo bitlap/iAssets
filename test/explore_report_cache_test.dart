@@ -30,12 +30,17 @@ void main() {
         service: ModelService.openAI,
         model: 'gpt-4o',
       );
+      const stocks = [ResearchStock('ex', 'EX', 'Example')];
       final a = ResearchAgent(
         id: 'a',
         name: 'Industry',
         profile: profile,
         webResearch: false,
-        plan: const ResearchPlan(paused: true, subscriptions: [f]),
+        plan: const ResearchPlan(
+          paused: true,
+          stocks: stocks,
+          subscriptions: [f],
+        ),
       );
       await SqliteResearchStore(directory: dir).save([a]);
       final origin = FeedSource(f.address, f.branch).id;
@@ -70,9 +75,11 @@ void main() {
       Future<void> seed(ModelRequest request) async {
         await calls.run(
           request,
-          () async => [
-            (text: 'A material change for the industry.', evidenceIds: {e.id}),
-          ],
+          () async => BriefProvider.decode(
+            '{"items":[{"text":"A material change for the industry.","ids":[1]}],"stockImpacts":[{"stock":1,"symbol":"EX","direction":"positive","severity":2,"reason":"Higher orders","ids":[1]}]}',
+            request.events,
+            stocks: stocks,
+          ),
           authorize: allow,
         );
       }
@@ -86,7 +93,14 @@ void main() {
         prompts: prompts,
       );
       await seed(
-        ModelRequest(profile, packet, language, null, prompts: prompts),
+        ModelRequest(
+          profile,
+          packet,
+          language,
+          null,
+          stocks: stocks,
+          prompts: prompts,
+        ),
       );
       final first = await desk.requestReport(a, packet, sourceId: origin);
       expect(first!.failure, isNull);
@@ -100,6 +114,7 @@ void main() {
           language,
           null,
           prompts: prompts,
+          stocks: stocks,
           synthesis: syn,
         ),
       );
@@ -113,6 +128,7 @@ void main() {
           view.packet,
           language,
           view.boundary,
+          stocks: stocks,
           trend: true,
           trendDays: view.days,
           prompts: prompts,
@@ -219,6 +235,12 @@ void main() {
       await calls.configure(CallLimit.total, total);
       final reopened = ResearchDesk(directory: dir);
       await reopened.load();
+      final saved = reopened.journal(a.id).reports;
+      expect(saved, hasLength(3));
+      for (final r in saved) {
+        expect(r.impacts.single.stock.code, 'EX');
+        expect(r.impacts.single.ids, [e.id]);
+      }
       final later = await reopened.archive.review(
         a,
         days: 30,

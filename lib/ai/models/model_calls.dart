@@ -391,16 +391,39 @@ class ModelCalls {
     ]);
     final encoded = encode(claims);
     final checked = BriefProvider.decode(encoded, request.events);
+    final annotations = claims.stockImpacts;
     if (checked.isNotEmpty) {
       final data = checked.length == claims.length ? encoded : encode(checked);
       await _save(
         request.fingerprint,
-        request.coverage == null
+        request.coverage == null && annotations.isEmpty
             ? data
-            : jsonEncode({'claims': data, 'coverage': request.coverage}),
+            : jsonEncode({
+                'claims': data,
+                'coverage': request.coverage,
+                if (annotations.isNotEmpty) 'impacts': annotations,
+              }),
       );
     }
-    return checked;
+    if (annotations.isEmpty) return checked;
+    if (checked.length == claims.length) {
+      return ReportFindings(checked, annotations);
+    }
+    return _restore(checked, [
+      for (final impact in annotations) impact.toJson(),
+    ]);
+  }
+
+  static List<ResearchClaim> _restore(
+    List<ResearchClaim> claims,
+    Object? rows,
+  ) {
+    if (rows == null || claims.isEmpty) return claims;
+    final impacts = StockImpact.parse(
+      rows,
+      cited: claims.expand((c) => c.evidenceIds).toSet(),
+    );
+    return impacts.isEmpty ? claims : ReportFindings(claims, impacts);
   }
 
   static const _insufficient = 'insufficient-v1';
@@ -416,7 +439,7 @@ class ModelCalls {
         payload == null ? encoded : payload['claims'],
         request.events,
       );
-      return claims.isEmpty ? null : claims;
+      return claims.isEmpty ? null : _restore(claims, payload?['impacts']);
     } catch (_) {
       return null;
     }
@@ -489,6 +512,8 @@ class ModelRequest {
            BriefProvider.prompt(
              events,
              language,
+             // Optional display metadata must not invalidate paid legacy reports.
+             includeImpacts: false,
              boundary: boundary,
              trend: trend,
              trendDays: trendDays,

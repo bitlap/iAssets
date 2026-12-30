@@ -278,15 +278,15 @@ class AndroidVersionAssetsTests(unittest.TestCase):
         tag = 'android-test-3.3.0-100010'
         base = 'https://github.com/bitlap/iAssets/releases/download/' + tag + '/'
         body = f'[Download APK / 下载 APK]({base}{state["apk"]})\n\n'
-        body += (publisher.ROOT / 'changelog/android-test.md').read_text().strip()
+        body += (publisher.ROOT / 'release-copy/android-test.md').read_text().strip()
         body += f'\n\n[Source / 源码](https://github.com/bitlap/iAssets/commit/{state["sourceSHA"]})\n'
         legacy = {'id': 99, 'name': 'Android Test Pro 3.3.0-internal (100010)', 'tag_name': tag,
             'draft': False, 'prerelease': True, 'body': body, 'assets': [{'id': 200, 'name': state['apk'],
             'digest': 'sha256:' + state['sha256'], 'size': state['size'], 'state': 'uploaded'}]}
         api, database, mutations = self.fake_api(legacy=legacy)
         audit_root = Path(self.temp.name) / 'audit'
-        (audit_root / 'changelog').mkdir(parents=True)
-        (audit_root / 'changelog/android-test.md').write_text((publisher.ROOT / 'changelog/android-test.md').read_text())
+        (audit_root / 'release-copy').mkdir(parents=True)
+        (audit_root / 'release-copy/android-test.md').write_text((publisher.ROOT / 'release-copy/android-test.md').read_text())
         with patch.object(publisher, 'api', side_effect=api), patch.object(publisher, 'ROOT', audit_root):
             result = publisher.publish(self.run, evidence, files, hashes)
         self.assertEqual(result['retiredLegacyRelease'], 99)

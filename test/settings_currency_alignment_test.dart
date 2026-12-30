@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   for (final brightness in Brightness.values) {
-    testWidgets('设置汇率紧随货币，勾保留末尾位置且大字可换行：$brightness', (tester) async {
+    testWidgets('设置汇率在货币下方，勾保留末尾位置且大字可换行：$brightness', (tester) async {
       final previous = AppColors.isDark ? Brightness.dark : Brightness.light;
       AppColors.applyBrightness(brightness);
       tester.view.devicePixelRatio = 1;
@@ -41,16 +41,13 @@ void main() {
             final label = tester.getRect(find.text('USD'));
             final detail = tester.getRect(find.text(r'$ 1.00'));
             final check = tester.getRect(find.byIcon(Icons.check));
-            if ((detail.center.dy - label.center.dy).abs() < 1) {
-              expect(
-                direction == TextDirection.ltr
-                    ? detail.left - label.right
-                    : label.left - detail.right,
-                closeTo(8, .01),
-              );
-            } else {
-              expect(detail.top, greaterThanOrEqualTo(label.bottom + 4));
-            }
+            expect(detail.top - label.bottom, closeTo(4, .01));
+            expect(
+              direction == TextDirection.ltr
+                  ? detail.left - label.left
+                  : detail.right - label.right,
+              closeTo(0, .01),
+            );
             expect(
               direction == TextDirection.ltr
                   ? size.width - check.right

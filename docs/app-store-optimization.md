@@ -24,7 +24,7 @@
 
 2026-12-12 按用户确认将方案落实到仓库：33种 App 语言的名称、副标题、推广文本和描述首屏已统一维护；三语手机与 iPad 共36张展示图已替换 `docs/images/` 原路径，两份 README 使用对应语言和新顺序。随后经用户明确授权，已撤回旧审核，保存32个locale的文案和384张展示图并重新送审，后台回读见[本轮发布记录](release-checks/3.0.0-55-aso.md)。后续[状态回读](release-checks/3.0.0-55-age-rating.md)确认 3.0.0 已通过审核并可供分发。
 
-标题、副标题和推广文本维护在 [metadata.json](../changelog/app_store/metadata.json)，关键词继续使用 [keywords.json](../changelog/app_store/keywords.json)，描述继续使用各语言 `.txt`，避免关键词出现两份来源。`metadata.json` 是本地维护格式，发布时按字段映射为 Apple 的 `name`、`subtitle`、`promotionalText`，不能直接将整个文件发送给 API。31 种 App 语言对应 32 个商店地区，英文文案供 en-US 和 en-GB 共用。仅维护可映射到 App Store Connect 的语言。
+标题、副标题和推广文本维护在 [metadata.json](../release-copy/app_store/metadata.json)，关键词继续使用 [keywords.json](../release-copy/app_store/keywords.json)，描述继续使用各语言 `.txt`，避免关键词出现两份来源。`metadata.json` 是本地维护格式，发布时按字段映射为 Apple 的 `name`、`subtitle`、`promotionalText`，不能直接将整个文件发送给 API。31 种 App 语言对应 32 个商店地区，英文文案供 en-US 和 en-GB 共用。仅维护可映射到 App Store Connect 的语言。
 
 ## 已发现的问题与调整
 

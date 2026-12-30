@@ -1,4 +1,9 @@
+import 'dart:collection';
+
+import 'stock_impact.dart';
 import 'research_agent.dart';
+
+export 'stock_impact.dart';
 
 /// Public identifiers only. The topic is a catalog ID, never the user-entered
 /// agent name. Source cursors are independent for every adapter and query.
@@ -27,6 +32,20 @@ abstract interface class ResearchSource {
 }
 
 typedef ResearchClaim = ({String text, Set<String> evidenceIds});
+
+/// An immutable report packet. Providers returning plain claims still work.
+class ReportFindings extends UnmodifiableListView<ResearchClaim> {
+  ReportFindings(Iterable<ResearchClaim> claims, this.impacts)
+    : super(List.unmodifiable(claims));
+  final List<StockImpact> impacts;
+}
+
+extension ReportAnnotations on List<ResearchClaim> {
+  List<StockImpact> get stockImpacts => switch (this) {
+    ReportFindings(:final impacts) => impacts,
+    _ => const [],
+  };
+}
 
 /// Implementations receive public facts only. A profile is not a permit.
 /// Bind a provider only to a specific request.
@@ -119,13 +138,16 @@ class PublicResearch {
     if (!await provider.available(profile)) return const [];
     final claims = await provider.summarize(profile, packet);
     final ids = packet.map((event) => event.id).toSet();
-    return List.unmodifiable(
-      claims.where(
-        (c) =>
-            c.text.trim().isNotEmpty &&
-            c.evidenceIds.isNotEmpty &&
-            ids.containsAll(c.evidenceIds),
-      ),
-    );
+    final valid = claims
+        .where(
+          (c) =>
+              c.text.trim().isNotEmpty &&
+              c.evidenceIds.isNotEmpty &&
+              ids.containsAll(c.evidenceIds),
+        )
+        .toList();
+    return valid.length == claims.length && claims is ReportFindings
+        ? claims
+        : List.unmodifiable(valid);
   }
 }

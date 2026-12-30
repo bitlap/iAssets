@@ -183,6 +183,7 @@ class BriefProvider implements ResearchProvider {
     DateTime? boundary,
     bool trend = false,
     int? trendDays,
+    bool includeImpacts = true,
     ReportSynthesis? synthesis,
     ReportMemory memory = const ReportMemory(),
     Map<int, ArticleContext> articles = const {},
@@ -276,10 +277,15 @@ class BriefProvider implements ResearchProvider {
         '${digest ? "" : perspective}'
         'When supported, name one observable metric or disclosure that would test the assessment. Never invent thresholds. '
         '$focus$memoryContext';
-    const format =
-        'Return one JSON object only: {"items":[{"ids":[1],"text":"..."}]} or {"items":[]} if unsupported. '
+    final withImpacts = includeImpacts && stocks.isNotEmpty && !digest;
+    final extra = withImpacts
+        ? ', "stockImpacts":[{"stock":1,"symbol":"CODE","direction":"positive","severity":2,"horizon":"...","reason":"...","risk":"...","ids":[1]${isTrend ? ', "change":""' : ''}}]'
+        : '';
+    final format =
+        'Return one JSON object only: {"items":[{"ids":[1],"text":"..."}]$extra} or {"items":[]${withImpacts ? ', "stockImpacts":[]' : ''}} if unsupported. '
         'Each item needs unique integer evidence ids supporting its claims and figures. Cite both sides of comparisons. '
-        'Use your own words. No headings, markdown, links or inline citations. ';
+        'Use your own words. No headings, markdown, links or inline citations. '
+        '${withImpacts ? _impactRules(isTrend) : ""}';
     if (synthesis != null) {
       final stage = digest
           ? 'Intermediate digest only. Preserve key dates, disagreements, evidence limits and original ids. '
@@ -300,6 +306,15 @@ class BriefProvider implements ResearchProvider {
         'With no context, mark the claim headline-only. Never claim full article access. '
         '${_credit(events)}${format}Input: ${jsonEncode(facts)}';
   }
+
+  static String _impactRules(bool trend) =>
+      'Assess each relevant linked company once. stock is its 1-based position in company data; symbol must exactly match code. '
+      'Use only evidence ids already cited in items. Rate incremental business impact, never stock returns, confidence or advice. '
+      'Trace direct or indirect effects on demand, margins, cash flow or competition; weigh offsets and known expectations. '
+      'positive/negative: severity 1 limited, 2 material to a quarter, 3 structural. neutral (0) requires evidence of negligible impact. '
+      'uncertain (null) for unresolved conflicts, insufficient evidence or headlines alone; only then may ids be empty. Omit unrelated issuers. '
+      'In the requested language give a brief horizon (empty if unknown), one short causal reason and one short risk that could change it. '
+      '${trend ? "change: stronger, weaker, stable or reversed for comparable evidence cited from both periods; otherwise empty string. " : ""}';
 
   @override
   Future<List<ResearchClaim>> summarize(
@@ -330,9 +345,9 @@ class BriefProvider implements ResearchProvider {
     );
     final output = await _complete(profile, text);
     if (output.trim().isEmpty) throw const ResearchFailure('aiReportEmpty');
-    final ({List rows, bool structured}) result;
+    final _ModelRows result;
     try {
-      result = _modelRows(output);
+      result = _modelRows(output, report: true);
     } on FormatException {
       throw const ResearchFailure('aiReportFormat');
     }
@@ -350,7 +365,13 @@ class BriefProvider implements ResearchProvider {
         profile.supports(ModelFeature.structured)) {
       await onCapabilities?.call({ModelFeature.structured});
     }
-    return claims;
+    return _annotate(
+      claims,
+      result,
+      evidence,
+      synthesis?.intermediate == true ? const [] : stocks,
+      boundary,
+    );
   }
 
   Future<Map<int, ArticleContext>> search(
@@ -410,9 +431,19 @@ class BriefProvider implements ResearchProvider {
         : research
         ? instructions(prompts)
         : "";
+    final withImpacts =
+        research &&
+        tools == null &&
+        !screening &&
+        stocks.isNotEmpty &&
+        synthesis?.intermediate != true;
     final options = !research || tools != null
         ? <String, dynamic>{}
-        : profile.outputOptions(screening: screening);
+        : profile.outputOptions(
+            screening: screening,
+            impacts: withImpacts,
+            trend: trend || boundary != null,
+          );
     if (service == ModelService.apple) {
       output =
           await exploreChannel
@@ -444,7 +475,10 @@ class BriefProvider implements ResearchProvider {
         ...?tools,
         if (wire != ModelProtocol.generate && wire != ModelProtocol.converse)
           'model': profile.model,
-        if (wire == ModelProtocol.messages) 'max_tokens': 1200,
+        if (wire == ModelProtocol.messages)
+          'max_tokens': withImpacts
+              ? 1200 + stocks.length.clamp(1, 16) * 180
+              : 1200,
         if (research && wire == ModelProtocol.messages) 'system': system,
         if (research && wire == ModelProtocol.responses) 'instructions': system,
         if (research && wire == ModelProtocol.converse)
@@ -516,10 +550,40 @@ class BriefProvider implements ResearchProvider {
 
   static List<ResearchClaim> decode(
     String output,
-    List<PublicEvidence> evidence,
+    List<PublicEvidence> evidence, {
+    List<ResearchStock> stocks = const [],
+    DateTime? boundary,
+  }) {
+    final data = _modelRows(output, report: true);
+    return _annotate(
+      _claims(data.rows, evidence).claims,
+      data,
+      evidence,
+      stocks,
+      boundary,
+    );
+  }
+
+  static List<ResearchClaim> _annotate(
+    List<ResearchClaim> claims,
+    _ModelRows data,
+    List<PublicEvidence> events,
+    List<ResearchStock> stocks,
+    DateTime? boundary,
   ) {
-    final rows = _modelRows(output).rows;
-    return _claims(rows, evidence).claims;
+    if (stocks.isEmpty || claims.isEmpty || data.impacts == null) return claims;
+    final impacts = StockImpact.parse(
+      data.impacts,
+      stocks: stocks,
+      evidence: [for (final e in events) e.id],
+      cited: claims.expand((c) => c.evidenceIds).toSet(),
+      previous: {
+        if (boundary != null)
+          for (final e in events)
+            if (e.publishedAt.isBefore(boundary)) e.id,
+      },
+    );
+    return impacts.isEmpty ? claims : ReportFindings(claims, impacts);
   }
 
   /// Discard a whole paragraph if any of its references is invalid. Never

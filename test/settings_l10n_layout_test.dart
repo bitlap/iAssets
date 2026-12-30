@@ -9,6 +9,8 @@ import 'package:assets/l10n/l10n.dart';
 import 'package:assets/config/app_config.dart';
 import 'package:assets/widgets/common/app_number_field.dart';
 import 'package:assets/widgets/settings_page.dart';
+import 'package:assets/widgets/common/settings_expansion_card.dart';
+import 'package:assets/widgets/common/app_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart'
@@ -109,6 +111,7 @@ void main() {
         scrollable: find.byType(Scrollable).first,
       );
       await tester.ensureVisible(entry);
+      await tester.pumpAndSettle();
       await tester.tap(entry);
       await tester.pumpAndSettle();
       expect(calls.single.method, 'launch');
@@ -164,6 +167,30 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull, reason: language);
+      for (final label in [
+        SettingsConfig.themeLabel,
+        SettingsConfig.languageLabel,
+        SettingsConfig.redUpGreenDown,
+        L10n.t('reminderTitle'),
+      ]) {
+        final title = find.text(label);
+        final row = find.ancestor(
+          of: title,
+          matching: find.byType(SettingsLabel),
+        );
+        final detail = tester.widget<SettingsLabel>(row).detail;
+        expect(detail, isNotNull, reason: language);
+        final subtitle = find.descendant(of: row, matching: find.text(detail!));
+        expect(
+          tester.getTopLeft(subtitle).dy - tester.getBottomLeft(title).dy,
+          closeTo(AppLayout.listItemGap, 0.1),
+          reason: language,
+        );
+        expect(
+          tester.widget<Text>(subtitle).style?.fontSize,
+          TextStyles.body13Grey.fontSize,
+        );
+      }
       for (var scroll = 0; scroll < 4; scroll++) {
         await tester.drag(find.byType(ListView).first, const Offset(0, -600));
         await tester.pumpAndSettle();
@@ -174,6 +201,11 @@ void main() {
         findsOneWidget,
         reason: language,
       );
+      final rateRow = find.ancestor(
+        of: find.text(L10n.t('rateAppLabel')),
+        matching: find.byType(SettingsLabel),
+      );
+      expect(tester.widget<SettingsLabel>(rateRow).detail, isNull);
       final syncLabel = find.text(SettingsConfig.syncSettingsLabel);
       final syncHint = find.text(SettingsConfig.syncScope);
       expect(syncHint, findsOneWidget, reason: language);

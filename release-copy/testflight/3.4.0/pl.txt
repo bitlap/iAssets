@@ -1,0 +1,6 @@
+• Rozwiń i zwiń analizę w długim raporcie. Krótkie raporty powinny od razu wyświetlać się w całości.
+• W źródłach sprawdź, dla ilu artykułów wykorzystano tekst, streszczenie lub sam nagłówek.
+
+Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
+
+https://github.com/bitlap/iAssets/issues

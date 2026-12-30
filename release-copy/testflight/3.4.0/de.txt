@@ -1,0 +1,6 @@
+• Klappe die Analyse eines langen Berichts auf und wieder zu. Kurze Berichte sollten sofort vollständig zu sehen sein.
+• Prüfe unter den Quellen, bei wie vielen Artikeln der Originaltext, die Zusammenfassung oder nur die Überschrift verwendet wurde.
+
+Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
+
+https://github.com/bitlap/iAssets/issues

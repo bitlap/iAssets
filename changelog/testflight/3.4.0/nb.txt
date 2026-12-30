@@ -1,6 +1,0 @@
-• Les tipsene nederst i rapporten. Påpek en mangel i kommentaren og skriv et nøkkeltall du vil følge i notatet.
-• Slå på langtidsminne og lagre. Sjekk om den neste relevante rapporten tar opp mangelen og vurderer nøkkeltallet ut fra nye data.
-
-Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
-
-https://github.com/bitlap/iAssets/issues

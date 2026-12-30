@@ -56,7 +56,11 @@ extension ModelCapabilities on ModelProfile {
     ModelFeature.structured => outputOptions(screening: false).isNotEmpty,
   };
 
-  Json outputOptions({required bool screening}) {
+  Json outputOptions({
+    required bool screening,
+    bool impacts = false,
+    bool trend = false,
+  }) {
     if (!service.models.contains(model)) return {};
     if (jsonObject) {
       return {
@@ -77,12 +81,39 @@ extension ModelCapabilities on ModelProfile {
             'required': ['ids', 'text'],
             'additionalProperties': false,
           };
+    final impactFields = {
+      'stock': {'type': 'integer'},
+      'symbol': {'type': 'string'},
+      'direction': {
+        'type': 'string',
+        'enum': ['positive', 'negative', 'neutral', 'uncertain'],
+      },
+      'severity': {
+        'type': ['integer', 'null'],
+      },
+      for (final k in ['horizon', 'reason', 'risk', if (trend) 'change'])
+        k: {'type': 'string'},
+      'ids': {
+        'type': 'array',
+        'items': {'type': 'integer'},
+      },
+    };
     final schema = {
       'type': 'object',
       'properties': {
         'items': {'type': 'array', 'items': item},
+        if (impacts && !screening)
+          'stockImpacts': {
+            'type': 'array',
+            'items': {
+              'type': 'object',
+              'properties': impactFields,
+              'required': impactFields.keys.toList(),
+              'additionalProperties': false,
+            },
+          },
       },
-      'required': ['items'],
+      'required': ['items', if (impacts && !screening) 'stockImpacts'],
       'additionalProperties': false,
     };
     return switch (service) {

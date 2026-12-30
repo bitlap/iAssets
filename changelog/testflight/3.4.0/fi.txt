@@ -1,6 +1,0 @@
-• Lue raportin alla olevat vihjeet. Kerro kommentissa, mitä puuttui, ja kirjaa muistiinpanoon seurattava tunnusluku.
-• Ota pitkäkestoinen muisti käyttöön ja tallenna. Tarkista, käsitelläänkö puute seuraavassa aiheeseen liittyvässä raportissa ja arvioidaanko tunnuslukua uusien tietojen avulla.
-
-Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
-
-https://github.com/bitlap/iAssets/issues

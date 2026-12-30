@@ -6,17 +6,17 @@
 
 ## 语言来源与覆盖
 
-以 [`L10n.languages`](../lib/l10n/l10n.dart) 为语言注册表，目前为 31 种。App 字符串、iOS 权限说明、小组件及产品描述按该表逐一核对。版本 changelog 自 2.3.0 起只维护简体中文、繁体中文和英文；发布平台需要其他语言时另行翻译并保存本轮证据，不要求写回版本日志。
+以 [`L10n.languages`](../lib/l10n/l10n.dart) 为语言注册表，目前为 31 种。App 字符串、iOS 权限说明、小组件及产品描述按该表逐一核对。版本日志仅保留简体中文。发布时按平台准备并审校译文。
 
 界面文案核对全部语言的键、参数、按钮语义和术语。历史 AI 复核范围见 [仓库审查](implementation-checks/repository-visual-localization-review.md) 和 [语言质量复核](implementation-checks/2.3.0-language-review.md)；AI 复核不等于母语者人工验收，未取得验收记录的语言保持未验证。
 
-[产品描述](../changelog/README.md#产品描述)按 App 语言保存在 `changelog/app_store/<App 语言代码>.txt`。各语言统一先列六项基础功能，再列三项 Pro 功能，最后说明购买方案。标题只保留功能名和适用的 Pro 标记。逐项核对含义、使用限制及开源项目、隐私政策和使用条款链接。
+[产品描述](../changelog/README.md#产品描述)按 App 语言保存在 `release-copy/app_store/<App 语言代码>.txt`。各语言统一先列六项基础功能，再列三项 Pro 功能，最后说明购买方案。标题只保留功能名和适用的 Pro 标记。逐项核对含义、使用限制及开源项目、隐私政策和使用条款链接。
 
 TestFlight 共享介绍沿用相同的功能顺序，省略商店购买方案。各构建的 What to Test 单独说明测试重点和已知限制。发布时按地区保存并回读[产品描述和关键词](app-store-optimization.md)。
 
 ## App Store 优化来源
 
-App Store 搜索与转化文案见 [ASO 维护说明](app-store-optimization.md)，名称、副标题和推广文本源为 [metadata.json](../changelog/app_store/metadata.json)。31 种 App 语言映射到 32 个商店地区，`en-US` 与 `en-GB` 使用同一英文来源。全部关键词同时校验100字符与100个 UTF-8 字节。发布检查同时核对名称与产品描述首行一致、字段长度和注册表覆盖；本地通过不代表后台已保存或母语审校完成。
+App Store 搜索与转化文案见 [ASO 维护说明](app-store-optimization.md)，名称、副标题和推广文本源为 [metadata.json](../release-copy/app_store/metadata.json)。31 种 App 语言映射到 32 个商店地区，`en-US` 与 `en-GB` 使用同一英文来源。全部关键词同时校验100字符与100个 UTF-8 字节。发布检查同时核对名称与产品描述首行一致、字段长度和注册表覆盖；本地通过不代表后台已保存或母语审校完成。
 
 ## 地区化文案规则
 
@@ -25,6 +25,8 @@ App Store 搜索与转化文案见 [ASO 维护说明](app-store-optimization.md)
 - 复核实际页面里的上下文、操作后果、同义词一致性和长文案布局。发布时以本次变更和受影响流程为范围，记录核对过的地区、界面及结果。自动化验证资源覆盖、占位符和格式。语义和地区用语另行审校，未核对的地区按未验证记录。
 
 ## 金融术语依据
+
+AI 投研的[个股影响](ai-explore/report-data.md#如何看个股影响)沿用产品定义的经营影响量表。方向由 [ImpactDirection](../lib/ai/core/stock_impact.dart) 决定。简中和台湾繁体用「利多／利空」，香港繁体用「利好／利淡」，英文用 Positive / Negative。星级表示影响程度，不对应券商买卖评级、持仓方向或股价预测。「无明显影响」有证据支持，「待判断」表示证据不足或存在分歧。
 
 股票设置的「开盘」「收盘」对应交易所当地常规交易时段的首开和终收，香港地区使用「開市」「收市」。设置显示交易所城市和当前 UTC 时差，帮助按设备时区显示各市场的开盘、收盘及下次开盘时间。设置和盈亏帮助共用 `marketCalendarHint`，说明夏令时自动切换和特殊时段优先。各市场时区、预置值和公告依据见[市场交易时间](sync-storage.md#市场交易时间)及[交易所日历](sync-storage.md#交易所日历)。
 
@@ -306,37 +308,37 @@ Apple 的[可本地化语言列表](https://developer.apple.com/help/app-store-c
 
 | App 代码 | 语言名称 | App Store 参考 locale | 本地产品描述 |
 | --- | --- | --- | --- |
-| `zh` | 简体中文 | `zh-Hans` | [文案](../changelog/app_store/zh.txt) |
-| `zh_Hant` | 繁體中文 | `zh-Hant` | [文案](../changelog/app_store/zh_Hant.txt) |
-| `en` | English | `en-US`、`en-GB` | [文案](../changelog/app_store/en.txt) |
-| `ja` | 日本語 | `ja` | [文案](../changelog/app_store/ja.txt) |
-| `ko` | 한국어 | `ko` | [文案](../changelog/app_store/ko.txt) |
-| `fr` | Français | `fr-FR` | [文案](../changelog/app_store/fr.txt) |
-| `de` | Deutsch | `de-DE` | [文案](../changelog/app_store/de.txt) |
-| `es` | Español | `es-ES` | [文案](../changelog/app_store/es.txt) |
-| `pt_BR` | Português (Brasil) | `pt-BR` | [文案](../changelog/app_store/pt_BR.txt) |
-| `it` | Italiano | `it` | [文案](../changelog/app_store/it.txt) |
-| `ru` | Русский | `ru` | [文案](../changelog/app_store/ru.txt) |
-| `ar` | العربية | `ar-SA` | [文案](../changelog/app_store/ar.txt) |
-| `hi` | हिन्दी | `hi` | [文案](../changelog/app_store/hi.txt) |
-| `id` | Bahasa Indonesia | `id` | [文案](../changelog/app_store/id.txt) |
-| `vi` | Tiếng Việt | `vi` | [文案](../changelog/app_store/vi.txt) |
-| `th` | ไทย | `th` | [文案](../changelog/app_store/th.txt) |
-| `tr` | Türkçe | `tr` | [文案](../changelog/app_store/tr.txt) |
-| `nl` | Nederlands | `nl-NL` | [文案](../changelog/app_store/nl.txt) |
-| `pl` | Polski | `pl` | [文案](../changelog/app_store/pl.txt) |
-| `pt_PT` | Português (Portugal) | `pt-PT` | [文案](../changelog/app_store/pt_PT.txt) |
-| `uk` | Українська | `uk` | [文案](../changelog/app_store/uk.txt) |
-| `ms` | Bahasa Melayu | `ms` | [文案](../changelog/app_store/ms.txt) |
-| `bn` | বাংলা | `bn-BD` | [文案](../changelog/app_store/bn.txt) |
-| `he` | עברית | `he` | [文案](../changelog/app_store/he.txt) |
-| `sv` | Svenska | `sv` | [文案](../changelog/app_store/sv.txt) |
-| `da` | Dansk | `da` | [文案](../changelog/app_store/da.txt) |
-| `nb` | Norsk bokmål | `no` | [文案](../changelog/app_store/nb.txt) |
-| `fi` | Suomi | `fi` | [文案](../changelog/app_store/fi.txt) |
-| `cs` | Čeština | `cs` | [文案](../changelog/app_store/cs.txt) |
-| `ro` | Română | `ro` | [文案](../changelog/app_store/ro.txt) |
-| `el` | Ελληνικά | `el` | [文案](../changelog/app_store/el.txt) |
+| `zh` | 简体中文 | `zh-Hans` | [文案](../release-copy/app_store/zh.txt) |
+| `zh_Hant` | 繁體中文 | `zh-Hant` | [文案](../release-copy/app_store/zh_Hant.txt) |
+| `en` | English | `en-US`、`en-GB` | [文案](../release-copy/app_store/en.txt) |
+| `ja` | 日本語 | `ja` | [文案](../release-copy/app_store/ja.txt) |
+| `ko` | 한국어 | `ko` | [文案](../release-copy/app_store/ko.txt) |
+| `fr` | Français | `fr-FR` | [文案](../release-copy/app_store/fr.txt) |
+| `de` | Deutsch | `de-DE` | [文案](../release-copy/app_store/de.txt) |
+| `es` | Español | `es-ES` | [文案](../release-copy/app_store/es.txt) |
+| `pt_BR` | Português (Brasil) | `pt-BR` | [文案](../release-copy/app_store/pt_BR.txt) |
+| `it` | Italiano | `it` | [文案](../release-copy/app_store/it.txt) |
+| `ru` | Русский | `ru` | [文案](../release-copy/app_store/ru.txt) |
+| `ar` | العربية | `ar-SA` | [文案](../release-copy/app_store/ar.txt) |
+| `hi` | हिन्दी | `hi` | [文案](../release-copy/app_store/hi.txt) |
+| `id` | Bahasa Indonesia | `id` | [文案](../release-copy/app_store/id.txt) |
+| `vi` | Tiếng Việt | `vi` | [文案](../release-copy/app_store/vi.txt) |
+| `th` | ไทย | `th` | [文案](../release-copy/app_store/th.txt) |
+| `tr` | Türkçe | `tr` | [文案](../release-copy/app_store/tr.txt) |
+| `nl` | Nederlands | `nl-NL` | [文案](../release-copy/app_store/nl.txt) |
+| `pl` | Polski | `pl` | [文案](../release-copy/app_store/pl.txt) |
+| `pt_PT` | Português (Portugal) | `pt-PT` | [文案](../release-copy/app_store/pt_PT.txt) |
+| `uk` | Українська | `uk` | [文案](../release-copy/app_store/uk.txt) |
+| `ms` | Bahasa Melayu | `ms` | [文案](../release-copy/app_store/ms.txt) |
+| `bn` | বাংলা | `bn-BD` | [文案](../release-copy/app_store/bn.txt) |
+| `he` | עברית | `he` | [文案](../release-copy/app_store/he.txt) |
+| `sv` | Svenska | `sv` | [文案](../release-copy/app_store/sv.txt) |
+| `da` | Dansk | `da` | [文案](../release-copy/app_store/da.txt) |
+| `nb` | Norsk bokmål | `no` | [文案](../release-copy/app_store/nb.txt) |
+| `fi` | Suomi | `fi` | [文案](../release-copy/app_store/fi.txt) |
+| `cs` | Čeština | `cs` | [文案](../release-copy/app_store/cs.txt) |
+| `ro` | Română | `ro` | [文案](../release-copy/app_store/ro.txt) |
+| `el` | Ελληνικά | `el` | [文案](../release-copy/app_store/el.txt) |
 
 实际平台覆盖、后台状态及回退结果按 [逐次发布记录](release-checks/index.md) 查阅，不以历史成功代替本次回读。
 
@@ -404,17 +406,23 @@ Apple 的[可本地化语言列表](https://developer.apple.com/help/app-store-c
 
 1. 修改语言注册表和 `lib/l10n/strings_*.dart`，保持键及动态参数一致。
 2. 执行 `python3 scripts/sync_native_l10n.py`，核对原生权限说明、组件文案和语言声明。
-3. 版本日志只维护简体中文、繁体中文和英文，保持含义、顺序及使用限制一致。重要功能变更同时核对所有 App 语言的产品描述和[关键词](../changelog/app_store/keywords.json)。其他译文按发布平台准备。
-4. 执行 `python3 scripts/check_release_notes.py` 和 `python3 scripts/test_release_notes.py`。缺少三语日志、英文整段回退、条目数量不一致、任一 App 语言产品描述缺失或缺少条款链接都会失败。
+3. 版本日志只维护简体中文，译文按需生成，保持含义、顺序及使用限制一致。重要功能变更同时核对所有 App 语言的产品描述和[关键词](../release-copy/app_store/keywords.json)。
+4. 执行 `python3 scripts/check_release_notes.py` 和 `python3 scripts/test_release_notes.py`。检查中文源稿和全部产品描述。发布时另加 `--translations-dir` 核对各语言更新条目和审校记录。
 5. 发布文案时按平台映射逐语言保存并回读，区分本地准备、后台保存、人工校对及实际可见状态。
 
-检查脚本默认使用 `pubspec.yaml` 的当前版本；`--version` 可指定需按当前语言范围校验的版本，不用于把旧版本自动补成新版本的语言范围。历史更新日志保留当时的功能、语言及发布事实，见 [更新日志索引](../changelog/README.md)。
+检查默认使用 `pubspec.yaml` 的当前版本。历史版本以当时发布的功能为准，原始译文见对应归档提交。
 
-GitHub 草稿工作流在创建草稿前执行三语版本日志及全语言产品描述检查，再由 `scripts/github_release_notes.py` 仅提取简体中文、繁体中文和英文。版本 changelog 只保留三语，App Store 文案按平台需要另行准备；公开发表仍需单独确认版本、tag、发布类型和实际 App Store/TestFlight 状态。
+## 版本日志译文审校
+
+1. 以归档提交的 `changelog/<版本>.md` 为准。GitHub 草稿可只用简中，正式发布补繁中和英文。商店按语言注册表准备所有译文，逐地区检查。TestFlight 仅在包含版本更新条目时需要这些译文。
+2. 对照实际界面和目标地区习惯改写。逐条核对语序、称谓、数字、标点、金融术语、Pro 范围、费用及限制。按[金融术语依据](#金融术语依据)记录来源。禁止照搬英文、机械直译或只做简繁转换。缺少依据或未审校时暂停使用该译文。
+3. 译文放在本地 `output/<版本>/translations/<App 语言代码>.md`，首行为 `# <版本>`，二级标题为语言注册表中的原名，每条以 `- ` 开头，与源稿一一对应。简中直接读取源稿。
+4. 审校后在同目录 `review.json` 按语言代码记录对象。每项包含 `review`（具体用词、核对依据与结论）、`source_sha256`（中文文件摘要）和 `translation_sha256`（该译文文件摘要）。用 `shasum -a 256 <文件>` 读取摘要。源稿或译文变更后须重新审校，禁止仅替换摘要。
+5. 商店全语言检查用 `python3 scripts/check_release_notes.py --version <版本> --translations-dir <译文目录>`。GitHub 和 TestFlight 生成命令也传入 `--translations-dir`。脚本只核对结构与记录是否匹配。逐语言审校、平台回读和母语者复核分别记录，不得把自动检查当作语言质量结论。
 
 最新描述一致性审查及 GitHub 显示规则调整见 [文案对齐记录](release-checks/2.2.0-22-copy-parity.md)。
 
-TestFlight 测试重点覆盖全部 App 语言，按实际版本与构建生成；简洁模式不重复版本日志。需要其他语言更新条目时以 `--translations-dir` 提供独立译文，缺失会报错。历史范围整理后禁止在当前源码重建旧说明，须使用原始发布提交；详见 [测试说明维护](../changelog/testflight/README.md)。
+TestFlight 测试重点覆盖全部 App 语言，按实际版本与构建生成；简洁模式不重复版本日志。需要其他语言更新条目时以 `--translations-dir` 提供独立译文，缺失会报错。历史范围整理后禁止在当前源码重建旧说明，须使用原始发布提交；详见 [测试说明维护](../release-copy/testflight/README.md)。
 
 2026-12-11 产品描述已补齐分析、持仓校正与操作记录等重要功能，核对范围、检查结果及未验证项见[本轮文案审查](implementation-checks/product-copy-2.3.0-review.md)。该审查阶段仅更新本地来源；随后[构建51发布](release-checks/2.3.0-51-testflight.md)已回读确认32份平台产品描述。后续本地修订不自动同步后台。
 

@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 
 from check_release_notes import languages
+from release_translation import localized
 from ios_testflight_ci import BUILD_PATTERN
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -19,7 +20,7 @@ def render(version, build, language, translations_dir=None):
     registry = dict(languages())
     if language not in registry:
         raise ValueError('Language is not in the app registry')
-    profiles = ROOT / 'changelog' / 'testflight' / version / 'builds.json'
+    profiles = ROOT / 'release-copy' / 'testflight' / version / 'builds.json'
     scope = json.loads(profiles.read_text()).get(str(build)) if profiles.exists() else None
     if scope is not None and scope.get('historical'):
         raise ValueError('Historical build: use its original release source commit')
@@ -32,24 +33,7 @@ def render(version, build, language, translations_dir=None):
     notes = ''
     if include_changelog:
         source = (ROOT / 'changelog' / f'{version}.md').read_text()
-        if not source.startswith(f'# {version}\n'):
-            raise ValueError('Changelog version heading does not match')
-        parts = re.split(r'^## (.+)\n', source, flags=re.M)
-        headings, texts = parts[1::2], parts[2::2]
-        if len(headings) != len(set(headings)):
-            raise ValueError('Duplicate language headings')
-        notes = dict(zip(headings, texts)).get(registry[language], '').strip()
-        # 发布时的其他语言译文单独归档，不写回三语版本日志，也不静默回退英文。
-        if not notes and translations_dir is not None:
-            translated = (Path(translations_dir) / f'{language}.md').read_text()
-            if not translated.startswith(f'# {version}\n'):
-                raise ValueError('Translation version heading does not match')
-            translated_parts = re.split(r'^## (.+)\n', translated, flags=re.M)
-            if translated_parts[1::2] != [registry[language]]:
-                raise ValueError('Translation language heading does not match')
-            notes = translated_parts[2].strip()
-        if not re.search(r'^- .+', notes, flags=re.M):
-            raise ValueError('Missing localized changelog section')
+        notes = localized(version, source, language, registry[language], translations_dir)
         if scope is not None and 'entryStart' in scope:
             items = re.findall(r'^- .+$', notes, flags=re.M)
             start, end = scope['entryStart'], scope['entryEnd']
@@ -57,7 +41,7 @@ def render(version, build, language, translations_dir=None):
                     not 1 <= start <= end <= len(items)):
                 raise ValueError('Invalid build-specific changelog range')
             notes = '\n'.join(items[start - 1:end])
-    focus = (ROOT / 'changelog' / 'testflight' / version / f'{language}.txt').read_text().strip()
+    focus = (ROOT / 'release-copy' / 'testflight' / version / f'{language}.txt').read_text().strip()
     if (len(re.findall(r'^• .+', focus, re.M)) != 2 or
             'TestFlight' not in focus or
             'https://github.com/bitlap/iAssets/issues' not in focus):

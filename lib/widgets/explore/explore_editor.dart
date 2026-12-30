@@ -298,7 +298,8 @@ class _EditorState extends State<_Editor> {
       }),
       child: _sectionHeading(
         Icons.rss_feed_rounded,
-        _countLabel(branch.label, count),
+        L10n.t(branch.label),
+        subtitle: _countLabel('exploreFeed', count),
         trailing: Icon(
           open ? Icons.expand_less : Icons.expand_more,
           size: 20,
@@ -792,12 +793,17 @@ class _EditorState extends State<_Editor> {
               if (_compactLibrary)
                 _libraryHeading(b, feeds[b]!.length)
               else
-                _sectionHeading(Icons.rss_feed_rounded, L10n.t(b.label)),
+                _sectionHeading(
+                  Icons.rss_feed_rounded,
+                  L10n.t(b.label),
+                  subtitle: _countLabel('exploreFeed', feeds[b]!.length),
+                ),
               if (!_compactLibrary || _expandedGroups.contains(b)) ...[
                 for (final f in feeds[b]!.take(groupLimits[b] ?? 12))
                   KeyedSubtree(
                     key: f.anchor,
                     child: ExpansionTile(
+                      minTileHeight: AppOptionSpacing.height,
                       shape: const Border(),
                       collapsedShape: const Border(),
                       tilePadding: EdgeInsets.zero,
@@ -1029,6 +1035,7 @@ class _EditorState extends State<_Editor> {
           ]),
           _interactivePanel(
             ExpansionTile(
+              minTileHeight: AppOptionSpacing.height,
               key: const ValueKey('agent-sources'),
               childrenPadding: const EdgeInsets.only(
                 bottom: AppFormSpacing.action,
@@ -1335,6 +1342,7 @@ class _PromptFieldsState extends State<_PromptFields> {
 
   @override
   Widget build(BuildContext context) => ExpansionTile(
+    minTileHeight: AppOptionSpacing.height,
     key: const ValueKey('agent-prompts'),
     childrenPadding: const EdgeInsets.only(bottom: AppFormSpacing.action),
     tilePadding: EdgeInsets.zero,

@@ -1,0 +1,6 @@
+• Extinde și restrânge analiza dintr-un raport lung. Rapoartele scurte ar trebui să se afișeze integral de la început.
+• În secțiunea de surse, verifică pentru câte articole s-a folosit textul, rezumatul sau doar titlul.
+
+Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
+
+https://github.com/bitlap/iAssets/issues

@@ -106,6 +106,41 @@ class _ReportInputs extends StatelessWidget {
   }
 }
 
+/// Reading a saved report never starts a request or shares the update cooldown.
+class _SavedReportAction extends StatelessWidget {
+  const _SavedReportAction(this.report, this.open, {this.history});
+  final ResearchReport report;
+  final void Function(ResearchReport) open;
+  final Widget? history;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: AppLayout.listItemGap,
+    children: [
+      Row(
+        children: [
+          Expanded(
+            child: FilledButton.icon(
+              key: const ValueKey('view-original'),
+              style: AppButtonStyle.filled(),
+              icon: const Icon(Icons.description_outlined, size: 18),
+              onPressed: () => open(report),
+              label: Text(L10n.t('viewCached'), textAlign: TextAlign.center),
+            ),
+          ),
+          ?history,
+        ],
+      ),
+      Text(
+        '${AppDateTime.timestamp(report.time)} · ${L10n.t("cacheFree")}',
+        textAlign: TextAlign.center,
+        style: _ExploreText.detail,
+      ),
+    ],
+  );
+}
+
 class _ReportButton extends StatefulWidget {
   const _ReportButton({
     required this.onPressed,
@@ -158,9 +193,7 @@ class _ReportButtonState extends State<_ReportButton> {
     );
     if (next != signature) {
       signature = next;
-      updates = prior == null || x.desk.transient || x.items.isEmpty
-          ? null
-          : x.desk.archive.updatedCandidates(x.agent.id, x.items, prior.time);
+      updates = null;
       lookup =
           widget.onPressed == null ||
               widget.progress != null ||
@@ -182,122 +215,122 @@ class _ReportButtonState extends State<_ReportButton> {
             : null;
         final checking =
             lookup != null && snapshot.connectionState != ConnectionState.done;
+        final saved = hit ?? prior;
+        final canOfferUpdate =
+            saved != null &&
+            hit == null &&
+            !checking &&
+            (widget.onPressed != null || widget.progress != null);
         final label =
             x.overrideLabel ??
-            (hit != null
-                ? 'viewCached'
-                : prior != null
-                ? 'updateReport'
-                : widget.action.label);
+            (saved == null ? widget.action.label : 'updateReport');
         return _RetryWindow(
           until: hit == null ? widget.retryAt : null,
           builder: (until) => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: AppLayout.listItemGap,
             children: [
-              if (prior != null && hit == null)
-                TextButton.icon(
-                  key: const ValueKey('view-original'),
-                  icon: const Icon(Icons.description_outlined, size: 18),
-                  onPressed: () => x.open(prior),
-                  label: Wrap(
-                    spacing: AppLayout.sectionGap,
-                    alignment: WrapAlignment.center,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      Text(L10n.t('viewCached')),
-                      Text(
-                        AppDateTime.timestamp(prior.time),
-                        style: _ExploreText.detail,
-                      ),
-                    ],
-                  ),
-                ),
               x,
-              if (hit == null && updates != null)
-                FutureBuilder(
-                  future: updates,
-                  builder: (_, result) {
-                    final changes = result.data;
-                    if (result.connectionState != ConnectionState.done ||
-                        changes == null ||
-                        changes.added + changes.corrected == 0) {
-                      return const SizedBox.shrink();
-                    }
-                    return Text(
-                      [
-                        L10n.t('memorySince'),
-                        if (changes.added > 0)
-                          '${L10n.t("reportNews")} +${_count(changes.added)}',
-                        if (changes.corrected > 0)
-                          '${L10n.t("memoryCorrections")} ${_count(changes.corrected)}',
-                      ].join(' · '),
-                      style: TextStyles.body13Bold.copyWith(
-                        color: AppColors.accent,
-                      ),
-                    );
-                  },
-                ),
               const SizedBox(height: AppLayout.listItemGap),
-              if (widget.progress case final running?)
-                running
-              else
-                Row(
-                  children: [
-                    Expanded(
-                      child: FilledButton(
-                        key: const ValueKey('get-report'),
-                        style: AppButtonStyle.filled(),
-                        onPressed: until != null || checking
-                            ? null
-                            : hit != null
-                            ? () => x.open(hit)
-                            : widget.onPressed,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          spacing: AppLayout.sectionGap,
-                          children: [
-                            Icon(
-                              until != null
-                                  ? Icons.schedule
-                                  : hit != null
-                                  ? Icons.description_outlined
-                                  : prior != null
-                                  ? Icons.refresh
-                                  : Icons.auto_awesome,
-                              size: 18,
-                            ),
-                            Flexible(
-                              child: Text(
-                                until == null
-                                    ? L10n.t(label)
-                                    : _retryLabel(until, persistent: false),
-                                textAlign: TextAlign.center,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+              if (saved != null)
+                _SavedReportAction(saved, x.open, history: widget.history),
+              if (saved == null || canOfferUpdate) ...[
+                if (prior != null &&
+                    !x.desk.transient &&
+                    x.items.isNotEmpty &&
+                    x.overrideLabel == null &&
+                    widget.progress == null)
+                  FutureBuilder(
+                    future: updates ??= x.desk.archive.updatedCandidates(
+                      x.agent.id,
+                      x.items,
+                      prior.time,
                     ),
-                    ?widget.history,
-                  ],
-                ),
-              if (x.overrideLabel != 'selectModelAction')
-                Text(
-                  hit != null
-                      ? '${AppDateTime.timestamp(hit.time)} · ${L10n.t("cacheFree")}'
-                      : L10n.t(
-                          x.overrideLabel != null
-                              ? 'newsRefreshHint'
-                              : widget.action.hint,
+                    builder: (_, result) {
+                      final changes = result.data;
+                      if (result.connectionState != ConnectionState.done ||
+                          changes == null ||
+                          changes.added + changes.corrected == 0) {
+                        return const SizedBox.shrink();
+                      }
+                      return Text(
+                        [
+                          L10n.t('memorySince'),
+                          if (changes.added > 0)
+                            '${L10n.t("reportNews")} +${_count(changes.added)}',
+                          if (changes.corrected > 0)
+                            '${L10n.t("memoryCorrections")} ${_count(changes.corrected)}',
+                        ].join(' · '),
+                        style: TextStyles.body13Bold.copyWith(
+                          color: AppColors.accent,
                         ),
-                  textAlign: TextAlign.center,
-                  style: _ExploreText.detail,
-                ),
+                      );
+                    },
+                  ),
+                if (widget.progress case final running?)
+                  running
+                else ...[
+                  _actionButton(saved != null, label, until, checking),
+                  if (x.overrideLabel != 'selectModelAction')
+                    Text(
+                      L10n.t(
+                        x.overrideLabel != null
+                            ? 'newsRefreshHint'
+                            : widget.action.hint,
+                      ),
+                      textAlign: TextAlign.center,
+                      style: _ExploreText.detail,
+                    ),
+                ],
+              ],
             ],
           ),
         );
       },
+    );
+  }
+
+  Widget _actionButton(
+    bool hasReport,
+    String label,
+    DateTime? until,
+    bool checking,
+  ) {
+    final action = until != null || checking ? null : widget.onPressed;
+    final icon = Icon(
+      until != null
+          ? Icons.schedule
+          : hasReport
+          ? Icons.refresh
+          : Icons.auto_awesome,
+      size: 18,
+    );
+    final title = Text(
+      until == null ? L10n.t(label) : _retryLabel(until, persistent: false),
+      textAlign: TextAlign.center,
+    );
+    const key = ValueKey('get-report');
+    if (hasReport) {
+      return TextButton.icon(
+        key: key,
+        onPressed: action,
+        icon: icon,
+        label: title,
+      );
+    }
+    return Row(
+      children: [
+        Expanded(
+          child: FilledButton.icon(
+            key: key,
+            style: AppButtonStyle.filled(),
+            onPressed: action,
+            icon: icon,
+            label: title,
+          ),
+        ),
+        ?widget.history,
+      ],
     );
   }
 }
@@ -431,24 +464,26 @@ class _News extends StatefulWidget {
   State<_News> createState() => _NewsState();
 }
 
+String _citationSummary(ResearchReport r) {
+  if (r.citations.isEmpty) return L10n.t('exploreEmptyFeed');
+  var first = r.citations.first.publishedAt;
+  var last = first;
+  for (final event in r.citations.skip(1)) {
+    if (event.publishedAt.isBefore(first)) first = event.publishedAt;
+    if (event.publishedAt.isAfter(last)) last = event.publishedAt;
+  }
+  final dates = {
+    AppDateTime.date(first.toLocal()),
+    AppDateTime.date(last.toLocal()),
+  };
+  return L10n.t('reportCoverage')
+      .replaceAll('{count}', _count(r.citations.length))
+      .replaceAll('{dates}', dates.join(' – '));
+}
+
 String _summary(ResearchReport r) {
   final v = r.review;
-  if (v == null) {
-    if (r.citations.isEmpty) return L10n.t('exploreEmptyFeed');
-    var first = r.citations.first.publishedAt;
-    var last = first;
-    for (final event in r.citations.skip(1)) {
-      if (event.publishedAt.isBefore(first)) first = event.publishedAt;
-      if (event.publishedAt.isAfter(last)) last = event.publishedAt;
-    }
-    final dates = {
-      AppDateTime.date(first.toLocal()),
-      AppDateTime.date(last.toLocal()),
-    };
-    return L10n.t('reportCoverage')
-        .replaceAll('{count}', _count(r.citations.length))
-        .replaceAll('{dates}', dates.join(' – '));
-  }
+  if (v == null) return _citationSummary(r);
   return [
     [
       if (r.topic?.isNotEmpty == true) r.topic!,
@@ -630,13 +665,14 @@ class _NewsState extends State<_News>
     await _generate(visible, sourceId: sourceId);
   }
 
-  Widget _refreshStatus(bool busy) {
+  Widget _refreshStatus(bool busy, int count) {
     final progress = desk.refreshProgress(agent.id);
     final error = !busy && desk.failed.contains(agent.id);
     final fraction = progress == null
         ? ''
         : '${_count(progress.completed)}/${_count(progress.total)}';
     final label = [
+      if (!busy && !error && count > 0) _countLabel('reportNews', count),
       if (busy)
         fraction.isEmpty
             ? _countLabel('exploreFeed', agent.plan.sources.length)
@@ -682,7 +718,7 @@ class _NewsState extends State<_News>
                   case final ResearchFailure error)
                 Text(
                   '${L10n.t(k.label)} · ${_problem(error, model: true, persistent: true)}',
-                  style: TextStyles.body13.copyWith(
+                  style: _ExploreText.detail.copyWith(
                     color: AppColors.warningText,
                   ),
                 ),
@@ -799,11 +835,8 @@ class _NewsState extends State<_News>
               size: 20,
               color: AppColors.accent,
             ),
-            title: Text(
-              _countLabel('exploreNews', events.length),
-              style: _ExploreText.title,
-            ),
-            subtitle: _tileDetail(_refreshStatus(busy)),
+            title: Text(L10n.t('exploreNews'), style: _ExploreText.title),
+            subtitle: _tileDetail(_refreshStatus(busy, events.length)),
             onTap: widget.openList,
             trailing: _disclosure,
           ),
@@ -834,13 +867,19 @@ class _NewsState extends State<_News>
                 size: 20,
                 color: AppColors.accent,
               ),
-              title: Text(
+              title: Text(L10n.t('reportHistory'), style: _ExploreText.title),
+              subtitle: _tileDetail(
                 reports.isEmpty
-                    ? L10n.t('reportHistory')
-                    : _countLabel('reportHistory', reports.length),
-                style: _ExploreText.title,
+                    ? _explanation('historySearch')
+                    : Text(
+                        [
+                          _countLabel('exploreReport', reports.length),
+                          if (agent.notes.isNotEmpty)
+                            _countLabel('exploreNotes', agent.notes.length),
+                        ].join(' · '),
+                        style: _ExploreText.detail,
+                      ),
               ),
-              subtitle: _tileDetail(_explanation('historySearch')),
               trailing: _disclosure,
               onTap: _history,
             ),
@@ -883,6 +922,11 @@ class _NewsState extends State<_News>
     final uri = Uri.parse(feed.address);
     final stamp = journal.checked[id];
     final retrying = desk.retrying(agent.id, id);
+    final saved = journal.reports
+        .where(
+          (r) => r.sourceId == id && r.review == null && r.claims.isNotEmpty,
+        )
+        .forReading;
     final items = sourceItems
         .where((item) => linkFilter.matches(counts.containsKey(item.id)))
         .toList();
@@ -893,31 +937,22 @@ class _NewsState extends State<_News>
       child: Material(
         type: MaterialType.transparency,
         child: ExpansionTile(
+          minTileHeight: AppOptionSpacing.height,
           key: PageStorageKey(id),
           initiallyExpanded: id == _resumedSource,
           onExpansionChanged: (open) {
             if (open) _read(id);
           },
           tilePadding: EdgeInsets.zero,
-          childrenPadding: const EdgeInsets.only(bottom: 12),
+          childrenPadding: const EdgeInsets.only(bottom: AppFormSpacing.action),
           shape: const Border(),
           collapsedShape: const Border(),
           title: _sectionHeading(
             Icons.rss_feed_rounded,
             title,
-            trailing: Row(
-              mainAxisSize: MainAxisSize.min,
-              spacing: 6,
-              children: [
-                if (journal.unread.containsKey(id)) const ExploreUnreadDot(),
-                Text(
-                  _count(items.length),
-                  style: TextStyles.body13Bold.copyWith(
-                    color: AppColors.accent,
-                  ),
-                ),
-              ],
-            ),
+            trailing: journal.unread.containsKey(id)
+                ? const ExploreUnreadDot()
+                : null,
           ),
           subtitle: _tileDetail(
             Column(
@@ -926,6 +961,7 @@ class _NewsState extends State<_News>
               children: [
                 Text(
                   [
+                    _countLabel('reportNews', items.length),
                     L10n.t(feed.branch.label),
                     if (CompanySources.publisher(uri) case final type?)
                       L10n.t(type),
@@ -937,13 +973,10 @@ class _NewsState extends State<_News>
                   overflow: TextOverflow.ellipsis,
                 ),
                 if (issue != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: AppLayout.listItemGap),
-                    child: Text(
-                      _problem(issue, persistent: true),
-                      style: TextStyles.body13.copyWith(
-                        color: AppColors.warningText,
-                      ),
+                  Text(
+                    _problem(issue, persistent: true),
+                    style: _ExploreText.detail.copyWith(
+                      color: AppColors.warningText,
                     ),
                   ),
                 if (stamp != null)
@@ -975,6 +1008,12 @@ class _NewsState extends State<_News>
                 icon: Icons.article_outlined,
                 title: L10n.t('exploreEmptyFeed'),
               ),
+            if (sourceItems.isEmpty && saved != null && !preview)
+              _SavedReportAction(
+                saved,
+                (r) => _report(r, reused: true),
+                history: _historyAction(_ReportType.news),
+              ),
             if (sourceItems.isNotEmpty) ...[
               if (preview)
                 Row(
@@ -1002,9 +1041,7 @@ class _NewsState extends State<_News>
                       ? _taskStatus(task!)
                       : null,
                   action: _ReportAction.source,
-                  previous: journal.reports
-                      .where((r) => r.sourceId == id && r.review == null)
-                      .forReading,
+                  previous: saved,
                   inputs: _ReportInputs(
                     agent: agent,
                     journal: journal,
@@ -1096,7 +1133,8 @@ class _NewsState extends State<_News>
         children: [
           _sectionHeading(
             Icons.dynamic_feed_outlined,
-            _countLabel('exploreFeed', shown.length),
+            L10n.t('exploreFeed'),
+            subtitle: shown.isEmpty ? null : _sectionTotal(shown.length),
             trailing: preview
                 ? null
                 : _sectionAction(
@@ -1111,20 +1149,20 @@ class _NewsState extends State<_News>
           if (desk.alertFailures.contains(agent.id) && agent.plan.hasAlerts)
             Text(
               '${L10n.t("exploreUpdate")} · ${L10n.t("reminderAllow")}',
-              style: TextStyles.body13.copyWith(color: AppColors.warningText),
+              style: _ExploreText.detail.copyWith(color: AppColors.warningText),
             ),
           if (desk.scheduleError != null &&
               (agent.plan.hasReports ||
                   agent.plan.hours > 0 && !agent.plan.paused))
             Text(
               '${Platform.isAndroid ? 'Android' : 'iOS'} · ${L10n.t("cryptoRefresh")} · ${L10n.t("activityDisabled")} (${desk.scheduleError})',
-              style: TextStyles.body13.copyWith(color: AppColors.warningText),
+              style: _ExploreText.detail.copyWith(color: AppColors.warningText),
             ),
 
           if (issues.isNotEmpty)
             Text(
               _failures(),
-              style: TextStyles.body13.copyWith(color: AppColors.warningText),
+              style: _ExploreText.detail.copyWith(color: AppColors.warningText),
             ),
           _ExploreFilterTabs<int>(
             prefix: 'news-range',

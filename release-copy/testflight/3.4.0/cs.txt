@@ -1,0 +1,6 @@
+• Rozbalte a sbalte analýzu v dlouhé zprávě. Krátké zprávy se mají zobrazit celé.
+• U zdrojů ověřte, u kolika článků se použil text, shrnutí nebo jen titulek.
+
+Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
+
+https://github.com/bitlap/iAssets/issues

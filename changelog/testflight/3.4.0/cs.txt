@@ -1,6 +1,0 @@
-• Přečtěte si nápovědu pod zprávou. V komentáři upozorněte na opomenutí a do poznámky napište ukazatel ke sledování.
-• Zapněte dlouhodobou paměť a uložte změny. Ověřte, zda se další související zpráva věnuje opomenutí a posuzuje ukazatel podle nových údajů.
-
-Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
-
-https://github.com/bitlap/iAssets/issues

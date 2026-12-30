@@ -90,7 +90,7 @@ class _DiscoverFeedsState extends State<_DiscoverFeeds> {
                   _explanation('discoveryHint'),
                   Wrap(
                     spacing: AppLayout.sectionGap,
-                    runSpacing: 6,
+                    runSpacing: AppLayout.listItemGap,
                     children: [
                       for (final s in widget.stocks)
                         appChoiceChip(

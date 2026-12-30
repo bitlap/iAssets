@@ -742,14 +742,25 @@ void main() {
     await tap(find.byKey(const ValueKey('latest-report')));
     expect(find.text('[1] Chip supply & demand'), findsNothing);
     expect(find.text('供需尚待验证'), findsOneWidget);
-    expect(find.text('原文 · 1'), findsOneWidget);
-    expect(find.text('摘要 · 1'), findsOneWidget);
-    expect(find.text('仅标题 · 0'), findsOneWidget);
     expect(
       tester.getTopLeft(find.text(L10n.t('exploreNotice'))).dy,
       lessThan(tester.getTopLeft(find.text('供需尚待验证')).dy),
     );
+    for (final (key, title) in [
+      ('report-evidence', 'analysisSource'),
+      ('report-inputs', 'relatedReports'),
+    ]) {
+      final tile = find.byKey(ValueKey(key));
+      expect(
+        find.descendant(of: tile, matching: find.text(L10n.t(title))),
+        findsOneWidget,
+      );
+      expect(tester.widget<ExpansionTile>(tile).subtitle, isNotNull);
+    }
     await tap(find.byKey(const ValueKey('report-evidence')));
+    expect(find.text('原文 · 1'), findsOneWidget);
+    expect(find.text('摘要 · 1'), findsOneWidget);
+    expect(find.text('仅标题 · 0'), findsOneWidget);
     expect(find.text('[1] Chip supply & demand'), findsOneWidget);
     expect(find.textContaining('Uncited headline'), findsNothing);
     await tap(find.byKey(const ValueKey('report-inputs')));

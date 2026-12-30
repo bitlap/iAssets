@@ -44,14 +44,8 @@ abstract final class MarketTimeDisplay {
 }
 
 class MarketTimeRow extends StatelessWidget {
-  const MarketTimeRow(
-    this.label,
-    this.value, {
-    super.key,
-    this.emphasize = false,
-  });
+  const MarketTimeRow(this.label, this.value, {super.key});
   final String label, value;
-  final bool emphasize;
   @override
   Widget build(BuildContext context) => Wrap(
     alignment: WrapAlignment.spaceBetween,
@@ -59,15 +53,8 @@ class MarketTimeRow extends StatelessWidget {
     spacing: 8,
     runSpacing: 3,
     children: [
-      Text(
-        label,
-        style: emphasize ? TextStyles.bodyMedium : TextStyles.body13Grey,
-      ),
-      Text(
-        value,
-        style: emphasize ? TextStyles.bodyMedium : TextStyles.body13,
-        textDirection: TextDirection.ltr,
-      ),
+      Text(label, style: TextStyles.body13Grey),
+      Text(value, style: TextStyles.body13, textDirection: TextDirection.ltr),
     ],
   );
 }

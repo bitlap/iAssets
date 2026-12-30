@@ -323,6 +323,7 @@ extension ReportGeneration on ResearchDesk {
       if (cached != null &&
           previous != null &&
           listEquals(previous.events, packet) &&
+          jsonEncode(previous.impacts) == jsonEncode(claims.stockImpacts) &&
           previous.claims.length == claims.length &&
           claims.indexed.every((entry) {
             final old = previous.claims[entry.$1];

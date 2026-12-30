@@ -75,6 +75,8 @@ def sync(version, tag=None, call=api):
     # 正式正文来自实际归档，普通 master 更新只维护 Android 章节。
     if not release['draft']:
         base = original
+    else:
+        base = notes.preserve_draft(base, original)
     body = notes.compose(base, version, state, release['draft'], draft_tag=tag or release['tag_name'])
     changes = {'body': body}
     if release['draft']:

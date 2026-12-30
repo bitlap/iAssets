@@ -153,7 +153,8 @@ class _ModelListState extends State<_ModelList> {
       _gap,
       _sectionHeading(
         Icons.hub_outlined,
-        '${L10n.t("configuredModels")} · ${models.length}',
+        L10n.t('configuredModels'),
+        subtitle: models.isEmpty ? null : _sectionTotal(models.length),
       ),
       if (widget.selection != null && models.isNotEmpty) ...[
         _gap,
@@ -208,12 +209,13 @@ class _ModelCallGuide extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DetailPanel.list(
     child: ExpansionTile(
+      minTileHeight: AppOptionSpacing.height,
       key: const PageStorageKey('model-call-guide'),
       tilePadding: EdgeInsets.zero,
       shape: const Border(),
       collapsedShape: const Border(),
       title: _sectionHeading(Icons.info_outline, L10n.t('modelUsageGuide')),
-      childrenPadding: const EdgeInsets.only(bottom: AppLayout.sectionGap),
+      childrenPadding: const EdgeInsets.only(bottom: AppFormSpacing.action),
       children: [
         for (final (index, entry) in const [
           (Icons.hub_outlined, 'modelUsageWhen'),
@@ -438,7 +440,9 @@ class _ModelKeyState extends State<_ModelKey>
               liveRegion: true,
               child: Text(
                 _problem(failure!, model: true, persistent: true),
-                style: TextStyles.body13.copyWith(color: AppColors.warningText),
+                style: _ExploreText.detail.copyWith(
+                  color: AppColors.warningText,
+                ),
               ),
             ),
           if (!tested) Text(L10n.t('modelTestFee'), style: _ExploreText.detail),
@@ -465,6 +469,7 @@ class _ModelKeyState extends State<_ModelKey>
       );
       final quota = DetailPanel.list(
         child: ExpansionTile(
+          minTileHeight: AppOptionSpacing.height,
           tilePadding: EdgeInsets.zero,
           shape: const Border(),
           collapsedShape: const Border(),
@@ -482,11 +487,11 @@ class _ModelKeyState extends State<_ModelKey>
                 if (state.exhausted) L10n.t('callsFull'),
               ].join(' · '),
               style: state.exhausted
-                  ? TextStyles.body13.copyWith(color: AppColors.warningText)
+                  ? _ExploreText.detail.copyWith(color: AppColors.warningText)
                   : _ExploreText.detail,
             ),
           ),
-          childrenPadding: const EdgeInsets.only(bottom: AppLayout.sectionGap),
+          childrenPadding: const EdgeInsets.only(bottom: AppFormSpacing.action),
           children: [
             Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

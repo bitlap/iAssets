@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/l10n.dart';
 import '../common/app_ui.dart';
+import 'explore_typography.dart';
 
 String reportDuration(Duration duration) {
   String two(int n) => n.toString().padLeft(2, '0');
@@ -40,9 +41,8 @@ class ReportProgress extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: AppLayout.listItemGap,
           children: [
-            Text(stage, style: TextStyles.bodyMedium),
-            if (detail.isNotEmpty)
-              Text(detail, style: TextStyles.body13Grey.copyWith(height: 1.35)),
+            Text(stage, style: ExploreText.title),
+            if (detail.isNotEmpty) Text(detail, style: ExploreText.detail),
           ],
         ),
       ),
@@ -84,6 +84,6 @@ class _ElapsedState extends State<_Elapsed> {
   @override
   Widget build(BuildContext context) => Text(
     '${L10n.t("reportElapsed")} · ${reportDuration(widget.read())}',
-    style: TextStyles.body13Grey,
+    style: ExploreText.detail,
   );
 }

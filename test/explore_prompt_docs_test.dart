@@ -143,6 +143,7 @@ Future<String> _render() async {
       events,
       'zh-CN',
       trend: true,
+      stocks: stocks,
       memory: memory,
       trendDays: ResearchLimits.defaultTrendDays,
       boundary: date.subtract(
@@ -182,7 +183,12 @@ Future<String> _render() async {
   );
   example(
     '综合报告，最终分析',
-    BriefProvider.prompt(combined!.events, 'zh-CN', synthesis: combined),
+    BriefProvider.prompt(
+      combined!.events,
+      'zh-CN',
+      stocks: stocks,
+      synthesis: combined,
+    ),
   );
   return doc.toString();
 }

@@ -6,6 +6,7 @@ import '../../l10n/l10n.dart';
 import '../common/app_colors.dart';
 import '../common/app_tap_surface.dart';
 import '../common/app_ui.dart';
+import 'explore_typography.dart';
 import '../common/detail_panel.dart';
 
 String formatModelCount(
@@ -82,9 +83,7 @@ class _ModelUsagePanelState extends State<ModelUsagePanel> {
           child: Text(
             text,
             textAlign: label ? TextAlign.start : TextAlign.end,
-            style: label || header
-                ? TextStyles.body13Grey
-                : TextStyles.bodyMedium,
+            style: label || header ? ExploreText.detail : ExploreText.title,
           ),
         );
     final arrow = Align(
@@ -103,7 +102,7 @@ class _ModelUsagePanelState extends State<ModelUsagePanel> {
                 if (i > 0) const AppDivider(height: 1),
                 Row(
                   children: [
-                    Expanded(child: Text(title, style: TextStyles.bodyMedium)),
+                    Expanded(child: Text(title, style: ExploreText.title)),
                     if (i == 0) arrow,
                   ],
                 ),
