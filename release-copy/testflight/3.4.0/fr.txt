@@ -1,5 +1,5 @@
-• Dépliez puis réduisez l’analyse d’un rapport long. Les rapports courts doivent s’afficher en entier dès l’ouverture.
-• Dans les sources, vérifiez pour combien d’articles le texte, le résumé ou le titre seul a été utilisé.
+• Touchez une notification d’actualité. Vérifiez que la bonne source s’ouvre et que les autres restent marquées comme non lues.
+• Ouvrez le rapport depuis sa notification. Changez la langue de l’app et vérifiez les noms des actions dans la section consacrée aux répercussions.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

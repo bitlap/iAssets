@@ -172,6 +172,14 @@ class CompanySources {
     return choices;
   }
 
+  /// Match share classes for display only. Keep the actual listing for reports.
+  static String? issuerListing(ResearchStock stock) {
+    final key = listing(stock);
+    if (key == null || !key.startsWith('US:')) return key;
+    final ticker = _cached?._byListing[key]?['ticker'];
+    return ticker is String ? 'US:$ticker' : key;
+  }
+
   static String? listing(ResearchStock stock) {
     final prefix = stock.id.split('.').first.toUpperCase();
     var code = stock.code.trim().toUpperCase().replaceAll('_', '.');

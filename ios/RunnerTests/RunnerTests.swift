@@ -1,3 +1,4 @@
+import UserNotifications
 import Flutter
 import UIKit
 import XCTest
@@ -5,6 +6,26 @@ import StoreKit
 @testable import Runner
 
 class RunnerTests: XCTestCase {
+  @MainActor
+  func testNotificationTapRouting() {
+    var router = NotificationTapRouter()
+    let now = Date()
+    let content = UNMutableNotificationContent()
+    func request(_ id: String) -> UNNotificationRequest {
+      UNNotificationRequest(identifier: id, content: content, trigger: nil)
+    }
+    let feed = request("iAssets.explore.event.research.feed")
+    XCTAssertEqual(router.destination(for: feed, delivered: now), "explore:feed:")
+    XCTAssertNil(router.destination(for: feed, delivered: now))
+    XCTAssertEqual(router.destination(for: feed, delivered: now.addingTimeInterval(30)), "explore:feed:")
+    content.userInfo = ["targetKey": "opaque"]
+    XCTAssertEqual(router.destination(for: request("iAssets.explore.event.research.feed"), delivered: now), "explore:feed:opaque")
+    XCTAssertEqual(router.destination(for: request("iAssets.explore.event.research.reports"), delivered: now), "explore:reports:opaque")
+    XCTAssertNil(router.destination(for: request("other"), delivered: now))
+    content.userInfo = ["dates": "2026-12-30"]
+    XCTAssertEqual(router.destination(for: request("iAssets.maturity.0"), delivered: now), "income:2026-12-30")
+  }
+
   @MainActor
   func testReadingTranslationPreservesChineseScript() throws {
     guard #available(iOS 26.0, *) else { throw XCTSkip("Requires iOS 26") }

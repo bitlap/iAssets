@@ -259,19 +259,22 @@ class ExplorePage extends StatefulWidget {
     required this.store,
     this.desk,
     this.initialNews,
-    this.newsOnly = false,
+    this.alert,
+    this.destinationOnly = false,
     this.holdingName,
   }) : canStart = false;
 
   ExplorePage.preview({super.key, this.holdingName, this.canStart = false})
-    : newsOnly = false,
+    : destinationOnly = false,
       initialNews = null,
+      alert = null,
       store = MemoryResearchStore(),
       desk = DemoResearchDesk();
 
   bool get preview => desk is DemoResearchDesk;
   final bool canStart;
-  final bool newsOnly;
+  final bool destinationOnly;
+  final ResearchAlert? alert;
   final ({String agentId, String sourceId})? initialNews;
   final ResearchDesk? desk;
   final String? Function(ResearchStock)? holdingName;
@@ -293,7 +296,8 @@ class _ExplorePageState extends State<ExplorePage>
           ? ResearchDesk.shared
           : ResearchDesk(transient: true));
   List<ResearchAgent>? _agents;
-  final _companies = <String, CompanyAgent>{};
+  final _catalog = ValueNotifier<Map<String, CompanyAgent>>(const {});
+  Map<String, CompanyAgent> get _companies => _catalog.value;
 
   List<ResearchAgent> _localized(List<ResearchAgent> agents) => [
     for (final agent in localizedAgents(agents))
@@ -316,6 +320,9 @@ class _ExplorePageState extends State<ExplorePage>
 
   bool _error = false;
   int _index = 0;
+  WidgetBuilder? _alertReader;
+  bool _loadingReader = false;
+  ({String agentId, String sourceId})? _notificationTarget;
   final _visited = <String>{};
 
   Future<void> _refreshOnOpen(ResearchAgent current) async {
@@ -352,9 +359,9 @@ class _ExplorePageState extends State<ExplorePage>
     try {
       final companies = await CompanyAgent.load();
       if (!mounted) return;
-      for (final company in companies) {
-        _companies['US:${company.stock.code}'] = company;
-      }
+      _catalog.value = {
+        for (final company in companies) 'US:${company.stock.code}': company,
+      };
       _languageChanged();
     } catch (_) {
       // Keep the names already saved with each agent.
@@ -368,6 +375,7 @@ class _ExplorePageState extends State<ExplorePage>
   @override
   void dispose() {
     L10n.notifier.removeListener(_languageChanged);
+    _catalog.dispose();
     super.dispose();
   }
 
@@ -398,7 +406,7 @@ class _ExplorePageState extends State<ExplorePage>
   Future<void> _load() async {
     if (_error) setState(() => _error = false);
     try {
-      await desk.load();
+      await (widget.alert == null ? desk.load() : desk.loadForAlert());
       models = await widget.store.loadModels();
       await _refreshReady();
       final loaded = switch (desk) {
@@ -407,18 +415,23 @@ class _ExplorePageState extends State<ExplorePage>
       };
       library = await widget.store.loadLibrary(loaded);
       if (mounted) {
-        final target = widget.initialNews;
-        final destination = target == null
-            ? -1
-            : loaded.indexWhere(
-                (a) =>
-                    a.id == target.agentId &&
-                    desk.journal(a.id).unread.containsKey(target.sourceId) &&
-                    a.plan.sources.any(
-                      (f) =>
-                          FeedSource(f.address, f.branch).id == target.sourceId,
-                    ),
+        final alert = widget.alert;
+        final report = alert != null && alert.reports
+            ? desk.reportAlertTarget(loaded, alert.key)
+            : null;
+        if (alert != null && !alert.reports) {
+          _notificationTarget = desk.notificationTarget(loaded, alert.key);
+        }
+        final target = _notificationTarget ?? widget.initialNews;
+        final destination = loaded.indexWhere((a) {
+          if (report != null) return a.id == report.agentId;
+          if (target == null || a.id != target.agentId) return false;
+          if (_notificationTarget != null) return true;
+          return desk.journal(a.id).unread.containsKey(target.sourceId) &&
+              a.plan.sources.any(
+                (f) => FeedSource(f.address, f.branch).id == target.sourceId,
               );
+        });
         setState(() {
           _agents = _localized(loaded);
           final ongoing = _agents!.indexWhere(
@@ -435,15 +448,37 @@ class _ExplorePageState extends State<ExplorePage>
               ? pending
               : 0;
         });
-        if (!widget.newsOnly && destination >= 0 && target != null) {
+        if (widget.destinationOnly && alert?.reports == true) {
+          // A notification over an existing route must return directly to it.
+          if (report?.report case final saved?) {
+            _loadingReader = true;
+            try {
+              await _report(
+                saved,
+                showInline: (reader) => _alertReader = reader,
+              );
+            } finally {
+              if (mounted) setState(() => _loadingReader = false);
+            }
+          }
+          return;
+        }
+        if (!widget.destinationOnly && (alert != null || destination >= 0)) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (!mounted ||
                 ModalRoute.isCurrentOf(context) != true ||
                 _agents!.isEmpty ||
-                _agent.id != target.agentId) {
+                (destination >= 0 &&
+                    _agent.id != (report?.agentId ?? target?.agentId))) {
               return;
             }
-            _openNews(target.sourceId);
+            if (report?.report case final saved?) {
+              unawaited(_report(saved));
+            } else if (alert?.reports == true) {
+              _history();
+            } else {
+              _openNews(destination >= 0 ? target?.sourceId : null);
+            }
           });
         }
         if (loaded.isNotEmpty) unawaited(_refreshOnOpen(_agent));
@@ -493,6 +528,8 @@ class _ExplorePageState extends State<ExplorePage>
   }
 
   _ReportNotebook get _notebook => (
+    companies: _catalog,
+    holdingName: widget.holdingName,
     read: () => _agent,
     stopSharing: () async {
       final updated = await desk.stopSharing(_agent);
@@ -853,9 +890,21 @@ class _ExplorePageState extends State<ExplorePage>
         actions: _actions(),
       );
     }
+    if (widget.destinationOnly && widget.alert?.reports == true) {
+      if (_loadingReader) {
+        return _frame(
+          context,
+          L10n.t('exploreReport'),
+          const Center(child: CircularProgressIndicator()),
+        );
+      }
+      return _alertReader?.call(context) ??
+          _History(desk, journal, scopeName, _report, notebook);
+    }
     // A split pane already has its own workspace below this route.
-    final target = widget.initialNews;
-    if (widget.newsOnly && target != null && _agent.id == target.agentId) {
+    final target = _notificationTarget ?? widget.initialNews;
+    if (widget.destinationOnly &&
+        (widget.alert != null || _agent.id == target?.agentId)) {
       return _frame(
         context,
         L10n.t('exploreNews'),
@@ -863,7 +912,7 @@ class _ExplorePageState extends State<ExplorePage>
           agent: _agent,
           desk: desk,
           detail: true,
-          initialSource: target.sourceId,
+          initialSource: _agent.id == target?.agentId ? target?.sourceId : null,
           notebook: _notebook,
           needsModel: !desk.transient && !_ready(_agent.profile),
           edit: () => _edit(_Section.agent),

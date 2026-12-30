@@ -1,5 +1,5 @@
-• Klap de analyse in een lang rapport open en weer dicht. Korte rapporten moeten meteen volledig zichtbaar zijn.
-• Controleer bij de bronnen van hoeveel artikelen de tekst, de samenvatting of alleen de kop is gebruikt.
+• Tik op een nieuwsmelding. Controleer of de juiste bron opent en andere bronnen als ongelezen gemarkeerd blijven.
+• Open het rapport via de melding. Wijzig de taal van de app en controleer de namen van de aandelen bij de impact per aandeel.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

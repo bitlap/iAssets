@@ -225,6 +225,109 @@ class ResearchDesk extends ChangeNotifier {
     return target;
   }
 
+  Future<void>? _workerMerge;
+
+  Future<void> loadForAlert() async {
+    final warm = _ready != null;
+    await load();
+    if (Platform.isAndroid && warm && !transient) await _mergeWorkerUpdates();
+  }
+
+  Future<void> _mergeWorkerUpdates() => _workerMerge ??= _readWorkerUpdates()
+      .whenComplete(() => _workerMerge = null);
+
+  Future<void> _readWorkerUpdates() async {
+    final epoch = _epoch, revision = _revision;
+    var changed = false;
+    // A WorkManager engine can commit while the foreground isolate sleeps.
+    final fresh = await archive.load();
+    if (epoch != _epoch || revision != _revision) return;
+    for (final entry in fresh.entries) {
+      final id = entry.key, newer = entry.value;
+      final current = journal(id);
+      if (busy(id) || automating(id)) continue;
+      final known = current.reports.map((r) => r.key).toSet();
+      if (newer.reports.any((r) => !known.contains(r.key))) {
+        current.reports
+          ..clear()
+          ..addAll(newer.reports);
+        changed = true;
+      }
+      if (!newer.checked.entries.any(
+        (e) => e.value > (current.checked[e.key] ?? 0),
+      )) {
+        continue;
+      }
+      if (current.checked.entries.any(
+        (e) => e.value > (newer.checked[e.key] ?? 0),
+      )) {
+        continue;
+      }
+      newer.reports
+        ..clear()
+        ..addAll(current.reports);
+      _journals[id] = newer;
+      changed = true;
+      for (final e in newer.checked.entries) {
+        if (e.value > (current.checked[e.key] ?? 0)) {
+          _failures[id]?.remove(e.key);
+        }
+      }
+      if (_failures[id]?.isNotEmpty != true) failed.remove(id);
+    }
+    if (changed) notifyListeners();
+  }
+
+  // Resolve after the archive and agents are loaded, even on a cold launch.
+  ({String agentId, String sourceId})? notificationTarget(
+    List<ResearchAgent> agents,
+    String key,
+  ) {
+    ({String agentId, String sourceId})? fallback;
+    var latest = 0;
+    for (final agent in agents) {
+      final unread = journal(agent.id).unread;
+      for (final spec in agent.plan.sources) {
+        final source = FeedSource(spec.address, spec.branch).id;
+        final target = (agentId: agent.id, sourceId: source);
+        if (key.isNotEmpty && researchSourceKey(agent.id, source) == key) {
+          return target;
+        }
+        final stamp = unread[source] ?? 0;
+        if (stamp > latest) {
+          latest = stamp;
+          fallback = target;
+        }
+      }
+    }
+    return fallback;
+  }
+
+  ({String agentId, ResearchReport? report})? reportAlertTarget(
+    List<ResearchAgent> agents,
+    String key,
+  ) {
+    if (key.isNotEmpty) {
+      final owner = key.split('.').first;
+      final agent = agents.where((a) => researchId(a.id) == owner).firstOrNull;
+      if (agent == null) return null;
+      final report = journal(agent.id).reports
+          .where((r) => researchReportKey(agent.id, r.key) == key)
+          .firstOrNull;
+      return (agentId: agent.id, report: report);
+    }
+    // Older notifications did not identify the report or its agent.
+    ({String agentId, ResearchReport report})? latest;
+    for (final agent in agents) {
+      for (final report in journal(agent.id).reports) {
+        if (latest == null || report.key > latest.report.key) {
+          latest = (agentId: agent.id, report: report);
+        }
+      }
+    }
+    return latest;
+  }
+
   Future<void> markSourceRead(String agent, String source, int stamp) =>
       _acknowledge(agent, {source: stamp});
 
@@ -485,7 +588,7 @@ class ResearchDesk extends ChangeNotifier {
     final interval = Duration(hours: a.plan.hours == 0 ? 24 : a.plan.hours)
         .inMilliseconds;
     var completed = 0, added = 0;
-    final stories = <String>{};
+    final stories = <String, String>{};
     var total = 0;
     void record() =>
         _progress[a.id] = (completed: completed, total: total, added: added);
@@ -607,7 +710,9 @@ class ResearchDesk extends ChangeNotifier {
           issues.remove(feed.id);
           if (committed.updates > 0) {
             j.unread[feed.id] = now;
-            stories.addAll(committed.stories);
+            for (final story in committed.stories) {
+              stories[story] = feed.id;
+            }
           }
         } on _SubscriptionChanged {
           return;
@@ -759,41 +864,8 @@ class ResearchDesk extends ChangeNotifier {
       await load();
       if (epoch != _epoch || revision != _revision) return false;
       if (Platform.isAndroid && alreadyLoaded && !background && reschedule) {
-        // A WorkManager engine can commit while the foreground isolate sleeps.
-        final fresh = await archive.load();
+        await _mergeWorkerUpdates();
         if (epoch != _epoch || revision != _revision) return false;
-        for (final entry in fresh.entries) {
-          final id = entry.key, newer = entry.value;
-          final current = journal(id);
-          if (busy(id) || automating(id)) continue;
-          final known = current.reports.map((r) => r.key).toSet();
-          if (newer.reports.any((r) => !known.contains(r.key))) {
-            current.reports
-              ..clear()
-              ..addAll(newer.reports);
-            notifyListeners();
-          }
-          if (!newer.checked.entries.any(
-            (e) => e.value > (current.checked[e.key] ?? 0),
-          )) {
-            continue;
-          }
-          if (current.checked.entries.any(
-            (e) => e.value > (newer.checked[e.key] ?? 0),
-          )) {
-            continue;
-          }
-          newer.reports
-            ..clear()
-            ..addAll(current.reports);
-          _journals[id] = newer;
-          for (final e in newer.checked.entries) {
-            if (e.value > (current.checked[e.key] ?? 0)) {
-              _failures[id]?.remove(e.key);
-            }
-          }
-          if (_failures[id]?.isNotEmpty != true) failed.remove(id);
-        }
       }
       if (!background && reschedule) {
         try {

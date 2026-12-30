@@ -1,5 +1,5 @@
-• Buka lalu ciutkan analisis dalam laporan panjang. Laporan singkat seharusnya langsung tampil lengkap.
-• Di bagian sumber, periksa berapa artikel yang dianalisis berdasarkan teks asli, ringkasan, atau judul saja.
+• Ketuk notifikasi berita. Pastikan sumber yang benar terbuka dan sumber lain tetap ditandai belum dibaca.
+• Buka laporan dari notifikasi. Ubah bahasa aplikasi dan periksa nama saham di bagian dampak pada masing-masing saham.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

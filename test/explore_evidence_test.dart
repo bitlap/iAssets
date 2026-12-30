@@ -10,6 +10,7 @@ import 'package:assets/ai/core/research_agent.dart';
 import 'package:assets/ai/core/research_failure.dart';
 import 'package:assets/ai/core/research_runtime.dart';
 import 'package:assets/ai/core/research_plan.dart';
+import 'package:assets/ai/feeds/company_agents.dart';
 import 'package:assets/ai/feeds/feed_source.dart';
 import 'package:assets/ai/models/model_calls.dart';
 import 'package:assets/ai/research/research_desk.dart';
@@ -182,6 +183,7 @@ void main() {
         t.view.devicePixelRatio = 1;
         addTearDown(t.view.resetPhysicalSize);
         addTearDown(t.view.resetDevicePixelRatio);
+        await t.runAsync(CompanyAgent.load);
         final desk = _ReadingDesk();
         final store = MemoryResearchStore();
         final agent = ResearchAgent(id: 'a', name: 'Research');
@@ -201,11 +203,24 @@ void main() {
             [
               for (var n = 0; n < 4; n++)
                 {
-                  'stock': {
-                    'id': '$n',
-                    'name': '示例公司$n',
-                    'alias': 'Example Research Holdings $n',
-                    'code': 'ABC$n',
+                  'stock': switch (n) {
+                    1 => {
+                      'id': '105.MSFT',
+                      'code': 'MSFT',
+                      'name': 'Microsoft',
+                    },
+                    2 => {
+                      'id': '105.AAPL',
+                      'code': 'AAPL',
+                      'name': 'Apple Inc',
+                    },
+                    3 => {'id': '105.GOOG', 'code': 'GOOG', 'name': 'Alphabet'},
+                    _ => {
+                      'id': '$n',
+                      'name': '示例公司$n',
+                      'alias': 'Example Research Holdings $n',
+                      'code': 'ABC$n',
+                    },
                   },
                   'direction': [
                     'positive',
@@ -235,7 +250,13 @@ void main() {
                   textDirection: language == 'ar'
                       ? TextDirection.rtl
                       : TextDirection.ltr,
-                  child: ExplorePage(store: store, desk: desk),
+                  child: ExplorePage(
+                    store: store,
+                    desk: desk,
+                    holdingName: (stock) => stock.id == '105.AAPL'
+                        ? (L10n.currentLang == 'zh' ? '苹果公司' : 'Apple Inc.')
+                        : null,
+                  ),
                 ),
               ),
             ),
@@ -290,7 +311,9 @@ void main() {
         await t.pump(const Duration(seconds: 1));
         await t.pumpAndSettle();
         expect(find.text(L10n.t('impact_positive')), findsOneWidget);
-        expect(find.text('ABC3'), findsOneWidget);
+        expect(find.text('GOOG'), findsOneWidget);
+        expect(find.text('GOOGL'), findsNothing);
+        expect(find.text(language == 'zh' ? '谷歌' : 'Google'), findsOneWidget);
         for (var index = 0; index < 4; index++) {
           expect(find.text('风险$index'), findsOneWidget);
           final row = find.byKey(ValueKey('impact-$index'));
@@ -307,6 +330,31 @@ void main() {
           find.text(language == 'zh' ? '示例公司0' : 'Example Research Holdings 0'),
           findsOneWidget,
         );
+        expect(
+          find.text(language == 'zh' ? '微软' : 'Microsoft'),
+          findsOneWidget,
+        );
+        expect(
+          find.text(language == 'zh' ? '苹果公司' : 'Apple Inc.'),
+          findsOneWidget,
+        );
+        if (language == 'zh') {
+          L10n.applyLanguage('en');
+          await t.pumpAndSettle();
+          expect(find.text('Microsoft'), findsOneWidget);
+          expect(find.text('Apple Inc.'), findsOneWidget);
+          expect(find.text('微软'), findsNothing);
+          L10n.applyLanguage('zh');
+          await t.pumpAndSettle();
+          expect(find.text('微软'), findsOneWidget);
+          expect(
+            report.impacts
+                .singleWhere((i) => i.stock.code == 'MSFT')
+                .stock
+                .name,
+            'Microsoft',
+          );
+        }
         if (language == 'en') {
           expect(find.text('More orders'), findsOneWidget);
           await tap('toggle-headlines');
@@ -324,7 +372,7 @@ void main() {
         await t.tap(header);
         await t.pumpAndSettle();
         expect(find.text('新增订单1'), findsNothing);
-        expect(find.text('ABC3'), findsNothing);
+        expect(find.text('GOOG'), findsNothing);
         expect(t.takeException(), isNull);
       },
     );
@@ -479,7 +527,7 @@ void main() {
               store: store,
               desk: desk,
               initialNews: desk.latestUnread,
-              newsOnly: newsOnly,
+              destinationOnly: newsOnly,
             ),
           ),
         );

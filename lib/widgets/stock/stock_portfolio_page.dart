@@ -166,7 +166,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
 
   bool _openingExplore = false;
 
-  Future<void> openExplore() async {
+  Future<void> openExplore({ResearchAlert? alert}) async {
     if (_openingExplore || !widget.active) return;
     final existingPane = _exploreNavigator.currentState;
     if (_explore != null && existingPane == null) return;
@@ -175,6 +175,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       await StockExploreAction(stocks).openExplore(
         context,
         existingPane: existingPane,
+        alert: alert,
         isActive: () => widget.active,
         present: (page) {
           if (!_canSplitExplore) return false;

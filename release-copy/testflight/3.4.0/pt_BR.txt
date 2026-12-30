@@ -1,5 +1,5 @@
-• Expanda e recolha a análise de um relatório longo. Os relatórios curtos devem aparecer na íntegra ao abrir.
-• Nas fontes, confira em quantas matérias foram usados o texto original, o resumo ou apenas o título.
+• Toque em uma notificação de notícias. Confira se a fonte correta abre e se as outras continuam marcadas como não lidas.
+• Abra o relatório pela notificação. Mude o idioma do app e confira os nomes das ações na seção de impacto.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

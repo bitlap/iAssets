@@ -1,5 +1,5 @@
-• Extinde și restrânge analiza dintr-un raport lung. Rapoartele scurte ar trebui să se afișeze integral de la început.
-• În secțiunea de surse, verifică pentru câte articole s-a folosit textul, rezumatul sau doar titlul.
+• Atinge notificarea de știri. Verifică dacă se deschide sursa corectă și dacă celelalte rămân marcate ca necitite.
+• Deschide raportul din notificare. Schimbă limba aplicației și verifică denumirile acțiunilor în secțiunea despre impact.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 
