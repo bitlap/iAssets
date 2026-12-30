@@ -126,17 +126,15 @@ extension _WalletView on AssetsPageState {
   }
 
   Widget _walletToolbar(bool wide) => Padding(
-    padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 12, 0),
-    child: Row(
-      children: [
-        Expanded(
-          child: Text(
-            _managing ? AssetConfig.categoryManage : L10n.t('assetListTitle'),
-            style: TextStyles.sectionTitle,
-          ),
-        ),
-        ..._walletActions(wide),
-      ],
+    padding: const EdgeInsetsDirectional.fromSTEB(
+      16,
+      AppLayout.sectionGap,
+      12,
+      0,
+    ),
+    child: WalletSectionHeading(
+      _managing ? AssetConfig.categoryManage : L10n.t('cryptoAll'),
+      actions: _walletActions(wide),
     ),
   );
 
@@ -258,7 +256,6 @@ extension _WalletView on AssetsPageState {
       _updateDisplay('groups', jsonEncode(next.map((g) => g.name).toList()));
     }
 
-    const headingConstraints = BoxConstraints(minHeight: 48);
     final slivers = <Widget>[];
     for (final group in visible) {
       final key = 'items.${group.name}';
@@ -280,7 +277,7 @@ extension _WalletView on AssetsPageState {
                       preview: () => Container(
                         alignment: AlignmentDirectional.centerStart,
                         padding: const EdgeInsetsDirectional.only(start: 12),
-                        constraints: headingConstraints,
+                        constraints: WalletSectionHeading.constraints,
                         color: AppColors.surfaceOverlay,
                         child: Text(
                           L10n.t(group.label),
@@ -289,7 +286,7 @@ extension _WalletView on AssetsPageState {
                       ),
                       enabled: visible.length > 1,
                       child: ConstrainedBox(
-                        constraints: headingConstraints,
+                        constraints: WalletSectionHeading.constraints,
                         child: Align(
                           alignment: AlignmentDirectional.centerStart,
                           child: Text(
@@ -310,7 +307,7 @@ extension _WalletView on AssetsPageState {
       slivers.add(
         SliverPadding(
           key: ValueKey('wallet-stack-${group.name}'),
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, AppLayout.sectionGap),
           sliver: SliverList.builder(
             itemCount: items.length,
             itemBuilder: (row, index) {

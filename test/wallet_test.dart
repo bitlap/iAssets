@@ -806,6 +806,34 @@ void main() {
     expect((await demo.loadAssets()).map((a) => a.id), ['a', 'b', 'c', 'd']);
   });
 
+  void verifyDetailSpacing(WidgetTester tester, String id) {
+    final details = find.text(L10n.t('walletAssets'));
+    final recent = find.text(L10n.t('walletRecent'));
+    final card = tester.getRect(find.byKey(ValueKey('wallet-$id')).last);
+    final member = tester.getRect(find.byKey(ValueKey('wallet-member-$id')));
+    final activity = tester.getRect(
+      find
+          .byWidgetPredicate(
+            (w) =>
+                w.key is ValueKey<String> &&
+                (w.key as ValueKey<String>).value.startsWith(
+                  'wallet-activity-',
+                ),
+          )
+          .first,
+    );
+    final upper = tester.getRect(details);
+    final lower = tester.getRect(recent);
+    expect(
+      upper.top - card.bottom,
+      closeTo(lower.top - (member.bottom - AppLayout.listItemGap), .01),
+    );
+    expect(
+      member.top - upper.bottom,
+      closeTo(activity.top - lower.bottom, .01),
+    );
+  }
+
   testWidgets('宽屏选中首张卡，单笔明细可转存，换卡关闭上一笔详情', (tester) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(820, 1100);
@@ -847,6 +875,7 @@ void main() {
     expect(key('collapse'), findsNothing);
     expect(find.byTooltip(L10n.t('walletFace')), findsOneWidget);
     expect(selected().asset.id, 'due');
+    verifyDetailSpacing(tester, 'due');
     await tester.tap(key('member-due'));
     await tester.pumpAndSettle();
     expect(find.text(L10n.t('depositRollover')), findsOneWidget);
@@ -918,6 +947,7 @@ void main() {
           (w.key as ValueKey<String>).value.startsWith('wallet-activity-'),
     );
     expect(rows, findsNWidgets(3));
+    verifyDetailSpacing(tester, 'sample');
     for (final count in [5, 3]) {
       await tester.ensureVisible(key('toggle-recent'));
       await tester.pumpAndSettle();
@@ -925,6 +955,17 @@ void main() {
       await tester.pumpAndSettle();
       expect(rows, findsNWidgets(count));
     }
+    await tester.ensureVisible(key('collapse'));
+    await tester.pumpAndSettle();
+    await tester.tap(key('collapse'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(key('view'));
+    await tester.pumpAndSettle();
+    await tester.tap(key('view'));
+    await tester.pumpAndSettle();
+    await tester.tap(key('sample'));
+    await tester.pumpAndSettle();
+    verifyDetailSpacing(tester, 'sample');
   });
 
   testWidgets('多币种账户从单笔明细进入分类和资产变动', (tester) async {

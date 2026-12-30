@@ -1,6 +1,7 @@
 import 'wallet_bank_cards.dart';
 import 'wallet_account.dart';
 import 'wallet_row.dart';
+import 'wallet_section_heading.dart';
 import '../common/record_card_frame.dart';
 import '../common/scroll_edges.dart';
 import '../common/data_load_status.dart';
@@ -181,14 +182,9 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                L10n.t('walletRecent'),
-                style: TextStyles.sectionTitle,
-              ),
-            ),
+        WalletSectionHeading(
+          L10n.t('walletRecent'),
+          actions: [
             TextButton(
               key: const ValueKey('wallet-history'),
               onPressed: () async {

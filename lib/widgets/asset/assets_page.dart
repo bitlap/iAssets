@@ -64,6 +64,7 @@ import '../pro/pro_page.dart';
 import '../common/detail_panel.dart';
 import 'wallet_card.dart';
 import 'wallet_row.dart';
+import 'wallet_section_heading.dart';
 import 'wallet_account.dart';
 
 part 'wallet_view.dart';

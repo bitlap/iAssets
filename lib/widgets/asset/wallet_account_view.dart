@@ -246,22 +246,15 @@ extension _WalletAccountView on AssetsPageState {
       key: ValueKey('account-${account.id}'),
       padding: EdgeInsets.fromLTRB(
         16,
-        8,
+        AppLayout.sectionGap,
         16,
         wide ? FloatingBottomBar.contentInset(context) : 24,
       ),
       children: [
         if (wide)
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  L10n.t('walletDetails'),
-                  style: TextStyles.sectionTitle,
-                ),
-              ),
-              _faceButton(account),
-            ],
+          WalletSectionHeading(
+            L10n.t('walletDetails'),
+            actions: [_faceButton(account)],
           ),
         _walletCard(account),
         ..._accountContents(account, wide),
@@ -274,12 +267,10 @@ extension _WalletAccountView on AssetsPageState {
     bool wide, {
     VoidCallback? collapse,
   }) => [
-    if (collapse == null) const SizedBox(height: 16),
-    Row(
-      children: [
-        Expanded(
-          child: Text(L10n.t('walletAssets'), style: TextStyles.sectionTitle),
-        ),
+    const SizedBox(height: AppLayout.sectionGap),
+    WalletSectionHeading(
+      L10n.t('walletAssets'),
+      actions: [
         if (collapse != null) ...[
           _faceButton(account),
           _accountButton(
@@ -291,9 +282,9 @@ extension _WalletAccountView on AssetsPageState {
         ],
       ],
     ),
-    const SizedBox(height: 8),
     ..._memberRows(account, wide),
-    const SizedBox(height: 8),
+    // The last RecordCardFrame already includes the list item gap.
+    const SizedBox(height: AppLayout.sectionGap - AppLayout.listItemGap),
     AssetActivityPage(
       key: ValueKey('recent-${account.id}'),
       account: account,
