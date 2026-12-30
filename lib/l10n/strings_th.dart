@@ -842,7 +842,6 @@ const Map<String, String> stringsTh = {
   "assetSubtitleRefresh": "อัปเดต: {time}",
   "depositWealthLabel": "ทรัพย์สินอื่นๆ",
   "assetCategoryChoose": "เลือกหมวดหมู่",
-  "assetCategoryManage": "จัดการหมวดหมู่",
   "assetCategoryMove": "เปลี่ยนหมวดหมู่",
   "assetCategoryTemplates": "เทมเพลต",
   "assetCategoryCustom": "หมวดหมู่ที่กำหนดเอง",

@@ -843,7 +843,6 @@ const Map<String, String> stringsRo = {
   "assetSubtitleRefresh": "Actualizat: {time}",
   "depositWealthLabel": "Alte Active",
   "assetCategoryChoose": "Alegeți o categorie",
-  "assetCategoryManage": "Gestionați categoria",
   "assetCategoryMove": "Schimbă categoria",
   "assetCategoryTemplates": "Șabloane",
   "assetCategoryCustom": "Categorie personalizată",

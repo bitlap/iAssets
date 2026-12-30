@@ -433,9 +433,9 @@
     }
   ],
   "review": {
-    "uiSha256": "1c1ef7b3dc581db588502cfcfd98bee9a772a18b6afc00d2cdbc3bd1d72f311c",
+    "uiSha256": "0afb49cebb2e254853974eff5631fa0b8e6dcf113fc7c5d9cd0a8985d6b0cded",
     "iosManifestSha256": "b7b4e0cc4c8e2fc52352c17c0ed90972e307ac31179bfd1ba548ea9a1fd6596d",
     "androidCaptureSha256": "61ff7f77d3f7ddb95975a473ec481adaccb5b8c1695c90eac6dc40a8123061b2",
-    "reason": "以 6698f5ac 重新采集 Android 手机和平板三语 36 张截图，逐场景对照同批 iPhone 和 iPad。核对钱包筛选独立行、首组切换按钮、平板账户详情及资产明细与最近变动的上下间距。"
+    "reason": "复核 6698f5ac 采集的 Android 手机及平板简中、繁中和英语 36 张图，并与 iOS 同批截图比对。移除的是未展开的更多菜单项与分类管理视图，资产详情仅更改跳转逻辑。六个展示场景均未显示这两处，首页布局、标题、卡面和筛选未变化，复用原图。"
   }
 }

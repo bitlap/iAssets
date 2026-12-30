@@ -847,7 +847,6 @@ const Map<String, String> stringsHi = {
   "assetSubtitleRefresh": "अपडेट किया गया: {time}",
   "depositWealthLabel": "अन्य संपत्ति",
   "assetCategoryChoose": "एक श्रेणी चुनें",
-  "assetCategoryManage": "श्रेणी प्रबंधित करें",
   "assetCategoryMove": "श्रेणी बदलें",
   "assetCategoryTemplates": "टेम्पलेट्स",
   "assetCategoryCustom": "कस्टम श्रेणी",

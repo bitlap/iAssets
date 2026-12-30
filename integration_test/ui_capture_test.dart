@@ -473,23 +473,15 @@ void main() {
       pageView.controller!.jumpToPage(3);
       await tester.pumpAndSettle();
       await capture('$theme-assets-page');
-      await tester.tap(find.byKey(const ValueKey('home-actions-menu')));
+      final assetPage = tester.state<AssetsPageState>(find.byType(AssetsPage));
+      final reveal = assetPage.revealAsset(cash.id);
       await tester.pumpAndSettle();
-      await tester.tap(find.text(AssetConfig.categoryManage));
-      await tester.pumpAndSettle();
-      if (find.byKey(ValueKey('asset_${cash.id}')).evaluate().isEmpty) {
-        await tester.tap(find.byKey(const ValueKey('section_cash')));
-        await tester.pumpAndSettle();
-      }
-
-      await tester.tap(find.byKey(ValueKey('asset-actions-${cash.id}')));
-      await tester.pumpAndSettle();
+      await reveal;
       await tester.tap(find.text(AssetConfig.categoryMove));
       await tester.pumpAndSettle();
       await capture('$theme-move-category');
       Navigator.of(tester.element(find.byType(BottomSheet).last)).pop();
       await tester.pumpAndSettle();
-      final assetPage = tester.state<AssetsPageState>(find.byType(AssetsPage));
       assetPage.showAddAssetPicker();
       await tester.pumpAndSettle();
       await capture('$theme-asset-picker');

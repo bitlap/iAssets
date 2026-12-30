@@ -853,7 +853,6 @@ const Map<String, String> stringsUk = {
   "assetSubtitleRefresh": "Оновлено: {time}",
   "depositWealthLabel": "Інші активи",
   "assetCategoryChoose": "Виберіть категорію",
-  "assetCategoryManage": "Керувати категорією",
   "assetCategoryMove": "Змінити категорію",
   "assetCategoryTemplates": "Шаблони",
   "assetCategoryCustom": "Спеціальна категорія",

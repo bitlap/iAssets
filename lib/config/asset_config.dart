@@ -99,7 +99,6 @@ class AssetConfig {
 
   // 展示分类
   static String get categoryChoose => L10n.t('assetCategoryChoose');
-  static String get categoryManage => L10n.t('assetCategoryManage');
   static String get categoryMove => L10n.t('assetCategoryMove');
   static String get categoryTemplates => L10n.t('assetCategoryTemplates');
   static String get categoryCustom => L10n.t('assetCategoryCustom');

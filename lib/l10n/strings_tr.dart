@@ -856,7 +856,6 @@ const Map<String, String> stringsTr = {
   "assetSubtitleRefresh": "Güncellendi: {time}",
   "depositWealthLabel": "Diğer Varlıklar",
   "assetCategoryChoose": "Bir Kategori Seçin",
-  "assetCategoryManage": "Kategoriyi Yönet",
   "assetCategoryMove": "Kategoriyi değiştir",
   "assetCategoryTemplates": "Şablonlar",
   "assetCategoryCustom": "Özel Kategori",

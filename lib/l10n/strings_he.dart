@@ -841,7 +841,6 @@ const Map<String, String> stringsHe = {
   "assetSubtitleRefresh": "עודכן: {time}",
   "depositWealthLabel": "נכסים אחרים",
   "assetCategoryChoose": "בחר קטגוריה",
-  "assetCategoryManage": "נהל קטגוריה",
   "assetCategoryMove": "שינוי קטגוריה",
   "assetCategoryTemplates": "תבניות",
   "assetCategoryCustom": "קטגוריה מותאמת אישית",

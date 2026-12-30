@@ -851,7 +851,6 @@ const Map<String, String> stringsDa = {
   "assetSubtitleRefresh": "Opdateret: {time}",
   "depositWealthLabel": "Andre aktiver",
   "assetCategoryChoose": "Vælg en kategori",
-  "assetCategoryManage": "Administrer kategori",
   "assetCategoryMove": "Skift kategori",
   "assetCategoryTemplates": "Skabeloner",
   "assetCategoryCustom": "Brugerdefineret kategori",

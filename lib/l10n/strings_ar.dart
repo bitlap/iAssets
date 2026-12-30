@@ -848,7 +848,6 @@ const Map<String, String> stringsAr = {
   "assetSubtitleRefresh": "تم التحديث: {time}",
   "depositWealthLabel": "أصول أخرى",
   "assetCategoryChoose": "اختر فئة",
-  "assetCategoryManage": "إدارة الفئة",
   "assetCategoryMove": "تغيير الفئة",
   "assetCategoryTemplates": "قوالب",
   "assetCategoryCustom": "فئة مخصصة",

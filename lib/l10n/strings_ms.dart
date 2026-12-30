@@ -849,7 +849,6 @@ const Map<String, String> stringsMs = {
   "assetSubtitleRefresh": "Dikemas kini: {time}",
   "depositWealthLabel": "Aset Lain",
   "assetCategoryChoose": "Pilih satu Kategori",
-  "assetCategoryManage": "Uruskan Kategori",
   "assetCategoryMove": "Tukar kategori",
   "assetCategoryTemplates": "templat",
   "assetCategoryCustom": "Kategori Tersuai",

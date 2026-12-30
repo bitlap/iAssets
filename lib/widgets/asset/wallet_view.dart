@@ -133,36 +133,25 @@ extension _WalletView on AssetsPageState {
       0,
     ),
     child: WalletSectionHeading(
-      _managing ? AssetConfig.categoryManage : L10n.t('cryptoAll'),
+      L10n.t('cryptoAll'),
       actions: _walletActions(wide),
     ),
   );
 
   List<Widget> _walletActions(bool wide) => [
-    if (!_managing)
-      IconButton(
-        key: const ValueKey('wallet-view'),
-        tooltip: L10n.t(_list ? 'walletCards' : 'walletList'),
-        icon: Icon(
-          _list ? Icons.style_outlined : Icons.format_list_bulleted,
-          color: AppColors.accent,
-        ),
-        onPressed: () {
-          _resetExpansion();
-          _updateDisplay('view', _list ? 'cards' : 'list');
-        },
+    IconButton(
+      key: const ValueKey('wallet-view'),
+      tooltip: L10n.t(_list ? 'walletCards' : 'walletList'),
+      icon: Icon(
+        _list ? Icons.style_outlined : Icons.format_list_bulleted,
+        color: AppColors.accent,
       ),
-    if (_managing)
-      IconButton(
-        key: const ValueKey('wallet-done'),
-        tooltip: StockConfig.tabAsset,
-        icon: Icon(Icons.done, color: AppColors.accent),
-        onPressed: () => _changeWallet(() {
-          _managing = false;
-          _inlineDetailsId = null;
-        }),
-      ),
-    if (!wide && (_managing || _assets.isEmpty))
+      onPressed: () {
+        _resetExpansion();
+        _updateDisplay('view', _list ? 'cards' : 'list');
+      },
+    ),
+    if (!wide && _assets.isEmpty)
       IconButton(
         key: const ValueKey('asset-activity'),
         tooltip: L10n.t('activityTitle'),

@@ -854,7 +854,6 @@ const Map<String, String> stringsSv = {
   "assetSubtitleRefresh": "Uppdaterad: {time}",
   "depositWealthLabel": "Övriga tillgångar",
   "assetCategoryChoose": "Välj en kategori",
-  "assetCategoryManage": "Hantera kategori",
   "assetCategoryMove": "Ändra kategori",
   "assetCategoryTemplates": "Mallar",
   "assetCategoryCustom": "Anpassad kategori",

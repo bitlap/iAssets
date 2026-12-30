@@ -116,19 +116,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       _demo?.saveAssets(assets) ??
       AssetDataManager.saveAssets(assets, requireSuccess: true, base: base);
   Map<String, String> _display = {};
-  bool _managing = false;
-
-  void openWalletCategories() {
-    if (!widget.wallet || _managing || _inlineMovement != null) return;
-    _changeWallet(() {
-      _resetExpansion();
-      _inlineDetailsId = null;
-      _managing = true;
-    });
-  }
-
   void _changeWallet(VoidCallback update) => setState(update);
-  bool get _showWallet => widget.wallet && !_managing;
   List<AssetBase> _assets = [];
   bool _isLoading = false;
   bool _hasLoaded = false;
@@ -472,7 +460,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
           onClose: () => Navigator.pop(sheetContext, saved),
         ),
       );
-      if (completed == true && mounted && !_showWallet) {
+      if (completed == true && mounted && !widget.wallet) {
         await Navigator.push<void>(
           context,
           MaterialPageRoute(
@@ -497,7 +485,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
         asset: asset,
         name: _assetInfo(asset).$1,
 
-        actions: _showWallet
+        actions: widget.wallet
             ? _accountActions(asset, wide, () => Navigator.pop(sheetContext))
             : null,
         onClose: () => Navigator.pop(sheetContext),
@@ -509,7 +497,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
     final asset = _assets
         .where((asset) => asset.id == _inlineDetailsId)
         .firstOrNull;
-    if (asset == null || (!_showWallet && !AssetDetails.supports(asset))) {
+    if (asset == null || (!widget.wallet && !AssetDetails.supports(asset))) {
       return null;
     }
     return AssetDetails(
@@ -517,7 +505,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       name: _assetInfo(asset).$1,
       embedded: true,
 
-      actions: _showWallet
+      actions: widget.wallet
           ? _accountActions(
               asset,
               true,
@@ -900,8 +888,26 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       CenterToast.error(context, L10n.t('analysisUnavailable'));
       return;
     }
+    if (widget.wallet) {
+      final account = WalletAccount.keyOf(asset);
+      setState(() {
+        if (_accountFilter != account) _accountFilter = null;
+        _resetExpansion();
+        _selectedAccount = account;
+      });
+      await WidgetsBinding.instance.endOfFrame;
+      if (!mounted || request != _assetRevealRequest) return;
+      final current = _assets.where((item) => item.id == id).firstOrNull;
+      if (current == null) return;
+      final wide = PortfolioPanes.fits(
+        context,
+        BoxConstraints.tight(context.size!),
+        minWidth: 780,
+      );
+      _openAssetDetails(current, wide);
+      return;
+    }
     setState(() {
-      _managing = widget.wallet;
       _expandedCategories.add(asset.categoryKey);
       _rebuildFlatItems();
     });
@@ -1217,7 +1223,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
               box,
               minWidth: widget.wallet ? 780 : 840,
             );
-            final allGroups = _showWallet ? _groupedAccounts() : null;
+            final allGroups = widget.wallet ? _groupedAccounts() : null;
             final groups = allGroups == null || _accountFilter == null
                 ? allGroups
                 : {
@@ -1272,7 +1278,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                 ),
                 if (allGroups != null && _assets.isNotEmpty)
                   SliverToBoxAdapter(child: _walletFilterBar(allGroups)),
-                if (widget.wallet && (_managing || _assets.isEmpty))
+                if (widget.wallet && _assets.isEmpty)
                   SliverToBoxAdapter(child: _walletToolbar(wide)),
                 if (!widget.wallet)
                   SliverToBoxAdapter(
@@ -1319,7 +1325,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                       ),
                     ),
                   ),
-                if (_showWallet ? _assets.isEmpty : _flatItems.isEmpty)
+                if (widget.wallet ? _assets.isEmpty : _flatItems.isEmpty)
                   SliverEmptyState(
                     bottomInset: FloatingBottomBar.contentInset(context),
                     child: EmptyStateWidget(

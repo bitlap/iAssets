@@ -876,7 +876,6 @@ const Map<String, String> stringsEn = {
   'assetSubtitleRefresh': 'Updated: {time}',
   'depositWealthLabel': 'Other Assets',
   'assetCategoryChoose': "Choose a category",
-  'assetCategoryManage': "Manage category",
   "assetCategoryMove": "Change category",
   'assetCategoryTemplates': 'Templates',
   'assetCategoryCustom': 'Custom Category',

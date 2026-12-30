@@ -848,7 +848,6 @@ const Map<String, String> stringsCs = {
   "assetSubtitleRefresh": "Aktualizováno: {time}",
   "depositWealthLabel": "Ostatní aktiva",
   "assetCategoryChoose": "Vyberte kategorii",
-  "assetCategoryManage": "Spravovat kategorii",
   "assetCategoryMove": "Změnit kategorii",
   "assetCategoryTemplates": "Šablony",
   "assetCategoryCustom": "Vlastní kategorie",

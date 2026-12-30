@@ -850,7 +850,6 @@ const Map<String, String> stringsRu = {
   "assetSubtitleRefresh": "Обновлено: {time}",
   "depositWealthLabel": "Другие активы",
   "assetCategoryChoose": "Выберите категорию",
-  "assetCategoryManage": "Управление категорией",
   "assetCategoryMove": "Изменить категорию",
   "assetCategoryTemplates": "Шаблоны",
   "assetCategoryCustom": "Пользовательская категория",

@@ -404,7 +404,7 @@ void main() {
     expect(top('member-${added.id}'), lessThan(top('member-bank')));
     expect(top('member-bank'), lessThan(top('member-savings')));
   });
-  testWidgets('卡片与列表展示同一批资产，大类名称固定，管理模式可以返回', (tester) async {
+  testWidgets('卡片与列表展示同一批资产，大类名称固定，添加资产不进入分类管理', (tester) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(390, 1600);
     addTearDown(tester.view.resetPhysicalSize);
@@ -535,47 +535,20 @@ void main() {
       'Salary',
     );
     expect(keyed('wallet-manage'), findsNothing);
-    tester
-        .state<AssetsPageState>(find.byType(AssetsPage))
-        .openWalletCategories();
+    tester.state<AssetsPageState>(find.byType(AssetsPage)).showAddAssetPicker();
     await tester.pumpAndSettle();
-    expect(find.byType(WalletCard), findsNothing);
-    expect(
-      find.descendant(
-        of: keyed('section_cash'),
-        matching: find.byType(RecordCardFrame),
-      ),
-      findsOneWidget,
-    );
-    if (keyed('asset_bank').evaluate().isEmpty) {
-      await tester.tap(keyed('section_cash'));
-      await tester.pumpAndSettle();
-    }
-    final handle = find.descendant(
-      of: keyed('asset_bank'),
-      matching: find.byIcon(Icons.drag_indicator),
-    );
-    expect(tester.widget<Icon>(handle).color, AppColors.iconMuted);
-    final frame = find.ancestor(
-      of: handle,
-      matching: find.byType(RecordCardFrame),
-    );
-    expect(tester.widget<RecordCardFrame>(frame).accent, isNull);
-    expect(
-      find.ancestor(
-        of: handle,
-        matching: find.byType(ReorderableDragStartListener),
-      ),
-      findsNothing,
-    );
-    expect(
-      find.ancestor(
-        of: handle,
-        matching: find.byType(ReorderableDelayedDragStartListener),
-      ),
-      findsOneWidget,
-    );
-    await tester.tap(keyed('wallet-done'));
+    expect(keyed('wallet-manage'), findsNothing);
+    expect(find.text('管理分类'), findsNothing);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    final reveal = tester
+        .state<AssetsPageState>(find.byType(AssetsPage))
+        .revealAsset('bank');
+    await tester.pumpAndSettle();
+    await reveal;
+    expect(find.text('Salary'), findsWidgets);
+    expect(keyed('wallet-done'), findsNothing);
+    await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     await tester.tap(keyed('wallet-bank'));
     await tester.pumpAndSettle();

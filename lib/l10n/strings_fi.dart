@@ -845,7 +845,6 @@ const Map<String, String> stringsFi = {
   "assetSubtitleRefresh": "Päivitetty: {time}",
   "depositWealthLabel": "Muut varat",
   "assetCategoryChoose": "Valitse luokka",
-  "assetCategoryManage": "Hallinnoi luokkaa",
   "assetCategoryMove": "Vaihda luokkaa",
   "assetCategoryTemplates": "Mallit",
   "assetCategoryCustom": "Mukautettu luokka",

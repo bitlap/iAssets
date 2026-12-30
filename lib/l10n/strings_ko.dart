@@ -831,7 +831,6 @@ const Map<String, String> stringsKo = {
   "assetSubtitleRefresh": "업데이트됨: {time}",
   "depositWealthLabel": "기타 자산",
   "assetCategoryChoose": "카테고리를 선택하세요",
-  "assetCategoryManage": "카테고리 관리",
   "assetCategoryMove": "분류 변경",
   "assetCategoryTemplates": "템플릿",
   "assetCategoryCustom": "맞춤 카테고리",

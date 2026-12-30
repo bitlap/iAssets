@@ -828,7 +828,6 @@ const Map<String, String> stringsJa = {
   "assetSubtitleRefresh": "更新日: {time}",
   "depositWealthLabel": "その他の資産",
   "assetCategoryChoose": "カテゴリを選択してください",
-  "assetCategoryManage": "カテゴリの管理",
   "assetCategoryMove": "カテゴリを変更",
   "assetCategoryTemplates": "テンプレート",
   "assetCategoryCustom": "カスタムカテゴリ",

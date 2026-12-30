@@ -848,7 +848,6 @@ const Map<String, String> stringsVi = {
   "assetSubtitleRefresh": "Đã cập nhật: {time}",
   "depositWealthLabel": "Tài sản khác",
   "assetCategoryChoose": "Chọn một danh mục",
-  "assetCategoryManage": "Quản lý danh mục",
   "assetCategoryMove": "Đổi danh mục",
   "assetCategoryTemplates": "Mẫu",
   "assetCategoryCustom": "Danh mục tùy chỉnh",

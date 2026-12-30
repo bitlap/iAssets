@@ -849,7 +849,6 @@ const Map<String, String> stringsZh = {
   'assetSubtitleRefresh': '最近更新：{time}',
   'depositWealthLabel': '存款理财',
   'assetCategoryChoose': '选择资产分类',
-  'assetCategoryManage': '管理分类',
   "assetCategoryMove": "修改分类",
   'assetCategoryTemplates': '分类模板',
   'assetCategoryCustom': '自定义分类',

@@ -848,7 +848,6 @@ const Map<String, String> stringsPl = {
   "assetSubtitleRefresh": "Aktualizacja: {time}",
   "depositWealthLabel": "Inne aktywa",
   "assetCategoryChoose": "Wybierz kategorię",
-  "assetCategoryManage": "Zarządzaj kategorią",
   "assetCategoryMove": "Zmień kategorię",
   "assetCategoryTemplates": "Szablony",
   "assetCategoryCustom": "Kategoria niestandardowa",

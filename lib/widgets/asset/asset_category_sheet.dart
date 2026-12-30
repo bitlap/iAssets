@@ -243,7 +243,7 @@ class _CategorySheetState extends State<_CategorySheet> {
       trailing: category.isBuiltIn
           ? null
           : AppPopupMenuButton<String>(
-              tooltip: AssetConfig.categoryManage,
+              tooltip: AssetConfig.labelForCategory(category),
               icon: Icon(
                 Icons.more_horiz,
                 size: 18,

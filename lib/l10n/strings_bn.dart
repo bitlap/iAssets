@@ -846,7 +846,6 @@ const Map<String, String> stringsBn = {
   "assetSubtitleRefresh": "আপডেট করা হয়েছে: {time}",
   "depositWealthLabel": "অন্যান্য সম্পদ",
   "assetCategoryChoose": "একটি বিভাগ নির্বাচন করুন",
-  "assetCategoryManage": "বিভাগ পরিচালনা করুন",
   "assetCategoryMove": "বিভাগ পরিবর্তন করুন",
   "assetCategoryTemplates": "টেমপ্লেট",
   "assetCategoryCustom": "কাস্টম বিভাগ",

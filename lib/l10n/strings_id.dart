@@ -851,7 +851,6 @@ const Map<String, String> stringsId = {
   "assetSubtitleRefresh": "Diperbarui: {time}",
   "depositWealthLabel": "Aset Lainnya",
   "assetCategoryChoose": "Pilih Kategori",
-  "assetCategoryManage": "Kelola Kategori",
   "assetCategoryMove": "Ubah kategori",
   "assetCategoryTemplates": "Templat",
   "assetCategoryCustom": "Kategori Khusus",

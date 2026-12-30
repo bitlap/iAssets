@@ -849,7 +849,6 @@ const Map<String, String> stringsZhHant = {
   'assetSubtitleRefresh': '最近更新：{time}',
   'depositWealthLabel': '存款理財',
   'assetCategoryChoose': '選擇資產分類',
-  'assetCategoryManage': '管理分類',
   "assetCategoryMove": "修改分類",
   'assetCategoryTemplates': '分類模板',
   'assetCategoryCustom': '自訂分類',

@@ -847,7 +847,6 @@ const Map<String, String> stringsIt = {
   "assetSubtitleRefresh": "Aggiornato: {time}",
   "depositWealthLabel": "Altri beni",
   "assetCategoryChoose": "Scegli una categoria",
-  "assetCategoryManage": "Gestisci categoria",
   "assetCategoryMove": "Cambia categoria",
   "assetCategoryTemplates": "Modelli",
   "assetCategoryCustom": "Categoria personalizzata",

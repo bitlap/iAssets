@@ -844,7 +844,6 @@ const Map<String, String> stringsEl = {
   "assetSubtitleRefresh": "Ενημερώθηκε: {time}",
   "depositWealthLabel": "Άλλα περιουσιακά στοιχεία",
   "assetCategoryChoose": "Επιλέξτε μια κατηγορία",
-  "assetCategoryManage": "Διαχείριση Κατηγορίας",
   "assetCategoryMove": "Αλλαγή κατηγορίας",
   "assetCategoryTemplates": "Πρότυπα",
   "assetCategoryCustom": "Προσαρμοσμένη κατηγορία",
