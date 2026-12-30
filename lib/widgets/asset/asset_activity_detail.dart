@@ -119,12 +119,12 @@ class _ActivityDetailState extends State<_ActivityDetail> {
       return [
         _fact(
           L10n.t('movementSource'),
-          '${_assetName(item.data)} · ${item.amount(before)}$arrow${item.amount(after)}',
+          '${item.transferLabel(item.data, after)} · ${item.amount(before)}$arrow${item.amount(after)}',
         ),
         if (item.targetBefore case final target?)
           _fact(
             L10n.t('movementDestination'),
-            '${_assetName(record.destinationAfter!)} · ${item.amount(target)}$arrow${item.amount(item.targetAfter!)}',
+            '${item.transferLabel(record.destinationAfter!, target)} · ${item.amount(target)}$arrow${item.amount(item.targetAfter!)}',
           ),
         _fact(L10n.t('activityTime'), item.time, sensitive: false),
       ];
@@ -153,13 +153,11 @@ class _ActivityDetailState extends State<_ActivityDetail> {
         _fact(L10n.t('fieldName'), compare(_assetName(a), _assetName(b))),
       if (before != null &&
           after != null &&
-          before.institutionId != after.institutionId)
+          (before.institutionId != after.institutionId ||
+              before.walletCardId != after.walletCardId))
         _fact(
           L10n.t('institution'),
-          compare(
-            Institution.label(before.institutionId),
-            Institution.label(after.institutionId),
-          ),
+          compare(item.cardLabel(before), item.cardLabel(after)),
         ),
       _fact(
         L10n.t('assetCategoryName'),

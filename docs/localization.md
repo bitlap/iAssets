@@ -284,7 +284,7 @@ App仍有持仓股票的盈亏包含部分卖出影响，并不等于纯未实�
 
 ### 股票删除提示
 
-删除范围以[持仓与平仓记录](dividend-analysis.md)为准。31 种语言的 `deleteConfirmContent` 沿用各自 `closedDelete` 和 `closeArchiveHint` 中的交易、派息与持仓术语。`stockDeleteImpact` 引用分析页的本地化标签，`stockDeleteKeepHistory` 引用菜单的 `opReducePosition` 和交易表单的 `entrySellAll`，便于用户找到保留记录的操作。平仓记录使用与详情页一致的本地时间格式。中文与繁体中文的 `deleteConfirmContent`、`closedDelete` 和 `stockDeleteKeepHistory` 用 `\n` 标出适合断句的换行位置，界面按可用宽度决定是否换行：窄屏在断句处换行，宽屏能放下时合并为一行，避免短句被拆成孤字。
+删除范围以[持仓与平仓记录](dividend-analysis.md)为准。31 种语言的 `deleteConfirmContent` 沿用 `closedDelete` 和 `closeArchiveHint` 的持仓术语，只说明删除不可恢复、记录不再计入分析。仅删除有派息的平仓记录时，通过 `stockDeleteImpact` 列出受影响的分析页面。`stockDeleteKeepHistory` 引用菜单的 `opReducePosition` 和交易表单的 `entrySellAll`，便于用户找到保留记录的操作。平仓记录使用与详情页一致的本地时间格式。中文与繁体中文的 `deleteConfirmContent`、`closedDelete` 和 `stockDeleteKeepHistory` 用 `\n` 标出适合断句的换行位置，界面按可用宽度决定是否换行：窄屏在断句处换行，宽屏能放下时合并为一行，避免短句被拆成孤字。
 
 ### 设置页说明
 

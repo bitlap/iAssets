@@ -1032,6 +1032,8 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                       cryptoTitle: L10n.t('cryptoTitle'),
                       cryptoUpdatedAt: _crypto.oldestUpdate,
                       assetTitle: StockConfig.tabAsset,
+                      onWalletCategories: () =>
+                          _assetKey.currentState?.openWalletCategories(),
                       assetUpdatedAt: ExchangeRateService().lastUpdatedAt,
                       onBackup: () =>
                           _stockKey.currentState?.showBackupDialog(),

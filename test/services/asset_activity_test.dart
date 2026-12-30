@@ -171,6 +171,49 @@ void main() {
     expect(await IcloudStorage.loadAssetActivity(), isEmpty);
   });
 
+  test('同银行多卡备份保留明细顺序、别名、前导零尾号和历史归属', () async {
+    await setTestPro();
+    final original = CashAccount(
+      id: 'legacy',
+      institutionId: 'CMB',
+      balance: 10,
+    );
+    final travel = CashAccount(
+      id: 'travel',
+      institutionId: 'CMB',
+      walletCardId: 'trip',
+      balance: 20,
+    );
+    final reserve = CashAccount(
+      id: 'reserve',
+      institutionId: 'CMB',
+      walletCardId: 'trip',
+      balance: 30,
+    );
+    const display = {
+      'alias.institution:CMB:card:trip': 'Travel',
+      'digits.institution:CMB:card:trip': '0082',
+      'members.institution:CMB:card:trip': '["reserve","travel"]',
+      'items.banks': '["institution:CMB:card:trip","institution:CMB"]',
+    };
+    await IcloudStorage.saveAssets([original], restoredActivity: []);
+    await IcloudStorage.saveAssets([original, travel, reserve]);
+    await SettingsService.saveWalletPreferences(display);
+    final backup = await BackupService.exportAll();
+    await IcloudStorage.saveAssets([original]);
+    await SettingsService.saveWalletPreferences({});
+    expect(await BackupService.importAll(backup, throwOnError: true), isTrue);
+    final restored = await IcloudStorage.loadAssets();
+    expect(restored.map((a) => a.walletCardId), [null, 'trip', 'trip']);
+    expect(await SettingsService.walletPreferences(), display);
+    final activity = await IcloudStorage.loadAssetActivity();
+    expect(
+      activity.where((row) => row.after?['walletCardId'] == 'trip'),
+      hasLength(2),
+    );
+    await SettingsService.saveWalletPreferences({});
+  });
+
   test('旧状态建立分类基线不补历史，备份恢复保留改名快照', () async {
     await setTestPro();
     final cash = AssetCategory.custom('Custom cash', AssetType.cash);

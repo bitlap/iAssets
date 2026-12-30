@@ -18,7 +18,18 @@ String _category(Map<String, dynamic> data) {
 
 /// 卡片与详情只读操作时的快照。转存比较两期本金，不计入下一期预计利息。
 class _ActivityDisplay {
-  _ActivityDisplay(this.row);
+  _ActivityDisplay(this.row, this.walletDisplay);
+  final Map<String, String> walletDisplay;
+
+  String cardLabel(AssetBase value) => [
+    Institution.label(value.institutionId),
+    ...walletIdentifiers(walletDisplay, WalletAccount.keyOf(value)),
+  ].join(' · ');
+
+  String transferLabel(Map<String, dynamic> snapshot, AssetBase value) => [
+    _assetName(snapshot),
+    if (value.institutionId != null) cardLabel(value),
+  ].join(' · ');
   final AssetActivity row;
   late final action = _Action.values.firstWhere(
     (e) => e.name == row.action,
@@ -195,10 +206,12 @@ class _ActivityIdentity extends StatelessWidget {
 class AssetActivityCard extends StatelessWidget {
   const AssetActivityCard({
     required this.record,
+    this.walletDisplay = const {},
     required this.onTap,
     super.key,
   });
   final AssetActivity record;
+  final Map<String, String> walletDisplay;
   final VoidCallback onTap;
 
   Widget _summary(_ActivityDisplay item) {
@@ -256,13 +269,10 @@ class AssetActivityCard extends StatelessWidget {
           after != null &&
           delta == null &&
           !item.differentCurrency &&
-          before.institutionId != after.institutionId) ...[
-        line(L10n.t('activityBefore'), Institution.label(before.institutionId)),
-        line(
-          L10n.t('activityAfter'),
-          Institution.label(after.institutionId),
-          primary: true,
-        ),
+          (before.institutionId != after.institutionId ||
+              before.walletCardId != after.walletCardId)) ...[
+        line(L10n.t('activityBefore'), item.cardLabel(before)),
+        line(L10n.t('activityAfter'), item.cardLabel(after), primary: true),
       ] else if (before != null &&
           after != null &&
           delta == null &&
@@ -311,7 +321,7 @@ class AssetActivityCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final item = _ActivityDisplay(record);
+    final item = _ActivityDisplay(record, walletDisplay);
     final identity = _ActivityIdentity(item, trailing: _summary(item));
     return AppTapSurface(onTap: onTap, child: identity);
   }

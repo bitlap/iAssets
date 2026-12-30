@@ -1,3 +1,6 @@
+import 'package:assets/widgets/asset/wallet_bank_cards.dart';
+import 'package:assets/widgets/asset/institution_picker.dart';
+import 'package:assets/widgets/common/form_sheet.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/asset/asset_movement_sheet.dart';
 import 'package:assets/widgets/common/record_card_frame.dart';
@@ -105,6 +108,7 @@ void main() {
     const values = {
       'groups': '["banks","other","brokerage"]',
       'items.banks': '["b","a"]',
+      'members.institution:CMB': '["two","one"]',
       'view': 'list',
       'face.institution:CMB': 'jade',
     };
@@ -137,8 +141,9 @@ void main() {
                     ),
                     name: 'A very long bank account name',
                     amount: 'HKD 10,000,000.00',
-                    categoryCountLabel: 'Asset categories · 1',
-                    assetCountLabel: 'Asset count · 1',
+                    categoryLabel: 'Cash',
+                    lastFour: '0012',
+                    assetCountLabel: 'Assets × 1',
                     onTap: () {},
                     face: WalletFace.ruby,
                     list: list,
@@ -161,6 +166,241 @@ void main() {
     for (final id in ['WECHATPAY', 'unknown', null]) {
       expect(classify(id), WalletGroup.other);
     }
+  });
+  test('同银行分卡归集，历史按转账两端的卡片快照筛选', () {
+    CashAccount cash(String id, String? card) => CashAccount(
+      id: id,
+      name: 'Cash',
+      currency: 'USD',
+      institutionId: 'CMB',
+      walletCardId: card,
+      balance: 30,
+    );
+    final a = cash('a', null),
+        b = cash('b', 'pay'),
+        c = cash('c', 'pay'),
+        d = cash('d', 'travel');
+    final accounts = WalletAccount.group(
+      [a, b, c, d].map((v) => AssetBase.fromJson(v.toJson())),
+    );
+    expect(accounts, hasLength(3));
+    expect(accounts[1].valuation('USD').balance, 60);
+    final transfer = AssetActivity(
+      id: 't',
+      assetId: a.id,
+      action: 'transfer',
+      time: DateTime.now(),
+      before: a.toJson(),
+      after: a.toJson(),
+      destinationBefore: b.toJson(),
+      destinationAfter: b.toJson(),
+    );
+    expect(accounts.where((v) => v.includes(transfer)), [
+      accounts[0],
+      accounts[1],
+    ]);
+    expect(accounts[1].owns(a.toJson()), isFalse);
+  });
+
+  test('默认卡按空白标识复用，不覆盖旧卡，编辑时保留归属', () {
+    CashAccount cash(String id, String? card) =>
+        CashAccount(id: id, institutionId: 'CMB', walletCardId: card);
+    WalletBankCards draft(List<AssetBase> assets) => WalletBankCards(assets, {
+      'alias.institution:CMB': 'Payroll',
+      'digits.institution:CMB': '0826',
+    }, (_, _, _) async {});
+    final original = cash('salary', null);
+    final first = draft([original])..selectBank('CMB');
+    expect(first.cardId, isNotNull);
+    expect(first.valid, isTrue);
+    final blank = cash('blank', first.cardId);
+    final next = draft([original, blank])..selectBank('CMB');
+    expect(next.cardId, blank.walletCardId);
+    next.initialize('CMB', null);
+    expect(next.cardId, isNull);
+    next.selectBank('ICBC');
+    expect(next.cardId, isNull);
+    next.selectBank('CMB');
+    expect(next.cardId, isNull);
+  });
+
+  testWidgets('同银行新增卡片并复用，多卡时默认归入无标识卡，禁止重复标识', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(390, 1500);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final demo = DemoPortfolio(DateTime.now(), seed: 42);
+    addTearDown(demo.crypto.dispose);
+    await demo.saveAssets([
+      CashAccount(
+        id: 'original',
+        institutionId: 'CMB',
+        name: 'Old',
+        balance: 100,
+      ),
+    ]);
+    await tester.pumpWidget(
+      DemoScope(
+        portfolio: demo,
+        child: const MaterialApp(
+          home: Scaffold(
+            body: AssetsPage(wallet: true, stockTotalValue: 0, currency: 'USD'),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    Finder key(String value) => find.byKey(ValueKey(value));
+    AppSheetForm form() =>
+        tester.widget<AppSheetForm>(find.byType(AppSheetForm));
+    Future<void> add(String name) async {
+      tester
+          .state<AssetsPageState>(find.byType(AssetsPage))
+          .onAddAsset(AssetType.cash);
+      await tester.pumpAndSettle();
+      tester
+          .widget<InstitutionField>(find.byType(InstitutionField))
+          .onChanged('CMB');
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(EditableText).first, name);
+      await tester.enterText(find.byType(EditableText).last, '50');
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> choose(String value) async {
+      await tester.tap(key('wallet-card-picker'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.textContaining(value).last);
+      await tester.pumpAndSettle();
+    }
+
+    await add('New card');
+    await choose(L10n.t('walletAddCard'));
+    expect(form().confirmEnabled, isFalse);
+    await tester.enterText(key('wallet-digits'), '0082');
+    await tester.pumpAndSettle();
+    expect(form().confirmEnabled, isTrue);
+    await form().onConfirm();
+    await tester.pumpAndSettle();
+    final assets = await demo.loadAssets();
+    final card = assets.singleWhere((a) => a.name == 'New card');
+    expect(card.walletCardId, isNotNull);
+    expect(
+      tester.widget<WalletCard>(key('wallet-${card.id}')).lastFour,
+      '0082',
+    );
+    await add('Default');
+    expect(form().confirmEnabled, isTrue);
+    expect(find.text(L10n.t('walletDefaultCard')), findsOneWidget);
+    await form().onConfirm();
+    await tester.pumpAndSettle();
+    expect(
+      (await demo.loadAssets())
+          .singleWhere((a) => a.name == 'Default')
+          .walletCardId,
+      isNull,
+    );
+    await add('Another');
+    expect(form().confirmEnabled, isTrue);
+    await choose(L10n.t('walletAddCard'));
+    await tester.enterText(key('wallet-digits'), '0082');
+    await tester.pumpAndSettle();
+    expect(form().confirmEnabled, isFalse);
+    expect(find.text(L10n.t('walletCardConflict')), findsOneWidget);
+    await tester.enterText(key('wallet-alias'), 'Payroll');
+    await tester.pumpAndSettle();
+    expect(form().confirmEnabled, isTrue);
+    final picker = key('wallet-card-picker');
+    await tester.tap(picker);
+    await tester.pumpAndSettle();
+    final option = find.textContaining('•••• 0082').last;
+    final row = find.ancestor(of: option, matching: find.byType(Row)).first;
+    expect(
+      find.descendant(of: row, matching: find.byType(InstitutionIcon)),
+      findsOneWidget,
+    );
+    await tester.tap(option);
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(of: picker, matching: find.byType(InstitutionIcon)),
+      findsNothing,
+    );
+    expect(
+      find.descendant(of: picker, matching: find.byType(Text)),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: picker, matching: find.textContaining('•••• 0082')),
+      findsOneWidget,
+    );
+    await form().onConfirm();
+    await tester.pumpAndSettle();
+    final accounts = WalletAccount.group(await demo.loadAssets());
+    expect(accounts, hasLength(2));
+    expect(accounts.last.assets.map((a) => a.name), ['New card', 'Another']);
+  });
+  testWidgets('新增资产同时置顶账户和明细，保留原有明细顺序', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(390, 1600);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final demo = DemoPortfolio(DateTime.now(), seed: 42);
+    addTearDown(demo.crypto.dispose);
+    await demo.saveAssets([
+      CashAccount(
+        id: 'icbc',
+        institutionId: 'ICBC',
+        name: 'Cash',
+        balance: 100,
+      ),
+      CashAccount(
+        id: 'bank',
+        institutionId: 'CMB',
+        name: 'Salary',
+        balance: 320,
+      ),
+      CashAccount(
+        id: 'savings',
+        institutionId: 'CMB',
+        name: 'Savings deposit',
+        balance: 150,
+      ),
+      CashAccount(id: 'other', name: 'Travel', balance: 215),
+    ]);
+    await tester.pumpWidget(
+      DemoScope(
+        portfolio: demo,
+        child: const MaterialApp(
+          home: Scaffold(
+            body: AssetsPage(wallet: true, stockTotalValue: 0, currency: 'USD'),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    Finder keyed(String key) => find.byKey(ValueKey(key));
+
+    double top(String id) => tester.getTopLeft(keyed('wallet-$id')).dy;
+    expect(top('icbc'), lessThan(top('bank')));
+    final page = tester.state<AssetsPageState>(find.byType(AssetsPage));
+    page.onAddAsset(AssetType.cash);
+    await tester.pumpAndSettle();
+    tester
+        .widget<InstitutionField>(find.byType(InstitutionField))
+        .onChanged('CMB');
+    await tester.enterText(find.byType(EditableText).first, 'New');
+    await tester.enterText(find.byType(EditableText).last, '120');
+    await tester.pumpAndSettle();
+    final form = tester.widget<AppSheetForm>(find.byType(AppSheetForm));
+    expect(form.confirmEnabled, isTrue);
+    await form.onConfirm();
+    await tester.pumpAndSettle();
+    final added = (await demo.loadAssets()).singleWhere((a) => a.name == 'New');
+    expect(top('bank'), lessThan(top('icbc')));
+    await tester.tap(keyed('wallet-bank'));
+    await tester.pumpAndSettle();
+    expect(top('member-${added.id}'), lessThan(top('member-bank')));
+    expect(top('member-bank'), lessThan(top('member-savings')));
   });
   testWidgets('卡片与列表展示同一批资产，大类名称固定，管理模式可以返回', (tester) async {
     tester.view.devicePixelRatio = 1;
@@ -203,14 +443,8 @@ void main() {
     await tester.pumpAndSettle();
     Finder keyed(String key) => find.byKey(ValueKey(key));
     void verifyCounts() {
-      expect(
-        find.text(L10n.t('assetCountLabel').replaceAll('{count}', '2')),
-        findsOneWidget,
-      );
-      expect(
-        find.text(L10n.t('assetCountLabel').replaceAll('{count}', '1')),
-        findsNWidgets(2),
-      );
+      expect(find.text("${L10n.t('tabAsset')} × 2"), findsOneWidget);
+      expect(find.text("${L10n.t('tabAsset')} × 1"), findsNWidgets(2));
       expect(find.textContaining('Salary'), findsNothing);
       expect(find.textContaining('Savings deposit'), findsNothing);
     }
@@ -244,7 +478,10 @@ void main() {
       (await demo.loadAssets()).where((a) => a.id == 'bank').single.name,
       'Salary',
     );
-    await tester.tap(keyed('wallet-manage'));
+    expect(keyed('wallet-manage'), findsNothing);
+    tester
+        .state<AssetsPageState>(find.byType(AssetsPage))
+        .openWalletCategories();
     await tester.pumpAndSettle();
     expect(find.byType(WalletCard), findsNothing);
     expect(
@@ -282,7 +519,7 @@ void main() {
       ),
       findsOneWidget,
     );
-    await tester.tap(keyed('wallet-manage'));
+    await tester.tap(keyed('wallet-done'));
     await tester.pumpAndSettle();
     await tester.tap(keyed('wallet-bank'));
     await tester.pumpAndSettle();
@@ -291,7 +528,7 @@ void main() {
       find.descendant(
         of: keyed('wallet-bank'),
         matching: find.text(
-          L10n.t('walletCategoryCount').replaceAll('{count}', '1'),
+          tester.widget<WalletCard>(keyed('wallet-bank')).categoryLabel,
         ),
       ),
       findsOneWidget,
@@ -308,6 +545,23 @@ void main() {
     expect(find.byIcon(Icons.palette_outlined), findsOneWidget);
     await tester.tap(keyed('walletFace'));
     await tester.pumpAndSettle();
+    final alias = keyed('wallet-alias');
+    final digits = keyed('wallet-digits');
+    final fields = tester
+        .widgetList<TextField>(find.byType(TextField))
+        .toList();
+    fields.first.onChanged!('Payroll');
+    fields.last.onChanged!('6234');
+    await tester.pump();
+    expect(find.textContaining('Payroll'), findsWidgets);
+    expect(find.textContaining('•••• 6234'), findsOneWidget);
+    await tester.enterText(alias, 'Payroll');
+    await tester.enterText(digits, '123456789012');
+    await tester.pumpAndSettle();
+    expect(find.text('123456789012'), findsNothing);
+    await tester.enterText(digits, '0021');
+    await tester.pumpAndSettle();
+    expect(find.textContaining('•••• 0021'), findsOneWidget);
     await tester.tap(find.byType(CircleAvatar).last);
     await tester.pumpAndSettle();
     await tester.tap(find.text(L10n.t('assetCategorySave')).last);
@@ -318,6 +572,8 @@ void main() {
     );
     await tester.pageBack();
     await tester.pumpAndSettle();
+    expect(find.textContaining('Payroll'), findsOneWidget);
+    expect(find.textContaining('•••• 0021'), findsOneWidget);
     final row = find.descendant(
       of: keyed('wallet-bank'),
       matching: find.byType(RecordCardFrame),
@@ -329,6 +585,10 @@ void main() {
     await tester.tap(keyed('wallet-bank'));
     await tester.pumpAndSettle();
     await tester.tap(keyed('walletFace'));
+    await tester.pumpAndSettle();
+    expect(find.text('0021'), findsOneWidget);
+    await tester.enterText(alias, '');
+    await tester.enterText(digits, '');
     await tester.pumpAndSettle();
     await tester.tap(find.text(L10n.t('marketHoursReset')));
     await tester.pumpAndSettle();
@@ -400,17 +660,33 @@ void main() {
     Finder key(String id) => find.byKey(ValueKey('wallet-$id'));
     double y(String id) => tester.getTopLeft(key(id)).dy;
     Future<void> drag(String from, String to) async {
-      final gesture = await tester.startGesture(tester.getCenter(key(from)));
-      await tester.pump(const Duration(milliseconds: 650));
-      final target = tester.getCenter(key(to));
       final initial = tester.getCenter(key(from));
+      final size = tester.getSize(key(from));
+      final gesture = await tester.startGesture(initial);
+      await tester.pump(const Duration(milliseconds: 650));
+      final feedback = key('drag-feedback');
+      expect(feedback, findsOneWidget);
+      if (!from.startsWith('group-')) {
+        expect(tester.getSize(feedback), size);
+        expect(
+          find.descendant(of: feedback, matching: find.byType(WalletCard)),
+          findsOneWidget,
+        );
+      }
+      final target = tester.getCenter(key(to));
+      final lifted = tester.getCenter(feedback);
       for (var step = 1; step <= 10; step++) {
         await gesture.moveTo(Offset.lerp(initial, target, step / 10)!);
         await tester.pump(const Duration(milliseconds: 30));
       }
       await tester.pump(const Duration(milliseconds: 350));
+      expect(
+        tester.getCenter(feedback).dy - lifted.dy,
+        closeTo(target.dy - initial.dy, 1),
+      );
       await gesture.up();
       await tester.pumpAndSettle();
+      expect(feedback, findsNothing);
     }
 
     final summary = find.byType(SummaryCardFrame);
@@ -425,9 +701,23 @@ void main() {
     expect(find.text(CurrencyUtil.formatMoney(100, 'USD')), findsOneWidget);
     expect(find.text(L10n.t('cryptoTitle')), findsNothing);
     expect(find.byIcon(Icons.tune), findsNothing);
-    expect(find.byIcon(Icons.category_outlined), findsOneWidget);
+    expect(find.byIcon(Icons.category_outlined), findsNothing);
     await drag('group-banks', 'group-brokerage');
     expect(y('b'), lessThan(y('a')));
+    final collapsed = tester.getSize(key('b'));
+    await tester.tap(key('b'));
+    await tester.pumpAndSettle();
+    final expanded = tester.getSize(key('b'));
+    expect(expanded.height, greaterThan(collapsed.height));
+    final lift = await tester.startGesture(tester.getCenter(key('b')));
+    await tester.pump(const Duration(milliseconds: 650));
+    expect(tester.getSize(key('drag-feedback')), expanded);
+    await lift.up();
+    await tester.pumpAndSettle();
+    expect(key('drag-feedback'), findsNothing);
+    expect(tester.getSize(key('b')), expanded);
+    await tester.tap(key('b'));
+    await tester.pumpAndSettle();
     await drag('b', 'c');
     expect(y('c'), lessThan(y('b')));
     await tester.tap(key('view'));
@@ -613,6 +903,25 @@ void main() {
     expect(key('history'), findsOneWidget);
     expect(key('more'), findsNothing);
     expect(key('collapse'), findsOneWidget);
+    expect(tester.getSize(key('collapse')), const Size.square(44));
+    expect(
+      tester.getSize(key('collapse')),
+      tester.getSize(find.byKey(const ValueKey('walletFace'))),
+    );
+    final one = key('member-one'), two = key('member-two');
+    final memberSize = tester.getSize(one);
+    final start = tester.getCenter(one);
+    final target = tester.getCenter(two);
+    final gesture = await tester.startGesture(start);
+    await tester.pump(const Duration(milliseconds: 650));
+    expect(tester.getSize(key('drag-feedback')), memberSize);
+    await gesture.moveTo(target);
+    await tester.pump(const Duration(milliseconds: 150));
+    await gesture.up();
+    await tester.pumpAndSettle();
+    expect(key('drag-feedback'), findsNothing);
+    expect(tester.getCenter(two).dy, lessThan(tester.getCenter(one).dy));
+    expect((await demo.loadAssets()).map((a) => a.id), ['one', 'two']);
     expect(find.byTooltip(L10n.t('walletFace')), findsOneWidget);
     await tester.timedDrag(
       key('one'),
@@ -623,10 +932,22 @@ void main() {
     expect(key('member-one'), findsNothing);
     await tester.tap(key('one'));
     await tester.pumpAndSettle();
+    expect(key('drag-feedback'), findsNothing);
+    expect(tester.getCenter(two).dy, lessThan(tester.getCenter(one).dy));
     await tester.tap(key('collapse'));
     await tester.pumpAndSettle();
     expect(key('member-one'), findsNothing);
     expect(tester.getTopLeft(key('one')), before);
+    await tester.tap(key('view'));
+    await tester.pumpAndSettle();
+    await tester.tap(key('one'));
+    await tester.pumpAndSettle();
+    expect(key('drag-feedback'), findsNothing);
+    expect(tester.getCenter(two).dy, lessThan(tester.getCenter(one).dy));
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(key('view'));
+    await tester.pumpAndSettle();
     await tester.tap(key('one'));
     await tester.pumpAndSettle();
     expect(find.text(L10n.t('movementTitle')), findsNothing);

@@ -9,10 +9,44 @@ extension _WalletView on AssetsPageState {
     }
   }
 
-  Future<void> _updateDisplay(String key, String? value) async {
-    final before = _display;
-    final next = {...before}..remove(key);
+  Future<void> _clearRemovedAccountLabels(List<AssetBase> previous) async {
+    final removed = previous.map(WalletAccount.keyOf).toSet()
+      ..removeAll(_assets.map(WalletAccount.keyOf));
+    if (removed.isEmpty) return;
+    final next = {..._display};
+    for (final id in removed) {
+      next.remove('alias.$id');
+      next.remove('digits.$id');
+    }
+    if (next.length != _display.length) await _saveDisplay(next);
+  }
+
+  Future<void> _prioritizeAddedAsset(AssetBase asset) async {
+    final id = WalletAccount.keyOf(asset);
+    final group = WalletGroup.of(asset);
+    final accounts = _groupedAccounts()[group]!;
+    final account = accounts.where((a) => a.id == id).firstOrNull;
+    if (account == null || !account.assets.any((a) => a.id == asset.id)) return;
+
+    final key = 'members.$id';
+    final members = _ordered(key, account.assets, (a) => a.id);
+    String promoted(String first, Iterable<String> ids) =>
+        jsonEncode([first, ...ids.where((value) => value != first)]);
+    await _saveDisplay({
+      ..._display,
+      'items.${group.name}': promoted(id, accounts.map((a) => a.id)),
+      key: promoted(asset.id, members.map((a) => a.id)),
+    });
+  }
+
+  Future<void> _updateDisplay(String key, String? value) {
+    final next = {..._display}..remove(key);
     if (value != null) next[key] = value;
+    return _saveDisplay(next);
+  }
+
+  Future<void> _saveDisplay(Map<String, String> next) async {
+    final before = _display;
     _changeWallet(() => _display = next);
     _notifyWallet();
     if (_demo != null) return;
@@ -59,19 +93,16 @@ extension _WalletView on AssetsPageState {
           _updateDisplay('view', _list ? 'cards' : 'list');
         },
       ),
-    IconButton(
-      key: const ValueKey('wallet-manage'),
-      tooltip: _managing ? StockConfig.tabAsset : AssetConfig.categoryManage,
-      icon: Icon(
-        _managing ? Icons.done : Icons.category_outlined,
-        color: AppColors.accent,
+    if (_managing)
+      IconButton(
+        key: const ValueKey('wallet-done'),
+        tooltip: StockConfig.tabAsset,
+        icon: Icon(Icons.done, color: AppColors.accent),
+        onPressed: () => _changeWallet(() {
+          _managing = false;
+          _inlineDetailsId = null;
+        }),
       ),
-      onPressed: () => _changeWallet(() {
-        _resetExpansion();
-        _managing = !_managing;
-        _inlineDetailsId = null;
-      }),
-    ),
     if (!wide && (_managing || _assets.isEmpty))
       IconButton(
         key: const ValueKey('asset-activity'),
@@ -184,7 +215,16 @@ extension _WalletView on AssetsPageState {
                     child: _WalletDrag<WalletGroup>(
                       key: ValueKey('wallet-group-${group.name}'),
                       data: group,
-                      label: L10n.t(group.label),
+                      preview: () => Container(
+                        alignment: AlignmentDirectional.centerStart,
+                        padding: const EdgeInsetsDirectional.only(start: 12),
+                        constraints: const BoxConstraints(minHeight: 44),
+                        color: AppColors.surfaceOverlay,
+                        child: Text(
+                          L10n.t(group.label),
+                          style: TextStyles.sectionTitle,
+                        ),
+                      ),
                       enabled: visible.length > 1,
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(minHeight: 44),
@@ -219,7 +259,12 @@ extension _WalletView on AssetsPageState {
               final card = _WalletDrag<_CardDrag>(
                 data: (group: group, id: asset.id),
                 enabled: items.length > 1 && _inlineMovement == null,
-                label: _accountName(asset),
+                preview: () => _walletCard(
+                  asset,
+                  list: _list,
+                  last: expanded || index == items.length - 1,
+                  roundBottom: true,
+                ),
                 child: _walletCard(
                   asset,
                   list: _list,
@@ -316,11 +361,15 @@ extension _WalletView on AssetsPageState {
     bool selected = false,
     WalletFace? previous,
     WalletFace? previewFace,
+    String? previewAlias,
+    String? previewDigits,
     VoidCallback? onTap,
   }) {
     final (:currency, balance: value) = a.valuation(widget.currency);
-    final categories = a.assets.map((asset) => asset.categoryKey).toSet();
+    final categories = a.assets.map(_categoryName).toSet();
+    final alias = previewAlias ?? _display['alias.${a.id}'] ?? '';
     final name = _accountName(a);
+    final digits = previewDigits ?? _display['digits.${a.id}'] ?? '';
     final numbers = NumberFormat.decimalPattern(L10n.intlLocale);
     return WalletCard(
       key: ValueKey('wallet-${a.first.id}'),
@@ -330,12 +379,16 @@ extension _WalletView on AssetsPageState {
         '{count}',
         numbers.format(a.assets.length),
       ),
-      name: name,
+      name: alias.isEmpty || alias == name ? name : '$name · $alias',
+      lastFour:
+          WalletGroup.of(a.first) != WalletGroup.other &&
+              validWalletDigits(digits)
+          ? digits
+          : '',
       amount: value.isFinite
           ? CurrencyUtil.formatMoney(value, currency)
           : L10n.t('exchangeRateCannotValue'),
-      categoryCountLabel: L10n.t('walletCategoryCount')
-          .replaceAll('{count}', numbers.format(categories.length)),
+      categoryLabel: categories.join(' · '),
       face: previewFace ?? _face(a),
       previous: previous,
       list: list,
@@ -399,6 +452,7 @@ extension _WalletView on AssetsPageState {
 
 // Different drag types keep group moves separate from account moves.
 // Target the row under the finger, even when the last card is much taller.
+typedef _MemberDrag = ({String accountId, String id});
 typedef _CardDrag = ({WalletGroup group, String id});
 
 class _WalletDrop<T extends Object> extends StatelessWidget {
@@ -433,11 +487,11 @@ class _WalletDrag<T extends Object> extends StatefulWidget {
     super.key,
     required this.data,
     required this.child,
-    required this.label,
+    required this.preview,
     required this.enabled,
   });
   final T data;
-  final String label;
+  final Widget Function() preview;
   final Widget child;
   final bool enabled;
   @override
@@ -466,54 +520,63 @@ class _WalletDragState<T extends Object> extends State<_WalletDrag<T>>
   Widget build(BuildContext context) {
     super.build(context);
     if (!widget.enabled) return widget.child;
-    return LongPressDraggable<T>(
-      data: widget.data,
-      maxSimultaneousDrags: 1,
-      dragAnchorStrategy: pointerDragAnchorStrategy,
-      hitTestBehavior: HitTestBehavior.opaque,
-      onDragStarted: () {
-        _scroll = EdgeDraggingAutoScroller(
-          Scrollable.of(context, axis: Axis.vertical),
-          velocityScalar: 10,
-          onScrollViewScrolled: _scrollAtPointer,
-        );
-        updateKeepAlive();
-      },
-      onDragUpdate: (event) {
-        _pointer = Rect.fromCenter(
-          center: event.globalPosition,
-          width: 1,
-          height: 140,
-        );
-        _scrollAtPointer();
-      },
-      onDragEnd: (_) {
-        _scroll?.stopAutoScroll();
-        _pointer = null;
-        _scroll = null;
-        updateKeepAlive();
-      },
-      feedback: FractionalTranslation(
-        translation: const Offset(-.5, -1.2),
-        child: Material(
-          color: AppColors.surfaceOverlay,
-          elevation: 5,
-          borderRadius: BorderRadius.circular(16),
-          child: Container(
-            constraints: BoxConstraints(
-              maxWidth: MediaQuery.sizeOf(context).width * .7,
-            ),
-            padding: const EdgeInsets.all(14),
-            child: Text(
-              widget.label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyles.sectionTitle,
-            ),
+    return LayoutBuilder(
+      builder: (context, box) => LongPressDraggable<T>(
+        data: widget.data,
+        maxSimultaneousDrags: 1,
+        hitTestBehavior: HitTestBehavior.opaque,
+        onDragStarted: () {
+          _scroll = EdgeDraggingAutoScroller(
+            Scrollable.of(context, axis: Axis.vertical),
+            velocityScalar: 10,
+            onScrollViewScrolled: _scrollAtPointer,
+          );
+          updateKeepAlive();
+        },
+        onDragUpdate: (event) {
+          _pointer = Rect.fromCenter(
+            center: event.globalPosition,
+            width: 1,
+            height: 140,
+          );
+          _scrollAtPointer();
+        },
+        onDragEnd: (_) {
+          _scroll?.stopAutoScroll();
+          _pointer = null;
+          _scroll = null;
+          updateKeepAlive();
+        },
+        feedback: SizedBox(
+          width: box.maxWidth,
+          child: Builder(
+            builder: (context) {
+              final radius = BorderRadius.circular(AppLayout.cardRadius);
+              return TweenAnimationBuilder<double>(
+                key: const ValueKey('wallet-drag-feedback'),
+                tween: Tween(begin: 0, end: 1),
+                duration: MediaQuery.disableAnimationsOf(context)
+                    ? Duration.zero
+                    : const Duration(milliseconds: 180),
+                curve: Curves.easeOutCubic,
+                builder: (_, t, child) => Transform.translate(
+                  offset: Offset(0, -10 * t),
+                  child: Transform.scale(scale: 1 - .035 * t, child: child),
+                ),
+                child: Material(
+                  color: Colors.transparent,
+                  elevation: 8,
+                  borderRadius: radius,
+                  clipBehavior: Clip.antiAlias,
+                  child: widget.preview(),
+                ),
+              );
+            },
           ),
         ),
+        childWhenDragging: Opacity(opacity: .28, child: widget.child),
+        child: widget.child,
       ),
-      child: widget.child,
     );
   }
 }

@@ -1,5 +1,5 @@
-• Tik op een kaart in de portemonnee, pas het ontwerp aan met het kleurenpalet en sleep de kaart omlaag om deze in te klappen.
-• Houd een groep of rekening ingedrukt en sleep om de volgorde te wijzigen. Controleer de volgorde en de saldi in de lijst.
+• Voeg twee passen van dezelfde bank toe. Controleer de standaardpas, de laatste vier cijfers en de saldi.
+• Houd groepen, passen en bezittingen ingedrukt en versleep ze. Controleer de volgorde en aantallen in de lijst.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

@@ -28,7 +28,7 @@ void main() {
       hasDividends: false,
     );
     await tester.pumpAndSettle();
-    expect(find.textContaining('持仓分析'), findsOneWidget);
+    expect(find.textContaining('不再计入分析'), findsOneWidget);
     expect(find.textContaining('收益日历'), findsNothing);
     await tester.tap(find.text(AppConfig.btnCancel));
     await tester.pumpAndSettle();
@@ -44,7 +44,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.textContaining('TEST company · TEST'), findsOneWidget);
         expect(find.textContaining(Institution.label('IBKR')), findsOneWidget);
-        expect(find.textContaining('无法撤销'), findsOneWidget);
+        expect(find.textContaining(closed ? '无法撤销' : '无法恢复'), findsOneWidget);
         expect(
           find.textContaining(AppDateTime.timestamp(sale, seconds: true)),
           closed ? findsOneWidget : findsNothing,
@@ -54,17 +54,17 @@ void main() {
           closed ? findsNothing : findsOneWidget,
         );
         expect(
-          find.textContaining('持仓分析'),
+          find.textContaining('不再计入分析'),
           closed ? findsNothing : findsOneWidget,
         );
         expect(
           find.textContaining('收益日历'),
-          !closed || paid ? findsOneWidget : findsNothing,
+          closed && paid ? findsOneWidget : findsNothing,
         );
         for (final label in ['年度统计', '股息记录']) {
           expect(
             find.textContaining(label),
-            paid ? findsOneWidget : findsNothing,
+            closed && paid ? findsOneWidget : findsNothing,
           );
         }
         await tester.tap(find.text(AppConfig.btnCancel));
@@ -100,10 +100,10 @@ void main() {
         hasDividends: false,
       );
       await tester.pumpAndSettle();
-      final first = find.text('本次持仓及其交易和派息记录');
-      final second = find.text('将永久删除，无法撤销。');
-      final keep = find.text('若已清仓并想保留记录，');
-      final path = find.textContaining('请选择「减仓 → 全部卖出」。');
+      final first = find.text('本次持仓记录删除后无法恢复，');
+      final second = find.text('也不再计入分析。');
+      final keep = find.text('如需保留记录，');
+      final path = find.textContaining('请用「减仓 → 全部卖出」平仓。');
       expect(first, findsOneWidget);
       expect(second, findsOneWidget);
       expect(keep, findsOneWidget);
@@ -161,14 +161,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.textContaining(Institution.label('IBKR')), findsOneWidget);
-      for (final key in [
-        'analysisCalendar',
-        'analysisHoldings',
-        'analysisAnnual',
-        'dividendOverviewTitle',
-        'opReducePosition',
-        'entrySellAll',
-      ]) {
+      for (final key in ['opReducePosition', 'entrySellAll']) {
         expect(
           find.textContaining(L10n.t(key)),
           findsWidgets,

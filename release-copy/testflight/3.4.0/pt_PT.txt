@@ -1,5 +1,5 @@
-• Toque num cartão na carteira, altere o design com a paleta e arraste o cartão para baixo para o recolher.
-• Mantenha premido um grupo ou uma conta e arraste para reordenar. Confirme a ordem e os saldos na lista.
+• Adicione dois cartões do mesmo banco. Verifique o cartão predefinido, os últimos quatro dígitos e os saldos.
+• Mantenha o dedo sobre os grupos, cartões e ativos e arraste-os. Confirme a ordem e o número de ativos na lista.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

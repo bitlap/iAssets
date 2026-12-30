@@ -1,5 +1,5 @@
-• Atinge un card din portofel, schimbă-i aspectul din paletă și trage cardul în jos pentru a-l restrânge.
-• Ține apăsat un grup sau un cont și trage pentru a schimba ordinea. Verifică ordinea și soldurile în listă.
+• Adaugă două carduri de la aceeași bancă. Verifică ce card este implicit, ultimele patru cifre și soldurile.
+• Apasă lung și trage grupurile, cardurile și activele. Verifică ordinea și numărul de active în listă.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

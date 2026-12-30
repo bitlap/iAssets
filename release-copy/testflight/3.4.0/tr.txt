@@ -1,5 +1,5 @@
-• Cüzdanda bir karta dokunun, paletten tasarımını değiştirin ve kartı aşağı çekerek daraltın.
-• Bir grubu veya hesabı basılı tutup sürükleyerek sıralamayı değiştirin. Liste görünümünde sırayı ve bakiyeleri kontrol edin.
+• Aynı bankadan iki kart ekleyin. Varsayılan kartı, son dört haneyi ve bakiyeleri kontrol edin.
+• Grupları, kartları ve varlıkları basılı tutup sürükleyin. Listede sıralamayı ve varlık sayısını kontrol edin.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler hesap verilerini içeren biçim 4 yedeklerini içe aktaramaz. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

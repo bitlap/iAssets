@@ -11,14 +11,19 @@ class WalletAccount {
   final List<AssetBase> assets;
   AssetBase get first => assets.first;
   String? get institutionId => first.institutionId;
-  static String keyFor(String? institution, String id) =>
+  static String keyOf(AssetBase asset) =>
+      keyFor(asset.institutionId, asset.id, asset.walletCardId);
+
+  static String keyFor(String? institution, String id, [String? card]) =>
       institution == null || institution.isEmpty
       ? 'asset:$id'
-      : 'institution:$institution';
+      : card == null || card.isEmpty
+      ? 'institution:$institution'
+      : 'institution:$institution:card:$card';
   static List<WalletAccount> group(Iterable<AssetBase> assets) {
     final groups = <String, List<AssetBase>>{};
     for (final asset in assets) {
-      (groups[keyFor(asset.institutionId, asset.id)] ??= []).add(asset);
+      (groups[keyOf(asset)] ??= []).add(asset);
     }
     return [
       for (final entry in groups.entries)
@@ -70,7 +75,12 @@ class WalletAccount {
     final assetId = snapshot?['id'] as String?;
     return snapshot != null &&
         assetId != null &&
-        keyFor(snapshot['institutionId'] as String?, assetId) == id;
+        keyFor(
+              snapshot['institutionId'] as String?,
+              assetId,
+              snapshot['walletCardId'] as String?,
+            ) ==
+            id;
   }
 
   // Use the original snapshots, including deleted assets and both transfer legs.

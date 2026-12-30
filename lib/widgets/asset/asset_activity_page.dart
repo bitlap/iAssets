@@ -1,3 +1,4 @@
+import 'wallet_bank_cards.dart';
 import 'wallet_account.dart';
 import 'wallet_row.dart';
 import '../common/record_card_frame.dart';
@@ -55,6 +56,7 @@ enum _Action {
 
 class AssetActivityPage extends StatefulWidget {
   final WalletAccount? account;
+  final Map<String, String> walletDisplay;
   final bool recent;
   final String? assetId;
   final List<AssetBase>? inlineAssets;
@@ -63,6 +65,7 @@ class AssetActivityPage extends StatefulWidget {
     this.assetId,
     this.inlineAssets,
     this.account,
+    this.walletDisplay = const {},
     this.recent = false,
   });
   @override
@@ -192,7 +195,10 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                 await Navigator.push<void>(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => AssetActivityPage(account: widget.account),
+                    builder: (_) => AssetActivityPage(
+                      account: widget.account,
+                      walletDisplay: widget.walletDisplay,
+                    ),
                   ),
                 );
                 if (mounted) await _load();
@@ -220,7 +226,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
         else ...[
           for (final row
               in _showAllRecent ? _records : _records.take(_previewCount))
-            _recentRow(_ActivityDisplay(row)),
+            _recentRow(_ActivityDisplay(row, widget.walletDisplay)),
           if (_records.length > _previewCount)
             TextButton.icon(
               key: const ValueKey('wallet-toggle-recent'),
@@ -495,7 +501,10 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                         AssetActivityCard(
                           key: ValueKey('activity-card-${row.id}'),
                           record: row,
-                          onTap: () => _details(_ActivityDisplay(row)),
+                          walletDisplay: widget.walletDisplay,
+                          onTap: () => _details(
+                            _ActivityDisplay(row, widget.walletDisplay),
+                          ),
                         ),
                       ],
                     );

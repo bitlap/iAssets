@@ -1,3 +1,4 @@
+import 'wallet_bank_cards.dart';
 import '../common/app_switch.dart';
 import '../common/app_popup_menu.dart';
 import '../../config/institution.dart';
@@ -102,6 +103,7 @@ class _BalanceDialog extends StatefulWidget {
   final String defaultCurrency;
   final int assetCount;
   final List<Institution> recent;
+  final WalletBankCards? cards;
   final Future<bool> Function(AssetBase)? onSave;
   final AssetBase? asset;
 
@@ -113,6 +115,7 @@ class _BalanceDialog extends StatefulWidget {
     required this.defaultCurrency,
     required this.assetCount,
     required this.recent,
+    this.cards,
     this.onSave,
     this.asset,
   });
@@ -134,10 +137,12 @@ class _BalanceDialogState extends State<_BalanceDialog> {
   List<Object?> get _draft => [
     nameCtrl.text.trim(),
     institutionId,
+    widget.cards?.selection,
     CurrencyUtil.parseInput(balanceCtrl.text),
     currency,
   ];
   bool get _canSave =>
+      (widget.cards?.valid ?? true) &&
       _changes.hasChanges(_draft) &&
       CurrencyUtil.parseInput(balanceCtrl.text) != null &&
       CurrencyUtil.parseInput(balanceCtrl.text)! >= 0;
@@ -147,6 +152,7 @@ class _BalanceDialogState extends State<_BalanceDialog> {
     super.initState();
     final a = widget.asset;
     institutionId = a?.institutionId;
+    widget.cards?.initialize(institutionId, a?.walletCardId);
     nameCtrl = TextEditingController(text: a?.name ?? '');
     balanceCtrl = TextEditingController(
       text: a != null
@@ -179,6 +185,9 @@ class _BalanceDialogState extends State<_BalanceDialog> {
           currency: currency,
           name: nameCtrl.text.trim(),
           institutionId: institutionId,
+          walletCardId: widget.cards == null
+              ? widget.asset?.walletCardId
+              : widget.cards!.cardId,
           balance: balance,
           createdAt: widget.asset?.createdAt ?? DateTime.now(),
           updatedAt: DateTime.now(),
@@ -190,6 +199,9 @@ class _BalanceDialogState extends State<_BalanceDialog> {
           currency: currency,
           name: nameCtrl.text.trim(),
           institutionId: institutionId,
+          walletCardId: widget.cards == null
+              ? widget.asset?.walletCardId
+              : widget.cards!.cardId,
           balance: balance,
           createdAt: widget.asset?.createdAt ?? DateTime.now(),
           updatedAt: DateTime.now(),
@@ -201,6 +213,9 @@ class _BalanceDialogState extends State<_BalanceDialog> {
           currency: currency,
           name: nameCtrl.text.trim(),
           institutionId: institutionId,
+          walletCardId: widget.cards == null
+              ? widget.asset?.walletCardId
+              : widget.cards!.cardId,
           balance: balance,
           createdAt: widget.asset?.createdAt ?? DateTime.now(),
           updatedAt: DateTime.now(),
@@ -224,6 +239,7 @@ class _BalanceDialogState extends State<_BalanceDialog> {
         }
         final result = _buildResult(balance);
         if (widget.onSave != null && !await widget.onSave!(result)) return;
+        await widget.cards?.commit();
         if (context.mounted) Navigator.pop(context, result);
       },
       fields: [
@@ -234,8 +250,13 @@ class _BalanceDialogState extends State<_BalanceDialog> {
         InstitutionField(
           value: institutionId,
           recent: widget.recent,
-          onChanged: (value) => setState(() => institutionId = value),
+          onChanged: (value) => setState(() {
+            if (value == institutionId) return;
+            institutionId = value;
+            widget.cards?.selectBank(value);
+          }),
         ),
+        if (widget.cards case final cards?) cards.field(() => setState(() {})),
         const SizedBox(height: AppFormSpacing.inputField),
         Text(AssetConfig.fieldBalance, style: TextStyles.body13Grey),
         const SizedBox(height: AppFormSpacing.label),
@@ -292,6 +313,7 @@ Future<CashAccount?> showCashAssetDialog(
   required String defaultCurrency,
   required int assetCount,
   List<Institution> recent = const [],
+  WalletBankCards? cards,
   Future<bool> Function(AssetBase)? onSave,
 }) {
   return showAppBottomSheet<CashAccount>(
@@ -304,6 +326,7 @@ Future<CashAccount?> showCashAssetDialog(
       defaultCurrency: defaultCurrency,
       assetCount: assetCount,
       recent: recent,
+      cards: cards,
       onSave: onSave,
       asset: cash,
     ),
@@ -316,6 +339,7 @@ Future<CurrentAccount?> showCurrentAssetDialog(
   required String defaultCurrency,
   required int assetCount,
   List<Institution> recent = const [],
+  WalletBankCards? cards,
   Future<bool> Function(AssetBase)? onSave,
 }) {
   return showAppBottomSheet<CurrentAccount>(
@@ -328,6 +352,7 @@ Future<CurrentAccount?> showCurrentAssetDialog(
       defaultCurrency: defaultCurrency,
       assetCount: assetCount,
       recent: recent,
+      cards: cards,
       onSave: onSave,
       asset: account,
     ),
@@ -340,6 +365,7 @@ Future<ProvidentFundAccount?> showProvidentFundAssetDialog(
   required String defaultCurrency,
   required int assetCount,
   List<Institution> recent = const [],
+  WalletBankCards? cards,
   Future<bool> Function(AssetBase)? onSave,
 }) {
   return showAppBottomSheet<ProvidentFundAccount>(
@@ -352,6 +378,7 @@ Future<ProvidentFundAccount?> showProvidentFundAssetDialog(
       defaultCurrency: defaultCurrency,
       assetCount: assetCount,
       recent: recent,
+      cards: cards,
       onSave: onSave,
       asset: account,
     ),
@@ -366,6 +393,7 @@ class _TimeDepositDialog extends StatefulWidget {
   final String defaultCurrency;
   final int assetCount;
   final List<Institution> recent;
+  final WalletBankCards? cards;
   final Future<bool> Function(AssetBase)? onSave;
 
   const _TimeDepositDialog({
@@ -374,6 +402,7 @@ class _TimeDepositDialog extends StatefulWidget {
     required this.defaultCurrency,
     required this.assetCount,
     required this.recent,
+    this.cards,
     this.onSave,
   });
 
@@ -396,6 +425,7 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
   List<Object?> get _draft => [
     nameCtrl.text.trim(),
     institutionId,
+    widget.cards?.selection,
     CurrencyUtil.parseInput(principalCtrl.text),
     CurrencyUtil.parseInput(rateCtrl.text),
     DateUtils.dateOnly(startDate),
@@ -404,6 +434,7 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
     autoRenew,
   ];
   bool get _canSave =>
+      (widget.cards?.valid ?? true) &&
       _changes.hasChanges(_draft) &&
       CurrencyUtil.parseInput(principalCtrl.text) != null &&
       CurrencyUtil.parseInput(principalCtrl.text)! > 0 &&
@@ -415,6 +446,7 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
     super.initState();
     final td = widget.td;
     institutionId = td?.institutionId;
+    widget.cards?.initialize(institutionId, td?.walletCardId);
     nameCtrl = TextEditingController(text: td?.name ?? '');
     principalCtrl = TextEditingController(
       text: td != null
@@ -475,6 +507,9 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
           currency: currency,
           name: nameCtrl.text.trim(),
           institutionId: institutionId,
+          walletCardId: widget.cards == null
+              ? widget.td?.walletCardId
+              : widget.cards!.cardId,
           principal: principal,
           annualRate: rate,
           startDate: startDate,
@@ -484,6 +519,7 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
           updatedAt: DateTime.now(),
         );
         if (widget.onSave != null && !await widget.onSave!(updated)) return;
+        await widget.cards?.commit();
         if (context.mounted) Navigator.pop(context, updated);
       },
       fields: [
@@ -498,8 +534,13 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
         InstitutionField(
           value: institutionId,
           recent: widget.recent,
-          onChanged: (value) => setState(() => institutionId = value),
+          onChanged: (value) => setState(() {
+            if (value == institutionId) return;
+            institutionId = value;
+            widget.cards?.selectBank(value);
+          }),
         ),
+        if (widget.cards case final cards?) cards.field(() => setState(() {})),
         const SizedBox(height: AppFormSpacing.inputField),
         LayoutBuilder(
           builder: (context, constraints) {
@@ -738,6 +779,7 @@ Future<TimeDeposit?> showTimeDepositDialog(
   required String defaultCurrency,
   required int assetCount,
   List<Institution> recent = const [],
+  WalletBankCards? cards,
   Future<bool> Function(AssetBase)? onSave,
 }) {
   assert(!rollover || td != null);
@@ -749,6 +791,7 @@ Future<TimeDeposit?> showTimeDepositDialog(
       defaultCurrency: defaultCurrency,
       assetCount: assetCount,
       recent: recent,
+      cards: cards,
       onSave: onSave,
     ),
   );
@@ -761,6 +804,7 @@ class _WealthProductDialog extends StatefulWidget {
   final String defaultCurrency;
   final int assetCount;
   final List<Institution> recent;
+  final WalletBankCards? cards;
   final Future<bool> Function(AssetBase)? onSave;
 
   const _WealthProductDialog({
@@ -768,6 +812,7 @@ class _WealthProductDialog extends StatefulWidget {
     required this.defaultCurrency,
     required this.assetCount,
     required this.recent,
+    this.cards,
     this.onSave,
   });
 
@@ -787,11 +832,13 @@ class _WealthProductDialogState extends State<_WealthProductDialog> {
   List<Object?> get _draft => [
     nameCtrl.text.trim(),
     institutionId,
+    widget.cards?.selection,
     CurrencyUtil.parseInput(sharesCtrl.text),
     CurrencyUtil.parseInput(navCtrl.text),
     currency,
   ];
   bool get _canSave =>
+      (widget.cards?.valid ?? true) &&
       _changes.hasChanges(_draft) &&
       CurrencyUtil.parseInput(sharesCtrl.text) != null &&
       CurrencyUtil.parseInput(sharesCtrl.text)! > 0 &&
@@ -806,6 +853,7 @@ class _WealthProductDialogState extends State<_WealthProductDialog> {
     super.initState();
     final wp = widget.wp;
     institutionId = wp?.institutionId;
+    widget.cards?.initialize(institutionId, wp?.walletCardId);
     nameCtrl = TextEditingController(text: wp?.name ?? '');
     sharesCtrl = TextEditingController(
       text: wp != null ? CurrencyUtil.formatInput(wp.shares) : '',
@@ -854,12 +902,16 @@ class _WealthProductDialogState extends State<_WealthProductDialog> {
           currency: currency,
           name: nameCtrl.text.trim(),
           institutionId: institutionId,
+          walletCardId: widget.cards == null
+              ? widget.wp?.walletCardId
+              : widget.cards!.cardId,
           shares: shares,
           nav: nav,
           createdAt: widget.wp?.createdAt ?? DateTime.now(),
           updatedAt: DateTime.now(),
         );
         if (widget.onSave != null && !await widget.onSave!(updated)) return;
+        await widget.cards?.commit();
         if (context.mounted) Navigator.pop(context, updated);
       },
       fields: [
@@ -870,8 +922,13 @@ class _WealthProductDialogState extends State<_WealthProductDialog> {
         InstitutionField(
           value: institutionId,
           recent: widget.recent,
-          onChanged: (value) => setState(() => institutionId = value),
+          onChanged: (value) => setState(() {
+            if (value == institutionId) return;
+            institutionId = value;
+            widget.cards?.selectBank(value);
+          }),
         ),
+        if (widget.cards case final cards?) cards.field(() => setState(() {})),
         const SizedBox(height: AppFormSpacing.inputField),
         Text(AssetConfig.fieldShares, style: TextStyles.body13Grey),
         const SizedBox(height: AppFormSpacing.label),
@@ -953,6 +1010,7 @@ Future<WealthProduct?> showWealthProductDialog(
   required String defaultCurrency,
   required int assetCount,
   List<Institution> recent = const [],
+  WalletBankCards? cards,
   Future<bool> Function(AssetBase)? onSave,
 }) {
   return showAppBottomSheet<WealthProduct>(
@@ -962,6 +1020,7 @@ Future<WealthProduct?> showWealthProductDialog(
       defaultCurrency: defaultCurrency,
       assetCount: assetCount,
       recent: recent,
+      cards: cards,
       onSave: onSave,
     ),
   );

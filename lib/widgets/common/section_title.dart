@@ -57,6 +57,7 @@ class AnimatedHomeHeader extends StatefulWidget {
   final String cryptoTitle;
   final DateTime? cryptoUpdatedAt;
   final String assetTitle;
+  final VoidCallback? onWalletCategories;
   final DateTime? assetUpdatedAt;
   final VoidCallback onBackup;
   final VoidCallback onSettings;
@@ -75,6 +76,7 @@ class AnimatedHomeHeader extends StatefulWidget {
     required this.cryptoTitle,
     this.cryptoUpdatedAt,
     required this.assetTitle,
+    this.onWalletCategories,
     this.assetUpdatedAt,
     required this.onBackup,
     required this.onSettings,
@@ -164,6 +166,9 @@ class _AnimatedHomeHeaderState extends State<AnimatedHomeHeader> {
               const SizedBox(width: 8),
               _HomeActionsMenu(
                 onSelectCurrency: widget.onSelectCurrency,
+                onWalletCategories: progress.round() == 2
+                    ? widget.onWalletCategories
+                    : null,
                 onBackup: demo ? null : widget.onBackup,
                 onSettings: demo ? null : widget.onSettings,
                 onPrivacy: demo ? null : widget.onPrivacy,
@@ -344,10 +349,11 @@ class _HeaderTitle extends StatelessWidget {
   );
 }
 
-enum _HomeAction { currency, backup, privacy, settings }
+enum _HomeAction { currency, categories, backup, privacy, settings }
 
 /// 首页快捷入口统一收进玻璃下拉菜单，保留键盘、返回和主题行为。
 class _HomeActionsMenu extends StatelessWidget {
+  final VoidCallback? onWalletCategories;
   final VoidCallback? onBackup;
   final VoidCallback? onPrivacy;
   final VoidCallback? onSettings;
@@ -355,6 +361,7 @@ class _HomeActionsMenu extends StatelessWidget {
   final ValueChanged<BuildContext>? onSelectCurrency;
 
   const _HomeActionsMenu({
+    this.onWalletCategories,
     this.onBackup,
     this.onPrivacy,
     this.onSettings,
@@ -376,6 +383,13 @@ class _HomeActionsMenu extends StatelessWidget {
             Icons.currency_exchange_rounded,
             L10n.t('homeMenuDisplayCurrency'),
             () => onSelectCurrency!(context),
+          ),
+        if (onWalletCategories != null)
+          (
+            _HomeAction.categories,
+            Icons.category_outlined,
+            L10n.t('assetCategoryManage'),
+            onWalletCategories!,
           ),
         if (onBackup != null)
           (

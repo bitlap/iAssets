@@ -73,10 +73,8 @@ Future<bool> confirmStockDeletion(
 }) {
   final held = closedAt == null;
   final reports = [
-    // 自定义股票没有派息公告，只有已登记的股息会进入日历。
-    if (hasDividends || (held && !stock.isCustom)) L10n.t('analysisCalendar'),
-    if (held) L10n.t('analysisHoldings'),
-    if (hasDividends) ...[
+    if (!held && hasDividends) ...[
+      L10n.t('analysisCalendar'),
       L10n.t('analysisAnnual'),
       L10n.t('dividendOverviewTitle'),
     ],

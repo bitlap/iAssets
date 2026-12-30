@@ -29,6 +29,7 @@ AnimatedHomeHeader header({
   cryptoTitle: L10n.t('cryptoTitle'),
   assetUpdatedAt: updated,
   assetTitle: L10n.t('tabAsset'),
+  onWalletCategories: () => selected?.call('categories'),
   onBackup: () => selected?.call('backup'),
   onSettings: () => selected?.call('settings'),
   onPrivacy: () {
@@ -42,6 +43,30 @@ void main() {
   tearDown(() {
     L10n.applyLanguage('zh');
     PrivacyService.instance.hideAmounts.value = false;
+  });
+  testWidgets('仅钱包的更多菜单提供管理分类', (tester) async {
+    final taps = <String>[];
+    for (final page in [0.0, 2.0]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: header(page: page, selected: taps.add),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('home-actions-menu')));
+      await tester.pumpAndSettle();
+      final entry = find.text(L10n.t('assetCategoryManage'));
+      if (page == 2) {
+        await tester.tap(entry);
+      } else {
+        expect(entry, findsNothing);
+        await tester.binding.handlePopRoute();
+      }
+      await tester.pumpAndSettle();
+    }
+    expect(taps, ['categories']);
   });
   testWidgets('默认显示更新时间，收起后跨页保留，内容位置不变', (tester) async {
     L10n.applyLanguage('zh');

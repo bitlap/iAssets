@@ -473,7 +473,9 @@ void main() {
       pageView.controller!.jumpToPage(3);
       await tester.pumpAndSettle();
       await capture('$theme-assets-page');
-      await tester.tap(find.byKey(const ValueKey('wallet-manage')));
+      await tester.tap(find.byKey(const ValueKey('home-actions-menu')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(AssetConfig.categoryManage));
       await tester.pumpAndSettle();
       if (find.byKey(ValueKey('asset_${cash.id}')).evaluate().isEmpty) {
         await tester.tap(find.byKey(const ValueKey('section_cash')));

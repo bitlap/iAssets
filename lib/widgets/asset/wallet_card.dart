@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../../config/institution.dart';
+import '../../services/privacy_service.dart';
 import '../../l10n/l10n.dart';
 import '../../models/asset_account.dart';
 import '../common/app_colors.dart';
@@ -59,7 +60,8 @@ class WalletCard extends StatelessWidget {
     required this.asset,
     required this.name,
     required this.amount,
-    required this.categoryCountLabel,
+    required this.categoryLabel,
+    this.lastFour = '',
     required this.onTap,
     required this.face,
     this.currency,
@@ -73,20 +75,26 @@ class WalletCard extends StatelessWidget {
   final String? currency;
   final String assetCountLabel;
   final AssetBase asset;
-  final String name, amount, categoryCountLabel;
+  final String name, amount, categoryLabel, lastFour;
+  String get _suffix => '\u2066•••• $lastFour\u2069';
   final VoidCallback? onTap;
   final WalletFace face;
   final WalletFace? previous;
   final bool list, last, roundBottom, selected;
 
-  Widget _record(Institution? institution) => WalletRow(
-    title: institution?.displayName ?? name,
-    amount: amount,
-    subtitle: assetCountLabel,
-    trailing: currency ?? asset.currency,
-    institution: institution,
-    selected: selected,
-    onTap: onTap,
+  Widget _record(Institution? institution) => ValueListenableBuilder<bool>(
+    valueListenable: PrivacyService.instance.hideAmounts,
+    builder: (_, hidden, _) => WalletRow(
+      title: name,
+      amount: amount,
+      subtitle: hidden || lastFour.isEmpty
+          ? assetCountLabel
+          : '$assetCountLabel · $_suffix',
+      trailing: currency ?? asset.currency,
+      institution: institution,
+      selected: selected,
+      onTap: onTap,
+    ),
   );
 
   @override
@@ -94,7 +102,6 @@ class WalletCard extends StatelessWidget {
     final institution = Institution.find(asset.institutionId);
     if (list) return _record(institution);
     final full = last;
-    final title = institution?.displayName ?? name;
     final ink = face == WalletFace.silver
         ? const Color(0xff18202e)
         : Colors.white;
@@ -136,16 +143,30 @@ class WalletCard extends StatelessWidget {
                 spacing: AppLayout.listItemGap,
                 children: [
                   Text(
-                    title,
+                    name,
                     maxLines: stacked || full ? 2 : 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyles.bodyMedium.copyWith(color: ink),
                   ),
-                  Text(
-                    assetCountLabel,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyles.bodySmall.copyWith(color: muted),
+                  Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          assetCountLabel,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyles.bodySmall.copyWith(color: muted),
+                        ),
+                      ),
+                      if (!full && lastFour.isNotEmpty)
+                        Flexible(
+                          child: SensitiveText(
+                            '  $_suffix',
+                            fitWidth: true,
+                            style: TextStyles.bodySmall.copyWith(color: muted),
+                          ),
+                        ),
+                    ],
                   ),
                   if (stacked) balance,
                 ],
@@ -202,9 +223,29 @@ class WalletCard extends StatelessWidget {
             style: TextStyles.amountLarge.copyWith(color: ink, fontSize: 28),
           ),
           const SizedBox(height: 20),
-          Text(
-            categoryCountLabel,
-            style: TextStyles.bodySmall.copyWith(color: muted),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  categoryLabel,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyles.bodySmall.copyWith(color: muted),
+                ),
+              ),
+              if (lastFour.isNotEmpty) ...[
+                const SizedBox(width: 8),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 112),
+                  child: SensitiveText(
+                    _suffix,
+                    maxLines: 1,
+                    fitWidth: true,
+                    style: TextStyles.bodySmall.copyWith(color: muted),
+                  ),
+                ),
+              ],
+            ],
           ),
           const SizedBox(height: 16),
         ],
@@ -238,53 +279,40 @@ class WalletCard extends StatelessWidget {
         ],
       ),
     );
-    return AppTapSurface(
-      onTap: onTap,
-      child: Stack(
-        children: [
-          if (previous != null)
-            PositionedDirectional(
-              start: 0,
-              end: 0,
-              top: 0,
-              height: 21,
+    return Stack(
+      children: [
+        if (previous != null)
+          PositionedDirectional(
+            start: 0,
+            end: 0,
+            top: 0,
+            height: 21,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [Color(previous!.start), Color(previous!.end)],
+                ),
+              ),
+            ),
+          ),
+        AppTapSurface(
+          onTap: onTap,
+          borderRadius: radius,
+          scaleOnPress: false,
+          child: card,
+        ),
+        if (selected)
+          Positioned.fill(
+            child: IgnorePointer(
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [Color(previous!.start), Color(previous!.end)],
-                  ),
+                  border: Border.all(color: AppColors.accent, width: 2),
+                  borderRadius: radius,
                 ),
               ),
             ),
-          if (previous != null)
-            DecoratedBox(
-              decoration: BoxDecoration(
-                borderRadius: radius,
-                boxShadow: const [
-                  BoxShadow(
-                    color: Color(0x38000000),
-                    offset: Offset(0, -3),
-                    blurRadius: 8,
-                  ),
-                ],
-              ),
-              child: card,
-            )
-          else
-            card,
-          if (selected)
-            Positioned.fill(
-              child: IgnorePointer(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    border: Border.all(color: AppColors.accent, width: 2),
-                    borderRadius: radius,
-                  ),
-                ),
-              ),
-            ),
-        ],
-      ),
+          ),
+      ],
     );
   }
 }

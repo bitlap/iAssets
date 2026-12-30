@@ -1,5 +1,5 @@
-• Chạm vào thẻ trong ví, đổi thiết kế bằng bảng màu rồi kéo thẻ xuống để thu gọn.
-• Nhấn giữ nhóm hoặc tài khoản rồi kéo để sắp xếp lại. Kiểm tra thứ tự và số dư trong danh sách.
+• Thêm hai thẻ của cùng một ngân hàng. Kiểm tra thẻ mặc định, bốn số cuối và số dư từng thẻ.
+• Nhấn giữ rồi kéo nhóm, thẻ và tài sản. Kiểm tra thứ tự và số lượng tài sản trong danh sách.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

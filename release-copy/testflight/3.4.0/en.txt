@@ -1,5 +1,5 @@
-• Tap a card in Wallet, use the palette to change its design, then pull the card down to collapse it.
-• Press and hold a group or account to reorder it. Switch to list view and check the order and balances.
+• Add two cards from the same bank. Check the default card, last four digits and balances.
+• Press and drag groups, cards and individual assets. Switch to list view and check the order and asset counts.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

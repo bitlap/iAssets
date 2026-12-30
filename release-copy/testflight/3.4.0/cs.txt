@@ -1,5 +1,5 @@
-• V peněžence klepněte na kartu, pomocí palety změňte její vzhled a tažením dolů ji sbalte.
-• Podržte skupinu nebo účet a přetažením změňte pořadí. V seznamu zkontrolujte pořadí a zůstatky.
+• Přidejte dvě karty stejné banky. Zkontrolujte výchozí kartu, poslední čtyři číslice a zůstatky.
+• Podržením a přetažením změňte pořadí skupin, karet a aktiv. V seznamu ověřte pořadí a počty aktiv.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

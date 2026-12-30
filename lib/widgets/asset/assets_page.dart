@@ -1,3 +1,5 @@
+import 'wallet_bank_cards.dart';
+
 import '../common/record_card_frame.dart';
 import '../common/form_sheet.dart';
 import '../common/dialog_utils.dart';
@@ -112,6 +114,16 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       AssetDataManager.saveAssets(assets, requireSuccess: true, base: base);
   Map<String, String> _display = {};
   bool _managing = false;
+
+  void openWalletCategories() {
+    if (!widget.wallet || _managing || _inlineMovement != null) return;
+    _changeWallet(() {
+      _resetExpansion();
+      _inlineDetailsId = null;
+      _managing = true;
+    });
+  }
+
   void _changeWallet(VoidCallback update) => setState(update);
   bool get _showWallet => widget.wallet && !_managing;
   List<AssetBase> _assets = [];
@@ -195,10 +207,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
 
   void _rebuildFlatItems() {
     if (_expandedAccount != null &&
-        !_assets.any(
-          (a) =>
-              WalletAccount.keyFor(a.institutionId, a.id) == _expandedAccount,
-        )) {
+        !_assets.any((a) => WalletAccount.keyOf(a) == _expandedAccount)) {
       _resetExpansion();
     }
     _notifyWallet();
@@ -447,7 +456,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
         builder: (sheetContext) => AssetMovementSheet(
           initialAsset: asset,
           assets: _assets,
-          assetName: (a) => _assetInfo(a).$1,
+          assetName: _movementLabel,
           onSave: (movement) async {
             await _saveMovement(movement);
             saved = true;
@@ -458,7 +467,9 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       if (completed == true && mounted && !_showWallet) {
         await Navigator.push<void>(
           context,
-          MaterialPageRoute(builder: (_) => const AssetActivityPage()),
+          MaterialPageRoute(
+            builder: (_) => AssetActivityPage(walletDisplay: _display),
+          ),
         );
       }
     } finally {
@@ -516,7 +527,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       key: _movementFormKey,
       initialAsset: asset,
       assets: _assets,
-      assetName: (a) => _assetInfo(a).$1,
+      assetName: _movementLabel,
       onSave: _saveMovement,
       onClose: () => setState(() => _inlineMovement = null),
       embedded: true,
@@ -529,6 +540,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       await _writeAssets(updated);
       final saved = await _readAssets(renewDeposits: false);
       if (!mounted) return false;
+      final previousAssets = _assets;
       setState(() {
         _assets = saved;
         for (final asset in saved) {
@@ -538,6 +550,10 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
         }
         _rebuildFlatItems();
       });
+      if (widget.wallet && saved.length <= previousAssets.length) {
+        await _clearRemovedAccountLabels(previousAssets);
+        if (!mounted) return false;
+      }
       _scheduleAutoRenewals();
       widget.onHeaderChanged?.call();
       return true;
@@ -557,7 +573,9 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
 
   Future<bool> _addAsset(AssetBase asset) async {
     if (!mounted || !_canAddAsset(asset.type, asset.categoryKey)) return false;
-    return _persistAssets([..._assets, asset]);
+    final saved = await _persistAssets([..._assets, asset]);
+    if (saved && mounted && widget.wallet) await _prioritizeAddedAsset(asset);
+    return saved;
   }
 
   Future<bool> _updateAsset(String id, AssetBase asset) async {
@@ -808,6 +826,27 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
     _rebuildFlatItems();
   }
 
+  WalletBankCards? get _bankCards => !widget.wallet
+      ? null
+      : WalletBankCards(_assets, _display, (key, alias, digits) async {
+          if (!mounted) return;
+          await _saveDisplay({
+            ..._display,
+            if (alias.isNotEmpty) 'alias.$key': alias,
+            if (digits.isNotEmpty) 'digits.$key': digits,
+          });
+        });
+
+  String _movementLabel(AssetBase asset) {
+    final name = _assetInfo(asset).$1;
+    if (!widget.wallet || asset.institutionId == null) return name;
+    return [
+      name,
+      Institution.label(asset.institutionId),
+      ...walletIdentifiers(_display, WalletAccount.keyOf(asset)),
+    ].join(' · ');
+  }
+
   // 弹窗
 
   void _onAddCash(String categoryId) => _openDialog<CashAccount>(
@@ -816,6 +855,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       defaultCurrency: widget.currency,
       assetCount: _assets.length,
       recent: Institution.recent(_assets),
+      cards: _bankCards,
       onSave: (r) => _addDialogAsset(r, categoryId),
     ),
   );
@@ -827,6 +867,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       defaultCurrency: widget.currency,
       assetCount: _assets.length,
       recent: Institution.recent(_assets),
+      cards: _bankCards,
       onSave: (r) => _updateAsset(cash.id, r),
     ),
   );
@@ -837,6 +878,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       defaultCurrency: widget.currency,
       assetCount: _assets.length,
       recent: Institution.recent(_assets),
+      cards: _bankCards,
       onSave: (r) => _addDialogAsset(r, categoryId),
     ),
   );
@@ -911,6 +953,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       defaultCurrency: widget.currency,
       assetCount: _assets.length,
       recent: Institution.recent(_assets),
+      cards: _bankCards,
       onSave: (r) => _updateAsset(td.id, r),
     ),
   );
@@ -926,6 +969,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
         defaultCurrency: deposit.currency,
         assetCount: _assets.length,
         recent: Institution.recent(_assets),
+        cards: _bankCards,
         onSave: (updated) => _updateAsset(deposit.id, updated),
       );
       if (mounted && result != null) {
@@ -943,6 +987,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       defaultCurrency: widget.currency,
       assetCount: _assets.length,
       recent: Institution.recent(_assets),
+      cards: _bankCards,
       onSave: (r) => _addDialogAsset(r, categoryId),
     ),
   );
@@ -954,6 +999,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       defaultCurrency: widget.currency,
       assetCount: _assets.length,
       recent: Institution.recent(_assets),
+      cards: _bankCards,
       onSave: (r) => _updateAsset(wp.id, r),
     ),
   );
@@ -964,6 +1010,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       defaultCurrency: widget.currency,
       assetCount: _assets.length,
       recent: Institution.recent(_assets),
+      cards: _bankCards,
       onSave: (r) => _addDialogAsset(r, categoryId),
     ),
   );
@@ -975,6 +1022,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       defaultCurrency: widget.currency,
       assetCount: _assets.length,
       recent: Institution.recent(_assets),
+      cards: _bankCards,
       onSave: (r) => _updateAsset(account.id, r),
     ),
   );
@@ -986,6 +1034,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
           defaultCurrency: widget.currency,
           assetCount: _assets.length,
           recent: Institution.recent(_assets),
+          cards: _bankCards,
           onSave: (r) => _addDialogAsset(r, categoryId),
         ),
       );
@@ -998,6 +1047,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
           defaultCurrency: widget.currency,
           assetCount: _assets.length,
           recent: Institution.recent(_assets),
+          cards: _bankCards,
           onSave: (r) => _updateAsset(account.id, r),
         ),
       );
@@ -1172,7 +1222,10 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                   ? detailPane ??
                         (selected != null
                             ? _accountBody(selected, true)
-                            : AssetActivityPage(inlineAssets: _assets))
+                            : AssetActivityPage(
+                                inlineAssets: _assets,
+                                walletDisplay: _display,
+                              ))
                   : null,
               slivers: [
                 SliverToBoxAdapter(
@@ -1235,7 +1288,9 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                                 onPressed: () => Navigator.push(
                                   context,
                                   MaterialPageRoute<void>(
-                                    builder: (_) => const AssetActivityPage(),
+                                    builder: (_) => AssetActivityPage(
+                                      walletDisplay: _display,
+                                    ),
                                   ),
                                 ),
                               ),

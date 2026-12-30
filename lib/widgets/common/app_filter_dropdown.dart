@@ -17,6 +17,9 @@ class AppFilterDropdown<T> extends StatefulWidget {
   final TextStyle? style;
   final bool wrapSelectedLabel;
 
+  /// Optional compact representation for the field only, not the menu.
+  final Widget? selectedChild;
+
   const AppFilterDropdown({
     super.key,
     required this.value,
@@ -24,6 +27,7 @@ class AppFilterDropdown<T> extends StatefulWidget {
     required this.onChanged,
     this.style,
     this.wrapSelectedLabel = false,
+    this.selectedChild,
   });
 
   @override
@@ -131,7 +135,8 @@ class _AppFilterDropdownState<T> extends State<AppFilterDropdown<T>> {
                 Expanded(
                   child: selected < 0
                       ? const SizedBox.shrink()
-                      : label(selected, compact: !widget.wrapSelectedLabel),
+                      : widget.selectedChild ??
+                            label(selected, compact: !widget.wrapSelectedLabel),
                 ),
                 Icon(
                   _open ? Icons.arrow_drop_up : Icons.arrow_drop_down,

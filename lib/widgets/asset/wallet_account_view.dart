@@ -61,11 +61,29 @@ extension _WalletAccountView on AssetsPageState {
         accounts.firstOrNull;
   }
 
-  Widget _faceButton(WalletAccount account) => IconButton(
-    key: const ValueKey('walletFace'),
-    tooltip: L10n.t('walletFace'),
-    icon: Icon(Icons.palette_outlined, color: AppColors.accent),
-    onPressed: () => _selectFace(account),
+  Widget _accountButton(
+    String key,
+    String tooltip,
+    IconData icon,
+    VoidCallback action,
+  ) => SizedBox.square(
+    dimension: 44,
+    child: IconButton(
+      key: ValueKey(key),
+      tooltip: tooltip,
+      padding: EdgeInsets.zero,
+      // The chevron occupies less of its icon box than the palette.
+      iconSize: icon == Icons.keyboard_arrow_up ? 30 : 20,
+      icon: Icon(icon, color: AppColors.accent),
+      onPressed: action,
+    ),
+  );
+
+  Widget _faceButton(WalletAccount account) => _accountButton(
+    'walletFace',
+    L10n.t('walletFace'),
+    Icons.palette_outlined,
+    () => _selectFace(account),
   );
 
   String _maturityLabel(TimeDeposit deposit) {
@@ -76,12 +94,37 @@ extension _WalletAccountView on AssetsPageState {
         : '${AssetConfig.expired} · $date';
   }
 
-  Widget _memberRow(AssetBase asset, VoidCallback onTap) {
+  List<Widget> _memberRows(WalletAccount account, bool wide) {
+    final key = 'members.${account.id}';
+    final members = _ordered(key, account.assets, (a) => a.id);
+    return [
+      for (final (index, asset) in members.indexed)
+        _WalletDrop<_MemberDrag>(
+          key: ValueKey('member-drop-${asset.id}'),
+          accepts: (drag) =>
+              drag.accountId == account.id && drag.id != asset.id,
+          onDrop: (drag) {
+            final ids = members.map((a) => a.id).toList();
+            if (!ids.remove(drag.id)) return;
+            ids.insert(index, drag.id);
+            _updateDisplay(key, jsonEncode(ids));
+          },
+          child: _WalletDrag<_MemberDrag>(
+            data: (accountId: account.id, id: asset.id),
+            enabled: members.length > 1 && _inlineMovement == null,
+            preview: () => _memberRow(asset, null),
+            child: _memberRow(asset, () => _openAssetDetails(asset, wide)),
+          ),
+        ),
+    ];
+  }
+
+  Widget _memberRow(AssetBase asset, VoidCallback? onTap) {
     final (name, value, _) = _assetInfo(asset);
     final category = _categoryFor(asset);
     final label = _categoryName(asset);
     return WalletRow(
-      key: ValueKey('wallet-member-${asset.id}'),
+      key: onTap == null ? null : ValueKey('wallet-member-${asset.id}'),
       title: name,
       subtitle: [
         if (name != label && !name.startsWith('$label · ')) label,
@@ -99,17 +142,28 @@ extension _WalletAccountView on AssetsPageState {
   }
 
   Future<void> _selectFace(WalletAccount account) async {
-    final result = await showAppBottomSheet<({WalletFace? face})>(
+    final id = account.id;
+    final allowDigits = WalletGroup.of(account.first) != WalletGroup.other;
+    var selected = _customFace(id);
+    var alias = _display['alias.$id'] ?? '';
+    var digits = allowDigits ? _display['digits.$id'] ?? '' : '';
+    final cards = _bankCards;
+    bool duplicate() =>
+        cards?.conflicts(account.institutionId, id, alias, digits) ?? false;
+    final saved = await showAppBottomSheet<bool>(
       context: context,
       builder: (sheet) {
-        var selected = _customFace(account.id);
         return StatefulBuilder(
           builder: (context, redraw) => AppFormSheet(
             title: L10n.t('walletFace'),
             onClose: () => Navigator.pop(sheet),
             child: AppSheetBody(
               footer: confirmButton(
-                onTap: () => Navigator.pop(sheet, (face: selected)),
+                onTap:
+                    !duplicate() &&
+                        (digits.isEmpty || validWalletDigits(digits))
+                    ? () => Navigator.pop(sheet, true)
+                    : null,
                 text: AppConfig.btnSave,
                 bgColor: AppColors.primaryButton,
               ),
@@ -119,6 +173,8 @@ extension _WalletAccountView on AssetsPageState {
                 children: [
                   _walletCard(
                     account,
+                    previewAlias: alias.trim(),
+                    previewDigits: digits,
                     previewFace:
                         selected ?? WalletFace.forId(account.institutionId),
                   ),
@@ -152,6 +208,15 @@ extension _WalletAccountView on AssetsPageState {
                         : () => redraw(() => selected = null),
                     child: Text(L10n.t('marketHoursReset')),
                   ),
+                  WalletLabelFields(
+                    allowDigits: allowDigits,
+                    alias: alias,
+                    digits: digits,
+                    hint: _accountName(account),
+                    duplicate: duplicate(),
+                    onAlias: (name) => redraw(() => alias = name),
+                    onDigits: (suffix) => redraw(() => digits = suffix),
+                  ),
                 ],
               ),
             ),
@@ -159,8 +224,20 @@ extension _WalletAccountView on AssetsPageState {
         );
       },
     );
-    if (!mounted || result == null) return;
-    await _updateDisplay('face.${account.id}', result.face?.name);
+    if (!mounted || saved != true) return;
+    final next = {..._display};
+    void setValue(String key, String value) {
+      if (value.isEmpty) {
+        next.remove('$key.$id');
+      } else {
+        next['$key.$id'] = value;
+      }
+    }
+
+    setValue('face', selected?.name ?? '');
+    setValue('alias', alias.trim());
+    setValue('digits', digits);
+    await _saveDisplay(next);
   }
 
   Widget _accountBody(WalletAccount account, bool wide) {
@@ -205,23 +282,23 @@ extension _WalletAccountView on AssetsPageState {
         ),
         if (collapse != null) ...[
           _faceButton(account),
-          IconButton(
-            key: const ValueKey('wallet-collapse'),
-            tooltip: L10n.t('profitCollapse'),
-            onPressed: collapse,
-            icon: const Icon(Icons.keyboard_arrow_up),
+          _accountButton(
+            'wallet-collapse',
+            L10n.t('profitCollapse'),
+            Icons.keyboard_arrow_up,
+            collapse,
           ),
         ],
       ],
     ),
     const SizedBox(height: 8),
-    for (final asset in account.assets)
-      _memberRow(asset, () => _openAssetDetails(asset, wide)),
+    ..._memberRows(account, wide),
     const SizedBox(height: 8),
     AssetActivityPage(
       key: ValueKey('recent-${account.id}'),
       account: account,
       inlineAssets: _assets,
+      walletDisplay: _display,
       recent: true,
     ),
   ];

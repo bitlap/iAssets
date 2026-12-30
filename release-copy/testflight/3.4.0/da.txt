@@ -1,5 +1,5 @@
-• Tryk på et kort i tegnebogen, skift design med paletten, og træk kortet ned for at folde det sammen.
-• Hold fingeren på en gruppe eller konto, og træk den på plads. Tjek rækkefølge og saldi i listevisningen.
+• Tilføj to kort fra samme bank. Tjek standardkortet, de sidste fire cifre og saldiene.
+• Hold og træk grupper, kort og aktiver. Tjek rækkefølgen og antallet af aktiver i listevisningen.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

@@ -1,5 +1,5 @@
-• Toca una tarjeta en la cartera, cambia el diseño con la paleta y desliza la tarjeta hacia abajo para contraerla.
-• Mantén pulsado un grupo o una cuenta y arrástralo para cambiar el orden. Comprueba el orden y los saldos en la lista.
+• Añade dos tarjetas del mismo banco. Comprueba la tarjeta predeterminada, los últimos cuatro dígitos y los saldos.
+• Mantén pulsados y arrastra grupos, tarjetas y activos. Comprueba el orden y el número de activos en la lista.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no pueden importar copias con datos de cuentas en formato 4. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

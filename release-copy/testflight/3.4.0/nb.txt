@@ -1,5 +1,5 @@
-• Trykk på et kort i lommeboken, endre utseendet med fargepaletten og dra kortet ned for å lukke detaljene.
-• Trykk og hold på en gruppe eller konto, og dra den på plass. Sjekk rekkefølgen og saldoene i listevisningen.
+• Legg til to kort fra samme bank. Sjekk standardkortet, de fire siste sifrene og saldoen på hvert kort.
+• Trykk og hold for å dra grupper, kort og eiendeler. Sjekk rekkefølgen og antallet eiendeler i listen.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

@@ -1,5 +1,5 @@
-• Ketik kad dalam dompet, tukar reka bentuk dengan palet warna dan tarik kad ke bawah untuk menutup butiran.
-• Tekan lama kumpulan atau akaun dan seret untuk menyusun semula. Semak susunan dan baki dalam paparan senarai.
+• Tambah dua kad daripada bank yang sama. Semak kad lalai, empat digit terakhir dan baki setiap kad.
+• Tekan lama dan seret kumpulan, kad dan aset. Semak susunan dan bilangan aset dalam senarai.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 
