@@ -920,7 +920,6 @@ const Map<String, String> stringsEn = {
       "This card already exists. Select it or use a different nickname.",
   "walletAlias": "Account nickname (optional)",
   "walletLastFour": "Last 4 digits of card or account (optional)",
-  "walletTotal": "Wallet total",
   "walletBrokerage": "Brokerage accounts",
   "walletBanks": "Bank accounts",
   "walletCards": "Cards",

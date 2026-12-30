@@ -893,7 +893,6 @@ const Map<String, String> stringsEs = {
   "walletCardConflict": "La tarjeta ya existe. Selecciónala o usa otro alias.",
   "walletAlias": "Alias de la cuenta (opcional)",
   "walletLastFour": "Últimos 4 dígitos de la tarjeta o cuenta (opcional)",
-  "walletTotal": "Total del monedero",
   "walletBrokerage": "Cuentas de inversión",
   "walletBanks": "Cuentas bancarias",
   "walletCards": "Tarjetas",

@@ -891,7 +891,6 @@ const Map<String, String> stringsPl = {
       "Ta karta już istnieje. Wybierz ją lub użyj innego aliasu.",
   "walletAlias": "Alias konta (opcjonalnie)",
   "walletLastFour": "Ostatnie 4 cyfry numeru karty lub konta (opcjonalnie)",
-  "walletTotal": "Wartość portfela",
   "walletBrokerage": "Rachunki maklerskie",
   "walletBanks": "Konta bankowe",
   "walletCards": "Karty",

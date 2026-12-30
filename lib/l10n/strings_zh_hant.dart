@@ -891,7 +891,6 @@ const Map<String, String> stringsZhHant = {
   "walletCardConflict": "這張卡已存在，請選取現有卡片或更改別名。",
   "walletAlias": "帳戶別名（選填）",
   "walletLastFour": "卡號或帳號末四碼（選填）",
-  "walletTotal": "錢包資產",
   "walletBrokerage": "證券帳戶",
   "walletBanks": "銀行帳戶",
   "walletCards": "卡片",

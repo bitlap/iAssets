@@ -1,4 +1,4 @@
-• Rozbalte kartu a ověřte, že se nahoře stále zobrazuje stejný součet za všechny účty.
+• V peněžence vyberte jeden účet. Ověřte, že vidíte jen tento účet a celková částka nahoře se nezměnila.
 • Podržením a přetažením změňte pořadí skupin, karet a aktiv. V seznamu ověřte pořadí a počty aktiv.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.

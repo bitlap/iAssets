@@ -1,4 +1,3 @@
-import 'wallet_row.dart';
 import '../../models/stock_model.dart';
 import '../../utils/currency_exposure.dart';
 import 'currency_distribution.dart';
@@ -74,8 +73,8 @@ class AssetHeader extends StatelessWidget {
       child: PortfolioSummaryContent(
         titleLabel: wallet ? PortfolioSummaryContent.allAccountsTitle : null,
         usesExchangeRates: usesExchangeRates,
-        actionLabel: StockConfig.assetPositionRatioLabel,
-        onHelp: () => _showDistribution(context),
+        actionLabel: wallet ? null : StockConfig.assetPositionRatioLabel,
+        onHelp: wallet ? null : () => _showDistribution(context),
         amount: totalAssets.isFinite
             ? CurrencyUtil.formatMoney(totalAssets, currency, compact: true)
             : L10n.t('exchangeRateCannotValue'),
@@ -121,20 +120,18 @@ class AssetHeader extends StatelessWidget {
 
   void _showDistribution(BuildContext context) {
     final entries = <(IconData, Color, String, double)>[
-      if (!wallet) ...[
-        (
-          Icons.currency_bitcoin,
-          AssetStyle.crypto,
-          L10n.t('cryptoTitle'),
-          cryptoTotalValue,
-        ),
-        (
-          Icons.show_chart,
-          AppColors.accent,
-          StockConfig.tabStock,
-          stockTotalValue,
-        ),
-      ],
+      (
+        Icons.currency_bitcoin,
+        AssetStyle.crypto,
+        L10n.t('cryptoTitle'),
+        cryptoTotalValue,
+      ),
+      (
+        Icons.show_chart,
+        AppColors.accent,
+        StockConfig.tabStock,
+        stockTotalValue,
+      ),
     ];
     if (categories.isNotEmpty) {
       entries.addAll([
@@ -199,7 +196,6 @@ class AssetHeader extends StatelessWidget {
     showAppBottomSheet<void>(
       context: context,
       builder: (_) => CurrencyDistribution(
-        wallet: wallet,
         groups: groups,
         total: totalAssets,
         base: currency,
@@ -208,43 +204,26 @@ class AssetHeader extends StatelessWidget {
         onViewAsset: onViewAsset,
         category: (a) =>
             labels[a.categoryKey] ?? AssetConfig.labelForType(a.type),
-        types: wallet && entries.isNotEmpty
-            ? Column(
+        types: DetailPanel(
+          children: [
+            DetailNote(StockConfig.assetOverallAssetsHelp),
+            const AppDivider(height: 1),
+            for (final (icon, color, label, value) in entries)
+              Row(
                 children: [
-                  for (final (icon, color, label, value) in entries)
-                    WalletRow(
-                      title: label,
-                      icon: icon,
-                      color: color,
-                      amount: CurrencyUtil.formatMoney(value, currency),
-                      trailing: CurrencyUtil.formatRatio(value, totalAssets),
-                      sensitiveTrailing: true,
+                  Icon(icon, size: 18, color: color),
+                  const SizedBox(width: AppLayout.sectionGap),
+                  Expanded(
+                    child: DetailRow(
+                      label,
+                      CurrencyUtil.formatRatio(value, totalAssets),
+                      sensitive: true,
                     ),
-                ],
-              )
-            : DetailPanel(
-                children: [
-                  if (!wallet) ...[
-                    DetailNote(StockConfig.assetOverallAssetsHelp),
-                    const AppDivider(height: 1),
-                  ] else if (entries.isEmpty)
-                    DetailNote(AssetConfig.emptyTitle),
-                  for (final (icon, color, label, value) in entries)
-                    Row(
-                      children: [
-                        Icon(icon, size: 18, color: color),
-                        const SizedBox(width: AppLayout.sectionGap),
-                        Expanded(
-                          child: DetailRow(
-                            label,
-                            CurrencyUtil.formatRatio(value, totalAssets),
-                            sensitive: true,
-                          ),
-                        ),
-                      ],
-                    ),
+                  ),
                 ],
               ),
+          ],
+        ),
       ),
     );
   }

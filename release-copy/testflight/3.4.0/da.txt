@@ -1,4 +1,4 @@
-• Fold et kort ud, og tjek, at det samlede beløb for alle konti øverst er uændret.
+• Vælg én konto i tegnebogen. Tjek, at kun den valgte konto vises, og at det samlede beløb øverst er uændret.
 • Hold og træk grupper, kort og aktiver. Tjek rækkefølgen og antallet af aktiver i listevisningen.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.

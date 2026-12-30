@@ -1,4 +1,4 @@
-• Mở rộng một thẻ và kiểm tra xem tổng số tiền của tất cả tài khoản ở đầu màn hình có giữ nguyên không.
+• Chọn một tài khoản trong ví. Kiểm tra xem chỉ tài khoản đó được hiển thị và tổng số tiền ở đầu màn hình vẫn giữ nguyên.
 • Nhấn giữ rồi kéo nhóm, thẻ và tài sản. Kiểm tra thứ tự và số lượng tài sản trong danh sách.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.

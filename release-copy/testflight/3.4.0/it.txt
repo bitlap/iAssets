@@ -1,4 +1,4 @@
-• Espandi una carta e verifica che il totale di tutti i conti in alto rimanga invariato.
+• Seleziona un conto nel portafoglio. Verifica che sia visibile solo quel conto e che il totale in alto non cambi.
 • Tieni premuti e trascina gruppi, carte e beni. Verifica l’ordine e il numero di beni nell’elenco.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.

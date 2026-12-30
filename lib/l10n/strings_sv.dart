@@ -899,7 +899,6 @@ const Map<String, String> stringsSv = {
       "Kortet finns redan. Välj det eller ange ett annat smeknamn.",
   "walletAlias": "Smeknamn på kontot (valfritt)",
   "walletLastFour": "Sista 4 siffrorna i kort- eller kontonumret (valfritt)",
-  "walletTotal": "Totalt i plånboken",
   "walletBrokerage": "Värdepapperskonton",
   "walletBanks": "Bankkonton",
   "walletCards": "Kort",

@@ -1,6 +1,7 @@
 import 'package:assets/widgets/asset/wallet_bank_cards.dart';
 import 'package:assets/widgets/asset/institution_picker.dart';
 import 'package:assets/widgets/common/form_sheet.dart';
+import 'package:assets/widgets/common/app_filter_dropdown.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/asset/asset_movement_sheet.dart';
 import 'package:assets/widgets/common/record_card_frame.dart';
@@ -453,8 +454,49 @@ void main() {
     expect(find.byType(WalletCard), findsNWidgets(3));
     verifyCounts();
     expect(find.byType(RecordCardFrame), findsNothing);
+    double titleGap(WalletGroup group, String id) {
+      expect(tester.getSize(keyed('wallet-group-${group.name}')).height, 48);
+      return tester.getTopLeft(keyed('wallet-$id')).dy -
+          tester.getBottomLeft(find.text(L10n.t(group.label))).dy;
+    }
+
+    void verifySpacing() {
+      final gap = titleGap(WalletGroup.brokerage, 'broker');
+      expect(titleGap(WalletGroup.banks, 'bank'), closeTo(gap, 0.01));
+      expect(titleGap(WalletGroup.other, 'other'), closeTo(gap, 0.01));
+    }
+
+    verifySpacing();
+    final filter = keyed('wallet-account-filter');
+    final summary = find.byType(PortfolioSummaryContent);
+    String amount() => tester.widget<PortfolioSummaryContent>(summary).amount;
+    final original = amount();
+    Future<void> select(String? id) async {
+      final dropdown = tester.widget<AppFilterDropdown<String>>(filter);
+      final label =
+          (dropdown.items.singleWhere((item) => item.value == id).child as Text)
+              .data!;
+      await tester.tap(filter);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(label).last);
+      await tester.pumpAndSettle();
+      expect(amount(), original);
+      expect(
+        find.text(PortfolioSummaryContent.allAccountsTitle),
+        findsOneWidget,
+      );
+    }
+
+    await select('institution:CMB');
+    expect(find.byType(WalletCard), findsOneWidget);
+    expect(keyed('wallet-bank'), findsOneWidget);
+    expect(keyed('wallet-broker'), findsNothing);
     await tester.tap(keyed('wallet-view'));
     await tester.pumpAndSettle();
+    expect(find.byType(RecordCardFrame), findsOneWidget);
+    expect(keyed('wallet-bank'), findsOneWidget);
+    await select(null);
+    verifySpacing();
     verifyCounts();
     expect(find.byType(RecordCardFrame), findsNWidgets(3));
     expect(
@@ -738,15 +780,16 @@ void main() {
     await tester.pumpAndSettle();
     expect(y('d'), lessThan(y('b')));
     expect(y('b'), lessThan(y('c')));
-    await tester.tap(find.text(L10n.t('assetPositionRatioLabel')));
-    await tester.pumpAndSettle();
-    final sheet = tester.widget<CurrencyDistribution>(
-      find.byType(CurrencyDistribution),
+    expect(find.text(L10n.t('assetPositionRatioLabel')), findsNothing);
+    expect(
+      tester
+          .widget<PortfolioSummaryContent>(find.byType(PortfolioSummaryContent))
+          .onHelp,
+      isNull,
     );
-    expect(sheet.total, 100);
-    expect(sheet.incomplete, isFalse);
-    expect(sheet.groups.single.converted, 100);
-    expect(sheet.groups.single.stocks, isEmpty);
+    await tester.tap(find.text(PortfolioSummaryContent.allAccountsTitle));
+    await tester.pumpAndSettle();
+    expect(find.byType(CurrencyDistribution), findsNothing);
     expect((await demo.loadAssets()).map((a) => a.id), ['a', 'b', 'c', 'd']);
   });
 
@@ -803,6 +846,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(selected().asset.id, 'next');
     expect(selected().list, isTrue);
+    tester
+        .widget<AppFilterDropdown<String>>(key('account-filter'))
+        .onChanged('institution:CMB');
+    await tester.pumpAndSettle();
+    expect(selected().asset.id, 'due');
+    expect(key('member-due'), findsOneWidget);
+    expect(key('next'), findsNothing);
     tester.view.physicalSize = const Size(320, 780);
     await tester.pumpAndSettle();
     expect(key('member-next'), findsNothing);

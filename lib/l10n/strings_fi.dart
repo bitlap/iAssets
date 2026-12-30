@@ -890,7 +890,6 @@ const Map<String, String> stringsFi = {
       "Kortti on jo olemassa. Valitse se tai käytä toista lempinimeä.",
   "walletAlias": "Tilin lempinimi (valinnainen)",
   "walletLastFour": "Kortin tai tilinumeron 4 viimeistä numeroa (valinnainen)",
-  "walletTotal": "Lompakko yhteensä",
   "walletBrokerage": "Arvo-osuustilit",
   "walletBanks": "Pankkitilit",
   "walletCards": "Kortit",

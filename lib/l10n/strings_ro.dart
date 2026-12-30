@@ -888,7 +888,6 @@ const Map<String, String> stringsRo = {
       "Cardul există deja. Selectează-l sau folosește alt alias.",
   "walletAlias": "Aliasul contului (opțional)",
   "walletLastFour": "Ultimele 4 cifre ale cardului sau contului (opțional)",
-  "walletTotal": "Total în portofel",
   "walletBrokerage": "Conturi de brokeraj",
   "walletBanks": "Conturi bancare",
   "walletCards": "Carduri",

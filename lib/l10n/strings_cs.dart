@@ -893,7 +893,6 @@ const Map<String, String> stringsCs = {
       "Karta už existuje. Vyberte ji nebo použijte jinou přezdívku.",
   "walletAlias": "Přezdívka účtu (volitelné)",
   "walletLastFour": "Poslední 4 číslice karty nebo účtu (volitelné)",
-  "walletTotal": "Celkem v peněžence",
   "walletBrokerage": "Investiční účty",
   "walletBanks": "Bankovní účty",
   "walletCards": "Karty",

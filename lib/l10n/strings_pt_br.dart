@@ -895,7 +895,6 @@ const Map<String, String> stringsPtBr = {
       "Este cartão já existe. Selecione-o ou use outro apelido.",
   "walletAlias": "Apelido da conta (opcional)",
   "walletLastFour": "Últimos 4 dígitos do cartão ou da conta (opcional)",
-  "walletTotal": "Total da carteira",
   "walletBrokerage": "Contas em corretoras",
   "walletBanks": "Contas bancárias",
   "walletCards": "Cartões",

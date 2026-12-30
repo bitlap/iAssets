@@ -889,7 +889,6 @@ const Map<String, String> stringsBn = {
       "এই কার্ডটি আগেই যোগ করা হয়েছে। এটি বেছে নিন বা অন্য ডাকনাম দিন।",
   "walletAlias": "অ্যাকাউন্টের ডাকনাম (ঐচ্ছিক)",
   "walletLastFour": "কার্ড বা অ্যাকাউন্টের শেষ ৪ অঙ্ক (ঐচ্ছিক)",
-  "walletTotal": "ওয়ালেটের মোট সম্পদ",
   "walletBrokerage": "ব্রোকারেজ অ্যাকাউন্ট",
   "walletBanks": "ব্যাংক অ্যাকাউন্ট",
   "walletCards": "কার্ড",

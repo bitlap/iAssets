@@ -896,7 +896,6 @@ const Map<String, String> stringsNb = {
       "Kortet finnes allerede. Velg det eller bruk et annet kallenavn.",
   "walletAlias": "Kallenavn på konto (valgfritt)",
   "walletLastFour": "Siste 4 sifre i kort- eller kontonummeret (valgfritt)",
-  "walletTotal": "Totalt i lommeboken",
   "walletBrokerage": "Verdipapirkontoer",
   "walletBanks": "Bankkontoer",
   "walletCards": "Kort",

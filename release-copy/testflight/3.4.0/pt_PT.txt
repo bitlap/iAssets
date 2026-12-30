@@ -1,4 +1,4 @@
-• Expanda um cartão e confirme que o total de todas as contas no topo do ecrã se mantém.
+• Selecione uma conta na carteira. Confirme que só aparece essa conta e que o total no topo do ecrã se mantém.
 • Mantenha o dedo sobre os grupos, cartões e ativos e arraste-os. Confirme a ordem e o número de ativos na lista.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.

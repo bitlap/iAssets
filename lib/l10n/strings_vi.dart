@@ -892,7 +892,6 @@ const Map<String, String> stringsVi = {
   "walletCardConflict": "Thẻ đã tồn tại. Hãy chọn thẻ đó hoặc dùng tên khác.",
   "walletAlias": "Tên gợi nhớ của tài khoản (không bắt buộc)",
   "walletLastFour": "4 số cuối của thẻ hoặc tài khoản (không bắt buộc)",
-  "walletTotal": "Tổng tài sản trong ví",
   "walletBrokerage": "Tài khoản chứng khoán",
   "walletBanks": "Tài khoản ngân hàng",
   "walletCards": "Thẻ",

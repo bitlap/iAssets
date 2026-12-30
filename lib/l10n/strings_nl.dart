@@ -886,7 +886,6 @@ const Map<String, String> stringsNl = {
       "Deze pas bestaat al. Selecteer de pas of kies een andere bijnaam.",
   "walletAlias": "Bijnaam van de rekening (optioneel)",
   "walletLastFour": "Laatste 4 cijfers van kaart of rekening (optioneel)",
-  "walletTotal": "Totaal in Wallet",
   "walletBrokerage": "Effectenrekeningen",
   "walletBanks": "Bankrekeningen",
   "walletCards": "Kaarten",

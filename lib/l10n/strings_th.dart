@@ -885,7 +885,6 @@ const Map<String, String> stringsTh = {
   "walletCardConflict": "มีบัตรนี้อยู่แล้ว เลือกบัตรเดิมหรือใช้ชื่อเล่นอื่น",
   "walletAlias": "ชื่อเล่นบัญชี (ไม่บังคับ)",
   "walletLastFour": "เลขบัตรหรือบัญชี 4 หลักสุดท้าย (ไม่บังคับ)",
-  "walletTotal": "สินทรัพย์รวมในกระเป๋าเงิน",
   "walletBrokerage": "บัญชีหลักทรัพย์",
   "walletBanks": "บัญชีธนาคาร",
   "walletCards": "บัตร",

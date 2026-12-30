@@ -894,7 +894,6 @@ const Map<String, String> stringsRu = {
       "Такая карта уже есть. Выберите её или измените псевдоним.",
   "walletAlias": "Псевдоним счёта (необязательно)",
   "walletLastFour": "Последние 4 цифры карты или счёта (необязательно)",
-  "walletTotal": "Всего в кошельке",
   "walletBrokerage": "Брокерские счета",
   "walletBanks": "Банковские счета",
   "walletCards": "Карточки",

@@ -898,7 +898,6 @@ const Map<String, String> stringsDe = {
   "walletCardConflict": "Diese Karte ist bereits vorhanden. Wähle sie aus oder ändere den Spitznamen.",
   "walletAlias": "Kontospitzname (optional)",
   "walletLastFour": "Letzte 4 Ziffern der Karten- oder Kontonummer (optional)",
-  "walletTotal": "Wallet-Gesamtwert",
   "walletBrokerage": "Wertpapierdepots",
   "walletBanks": "Bankkonten",
   "walletCards": "Karten",

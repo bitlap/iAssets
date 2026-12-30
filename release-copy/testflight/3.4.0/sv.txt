@@ -1,4 +1,4 @@
-• Fäll ut ett kort och kontrollera att totalsumman för alla konton högst upp är oförändrad.
+• Välj ett konto i plånboken. Kontrollera att bara det kontot visas och att totalsumman högst upp är oförändrad.
 • Tryck och håll för att dra grupper, kort och tillgångar. Kontrollera ordningen och antalet tillgångar i listan.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.

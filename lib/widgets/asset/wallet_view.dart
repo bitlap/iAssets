@@ -23,6 +23,12 @@ extension _WalletView on AssetsPageState {
 
   Future<void> _prioritizeAddedAsset(AssetBase asset) async {
     final id = WalletAccount.keyOf(asset);
+    if (_accountFilter != null && _accountFilter != id) {
+      _changeWallet(() {
+        _accountFilter = null;
+        _resetExpansion();
+      });
+    }
     final group = WalletGroup.of(asset);
     final accounts = _groupedAccounts()[group]!;
     final account = accounts.where((a) => a.id == id).firstOrNull;
@@ -63,6 +69,82 @@ extension _WalletView on AssetsPageState {
   }
 
   bool get _list => _display['view'] == 'list';
+
+  Widget _walletFilterBar(
+    Map<WalletGroup, List<WalletAccount>> groups,
+    bool wide,
+  ) {
+    final accounts = groups.values.expand((items) => items).toList();
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        16,
+        AppLayout.sectionGap,
+        12,
+        0,
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: ValueListenableBuilder<bool>(
+              valueListenable: PrivacyService.instance.hideAmounts,
+              builder: (context, _, _) {
+                final labels = <String, String>{};
+                final counts = <String, int>{};
+                for (final account in accounts) {
+                  final name = _accountName(account);
+                  final label = [
+                    name,
+                    ...walletIdentifiers(
+                      _display,
+                      account.id,
+                    ).where((v) => v != name),
+                  ].join(' · ');
+                  labels[account.id] = label;
+                  counts[label] = (counts[label] ?? 0) + 1;
+                }
+                final filter = AppFilterDropdown<String>(
+                  key: const ValueKey('wallet-account-filter'),
+                  value: _accountFilter,
+                  items: [
+                    DropdownMenuItem(
+                      value: null,
+                      child: Text(L10n.t('cryptoAll')),
+                    ),
+                    for (final (index, entry) in labels.entries.indexed)
+                      DropdownMenuItem(
+                        value: entry.key,
+                        child: Text(
+                          counts[entry.value] == 1
+                              ? entry.value
+                              : '${entry.value} · ${index + 1}',
+                        ),
+                      ),
+                  ],
+                  onChanged: (id) {
+                    if (_accountFilter == id || _inlineMovement != null) return;
+                    _changeWallet(() {
+                      _resetExpansion();
+                      _inlineDetailsId = null;
+                      _accountFilter = id;
+                      _selectedAccount = id;
+                    });
+                  },
+                );
+                if (_inlineMovement == null) return filter;
+                return ExcludeFocus(
+                  child: IgnorePointer(
+                    child: Opacity(opacity: .5, child: filter),
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(width: 8),
+          ..._walletActions(wide),
+        ],
+      ),
+    );
+  }
 
   Widget _walletToolbar(bool wide) => Padding(
     padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 12, 0),
@@ -197,6 +279,7 @@ extension _WalletView on AssetsPageState {
       _updateDisplay('groups', jsonEncode(next.map((g) => g.name).toList()));
     }
 
+    const headingConstraints = BoxConstraints(minHeight: 48);
     final slivers = <Widget>[];
     for (final group in visible) {
       final key = 'items.${group.name}';
@@ -208,38 +291,31 @@ extension _WalletView on AssetsPageState {
             accepts: (value) => value != group,
             onDrop: (value) => moveGroup(value, group),
             child: Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 12, 0),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: _WalletDrag<WalletGroup>(
-                      key: ValueKey('wallet-group-${group.name}'),
-                      data: group,
-                      preview: () => Container(
-                        alignment: AlignmentDirectional.centerStart,
-                        padding: const EdgeInsetsDirectional.only(start: 12),
-                        constraints: const BoxConstraints(minHeight: 44),
-                        color: AppColors.surfaceOverlay,
-                        child: Text(
-                          L10n.t(group.label),
-                          style: TextStyles.sectionTitle,
-                        ),
-                      ),
-                      enabled: visible.length > 1,
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(minHeight: 44),
-                        child: Align(
-                          alignment: AlignmentDirectional.centerStart,
-                          child: Text(
-                            L10n.t(group.label),
-                            style: TextStyles.sectionTitle,
-                          ),
-                        ),
-                      ),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: _WalletDrag<WalletGroup>(
+                key: ValueKey('wallet-group-${group.name}'),
+                data: group,
+                preview: () => Container(
+                  alignment: AlignmentDirectional.centerStart,
+                  padding: const EdgeInsetsDirectional.only(start: 12),
+                  constraints: headingConstraints,
+                  color: AppColors.surfaceOverlay,
+                  child: Text(
+                    L10n.t(group.label),
+                    style: TextStyles.sectionTitle,
+                  ),
+                ),
+                enabled: visible.length > 1,
+                child: ConstrainedBox(
+                  constraints: headingConstraints,
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(
+                      L10n.t(group.label),
+                      style: TextStyles.sectionTitle,
                     ),
                   ),
-                  if (group == visible.first) ..._walletActions(wide),
-                ],
+                ),
               ),
             ),
           ),

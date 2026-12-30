@@ -884,7 +884,6 @@ const Map<String, String> stringsHe = {
   "walletCardConflict": "הכרטיס כבר קיים. יש לבחור בו או להזין כינוי אחר.",
   "walletAlias": "כינוי לחשבון (לא חובה)",
   "walletLastFour": "4 ספרות אחרונות של הכרטיס או החשבון (לא חובה)",
-  "walletTotal": "סך הנכסים בארנק",
   "walletBrokerage": "חשבונות מסחר",
   "walletBanks": "חשבונות בנק",
   "walletCards": "כרטיסים",

@@ -1,4 +1,4 @@
-• Dépliez une carte et vérifiez que le total de tous les comptes affiché en haut reste identique.
+• Sélectionnez un compte dans le portefeuille. Vérifiez que seul ce compte s’affiche et que le total en haut reste inchangé.
 • Appuyez longuement sur les groupes, les cartes et les actifs pour les déplacer. Vérifiez l’ordre et le nombre d’actifs dans la liste.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.

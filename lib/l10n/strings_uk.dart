@@ -896,7 +896,6 @@ const Map<String, String> stringsUk = {
   "walletCardConflict": "Така картка вже є. Виберіть її або змініть псевдонім.",
   "walletAlias": "Псевдонім рахунку (необов’язково)",
   "walletLastFour": "Останні 4 цифри картки або рахунку (необов’язково)",
-  "walletTotal": "Усього в гаманці",
   "walletBrokerage": "Брокерські рахунки",
   "walletBanks": "Банківські рахунки",
   "walletCards": "Картки",

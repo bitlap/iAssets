@@ -895,7 +895,6 @@ const Map<String, String> stringsId = {
       "Kartu sudah ada. Pilih kartu tersebut atau gunakan nama lain.",
   "walletAlias": "Nama panggilan rekening (opsional)",
   "walletLastFour": "4 digit terakhir kartu atau rekening (opsional)",
-  "walletTotal": "Total dompet",
   "walletBrokerage": "Rekening sekuritas",
   "walletBanks": "Rekening bank",
   "walletCards": "Kartu",

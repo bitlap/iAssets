@@ -891,7 +891,6 @@ const Map<String, String> stringsAr = {
   "walletCardConflict": "البطاقة موجودة بالفعل. اخترها أو استخدم اسمًا آخر.",
   "walletAlias": "اسم مستعار للحساب (اختياري)",
   "walletLastFour": "آخر ٤ أرقام من البطاقة أو الحساب (اختياري)",
-  "walletTotal": "إجمالي المحفظة",
   "walletBrokerage": "حسابات الوساطة",
   "walletBanks": "الحسابات المصرفية",
   "walletCards": "بطاقات",

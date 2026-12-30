@@ -1,4 +1,4 @@
-• Extindeți un card și verificați dacă totalul tuturor conturilor din partea de sus rămâne neschimbat.
+• Selectați un cont din portofel. Verificați dacă apare doar acel cont și dacă totalul din partea de sus rămâne neschimbat.
 • Apasă lung și trage grupurile, cardurile și activele. Verifică ordinea și numărul de active în listă.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.

@@ -870,7 +870,6 @@ const Map<String, String> stringsJa = {
   "walletCardConflict": "登録済みのカードを選ぶか、別のニックネームを入力してください。",
   "walletAlias": "口座のニックネーム（任意）",
   "walletLastFour": "カード番号・口座番号の下4桁（任意）",
-  "walletTotal": "ウォレットの合計",
   "walletBrokerage": "証券口座",
   "walletBanks": "銀行口座",
   "walletCards": "カード",

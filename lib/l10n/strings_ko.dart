@@ -873,7 +873,6 @@ const Map<String, String> stringsKo = {
   "walletCardConflict": "이미 등록된 카드입니다. 기존 카드를 선택하거나 다른 별명을 입력하세요.",
   "walletAlias": "계좌 별명(선택)",
   "walletLastFour": "카드 또는 계좌번호 끝 4자리(선택)",
-  "walletTotal": "지갑 총액",
   "walletBrokerage": "증권 계좌",
   "walletBanks": "은행 계좌",
   "walletCards": "카드",

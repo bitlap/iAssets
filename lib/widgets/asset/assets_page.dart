@@ -1,4 +1,6 @@
 import 'wallet_bank_cards.dart';
+import '../../services/privacy_service.dart';
+import '../common/app_filter_dropdown.dart';
 
 import '../common/record_card_frame.dart';
 import '../common/form_sheet.dart';
@@ -134,6 +136,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
   bool _assetDialogOpen = false;
   AssetBase? _inlineMovement;
   String? _inlineDetailsId;
+  String? _accountFilter;
   String? _selectedAccount;
   String? _expandedAccount;
   double? _beforeExpansion;
@@ -206,6 +209,10 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
   }
 
   void _rebuildFlatItems() {
+    if (_accountFilter != null &&
+        !_assets.any((a) => WalletAccount.keyOf(a) == _accountFilter)) {
+      _accountFilter = null;
+    }
     if (_expandedAccount != null &&
         !_assets.any((a) => WalletAccount.keyOf(a) == _expandedAccount)) {
       _resetExpansion();
@@ -1209,7 +1216,15 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
               box,
               minWidth: widget.wallet ? 780 : 840,
             );
-            final groups = _showWallet ? _groupedAccounts() : null;
+            final allGroups = _showWallet ? _groupedAccounts() : null;
+            final groups = allGroups == null || _accountFilter == null
+                ? allGroups
+                : {
+                    for (final entry in allGroups.entries)
+                      entry.key: entry.value
+                          .where((a) => a.id == _accountFilter)
+                          .toList(),
+                  };
             final selected = wide && groups != null
                 ? _activeAccount(groups)
                 : null;
@@ -1245,11 +1260,17 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                     cryptoIncomplete: !widget.wallet && widget.cryptoIncomplete,
                     cryptoUpdatedAt: widget.cryptoUpdatedAt,
                     currency: widget.currency,
-                    totalsByType: _totalByType(widget.currency),
+                    totalsByType: widget.wallet
+                        ? const {}
+                        : _totalByType(widget.currency),
                     categories: _categories,
-                    totalsByCategory: _totalByCategory(widget.currency),
+                    totalsByCategory: widget.wallet
+                        ? const {}
+                        : _totalByCategory(widget.currency),
                   ),
                 ),
+                if (allGroups != null && _assets.isNotEmpty)
+                  SliverToBoxAdapter(child: _walletFilterBar(allGroups, wide)),
                 if (widget.wallet && (_managing || _assets.isEmpty))
                   SliverToBoxAdapter(child: _walletToolbar(wide)),
                 if (!widget.wallet)

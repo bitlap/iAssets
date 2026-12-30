@@ -1,4 +1,4 @@
-• Utvid et kort og sjekk at totalbeløpet for alle kontoene øverst er uendret.
+• Velg én konto i lommeboken. Sjekk at bare den valgte kontoen vises, og at totalbeløpet øverst er uendret.
 • Trykk og hold for å dra grupper, kort og eiendeler. Sjekk rekkefølgen og antallet eiendeler i listen.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.

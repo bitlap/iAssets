@@ -1,4 +1,4 @@
-• Klap een kaart uit en controleer of het totaalbedrag van alle rekeningen bovenaan gelijk blijft.
+• Kies één rekening in de portemonnee. Controleer of alleen die rekening wordt getoond en het totaalbedrag bovenaan gelijk blijft.
 • Houd groepen, passen en bezittingen ingedrukt en versleep ze. Controleer de volgorde en aantallen in de lijst.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.

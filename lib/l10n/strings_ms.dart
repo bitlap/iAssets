@@ -893,7 +893,6 @@ const Map<String, String> stringsMs = {
       "Kad ini sudah ada. Pilih kad tersebut atau gunakan nama lain.",
   "walletAlias": "Nama panggilan akaun (pilihan)",
   "walletLastFour": "4 digit terakhir kad atau akaun (pilihan)",
-  "walletTotal": "Jumlah dompet",
   "walletBrokerage": "Akaun broker",
   "walletBanks": "Akaun bank",
   "walletCards": "Kad",

@@ -901,7 +901,6 @@ const Map<String, String> stringsTr = {
       "Bu kart zaten var. Mevcut kartı seçin veya farklı bir takma ad girin.",
   "walletAlias": "Hesap takma adı (isteğe bağlı)",
   "walletLastFour": "Kart veya hesap numarasının son 4 hanesi (isteğe bağlı)",
-  "walletTotal": "Cüzdan toplamı",
   "walletBrokerage": "Yatırım hesapları",
   "walletBanks": "Banka hesapları",
   "walletCards": "Kartlar",

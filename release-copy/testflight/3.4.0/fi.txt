@@ -1,4 +1,4 @@
-• Avaa kortin tiedot ja tarkista, että kaikkien tilien yhteissumma pysyy ylhäällä ennallaan.
+• Valitse lompakosta yksi tili. Tarkista, että vain valittu tili näkyy ja yläreunan yhteissumma pysyy ennallaan.
 • Paina ryhmää, korttia tai omaisuuserää pitkään ja vedä se uuteen paikkaan. Tarkista järjestys ja määrät luettelosta.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.

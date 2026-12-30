@@ -23,7 +23,6 @@ class CurrencyDistribution extends StatefulWidget {
   final List<CurrencyExposure> groups;
   final double total;
   final String base;
-  final bool wallet;
   final bool incomplete;
   final Widget types;
   final ValueChanged<int>? onViewTab;
@@ -35,7 +34,6 @@ class CurrencyDistribution extends StatefulWidget {
     required this.total,
     required this.base,
     required this.incomplete,
-    this.wallet = false,
     required this.types,
     required this.onViewTab,
     required this.onViewAsset,
@@ -127,7 +125,7 @@ class _DistributionState extends State<CurrencyDistribution> {
             DetailRow(widget.base, money(group.converted), sensitive: true),
           if (complete && widget.total > 0)
             DetailRow(
-              L10n.t(widget.wallet ? 'walletTotal' : 'assetTotalAssets'),
+              StockConfig.assetTotalAssets,
               ratio(group),
               sensitive: true,
             ),

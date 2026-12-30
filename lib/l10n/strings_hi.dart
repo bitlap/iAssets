@@ -889,7 +889,6 @@ const Map<String, String> stringsHi = {
   "walletCardConflict": "यह कार्ड पहले से है। इसे चुनें या दूसरा उपनाम डालें।",
   "walletAlias": "खाते का उपनाम (वैकल्पिक)",
   "walletLastFour": "कार्ड या खाते के आखिरी 4 अंक (वैकल्पिक)",
-  "walletTotal": "वॉलेट की कुल संपत्ति",
   "walletBrokerage": "ट्रेडिंग खाते",
   "walletBanks": "बैंक खाते",
   "walletCards": "कार्ड",
