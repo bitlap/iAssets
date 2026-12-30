@@ -103,14 +103,20 @@ class StockExploreAction extends StatelessWidget {
     BuildContext context, {
     bool Function(Widget)? present,
     NavigatorState? existingPane,
+    ResearchAlert? alert,
     bool Function()? isActive,
   }) async {
     if (!supported) return;
     final demo = DemoScope.read(context) != null;
-    final target = !demo && ProService.instance.isPro
+    final target = alert == null && !demo && ProService.instance.isPro
         ? ResearchDesk.shared.latestUnread
         : null;
-    if (existingPane != null && target == null) return;
+    if (existingPane != null && target == null && alert == null) return;
+    // A notification can arrive over another route during entitlement refresh.
+    if (!demo && alert != null && !ProService.instance.isPro) {
+      await ProService.instance.resolveAccess();
+      if (!context.mounted || isActive?.call() == false) return;
+    }
     final allowed =
         demo ||
         await ensurePro(context, reason: ProReason.explore, isActive: isActive);
@@ -125,18 +131,26 @@ class StockExploreAction extends StatelessWidget {
         )
         .firstOrNull
         ?.companyName;
+    final covered = ModalRoute.isCurrentOf(context) == false;
+    final notification = alert != null;
     final page = demo
         ? ExplorePage.preview(holdingName: holdingName)
         : ExplorePage(
             store: const SqliteResearchStore(),
             initialNews: target,
-            newsOnly: existingPane != null,
+            alert: alert,
+            destinationOnly: existingPane != null || (notification && covered),
             holdingName: holdingName,
           );
+    if (notification && covered) {
+      ResearchNavigation.of(context)
+          .push<void>(('notification', alert), (_) => page);
+      return;
+    }
     if (existingPane != null) {
       if (existingPane.mounted) {
         final navigation = ResearchNavigation.forNavigator(existingPane);
-        navigation.push<void>(('unread', target), (_) => page);
+        navigation.push<void>(('unread', alert, target), (_) => page);
       }
       return;
     }

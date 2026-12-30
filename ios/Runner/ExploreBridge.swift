@@ -360,6 +360,9 @@ final class ExploreBridge {
       guard let id = args["id"] as? String else { throw CocoaError(.coderInvalidValue) }
       let content = UNMutableNotificationContent()
       content.title = "iAssets"
+      if let key = args["targetKey"] as? String {
+        content.userInfo = ["targetKey": key]
+      }
       content.body = args["body"] as? String ?? ""
       content.sound = .default
       try await center.add(UNNotificationRequest(identifier: Self.prefix + "event." + id,

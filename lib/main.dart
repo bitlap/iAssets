@@ -566,10 +566,12 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     });
   }
 
-  Future<void> _openExplore() async {
+  Future<void> _openExplore({ResearchAlert? alert}) async {
     await _onTabChanged(1);
     await WidgetsBinding.instance.endOfFrame;
-    if (mounted && _currentIndex == 1) _stockKey.currentState?.openExplore();
+    if (mounted && _currentIndex == 1) {
+      await _stockKey.currentState?.openExplore(alert: alert);
+    }
   }
 
   Future<void> _consumeWidgetDestination() async {
@@ -578,15 +580,13 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         'consumePendingDestination',
       );
       if (destination == 'assets') _openAssetsFromWidget();
-      if (destination == 'explore') {
+      final alert = parseResearchAlert(destination ?? '');
+      if (destination == 'explore' || alert != null) {
         _widgetDestination = true;
         WidgetsBinding.instance.addPostFrameCallback((_) async {
-          if (!mounted ||
-              _demo != null ||
-              ModalRoute.of(context)?.isCurrent != true) {
-            return;
-          }
-          await _openExplore();
+          if (!mounted || _demo != null) return;
+          // Push above any open editor so Back preserves the draft.
+          await _openExplore(alert: alert);
         });
         WidgetsBinding.instance.scheduleFrame();
       }

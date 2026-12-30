@@ -269,13 +269,14 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
     bool reused = false,
     bool fromNote = false,
     BuildContext? origin,
+    ValueChanged<WidgetBuilder>? showInline,
   }) async {
     final owner = agent.id;
     final source = origin ?? context;
     if (!source.mounted || ModalRoute.of(source)?.isCurrent != true) return;
     final destination = _reportDestination(desk, owner, r);
     final navigation = ResearchNavigation.of(source);
-    if (navigation.returnTo(destination)) return;
+    if (showInline == null && navigation.returnTo(destination)) return;
     final cited = r.citations;
     final prior = r.previousIn(journal.reports);
     final sourceCounts = r.review?.sources.entries.toList(growable: false);
@@ -337,8 +338,15 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
       }
     }
 
-    final closed = navigation.push<void>(
-      destination,
+    Future<void> present(WidgetBuilder builder) async {
+      if (showInline != null) {
+        showInline(builder);
+      } else {
+        await navigation.push<void>(destination, builder);
+      }
+    }
+
+    await present(
       (ctx) => _HeadlinePage(
         desk,
         L10n.t('exploreReport'),
@@ -498,7 +506,6 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
         ),
       ),
     );
-    await closed;
   }
 }
 

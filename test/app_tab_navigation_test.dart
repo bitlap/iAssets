@@ -1,3 +1,8 @@
+import 'package:flutter/services.dart';
+import 'package:assets/widgets/explore/explore_page.dart';
+
+import 'support/pro_fixtures.dart';
+
 import 'package:flutter/foundation.dart';
 
 import 'support/material_finders.dart';
@@ -39,6 +44,48 @@ void main() {
     }
     expect(IcloudStorage.hasPendingStorageWork, isFalse);
   }
+
+  testWidgets('资讯提醒在编辑页上打开，返回保留原页面', (tester) async {
+    await setTestPro();
+    addTearDown(() => setTestPro(enabled: false));
+    const channel = MethodChannel('org.bitlap.assets/widget-navigation');
+    final messenger = tester.binding.defaultBinaryMessenger;
+    String? pending;
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      final value = pending;
+      pending = null;
+      return value;
+    });
+    await tester.pumpWidget(const MyApp());
+    await tester.pump();
+    final nav = tester.state<NavigatorState>(find.byType(Navigator).first);
+    nav.push(
+      MaterialPageRoute<void>(
+        builder: (_) => const Scaffold(body: Text('draft')),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 450));
+    pending = 'explore:feed:opaque';
+    await messenger.handlePlatformMessage(
+      channel.name,
+      channel.codec.encodeMethodCall(const MethodCall('openDestination')),
+      null,
+    );
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    final page = tester.widget<ExplorePage>(find.byType(ExplorePage));
+    expect(page.alert, (reports: false, key: 'opaque'));
+    expect(page.destinationOnly, isTrue);
+    nav.pop();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 450));
+    expect(find.text('draft'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 5));
+    await drainStorage(tester);
+  }, variant: const TargetPlatformVariant({TargetPlatform.iOS}));
 
   testWidgets(
     '演示组合从股票卡片打开 AI 投研，返回仍在股票页',

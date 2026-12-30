@@ -527,7 +527,7 @@ void main() {
               store: store,
               desk: desk,
               initialNews: desk.latestUnread,
-              newsOnly: newsOnly,
+              destinationOnly: newsOnly,
             ),
           ),
         );

@@ -1,3 +1,4 @@
+import 'package:assets/ai/feeds/feed_source.dart' show FeedSource;
 import 'package:assets/ai/research/research_desk.dart';
 
 import 'dart:async';
@@ -696,6 +697,116 @@ void main() {
     expect(provider.calls, 1);
     expect(await run(true), isEmpty);
   });
+
+  testWidgets(
+    'feed notification opens its source after loading, even when read',
+    (t) async {
+      final store = await seeded();
+      final agents = await store.load();
+      final desk = ResearchDesk(transient: true);
+      String source(ResearchAgent agent) {
+        final f = agent.plan.sources.first;
+        return FeedSource(f.address, f.branch).id;
+      }
+
+      final owner = agents.last;
+      final other = agents.first;
+      final key = researchSourceKey(owner.id, source(owner));
+      desk.journal(other.id).unread[source(other)] = 20;
+      expect(desk.notificationTarget(agents, key)?.agentId, owner.id);
+      expect(desk.notificationTarget(agents, '')?.agentId, other.id);
+      expect(desk.notificationTarget([other], key)?.agentId, other.id);
+      await t.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          home: ExplorePage(
+            store: store,
+            desk: desk,
+            alert: (reports: false, key: key),
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+      expect(find.text(L10n.t('exploreNews')), findsWidgets);
+      final navigator = t.state<NavigatorState>(find.byType(Navigator).first);
+      expect(navigator.canPop(), isTrue);
+      expect(desk.journal(other.id).unread[source(other)], 20);
+      await t.pageBack();
+      await t.pumpAndSettle();
+      expect(navigator.canPop(), isFalse);
+      expect(find.byType(ExplorePage), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'report alerts open the matching saved report despite unread news',
+    (t) async {
+      final store = await seeded();
+      final agents = await store.load();
+      final desk = ResearchDesk(transient: true);
+      final other = agents.first;
+      final owner = agents.last;
+      final f = other.plan.sources.first;
+      final feed = FeedSource(f.address, f.branch).id;
+      desk.journal(other.id).unread[feed] = 20;
+      final report = ResearchReport(DateTime(2026), 'model', [], [
+        (text: 'Notification target', evidenceIds: <String>{}),
+      ]);
+      desk.journal(owner.id).reports.add(report);
+      final key = researchReportKey(owner.id, report.key);
+      expect(desk.reportAlertTarget(agents, '')?.report, report);
+      expect(desk.reportAlertTarget([other], key), isNull);
+      final deleted = researchReportKey(owner.id, report.key - 1);
+      expect(desk.reportAlertTarget(agents, deleted), (
+        agentId: owner.id,
+        report: null,
+      ));
+      expect(parseResearchAlert('explore:other:key'), isNull);
+      await t.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          home: ExplorePage(
+            store: store,
+            desk: desk,
+            alert: parseResearchAlert('explore:reports:$key'),
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+      expect(find.textContaining('Notification target'), findsWidgets);
+      expect(desk.journal(other.id).unread[feed], 20);
+      for (final target in [key, deleted]) {
+        await t.pumpWidget(
+          MaterialApp(
+            key: UniqueKey(),
+            theme: AppTheme.data(Brightness.light),
+            home: const Scaffold(body: Text('Original page')),
+          ),
+        );
+        final nav = t.state<NavigatorState>(find.byType(Navigator).first);
+        nav.push(
+          MaterialPageRoute<void>(
+            builder: (_) => ExplorePage(
+              store: store,
+              desk: desk,
+              destinationOnly: true,
+              alert: parseResearchAlert('explore:reports:$target'),
+            ),
+          ),
+        );
+        await t.pumpAndSettle();
+        if (target == key) {
+          expect(find.textContaining('Notification target'), findsWidgets);
+        } else {
+          expect(find.byKey(const ValueKey('history-search')), findsOneWidget);
+        }
+        await t.pageBack();
+        await t.pumpAndSettle();
+        expect(find.text('Original page'), findsOneWidget);
+        expect(desk.journal(other.id).unread[feed], 20);
+      }
+    },
+  );
 
   testWidgets('stock research badge and destination follow Pro access', (
     t,

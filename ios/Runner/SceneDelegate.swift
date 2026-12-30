@@ -9,6 +9,9 @@ class SceneDelegate: FlutterSceneDelegate {
     options connectionOptions: UIScene.ConnectionOptions
   ) {
     super.scene(scene, willConnectTo: session, options: connectionOptions)
+    if let response = connectionOptions.notificationResponse {
+      (UIApplication.shared.delegate as? AppDelegate)?.openNotification(response)
+    }
     for context in connectionOptions.urlContexts {
       _ = (UIApplication.shared.delegate as? AppDelegate)?.openWidgetURL(context.url)
     }

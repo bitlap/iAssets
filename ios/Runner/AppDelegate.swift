@@ -7,6 +7,35 @@ import StoreKit
 import WidgetKit
 import workmanager_apple
 
+// The same tap can arrive via both scene connection and the notification delegate.
+// Recurring notifications reuse their identifier, so include the delivery date.
+struct NotificationTapRouter {
+  private var lastDelivery: (String, Date)?
+
+  mutating func destination(for request: UNNotificationRequest, delivered: Date) -> String? {
+    let id = request.identifier
+    if let lastDelivery, lastDelivery == (id, delivered) { return nil }
+    let destination: String
+    if id.hasPrefix(ExploreBridge.prefix) {
+      let key = request.content.userInfo["targetKey"] as? String ?? ""
+      if id == ExploreBridge.prefix + "event.research.feed" {
+        destination = "explore:feed:" + key
+      } else if id == ExploreBridge.prefix + "event.research.reports" {
+        destination = "explore:reports:" + key
+      } else {
+        destination = "explore"
+      }
+    } else if id.hasPrefix(MaturityNotifications.prefix),
+              let dates = request.content.userInfo["dates"] as? String, !dates.isEmpty {
+      destination = "income:" + dates
+    } else {
+      return nil
+    }
+    lastDelivery = (id, delivered)
+    return destination
+  }
+}
+
 @main
 @objc class AppDelegate: FlutterAppDelegate {
   var flutterEngine: FlutterEngine!
@@ -65,19 +94,24 @@ import workmanager_apple
     return true
   }
 
+  private var notificationTaps = NotificationTapRouter()
+
+  @discardableResult
+  func openNotification(_ response: UNNotificationResponse) -> Bool {
+    let notification = response.notification
+    guard response.actionIdentifier == UNNotificationDefaultActionIdentifier,
+          let destination = notificationTaps.destination(
+            for: notification.request, delivered: notification.date) else { return false }
+    pendingWidgetDestination = destination
+    widgetNavigationChannel?.invokeMethod("openDestination", arguments: destination)
+    return true
+  }
+
   override func userNotificationCenter(
     _ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
     withCompletionHandler completionHandler: @escaping () -> Void
   ) {
-    let request = response.notification.request
-    if request.identifier.hasPrefix(ExploreBridge.prefix) {
-      pendingWidgetDestination = "explore"
-      widgetNavigationChannel?.invokeMethod("openDestination", arguments: "explore")
-      completionHandler()
-    } else if request.identifier.hasPrefix(MaturityNotifications.prefix),
-       let dates = request.content.userInfo["dates"] as? String {
-      pendingWidgetDestination = "income:" + dates
-      widgetNavigationChannel?.invokeMethod("openDestination", arguments: pendingWidgetDestination)
+    if openNotification(response) {
       completionHandler()
     } else {
       super.userNotificationCenter(center, didReceive: response, withCompletionHandler: completionHandler)

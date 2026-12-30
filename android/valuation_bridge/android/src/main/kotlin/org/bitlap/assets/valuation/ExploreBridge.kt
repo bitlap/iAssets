@@ -30,7 +30,7 @@ internal class ExploreBridge(private val context: Context) {
                     result.success(0)
                 }
                 "alert" -> {
-                    ExploreReminder.post(context, text("id"), text("body"))
+                    ExploreReminder.post(context, text("id"), text("body"), call.argument("targetKey"))
                     result.success(null)
                 }
                 else -> result.notImplemented()
@@ -92,7 +92,7 @@ class ExploreReminder : BroadcastReceiver() {
         }
 
         @Suppress("DEPRECATION")
-        fun post(context: Context, id: String, body: String) {
+        fun post(context: Context, id: String, body: String, targetKey: String? = null) {
             val manager = context.getSystemService(NotificationManager::class.java)
             check(manager.areNotificationsEnabled())
             val builder = if (Build.VERSION.SDK_INT >= 26) {
@@ -100,8 +100,15 @@ class ExploreReminder : BroadcastReceiver() {
                 check(manager.getNotificationChannel(CHANNEL).importance != NotificationManager.IMPORTANCE_NONE)
                 Notification.Builder(context, CHANNEL)
             } else Notification.Builder(context)
+            // PendingIntent identity ignores extras. Keep feed and report taps separate.
+            val destination = when (id) {
+                "research.feed" -> "explore:feed:" + targetKey.orEmpty()
+                "research.reports" -> "explore:reports:" + targetKey.orEmpty()
+                else -> "explore"
+            }
             val open = Intent().setClassName(context, "org.bitlap.assets.MainActivity")
-                .putExtra("destination", "explore")
+                .setAction("org.bitlap.assets.OPEN.$id")
+                .putExtra("destination", destination)
                 .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
             val pending = PendingIntent.getActivity(context, 5401, open,
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
