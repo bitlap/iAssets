@@ -291,7 +291,7 @@ class CryptoPageState extends State<CryptoPage>
                           ),
                         ),
                       ),
-                      const SizedBox(height: AppLayout.sectionGap),
+                      const SizedBox(height: AppLayout.portfolioTitleGap),
                       PortfolioSectionHeading(
                         title: Text(
                           L10n.exchangeAccount,
@@ -334,7 +334,8 @@ class CryptoPageState extends State<CryptoPage>
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   sliver: SliverList.list(
                     children: [
-                      if (!wide) const SizedBox(height: AppLayout.sectionGap),
+                      if (!wide)
+                        const SizedBox(height: AppLayout.portfolioTitleGap),
                       if (!wide && connections.length > 1)
                         AppFilterDropdown<String>(
                           value: active,
@@ -362,7 +363,7 @@ class CryptoPageState extends State<CryptoPage>
                           onChanged: (v) => setState(() => _connection = v),
                         ),
                       if (!wide && connections.length > 1)
-                        const SizedBox(height: AppLayout.sectionGap),
+                        const SizedBox(height: AppLayout.portfolioControlGap),
                       SingleChildScrollView(
                         scrollDirection: Axis.horizontal,
                         child: Row(
@@ -391,7 +392,7 @@ class CryptoPageState extends State<CryptoPage>
                         ),
                       ),
                       if (_tab != 0)
-                        const SizedBox(height: AppLayout.sectionGap),
+                        const SizedBox(height: AppLayout.portfolioControlGap),
                       if (_tab != 0)
                         TextField(
                           controller: _searchController,

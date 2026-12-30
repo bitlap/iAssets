@@ -73,7 +73,12 @@ extension _WalletView on AssetsPageState {
   Widget _walletFilterBar(Map<WalletGroup, List<WalletAccount>> groups) {
     final accounts = groups.values.expand((items) => items).toList();
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, AppLayout.sectionGap, 16, 0),
+      padding: const EdgeInsets.fromLTRB(
+        16,
+        AppLayout.portfolioControlGap,
+        16,
+        0,
+      ),
       child: ValueListenableBuilder<bool>(
         valueListenable: PrivacyService.instance.hideAmounts,
         builder: (context, _, _) {
@@ -141,6 +146,13 @@ extension _WalletView on AssetsPageState {
   List<Widget> _walletActions(bool wide) => [
     IconButton(
       key: const ValueKey('wallet-view'),
+      style: IconButton.styleFrom(
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      ),
+      constraints: const BoxConstraints.tightFor(
+        width: AppLayout.portfolioActionHeight,
+        height: AppLayout.portfolioActionHeight,
+      ),
       tooltip: L10n.t(_list ? 'walletCards' : 'walletList'),
       icon: Icon(
         _list ? Icons.style_outlined : Icons.format_list_bulleted,
@@ -256,12 +268,7 @@ extension _WalletView on AssetsPageState {
             accepts: (value) => value != group,
             onDrop: (value) => moveGroup(value, group),
             child: Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(
-                16,
-                AppLayout.sectionGap,
-                12,
-                AppLayout.sectionGap,
-              ),
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 12, 0),
               child: Row(
                 children: [
                   Expanded(
@@ -271,7 +278,9 @@ extension _WalletView on AssetsPageState {
                       preview: () => Container(
                         alignment: AlignmentDirectional.centerStart,
                         padding: const EdgeInsetsDirectional.only(start: 12),
-                        constraints: WalletSectionHeading.constraints,
+                        constraints: const BoxConstraints(
+                          minHeight: AppLayout.portfolioActionHeight,
+                        ),
                         color: AppColors.surfaceOverlay,
                         child: Text(
                           L10n.t(group.label),
@@ -280,7 +289,9 @@ extension _WalletView on AssetsPageState {
                       ),
                       enabled: visible.length > 1,
                       child: ConstrainedBox(
-                        constraints: WalletSectionHeading.constraints,
+                        constraints: const BoxConstraints(
+                          minHeight: AppLayout.portfolioActionHeight,
+                        ),
                         child: Align(
                           alignment: AlignmentDirectional.centerStart,
                           child: Text(

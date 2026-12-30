@@ -63,10 +63,10 @@ class StockListHeader extends StatelessWidget {
               style: TextStyles.sectionTitle,
             ),
           ),
-          const SizedBox(height: AppLayout.sectionGap),
+          const SizedBox(height: AppLayout.portfolioTitleGap),
           if (accountFilter != null) ...[
             accountFilter!,
-            const SizedBox(height: AppLayout.sectionGap),
+            const SizedBox(height: AppLayout.portfolioControlGap),
           ],
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
@@ -88,10 +88,7 @@ class StockListHeader extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 10.5,
-              vertical: AppLayout.sectionGap,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 10.5),
             child: StockColumns(
               name: AppTapSurface(
                 onTap: () => onColumnTap('name'),

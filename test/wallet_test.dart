@@ -455,7 +455,7 @@ void main() {
     verifyCounts();
     expect(find.byType(RecordCardFrame), findsNothing);
     double titleGap(WalletGroup group, String id) {
-      expect(tester.getSize(keyed('wallet-group-${group.name}')).height, 48);
+      expect(tester.getSize(keyed('wallet-group-${group.name}')).height, 44);
       return tester.getTopLeft(keyed('wallet-$id')).dy -
           tester.getBottomLeft(find.text(L10n.t(group.label))).dy;
     }
@@ -465,20 +465,23 @@ void main() {
       final filter = tester.getRect(keyed('wallet-account-filter'));
       expect(filter.left, 16);
       expect(filter.right, 390 - 16);
-      final first = tester.getRect(keyed('wallet-group-brokerage'));
-      expect(first.top - filter.bottom, closeTo(8, .01));
+      final first = tester.getRect(
+        find.text(L10n.t(WalletGroup.brokerage.label)),
+      );
+      final bank = tester.getRect(find.text(L10n.t(WalletGroup.banks.label)));
+      final above = first.top - filter.bottom;
+      expect(above, greaterThan(0));
       expect(
         tester.getTopLeft(keyed('wallet-broker')).dy - first.bottom,
-        closeTo(8, .01),
+        closeTo(above, .01),
       );
-      final bank = tester.getRect(keyed('wallet-group-banks'));
       expect(
         bank.top - tester.getBottomLeft(keyed('wallet-broker')).dy,
-        closeTo(8, .01),
+        closeTo(above, .01),
       );
       expect(
         tester.getTopLeft(keyed('wallet-bank')).dy - bank.bottom,
-        closeTo(8, .01),
+        closeTo(above, .01),
       );
       expect(
         toggle.center.dy,

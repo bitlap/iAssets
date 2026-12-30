@@ -245,8 +245,8 @@ void main() {
         final pills = tester.getRect(
           find.widgetWithText(FilterPill, L10n.t('cryptoOverview')),
         );
-        expect(dropdown.top - title.bottom, closeTo(8, .01));
-        expect(pills.top - dropdown.bottom, closeTo(8, .01));
+        expect(dropdown.top - title.bottom, closeTo(10, .01));
+        expect(pills.top - dropdown.bottom, closeTo(14, .01));
         final remove = findTooltip(L10n.t('opMoreActions')).first;
         final account = find
             .ancestor(of: remove, matching: find.byType(Row))
@@ -330,7 +330,7 @@ void main() {
               )
               .first,
         );
-        expect(search.top - spotPill.bottom, closeTo(8, .01));
+        expect(search.top - spotPill.bottom, closeTo(14, .01));
         expect(toggle.top - search.bottom, closeTo(8, .01));
         expect(spotAccount.top - toggle.bottom, closeTo(8, .01));
         await tester.tap(

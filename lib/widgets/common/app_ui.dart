@@ -20,6 +20,12 @@ class AppLayout {
   // 参照股息页：主要组件留 8 点，卡片及分类内部使用 4 点。
   static const double sectionGap = 8;
   static const double listItemGap = 4;
+
+  // 首页按可见边缘留白。普通标题行的字形上下约有 4 点，
+  // 44 点的点击行已自带约 14 点，不能再叠加外间距。
+  static const double portfolioControlGap = 14;
+  static const double portfolioTitleGap = portfolioControlGap - 4;
+  static const double portfolioActionHeight = 44;
   // 股票、平仓记录和资产变更记录共用列表卡片留白。
   static const EdgeInsets listCardPadding = EdgeInsets.symmetric(
     horizontal: 10,

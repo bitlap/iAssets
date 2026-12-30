@@ -93,12 +93,12 @@ void main() {
         );
         // 大字号下记录入口可以换行，组间距从整行边缘量起。
         final heading = tester.getRect(find.byType(PortfolioSectionHeading));
-        expect(heading.top - summary.bottom, closeTo(8, .01));
-        expect(filters.top - heading.bottom, closeTo(8, .01));
+        expect(heading.top - summary.bottom, closeTo(10, .01));
+        expect(filters.top - heading.bottom, closeTo(10, .01));
         expect(title.center.dy, closeTo(heading.center.dy, .01));
         expect(columns.height, greaterThanOrEqualTo(44));
-        expect(columns.top - filters.bottom, closeTo(8, .01));
-        expect(surface(0).top - columns.bottom, closeTo(8, .01));
+        expect(columns.top - filters.bottom, closeTo(0, .01));
+        expect(surface(0).top - columns.bottom, closeTo(0, .01));
         expect(tester.widget<StockCard>(cards.first).isExpanded, isFalse);
         expect(surface(0).top - header.bottom, closeTo(0, .01));
         expect(surface(1).top - surface(0).bottom, closeTo(4, .01));
