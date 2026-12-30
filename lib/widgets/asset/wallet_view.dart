@@ -256,7 +256,12 @@ extension _WalletView on AssetsPageState {
             accepts: (value) => value != group,
             onDrop: (value) => moveGroup(value, group),
             child: Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 12, 0),
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                16,
+                AppLayout.sectionGap,
+                12,
+                AppLayout.sectionGap,
+              ),
               child: Row(
                 children: [
                   Expanded(
@@ -296,7 +301,7 @@ extension _WalletView on AssetsPageState {
       slivers.add(
         SliverPadding(
           key: ValueKey('wallet-stack-${group.name}'),
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, AppLayout.sectionGap),
+          padding: const EdgeInsets.symmetric(horizontal: 16),
           sliver: SliverList.builder(
             itemCount: items.length,
             itemBuilder: (row, index) {

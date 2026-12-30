@@ -87,9 +87,11 @@ class StockListHeader extends StatelessWidget {
               ],
             ),
           ),
-          // 排序按钮的触摸范围已包含文字上下的间距。
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10.5),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 10.5,
+              vertical: AppLayout.sectionGap,
+            ),
             child: StockColumns(
               name: AppTapSurface(
                 onTap: () => onColumnTap('name'),

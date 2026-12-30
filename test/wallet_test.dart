@@ -465,7 +465,21 @@ void main() {
       final filter = tester.getRect(keyed('wallet-account-filter'));
       expect(filter.left, 16);
       expect(filter.right, 390 - 16);
-      expect(filter.bottom, lessThanOrEqualTo(toggle.top));
+      final first = tester.getRect(keyed('wallet-group-brokerage'));
+      expect(first.top - filter.bottom, closeTo(8, .01));
+      expect(
+        tester.getTopLeft(keyed('wallet-broker')).dy - first.bottom,
+        closeTo(8, .01),
+      );
+      final bank = tester.getRect(keyed('wallet-group-banks'));
+      expect(
+        bank.top - tester.getBottomLeft(keyed('wallet-broker')).dy,
+        closeTo(8, .01),
+      );
+      expect(
+        tester.getTopLeft(keyed('wallet-bank')).dy - bank.bottom,
+        closeTo(8, .01),
+      );
       expect(
         toggle.center.dy,
         tester.getCenter(keyed('wallet-group-brokerage')).dy,
