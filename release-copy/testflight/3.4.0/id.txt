@@ -1,4 +1,4 @@
-• Tambahkan dua kartu dari bank yang sama. Periksa kartu utama, empat digit terakhir, dan saldo tiap kartu.
+• Buka detail kartu dan pastikan jumlah total semua rekening di bagian atas tidak berubah.
 • Tekan lama lalu seret grup, kartu, dan aset. Periksa urutan dan jumlah aset di tampilan daftar.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.

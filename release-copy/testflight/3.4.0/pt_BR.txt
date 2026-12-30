@@ -1,4 +1,4 @@
-• Adicione dois cartões do mesmo banco. Confira o cartão padrão, os quatro últimos dígitos e os saldos.
+• Expanda um cartão e confira se o total de todas as contas no topo da tela continua o mesmo.
 • Toque e segure para arrastar grupos, cartões e ativos. Confira a ordem e a quantidade de ativos na lista.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.

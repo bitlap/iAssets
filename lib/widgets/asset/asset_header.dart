@@ -72,7 +72,7 @@ class AssetHeader extends StatelessWidget {
       gradient: AssetStyle.summaryGradient,
       borderColor: AssetStyle.summaryBorder,
       child: PortfolioSummaryContent(
-        titleLabel: wallet ? L10n.t('walletTotal') : null,
+        titleLabel: wallet ? PortfolioSummaryContent.allAccountsTitle : null,
         usesExchangeRates: usesExchangeRates,
         actionLabel: StockConfig.assetPositionRatioLabel,
         onHelp: () => _showDistribution(context),

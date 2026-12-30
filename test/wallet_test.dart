@@ -5,6 +5,7 @@ import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/asset/asset_movement_sheet.dart';
 import 'package:assets/widgets/common/record_card_frame.dart';
 import 'package:assets/widgets/common/app_ui.dart';
+import 'package:assets/widgets/common/portfolio_summary_content.dart';
 import 'package:assets/widgets/common/summary_metric.dart';
 import 'package:assets/widgets/asset/wallet_account.dart';
 import 'package:assets/models/asset_activity.dart';
@@ -691,7 +692,10 @@ void main() {
 
     final summary = find.byType(SummaryCardFrame);
     expect(
-      find.descendant(of: summary, matching: find.text(L10n.t('walletTotal'))),
+      find.descendant(
+        of: summary,
+        matching: find.text(PortfolioSummaryContent.allAccountsTitle),
+      ),
       findsOneWidget,
     );
     expect(

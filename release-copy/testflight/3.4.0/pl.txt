@@ -1,4 +1,4 @@
-• Dodaj dwie karty z tego samego banku. Sprawdź kartę domyślną, cztery ostatnie cyfry i salda.
+• Rozwiń kartę i sprawdź, czy suma dla wszystkich kont u góry ekranu się nie zmienia.
 • Przytrzymaj i przeciągnij grupy, karty oraz aktywa. Sprawdź kolejność i liczbę aktywów na liście.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.

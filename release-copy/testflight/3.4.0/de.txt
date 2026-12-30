@@ -1,4 +1,4 @@
-• Füge zwei Karten derselben Bank hinzu. Prüfe Standardkarte, letzte vier Ziffern und Kontostände.
+• Klappe eine Karte auf und prüfe, ob oben weiterhin derselbe Gesamtbetrag für alle Konten steht.
 • Halte Gruppen, Karten und einzelne Vermögenswerte gedrückt und ziehe sie an die gewünschte Stelle. Prüfe Reihenfolge und Anzahl in der Liste.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.

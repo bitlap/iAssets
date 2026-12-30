@@ -1,4 +1,4 @@
-• Lisää kaksi saman pankin korttia. Tarkista oletuskortti, neljä viimeistä numeroa ja saldot.
+• Avaa kortin tiedot ja tarkista, että kaikkien tilien yhteissumma pysyy ylhäällä ennallaan.
 • Paina ryhmää, korttia tai omaisuuserää pitkään ja vedä se uuteen paikkaan. Tarkista järjestys ja määrät luettelosta.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
