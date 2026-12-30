@@ -58,6 +58,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('管理分类'), findsNothing);
       expect(find.text(L10n.t('homeMenuDisplayCurrency')), findsOneWidget);
+      expect(find.text(L10n.t('walletAllActivity')), findsNothing);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
     }

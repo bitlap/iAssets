@@ -1,3 +1,4 @@
+import 'package:assets/widgets/common/portfolio_summary_content.dart';
 import 'package:assets/widgets/common/sensitive_text.dart';
 
 import 'support/material_finders.dart';
@@ -920,18 +921,13 @@ void main() {
       expect(find.byType(LinearProgressIndicator), findsNothing);
       expect(tester.takeException(), isNull);
 
-      Widget asset() => AssetHeader(
-        totalAssets: 100,
-        stockTotalValue: 50,
-        currency: 'USD',
-        totalsByType: const {},
-      );
+      Widget asset() => AssetHeader(totalAssets: 100, currency: 'USD');
 
       await tester.pumpWidget(page(asset()));
       expect(find.byType(LinearProgressIndicator), findsNothing);
-      expectSummarySpacing(
-        StockConfig.assetTotalAssets,
-        tester.getRect(find.byType(SummaryMetric).first),
+      expect(
+        find.text(PortfolioSummaryContent.allAccountsTitle),
+        findsOneWidget,
       );
       final assetGradient =
           tester
@@ -1115,20 +1111,9 @@ void main() {
         ).pop();
         await tester.pumpAndSettle();
         await tester.pumpWidget(
-          page(
-            AssetHeader(
-              totalAssets: 150,
-              stockTotalValue: 90,
-              currency: 'USD',
-              totalsByType: const {},
-            ),
-          ),
+          page(AssetHeader(totalAssets: 150, currency: 'USD')),
         );
-        await tester.tap(find.text(StockConfig.assetPositionRatioLabel));
-        await tester.pumpAndSettle();
-        expect(find.text(StockConfig.assetOverallAssetsHelp), findsOneWidget);
-        expect(find.text('60.00%'), findsOneWidget);
-        expect(find.text('0.00%'), findsOneWidget);
+        expect(find.text(StockConfig.assetPositionRatioLabel), findsNothing);
         expect(tester.takeException(), isNull);
       },
     );
@@ -1186,31 +1171,13 @@ void main() {
         );
         expect(tester.takeException(), isNull);
         await tester.pumpWidget(
-          page(
-            AssetHeader(
-              totalAssets: 100,
-              stockTotalValue: 100,
-              currency: 'USD',
-              totalsByType: const {},
-            ),
-          ),
+          page(AssetHeader(totalAssets: 100, currency: 'USD')),
         );
         final assetAmount = tester.getRect(find.text(r'$100.00'));
         final assetTitle = tester.getRect(
-          find.text(StockConfig.assetTotalAssets),
+          find.text(PortfolioSummaryContent.allAccountsTitle),
         );
-        final action = tester.getRect(
-          find.text(StockConfig.assetPositionRatioLabel),
-        );
-        // 窄屏译文可能换行，只有标题多出的行高可以下推金额。
-        expect(
-          assetAmount.top - stockAmount.top,
-          closeTo(
-            action.top - assetTitle.top - (heading.height - assetTitle.height),
-            2,
-          ),
-        );
-        expect(assetAmount.top - action.bottom, inInclusiveRange(4, 6));
+        expect(assetAmount.top - assetTitle.bottom, inInclusiveRange(4, 6));
         expect(tester.takeException(), isNull);
       },
     );

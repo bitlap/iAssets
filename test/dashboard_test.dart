@@ -53,8 +53,7 @@ void main() {
             operations: const {},
             dividends: const {},
             dashboard: (
-              load: () async =>
-                  const (<AssetBase>[], <AssetCategory>[], <String>[]),
+              load: () async => const (<AssetBase>[], <AssetCategory>[]),
               stockValue: 0.0,
               cryptoUsd: 0.0,
               includeCrypto: false,
@@ -126,7 +125,7 @@ void main() {
                 operations: const {},
                 dividends: const {},
                 dashboard: (
-                  load: () async => const (<Never>[], <Never>[], <Never>[]),
+                  load: () async => const (<Never>[], <Never>[]),
                   stockValue: 120,
                   cryptoUsd: 30,
                   includeCrypto: true,
@@ -233,7 +232,7 @@ void main() {
                 operations: const {},
                 dividends: const {},
                 dashboard: (
-                  load: () async => const (<Never>[], <Never>[], <Never>[]),
+                  load: () async => const (<Never>[], <Never>[]),
                   stockValue: 120,
                   cryptoUsd: 30,
                   includeCrypto: true,
@@ -304,7 +303,7 @@ void main() {
                 operations: const {},
                 dividends: const {},
                 dashboard: (
-                  load: () async => (assets, groups, <String>[]),
+                  load: () async => (assets, groups),
                   stockValue: 0.0,
                   cryptoUsd: 0.0,
                   includeCrypto: false,
@@ -368,8 +367,7 @@ void main() {
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = Size(width, 950);
       addTearDown(tester.view.reset);
-      final balances =
-          Completer<(List<AssetBase>, List<AssetCategory>, List<String>)>();
+      final balances = Completer<(List<AssetBase>, List<AssetCategory>)>();
       var history = Completer<List<PortfolioDay>>();
       var historyReads = 0;
       Widget shell({
@@ -429,7 +427,7 @@ void main() {
         ),
       );
       expect(spinner, findsOneWidget);
-      balances.complete(const (<AssetBase>[], <AssetCategory>[], <String>[]));
+      balances.complete(const (<AssetBase>[], <AssetCategory>[]));
       await tester.pump();
       expect(trendLoading, findsOneWidget);
       expect(historyReads, 1);
@@ -576,9 +574,9 @@ void main() {
       addTearDown(() {
         hide.value = false;
       });
-      const balances = (<AssetBase>[], <AssetCategory>[], <String>[]);
-      Future<(List<AssetBase>, List<AssetCategory>, List<String>)> Function()
-      load = () async => balances;
+      const balances = (<AssetBase>[], <AssetCategory>[]);
+      Future<(List<AssetBase>, List<AssetCategory>)> Function() load =
+          () async => balances;
       Future<bool> Function() refresh = () async => true;
       final nextYear = DateTime.now().year + 1;
       final terms = [
@@ -746,8 +744,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.pumpWidget(shell('USD', active: false));
       await tester.pumpAndSettle();
-      final pending =
-          Completer<(List<AssetBase>, List<AssetCategory>, List<String>)>();
+      final pending = Completer<(List<AssetBase>, List<AssetCategory>)>();
       load = () => pending.future;
       await tester.pumpWidget(shell('USD'));
       await tester.pump();

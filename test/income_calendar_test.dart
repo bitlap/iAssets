@@ -9,7 +9,6 @@ import 'package:assets/services/backup_service.dart';
 import 'package:assets/services/deposit_reminders.dart';
 import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/services/settings_service.dart';
-import 'package:assets/utils/currency_exposure.dart';
 import 'package:assets/widgets/analysis/analysis_page.dart';
 import 'package:assets/widgets/analysis/income_review_sheet.dart';
 import 'package:assets/widgets/asset/asset_header.dart';
@@ -319,35 +318,6 @@ void main() {
       expect((await service.read()).enabled, false);
     },
   );
-  test('exposure uses original denominations and excludes closed shares and crypto from USD', () {
-    final groups = CurrencyExposure.group(
-      [CashAccount(id: 'c', currency: 'CNY', balance: 700), term()],
-      [
-        stock(value: 100),
-        stock(shares: 0, value: 100),
-        stock(currency: 'CNY', value: 700),
-      ],
-      'USD',
-      90,
-    );
-    expect(groups.length, 3);
-    expect(groups.first.original, 10250);
-    expect(groups.first.sensitivity('USD'), isNull);
-    expect(groups[1].original, 1400);
-    expect(groups[1].converted, 200);
-    expect(groups[1].sensitivity('USD'), 2);
-    expect(groups.last.code, isNull);
-    expect(groups.last.sensitivity('USD'), isNull);
-    final missing = CurrencyExposure.group(
-      [CashAccount(id: 'e', currency: 'XYZ', balance: 10)],
-      [],
-      'USD',
-      0,
-    ).single;
-    expect(missing.original, 10);
-    expect(missing.converted.isNaN, true);
-    expect(missing.sensitivity('USD'), isNull);
-  });
   Widget host(Widget child, {double scale = 1}) => MaterialApp(
     key: UniqueKey(),
     theme: AppTheme.data(AppColors.isDark ? Brightness.dark : Brightness.light),
@@ -812,41 +782,15 @@ void main() {
         const ReminderPage(),
         AssetHeader(
           totalAssets: today.totalValue + 100,
-          stockTotalValue: 0,
           currency: 'USD',
-          totalsByType: const {},
-          assets: [
-            today,
-            CashAccount(id: 'c', currency: 'CNY', balance: 700),
-          ],
+          deposits: [today],
         ),
       ]) {
         await tester.pumpWidget(host(w, scale: 1.65));
         await drainTestStorage(tester);
         await tester.pumpAndSettle();
         if (w is AssetHeader) {
-          await tester.tap(find.text(L10n.t('assetPositionRatioLabel')));
-          await tester.pumpAndSettle();
-          await tester.ensureVisible(find.text(L10n.t('fxCurrency')));
-          await tester.pumpAndSettle();
-          await tester.tap(find.text(L10n.t('fxCurrency')));
-          await tester.pumpAndSettle();
-          final cny = find.byKey(const ValueKey('currency-group-CNY'));
-          await tester.ensureVisible(cny);
-          await tester.pumpAndSettle();
-          final ratio =
-              '${(10000 / (today.totalValue + 100)).toStringAsFixed(2)}%';
-          expect(
-            find.descendant(of: cny, matching: find.text(ratio)),
-            findsOneWidget,
-            reason: lang,
-          );
-          await tester.tap(cny);
-          await tester.pumpAndSettle();
-          expect(find.text(L10n.t('fxScenario')), findsOneWidget);
-          expect(find.text('CNY / USD  +1.00%'), findsOneWidget, reason: lang);
-          expect(find.text('CNY / USD  -1.00%'), findsOneWidget, reason: lang);
-          expect(find.text(ratio), findsOneWidget, reason: lang);
+          expect(find.text(L10n.t('assetPositionRatioLabel')), findsNothing);
         }
         expect(tester.takeException(), isNull, reason: lang);
       }

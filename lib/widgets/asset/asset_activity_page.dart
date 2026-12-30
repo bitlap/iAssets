@@ -59,6 +59,7 @@ class AssetActivityPage extends StatefulWidget {
   final WalletAccount? account;
   final Map<String, String> walletDisplay;
   final bool recent;
+  final bool allAccounts;
   final String? assetId;
   final List<AssetBase>? inlineAssets;
   const AssetActivityPage({
@@ -68,6 +69,7 @@ class AssetActivityPage extends StatefulWidget {
     this.account,
     this.walletDisplay = const {},
     this.recent = false,
+    this.allAccounts = false,
   });
   @override
   State<AssetActivityPage> createState() => _AssetActivityPageState();
@@ -94,7 +96,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
   void initState() {
     super.initState();
     _asset = widget.assetId;
-    if (widget.account != null) _days = 0;
+    if (widget.account != null || widget.allAccounts) _days = 0;
     _load(useSnapshot: widget.inlineAssets != null);
   }
 
@@ -422,7 +424,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
         .toList();
     final embedded = widget.inlineAssets != null;
     return PortfolioHistory(
-      title: L10n.t('activityTitle'),
+      title: L10n.t(widget.allAccounts ? 'walletAllActivity' : 'activityTitle'),
       embedded: embedded,
       phase: _refreshing
           ? DataLoadPhase.refreshing

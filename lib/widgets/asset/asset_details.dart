@@ -29,9 +29,6 @@ class AssetDetails extends StatelessWidget {
   final bool embedded;
   final Widget? actions;
 
-  static bool supports(AssetBase asset) =>
-      asset is TimeDeposit || asset is WealthProduct;
-
   @override
   Widget build(BuildContext context) {
     final calendar = DateFormat.yMd(L10n.intlLocale);

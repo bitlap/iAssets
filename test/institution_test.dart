@@ -9,11 +9,8 @@ import 'package:assets/models/asset_account.dart';
 import 'package:assets/models/asset_activity.dart';
 import 'package:assets/services/serde/converters.dart';
 import 'package:assets/services/serde/reliable_asset_store.dart';
-import 'package:assets/widgets/asset/asset_card.dart';
 import 'package:assets/widgets/asset/asset_dialogs.dart';
 import 'package:assets/widgets/asset/institution_picker.dart';
-import 'package:assets/widgets/common/app_borders.dart';
-import 'package:assets/widgets/common/record_card_frame.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/app_ui.dart';
@@ -664,115 +661,6 @@ void main() {
       }
     }
   });
-  testWidgets('短资产名后紧跟竖线和银行，剩余空间留在菜单前', (tester) async {
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-    L10n.applyLanguage('zh');
-    for (final width in [320.0, 390.0, 1024.0]) {
-      tester.view.physicalSize = Size(width, 600);
-      for (final brightness in Brightness.values) {
-        AppColors.applyBrightness(brightness);
-        for (final id in ['CMB', 'ALIPAYHK', null]) {
-          final bank = Institution.find(id);
-          await tester.pumpWidget(
-            MaterialApp(
-              theme: AppTheme.data(brightness),
-              home: Scaffold(
-                body: AssetCardFrame(
-                  institution: bank,
-                  name: '备用金',
-                  colorSeed: 'x',
-                  currency: 'CNY',
-                  amount: '¥100.00',
-                  onTap: () {},
-                  trailing: const Icon(Icons.more_horiz, size: 20),
-                ),
-              ),
-            ),
-          );
-          await tester.pumpAndSettle();
-          expect(tester.takeException(), isNull);
-          final divider = find.byType(VerticalDivider);
-          final icon = find.byType(InstitutionIcon);
-          final menu = tester.getRect(find.byIcon(Icons.more_horiz));
-          if (bank == null) {
-            expect(divider, findsNothing);
-            expect(icon, findsNothing);
-            expect(
-              tester.getRect(find.text('CNY')).right,
-              closeTo(menu.left, 1),
-            );
-            continue;
-          }
-          expect(find.text('¥100.00'), findsOneWidget);
-          expect(find.text('CNY'), findsNothing);
-          final title = tester.getRect(find.text('备用金'));
-          final line = tester.getRect(divider);
-          final logo = tester.getRect(icon);
-          final label = tester.getRect(find.text(bank.displayName));
-          expect(line.left, closeTo(title.right, 1));
-          expect(logo.left, closeTo(line.right, 1));
-          expect(label.left, closeTo(logo.right + 6, 1));
-          expect(label.center.dy, closeTo(title.center.dy, 1));
-          expect(
-            menu.right,
-            closeTo(width - RecordCardFrame.padding - AppBorders.width, .01),
-          );
-          expect(menu.left, greaterThan(label.right));
-        }
-      }
-    }
-  });
-
-  testWidgets('compact RTL and large text keep label and asset on one line', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(320, 900);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-    for (final lang in ['ar', 'zh_Hant', 'en']) {
-      L10n.applyLanguage(lang);
-      final item = Institution.find('CNCBI')!;
-      for (final brightness in Brightness.values) {
-        AppColors.applyBrightness(brightness);
-        await tester.pumpWidget(
-          MaterialApp(
-            theme: AppTheme.data(brightness),
-            home: Directionality(
-              textDirection: L10n.isRtl ? TextDirection.rtl : TextDirection.ltr,
-              child: MediaQuery(
-                data: const MediaQueryData(textScaler: TextScaler.linear(2)),
-                child: Scaffold(
-                  body: AssetCardFrame(
-                    institution: item,
-                    name: 'Travel savings and emergency fund',
-                    colorSeed: 'x',
-                    currency: 'USD',
-                    amount: r'$123,456.00',
-                    onTap: () {},
-                    trailing: const Icon(Icons.more_horiz),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        );
-        await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull);
-        expect(
-          tester.getCenter(find.text(item.displayName)).dy,
-          closeTo(
-            tester.getCenter(find.textContaining('Travel savings')).dy,
-            1,
-          ),
-        );
-        expect(find.text(r'$123,456.00'), findsOneWidget);
-        expect(find.text('USD'), findsNothing);
-        expect(find.byType(InstitutionIcon), findsOneWidget);
-      }
-    }
-  });
-
   testWidgets('地区文字在选中和未选中行保持末端对齐', (tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;

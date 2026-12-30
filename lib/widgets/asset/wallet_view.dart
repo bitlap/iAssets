@@ -82,7 +82,7 @@ extension _WalletView on AssetsPageState {
       child: ValueListenableBuilder<bool>(
         valueListenable: PrivacyService.instance.hideAmounts,
         builder: (context, _, _) {
-          final labels = <String, String>{};
+          final labels = <String>[];
           final counts = <String, int>{};
           for (final account in accounts) {
             final name = _accountName(account);
@@ -93,7 +93,7 @@ extension _WalletView on AssetsPageState {
                 account.id,
               ).where((v) => v != name),
             ].join(' · ');
-            labels[account.id] = label;
+            labels.add(label);
             counts[label] = (counts[label] ?? 0) + 1;
           }
           final filter = AppFilterDropdown<String>(
@@ -101,13 +101,24 @@ extension _WalletView on AssetsPageState {
             value: _accountFilter,
             items: [
               DropdownMenuItem(value: null, child: Text(L10n.t('cryptoAll'))),
-              for (final (index, entry) in labels.entries.indexed)
+              for (final (index, account) in accounts.indexed)
                 DropdownMenuItem(
-                  value: entry.key,
-                  child: Text(
-                    counts[entry.value] == 1
-                        ? entry.value
-                        : '${entry.value} · ${index + 1}',
+                  value: account.id,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: AppLayout.sectionGap,
+                    children: [
+                      if (Institution.find(account.institutionId)
+                          case final item?)
+                        InstitutionIcon(item, size: 20),
+                      Flexible(
+                        child: Text(
+                          counts[labels[index]] == 1
+                              ? labels[index]
+                              : '${labels[index]} · ${index + 1}',
+                        ),
+                      ),
+                    ],
                   ),
                 ),
             ],
@@ -130,49 +141,41 @@ extension _WalletView on AssetsPageState {
     );
   }
 
-  Widget _walletToolbar(bool wide) => Padding(
+  Widget _walletToolbar() => Padding(
     padding: const EdgeInsetsDirectional.fromSTEB(
       16,
       AppLayout.sectionGap,
-      12,
+      AppLayout.portfolioActionInset,
       0,
     ),
-    child: WalletSectionHeading(
-      L10n.t('cryptoAll'),
-      actions: _walletActions(wide),
-    ),
+    child: WalletSectionHeading(L10n.t('cryptoAll'), actions: _walletActions()),
   );
 
-  List<Widget> _walletActions(bool wide) => [
-    IconButton(
+  void _showAllActivity() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) =>
+            AssetActivityPage(allAccounts: true, walletDisplay: _display),
+      ),
+    );
+  }
+
+  List<Widget> _walletActions() => [
+    portfolioActionButton(
       key: const ValueKey('wallet-view'),
-      style: IconButton.styleFrom(
-        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      ),
-      constraints: const BoxConstraints.tightFor(
-        width: AppLayout.portfolioActionHeight,
-        height: AppLayout.portfolioActionHeight,
-      ),
       tooltip: L10n.t(_list ? 'walletCards' : 'walletList'),
-      icon: Icon(
-        _list ? Icons.style_outlined : Icons.format_list_bulleted,
-        color: AppColors.accent,
-      ),
+      icon: _list ? Icons.style_outlined : Icons.format_list_bulleted,
       onPressed: () {
         _resetExpansion();
         _updateDisplay('view', _list ? 'cards' : 'list');
       },
     ),
-    if (!wide && _assets.isEmpty)
-      IconButton(
-        key: const ValueKey('asset-activity'),
-        tooltip: L10n.t('activityTitle'),
-        icon: Icon(Icons.history, color: AppColors.accent),
-        onPressed: () => Navigator.push(
-          context,
-          MaterialPageRoute<void>(builder: (_) => const AssetActivityPage()),
-        ),
-      ),
+    portfolioActionButton(
+      key: const ValueKey('wallet-all-activity'),
+      tooltip: L10n.t('walletAllActivity'),
+      icon: Icons.history,
+      onPressed: _showAllActivity,
+    ),
   ];
 
   List<T> _ordered<T>(String key, Iterable<T> source, String Function(T) id) {
@@ -268,7 +271,12 @@ extension _WalletView on AssetsPageState {
             accepts: (value) => value != group,
             onDrop: (value) => moveGroup(value, group),
             child: Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 12, 0),
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                16,
+                0,
+                AppLayout.portfolioActionInset,
+                0,
+              ),
               child: Row(
                 children: [
                   Expanded(
@@ -302,7 +310,7 @@ extension _WalletView on AssetsPageState {
                       ),
                     ),
                   ),
-                  if (group == visible.first) ..._walletActions(wide),
+                  if (group == visible.first) ..._walletActions(),
                 ],
               ),
             ),

@@ -73,7 +73,7 @@ void main() {
               dividends: const {},
               stockRecordsReady: true,
               dashboard: (
-                load: () async => const (<Never>[], <Never>[], <Never>[]),
+                load: () async => const (<Never>[], <Never>[]),
                 stockValue: 0,
                 cryptoUsd: 0,
                 includeCrypto: false,
@@ -243,7 +243,7 @@ void main() {
               loadTerms: () async => [],
               stockRecordsReady: true,
               dashboard: (
-                load: () async => const (<Never>[], <Never>[], <Never>[]),
+                load: () async => const (<Never>[], <Never>[]),
                 stockValue: 0,
                 cryptoUsd: 0,
                 includeCrypto: false,

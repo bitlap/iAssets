@@ -1,3 +1,5 @@
+import 'support/wallet_test_actions.dart';
+
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
@@ -7,7 +9,7 @@ import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/asset_account.dart';
 import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/services/settings_service.dart';
-import 'package:assets/widgets/asset/asset_card.dart';
+import 'package:assets/widgets/asset/wallet_card.dart';
 import 'package:assets/widgets/asset/asset_dialogs.dart';
 import 'package:assets/widgets/asset/assets_page.dart';
 import 'package:material_ui/material_ui.dart';
@@ -336,21 +338,15 @@ void main() {
       await tester.runAsync(
         () => IcloudStorage.saveAssets([sample(autoRenew: false)]),
       );
-      await tester.pumpWidget(
-        host(const AssetsPage(stockTotalValue: 0, currency: 'USD')),
-      );
+      await tester.pumpWidget(host(const AssetsPage(currency: 'USD')));
       await settleStorage(tester);
-      await tester.tap(find.byKey(const ValueKey('section_timeDeposit')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('asset-actions-deposit')));
-      await tester.pumpAndSettle();
+      await openWalletAsset(tester, 'deposit');
       expect(find.text(L10n.t('reminderTitle')), findsOneWidget);
       expect(find.text(L10n.t('depositRollover')), findsNothing);
       await tester.tapAt(const Offset(4, 4));
       await tester.pumpAndSettle();
       for (final enabled in [true, false]) {
-        await tester.tap(find.byKey(const ValueKey('asset-actions-deposit')));
-        await tester.pumpAndSettle();
+        await openWalletAsset(tester, 'deposit');
         await tester.tap(find.text(L10n.t('assetEdit')));
         await tester.pumpAndSettle();
         expect(
@@ -363,22 +359,6 @@ void main() {
         await tester.pump();
         await tester.tap(find.text(AssetConfig.categorySave).last);
         await settleStorage(tester);
-        final card = tester.widget<AssetCardFrame>(find.byType(AssetCardFrame));
-        expect(card.detail!.contains(L10n.t('depositAutoRenew')), enabled);
-        expect(
-          card.detail,
-          contains(
-            DateFormat.yMd(L10n.intlLocale).format(DateTime(2100, 4, 15)),
-          ),
-        );
-        if (enabled) {
-          expect(
-            card.detail,
-            contains(
-              '${DateFormat.yMd(L10n.intlLocale).format(DateTime(2100, 4, 15))} · ${L10n.t('depositAutoRenew')}',
-            ),
-          );
-        }
         await tester.runAsync(() async {
           final saved =
               (await IcloudStorage.loadAssets()).single as TimeDeposit;
@@ -394,7 +374,7 @@ void main() {
   );
 
   testWidgets(
-    'automatic renewal card details remain complete in all languages at large text',
+    'automatic renewal wallet details remain complete in all languages at large text',
     (tester) async {
       tester.view.physicalSize = const Size(320, 1100);
       tester.view.devicePixelRatio = 1;
@@ -406,72 +386,22 @@ void main() {
       for (final language in L10n.languages.keys) {
         L10n.applyLanguage(language);
         await tester.pumpWidget(
-          host(
-            const AssetsPage(stockTotalValue: 0, currency: 'USD'),
-            key: ValueKey(language),
-          ),
+          host(const AssetsPage(currency: 'USD'), key: ValueKey(language)),
         );
         await settleStorage(tester);
-        await tester.ensureVisible(
-          find.byKey(const ValueKey('section_timeDeposit')),
+        await openWalletAsset(tester, 'deposit');
+        expect(
+          find.text(AssetConfig.depositAutoRenew),
+          findsOneWidget,
+          reason: language,
         );
-        await tester.tap(find.byKey(const ValueKey('section_timeDeposit')));
+        expect(
+          find.text(L10n.t('activityEnabled')),
+          findsWidgets,
+          reason: language,
+        );
+        await tester.binding.handlePopRoute();
         await tester.pumpAndSettle();
-        await tester.ensureVisible(find.byKey(const ValueKey('asset_deposit')));
-        final card = tester.widget<AssetCardFrame>(find.byType(AssetCardFrame));
-        expect(
-          card.detail,
-          contains(L10n.t('depositAutoRenew')),
-          reason: language,
-        );
-        expect(card.detailMaxLines, 3);
-        expect(card.fitDetailLines, isTrue);
-        final detailLines = card.detail!.split('\n');
-        expect(detailLines, hasLength(3));
-        expect(
-          detailLines[2],
-          contains(L10n.t('depositAutoRenew')),
-          reason: language,
-        );
-        expect(
-          detailLines[2],
-          contains(DateFormat.yMd(L10n.intlLocale).format(sample().endDate)),
-          reason: language,
-        );
-        expect(
-          detailLines[0],
-          isNot(contains(L10n.t('depositAutoRenew'))),
-          reason: language,
-        );
-        expect(detailLines[1], endsWith('%'), reason: language);
-        final detailText = find.text(card.detail!);
-        expect(tester.widget<Text>(detailText).softWrap, isFalse);
-        final detailRect = tester.getRect(detailText);
-        final amountRect = tester.getRect(
-          find.descendant(
-            of: find.byType(AssetCardFrame),
-            matching: find.text(card.amount),
-          ),
-        );
-        if (Directionality.of(tester.element(detailText)) ==
-            TextDirection.rtl) {
-          expect(
-            detailRect.right,
-            lessThanOrEqualTo(amountRect.left),
-            reason: language,
-          );
-        } else {
-          expect(
-            detailRect.left,
-            greaterThanOrEqualTo(amountRect.right),
-            reason: language,
-          );
-        }
-        expect(
-          detailRect.right,
-          lessThanOrEqualTo(tester.getRect(find.byType(AssetCardFrame)).right),
-          reason: language,
-        );
         expect(tester.takeException(), isNull, reason: language);
       }
       await tester.pumpWidget(const SizedBox.shrink());
@@ -482,30 +412,23 @@ void main() {
     'deposit delete commits before removing the card and can recover from failure',
     (tester) async {
       await tester.runAsync(() => IcloudStorage.saveAssets([sample()]));
-      await tester.pumpWidget(
-        host(const AssetsPage(stockTotalValue: 0, currency: 'USD')),
-      );
+      await tester.pumpWidget(host(const AssetsPage(currency: 'USD')));
       await settleStorage(tester);
-      await tester.tap(find.byKey(const ValueKey('section_timeDeposit')));
-      await tester.pumpAndSettle();
       final file = File('${storage.path}/asset_state.json');
       final backup = '${storage.path}/backup.json';
       final before = file.readAsStringSync();
       file.renameSync(backup);
       final blocker = Directory(file.path)..createSync();
       Future<void> delete() async {
-        await tester.drag(
-          find.byKey(const ValueKey('del_deposit')),
-          const Offset(-700, 0),
-        );
-        await tester.pumpAndSettle();
-        await tester.tap(find.text(AppConfig.btnDelete));
+        await openWalletAsset(tester, 'deposit');
+        await tapWalletAction(tester, AppConfig.btnDelete);
+        await tester.tap(find.text(AppConfig.btnDelete).last);
         await settleStorage(tester);
       }
 
       await delete();
       expect(find.text(L10n.t('operationStorageError')), findsWidgets);
-      expect(find.byKey(const ValueKey('asset_deposit')), findsOneWidget);
+      expect(find.byType(WalletCard), findsWidgets);
       expect(tester.takeException(), isNull);
       blocker.deleteSync();
       File(backup).renameSync(file.path);
@@ -513,7 +436,7 @@ void main() {
       await tester.pump(const Duration(seconds: 4));
       await tester.pumpAndSettle();
       await delete();
-      expect(find.byKey(const ValueKey('asset_deposit')), findsNothing);
+      expect(find.byType(WalletCard), findsNothing);
       expect(
         (jsonDecode(file.readAsStringSync()) as List).single['assets'],
         isEmpty,
@@ -531,18 +454,14 @@ void main() {
       await tester.runAsync(
         () => IcloudStorage.saveAssets([sample(autoRenew: false)]),
       );
-      await tester.pumpWidget(
-        host(const AssetsPage(stockTotalValue: 0, currency: 'USD')),
-      );
+      await tester.pumpWidget(host(const AssetsPage(currency: 'USD')));
       await settleStorage(tester);
-      await tester.tap(find.byKey(const ValueKey('section_timeDeposit')));
-      await tester.pumpAndSettle();
       final file = File('${storage.path}/asset_state.json');
+      final original = file.readAsStringSync();
       final backup = '${storage.path}/backup.json';
       file.renameSync(backup);
       final blocker = Directory(file.path)..createSync();
-      await tester.tap(find.byKey(const ValueKey('asset-actions-deposit')));
-      await tester.pumpAndSettle();
+      await openWalletAsset(tester, 'deposit');
       await tester.tap(find.text(L10n.t('assetEdit')));
       await tester.pumpAndSettle();
       await tester.ensureVisible(find.byType(SwitchListTile));
@@ -552,10 +471,7 @@ void main() {
       await tester.tap(find.text(AssetConfig.categorySave).last);
       await settleStorage(tester);
       expect(find.text(L10n.t('operationStorageError')), findsWidgets);
-      expect(
-        tester.widget<AssetCardFrame>(find.byType(AssetCardFrame)).detail,
-        isNot(contains(L10n.t('depositAutoRenew'))),
-      );
+      expect(File(backup).readAsStringSync(), original);
       blocker.deleteSync();
       File(backup).renameSync(file.path);
       await tester.pump(const Duration(seconds: 4));
@@ -569,10 +485,12 @@ void main() {
       await tester.pump();
       await tester.tap(find.text(AssetConfig.categorySave).last);
       await settleStorage(tester);
-      expect(
-        tester.widget<AssetCardFrame>(find.byType(AssetCardFrame)).detail,
-        contains(L10n.t('depositAutoRenew')),
-      );
+      await tester.runAsync(() async {
+        expect(
+          ((await IcloudStorage.loadAssets()).single as TimeDeposit).autoRenew,
+          isTrue,
+        );
+      });
       await tester.pump(const Duration(seconds: 4));
       await tester.pumpAndSettle();
       await tester.pumpWidget(const SizedBox.shrink());

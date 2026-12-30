@@ -5,7 +5,6 @@ import '../support/material_finders.dart';
 
 import 'dart:async';
 
-import 'package:assets/widgets/common/portfolio_section_heading.dart';
 import 'package:assets/widgets/common/portfolio_summary_content.dart';
 import 'package:assets/widgets/common/app_filter_dropdown.dart';
 import 'package:assets/widgets/common/empty_state_widget.dart';
@@ -25,7 +24,6 @@ import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/config/stock_config.dart';
 import 'package:assets/config/app_config.dart' show AppConfig;
-import 'package:assets/config/asset_config.dart';
 import 'package:assets/widgets/common/currency_selector.dart';
 import 'package:assets/widgets/common/form_sheet.dart';
 import 'package:assets/widgets/common/app_ui.dart';
@@ -223,7 +221,8 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        final title = tester.getRect(find.text(L10n.t('tradingAccount')));
+        expect(find.text(L10n.exchangeAccount), findsNothing);
+        final summary = tester.getRect(find.byType(SummaryCardFrame));
         if (width == 1024 && scale == 1) {
           final first = find.byKey(const ValueKey('account-option-one'));
           expect(tester.getRect(first).right, lessThanOrEqualTo(width / 2));
@@ -245,9 +244,18 @@ void main() {
         final pills = tester.getRect(
           find.widgetWithText(FilterPill, L10n.t('cryptoOverview')),
         );
-        expect(dropdown.top - title.bottom, closeTo(10, .01));
+        expect(dropdown.top - summary.bottom, closeTo(14, .01));
         expect(pills.top - dropdown.bottom, closeTo(14, .01));
         final remove = findTooltip(L10n.t('opMoreActions')).first;
+        final trigger = find.byKey(const ValueKey('account-menu-one'));
+        expect(tester.getSize(trigger), const Size.square(44));
+        expect(tester.getRect(trigger).right, closeTo(width - 12, .01));
+        final more = find.descendant(
+          of: trigger,
+          matching: find.byIcon(Icons.more_horiz),
+        );
+        expect(tester.getSize(more), const Size.square(24));
+        expect(tester.widget<Icon>(more).color, AppColors.accent);
         final account = find
             .ancestor(of: remove, matching: find.byType(Row))
             .first;
@@ -522,11 +530,7 @@ void main() {
       }
 
       void expectAccountContentSpacing() {
-        final heading = tester.getRect(find.byType(PortfolioSectionHeading));
-        final headingText = tester.getRect(find.text(L10n.t('tradingAccount')));
-        expect(heading.height, closeTo(headingText.height, .01));
-        expect(heading.left, 16);
-        expect(headingText.center.dy, closeTo(heading.center.dy, .01));
+        expect(find.text(L10n.exchangeAccount), findsNothing);
         final cards = find.byWidgetPredicate(
           (widget) =>
               widget is Container &&
@@ -897,6 +901,8 @@ void main() {
             ])
               categoryValueRect(L10n.t(key)).left,
           ];
+          expect(cryptoValueLefts[0], lessThan(cryptoValueLefts[1]));
+          expect(cryptoValueLefts[1], lessThan(cryptoValueLefts[2]));
           final futuresX = tester
               .getTopLeft(find.text(L10n.t('cryptoBreakdownFutures')))
               .dx;
@@ -920,44 +926,15 @@ void main() {
               theme: AppTheme.data(brightness),
               home: Scaffold(
                 body: SingleChildScrollView(
-                  child: AssetHeader(
-                    totalAssets: 1350,
-                    stockTotalValue: 200,
-                    cryptoTotalValue: 1050,
-                    cryptoIncomplete: true,
-                    cryptoUpdatedAt: time,
-                    currency: 'USD',
-                    totalsByType: const {},
-                  ),
+                  child: const AssetHeader(totalAssets: 100, currency: 'USD'),
                 ),
               ),
             ),
           );
           await tester.pumpAndSettle();
-          final assetValueLefts = [
-            for (final label in [
-              StockConfig.tabStock,
-              L10n.t('cryptoTitle'),
-              AssetConfig.depositWealthLabel,
-            ])
-              categoryValueRect(label).left,
-          ];
-          for (var i = 0; i < 3; i++) {
-            expect(cryptoValueLefts[i], closeTo(assetValueLefts[i], .01));
-          }
-          expect(find.text(L10n.t('cryptoTitle')), findsOneWidget);
-          expect(find.text(L10n.t('cryptoIncomplete')), findsNothing);
-          final header = tester.getRect(find.byType(AssetHeader));
-          final title = tester.getRect(find.text(StockConfig.assetTotalAssets));
-          final action = find.text(StockConfig.assetPositionRatioLabel);
+          expect(find.text(r'$100.00'), findsOneWidget);
+          expect(find.text(StockConfig.assetPositionRatioLabel), findsNothing);
           expect(find.byType(CurrencySelectorButton), findsNothing);
-          expect(title.top - header.top, inInclusiveRange(10.5, 12.5));
-          expect(action, findsOneWidget);
-          expect(tester.getRect(action).overlaps(title), isFalse);
-          expect(header.right, greaterThan(tester.getRect(action).right));
-          await tester.tap(action);
-          await tester.pumpAndSettle();
-          expect(find.text(StockConfig.assetOverallAssetsHelp), findsOneWidget);
           expect(tester.takeException(), isNull);
           await tester.pumpWidget(const SizedBox());
           store.dispose();

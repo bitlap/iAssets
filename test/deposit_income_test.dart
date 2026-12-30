@@ -6,7 +6,7 @@ import 'package:assets/services/demo/demo_portfolio.dart';
 import 'package:assets/services/privacy_service.dart';
 import 'package:assets/utils/asset_calculator.dart';
 import 'package:assets/utils/deposit_income.dart';
-import 'package:assets/widgets/asset/asset_card.dart';
+import 'package:assets/widgets/asset/wallet_card.dart';
 import 'package:assets/widgets/asset/asset_header.dart';
 import 'package:assets/widgets/asset/assets_page.dart';
 import 'package:assets/widgets/asset/deposit_income_sheet.dart';
@@ -133,13 +133,8 @@ void main() {
     localizationsDelegates: GlobalMaterialLocalizations.delegates,
     home: Scaffold(body: body),
   );
-  Widget header(List<TimeDeposit> deposits) => AssetHeader(
-    deposits: deposits,
-    totalAssets: 101800,
-    stockTotalValue: 0,
-    currency: 'USD',
-    totalsByType: const {},
-  );
+  Widget header(List<TimeDeposit> deposits) =>
+      AssetHeader(deposits: deposits, totalAssets: 101800, currency: 'USD');
   testWidgets('钱包页与单笔定期金额仍为到期本息，月均收益独立展示且可隐藏', (tester) async {
     L10n.applyLanguage('zh');
     final portfolio = DemoPortfolio(DateTime.now());
@@ -155,14 +150,14 @@ void main() {
       host(
         DemoScope(
           portfolio: portfolio,
-          child: const AssetsPage(stockTotalValue: 100, currency: 'USD'),
+          child: const AssetsPage(currency: 'USD'),
         ),
       ),
     );
     await tester.pumpAndSettle();
     expect(
       tester.widget<AssetHeader>(find.byType(AssetHeader)).totalAssets,
-      203700,
+      203600,
     );
     final row = find.byType(DepositIncomeRow);
     expect(
@@ -173,15 +168,9 @@ void main() {
       find.descendant(of: row, matching: find.text('1,800.00')),
       findsOneWidget,
     );
-    await tester.tap(find.byKey(const ValueKey('section_timeDeposit')));
-    await tester.pumpAndSettle();
-    final cards = tester.widgetList<AssetCardFrame>(
-      find.byType(AssetCardFrame),
-    );
+    final cards = tester.widgetList<WalletCard>(find.byType(WalletCard));
+    expect(cards.map((c) => c.asset.id).toSet(), {'sample-USD', 'expired'});
     expect(cards.map((c) => c.amount), everyElement(r'$101,800.00'));
-    expect(cards.map((c) => c.amountCaption).whereType<String>(), [
-      r'月均收益 $150.00',
-    ]);
     PrivacyService.instance.hideAmounts.value = true;
     await tester.pumpAndSettle();
     expect(find.textContaining(r'$150.00'), findsNothing);

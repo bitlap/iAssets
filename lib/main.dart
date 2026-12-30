@@ -770,7 +770,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     final cryptoUsd = includeCrypto ? _crypto.totalUsd.toDouble() : 0.0;
 
     final assetRevision = IcloudStorage.assetRevision.value;
-    final (assets, categories, _) = await AssetDataManager.loadCategoryState();
+    final (assets, categories) = await AssetDataManager.loadCategoryState();
     final fx = ExchangeRateService();
     if (!fx.canSample &&
         (assets.any(
@@ -858,8 +858,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       return;
     }
     try {
-      final (assets, categories, _) =
-          await AssetDataManager.loadCategoryState();
+      final (assets, categories) = await AssetDataManager.loadCategoryState();
       if (!mounted || generation != _widgetSnapshotGeneration) return;
       final other = AssetCalculator.calculateTotalAssets(
         assets,
@@ -1190,11 +1189,9 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                               currency: _selectedCurrency,
                             ),
                             AssetsPage(
-                              wallet: true,
                               key: _assetKey,
-                              stocks:
-                                  _stockKey.currentState?.stocks ?? const [],
-                              stockTotalValue: 0,
+                              stockCount:
+                                  _stockKey.currentState?.stocks.length ?? 0,
                               onRefreshValuation: () =>
                                   _sampleOverviewFromCurrentInputs(),
                               currency: _selectedCurrency,

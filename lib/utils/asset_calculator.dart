@@ -52,49 +52,4 @@ class AssetCalculator {
     }
     return sum;
   }
-
-  /// 按类型汇总资产价值
-  static Map<AssetType, double> getTotalByType(
-    List<AssetBase> assets,
-    String targetCurrency,
-  ) {
-    final totals = <AssetType, double>{};
-    for (final a in assets) {
-      totals.update(
-        a.type,
-        (v) => v + getAssetValue(a, targetCurrency),
-        ifAbsent: () => getAssetValue(a, targetCurrency),
-      );
-    }
-    return totals;
-  }
-
-  /// 排序资产列表
-  static List<AssetBase> sortAssets(
-    List<AssetBase> source,
-    String? sortColumn,
-    bool ascending,
-    String targetCurrency,
-  ) {
-    if (sortColumn == null) return source;
-    final sorted = List<AssetBase>.from(source);
-    sorted.sort((a, b) {
-      int cmp;
-      switch (sortColumn) {
-        case 'name':
-          cmp = a.name.compareTo(b.name);
-          break;
-        case 'amount':
-          cmp = getAssetValue(
-            a,
-            targetCurrency,
-          ).compareTo(getAssetValue(b, targetCurrency));
-          break;
-        default:
-          cmp = 0;
-      }
-      return ascending ? cmp : -cmp;
-    });
-    return sorted;
-  }
 }

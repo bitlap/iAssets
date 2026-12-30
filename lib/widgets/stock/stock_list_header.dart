@@ -1,5 +1,4 @@
 import '../../l10n/l10n.dart';
-import '../common/portfolio_section_heading.dart';
 import '../common/app_tap_surface.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -43,114 +42,122 @@ class StockListHeader extends StatelessWidget {
       ...MarketUtil.holdingMarkets.where(heldMarkets.contains),
       ...heldMarkets,
     };
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          PortfolioSectionHeading(
-            action: onHistory == null
-                ? null
-                : PortfolioHistoryButton(
-                    key: const ValueKey('closed-positions'),
-                    label: L10n.t('closedPositions'),
-                    fontSize: 16,
-                    onPressed: onHistory!,
-                  ),
-            title: Text(
-              StockConfig.stockMarketTitle,
-              style: TextStyles.sectionTitle,
-            ),
-          ),
-          const SizedBox(height: AppLayout.portfolioTitleGap),
-          if (accountFilter != null) ...[
-            accountFilter!,
-            const SizedBox(height: AppLayout.portfolioControlGap),
-          ],
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              spacing: AppLayout.sectionGap,
-              children: [
-                for (final market in markets)
-                  FilterPill(
-                    label: MarketUtil.marketLabel(
-                      market ?? MarketUtil.searchAll,
-                    ),
-                    selected: filterMarket == market,
-                    color: market == null
-                        ? null
-                        : StockStyle.marketColor(market),
-                    onTap: () => onMarketChanged(market),
-                  ),
-              ],
-            ),
-          ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (accountFilter != null) ...[
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10.5),
-            child: StockColumns(
-              name: AppTapSurface(
-                onTap: () => onColumnTap('name'),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: AlignmentDirectional.centerStart,
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Semantics(
+              label: StockConfig.stockMarketTitle,
+              child: accountFilter!,
+            ),
+          ),
+          const SizedBox(height: AppLayout.portfolioControlGap),
+        ],
+        Padding(
+          padding: EdgeInsetsDirectional.only(
+            start: 16,
+            end: onHistory == null ? 16 : AppLayout.portfolioActionInset,
+          ),
+          child: Row(
+            spacing: AppLayout.sectionGap,
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
                   child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.start,
+                    spacing: AppLayout.sectionGap,
                     children: [
-                      Text(
-                        StockConfig.homeStockHeader,
-                        style: TextStyles.body13.copyWith(
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.textSecondary,
-                        ),
-                      ),
-                      if (stockCount > 0) ...[
-                        const SizedBox(width: 4),
-                        Text(
-                          '($stockCount)',
-                          style: TextStyles.body13.copyWith(
-                            color: AppColors.textSecondary,
+                      for (final market in markets)
+                        FilterPill(
+                          label: MarketUtil.marketLabel(
+                            market ?? MarketUtil.searchAll,
                           ),
+                          selected: filterMarket == market,
+                          color: market == null
+                              ? null
+                              : StockStyle.marketColor(market),
+                          onTap: () => onMarketChanged(market),
                         ),
-                      ],
-                      SortIndicator(
-                        isActive: sortColumn == 'name',
-                        isAscending: sortAscending,
-                      ),
                     ],
                   ),
                 ),
               ),
-              holdings: AppTapSurface(
-                onTap: () => onColumnTap('holdings'),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      SortIndicator(
-                        isActive: sortColumn == 'holdings',
-                        isAscending: sortAscending,
+              if (onHistory != null)
+                portfolioActionButton(
+                  key: const ValueKey('closed-positions'),
+                  tooltip: L10n.t('closedPositions'),
+                  icon: Icons.history,
+                  onPressed: onHistory!,
+                ),
+            ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16 + 10.5),
+          child: StockColumns(
+            name: AppTapSurface(
+              onTap: () => onColumnTap('name'),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Text(
+                      StockConfig.homeStockHeader,
+                      style: TextStyles.body13.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.textSecondary,
                       ),
+                    ),
+                    if (stockCount > 0) ...[
+                      const SizedBox(width: 4),
                       Text(
-                        StockConfig.homeHoldingHeader,
+                        '($stockCount)',
                         style: TextStyles.body13.copyWith(
-                          fontWeight: FontWeight.w600,
                           color: AppColors.textSecondary,
                         ),
                       ),
                     ],
-                  ),
+                    SortIndicator(
+                      isActive: sortColumn == 'name',
+                      isAscending: sortAscending,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            holdings: AppTapSurface(
+              onTap: () => onColumnTap('holdings'),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerEnd,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    SortIndicator(
+                      isActive: sortColumn == 'holdings',
+                      isAscending: sortAscending,
+                    ),
+                    Text(
+                      StockConfig.homeHoldingHeader,
+                      style: TextStyles.body13.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

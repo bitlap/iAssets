@@ -24,9 +24,6 @@ class SettingsService {
   static const String keySyncSettings = 'sync_settings';
   static const String keyDefaultFeeType = 'default_fee_type';
   static const String keyDefaultFeeValue = 'default_fee_value';
-  static const String keyAssetSortColumn = 'asset_sort_column';
-  static const String keyAssetSortAscending = 'asset_sort_ascending';
-  static const String keyAssetSectionOrder = 'asset_section_order';
   static const String keyAssetCategories = 'asset_categories';
   static const String keyPreferredLanguage = 'preferred_language';
   static const String keyThemeMode = 'theme_mode';
@@ -237,36 +234,6 @@ class SettingsService {
     await _save();
   }
 
-  /// 读取资产排序列，null = 手动
-  static Future<String?> getAssetSortColumn() async {
-    final settings = await _load();
-    return settings[keyAssetSortColumn] as String?;
-  }
-
-  /// 保存资产排序列
-  static Future<void> setAssetSortColumn(String? column) async {
-    final settings = await _load();
-    if (column != null) {
-      settings[keyAssetSortColumn] = column;
-    } else {
-      settings.remove(keyAssetSortColumn);
-    }
-    await _save();
-  }
-
-  /// 读取资产排序方向，默认 false（降序）
-  static Future<bool> getAssetSortAscending() async {
-    final settings = await _load();
-    return settings[keyAssetSortAscending] as bool? ?? false;
-  }
-
-  /// 保存资产排序方向
-  static Future<void> setAssetSortAscending(bool ascending) async {
-    final settings = await _load();
-    settings[keyAssetSortAscending] = ascending;
-    await _save();
-  }
-
   static Future<Map<String, String>> walletPreferences() async {
     final data = (await _load())['walletDisplay'];
     return data is Map
@@ -282,23 +249,6 @@ class SettingsService {
 
   static Future<void> saveWalletPreferences(Map<String, String> values) async {
     (await _load())['walletDisplay'] = Map<String, String>.of(values);
-    await _save();
-  }
-
-  /// 读取资产分类顺序，默认 [cash, timeDeposit, wealthProduct]
-  static Future<List<String>> getAssetSectionOrder() async {
-    final settings = await _load();
-    final list = settings[keyAssetSectionOrder] as List<dynamic>?;
-    if (list != null && list.isNotEmpty) {
-      return list.cast<String>();
-    }
-    return ['cash', 'timeDeposit', 'wealthProduct'];
-  }
-
-  /// 保存资产分类顺序
-  static Future<void> setAssetSectionOrder(List<String> order) async {
-    final settings = await _load();
-    settings[keyAssetSectionOrder] = order;
     await _save();
   }
 

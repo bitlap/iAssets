@@ -40,7 +40,7 @@ AI 投研的[个股影响](ai-explore/report-data.md#如何看个股影响)沿�
 
 2026-12-18 股票卡片操作 `opChangeSecuritiesAccount` 按产品指定使用「修改证券账户」，只改变持仓的机构归属。英文 Change brokerage account 沿用 [Fidelity 证券账户介绍](https://www.fidelity.com/investing/brokerage-account) 的 Brokerage Account。股票与加密货币列表的共用标题仍为「交易账户」。其余语言为本应用菜单译文，未逐语种核对机构官网。
 
-2026-12-18 新增共用界面字段 `tradingAccount`。简中按产品约定使用「交易账户」。英文采用 Trading account，参照 [IBKR 账户说明](https://www.interactivebrokers.com/support/faq/content/ib-australia-account-types-product-1117409435) 中的 Trading Account。[币安演示交易说明](https://www.binance.com/en-NG/learn/binance-demo-trading) 分列 Spot 和 Futures Accounts。这里的标题用于股票机构归属和加密货币账户筛选，不改变产品名称、账户权限或现货及合约分类。其余语言为应用界面译文，未逐语种取得机构官方译名。
+2026-12-18 新增共用界面字段 `tradingAccount`。简中按产品约定使用「交易账户」。英文采用 Trading account，参照 [IBKR 账户说明](https://www.interactivebrokers.com/support/faq/content/ib-australia-account-types-product-1117409435) 中的 Trading Account。[币安演示交易说明](https://www.binance.com/en-NG/learn/binance-demo-trading) 分列 Spot 和 Futures Accounts。股票和加密货币首页的账户筛选框通过辅助功能朗读账户类型，框上方不重复显示标题。其余语言为应用界面译文，未逐语种取得机构官方译名。
 
 加密货币以币安官方帮助中心、交易界面及API字段定义为主要依据；OKX、Bybit专属账户和产品名称再核对各自官方文档。股票以Yahoo Finance帮助中心及证券交易所、券商等金融机构的术语为依据。不得用普通词典的字面含义替换行业惯用词，也不得因为界面中出现英文就认定漏译。修改须记录术语、目标语言、实际读取的来源正文、对应字段及理由。
 
@@ -82,7 +82,7 @@ App仍有持仓股票的盈亏包含部分卖出影响，并不等于纯未实�
 
 1. 导航和小组件使用同一短名称（`cryptoTitle`、`widgetCrypto`）。中英文、日文等分别沿用当地惯用词，避免把中文逐字翻译为数字形式的货币。
 2. 账户指用户已连接的交易所账户。`proBenefitCrypto` 和 `proFeatures` 保持一致。`proReasonCrypto`、`proCryptoTitle`、`proCryptoDescription`、`proBenefitCryptoDetail` 和 `proHeroSubtitle` 按句子处理单复数、词形和语气。连接说明明确只读范围，避免暗示能下单。
-3. `fxExposure` 与 `assetOverallAssetsHelp` 表示估值和分类，保留相应语言的资产类用语。英语标题用 Crypto，正文可用 cryptocurrency。法语可用 crypto 或 cryptomonnaie，不能把资产写作 cryptographie。葡语加密资产类别可写 criptoativos，账户用 contas de criptomoedas。阿拉伯语界面沿用商店文案的 العملات المشفرة，与来源的 العملات الرقمية 区分。
+3. `assetOverallAssetsHelp` 表示估值和分类，保留相应语言的资产类用语。英语标题用 Crypto，正文可用 cryptocurrency。法语可用 crypto 或 cryptomonnaie，不能把资产写作 cryptographie。葡语加密资产类别可写 criptoativos，账户用 contas de criptomoedas。阿拉伯语界面沿用商店文案的 العملات المشفرة，与来源的 العملات الرقمية 区分。
 4. 加密算法、API 凭证保护和备份加密按安全语境翻译。现货、合约、带单、跟单和 Long / Short 沿用交易所定义。语言切换不改变存储键、交易对代码、币种符号或估值方式。
 
 | 语言 | 导航与小组件 | Pro 权益 | 参考正文用词（按词形归纳） |
@@ -404,7 +404,7 @@ AI 投研的「个股影响」与关联股票优先采用持仓页名称，其�
 
 派息日期、除息日、存入日期和到期日属于业务日期，只按原年月日进行本地化展示，不将UTC零点转换到本地时区而提前或延后一天。日历、年度和月份标题保留相应语言的长日期格式；原生小组件使用语言对应的紧凑月日及含秒时间，并转换为本地时区。存储、API、备份时间及备份文件名继续使用稳定格式，不随界面语言重写。
 
-修改需覆盖所有 App 语言、时区跨日、大小屏与大字体；回归入口为 `test/date_time_display_test.dart`、`test/l10n_catalog_test.dart`、`test/asset_card_layout_test.dart`、记录／分析／汇率相关测试及原生 `testWidgetUpdateTimeUsesLocalizedDateAndSeconds`。自动化检查不代替所有语言的真机和辅助功能验收。
+修改需覆盖所有 App 语言、时区跨日、大小屏与大字体；回归入口为 `test/date_time_display_test.dart`、`test/l10n_catalog_test.dart`、`test/wallet_test.dart`、记录／分析／汇率相关测试及原生 `testWidgetUpdateTimeUsesLocalizedDateAndSeconds`。自动化检查不代替所有语言的真机和辅助功能验收。
 
 ## 更新与验证
 

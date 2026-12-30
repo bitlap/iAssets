@@ -13,7 +13,6 @@ const hongKongText = <String, String>{
   'incomeDividends': '股息',
   'incomeNote': '定期存款只計利息，不包括本金。登記入帳不會增加總資產。',
   'fxCurrency': '按貨幣',
-  'fxExposure': '按計價貨幣分類。加密貨幣另列，不計入美元。',
   'depositMonthlySummary': '定期存款月均收益',
   'depositIncome': '定期存款收益',
   'depositIncomeNote': '總資產已包含未到期定期存款的預計利息，實際收益以銀行結息為準。',

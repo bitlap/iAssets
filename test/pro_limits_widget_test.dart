@@ -82,7 +82,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
-            body: AssetsPage(key: key, stockTotalValue: 0, currency: 'USD'),
+            body: AssetsPage(key: key, currency: 'USD'),
           ),
         ),
       );

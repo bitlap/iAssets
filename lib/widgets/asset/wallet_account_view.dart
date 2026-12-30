@@ -149,7 +149,7 @@ extension _WalletAccountView on AssetsPageState {
     var digits = allowDigits ? _display['digits.$id'] ?? '' : '';
     final cards = _bankCards;
     bool duplicate() =>
-        cards?.conflicts(account.institutionId, id, alias, digits) ?? false;
+        cards.conflicts(account.institutionId, id, alias, digits);
     final saved = await showAppBottomSheet<bool>(
       context: context,
       builder: (sheet) {

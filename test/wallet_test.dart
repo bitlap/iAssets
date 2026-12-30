@@ -10,7 +10,6 @@ import 'package:assets/widgets/common/portfolio_summary_content.dart';
 import 'package:assets/widgets/common/summary_metric.dart';
 import 'package:assets/widgets/asset/wallet_account.dart';
 import 'package:assets/models/asset_activity.dart';
-import 'package:assets/widgets/asset/currency_distribution.dart';
 import 'package:assets/utils/currency_util.dart';
 import 'package:assets/services/settings_service.dart';
 
@@ -245,9 +244,7 @@ void main() {
       DemoScope(
         portfolio: demo,
         child: const MaterialApp(
-          home: Scaffold(
-            body: AssetsPage(wallet: true, stockTotalValue: 0, currency: 'USD'),
-          ),
+          home: Scaffold(body: AssetsPage(currency: 'USD')),
         ),
       ),
     );
@@ -373,9 +370,7 @@ void main() {
       DemoScope(
         portfolio: demo,
         child: const MaterialApp(
-          home: Scaffold(
-            body: AssetsPage(wallet: true, stockTotalValue: 0, currency: 'USD'),
-          ),
+          home: Scaffold(body: AssetsPage(currency: 'USD')),
         ),
       ),
     );
@@ -436,9 +431,7 @@ void main() {
       DemoScope(
         portfolio: demo,
         child: const MaterialApp(
-          home: Scaffold(
-            body: AssetsPage(wallet: true, stockTotalValue: 0, currency: 'USD'),
-          ),
+          home: Scaffold(body: AssetsPage(currency: 'USD')),
         ),
       ),
     );
@@ -462,9 +455,35 @@ void main() {
 
     void verifySpacing() {
       final toggle = tester.getRect(keyed('wallet-view'));
+      expect(toggle.size, const Size.square(44));
+      final history = tester.getRect(keyed('wallet-all-activity'));
+      expect(history.size, const Size.square(44));
+      expect(history.right, 390 - 12);
+      expect(history.center.dy, toggle.center.dy);
+      expect(history.left, toggle.right);
+      expect(
+        tester.getSize(
+          find.descendant(
+            of: keyed('wallet-all-activity'),
+            matching: find.byIcon(Icons.history),
+          ),
+        ),
+        const Size.square(24),
+      );
+      expect(
+        tester.getSize(
+          find.descendant(
+            of: keyed('wallet-view'),
+            matching: find.byType(Icon),
+          ),
+        ),
+        const Size.square(24),
+      );
       final filter = tester.getRect(keyed('wallet-account-filter'));
       expect(filter.left, 16);
       expect(filter.right, 390 - 16);
+      final header = tester.getRect(find.byType(SummaryCardFrame));
+      expect(filter.top - header.bottom, closeTo(14, .01));
       final first = tester.getRect(
         find.text(L10n.t(WalletGroup.brokerage.label)),
       );
@@ -499,12 +518,23 @@ void main() {
     final original = amount();
     Future<void> select(String? id) async {
       final dropdown = tester.widget<AppFilterDropdown<String>>(filter);
-      final label =
-          (dropdown.items.singleWhere((item) => item.value == id).child as Text)
-              .data!;
+      final option = dropdown.items
+          .singleWhere((item) => item.value == id)
+          .child;
       await tester.tap(filter);
       await tester.pumpAndSettle();
-      await tester.tap(find.text(label).last);
+      if (id != null) {
+        final bank = find.byWidget(option);
+        final icon = find.descendant(
+          of: bank,
+          matching: find.byType(InstitutionIcon),
+        );
+        expect(tester.widget<InstitutionIcon>(icon).item.id, 'CMB');
+        expect(tester.getSize(icon), const Size.square(20));
+        await tester.tap(bank);
+      } else {
+        await tester.tap(find.text((option as Text).data!).last);
+      }
       await tester.pumpAndSettle();
       expect(amount(), original);
       expect(
@@ -690,15 +720,7 @@ void main() {
       DemoScope(
         portfolio: demo,
         child: const MaterialApp(
-          home: Scaffold(
-            body: AssetsPage(
-              wallet: true,
-              stockTotalValue: 500,
-              cryptoTotalValue: 200,
-              cryptoIncomplete: true,
-              currency: 'USD',
-            ),
-          ),
+          home: Scaffold(body: AssetsPage(currency: 'USD')),
         ),
       ),
     );
@@ -792,7 +814,7 @@ void main() {
     );
     await tester.tap(find.text(PortfolioSummaryContent.allAccountsTitle));
     await tester.pumpAndSettle();
-    expect(find.byType(CurrencyDistribution), findsNothing);
+
     expect((await demo.loadAssets()).map((a) => a.id), ['a', 'b', 'c', 'd']);
   });
 
@@ -850,9 +872,7 @@ void main() {
       DemoScope(
         portfolio: demo,
         child: const MaterialApp(
-          home: Scaffold(
-            body: AssetsPage(wallet: true, stockTotalValue: 0, currency: 'USD'),
-          ),
+          home: Scaffold(body: AssetsPage(currency: 'USD')),
         ),
       ),
     );
@@ -885,6 +905,11 @@ void main() {
     expect(selected().asset.id, 'due');
     expect(key('member-due'), findsOneWidget);
     expect(key('next'), findsNothing);
+    expect(key('all-activity').hitTestable(), findsOneWidget);
+    expect(
+      tester.getRect(key('all-activity')).left,
+      tester.getRect(key('view')).right,
+    );
     tester.view.physicalSize = const Size(320, 780);
     await tester.pumpAndSettle();
     expect(key('member-next'), findsNothing);
@@ -918,9 +943,7 @@ void main() {
       DemoScope(
         portfolio: demo,
         child: const MaterialApp(
-          home: Scaffold(
-            body: AssetsPage(wallet: true, stockTotalValue: 0, currency: 'USD'),
-          ),
+          home: Scaffold(body: AssetsPage(currency: 'USD')),
         ),
       ),
     );
@@ -985,9 +1008,7 @@ void main() {
       DemoScope(
         portfolio: demo,
         child: const MaterialApp(
-          home: Scaffold(
-            body: AssetsPage(wallet: true, stockTotalValue: 0, currency: 'USD'),
-          ),
+          home: Scaffold(body: AssetsPage(currency: 'USD')),
         ),
       ),
     );
@@ -1075,9 +1096,7 @@ void main() {
       DemoScope(
         portfolio: demo,
         child: const MaterialApp(
-          home: Scaffold(
-            body: AssetsPage(wallet: true, stockTotalValue: 0, currency: 'USD'),
-          ),
+          home: Scaffold(body: AssetsPage(currency: 'USD')),
         ),
       ),
     );

@@ -1,3 +1,8 @@
+import 'package:assets/widgets/asset/asset_activity_page.dart';
+import 'package:assets/widgets/common/app_filter_dropdown.dart';
+import 'package:assets/models/asset_account.dart';
+import 'package:assets/widgets/analysis/analysis_page.dart';
+import 'package:assets/widgets/asset/asset_details.dart';
 import 'package:flutter/services.dart';
 import 'package:assets/widgets/explore/explore_page.dart';
 
@@ -86,6 +91,93 @@ void main() {
     await tester.pump(const Duration(seconds: 5));
     await drainStorage(tester);
   }, variant: const TargetPlatformVariant({TargetPlatform.iOS}));
+
+  testWidgets('钱包视图切换旁可查已删除银行卡的变动，仍有其他资产时也能打开', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(390, 844);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    final sample = DemoPortfolio(DateTime.now());
+    addTearDown(sample.crypto.dispose);
+    addTearDown(sample.dividendEstimatesRevision.dispose);
+    final active = CashAccount(id: 'active', name: 'Savings', balance: 500);
+    await sample.saveAssets([
+      active,
+      CashAccount(
+        id: 'closed',
+        institutionId: 'CMB',
+        name: 'Closed bank',
+        balance: 50,
+      ),
+    ]);
+    await sample.saveAssets([active]);
+    await tester.pumpWidget(DemoScope(portfolio: sample, child: const MyApp()));
+    await tester.pumpAndSettle();
+    final bar = tester.widget<FloatingBottomBar>(
+      find.byType(FloatingBottomBar),
+    );
+    bar.onSelected(3);
+    await tester.pumpAndSettle();
+    final history = find.byKey(const ValueKey('wallet-all-activity'));
+    expect(
+      tester.getRect(history).left,
+      tester.getRect(find.byKey(const ValueKey('wallet-view'))).right,
+    );
+    await tester.tap(history);
+    await tester.pumpAndSettle();
+    final page = find.byType(AssetActivityPage);
+    expect(tester.widget<AssetActivityPage>(page).account, isNull);
+    expect(
+      tester
+          .widget<AppFilterDropdown<int>>(find.byType(AppFilterDropdown<int>))
+          .value,
+      0,
+    );
+    final filter = tester.widget<AppFilterDropdown<String>>(
+      find.byType(AppFilterDropdown<String>),
+    );
+    expect(
+      filter.items.map((it) => it.value),
+      containsAll(['active', 'closed']),
+    );
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('wallet-view')), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('分析页的定期入口定位到钱包中对应的单笔资产', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(390, 844);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    final sample = DemoPortfolio(DateTime.now());
+    addTearDown(sample.crypto.dispose);
+    addTearDown(sample.dividendEstimatesRevision.dispose);
+    final deposit = (await sample.loadAssets()).whereType<TimeDeposit>().first;
+    await tester.pumpWidget(DemoScope(portfolio: sample, child: const MyApp()));
+    await tester.pumpAndSettle();
+    final bar = tester.widget<FloatingBottomBar>(
+      find.byType(FloatingBottomBar),
+    );
+    await tester.tap(
+      find.descendant(
+        of: find.byType(FloatingBottomBar),
+        matching: find.text(bar.labels.first),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final analysis = tester.widget<AnalysisPage>(
+      find.byType(AnalysisPage, skipOffstage: false),
+    );
+    analysis.onDeposit!(deposit.id);
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<AssetDetails>(find.byType(AssetDetails)).asset.id,
+      deposit.id,
+    );
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
 
   testWidgets(
     '演示组合从股票卡片打开 AI 投研，返回仍在股票页',

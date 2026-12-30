@@ -18,8 +18,9 @@ import 'package:flutter_localizations/flutter_localizations.dart'
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart' hide TextDirection;
-import 'package:assets/widgets/asset/asset_card.dart';
 import 'package:assets/widgets/asset/asset_header.dart';
+import 'package:assets/widgets/asset/wallet_card.dart';
+import 'package:assets/models/asset_account.dart';
 import 'package:assets/widgets/stock/stock_header_card.dart';
 import 'package:assets/widgets/stock/stock_card.dart';
 
@@ -113,12 +114,10 @@ void main() {
         for (final count in [0, 1, 2, 3, 5, 11, 21]) {
           for (final text in [
             AssetConfig.monthDuration(count),
-            AssetConfig.remainingDays(count),
             L10n.counted('dividendRecordCount', count),
           ]) {
             expect(text, isNot(contains('{')), reason: '$language/$count');
             expect(text, isNot(contains('durationMonths')), reason: language);
-            expect(text, isNot(contains('daysRemaining')), reason: language);
             expect(
               text,
               isNot(contains('dividendRecordCount')),
@@ -141,12 +140,10 @@ void main() {
       L10n.applyLanguage('en');
       expect(AssetConfig.monthDuration(1), '1 month');
       expect(AssetConfig.monthDuration(12), '12 months');
-      expect(AssetConfig.remainingDays(1), '1 day left');
       L10n.applyLanguage('ru');
       expect(AssetConfig.monthDuration(1), '1 месяц');
       expect(AssetConfig.monthDuration(3), '3 месяца');
       expect(AssetConfig.monthDuration(12), '12 месяцев');
-      expect(AssetConfig.remainingDays(21), 'Остался 21 день');
       expect(L10n.counted('dividendRecordCount', 3), 'записи о дивидендах');
       L10n.applyLanguage('pl');
       expect(AssetConfig.monthDuration(3), '3 miesiące');
@@ -452,12 +449,7 @@ void main() {
                     ),
                     totalSellAmount: 0,
                   ),
-                  AssetHeader(
-                    totalAssets: 100,
-                    stockTotalValue: 50,
-                    currency: 'USD',
-                    totalsByType: const {},
-                  ),
+                  AssetHeader(totalAssets: 100, currency: 'USD'),
                   StockCard(
                     stock: stock(),
                     isExpanded: true,
@@ -468,14 +460,20 @@ void main() {
                     onDividend: () {},
                     onMoreTap: (_) {},
                   ),
-                  AssetCardFrame(
-                    name: 'Savings',
-                    colorSeed: 'Savings',
-                    currency: 'USD',
-                    amount: CurrencyUtil.formatCompact(1234567),
-                    detail: L10n.t('daysRemaining').replaceAll('{days}', '186'),
-                    onTap: () {},
-                  ),
+                  for (final list in [false, true])
+                    WalletCard(
+                      asset: CashAccount(id: 'cash', currency: 'USD'),
+                      name: 'Savings',
+                      amount: CurrencyUtil.formatMoney(1234567, 'USD'),
+                      categoryLabel: AssetConfig.cash,
+                      assetCountLabel: AssetConfig.assetCountLabel.replaceAll(
+                        '{count}',
+                        '1',
+                      ),
+                      face: WalletFace.ruby,
+                      list: list,
+                      onTap: () {},
+                    ),
                 ],
               ),
             ),
