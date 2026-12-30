@@ -1,5 +1,5 @@
-• Revisa las sugerencias al pie del informe. Señala una omisión en tu comentario y anota un indicador que quieras seguir.
-• Activa la memoria a largo plazo y guarda los cambios. Comprueba si el siguiente informe relacionado aborda la omisión y contrasta el indicador con datos nuevos.
+• Genera los tres tipos de informe para las acciones vinculadas. Revisa el impacto, las estrellas y las fuentes de cada acción.
+• Cambia el tema y el idioma. Comprueba que cada selección aparezca debajo de su título en Ajustes.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no pueden importar copias con datos de cuentas en formato 4. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

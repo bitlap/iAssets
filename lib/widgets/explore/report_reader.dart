@@ -1,5 +1,20 @@
 part of 'explore_page.dart';
 
+Widget _reportCitation(
+  int index,
+  PublicEvidence event,
+  ValueChanged<PublicEvidence> open,
+) => ActionChip(
+  backgroundColor: AppColors.surfaceMuted,
+  surfaceTintColor: Colors.transparent,
+  side: BorderSide.none,
+  labelStyle: TextStyles.filterLabel.copyWith(color: AppColors.textPrimary),
+  label: Text('[${_count(index + 1)}]', overflow: TextOverflow.ellipsis),
+  tooltip: event.fact,
+  visualDensity: VisualDensity.compact,
+  onPressed: () => open(event),
+);
+
 typedef _ReportNotebook = ({
   ResearchAgent Function() read,
   Future<void> Function() stopSharing,
@@ -157,6 +172,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
     );
     return DetailPanel.list(
       child: ExpansionTile(
+        minTileHeight: AppOptionSpacing.height,
         key: const ValueKey('report-prompts'),
         tilePadding: EdgeInsets.zero,
         shape: const Border(),
@@ -175,6 +191,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
           ],
           if (localized != saved)
             ExpansionTile(
+              minTileHeight: AppOptionSpacing.height,
               key: const ValueKey('original-report-prompts'),
               tilePadding: EdgeInsets.zero,
               shape: const Border(),
@@ -182,7 +199,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
               expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
               title: Text(
                 '${L10n.t("showOriginalText")} · ${report.locale}',
-                style: _ExploreText.detail,
+                style: _ExploreText.title,
               ),
               children: [
                 if (localized.role != saved.role)
@@ -203,9 +220,10 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
     final delta = prior == null ? null : r.changesFrom(prior);
     final domains = audit.hosts.toList()..sort();
     return ExpansionTile(
+      minTileHeight: AppOptionSpacing.height,
       key: ValueKey('audit-${r.key}'),
       tilePadding: EdgeInsets.zero,
-      childrenPadding: const EdgeInsets.only(bottom: 12),
+      childrenPadding: const EdgeInsets.only(bottom: AppFormSpacing.action),
       shape: const Border(),
       collapsedShape: const Border(),
       title: _sectionHeading(Icons.fact_check_outlined, L10n.t(audit.label)),
@@ -418,6 +436,10 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                           ),
                       ],
                     ),
+                    if (r.impacts.isNotEmpty) ...[
+                      const AppDivider(height: 1),
+                      _ReportImpacts(desk, r, _open),
+                    ],
                     if (insights.isNotEmpty) const AppDivider(height: 1),
                     if (stale)
                       Text(
@@ -434,9 +456,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                         child: _ReadingText(
                           desk,
                           c.text,
-                          style:
-                              (i == 0 ? _ExploreText.title : _ExploreText.body)
-                                  .copyWith(height: 1.48),
+                          style: i == 0 ? _ExploreText.lead : _ExploreText.body,
                         ),
                       ),
                       Wrap(
@@ -444,21 +464,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                         children: [
                           for (final (index, event) in cited.indexed)
                             if (c.evidenceIds.contains(event.id))
-                              ActionChip(
-                                backgroundColor: AppColors.surfaceMuted,
-                                surfaceTintColor: Colors.transparent,
-                                side: BorderSide.none,
-                                labelStyle: TextStyles.filterLabel.copyWith(
-                                  color: AppColors.textPrimary,
-                                ),
-                                label: Text(
-                                  '[${index + 1}]',
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                                tooltip: event.fact,
-                                visualDensity: VisualDensity.compact,
-                                onPressed: () => _open(event),
-                              ),
+                              _reportCitation(index, event, _open),
                         ],
                       ),
                     ],
@@ -571,10 +577,9 @@ class _ReportItemsState extends State<_ReportItems> {
     child: Material(
       type: MaterialType.transparency,
       child: ExpansionTile(
+        minTileHeight: AppOptionSpacing.height,
         key: ValueKey(widget.sectionKey),
-        tilePadding: const EdgeInsets.symmetric(
-          vertical: AppLayout.listItemGap,
-        ),
+        tilePadding: EdgeInsets.zero,
         shape: const Border(),
         collapsedShape: const Border(),
         title: _sectionHeading(

@@ -1,5 +1,18 @@
 /// 英文字符串表
 const Map<String, String> stringsEn = {
+  "stockImpactTitle": "Impact by stock",
+  "impact_positive": "Positive",
+  "impact_negative": "Negative",
+  "impact_neutral": "No material impact",
+  "impact_uncertain": "Unclear",
+  "impactLevel1": "Low",
+  "impactLevel2": "Moderate",
+  "impactLevel3": "High",
+  "impact_stronger": "Stronger",
+  "impact_weaker": "Weaker",
+  "impact_stable": "Stable",
+  "impact_reversed": "Reversed",
+  "stockImpactGuide": "Stars reflect the potential impact on the business, not the expected share price move or confidence in the assessment.",
   "selectModelAction": "Select model",
   "stopSharing": "Stop sharing existing memories",
   "stopSharingHint": "Future reports will exclude previously shared notes and feedback. Local copies are kept.",

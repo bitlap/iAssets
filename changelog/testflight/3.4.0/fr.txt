@@ -1,5 +1,5 @@
-• Consultez les indications sous le rapport. Signalez un oubli dans votre commentaire et notez un indicateur à suivre.
-• Activez la mémoire à long terme et enregistrez. Vérifiez si le prochain rapport pertinent traite cet oubli et examine l’indicateur à partir de nouvelles données.
+• Générez les trois types de rapports pour les actions associées. Vérifiez l’impact, les étoiles et les justifications pour chaque action.
+• Changez de thème et de langue. Vérifiez que chaque choix s’affiche sous son intitulé dans les réglages.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

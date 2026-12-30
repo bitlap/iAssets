@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsAr = {
+  "stockImpactTitle": "الأثر حسب السهم",
+  "impact_positive": "إيجابي",
+  "impact_negative": "سلبي",
+  "impact_neutral": "لا أثر ملحوظ",
+  "impact_uncertain": "غير واضح",
+  "impactLevel1": "طفيف",
+  "impactLevel2": "متوسط",
+  "impactLevel3": "كبير",
+  "impact_stronger": "ازداد",
+  "impact_weaker": "تراجع",
+  "impact_stable": "مستقر",
+  "impact_reversed": "انعكس",
+  "stockImpactGuide": "تبيّن النجوم حجم الأثر المحتمل على أعمال الشركة، ولا تعبّر عن تغيّر سعر السهم أو درجة الثقة في التقييم.",
   "selectModelAction": "اختيار النموذج",
   "stopSharing": "إيقاف المشاركة",
   "stopSharingHint": "تبقى الملاحظات والتقييمات الحالية على الجهاز ولن تُستخدم في التقارير القادمة.",

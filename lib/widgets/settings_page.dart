@@ -218,16 +218,14 @@ class _SettingsPageState extends State<SettingsPage> {
           ListenableBuilder(
             listenable: ProService.instance,
             builder: (context, _) => ListTile(
-              // 不叠加 ListTile 的默认双行高度；组间留白由下方统一控制。
-              minTileHeight: 44,
-              minVerticalPadding: 0,
+              minTileHeight: AppOptionSpacing.height,
               leading: Icon(
                 Icons.workspace_premium_outlined,
                 color: AppColors.accent,
               ),
-              title: const Text('iAssets Pro'),
-              subtitle: Text(
-                L10n.t(
+              title: SettingsLabel(
+                'iAssets Pro',
+                detail: L10n.t(
                   ProService.instance.isInternal
                       ? 'internalPro'
                       : ProService.instance.kind == 'legacy'
@@ -300,6 +298,7 @@ class _SettingsPageState extends State<SettingsPage> {
               icon: Icons.notifications_none_rounded,
               iconColor: AppColors.accent,
               label: L10n.t('reminderTitle'),
+              subtitle: L10n.t('reminderPrivacy'),
               onTap: () => Navigator.of(
                 context,
               ).push(MaterialPageRoute(builder: (_) => const ReminderPage())),
@@ -320,88 +319,100 @@ class _SettingsPageState extends State<SettingsPage> {
       color: Colors.transparent,
       borderRadius: BorderRadius.circular(14),
       clipBehavior: Clip.antiAlias,
-      child: Column(
-        children: [
-          ValueListenableBuilder<bool>(
-            valueListenable: PrivacyService.instance.biometricLock,
-            builder: (context, enabled, _) => appSwitchTile(
-              secondary: Icon(Icons.fingerprint, color: AppColors.accent),
-              title: Text(
-                L10n.t('privacyBiometricLock'),
-                style: TextStyles.bodyMedium,
-              ),
-              subtitle: Text(
-                L10n.t('privacyBiometricHint'),
-                style: TextStyles.body13Grey,
-              ),
-              value: enabled,
-              onChanged: (value) async {
-                try {
-                  if (value) {
-                    final result = await PrivacyService.instance
-                        .enableBiometricLock(L10n.t('privacyAuthReason'));
-                    if (result == BiometricSetupResult.enabled &&
-                        context.mounted) {
-                      CenterToast.saved(context);
+      child: ListTileTheme.merge(
+        minLeadingWidth: 32,
+        horizontalTitleGap: 10,
+        minVerticalPadding: AppOptionSpacing.vertical,
+        child: Column(
+          children: [
+            ValueListenableBuilder<bool>(
+              valueListenable: PrivacyService.instance.biometricLock,
+              builder: (context, enabled, _) => appSwitchTile(
+                contentPadding: const EdgeInsetsDirectional.fromSTEB(
+                  14,
+                  0,
+                  8,
+                  0,
+                ),
+                secondary: _settingsIcon(Icons.fingerprint, AppColors.accent),
+                title: SettingsLabel(
+                  L10n.t('privacyBiometricLock'),
+                  detail: L10n.t('privacyBiometricHint'),
+                ),
+                value: enabled,
+                onChanged: (value) async {
+                  try {
+                    if (value) {
+                      final result = await PrivacyService.instance
+                          .enableBiometricLock(L10n.t('privacyAuthReason'));
+                      if (result == BiometricSetupResult.enabled &&
+                          context.mounted) {
+                        CenterToast.saved(context);
+                      }
+                      if (result != BiometricSetupResult.enabled &&
+                          context.mounted) {
+                        CenterToast.warning(
+                          context,
+                          L10n.t(
+                            result == BiometricSetupResult.unavailable
+                                ? 'privacyUnavailable'
+                                : 'privacyAuthCanceled',
+                          ),
+                        );
+                      }
+                    } else {
+                      await PrivacyService.instance.disableBiometricLock();
+                      if (context.mounted) CenterToast.saved(context);
                     }
-                    if (result != BiometricSetupResult.enabled &&
-                        context.mounted) {
-                      CenterToast.warning(
+                  } catch (error) {
+                    if (context.mounted) {
+                      CenterToast.failure(
                         context,
-                        L10n.t(
-                          result == BiometricSetupResult.unavailable
-                              ? 'privacyUnavailable'
-                              : 'privacyAuthCanceled',
-                        ),
+                        error,
+                        message: L10n.t('privacyAuthFailed'),
                       );
                     }
-                  } else {
-                    await PrivacyService.instance.disableBiometricLock();
+                  }
+                },
+              ),
+            ),
+            _buildGroupDivider(),
+            ValueListenableBuilder<bool>(
+              valueListenable: PrivacyService.instance.hideAmounts,
+              builder: (context, hidden, _) => appSwitchTile(
+                contentPadding: const EdgeInsetsDirectional.fromSTEB(
+                  14,
+                  0,
+                  8,
+                  0,
+                ),
+                secondary: _settingsIcon(
+                  Icons.shield_outlined,
+                  AppColors.accent,
+                ),
+                title: SettingsLabel(
+                  L10n.t('privacyHideAmounts'),
+                  detail: L10n.t('privacyHideHint'),
+                ),
+                value: hidden,
+                onChanged: (value) async {
+                  try {
+                    await PrivacyService.instance.setHideAmounts(value);
                     if (context.mounted) CenterToast.saved(context);
+                  } catch (error) {
+                    if (context.mounted) {
+                      CenterToast.failure(
+                        context,
+                        error,
+                        message: L10n.t('privacySaveFailed'),
+                      );
+                    }
                   }
-                } catch (error) {
-                  if (context.mounted) {
-                    CenterToast.failure(
-                      context,
-                      error,
-                      message: L10n.t('privacyAuthFailed'),
-                    );
-                  }
-                }
-              },
-            ),
-          ),
-          _buildGroupDivider(),
-          ValueListenableBuilder<bool>(
-            valueListenable: PrivacyService.instance.hideAmounts,
-            builder: (context, hidden, _) => appSwitchTile(
-              secondary: Icon(Icons.shield_outlined, color: AppColors.accent),
-              title: Text(
-                L10n.t('privacyHideAmounts'),
-                style: TextStyles.bodyMedium,
+                },
               ),
-              subtitle: Text(
-                L10n.t('privacyHideHint'),
-                style: TextStyles.body13Grey,
-              ),
-              value: hidden,
-              onChanged: (value) async {
-                try {
-                  await PrivacyService.instance.setHideAmounts(value);
-                  if (context.mounted) CenterToast.saved(context);
-                } catch (error) {
-                  if (context.mounted) {
-                    CenterToast.failure(
-                      context,
-                      error,
-                      message: L10n.t('privacySaveFailed'),
-                    );
-                  }
-                }
-              },
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     ),
   );
@@ -427,9 +438,9 @@ class _SettingsPageState extends State<SettingsPage> {
           ),
           const SizedBox(width: 10),
           Expanded(
-            child: Text(
+            child: SettingsLabel(
               SettingsConfig.redUpGreenDown,
-              style: TextStyles.bodyMedium,
+              detail: "${L10n.t('widgetStocks')} · ${L10n.t('widgetCrypto')}",
             ),
           ),
           Switch(
@@ -493,30 +504,9 @@ class _SettingsPageState extends State<SettingsPage> {
         childrenPadding: EdgeInsets.zero,
         title: Row(
           children: [
-            Container(
-              width: 32,
-              height: 32,
-              decoration: BoxDecoration(
-                color: AppColors.accent.withValues(alpha: 0.15),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Icon(icon, size: 18, color: AppColors.accent),
-            ),
+            _settingsIcon(icon, AppColors.accent),
             const SizedBox(width: 10),
-            Flexible(
-              child: Text(
-                label,
-                style: TextStyles.bodyMedium.copyWith(height: 1.2),
-              ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                selectedLabel,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyles.bodySmall,
-              ),
-            ),
+            Expanded(child: SettingsLabel(label, detail: selectedLabel)),
           ],
         ),
         trailing: Icon(
@@ -607,28 +597,17 @@ class _SettingsPageState extends State<SettingsPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 4,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    Text(
-                      _selectedCurrency,
-                      style: TextStyles.bodyMedium.copyWith(height: 1.2),
-                    ),
-                    Text(
-                      selectedRate == null
-                          ? '—'
-                          : CurrencyUtil.formatMoney(
-                              selectedRate,
-                              _selectedCurrency,
-                              digits: 4,
-                              symbolSeparator: ' ',
-                              grouped: false,
-                            ),
-                      style: TextStyles.bodySmall,
-                    ),
-                  ],
+                SettingsLabel(
+                  _selectedCurrency,
+                  detail: selectedRate == null
+                      ? '—'
+                      : CurrencyUtil.formatMoney(
+                          selectedRate,
+                          _selectedCurrency,
+                          digits: 4,
+                          symbolSeparator: ' ',
+                          grouped: false,
+                        ),
                 ),
                 const SizedBox(height: 4),
                 ExchangeRateUpdate(
@@ -687,6 +666,8 @@ class _SettingsPageState extends State<SettingsPage> {
               icon: Icons.schedule_rounded,
               iconColor: AppColors.accent,
               label: L10n.t('marketHours'),
+              subtitle:
+                  "${L10n.t('marketOpenTime')} · ${L10n.t('marketCloseTime')}",
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => const MarketHoursPage()),
               ),
@@ -718,8 +699,10 @@ class _SettingsPageState extends State<SettingsPage> {
         tilePadding: const EdgeInsetsDirectional.fromSTEB(14, 0, 12, 0),
         childrenPadding: EdgeInsets.zero,
         leading: _settingsIcon(Icons.receipt_long, Colors.teal),
-        title: Text(SettingsConfig.sectionFee, style: TextStyles.bodyMedium),
-        subtitle: Text(SettingsConfig.feeSummary, style: TextStyles.body13Grey),
+        title: SettingsLabel(
+          SettingsConfig.sectionFee,
+          detail: SettingsConfig.feeSummary,
+        ),
         trailing: Icon(
           _isFeeExpanded ? Icons.expand_less : Icons.expand_more,
           size: 22,
@@ -813,29 +796,10 @@ class _SettingsPageState extends State<SettingsPage> {
         childrenPadding: EdgeInsets.zero,
         title: Row(
           children: [
-            Container(
-              width: 32,
-              height: 32,
-              decoration: BoxDecoration(
-                color: Colors.purple.withValues(alpha: 0.15),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Icon(Icons.sort, size: 18, color: Colors.purpleAccent),
-            ),
+            _settingsIcon(Icons.sort, Colors.purpleAccent),
             const SizedBox(width: 10),
             Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(SettingsConfig.sortLabel, style: TextStyles.bodyMedium),
-                  Text(
-                    sortLabel,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyles.body13.copyWith(color: AppColors.grey500),
-                  ),
-                ],
-              ),
+              child: SettingsLabel(SettingsConfig.sortLabel, detail: sortLabel),
             ),
           ],
         ),
@@ -914,15 +878,11 @@ class _SettingsPageState extends State<SettingsPage> {
             minLeadingWidth: 32,
             contentPadding: const EdgeInsetsDirectional.fromSTEB(14, 0, 8, 0),
             leading: _settingsIcon(Icons.cloud_outlined, AppColors.accent),
-            title: Text(
+            title: SettingsLabel(
               SettingsConfig.syncSettingsLabel,
-              style: TextStyles.bodyMedium,
-            ),
-            subtitle: Text(
-              PlatformServices.isInternal
+              detail: PlatformServices.isInternal
                   ? L10n.t('internalLocalOnly')
                   : SettingsConfig.syncScope,
-              style: TextStyles.body13Grey,
             ),
             trailing: appSwitch(
               value: _syncSettings,
@@ -942,6 +902,7 @@ class _SettingsPageState extends State<SettingsPage> {
               icon: Icons.sync,
               iconColor: AppColors.accent,
               label: L10n.t('syncRecovery'),
+              subtitle: L10n.t('syncVersions'),
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => const SyncRecoveryPage(),
@@ -1006,6 +967,7 @@ class _SettingsPageState extends State<SettingsPage> {
     required IconData icon,
     required Color iconColor,
     required String label,
+    String? subtitle,
     String? trailing,
     VoidCallback? onTap,
   }) {
@@ -1020,17 +982,9 @@ class _SettingsPageState extends State<SettingsPage> {
           ),
           child: Row(
             children: [
-              Container(
-                width: 32,
-                height: 32,
-                decoration: BoxDecoration(
-                  color: iconColor.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Icon(icon, size: 18, color: iconColor),
-              ),
+              _settingsIcon(icon, iconColor),
               const SizedBox(width: 10),
-              Expanded(child: Text(label, style: TextStyles.bodyMedium)),
+              Expanded(child: SettingsLabel(label, detail: subtitle)),
               if (trailing != null)
                 Text(trailing, style: TextStyles.caption.copyWith(fontSize: 14))
               else if (onTap != null)

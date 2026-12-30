@@ -39,19 +39,10 @@ class StockTradingHours extends StatelessWidget {
       padding: const EdgeInsets.only(top: 12),
       child: SettingsExpansionCard(
         initiallyExpanded: false,
-        title: Wrap(
-          spacing: 8,
-          runSpacing: 3,
-          alignment: WrapAlignment.spaceBetween,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            Text(L10n.t('stockTradingHours'), style: TextStyles.body13Bold),
-            Text(
-              MarketTimeDisplay.offset(instant.toLocal().timeZoneOffset),
-              style: TextStyles.body13Grey,
-              textDirection: TextDirection.ltr,
-            ),
-          ],
+        title: SettingsLabel(
+          L10n.t('stockTradingHours'),
+          detail: MarketTimeDisplay.offset(instant.toLocal().timeZoneOffset),
+          detailDirection: TextDirection.ltr,
         ),
         children: [
           if (zones.length == 1)

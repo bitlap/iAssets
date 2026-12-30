@@ -75,13 +75,14 @@ class _MarketEditorState extends State<_MarketEditor> {
     return appOptionTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 16),
       enabled: !saving,
-      title: Text(
+      title: SettingsLabel(
         L10n.t(opening ? 'marketOpenTime' : 'marketCloseTime'),
-        style: TextStyles.bodyMedium,
+        detail: AppDateTime.timeOfDay(value),
       ),
-      trailing: Text(
-        AppDateTime.timeOfDay(value),
-        style: TextStyles.bodyMedium.copyWith(color: AppColors.accent),
+      trailing: Icon(
+        Icons.chevron_right,
+        size: 18,
+        color: AppColors.textSecondary,
       ),
       onTap: saving
           ? null
@@ -107,10 +108,10 @@ class _MarketEditorState extends State<_MarketEditor> {
       title: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          MarketTimeRow(
+          SettingsLabel(
             L10n.t(preset.label),
-            MarketTimeDisplay.range(draft),
-            emphasize: true,
+            detail: MarketTimeDisplay.range(draft),
+            detailDirection: TextDirection.ltr,
           ),
           const SizedBox(height: 4),
           Text(

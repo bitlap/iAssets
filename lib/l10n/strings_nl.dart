@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsNl = {
+  "stockImpactTitle": "Impact per aandeel",
+  "impact_positive": "Positief",
+  "impact_negative": "Negatief",
+  "impact_neutral": "Geen duidelijk effect",
+  "impact_uncertain": "Onzeker",
+  "impactLevel1": "Laag",
+  "impactLevel2": "Matig",
+  "impactLevel3": "Hoog",
+  "impact_stronger": "Sterker",
+  "impact_weaker": "Zwakker",
+  "impact_stable": "Stabiel",
+  "impact_reversed": "Omgekeerd",
+  "stockImpactGuide": "De sterren geven het mogelijke effect op de bedrijfsvoering aan, niet de koersbeweging of de zekerheid van de inschatting.",
   "selectModelAction": "Model kiezen",
   "stopSharing": "Delen stoppen",
   "stopSharingHint": "Bestaande notities en beoordelingen blijven lokaal en worden niet meer gebruikt.",

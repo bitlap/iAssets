@@ -385,9 +385,9 @@
     }
   ],
   "review": {
-    "uiSha256": "e2674c8557e5ccc5f87286cde1a887bead27cba7b3f2e22ff267e6485253b342",
+    "uiSha256": "5c4f6b50234a426db9e10a4a6db61eb3f436f079142726b7101e52773218efc4",
     "iosManifestSha256": "cbd66a0c3c96da1ff4d2d7157f8bf233ab5f7567ae3f2150063f21d2d13ca070",
     "androidCaptureSha256": "067d6b939b5b37cbe3fa601d5bf3b5b6e9f46496d30d0ab0ffd4ebb6abd51ae0",
-    "reason": "核对两端手机和平板三语六场景，按钮按压和滚动定位调整不影响展示图的静态选中状态，报告任务提示位于投研详情，沿用原图。"
+    "reason": "复核三语手机与平板六个场景。改动位于报告、投研设置和提醒等二级页面，主打图的股票列表、图标、分栏及内测标记未受影响，保留原图。"
   }
 }

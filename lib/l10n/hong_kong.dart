@@ -1,5 +1,7 @@
 /// 香港繁體中文用語。只覆寫有地區差異的欄位，不更改使用者輸入或交易所產品名稱。
 const hongKongText = <String, String>{
+  'impact_positive': '利好',
+  'impact_negative': '利淡',
   'incomeMoM': '按月',
   'incomeDrivers': '按年變動原因',
   'incomeInterestChange': '定期利息變動',

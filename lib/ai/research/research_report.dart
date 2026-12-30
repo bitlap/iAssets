@@ -123,6 +123,7 @@ class ResearchReport {
     this.model,
     this.events,
     this.claims, {
+    List<StockImpact>? impacts,
     this.review,
     this.feedbackCount = 0,
     this.selection,
@@ -141,7 +142,8 @@ class ResearchReport {
     this.topic,
     this.cached = false,
     String? locale,
-  }) : insufficientSources = List.unmodifiable(insufficientSources),
+  }) : impacts = impacts ?? claims.stockImpacts,
+       insufficientSources = List.unmodifiable(insufficientSources),
        omittedSources = List.unmodifiable(omittedSources),
        stockIds = Set.unmodifiable(
          stockIds ?? _stockScope(stocks, events, claims),
@@ -279,7 +281,9 @@ class ResearchReport {
   final String model;
   final List<PublicEvidence> events;
   final List<ResearchClaim> claims;
+  final List<StockImpact> impacts;
   Json get metadata => {
+    if (impacts.isNotEmpty) 'impacts': [for (final i in impacts) i.toJson()],
     if (_memoryOff) 'memoryOff': true,
     'review': review?.toJson(),
     if (generationTime case final duration?)
@@ -326,6 +330,12 @@ class ResearchReport {
                 evidenceIds: (c['ids'] as List).cast<String>().toSet(),
               ),
           ],
+          impacts: StockImpact.parse(
+            j['impacts'],
+            cited: {
+              for (final c in j['claims']) ...(c['ids'] as List).cast<String>(),
+            },
+          ),
           review: j['review'] is Json
               ? ReportReview.fromJson(j['review'])
               : null,

@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsVi = {
+  "stockImpactTitle": "Tác động theo cổ phiếu",
+  "impact_positive": "Tích cực",
+  "impact_negative": "Tiêu cực",
+  "impact_neutral": "Không đáng kể",
+  "impact_uncertain": "Chưa rõ",
+  "impactLevel1": "Nhẹ",
+  "impactLevel2": "Vừa",
+  "impactLevel3": "Mạnh",
+  "impact_stronger": "Tăng",
+  "impact_weaker": "Giảm",
+  "impact_stable": "Ổn định",
+  "impact_reversed": "Đảo chiều",
+  "stockImpactGuide": "Số sao thể hiện tác động tiềm tàng đến hoạt động kinh doanh, không phản ánh biến động giá cổ phiếu hay độ tin cậy của đánh giá.",
   "selectModelAction": "Chọn mô hình",
   "stopSharing": "Ngừng chia sẻ",
   "stopSharingHint": "Ghi chú và đánh giá hiện có vẫn lưu trên máy và không dùng cho báo cáo sau.",

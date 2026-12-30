@@ -1,5 +1,5 @@
-• Sprawdź podpowiedzi pod raportem. W komentarzu wskaż, co pominięto, a w notatce zapisz wskaźnik do śledzenia.
-• Włącz pamięć długoterminową i zapisz zmiany. Sprawdź, czy kolejny powiązany raport uwzględnia pominiętą kwestię i ocenia wskaźnik na podstawie nowych danych.
+• Wygeneruj wszystkie trzy rodzaje raportów dla powiązanych akcji. Sprawdź wpływ, liczbę gwiazdek i uzasadnienie dla każdej spółki.
+• Zmień motyw i język. Sprawdź, czy w ustawieniach wybrane wartości są widoczne pod nazwami opcji.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

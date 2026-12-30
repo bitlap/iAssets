@@ -1,5 +1,18 @@
 /// 繁体中文字符串表
 const Map<String, String> stringsZhHant = {
+  "stockImpactTitle": "個股影響",
+  "impact_positive": "利多",
+  "impact_negative": "利空",
+  "impact_neutral": "無明顯影響",
+  "impact_uncertain": "尚待判斷",
+  "impactLevel1": "輕微",
+  "impactLevel2": "中等",
+  "impactLevel3": "顯著",
+  "impact_stronger": "增強",
+  "impact_weaker": "減弱",
+  "impact_stable": "持平",
+  "impact_reversed": "反轉",
+  "stockImpactGuide": "星級表示對公司營運的潛在影響，不代表股價漲跌幅或判斷的可信度。",
   "selectModelAction": "選擇模型",
   "stopSharing": "停止分享現有記憶",
   "stopSharingHint": "後續報告不再使用已分享的筆記與評價。內容保留在本機。",

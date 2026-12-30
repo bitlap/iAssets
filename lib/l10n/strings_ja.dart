@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsJa = {
+  "stockImpactTitle": "銘柄別の影響",
+  "impact_positive": "プラス",
+  "impact_negative": "マイナス",
+  "impact_neutral": "影響は限定的",
+  "impact_uncertain": "判断保留",
+  "impactLevel1": "小",
+  "impactLevel2": "中",
+  "impactLevel3": "大",
+  "impact_stronger": "拡大",
+  "impact_weaker": "縮小",
+  "impact_stable": "横ばい",
+  "impact_reversed": "反転",
+  "stockImpactGuide": "星の数は事業への影響の大きさを示し、株価の変動幅や判断の確度を示すものではありません。",
   "selectModelAction": "モデルを選択",
   "stopSharing": "共有を停止",
   "stopSharingHint": "既存のメモと評価を今後の分析から除外し、端末に残します。",

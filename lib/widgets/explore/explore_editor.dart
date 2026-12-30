@@ -798,6 +798,7 @@ class _EditorState extends State<_Editor> {
                   KeyedSubtree(
                     key: f.anchor,
                     child: ExpansionTile(
+                      minTileHeight: AppOptionSpacing.height,
                       shape: const Border(),
                       collapsedShape: const Border(),
                       tilePadding: EdgeInsets.zero,
@@ -1029,6 +1030,7 @@ class _EditorState extends State<_Editor> {
           ]),
           _interactivePanel(
             ExpansionTile(
+              minTileHeight: AppOptionSpacing.height,
               key: const ValueKey('agent-sources'),
               childrenPadding: const EdgeInsets.only(
                 bottom: AppFormSpacing.action,
@@ -1335,6 +1337,7 @@ class _PromptFieldsState extends State<_PromptFields> {
 
   @override
   Widget build(BuildContext context) => ExpansionTile(
+    minTileHeight: AppOptionSpacing.height,
     key: const ValueKey('agent-prompts'),
     childrenPadding: const EdgeInsets.only(bottom: AppFormSpacing.action),
     tilePadding: EdgeInsets.zero,

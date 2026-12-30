@@ -1,5 +1,5 @@
-• Lies die Eingabehinweise unter dem Bericht. Nenne im Kommentar eine Lücke und notiere eine Kennzahl, die du verfolgen möchtest.
-• Aktiviere das Langzeitgedächtnis und speichere. Prüfe, ob der nächste passende Bericht die Lücke aufgreift und die Kennzahl anhand neuer Daten prüft.
+• Erstelle alle drei Berichtstypen für verknüpfte Aktien. Prüfe je Aktie die Auswirkungen, Sterne und Belege.
+• Ändere Design und Sprache. Prüfe, ob die Auswahl in den Einstellungen unter der jeweiligen Überschrift steht.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

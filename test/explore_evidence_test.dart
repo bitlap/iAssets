@@ -1,5 +1,8 @@
 import 'dart:async';
 
+import 'package:assets/widgets/common/app_option_tile.dart';
+import 'package:assets/widgets/common/app_ui.dart';
+
 import 'package:assets/ai/storage/article_cache.dart';
 import 'package:assets/ai/storage/headline_translations.dart';
 
@@ -155,11 +158,132 @@ class _ReadingDesk extends ResearchDesk {
   HeadlineTranslations get headlines => _translations;
   final _translations = HeadlineTranslations(
     null,
-    translate: (_, _) async => {},
+    translate: (texts, lang) async => {
+      if (lang.startsWith('en') && texts.contains('新增订单0'))
+        '新增订单0': 'More orders',
+    },
   );
 }
 
 void main() {
+  for (final language in ['en', 'ar', 'de', 'zh']) {
+    testWidgets(
+      'Impact rows expand, localize and keep evidence on a narrow $language screen',
+      (t) async {
+        L10n.applyLanguage(language);
+        addTearDown(() => L10n.applyLanguage('zh'));
+        t.view.physicalSize = const Size(340, 840);
+        t.view.devicePixelRatio = 1;
+        addTearDown(t.view.resetPhysicalSize);
+        addTearDown(t.view.resetDevicePixelRatio);
+        final desk = _ReadingDesk();
+        final store = MemoryResearchStore();
+        final agent = ResearchAgent(id: 'a', name: 'Research');
+        await store.save([agent]);
+        final event = _Archive().row.event;
+        final report = ResearchReport(
+          DateTime(2026),
+          'model',
+          [event],
+          [
+            (text: '原报告', evidenceIds: {event.id}),
+          ],
+          locale: 'zh-CN',
+          impacts: StockImpact.parse(
+            [
+              for (var n = 0; n < 4; n++)
+                {
+                  'stock': {
+                    'id': '$n',
+                    'name': '示例公司$n',
+                    'alias': 'Example Research Holdings $n',
+                    'code': 'ABC$n',
+                  },
+                  'direction': [
+                    'positive',
+                    'negative',
+                    'neutral',
+                    'uncertain',
+                  ][n],
+                  'severity': [3, 1, 0, null][n],
+                  'horizon': '下季度',
+                  'reason': '新增订单$n',
+                  'risk': '风险$n',
+                  'ids': [event.id],
+                },
+            ],
+            cited: {event.id},
+          ),
+        );
+        await desk.report(agent.id, report);
+        await t.pumpWidget(
+          MaterialApp(
+            home: Builder(
+              builder: (context) => MediaQuery(
+                data: MediaQuery.of(context).copyWith(
+                  textScaler: TextScaler.linear(language == 'en' ? 1 : 1.35),
+                ),
+                child: Directionality(
+                  textDirection: language == 'ar'
+                      ? TextDirection.rtl
+                      : TextDirection.ltr,
+                  child: ExplorePage(store: store, desk: desk),
+                ),
+              ),
+            ),
+          ),
+        );
+        await t.pumpAndSettle();
+        Future<void> tap(String id) async {
+          final key = find.byKey(ValueKey(id));
+          if (key.evaluate().isEmpty) {
+            await t.scrollUntilVisible(
+              key,
+              180,
+              scrollable: find.byType(Scrollable).first,
+            );
+          }
+          await t.ensureVisible(key);
+          await t.pumpAndSettle();
+          await t.tap(key);
+          await t.pumpAndSettle();
+        }
+
+        await tap('view-original');
+        await t.pump(const Duration(seconds: 1));
+        await t.pumpAndSettle();
+        expect(find.text(L10n.t('stockImpactTitle')), findsOneWidget);
+        expect(find.text(L10n.t('impact_positive')), findsOneWidget);
+        expect(find.text('ABC3'), findsNothing);
+        for (var index = 0; index < 3; index++) {
+          final row = find.byKey(ValueKey('impact-$index'));
+          expect(
+            t.getSize(row).height,
+            greaterThanOrEqualTo(AppOptionSpacing.height),
+          );
+        }
+        expect(
+          t.widget<Text>(find.text(L10n.t('impact_positive'))).style?.fontSize,
+          TextStyles.bodyMedium.fontSize,
+        );
+        expect(
+          find.text(language == 'zh' ? '示例公司0' : 'Example Research Holdings 0'),
+          findsOneWidget,
+        );
+        if (language == 'en') {
+          expect(find.text('More orders'), findsOneWidget);
+          await tap('toggle-headlines');
+          expect(find.text('新增订单0'), findsOneWidget);
+        }
+        await tap('impact-more');
+        expect(find.text(L10n.t('impact_uncertain')), findsOneWidget);
+        await tap('impact-1');
+        expect(find.text('新增订单1'), findsOneWidget);
+        expect(t.takeException(), isNull);
+      },
+    );
+  }
+
   testWidgets(
     'language packs update only on demand and target can follow app again',
     (t) async {
@@ -213,6 +337,20 @@ void main() {
       await tap(find.text(L10n.t('translationSettings')));
       expect(requested, isEmpty);
       expect(key('reading-pack-en'), findsNothing);
+      final picker = t.widget<ExpansionTile>(key('reading-target'));
+      expect(picker.minTileHeight, AppOptionSpacing.height);
+      expect(
+        (picker.subtitle! as Padding).padding,
+        const EdgeInsets.only(top: AppLayout.listItemGap),
+      );
+      expect(
+        (picker.title as Text).style?.fontSize,
+        TextStyles.bodyMedium.fontSize,
+      );
+      expect(
+        t.getSize(key('reading-target')).height,
+        t.getSize(key('auto-headlines')).height,
+      );
       expect(
         t.getTopLeft(find.text(L10n.t('autoTranslateResearch'))).dx,
         closeTo(t.getTopLeft(find.text(L10n.t('readingTarget'))).dx, 1),

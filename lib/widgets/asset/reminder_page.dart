@@ -69,7 +69,7 @@ List<Widget> _rules(
   detailOption(
     Icons.event_outlined,
     L10n.t('reminderLead'),
-    value: _lead(rule.days),
+    subtitle: _lead(rule.days),
     tap: () async {
       final d = await _chooseLead(context, rule.days);
       if (d != null && context.mounted) {
@@ -371,7 +371,7 @@ class _ReminderPageState extends State<ReminderPage>
                         detailOption(
                           Icons.schedule,
                           L10n.t('reminderTime'),
-                          value: AppDateTime.timeOfDay(s.minutes),
+                          subtitle: AppDateTime.timeOfDay(s.minutes),
                           color: Colors.deepPurpleAccent,
                           tap: () async {
                             final time = await showAppTimePicker(

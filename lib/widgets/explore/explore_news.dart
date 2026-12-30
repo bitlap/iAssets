@@ -682,7 +682,7 @@ class _NewsState extends State<_News>
                   case final ResearchFailure error)
                 Text(
                   '${L10n.t(k.label)} · ${_problem(error, model: true, persistent: true)}',
-                  style: TextStyles.body13.copyWith(
+                  style: _ExploreText.detail.copyWith(
                     color: AppColors.warningText,
                   ),
                 ),
@@ -893,13 +893,14 @@ class _NewsState extends State<_News>
       child: Material(
         type: MaterialType.transparency,
         child: ExpansionTile(
+          minTileHeight: AppOptionSpacing.height,
           key: PageStorageKey(id),
           initiallyExpanded: id == _resumedSource,
           onExpansionChanged: (open) {
             if (open) _read(id);
           },
           tilePadding: EdgeInsets.zero,
-          childrenPadding: const EdgeInsets.only(bottom: 12),
+          childrenPadding: const EdgeInsets.only(bottom: AppFormSpacing.action),
           shape: const Border(),
           collapsedShape: const Border(),
           title: _sectionHeading(
@@ -907,7 +908,7 @@ class _NewsState extends State<_News>
             title,
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
-              spacing: 6,
+              spacing: AppLayout.listItemGap,
               children: [
                 if (journal.unread.containsKey(id)) const ExploreUnreadDot(),
                 Text(
@@ -937,13 +938,10 @@ class _NewsState extends State<_News>
                   overflow: TextOverflow.ellipsis,
                 ),
                 if (issue != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: AppLayout.listItemGap),
-                    child: Text(
-                      _problem(issue, persistent: true),
-                      style: TextStyles.body13.copyWith(
-                        color: AppColors.warningText,
-                      ),
+                  Text(
+                    _problem(issue, persistent: true),
+                    style: _ExploreText.detail.copyWith(
+                      color: AppColors.warningText,
                     ),
                   ),
                 if (stamp != null)
@@ -1111,20 +1109,20 @@ class _NewsState extends State<_News>
           if (desk.alertFailures.contains(agent.id) && agent.plan.hasAlerts)
             Text(
               '${L10n.t("exploreUpdate")} · ${L10n.t("reminderAllow")}',
-              style: TextStyles.body13.copyWith(color: AppColors.warningText),
+              style: _ExploreText.detail.copyWith(color: AppColors.warningText),
             ),
           if (desk.scheduleError != null &&
               (agent.plan.hasReports ||
                   agent.plan.hours > 0 && !agent.plan.paused))
             Text(
               '${Platform.isAndroid ? 'Android' : 'iOS'} · ${L10n.t("cryptoRefresh")} · ${L10n.t("activityDisabled")} (${desk.scheduleError})',
-              style: TextStyles.body13.copyWith(color: AppColors.warningText),
+              style: _ExploreText.detail.copyWith(color: AppColors.warningText),
             ),
 
           if (issues.isNotEmpty)
             Text(
               _failures(),
-              style: TextStyles.body13.copyWith(color: AppColors.warningText),
+              style: _ExploreText.detail.copyWith(color: AppColors.warningText),
             ),
           _ExploreFilterTabs<int>(
             prefix: 'news-range',

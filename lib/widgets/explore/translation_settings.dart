@@ -94,42 +94,43 @@ class _TranslationSettingsState extends State<_TranslationSettings> {
     }
   }
 
-  Widget _languagePicker(String name, bool busy) => Theme(
-    data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-    child: ExpansionTile(
-      key: const ValueKey('reading-target'),
-      controller: picker,
-      enabled: !busy && !loading,
-      trailing: preparing || loading
-          ? const SizedBox.square(
-              dimension: 18,
-              child: CircularProgressIndicator(strokeWidth: 2),
-            )
-          : null,
-      minTileHeight: AppOptionSpacing.height,
-      tilePadding: const EdgeInsets.symmetric(horizontal: 4),
-      leading: Icon(Icons.language_rounded, color: AppColors.accent),
-      title: Text(L10n.t('readingTarget'), style: TextStyles.bodyMedium),
-      subtitle: Text(
+  Widget _languagePicker(String name, bool busy) => ExpansionTile(
+    shape: const Border(),
+    collapsedShape: const Border(),
+    key: const ValueKey('reading-target'),
+    controller: picker,
+    enabled: !busy && !loading,
+    trailing: preparing || loading
+        ? const SizedBox.square(
+            dimension: 18,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          )
+        : null,
+    minTileHeight: AppOptionSpacing.height,
+    tilePadding: const EdgeInsets.symmetric(horizontal: 4),
+    leading: Icon(Icons.language_rounded, color: AppColors.accent),
+    title: Text(L10n.t('readingTarget'), style: ExploreText.title),
+    subtitle: _tileDetail(
+      Text(
         service.target == null ? '${L10n.t("readingFollowApp")} · $name' : name,
-        style: TextStyles.body13Grey,
+        style: ExploreText.detail,
       ),
-      children: [
-        SettingsSelectableItem(
-          key: const ValueKey('reading-target-'),
-          label: L10n.t('readingFollowApp'),
-          isSelected: service.target == null,
-          onTap: () => _pick(null),
-        ),
-        for (final row in languages)
-          SettingsSelectableItem(
-            key: ValueKey('reading-target-${row.tag}'),
-            label: row.name,
-            isSelected: service.target != null && row.selected,
-            onTap: () => _pick(row.tag),
-          ),
-      ],
     ),
+    children: [
+      SettingsSelectableItem(
+        key: const ValueKey('reading-target-'),
+        label: L10n.t('readingFollowApp'),
+        isSelected: service.target == null,
+        onTap: () => _pick(null),
+      ),
+      for (final row in languages)
+        SettingsSelectableItem(
+          key: ValueKey('reading-target-${row.tag}'),
+          label: row.name,
+          isSelected: service.target != null && row.selected,
+          onTap: () => _pick(row.tag),
+        ),
+    ],
   );
 
   @override
@@ -154,7 +155,7 @@ class _TranslationSettingsState extends State<_TranslationSettings> {
                 ),
                 title: Text(
                   L10n.t('autoTranslateResearch'),
-                  style: TextStyles.bodyMedium,
+                  style: ExploreText.title,
                 ),
                 value: service.automatic,
                 contentPadding: const EdgeInsets.symmetric(horizontal: 4),

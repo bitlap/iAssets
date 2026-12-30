@@ -81,7 +81,8 @@ class _AutomationSettingsState extends State<_AutomationSettings> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Wrap(
-          spacing: 4,
+          spacing: AppLayout.listItemGap,
+          runSpacing: AppLayout.listItemGap,
           children: [
             for (final weekly in [false, true])
               appChoiceChip(
@@ -104,7 +105,8 @@ class _AutomationSettingsState extends State<_AutomationSettings> {
         ),
         if (schedule.weekday != 0)
           Wrap(
-            spacing: 4,
+            spacing: AppLayout.listItemGap,
+            runSpacing: AppLayout.listItemGap,
             children: [
               for (int i = 1; i <= 7; i++)
                 appChoiceChip(
@@ -124,11 +126,15 @@ class _AutomationSettingsState extends State<_AutomationSettings> {
           ),
         appOptionTile(
           key: ValueKey('report-time-${kind.name}'),
-          title: Text(L10n.t('reportTime'), style: _ExploreText.title),
+          title: SettingsLabel(
+            L10n.t('reportTime'),
+            detail: AppDateTime.timeOfDay(schedule.minute),
+          ),
           contentPadding: EdgeInsets.zero,
-          trailing: Text(
-            AppDateTime.timeOfDay(schedule.minute),
-            style: _ExploreText.title.copyWith(color: AppColors.accent),
+          trailing: Icon(
+            Icons.chevron_right,
+            size: 18,
+            color: AppColors.textSecondary,
           ),
           onTap: () async {
             final time = await showAppTimePicker(context, schedule.minute);
@@ -146,6 +152,7 @@ class _AutomationSettingsState extends State<_AutomationSettings> {
     final kind = selected;
     final schedule = plan.schedule(kind);
     return ExpansionTile(
+      minTileHeight: AppOptionSpacing.height,
       key: const ValueKey('refresh-reminders'),
       childrenPadding: const EdgeInsets.only(bottom: AppFormSpacing.action),
       expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
@@ -168,7 +175,8 @@ class _AutomationSettingsState extends State<_AutomationSettings> {
         ),
         if (!plan.paused) ...[
           Wrap(
-            spacing: 4,
+            spacing: AppLayout.listItemGap,
+            runSpacing: AppLayout.listItemGap,
             children: [
               for (final h in ResearchPlan.intervals)
                 appChoiceChip(

@@ -1,4 +1,7 @@
 import 'dart:async';
+
+import 'package:assets/widgets/common/app_option_tile.dart';
+
 import 'dart:io';
 
 import 'package:assets/services/notification_access.dart';
@@ -417,6 +420,18 @@ void main() {
     final reminders = find.byKey(const ValueKey('refresh-reminders'));
     expect(find.text(L10n.t('exploreAuto')), findsOneWidget);
     final prompts = find.byKey(const ValueKey('agent-prompts'));
+    for (final panel in [sources, reminders, prompts]) {
+      final tile = t.widget<ExpansionTile>(panel);
+      expect(tile.minTileHeight, AppOptionSpacing.height);
+      expect(
+        (tile.subtitle! as Padding).padding,
+        const EdgeInsets.only(top: AppLayout.listItemGap),
+      );
+      expect(
+        t.getSize(panel).height,
+        greaterThanOrEqualTo(AppOptionSpacing.height),
+      );
+    }
     expect(t.getRect(sources).bottom, lessThan(t.getRect(toggle).top));
     expect(t.getRect(toggle).bottom, lessThan(t.getRect(reminders).top));
     expect(t.getRect(reminders).bottom, lessThan(t.getRect(prompts).top));

@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsHi = {
+  "stockImpactTitle": "शेयर के अनुसार असर",
+  "impact_positive": "सकारात्मक",
+  "impact_negative": "नकारात्मक",
+  "impact_neutral": "कोई खास असर नहीं",
+  "impact_uncertain": "अस्पष्ट",
+  "impactLevel1": "हल्का",
+  "impactLevel2": "मध्यम",
+  "impactLevel3": "अधिक",
+  "impact_stronger": "बढ़ा",
+  "impact_weaker": "घटा",
+  "impact_stable": "स्थिर",
+  "impact_reversed": "उलटा",
+  "stockImpactGuide": "सितारे कारोबार पर संभावित असर दिखाते हैं। ये शेयर के भाव में बदलाव या आकलन की विश्वसनीयता नहीं दर्शाते।",
   "selectModelAction": "मॉडल चुनें",
   "stopSharing": "साझा करना रोकें",
   "stopSharingHint": "मौजूदा नोट और समीक्षाएँ डिवाइस पर रहेंगी और आगे की रिपोर्ट में शामिल नहीं होंगी।",

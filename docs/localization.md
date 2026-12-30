@@ -26,6 +26,8 @@ App Store 搜索与转化文案见 [ASO 维护说明](app-store-optimization.md)
 
 ## 金融术语依据
 
+AI 投研的[个股影响](ai-explore/report-data.md#如何看个股影响)沿用产品定义的经营影响量表。方向由 [ImpactDirection](../lib/ai/core/stock_impact.dart) 决定。简中和台湾繁体用「利多／利空」，香港繁体用「利好／利淡」，英文用 Positive / Negative。星级表示影响程度，不对应券商买卖评级、持仓方向或股价预测。「无明显影响」有证据支持，「待判断」表示证据不足或存在分歧。
+
 股票设置的「开盘」「收盘」对应交易所当地常规交易时段的首开和终收，香港地区使用「開市」「收市」。设置显示交易所城市和当前 UTC 时差，帮助按设备时区显示各市场的开盘、收盘及下次开盘时间。设置和盈亏帮助共用 `marketCalendarHint`，说明夏令时自动切换和特殊时段优先。各市场时区、预置值和公告依据见[市场交易时间](sync-storage.md#市场交易时间)及[交易所日历](sync-storage.md#交易所日历)。
 
 交易记录的 `stockDetailMinPrice` 和 `stockDetailMaxPrice` 按产品约定为「最低交易价」「最高交易价」。[IBKR Status Columns](https://www.ibkrguides.com/traderworkstation/status-columns.htm) 将 Trade Price 定义为订单或其部分实际成交的价格。[IBKR 交易报表](https://ibkrguides.com/reportingreference/reportguide/tradesfq.htm) 分列买卖方向、价格、数量和佣金。这里对同一持仓买入和卖出记录的 `OperationRecord.amount` 取极值，不计手续费或持仓校正。英文为 Lowest Trade Price 和 Highest Trade Price，繁中为「最低交易價」和「最高交易價」。其余界面语言对照本地成交价字段 `editPriceHint` 翻译，未逐语种经过母语审校。

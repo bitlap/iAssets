@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsPtBr = {
+  "stockImpactTitle": "Impacto por ação",
+  "impact_positive": "Positivo",
+  "impact_negative": "Negativo",
+  "impact_neutral": "Sem impacto relevante",
+  "impact_uncertain": "Incerto",
+  "impactLevel1": "Baixo",
+  "impactLevel2": "Moderado",
+  "impactLevel3": "Alto",
+  "impact_stronger": "Aumentou",
+  "impact_weaker": "Diminuiu",
+  "impact_stable": "Estável",
+  "impact_reversed": "Inverteu",
+  "stockImpactGuide": "As estrelas indicam o possível impacto no negócio, não a variação do preço da ação nem o grau de confiança na análise.",
   "selectModelAction": "Escolher modelo",
   "stopSharing": "Parar de compartilhar",
   "stopSharingHint": "Notas e avaliações atuais ficam no dispositivo e serão excluídas dos próximos relatórios.",

@@ -7,6 +7,35 @@ import 'app_colors.dart';
 import 'app_menu_selection.dart';
 import 'app_ui.dart';
 
+/// 设置的当前值或说明固定在标题下，行尾留给操作控件。
+class SettingsLabel extends StatelessWidget {
+  const SettingsLabel(
+    this.label, {
+    super.key,
+    this.detail,
+    this.detailDirection,
+  });
+  final String label;
+  final String? detail;
+  final TextDirection? detailDirection;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    spacing: AppLayout.listItemGap,
+    children: [
+      Text(label, style: TextStyles.bodyMedium),
+      if (detail != null && detail!.isNotEmpty)
+        Text(
+          detail!,
+          style: TextStyles.body13Grey.copyWith(height: 1.4),
+          textDirection: detailDirection,
+        ),
+    ],
+  );
+}
+
 /// 设置页通用折叠卡片 - 统一设置页中所有 ExpansionTile 卡片的样式
 class SettingsExpansionCard extends StatefulWidget {
   final Widget title;
@@ -86,17 +115,7 @@ class SettingsSelectableItem extends StatelessWidget {
         ),
         child: AppMenuSelection(
           selected: isSelected,
-          // 补充信息紧随名称；空间不足时换行，末尾勾由外层固定占位。
-          child: Wrap(
-            spacing: 8,
-            runSpacing: 4,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              Text(label, style: TextStyles.bodyMedium),
-              if (detailText != null)
-                Text(detailText!, style: TextStyles.body13Grey),
-            ],
-          ),
+          child: SettingsLabel(label, detail: detailText),
         ),
       ),
     );

@@ -1,5 +1,5 @@
-• Confira as dicas no fim do relatório. Aponte uma omissão no comentário e anote um indicador para acompanhar.
-• Ative a memória de longo prazo e salve. Confira se o próximo relatório relacionado aborda a omissão e verifica o indicador com dados novos.
+• Gere os três tipos de relatório para as ações vinculadas. Confira o impacto, as estrelas e a justificativa de cada ação.
+• Altere o tema e o idioma. Confira se cada escolha aparece abaixo do título correspondente nos ajustes.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

@@ -80,20 +80,15 @@ Widget _capabilityPanel(ModelProfile model, Set<ModelFeature> verified) {
     child: Material(
       type: MaterialType.transparency,
       child: ExpansionTile(
+        minTileHeight: AppOptionSpacing.height,
         key: const ValueKey('model-capabilities'),
         tilePadding: EdgeInsets.zero,
         shape: const Border(),
         collapsedShape: const Border(),
         expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
         title: _sectionHeading(Icons.extension_outlined, L10n.t('capTitle')),
-        subtitle: Padding(
-          padding: const EdgeInsets.only(
-            top: AppFormSpacing.label,
-            bottom: AppLayout.listItemGap,
-          ),
-          child: _modelBadges(model),
-        ),
-        childrenPadding: const EdgeInsets.only(bottom: AppLayout.sectionGap),
+        subtitle: _tileDetail(_modelBadges(model)),
+        childrenPadding: const EdgeInsets.only(bottom: AppFormSpacing.action),
         children: [
           for (final feature in ModelFeature.values) ...[
             const AppDivider(height: 1),

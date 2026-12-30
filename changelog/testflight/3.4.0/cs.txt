@@ -1,5 +1,5 @@
-• Přečtěte si nápovědu pod zprávou. V komentáři upozorněte na opomenutí a do poznámky napište ukazatel ke sledování.
-• Zapněte dlouhodobou paměť a uložte změny. Ověřte, zda se další související zpráva věnuje opomenutí a posuzuje ukazatel podle nových údajů.
+• Vytvořte všechny tři typy zpráv pro propojené akcie. U každé ověřte dopad, počet hvězdiček a podklady.
+• Změňte motiv a jazyk. V nastavení ověřte, že se vybrané hodnoty zobrazují pod názvy položek.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

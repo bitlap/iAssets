@@ -1,5 +1,5 @@
-• Leggi i suggerimenti in fondo al report. Segnala una lacuna nel commento e annota un indicatore da seguire.
-• Attiva la memoria a lungo termine e salva. Verifica se il prossimo report pertinente affronta la lacuna e confronta l’indicatore con i nuovi dati.
+• Genera tutti e tre i tipi di report per le azioni collegate. Verifica impatto, stelle e motivazioni per ciascuna azione.
+• Cambia tema e lingua. Verifica che ogni scelta compaia sotto la relativa voce nelle impostazioni.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

@@ -1,5 +1,5 @@
-• Læs hjælpeteksterne under rapporten. Påpeg en mangel i kommentaren, og skriv et nøgletal i noten.
-• Slå langtidshukommelse til, og gem. Tjek, om den næste relevante rapport tager højde for manglen og vurderer nøgletallet ud fra nye data.
+• Opret alle tre rapporttyper for tilknyttede aktier. Tjek påvirkning, stjerner og dokumentation for hver aktie.
+• Skift tema og sprog. Tjek, at valgene vises under overskrifterne i indstillingerne.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

@@ -1,5 +1,5 @@
-• Lees de aanwijzingen onder het rapport. Benoem in je reactie wat ontbreekt en noteer een cijfer dat je wilt volgen.
-• Schakel het langetermijngeheugen in en sla op. Controleer of het volgende relevante rapport de omissie behandelt en het cijfer toetst aan nieuwe gegevens.
+• Maak alle drie de rapporttypen voor gekoppelde aandelen. Controleer per aandeel de impact, sterren en onderbouwing.
+• Wijzig het thema en de taal. Controleer of elke keuze in de instellingen onder de bijbehorende titel staat.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsEl = {
+  "stockImpactTitle": "Επίδραση ανά μετοχή",
+  "impact_positive": "Θετική",
+  "impact_negative": "Αρνητική",
+  "impact_neutral": "Χωρίς σημαντική επίδραση",
+  "impact_uncertain": "Ασαφής",
+  "impactLevel1": "Μικρή",
+  "impactLevel2": "Μέτρια",
+  "impactLevel3": "Μεγάλη",
+  "impact_stronger": "Ενίσχυση",
+  "impact_weaker": "Εξασθένηση",
+  "impact_stable": "Σταθερή",
+  "impact_reversed": "Αντιστροφή",
+  "stockImpactGuide": "Τα αστέρια δείχνουν την πιθανή επίδραση στη δραστηριότητα της εταιρείας, όχι τη μεταβολή της τιμής ή τη βεβαιότητα της εκτίμησης.",
   "selectModelAction": "Επιλογή μοντέλου",
   "stopSharing": "Διακοπή κοινής χρήσης",
   "stopSharingHint": "Οι υπάρχουσες σημειώσεις και αξιολογήσεις μένουν τοπικά και εξαιρούνται από νέες αναφορές.",

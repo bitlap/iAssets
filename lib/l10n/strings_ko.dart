@@ -1,6 +1,20 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明.
 // 其余文案仍需母语使用者审校.
 const Map<String, String> stringsKo = {
+  "stockImpactTitle": "종목별 영향",
+  "impact_positive": "호재",
+  "impact_negative": "악재",
+  "impact_neutral": "뚜렷한 영향 없음",
+  "impact_uncertain": "판단 보류",
+  "impactLevel1": "낮음",
+  "impactLevel2": "보통",
+  "impactLevel3": "높음",
+  "impact_stronger": "강화",
+  "impact_weaker": "약화",
+  "impact_stable": "유지",
+  "impact_reversed": "반전",
+  "stockImpactGuide":
+      "별은 기업 경영에 미칠 수 있는 영향의 크기를 나타내며, 예상 주가 변동 폭이나 판단의 신뢰도와는 무관합니다.",
   "selectModelAction": "모델 선택",
   "stopSharing": "기존 메모리 공유 중지",
   "stopSharingHint": "저장된 노트와 평가는 기기에 남지만 이후 보고서에 사용하지 않습니다.",

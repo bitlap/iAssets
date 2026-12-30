@@ -19,10 +19,12 @@ class _ModelSharingPanel extends StatelessWidget {
           value: allowed,
           onChanged: onChanged,
           title: Text(L10n.t('allowSharing'), style: _ExploreText.title),
-          subtitle: Text(
-            '${profile.vendorLabel} · ${profile.model}\n${BriefProvider.target(profile)}',
-            textDirection: TextDirection.ltr,
-            style: _ExploreText.detail,
+          subtitle: _tileDetail(
+            Text(
+              '${profile.vendorLabel} · ${profile.model}\n${BriefProvider.target(profile)}',
+              textDirection: TextDirection.ltr,
+              style: _ExploreText.detail,
+            ),
           ),
           contentPadding: EdgeInsets.zero,
         ),

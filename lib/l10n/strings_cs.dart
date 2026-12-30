@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsCs = {
+  "stockImpactTitle": "Dopad na jednotlivé akcie",
+  "impact_positive": "Pozitivní",
+  "impact_negative": "Negativní",
+  "impact_neutral": "Bez významného dopadu",
+  "impact_uncertain": "Nejasný",
+  "impactLevel1": "Malý",
+  "impactLevel2": "Střední",
+  "impactLevel3": "Velký",
+  "impact_stronger": "Silnější",
+  "impact_weaker": "Slabší",
+  "impact_stable": "Beze změny",
+  "impact_reversed": "Opačný",
+  "stockImpactGuide": "Hvězdičky vyjadřují možný dopad na podnikání, nikoli změnu kurzu ani jistotu hodnocení.",
   "selectModelAction": "Vybrat model",
   "stopSharing": "Ukončit sdílení",
   "stopSharingHint": "Stávající poznámky a hodnocení zůstanou v zařízení a nebudou se dál používat.",

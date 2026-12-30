@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFr = {
+  "stockImpactTitle": "Impact par action",
+  "impact_positive": "Positif",
+  "impact_negative": "Négatif",
+  "impact_neutral": "Sans effet notable",
+  "impact_uncertain": "Incertain",
+  "impactLevel1": "Faible",
+  "impactLevel2": "Modéré",
+  "impactLevel3": "Fort",
+  "impact_stronger": "En hausse",
+  "impact_weaker": "En baisse",
+  "impact_stable": "Stable",
+  "impact_reversed": "Inversé",
+  "stockImpactGuide": "Les étoiles indiquent l’effet potentiel sur l’activité, sans estimer la variation du cours ni la fiabilité de l’analyse.",
   "selectModelAction": "Choisir un modèle",
   "stopSharing": "Arrêter le partage",
   "stopSharingHint": "Les notes et avis actuels restent sur l’appareil et seront exclus des prochains rapports.",

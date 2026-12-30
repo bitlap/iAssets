@@ -1,5 +1,18 @@
 /// 简体中文字符串表
 const Map<String, String> stringsZh = {
+  "stockImpactTitle": "个股影响",
+  "impact_positive": "利多",
+  "impact_negative": "利空",
+  "impact_neutral": "无明显影响",
+  "impact_uncertain": "待判断",
+  "impactLevel1": "轻微",
+  "impactLevel2": "中等",
+  "impactLevel3": "显著",
+  "impact_stronger": "增强",
+  "impact_weaker": "减弱",
+  "impact_stable": "持平",
+  "impact_reversed": "反转",
+  "stockImpactGuide": "星级表示对公司经营的潜在影响，不代表股价涨跌幅或判断把握。",
   "selectModelAction": "选择模型",
   "stopSharing": "停止共享已有记忆",
   "stopSharingHint": "后续报告将不再使用当前已共享的笔记和评价。内容保留在本机。",

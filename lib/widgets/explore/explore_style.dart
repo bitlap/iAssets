@@ -13,13 +13,7 @@ Widget _navGlass(Widget child) => AppGlass(
   child: Material(type: MaterialType.transparency, child: child),
 );
 
-// Share the app's type scale. Multiline analysis and captions need more
-// leading than the one-line prices and labels on portfolio cards.
-abstract final class _ExploreText {
-  static TextStyle get title => TextStyles.bodyMedium.copyWith(height: 1.3);
-  static TextStyle get body => TextStyles.bodyRegular.copyWith(height: 1.48);
-  static TextStyle get detail => TextStyles.body13Grey.copyWith(height: 1.4);
-}
+typedef _ExploreText = ExploreText;
 
 // Interactive rows already supply vertical padding and a minimum tap target.
 Widget _interactivePanel(Widget child) => DetailPanel.list(

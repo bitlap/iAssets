@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFi = {
+  "stockImpactTitle": "Vaikutus osakkeittain",
+  "impact_positive": "Myönteinen",
+  "impact_negative": "Kielteinen",
+  "impact_neutral": "Ei merkittävää vaikutusta",
+  "impact_uncertain": "Epäselvä",
+  "impactLevel1": "Vähäinen",
+  "impactLevel2": "Kohtalainen",
+  "impactLevel3": "Suuri",
+  "impact_stronger": "Voimistunut",
+  "impact_weaker": "Heikentynyt",
+  "impact_stable": "Ennallaan",
+  "impact_reversed": "Kääntynyt",
+  "stockImpactGuide": "Tähdet kuvaavat mahdollista vaikutusta liiketoimintaan, eivät kurssimuutosta tai arvion varmuutta.",
   "selectModelAction": "Valitse malli",
   "stopSharing": "Lopeta jakaminen",
   "stopSharingHint": "Nykyiset muistiinpanot ja arviot säilyvät laitteella, mutta ne ohitetaan jatkossa.",

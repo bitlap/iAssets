@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsTr = {
+  "stockImpactTitle": "Hisse bazında etki",
+  "impact_positive": "Olumlu",
+  "impact_negative": "Olumsuz",
+  "impact_neutral": "Belirgin etki yok",
+  "impact_uncertain": "Belirsiz",
+  "impactLevel1": "Düşük",
+  "impactLevel2": "Orta",
+  "impactLevel3": "Yüksek",
+  "impact_stronger": "Güçlendi",
+  "impact_weaker": "Zayıfladı",
+  "impact_stable": "Sabit",
+  "impact_reversed": "Tersine döndü",
+  "stockImpactGuide": "Yıldızlar şirket faaliyetlerine olası etkiyi gösterir. Fiyat hareketini veya değerlendirmenin güven düzeyini belirtmez.",
   "selectModelAction": "Model seç",
   "stopSharing": "Paylaşımı durdur",
   "stopSharingHint": "Mevcut notlar ve değerlendirmeler cihazda kalır, yeni raporlara eklenmez.",

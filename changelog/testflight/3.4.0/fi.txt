@@ -1,5 +1,5 @@
-• Lue raportin alla olevat vihjeet. Kerro kommentissa, mitä puuttui, ja kirjaa muistiinpanoon seurattava tunnusluku.
-• Ota pitkäkestoinen muisti käyttöön ja tallenna. Tarkista, käsitelläänkö puute seuraavassa aiheeseen liittyvässä raportissa ja arvioidaanko tunnuslukua uusien tietojen avulla.
+• Luo kaikki kolme raporttityyppiä liitetyille osakkeille. Tarkista kunkin osakkeen vaikutusarvio, tähdet ja perustelut.
+• Vaihda teemaa ja kieltä. Tarkista, että valinnat näkyvät asetuksissa otsikoiden alla.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

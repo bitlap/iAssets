@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsRo = {
+  "stockImpactTitle": "Impact pe acțiune",
+  "impact_positive": "Pozitiv",
+  "impact_negative": "Negativ",
+  "impact_neutral": "Fără impact semnificativ",
+  "impact_uncertain": "Incert",
+  "impactLevel1": "Redus",
+  "impactLevel2": "Moderat",
+  "impactLevel3": "Ridicat",
+  "impact_stronger": "Mai puternic",
+  "impact_weaker": "Mai slab",
+  "impact_stable": "Stabil",
+  "impact_reversed": "Inversat",
+  "stockImpactGuide": "Stelele indică impactul posibil asupra activității, nu variația prețului sau gradul de certitudine al evaluării.",
   "selectModelAction": "Alege modelul",
   "stopSharing": "Oprește partajarea",
   "stopSharingHint": "Notele și evaluările actuale rămân pe dispozitiv și nu vor fi folosite în rapoartele viitoare.",

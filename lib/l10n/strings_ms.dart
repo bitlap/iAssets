@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsMs = {
+  "stockImpactTitle": "Kesan mengikut saham",
+  "impact_positive": "Positif",
+  "impact_negative": "Negatif",
+  "impact_neutral": "Tiada kesan ketara",
+  "impact_uncertain": "Belum jelas",
+  "impactLevel1": "Rendah",
+  "impactLevel2": "Sederhana",
+  "impactLevel3": "Tinggi",
+  "impact_stronger": "Meningkat",
+  "impact_weaker": "Berkurang",
+  "impact_stable": "Stabil",
+  "impact_reversed": "Berbalik",
+  "stockImpactGuide": "Bintang menunjukkan potensi kesan terhadap perniagaan, bukan perubahan harga saham atau tahap keyakinan terhadap penilaian.",
   "selectModelAction": "Pilih model",
   "stopSharing": "Hentikan perkongsian",
   "stopSharingHint": "Nota dan penilaian sedia ada kekal pada peranti dan dikecualikan daripada laporan baharu.",

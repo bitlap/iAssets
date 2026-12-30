@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsBn = {
+  "stockImpactTitle": "শেয়ারভিত্তিক প্রভাব",
+  "impact_positive": "ইতিবাচক",
+  "impact_negative": "নেতিবাচক",
+  "impact_neutral": "উল্লেখযোগ্য প্রভাব নেই",
+  "impact_uncertain": "অস্পষ্ট",
+  "impactLevel1": "সামান্য",
+  "impactLevel2": "মাঝারি",
+  "impactLevel3": "বেশি",
+  "impact_stronger": "বেড়েছে",
+  "impact_weaker": "কমেছে",
+  "impact_stable": "অপরিবর্তিত",
+  "impact_reversed": "উল্টেছে",
+  "stockImpactGuide": "তারা ব্যবসায় সম্ভাব্য প্রভাবের মাত্রা দেখায়। এগুলো শেয়ারের দামের পরিবর্তন বা মূল্যায়নের নির্ভরযোগ্যতা বোঝায় না।",
   "selectModelAction": "মডেল বাছুন",
   "stopSharing": "শেয়ার বন্ধ করুন",
   "stopSharingHint": "বর্তমান নোট ও মূল্যায়ন ডিভাইসে থাকবে এবং পরের প্রতিবেদনে ব্যবহৃত হবে না।",

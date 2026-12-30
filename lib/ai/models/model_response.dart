@@ -79,7 +79,8 @@ String _modelText(ModelProtocol wire, Json body, {required bool tools}) {
 
 /// Accept only a complete JSON document, optionally fenced. Do not search
 /// prose for array fragments or repair truncated citations.
-({List rows, bool structured}) _modelRows(String output) {
+typedef _ModelRows = ({List rows, bool structured, Object? impacts});
+_ModelRows _modelRows(String output, {bool report = false}) {
   var text = output.trim();
   if (text.startsWith('<think>')) {
     final end = text.indexOf('</think>');
@@ -93,9 +94,18 @@ String _modelText(ModelProtocol wire, Json body, {required bool tools}) {
         .replaceFirst(RegExp(r'^json\s*', caseSensitive: false), '');
   }
   final decoded = jsonDecode(text);
-  if (decoded is List) return (rows: decoded, structured: false);
-  if (decoded is Json && decoded.length == 1 && decoded['items'] is List) {
-    return (rows: decoded['items'] as List, structured: true);
+  if (decoded is List) return (rows: decoded, structured: false, impacts: null);
+  if (decoded is Json &&
+      decoded['items'] is List &&
+      (decoded.length == 1 ||
+          report &&
+              decoded.length == 2 &&
+              decoded.containsKey('stockImpacts'))) {
+    return (
+      rows: decoded['items'] as List,
+      structured: true,
+      impacts: decoded['stockImpacts'],
+    );
   }
   throw const FormatException('Invalid model output');
 }

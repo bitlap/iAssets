@@ -1,5 +1,5 @@
-• Check the hints below a report. Flag an omission in your feedback and record a metric to track in your notes.
-• Enable long-term memory and save. In the next related report, check whether the analysis addresses the gap and reviews the metric against new evidence.
+• Generate all three report types for linked stocks. Check each stock’s impact, star rating and supporting evidence.
+• Change the theme and language. Check that each selection appears below its label in Settings.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

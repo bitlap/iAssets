@@ -67,6 +67,7 @@ import '../common/settings_expansion_card.dart';
 import '../common/app_popup_menu.dart';
 import '../common/app_menu_selection.dart';
 import '../common/app_ui.dart';
+import 'explore_typography.dart';
 import '../common/app_tap_surface.dart';
 import '../common/confirm_delete_dialog.dart';
 import '../common/detail_panel.dart';
@@ -82,6 +83,7 @@ part 'explore_memory.dart';
 part 'explore_history.dart';
 part 'explore_news.dart';
 part 'report_reader.dart';
+part 'report_impacts.dart';
 part 'report_tile.dart';
 part 'headlines.dart';
 part 'translation_settings.dart';
@@ -745,7 +747,7 @@ class _ExplorePageState extends State<ExplorePage>
     ) => PopupMenuItem<VoidCallback>(
       value: open,
       child: Row(
-        spacing: 12,
+        spacing: AppOptionSpacing.gap,
         children: [
           Icon(icon, size: 20, color: AppColors.accent),
           Expanded(child: Text(L10n.t(label), style: _ExploreText.title)),
@@ -1003,7 +1005,7 @@ class _ExplorePageState extends State<ExplorePage>
       value: action,
       enabled: enabled,
       child: Row(
-        spacing: 12,
+        spacing: AppOptionSpacing.gap,
         children: [
           Icon(
             icon,
@@ -1013,7 +1015,11 @@ class _ExplorePageState extends State<ExplorePage>
           Expanded(
             child: Text(
               L10n.t(label),
-              style: enabled ? _ExploreText.title : _ExploreText.detail,
+              style: _ExploreText.title.copyWith(
+                color: enabled
+                    ? AppColors.textPrimary
+                    : AppColors.textSecondary,
+              ),
             ),
           ),
         ],

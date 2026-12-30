@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsRu = {
+  "stockImpactTitle": "Влияние на компании",
+  "impact_positive": "Положительное",
+  "impact_negative": "Отрицательное",
+  "impact_neutral": "Без заметного влияния",
+  "impact_uncertain": "Неясно",
+  "impactLevel1": "Слабое",
+  "impactLevel2": "Умеренное",
+  "impactLevel3": "Сильное",
+  "impact_stronger": "Усилилось",
+  "impact_weaker": "Ослабло",
+  "impact_stable": "Без изменений",
+  "impact_reversed": "Сменило знак",
+  "stockImpactGuide": "Звёзды показывают возможное влияние на бизнес, а не изменение цены акций или степень уверенности в оценке.",
   "selectModelAction": "Выбрать модель",
   "stopSharing": "Отключить передачу",
   "stopSharingHint": "Текущие заметки и оценки останутся на устройстве и не попадут в новые отчёты.",

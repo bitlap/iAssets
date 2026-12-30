@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsHe = {
+  "stockImpactTitle": "השפעה לפי מניה",
+  "impact_positive": "חיובית",
+  "impact_negative": "שלילית",
+  "impact_neutral": "ללא השפעה מהותית",
+  "impact_uncertain": "לא ברורה",
+  "impactLevel1": "קלה",
+  "impactLevel2": "בינונית",
+  "impactLevel3": "ניכרת",
+  "impact_stronger": "התחזקה",
+  "impact_weaker": "נחלשה",
+  "impact_stable": "ללא שינוי",
+  "impact_reversed": "התהפכה",
+  "stockImpactGuide": "הכוכבים מציינים את מידת ההשפעה האפשרית על פעילות החברה, ולא את השינוי במחיר המניה או את רמת הביטחון בהערכה.",
   "selectModelAction": "בחירת מודל",
   "stopSharing": "הפסקת השיתוף",
   "stopSharingHint":
