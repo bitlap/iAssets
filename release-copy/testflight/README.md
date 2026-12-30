@@ -4,6 +4,8 @@
 
 3.4.0 草稿和 TestFlight 共享介绍已完成[各 32 个地区的回读](../../docs/release-checks/3.4.0-pro-copy.md)。
 
+[3.4.0（170）](../../docs/release-checks/3.4.0-170-testflight.md) 仅供内测。核对报告副标题与数量，展开个股影响后检查全部股票。
+
 [3.4.0（169）](../../docs/release-checks/3.4.0-169-testflight.md) 仅供内测。核对正文与个股影响的先后顺序，以及保存笔记前后的输入框间距。
 
 [3.4.0（168）](../../docs/release-checks/3.4.0-168-testflight.md) 仅供内测。核对三类报告的个股影响、星级和依据，以及切换语言和主题后的设置项布局。
