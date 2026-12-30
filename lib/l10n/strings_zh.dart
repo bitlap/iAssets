@@ -1,5 +1,8 @@
 /// 简体中文字符串表
 const Map<String, String> stringsZh = {
+  "sectionTotal": "共 {n} 项",
+  "readFullAnalysis": "展开完整分析",
+  "collapseAnalysis": "收起分析",
   "newsReportLabel": "资讯报告",
   "stockImpactTitle": "个股影响",
   "impact_positive": "利多",

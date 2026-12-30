@@ -1,6 +1,9 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsJa = {
+  "sectionTotal": "全{n}件",
+  "readFullAnalysis": "分析の全文を表示",
+  "collapseAnalysis": "分析を折りたたむ",
   "newsReportLabel": "ニュースレポート",
   "stockImpactTitle": "銘柄別の影響",
   "impact_positive": "プラス",

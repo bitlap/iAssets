@@ -1,6 +1,9 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsVi = {
+  "sectionTotal": "Tổng cộng: {n}",
+  "readFullAnalysis": "Xem toàn bộ phân tích",
+  "collapseAnalysis": "Thu gọn phân tích",
   "newsReportLabel": "Báo cáo tin tức",
   "stockImpactTitle": "Tác động theo cổ phiếu",
   "impact_positive": "Tích cực",

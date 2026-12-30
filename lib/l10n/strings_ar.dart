@@ -1,6 +1,9 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsAr = {
+  "sectionTotal": "الإجمالي: {n}",
+  "readFullAnalysis": "عرض التحليل الكامل",
+  "collapseAnalysis": "طيّ التحليل",
   "newsReportLabel": "تقارير الأخبار",
   "stockImpactTitle": "الأثر حسب السهم",
   "impact_positive": "إيجابي",

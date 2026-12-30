@@ -1256,15 +1256,16 @@ void main() {
         'Federal Reserve',
         'U.S. BEA',
         '其他已入库',
-        '并购与竞争 · 3',
-        'AI 与半导体 · 3',
+        '并购与竞争',
+        'AI 与半导体',
       ]) {
         expect(find.text(title), findsOneWidget);
       }
       expect(find.text('DSIT · NVIDIA'), findsNothing);
-      await tester.ensureVisible(find.text('AI 与半导体 · 3'));
+      expect(find.text('资讯源 · 3'), findsAtLeastNWidgets(2));
+      await tester.ensureVisible(find.text('AI 与半导体'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('AI 与半导体 · 3'));
+      await tester.tap(find.text('AI 与半导体'));
       await tester.pumpAndSettle();
       expect(find.text('DSIT · NVIDIA'), findsOneWidget);
       expect(find.byType(Switch), findsOneWidget);

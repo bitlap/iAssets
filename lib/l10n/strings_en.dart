@@ -1,5 +1,8 @@
 /// 英文字符串表
 const Map<String, String> stringsEn = {
+  "sectionTotal": "Total: {n}",
+  "readFullAnalysis": "Show full analysis",
+  "collapseAnalysis": "Collapse analysis",
   "newsReportLabel": "News reports",
   "stockImpactTitle": "Impact by stock",
   "impact_positive": "Positive",

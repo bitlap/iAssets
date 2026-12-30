@@ -193,6 +193,7 @@ void main() {
           [event],
           [
             (text: '原报告', evidenceIds: {event.id}),
+            (text: '中间分析', evidenceIds: {event.id}),
             (text: '正文末段', evidenceIds: {event.id}),
           ],
           locale: 'zh-CN',
@@ -261,6 +262,12 @@ void main() {
         expect(find.byKey(const ValueKey('report-result')), findsNothing);
         await t.pump(const Duration(seconds: 1));
         await t.pumpAndSettle();
+        expect(find.text('正文末段'), findsNothing);
+        await tap('toggle-analysis');
+        expect(find.text('中间分析'), findsOneWidget);
+        await tap('toggle-analysis');
+        expect(find.text('中间分析'), findsNothing);
+        await tap('toggle-analysis');
         final impacts = find.byKey(const ValueKey('report-impacts'));
         final heading = find.descendant(
           of: impacts,
@@ -1468,23 +1475,23 @@ void main() {
 
       await tap(find.byKey(const ValueKey('research-memory')));
       await tap(find.text('Story title'));
-      expect(find.text('关联报告 · 3'), findsOneWidget);
+      expect(find.text('关联报告'), findsOneWidget);
       await tap(find.text('综合 1'));
-      expect(find.text('关联报告 · 1'), findsOneWidget);
+      expect(find.text('关联报告 · 1'), findsNothing);
       expect(find.text('Finding combined'), findsOneWidget);
       expect(find.text('Finding source'), findsNothing);
       await tap(find.text('资讯 1'));
-      expect(find.text('关联报告 · 1'), findsOneWidget);
+      expect(find.text('关联报告 · 1'), findsNothing);
       expect(find.text('Finding source'), findsOneWidget);
       expect(find.text('Finding review'), findsNothing);
       await tap(find.text('趋势 1'));
-      expect(find.text('关联报告 · 1'), findsOneWidget);
+      expect(find.text('关联报告 · 1'), findsNothing);
       expect(find.text('Finding source'), findsNothing);
       expect(find.text('Finding review'), findsOneWidget);
       expect(find.text('Finding combined'), findsNothing);
       expect(find.text('全部 3'), findsOneWidget);
       await tap(find.text('全部 3'));
-      expect(find.text('关联报告 · 3'), findsOneWidget);
+      expect(find.text('关联报告'), findsOneWidget);
     },
   );
   testWidgets(

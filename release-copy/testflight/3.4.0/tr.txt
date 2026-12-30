@@ -1,5 +1,5 @@
-• Üç rapor türünde de hisse bazında etkinin metin ve kaynaklardan sonra göründüğünü kontrol edin.
-• Bölümü genişlettiğinizde tüm hisselerin tek seferde göründüğünü ve hisse sayısının başlığın altında yer aldığını kontrol edin.
+• Uzun bir rapordaki analizi genişletip daraltın. Kısa raporların tamamı ilk açılışta görünmelidir.
+• Kaynaklar bölümünde kaç haberin metninin, özetinin veya yalnızca başlığının kullanıldığını kontrol edin.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler hesap verilerini içeren biçim 4 yedeklerini içe aktaramaz. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

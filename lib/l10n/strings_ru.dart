@@ -1,6 +1,9 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsRu = {
+  "sectionTotal": "Всего: {n}",
+  "readFullAnalysis": "Показать весь анализ",
+  "collapseAnalysis": "Свернуть анализ",
   "newsReportLabel": "Обзоры новостей",
   "stockImpactTitle": "Влияние на компании",
   "impact_positive": "Положительное",

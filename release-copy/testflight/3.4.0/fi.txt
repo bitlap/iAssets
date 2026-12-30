@@ -1,5 +1,5 @@
-• Tarkista kaikissa kolmessa raporttityypissä, että osakekohtainen vaikutus näkyy tekstin ja viitteiden jälkeen.
-• Avaa osio. Tarkista, että kaikki osakkeet näkyvät kerralla ja niiden lukumäärä otsikon alla.
+• Avaa pitkän raportin koko analyysi ja sulje se taas. Lyhyiden raporttien pitäisi näkyä heti kokonaan.
+• Tarkista lähteistä, kuinka monesta artikkelista käytettiin tekstiä, tiivistelmää tai pelkkää otsikkoa.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

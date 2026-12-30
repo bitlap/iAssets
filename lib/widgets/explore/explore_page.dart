@@ -130,22 +130,42 @@ Widget _sectionHeading(
   IconData icon,
   String title, {
   Widget? trailing,
+  String? subtitle,
   bool compact = false,
-}) => Row(
-  mainAxisSize: compact ? MainAxisSize.min : MainAxisSize.max,
-  spacing: AppLayout.sectionGap,
-  children: [
-    Icon(icon, size: _sectionIconSize, color: AppColors.accent),
-    Flexible(
-      fit: compact ? FlexFit.loose : FlexFit.tight,
-      child: Semantics(
-        header: true,
-        child: Text(title, style: TextStyles.sectionTitle),
+}) {
+  final heading = Row(
+    mainAxisSize: compact ? MainAxisSize.min : MainAxisSize.max,
+    spacing: AppLayout.sectionGap,
+    children: [
+      Icon(icon, size: _sectionIconSize, color: AppColors.accent),
+      Flexible(
+        fit: compact ? FlexFit.loose : FlexFit.tight,
+        child: Semantics(
+          header: true,
+          child: Text(title, style: TextStyles.sectionTitle),
+        ),
       ),
-    ),
-    ?trailing,
-  ],
-);
+      if (subtitle == null) ?trailing,
+    ],
+  );
+  if (subtitle == null) return heading;
+  return Row(
+    spacing: AppLayout.sectionGap,
+    children: [
+      Expanded(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: AppLayout.listItemGap,
+          children: [
+            heading,
+            Text(subtitle, style: _ExploreText.detail),
+          ],
+        ),
+      ),
+      ?trailing,
+    ],
+  );
+}
 
 Widget _sectionAction(
   IconData icon,
@@ -786,7 +806,7 @@ class _ExplorePageState extends State<ExplorePage>
                 : [
                     agent.profile.model,
                     if (agent.plan.stocks.isNotEmpty)
-                      agent.plan.stocks.map((s) => s.code).join(' · '),
+                      _stockCount(agent.plan.stocks.length),
                     _countLabel('exploreFeed', agent.plan.sources.length),
                   ].join(' · '),
             style: _ExploreText.detail,

@@ -1,5 +1,5 @@
-• Kontrollera att påverkan per aktie visas efter texten och källhänvisningarna i alla tre rapporttyper.
-• Fäll ut avsnittet och kontrollera att alla aktier visas direkt och att antalet står under rubriken.
+• Fäll ut och fäll ihop analysen i en lång rapport. Korta rapporter ska visas i sin helhet direkt.
+• Kontrollera under källor hur många artiklar som använts med originaltext, sammanfattning eller bara rubrik.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

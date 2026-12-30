@@ -11,8 +11,7 @@ class _ReportImpacts extends StatelessWidget {
     sectionKey: 'report-impacts',
     icon: Icons.trending_up,
     title: L10n.t('stockImpactTitle'),
-    subtitle: L10n.t('dividendStockCount')
-        .replaceAll('{n}', _count(report.impacts.length)),
+    subtitle: _stockCount(report.impacts.length),
     children: [
       Builder(
         builder: (_) => Column(

@@ -665,13 +665,14 @@ class _NewsState extends State<_News>
     await _generate(visible, sourceId: sourceId);
   }
 
-  Widget _refreshStatus(bool busy) {
+  Widget _refreshStatus(bool busy, int count) {
     final progress = desk.refreshProgress(agent.id);
     final error = !busy && desk.failed.contains(agent.id);
     final fraction = progress == null
         ? ''
         : '${_count(progress.completed)}/${_count(progress.total)}';
     final label = [
+      if (!busy && !error && count > 0) _countLabel('reportNews', count),
       if (busy)
         fraction.isEmpty
             ? _countLabel('exploreFeed', agent.plan.sources.length)
@@ -834,11 +835,8 @@ class _NewsState extends State<_News>
               size: 20,
               color: AppColors.accent,
             ),
-            title: Text(
-              _countLabel('exploreNews', events.length),
-              style: _ExploreText.title,
-            ),
-            subtitle: _tileDetail(_refreshStatus(busy)),
+            title: Text(L10n.t('exploreNews'), style: _ExploreText.title),
+            subtitle: _tileDetail(_refreshStatus(busy, events.length)),
             onTap: widget.openList,
             trailing: _disclosure,
           ),
@@ -869,13 +867,19 @@ class _NewsState extends State<_News>
                 size: 20,
                 color: AppColors.accent,
               ),
-              title: Text(
+              title: Text(L10n.t('reportHistory'), style: _ExploreText.title),
+              subtitle: _tileDetail(
                 reports.isEmpty
-                    ? L10n.t('reportHistory')
-                    : _countLabel('reportHistory', reports.length),
-                style: _ExploreText.title,
+                    ? _explanation('historySearch')
+                    : Text(
+                        [
+                          _countLabel('exploreReport', reports.length),
+                          if (agent.notes.isNotEmpty)
+                            _countLabel('exploreNotes', agent.notes.length),
+                        ].join(' · '),
+                        style: _ExploreText.detail,
+                      ),
               ),
-              subtitle: _tileDetail(_explanation('historySearch')),
               trailing: _disclosure,
               onTap: _history,
             ),
@@ -946,19 +950,9 @@ class _NewsState extends State<_News>
           title: _sectionHeading(
             Icons.rss_feed_rounded,
             title,
-            trailing: Row(
-              mainAxisSize: MainAxisSize.min,
-              spacing: AppLayout.listItemGap,
-              children: [
-                if (journal.unread.containsKey(id)) const ExploreUnreadDot(),
-                Text(
-                  _count(items.length),
-                  style: TextStyles.body13Bold.copyWith(
-                    color: AppColors.accent,
-                  ),
-                ),
-              ],
-            ),
+            trailing: journal.unread.containsKey(id)
+                ? const ExploreUnreadDot()
+                : null,
           ),
           subtitle: _tileDetail(
             Column(
@@ -967,6 +961,7 @@ class _NewsState extends State<_News>
               children: [
                 Text(
                   [
+                    _countLabel('reportNews', items.length),
                     L10n.t(feed.branch.label),
                     if (CompanySources.publisher(uri) case final type?)
                       L10n.t(type),
@@ -1138,7 +1133,8 @@ class _NewsState extends State<_News>
         children: [
           _sectionHeading(
             Icons.dynamic_feed_outlined,
-            _countLabel('exploreFeed', shown.length),
+            L10n.t('exploreFeed'),
+            subtitle: shown.isEmpty ? null : _sectionTotal(shown.length),
             trailing: preview
                 ? null
                 : _sectionAction(

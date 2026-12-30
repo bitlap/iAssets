@@ -153,7 +153,8 @@ class _ModelListState extends State<_ModelList> {
       _gap,
       _sectionHeading(
         Icons.hub_outlined,
-        '${L10n.t("configuredModels")} · ${models.length}',
+        L10n.t('configuredModels'),
+        subtitle: models.isEmpty ? null : _sectionTotal(models.length),
       ),
       if (widget.selection != null && models.isNotEmpty) ...[
         _gap,

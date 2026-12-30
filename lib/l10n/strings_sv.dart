@@ -1,6 +1,9 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsSv = {
+  "sectionTotal": "Totalt: {n}",
+  "readFullAnalysis": "Visa hela analysen",
+  "collapseAnalysis": "Fäll ihop analysen",
   "newsReportLabel": "Nyhetsrapporter",
   "stockImpactTitle": "Påverkan per aktie",
   "impact_positive": "Positiv",

@@ -1,6 +1,9 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsRo = {
+  "sectionTotal": "Total: {n}",
+  "readFullAnalysis": "Vezi analiza completă",
+  "collapseAnalysis": "Restrânge analiza",
   "newsReportLabel": "Rapoarte de știri",
   "stockImpactTitle": "Impact pe acțiune",
   "impact_positive": "Pozitiv",

@@ -157,7 +157,7 @@ class _MemoryPageState extends State<_MemoryPage>
         _sectionHeading(
           Icons.smart_toy_outlined,
           agent.name,
-          trailing: Text(_period(v.days), style: _ExploreText.detail),
+          subtitle: _period(v.days),
         ),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,

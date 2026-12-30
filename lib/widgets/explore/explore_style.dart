@@ -6,6 +6,12 @@ String _count(int count) =>
 String _countLabel(String key, int count) =>
     '${L10n.t(key)} · ${_count(count)}';
 
+String _sectionTotal(int count) =>
+    L10n.t('sectionTotal').replaceAll('{n}', _count(count));
+
+String _stockCount(int count) =>
+    L10n.t('dividendStockCount').replaceAll('{n}', _count(count));
+
 /// Glass belongs to navigation, never to every row of a long feed.
 Widget _navGlass(Widget child) => AppGlass(
   shadow: false,

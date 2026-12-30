@@ -1,5 +1,8 @@
 /// 繁体中文字符串表
 const Map<String, String> stringsZhHant = {
+  "sectionTotal": "共 {n} 項",
+  "readFullAnalysis": "展開完整分析",
+  "collapseAnalysis": "收合分析",
   "newsReportLabel": "資訊報告",
   "stockImpactTitle": "個股影響",
   "impact_positive": "利多",

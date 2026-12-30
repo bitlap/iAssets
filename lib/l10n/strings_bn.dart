@@ -1,6 +1,9 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsBn = {
+  "sectionTotal": "মোট {n}টি",
+  "readFullAnalysis": "সম্পূর্ণ বিশ্লেষণ দেখুন",
+  "collapseAnalysis": "বিশ্লেষণ গুটিয়ে নিন",
   "newsReportLabel": "সংবাদ রিপোর্ট",
   "stockImpactTitle": "শেয়ারভিত্তিক প্রভাব",
   "impact_positive": "ইতিবাচক",

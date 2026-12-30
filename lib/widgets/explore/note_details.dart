@@ -113,7 +113,8 @@ class _NoteDetailsState extends State<_NoteDetails>
         );
         final heading = _sectionHeading(
           Icons.auto_awesome,
-          _countLabel('exploreReport', reports.length),
+          L10n.t('exploreReport'),
+          subtitle: reports.isEmpty ? null : _sectionTotal(reports.length),
         );
         if (reports.isEmpty) {
           return _emptyResults(
@@ -133,7 +134,8 @@ class _NoteDetailsState extends State<_NoteDetails>
             if (index == sourceStart) {
               return _sectionHeading(
                 Icons.rss_feed,
-                _countLabel('exploreFeed', items.length),
+                L10n.t('exploreFeed'),
+                subtitle: _sectionTotal(items.length),
               );
             }
             if (index > sourceStart) {

@@ -1,5 +1,5 @@
-• Nos três tipos de relatório, confirme que o impacto por ação surge após o texto e as referências.
-• Expanda a secção e confirme que todas as ações aparecem de uma só vez e que o total surge por baixo do título.
+• Expanda e recolha a análise de um relatório longo. Os relatórios curtos devem aparecer logo na íntegra.
+• Nas fontes, verifique em quantos artigos foi utilizado o texto original, o resumo ou apenas o título.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

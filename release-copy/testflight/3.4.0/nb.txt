@@ -1,5 +1,5 @@
-• Sjekk at påvirkningen per aksje vises etter teksten og kildehenvisningene i alle tre rapporttypene.
-• Utvid delen og sjekk at alle aksjene vises med én gang, og at antallet står under overskriften.
+• Utvid og skjul analysen i en lang rapport. Korte rapporter skal vises i sin helhet med én gang.
+• Sjekk under kilder hvor mange artikler som er brukt med originaltekst, sammendrag eller bare overskrift.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

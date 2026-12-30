@@ -1,5 +1,5 @@
-• Pastikan kesan bagi setiap saham muncul selepas teks dan rujukan dalam ketiga-tiga jenis laporan.
-• Buka bahagian tersebut dan pastikan semua saham dipaparkan serentak serta bilangannya tertera di bawah tajuk.
+• Buka analisis penuh dalam laporan panjang, kemudian tutup semula. Laporan pendek sepatutnya terus dipaparkan sepenuhnya.
+• Di bahagian sumber, semak bilangan artikel yang menggunakan teks asal, ringkasan atau tajuk sahaja.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

@@ -114,10 +114,7 @@ mixin _EvidenceDetails<T extends StatefulWidget> on State<T>, _ReportReader<T> {
     }
 
     final heading = [
-      _sectionHeading(
-        Icons.link,
-        _relatedReports(links.length) ?? L10n.t('relatedReports'),
-      ),
+      _sectionHeading(Icons.link, L10n.t('relatedReports')),
       _gap,
       _reportTypeFilter(
         selected: filter,

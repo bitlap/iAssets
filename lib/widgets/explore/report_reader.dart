@@ -397,50 +397,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                           ),
                         if (r.review != null)
                           Text(_summary(r), style: _ExploreText.detail),
-                        if (r.selection case final stats?)
-                          Wrap(
-                            key: const ValueKey('report-selection'),
-                            spacing: AppLayout.sectionGap,
-                            runSpacing: AppLayout.listItemGap,
-                            children: [
-                              for (final (label, n) in [
-                                ('reportCandidates', stats.candidates),
-                                (
-                                  r.review == null
-                                      ? 'reportSelected'
-                                      : 'reportSample',
-                                  stats.selected,
-                                ),
-                                ('citedStories', r.citations.length),
-                              ])
-                                Text(
-                                  _countLabel(label, n),
-                                  style: _ExploreText.detail,
-                                ),
-                            ],
-                          ),
-                        if (r.selectionCounts case final counts?)
-                          Wrap(
-                            key: const ValueKey('report-input-counts'),
-                            spacing: AppLayout.sectionGap,
-                            runSpacing: AppLayout.listItemGap,
-                            children: [
-                              for (final (label, n) in [
-                                ('inputOriginal', counts.originals),
-                                ('inputSummary', counts.summaries),
-                                ('inputHeadline', counts.titles),
-                              ])
-                                Text(
-                                  '${L10n.t(label)} · ${_count(n)}',
-                                  style: _ExploreText.detail,
-                                ),
-                            ],
-                          )
-                        else if (r.originalCount case final n?)
-                          Text(
-                            '${L10n.t("originalsRead")} · ${_count(n)} / ${_count(r.events.length)}',
-                            style: _ExploreText.detail,
-                          ),
+                        if (cited.isEmpty) ..._inputDetails(r),
                       ],
                     ),
                     if (insights.isNotEmpty) const AppDivider(height: 1),
@@ -453,24 +410,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                       ),
 
                     if (insights.isNotEmpty) _explanation('exploreNotice'),
-                    for (final (i, c) in insights.indexed) ...[
-                      if (i > 0) const AppDivider(height: 1),
-                      SelectionArea(
-                        child: _ReadingText(
-                          desk,
-                          c.text,
-                          style: i == 0 ? _ExploreText.lead : _ExploreText.body,
-                        ),
-                      ),
-                      Wrap(
-                        spacing: AppLayout.sectionGap,
-                        children: [
-                          for (final (index, event) in cited.indexed)
-                            if (c.evidenceIds.contains(event.id))
-                              _reportCitation(index, event, _open),
-                        ],
-                      ),
-                    ],
+                    if (insights.isNotEmpty) _AnalysisBody(desk, r, _open),
                   ],
                 ),
                 _gap,
@@ -489,6 +429,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                     icon: Icons.library_books_outlined,
                     subtitle: _citationSummary(r),
                     count: cited.length,
+                    header: _inputDetails(r),
                     item: (i) => _row(cited[i], number: i + 1),
                   ),
                   _gap,
@@ -559,6 +500,124 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
   }
 }
 
+List<Widget> _inputDetails(ResearchReport r) => [
+  if (r.selection case final stats?)
+    Wrap(
+      key: const ValueKey('report-selection'),
+      spacing: AppLayout.sectionGap,
+      runSpacing: AppLayout.listItemGap,
+      children: [
+        for (final (label, n) in [
+          ('reportCandidates', stats.candidates),
+          (
+            r.review == null ? 'reportSelected' : 'reportSample',
+            stats.selected,
+          ),
+          ('citedStories', r.citations.length),
+        ])
+          Text(_countLabel(label, n), style: _ExploreText.detail),
+      ],
+    ),
+  if (r.selectionCounts case final counts?)
+    Wrap(
+      key: const ValueKey('report-input-counts'),
+      spacing: AppLayout.sectionGap,
+      runSpacing: AppLayout.listItemGap,
+      children: [
+        for (final (label, n) in [
+          ('inputOriginal', counts.originals),
+          ('inputSummary', counts.summaries),
+          ('inputHeadline', counts.titles),
+        ])
+          Text('${L10n.t(label)} · ${_count(n)}', style: _ExploreText.detail),
+      ],
+    )
+  else if (r.originalCount case final n?)
+    Text(
+      '${L10n.t("originalsRead")} · ${_count(n)} / ${_count(r.events.length)}',
+      style: _ExploreText.detail,
+    ),
+];
+
+class _AnalysisBody extends StatefulWidget {
+  const _AnalysisBody(this.desk, this.report, this.open);
+  final ResearchDesk desk;
+  final ResearchReport report;
+  final ValueChanged<PublicEvidence> open;
+
+  @override
+  State<_AnalysisBody> createState() => _AnalysisBodyState();
+}
+
+class _AnalysisBodyState extends State<_AnalysisBody>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => expanded;
+  bool expanded = false;
+
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
+    final claims = widget.report.claims;
+    final cited = widget.report.citations;
+    final longLead = claims.first.text.length > 260;
+    final collapsible =
+        longLead ||
+        claims.length > 2 ||
+        claims.fold<int>(0, (total, c) => total + c.text.length) > 420;
+    final compact = collapsible && !expanded;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppLayout.sectionGap,
+      children: [
+        for (final (i, c)
+            in claims.take(compact ? 1 : claims.length).indexed) ...[
+          if (i > 0) const AppDivider(height: 1),
+          SelectionArea(
+            child: _ReadingText(
+              widget.desk,
+              c.text,
+              maxLines: compact && longLead ? 6 : null,
+              style: i == 0 ? _ExploreText.lead : _ExploreText.body,
+            ),
+          ),
+          if (c.evidenceIds.isNotEmpty)
+            Wrap(
+              spacing: AppLayout.sectionGap,
+              children: [
+                for (final (index, event) in cited.indexed)
+                  if (c.evidenceIds.contains(event.id))
+                    _reportCitation(index, event, widget.open),
+              ],
+            ),
+        ],
+        if (collapsible)
+          TextButton.icon(
+            key: const ValueKey('toggle-analysis'),
+            onPressed: () {
+              setState(() => expanded = !expanded);
+              updateKeepAlive();
+              if (!expanded) {
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (!mounted) return;
+                  Scrollable.ensureVisible(
+                    context,
+                    alignmentPolicy:
+                        ScrollPositionAlignmentPolicy.keepVisibleAtStart,
+                  );
+                });
+              }
+            },
+            icon: Icon(expanded ? Icons.expand_less : Icons.expand_more),
+            label: Text(
+              L10n.t(expanded ? 'collapseAnalysis' : 'readFullAnalysis'),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
 /// Counts and context belong below the heading in every report section.
 Widget _reportSection({
   required String sectionKey,
@@ -603,7 +662,9 @@ class _ReportItems extends StatefulWidget {
     required this.count,
     required this.item,
     required this.subtitle,
+    this.header = const [],
   });
+  final List<Widget> header;
   final String sectionKey, title, subtitle;
   final IconData icon;
   final int count;
@@ -623,6 +684,12 @@ class _ReportItemsState extends State<_ReportItems> {
     title: widget.title,
     subtitle: widget.subtitle,
     children: [
+      if (widget.header.isNotEmpty)
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: AppLayout.listItemGap,
+          children: widget.header,
+        ),
       Builder(
         builder: (_) => AppOptionList(
           children: [

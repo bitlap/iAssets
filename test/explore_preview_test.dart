@@ -234,7 +234,7 @@ void main() {
             matching: find.byType(DetailPanel),
           )
           .first;
-      final sources = find.textContaining('${L10n.t("exploreFeed")} ·');
+      final sources = find.text(L10n.t('exploreFeed'));
       expect(
         t.getTopLeft(sources).dy - t.getBottomLeft(lastCard).dy,
         closeTo(AppLayout.sectionGap, 1),
@@ -265,6 +265,8 @@ void main() {
       await t.pumpAndSettle();
       await tap(key('note-report-${original.key}'));
       expect(find.byKey(const ValueKey('report-evidence')), findsOneWidget);
+      expect(key('report-selection'), findsNothing);
+      await tap(key('report-evidence'));
       expect(find.byKey(const ValueKey('report-selection')), findsOneWidget);
       expect(find.byKey(const ValueKey('report-input-counts')), findsOneWidget);
       await t.pageBack();
