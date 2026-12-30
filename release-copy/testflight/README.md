@@ -4,6 +4,8 @@
 
 3.4.0 草稿和 TestFlight 共享介绍已完成[各 32 个地区的回读](../../docs/release-checks/3.4.0-pro-copy.md)。
 
+[3.4.0（180）](../../docs/release-checks/3.4.0-180-testflight.md) 仅内部组可用。检查手动报告的实时活动、取消和短时后台回退。
+
 [3.4.0（179）](../../docs/release-checks/3.4.0-179-testflight.md) 仅内部组可用。重点检查账户筛选、平仓记录和钱包全部变动记录。
 
 [3.4.0（178）](../../docs/release-checks/3.4.0-178-testflight.md) 内测可用，公测申请受旧审核队列阻挡。检查股票、钱包与加密货币的筛选留白及窄屏布局。
