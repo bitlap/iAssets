@@ -436,10 +436,6 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                           ),
                       ],
                     ),
-                    if (r.impacts.isNotEmpty) ...[
-                      const AppDivider(height: 1),
-                      _ReportImpacts(desk, r, _open),
-                    ],
                     if (insights.isNotEmpty) const AppDivider(height: 1),
                     if (stale)
                       Text(
@@ -467,6 +463,10 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
                               _reportCitation(index, event, _open),
                         ],
                       ),
+                    ],
+                    if (r.impacts.isNotEmpty) ...[
+                      const AppDivider(height: 1),
+                      _ReportImpacts(desk, r, _open),
                     ],
                   ],
                 ),
@@ -781,11 +781,22 @@ class _ReportContributionsState extends State<_ReportContributions>
     Widget? action,
     VoidCallback? openNote,
   }) {
-    final header = OverflowBar(
-      alignment: MainAxisAlignment.spaceBetween,
-      spacing: AppLayout.sectionGap,
-      overflowSpacing: AppLayout.listItemGap,
-      children: [_sectionHeading(icon, title, compact: true), ?action],
+    // Reserve the same title row before and after a note gains a timestamp.
+    final header = ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 44),
+      child: Align(
+        alignment: AlignmentDirectional.centerStart,
+        heightFactor: 1,
+        child: SizedBox(
+          width: double.infinity,
+          child: OverflowBar(
+            alignment: MainAxisAlignment.spaceBetween,
+            spacing: AppLayout.sectionGap,
+            overflowSpacing: AppLayout.listItemGap,
+            children: [_sectionHeading(icon, title, compact: true), ?action],
+          ),
+        ),
+      ),
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -799,13 +810,7 @@ class _ReportContributionsState extends State<_ReportContributions>
             child: InkWell(
               key: const ValueKey('note-details'),
               onTap: openNote,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: 44),
-                child: Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: SizedBox(width: double.infinity, child: header),
-                ),
-              ),
+              child: header,
             ),
           ),
         input,

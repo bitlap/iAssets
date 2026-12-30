@@ -1,5 +1,5 @@
-• Luo kaikki kolme raporttityyppiä liitetyille osakkeille. Tarkista kunkin osakkeen vaikutusarvio, tähdet ja perustelut.
-• Vaihda teemaa ja kieltä. Tarkista, että valinnat näkyvät asetuksissa otsikoiden alla.
+• Tarkista kaikissa kolmessa raporttityypissä, että osakekohtainen vaikutus näkyy tekstin ja viitteiden jälkeen.
+• Vertaa kommentti- ja muistiinpanokenttien yläpuolista tilaa ennen muistiinpanon tallentamista ja sen jälkeen.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

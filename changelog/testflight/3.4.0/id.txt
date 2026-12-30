@@ -1,5 +1,5 @@
-• Buat ketiga jenis laporan untuk saham tertaut. Periksa dampak, jumlah bintang, dan bukti untuk setiap saham.
-• Ubah tema dan bahasa. Pastikan setiap pilihan muncul di bawah judulnya di pengaturan.
+• Pastikan dampak per saham muncul setelah isi dan rujukan di ketiga jenis laporan.
+• Bandingkan jarak di atas kolom komentar dan catatan sebelum dan sesudah menyimpan catatan.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

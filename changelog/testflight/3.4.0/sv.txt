@@ -1,5 +1,5 @@
-• Skapa alla tre rapporttyper för kopplade aktier. Kontrollera påverkan, stjärnor och underlag för varje aktie.
-• Byt tema och språk. Kontrollera att valen visas under respektive rubrik i inställningarna.
+• Kontrollera att påverkan per aktie visas efter texten och källhänvisningarna i alla tre rapporttyper.
+• Jämför avståndet ovanför kommentars- och anteckningsfälten före och efter att du sparar en anteckning.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

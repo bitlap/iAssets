@@ -1,5 +1,5 @@
-• Vytvořte všechny tři typy zpráv pro propojené akcie. U každé ověřte dopad, počet hvězdiček a podklady.
-• Změňte motiv a jazyk. V nastavení ověřte, že se vybrané hodnoty zobrazují pod názvy položek.
+• U všech tří typů zpráv ověřte, že dopad na jednotlivé akcie následuje až za textem a citacemi.
+• Porovnejte mezery nad poli pro komentář a poznámku před uložením poznámky a po něm.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

@@ -1,5 +1,5 @@
-• Wygeneruj wszystkie trzy rodzaje raportów dla powiązanych akcji. Sprawdź wpływ, liczbę gwiazdek i uzasadnienie dla każdej spółki.
-• Zmień motyw i język. Sprawdź, czy w ustawieniach wybrane wartości są widoczne pod nazwami opcji.
+• We wszystkich trzech rodzajach raportów sprawdź, czy wpływ na poszczególne akcje pojawia się po tekście i odnośnikach.
+• Porównaj odstępy nad polami komentarza i notatki przed zapisaniem notatki i po zapisie.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

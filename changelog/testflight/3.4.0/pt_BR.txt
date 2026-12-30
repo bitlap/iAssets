@@ -1,5 +1,5 @@
-• Gere os três tipos de relatório para as ações vinculadas. Confira o impacto, as estrelas e a justificativa de cada ação.
-• Altere o tema e o idioma. Confira se cada escolha aparece abaixo do título correspondente nos ajustes.
+• Nos três tipos de relatório, verifique se o impacto por ação aparece após o texto e as referências.
+• Compare o espaço acima dos campos de comentário e de nota antes e depois de salvar uma nota.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

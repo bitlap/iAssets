@@ -187,6 +187,7 @@ void main() {
           [event],
           [
             (text: '原报告', evidenceIds: {event.id}),
+            (text: '正文末段', evidenceIds: {event.id}),
           ],
           locale: 'zh-CN',
           impacts: StockImpact.parse(
@@ -252,7 +253,12 @@ void main() {
         await tap('view-original');
         await t.pump(const Duration(seconds: 1));
         await t.pumpAndSettle();
-        expect(find.text(L10n.t('stockImpactTitle')), findsOneWidget);
+        final impacts = find.text(L10n.t('stockImpactTitle'));
+        expect(impacts, findsOneWidget);
+        expect(
+          t.getTopLeft(impacts).dy,
+          greaterThan(t.getBottomLeft(find.text('正文末段')).dy),
+        );
         expect(find.text(L10n.t('impact_positive')), findsOneWidget);
         expect(find.text('ABC3'), findsNothing);
         for (var index = 0; index < 3; index++) {
@@ -617,6 +623,17 @@ void main() {
     expect(report.remembers(agent), isTrue);
     expect(report.feedback, isNull);
     expect((await store.load()).single.notes, isEmpty);
+    void expectMatchingFieldGaps() {
+      double gap(String field, String title) =>
+          t.getTopLeft(key(field)).dy -
+          t.getBottomLeft(find.text(L10n.t(title))).dy;
+      expect(
+        gap('report-note', 'exploreNotes'),
+        closeTo(gap('report-comment', 'reportFeedback'), 0.01),
+      );
+    }
+
+    expectMatchingFieldGaps();
     expect(
       t.getTopLeft(key('report-comment')).dy -
           t.getBottomLeft(key('rating-5')).dy,
@@ -675,6 +692,7 @@ void main() {
       t.getTopLeft(input).dy - t.getBottomLeft(key('note-details')).dy,
       closeTo(AppFormSpacing.label, 0.01),
     );
+    expectMatchingFieldGaps();
     expect(t.getSize(key('note-details')).height, greaterThanOrEqualTo(44));
     addTearDown(() => t.binding.setSurfaceSize(null));
     await t.binding.setSurfaceSize(const Size(320, 850));

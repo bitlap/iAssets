@@ -1,5 +1,5 @@
-• Bağlı hisseler için üç rapor türünü de oluşturun. Her hisse için etkiyi, yıldız sayısını ve dayanakları kontrol edin.
-• Temayı ve dili değiştirin. Ayarlarda seçimlerin ilgili başlığın altında göründüğünü doğrulayın.
+• Üç rapor türünde de hisse bazında etkinin metin ve kaynaklardan sonra göründüğünü kontrol edin.
+• Notu kaydetmeden önce ve kaydettikten sonra yorum ve not alanlarının üstündeki boşlukları karşılaştırın.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler hesap verilerini içeren biçim 4 yedeklerini içe aktaramaz. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

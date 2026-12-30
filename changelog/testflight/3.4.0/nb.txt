@@ -1,5 +1,5 @@
-• Lag alle tre rapporttypene for tilknyttede aksjer. Sjekk påvirkning, stjerner og grunnlag for hver aksje.
-• Bytt tema og språk. Sjekk at valgene vises under overskriftene i innstillingene.
+• Sjekk at påvirkningen per aksje vises etter teksten og kildehenvisningene i alle tre rapporttypene.
+• Sammenlign avstanden over kommentar- og notatfeltene før og etter at du lagrer et notat.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

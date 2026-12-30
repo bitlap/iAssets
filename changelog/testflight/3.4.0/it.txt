@@ -1,5 +1,5 @@
-• Genera tutti e tre i tipi di report per le azioni collegate. Verifica impatto, stelle e motivazioni per ciascuna azione.
-• Cambia tema e lingua. Verifica che ogni scelta compaia sotto la relativa voce nelle impostazioni.
+• Verifica che l’impatto per azione appaia dopo il testo e i riferimenti in tutti e tre i tipi di report.
+• Confronta lo spazio sopra i campi del commento e della nota prima e dopo aver salvato una nota.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

@@ -1,5 +1,5 @@
-• Jana ketiga-tiga jenis laporan untuk saham yang dipautkan. Semak kesan, bilangan bintang dan bukti bagi setiap saham.
-• Tukar tema dan bahasa. Pastikan setiap pilihan dipaparkan di bawah tajuknya dalam tetapan.
+• Pastikan kesan bagi setiap saham muncul selepas teks dan rujukan dalam ketiga-tiga jenis laporan.
+• Bandingkan jarak di atas ruang komen dan nota sebelum dan selepas menyimpan nota.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

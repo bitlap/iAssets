@@ -1,5 +1,5 @@
-• Opret alle tre rapporttyper for tilknyttede aktier. Tjek påvirkning, stjerner og dokumentation for hver aktie.
-• Skift tema og sprog. Tjek, at valgene vises under overskrifterne i indstillingerne.
+• Tjek, at påvirkningen af hver aktie vises efter tekst og kildehenvisninger i alle tre rapporttyper.
+• Sammenlign afstanden over kommentar- og notefelterne før og efter du gemmer en note.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 
