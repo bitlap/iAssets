@@ -4,6 +4,10 @@
 
 3.4.0 草稿和 TestFlight 共享介绍已完成[各 32 个地区的回读](../../docs/release-checks/3.4.0-pro-copy.md)。
 
+[3.4.0（178）](../../docs/release-checks/3.4.0-178-testflight.md) 内测可用，公测申请受旧审核队列阻挡。检查股票、钱包与加密货币的筛选留白及窄屏布局。
+
+[3.4.0（177）](../../docs/release-checks/3.4.0-177-testflight.md) 内部组自动获得。钱包移除独立分类管理页，定期收益明细直达对应资产。
+
 [3.4.0（176）](../../docs/release-checks/3.4.0-176-testflight.md) 仅供内测。筛选后核对钱包总额，切换卡片和列表检查筛选与分组间距。
 
 [3.4.0（175）](../../docs/release-checks/3.4.0-175-testflight.md) 仅供内测。展开卡片后核对钱包总额，切换列表后检查顺序和资产笔数。
