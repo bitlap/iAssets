@@ -9,8 +9,8 @@ Calendrier des revenus
 Actions, fonds et ETF
 • Recherchez des actions, fonds et ETF sur plusieurs marchés. Notez vos achats et ventes, distinguez les gains et pertes des dividendes nets et suivez les divisions et regroupements d’actions. Retrouvez vos opérations et dividendes même après la clôture d’une position. Suivez une même action dans plusieurs comptes et comparez les coûts et les dividendes par compte.
 
-Patrimoine en plusieurs devises
-• Affichez les comptes en cartes ou en liste et réorganisez-les par appui long. Classez vos liquidités, dépôts et placements. Programmez des rappels d’échéance et simulez l’effet des variations de change sur la valeur de votre patrimoine. Consignez les hausses et baisses de solde et les virements entre comptes d’actifs dans la même devise. Retrouvez-les dans l’historique des modifications.
+Portefeuille
+• Filtrez par compte et passez des cartes à la liste pour consulter les soldes et les dernières opérations. Distinguez les cartes d’une même banque par un surnom ou les quatre derniers chiffres. Maintenez le doigt sur une carte pour la déplacer. Notez les variations de solde et les virements dans une même devise. Consultez les intérêts estimés et programmez des rappels d’échéance.
 Touchez la courbe de synthèse ou faites glisser le doigt pour voir la valeur totale des actifs par date. Le changement de devise utilise les taux enregistrés ce jour-là.
 
 Confidentialité et sécurité

@@ -172,6 +172,11 @@ void main() {
       final code = entry.key;
       final text = entry.value;
       expect(text['widgetCrypto'], text['cryptoTitle'], reason: code);
+      expect(
+        text['proFeatures'],
+        contains(text['institutionWalletType']!),
+        reason: code,
+      );
       if (titles.containsKey(code)) {
         expect(text['cryptoTitle'], titles[code], reason: code);
       }

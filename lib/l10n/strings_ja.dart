@@ -633,7 +633,6 @@ const Map<String, String> stringsJa = {
   "homeProfitHeader": "損益",
   "tabStock": "株式",
   "tabAsset": "資産",
-  "assetComingSoon": "開発中のアセットページ",
   "assetComingSoonDesc": "近日公開予定",
   "stockTotalValue": "市場価値",
   "stockRecord": "取引履歴",
@@ -1050,8 +1049,7 @@ const Map<String, String> stringsJa = {
   "proLegacy": "ありがとうございます！既存のアカウントの有効期間は Pro です。",
   "proLifetimeActive": "ライフタイム Pro ロック解除",
   "proSubscriptionActive": "Pro サブスクリプションがアクティブです",
-  "proFeatures":
-      "Pro: 無制限の資産 (株式 / 資産) · 暗号資産口座 · インポートとエクスポート · カスタム銘柄 · 資産予測 · AIリサーチ",
+  "proFeatures": "Pro: 無制限の資産 (株式 / ウォレット) · 暗号資産口座 · インポートとエクスポート · カスタム銘柄 · 資産予測 · AIリサーチ",
   "proFreeLimits":
       "無料版：全口座合計で株式保有カード3枚、資産のあるカテゴリ3個、各カテゴリ3件まで。サブスクリプション終了後も既存データは保持されます。",
   "proMonthly": "毎月・毎月自動更新",

@@ -656,7 +656,6 @@ const Map<String, String> stringsEn = {
   // 标签页
   'tabStock': 'Stocks',
   'tabAsset': 'Assets',
-  'assetComingSoon': 'Asset page under development',
   'assetComingSoonDesc': 'Coming soon',
 
   // 股票卡片
@@ -1106,7 +1105,7 @@ const Map<String, String> stringsEn = {
   "proLegacy": "Thank you! Your existing account has lifetime Pro.",
   "proLifetimeActive": "Lifetime Pro unlocked",
   "proSubscriptionActive": "Pro subscription active",
-  "proFeatures": "Pro: Unlimited assets (Stocks / Assets) · Crypto accounts · Import & export · Custom Stock · Asset forecast · AI Research",
+  "proFeatures": "Pro: Unlimited assets (Stocks / Wallet) · Crypto accounts · Import & export · Custom Stock · Asset forecast · AI Research",
   "proFreeLimits": "Free: up to 3 stock holding cards across all accounts, 3 populated asset categories and 3 records per category. Existing data is kept when a subscription expires.",
   "proMonthly": "Monthly · auto-renews every month",
   "proYearly": "Annual · auto-renews every year",

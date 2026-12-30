@@ -634,7 +634,6 @@ const Map<String, String> stringsZhHant = {
   // 标签页
   'tabStock': '股票',
   'tabAsset': '資產',
-  'assetComingSoon': '資產頁面開發中',
   'assetComingSoonDesc': '敬請期待',
 
   // 股票卡片
@@ -1071,7 +1070,7 @@ const Map<String, String> stringsZhHant = {
   "proLifetimeActive": "已解鎖 Pro 買斷版",
   "proSubscriptionActive": "Pro 訂閱有效",
   "proFeatures":
-      "Pro: 資產數量不限 (股票 / 資產) · 加密貨幣帳戶 · 自由匯入匯出 · 自訂股票 · 資產預測 · AI 投研",
+      "Pro: 資產數量不限 (股票 / 錢包) · 加密貨幣帳戶 · 自由匯入匯出 · 自訂股票 · 資產預測 · AI 投研",
   "proFreeLimits": "免費版：所有帳戶合計最多 3 張股票持倉卡片、3 個有資產的分類，每類最多 3 條記錄。訂閱到期不刪除已有資料。",
   "proMonthly": "月付 · 每月自動續訂",
   "proYearly": "年付 · 每年自動續訂",

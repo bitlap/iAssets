@@ -16,8 +16,8 @@ tour	Explore iAssets	看看 iAssets 能做什么	看看 iAssets 能做什麼
 enlarge	View full screenshot	查看大图	查看大圖
 overview	Overview	总览	總覽
 overview.info	See your total assets, daily change and monthly earnings in one place.	查看总资产走势、当日变化和每月收益。	查看總資產走勢、當日變動與每月收益。
-assets	Assets	资产	資產
-assets.info	Manage cash, deposits and custom assets. Check balances by currency and set maturity reminders.	管理现金、存款和自定义资产，按币种查看余额，设置到期提醒。	管理現金、存款與自訂資產，依幣別查看餘額，設定到期提醒。
+assets	Wallet	钱包	錢包
+assets.info	In the 3.4 beta, filter by account and switch between cards and a list. Check balances, recent activity and estimated interest on term deposits.	3.4 测试版支持按账户筛选，切换卡片或列表，查看余额、最近变动和定期存款预计利息。	3.4 測試版支援依帳戶篩選，切換卡片或列表，查看餘額、近期異動與定存預估利息。
 analysis-calendar	Earnings calendar	收益日历	收益日曆
 analysis-calendar.info	Check dividend dates and deposit interest by month. Compare estimates with the amounts you record.	按月查看预计派息和定期利息，逐笔核对实际到账金额。	按月查看預計配息和定存利息，逐筆核對實際入帳金額。
 stocks	Stocks across accounts	多账户股票持仓	多帳戶股票持倉
@@ -26,8 +26,6 @@ analysis-forecast	Asset forecast · Pro	资产预测 · Pro	資產預測 · Pro
 analysis-forecast.info	In the 3.4 Pro beta, open Analysis → Asset Forecast. Use daily asset snapshots to project 3 months to 5 years ahead. Choose from ten models, compare up to five and backtest against past balances. Each model shows how much history it needs.	在 3.4 测试版中打开「分析 → 资产预测」（Pro）。用每日资产快照估算未来 3 个月至 5 年的变化。十种模型可选，最多同时比较五种，并用实际余额回测。每种模型会显示所需记录。	在 3.4 測試版中開啟「分析 → 資產預測」（Pro）。用每日資產快照估算未來 3 個月至 5 年的變化。十種模型可選，最多同時比較五種，並用實際餘額回測。每種模型會顯示所需紀錄。
 analysis-annual	Annual income & monthly reviews	年度收入与月度复盘	年度收入與月度回顧
 analysis-annual.info	Compare each stock’s income share, year-over-year change and account totals. Select a month to review dividends and deposit interest; individual dividend receipts stay in dividend records.	按股票查看收入占比、同比和账户合计。点选月份复盘股息与定期利息，股息记录保留逐笔到账。	依股票查看收入佔比、年增率及帳戶合計。點選月份回顧股息與定存利息，股息記錄保留逐筆入帳。
-currency	Currency mix	币种分布	幣別分布
-currency.info	See each currency’s share of your assets. Select a foreign currency to see how a 1% rise or fall would change your total.	查看各币种的资产占比。点开外币，试算汇率涨跌 1% 对总资产的影响。	查看各幣別的資產占比。點選外幣，試算匯率漲跌 1% 對總資產的影響。
 reminders	Deposit reminders	存款到期提醒	存款到期提醒
 reminders.info	Choose when to get a reminder before each term deposit matures. Notifications keep amounts private.	为每笔定期存款设置提前提醒，锁屏通知不显示金额。	為每筆定存設定提前提醒，鎖定畫面通知不顯示金額。
 crypto	Crypto balances · Pro	加密货币资产 · Pro	加密貨幣資產 · Pro

@@ -48,10 +48,10 @@
         },
         "assets": {
           "title": [
-            "现金和存款",
-            "统一管理"
+            "钱包",
+            "按账户管理"
           ],
-          "caption": "按币种查看余额，跟踪每笔存款"
+          "caption": "切换卡片或列表，查看余额与最近变动"
         }
       }
     },
@@ -95,10 +95,10 @@
         },
         "assets": {
           "title": [
-            "現金與存款",
-            "集中管理"
+            "錢包",
+            "依帳戶管理"
           ],
-          "caption": "依幣別查看餘額，追蹤每筆存款"
+          "caption": "切換卡片或列表，查看餘額與近期異動"
         }
       }
     },
@@ -142,10 +142,10 @@
         },
         "assets": {
           "title": [
-            "Manage cash",
-            "and deposits"
+            "Wallet",
+            "by account"
           ],
-          "caption": "Track balances across currencies"
+          "caption": "Switch views to check balances and recent activity"
         }
       }
     }

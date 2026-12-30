@@ -9,8 +9,8 @@ Einnahmenkalender
 Aktien, Fonds und ETFs
 • Suchen Sie Aktien, Fonds und ETFs an verschiedenen Märkten. Erfassen Sie Käufe und Verkäufe, sehen Sie Gewinne und Verluste getrennt von Nettodividenden und prüfen Sie Hinweise zu Aktiensplits und Zusammenlegungen. Auch nach dem Verkauf bleiben Käufe, Verkäufe und Dividenden einsehbar. Erfassen Sie dieselbe Aktie in mehreren Depots und vergleichen Sie Kosten und Dividenden je Depot.
 
-Vermögen in mehreren Währungen
-• Kontostände und letzte Änderungen als Karten oder Liste anzeigen. Zum Sortieren ein Konto gedrückt halten und verschieben. Ordnen Sie Bargeld, Einlagen und Anlagen eigenen Kategorien zu. Lassen Sie sich an Fälligkeiten erinnern und simulieren Sie, wie sich Wechselkurse auf Ihr Gesamtvermögen auswirken. Erfassen Sie Zu- und Abgänge sowie Umbuchungen zwischen Konten derselben Währung und prüfen Sie die Änderungen im Verlauf.
+Wallet
+• Filtere nach Konto und wechsle zwischen Karten und Liste, um Salden und letzte Änderungen zu prüfen. Karten derselben Bank erkennst du am Kurznamen oder an den letzten vier Ziffern. Halte eine Karte gedrückt, um sie zu verschieben. Erfasse Saldoänderungen und Umbuchungen in derselben Währung. Prüfe die erwarteten Zinsen und richte Erinnerungen für fälliges Festgeld ein.
 Tippen oder ziehen Sie auf der Kurve, um das Gesamtvermögen an einem bestimmten Tag zu sehen. Beim Währungswechsel gelten die gespeicherten Tageskurse.
 
 Datenschutz und Sicherheit

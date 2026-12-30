@@ -9,8 +9,8 @@ Inkomstenkalender
 Aandelen, fondsen en ETF’s
 • Zoek aandelen, fondsen en ETF’s op verschillende markten. Leg aan- en verkopen vast, bekijk winst en verlies apart van nettodividend en volg aandelensplitsingen en samenvoegingen. Ook na verkoop kun je je transacties en dividend terugzien. Houd hetzelfde aandeel bij op verschillende rekeningen en vergelijk kosten en dividend per rekening.
 
-Vermogen in meerdere valuta’s
-• Bekijk bezittingen en recente wijzigingen per rekening als kaarten of in een lijst. Houd een rekening ingedrukt en sleep om de volgorde te wijzigen. Deel geld, deposito’s en beleggingen in eigen categorieën in. Stel herinneringen in voor vervaldata en bereken wat een koerswijziging van een valuta voor je totale vermogen betekent. Leg saldotoenames, saldoafnames en overboekingen tussen vermogensrekeningen in dezelfde valuta vast. Bekijk ze in de wijzigingsgeschiedenis.
+Wallet
+• Filter op rekening en bekijk saldi en recente wijzigingen als kaarten of in een lijst. Herken kaarten van dezelfde bank aan een eigen naam of de laatste vier cijfers. Houd een kaart ingedrukt om die te verplaatsen. Leg saldowijzigingen en overboekingen in dezelfde valuta vast. Bekijk de verwachte rente en stel herinneringen in voor aflopende deposito’s.
 Tik of sleep op de overzichtsgrafiek om de totale waarde van je bezittingen per datum te zien. Bij een andere valuta gelden de opgeslagen dagkoersen.
 
 Privacy en beveiliging

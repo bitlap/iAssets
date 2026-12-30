@@ -9,8 +9,8 @@ Calendário de renda
 Ações, fundos e ETFs
 • Busque ações, fundos e ETFs em vários mercados. Registre compras e vendas, veja ganhos e perdas separados dos dividendos líquidos e confira avisos de desdobramentos e grupamentos de ações. Mesmo depois de encerrar a posição, você pode consultar o histórico de operações e dividendos. Registre a mesma ação em várias contas e compare os custos e dividendos de cada uma.
 
-Patrimônio em várias moedas
-• Veja os ativos e as movimentações recentes de cada conta em cartões ou em uma lista. Toque e segure para reordenar. Organize dinheiro, depósitos e investimentos por categoria. Ative lembretes de vencimento e simule o impacto das variações cambiais no patrimônio por moeda. Registre aumentos e reduções de saldo e transferências entre contas de ativos na mesma moeda. Confira tudo no histórico de alterações.
+Carteira
+• Filtre por conta e alterne entre cartões e lista para conferir saldos e movimentações recentes. Use um apelido ou os últimos quatro dígitos para distinguir cartões do mesmo banco. Toque e segure para reordenar. Registre ajustes de saldo e transferências na mesma moeda. Confira os juros estimados e crie lembretes de vencimento.
 Toque ou deslize o dedo no gráfico da visão geral para ver o valor total dos ativos por data. Ao trocar a moeda, são usadas as taxas de câmbio salvas em cada dia.
 
 Privacidade e segurança

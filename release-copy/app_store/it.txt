@@ -9,8 +9,8 @@ Calendario entrate
 Azioni, fondi ed ETF
 • Cerca azioni, fondi ed ETF su più mercati. Registra acquisti e vendite, consulta utili e perdite separatamente dai dividendi netti e verifica gli avvisi di frazionamento e raggruppamento azionario. Lo storico delle operazioni e dei dividendi resta disponibile anche dopo la chiusura della posizione. Registra lo stesso titolo in più conti e confronta costi e dividendi per conto.
 
-Patrimonio in più valute
-• Visualizza attività e movimenti recenti per conto in formato scheda o elenco. Tieni premuto per cambiare l’ordine. Organizza liquidità, depositi e investimenti in categorie personalizzate. Imposta promemoria per le scadenze e simula l’effetto dei tassi di cambio sul totale. Registra aumenti e diminuzioni di saldo e trasferimenti tra conti patrimoniali nella stessa valuta. Consultali nella cronologia delle modifiche.
+Portafoglio
+• Filtra per conto e scegli tra carte ed elenco per vedere saldi e movimenti recenti. Distingui le carte della stessa banca per nome o ultime quattro cifre. Tieni premuta una carta per spostarla. Registra rettifiche del saldo e trasferimenti nella stessa valuta, consulta gli interessi stimati e imposta promemoria per le scadenze dei depositi.
 Tocca il grafico di riepilogo o trascina il dito per vedere il valore totale degli asset per data. Quando cambi valuta si applicano i tassi salvati quel giorno.
 
 Privacy e sicurezza

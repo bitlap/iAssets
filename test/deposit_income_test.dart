@@ -140,7 +140,7 @@ void main() {
     currency: 'USD',
     totalsByType: const {},
   );
-  testWidgets('资产页与单笔定期金额仍为到期本息，月均收益独立展示且可隐藏', (tester) async {
+  testWidgets('钱包页与单笔定期金额仍为到期本息，月均收益独立展示且可隐藏', (tester) async {
     L10n.applyLanguage('zh');
     final portfolio = DemoPortfolio(DateTime.now());
     final active = example(DateTime.now())..categoryId = null;

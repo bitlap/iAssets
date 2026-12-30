@@ -276,7 +276,7 @@ App仍有持仓股票的盈亏包含部分卖出影响，并不等于纯未实�
 
 ### 股票交易记录
 
-股票卡片的「记录」菜单使用「交易记录／交易記錄」，与英文 `recordsOpTab` 的 Trade records 对应。该列表包含[买卖与持仓校正](form-save-and-record-permissions.md)，派息另列。空状态、平仓详情和同步恢复沿用同一名称。资产页继续使用独立的 `activityTitle`「变更记录／變更紀錄」，英文为 Change history。
+股票卡片的「记录」菜单使用「交易记录／交易記錄」，与英文 `recordsOpTab` 的 Trade records 对应。该列表包含[买卖与持仓校正](form-save-and-record-permissions.md)，派息另列。空状态、平仓详情和同步恢复沿用同一名称。钱包页继续使用独立的 `activityTitle`「变更记录／變更紀錄」，英文为 Change history。
 
 2026-12-17 核对了 [IBKR 交易报表](https://www.ibkrguides.com/reportingreference/reportguide/trades.htm)中开仓与平仓交易的区别，以及 [IBKR 股息报表](https://www.ibkrguides.com/reportingreference/reportguide/dividends.htm)按派付日列示股息的方式。31 种语言的交易说明沿用[交易动作](../lib/config/stock_config.dart)中开仓、加仓、减仓、平仓和持仓校正的含义。派息删除提示复用 `analysisTitle` 指向[分析页](../lib/widgets/analysis/analysis_page.dart)，列表与确认框共用 `recordsDivDeleteImpact`。滑动方向跟随 `DismissDirection.endToStart`，阿拉伯语和希伯来语向右，其余语言向左。
 
@@ -492,3 +492,7 @@ TestFlight 测试重点覆盖全部 App 语言，按实际版本与构建生成�
 - `dashboardDailyHelp` 说明资金进出与汇率影响。葡萄牙语的取款分别采用[巴西央行的 saques](https://normativos.bcb.gov.br/Lists/Normativos/Attachments/50847/Res_4753_v3_P.pdf#page=2)和[葡萄牙央行的 levantamentos](https://clientebancario.bportugal.pt/pt-pt/abertura)，收盘用语区分 [B3 的 fechamento](https://borainvestir.b3.com.br/glossario/leilao-de-fechamento/) 与 [Euronext 的 fecho](https://www.euronext.com/sites/default/files/2025-02/harmonised_rulebook_pt_03032025.pdf)。
 - `test/refresh_locale_test.dart` 覆盖 31 种语言及香港繁中的日期占位符、说明和刷新提示，包含窄屏大字与从右至左布局。其余用语对照各语言现有字段，未逐地区完成母语审校。
 - TestFlight 操作说明中的总览、股票入口按 `cryptoOverview`、`tabStock` 核对，可按句法变格。155 的孟加拉语股票入口和印地语、西班牙语、法语、印尼语、马来语总览入口用了近义词。后续说明引用界面原词，保留已发构建记录。
+
+### 钱包名称
+
+底部导航、Pro 权益、商店描述和展示图使用 App 的 `institutionWalletType` 译名（钱包、錢包、Wallet）。`tabAsset` 表示记录对象，保留「资产」用于笔数、余额调整和备份数据类型。总资产、资产预测、资产分布仍按原有财务含义翻译。历史发布记录保留当时的页面名称。

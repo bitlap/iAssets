@@ -634,7 +634,6 @@ const Map<String, String> stringsZh = {
   // 标签页
   'tabStock': '股票',
   'tabAsset': '资产',
-  'assetComingSoon': '资产页面正在开发中',
   'assetComingSoonDesc': '敬请期待',
 
   // 股票卡片
@@ -1071,7 +1070,7 @@ const Map<String, String> stringsZh = {
   "proLifetimeActive": "已解锁 Pro 买断版",
   "proSubscriptionActive": "Pro 订阅有效",
   "proFeatures":
-      "Pro: 资产数量不限 (股票 / 资产) · 加密货币账户 · 自由导入导出 · 自定义股票 · 资产预测 · AI 投研",
+      "Pro: 资产数量不限 (股票 / 钱包) · 加密货币账户 · 自由导入导出 · 自定义股票 · 资产预测 · AI 投研",
   "proFreeLimits": "免费版：所有账户合计最多 3 张股票持仓卡片、3 个有资产的分类，每类最多 3 条记录。订阅到期不删除已有数据。",
   "proMonthly": "月付 · 每月自动续订",
   "proYearly": "年付 · 每年自动续订",

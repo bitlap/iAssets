@@ -9,8 +9,8 @@ Tulokalenteri
 Osakkeet, rahastot ja ETF:t
 • Hae osakkeita, rahastoja ja ETF:iä eri markkinoilta. Kirjaa ostot ja myynnit, tarkastele voittoja ja tappioita erillään netto-osingoista ja seuraa osakkeiden jakamisia ja yhdistämisiä. Kaupat ja osingot näkyvät historiassa myös myynnin jälkeen. Kirjaa sama osake eri tileille ja vertaa kuluja ja osinkoja tileittäin.
 
-Varat eri valuutoissa
-• Tarkastele tilien varoja ja viimeisimpiä muutoksia kortteina tai luettelona. Muuta järjestystä painamalla pitkään ja vetämällä. Ryhmittele käteinen, talletukset ja sijoitukset omiin luokkiin. Aseta eräpäivämuistutuksia ja arvioi valuuttakurssien muutosten vaikutusta kokonaisarvoon. Kirjaa saldon lisäykset ja vähennykset sekä siirrot saman valuutan varallisuustilien välillä. Tarkista ne muutoshistoriasta.
+Lompakko
+• Suodata tilin mukaan ja tarkista saldot ja viimeisimmät muutokset korteista tai luettelosta. Erota saman pankin kortit toisistaan nimen tai neljän viimeisen numeron avulla. Muuta järjestystä painamalla pitkään ja vetämällä. Kirjaa saldomuutokset ja saman valuutan tilisiirrot. Tarkista arvioitu korko ja aseta muistutuksia talletusten erääntymisestä.
 Näet päivän varojen kokonaisarvon napauttamalla yleiskuvan käyrää tai vetämällä sitä pitkin. Valuutan vaihto käyttää kullekin päivälle tallennettuja kursseja.
 
 Tietosuoja ja turvallisuus

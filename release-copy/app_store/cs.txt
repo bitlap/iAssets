@@ -9,8 +9,8 @@ Kalendář příjmů
 Akcie, fondy a ETF
 • Vyhledávejte akcie, fondy a ETF na různých trzích. Zapisujte nákupy i prodeje, sledujte zisky a ztráty odděleně od čistých dividend a kontrolujte oznámení o štěpení a slučování akcií. Historie obchodů a dividend zůstane dostupná i po uzavření pozice. Evidujte stejnou akcii na více účtech a porovnejte náklady a dividendy podle účtu.
 
-Majetek ve více měnách
-• Zobrazte si aktiva a poslední změny na účtech na kartách nebo v seznamu. Pořadí změníte podržením a přetažením účtu. Rozdělte hotovost, vklady a investice do vlastních kategorií. Nastavte si připomínky splatnosti a zjistěte, jak by změny měnových kurzů ovlivnily celkovou hodnotu majetku. Zaznamenávejte zvýšení a snížení zůstatků i přesuny mezi majetkovými účty ve stejné měně a kontrolujte je v historii změn.
+Peněženka
+• Filtrujte podle účtu a prohlížejte si zůstatky a poslední pohyby na kartách nebo v seznamu. Karty stejné banky rozlišíte podle názvu nebo posledních čtyř číslic. Pořadí změníte podržením a přetažením. Zaznamenávejte úpravy zůstatku a převody ve stejné měně. Zkontrolujte očekávané úroky a nastavte si připomínky splatnosti vkladů.
 Klepnutím nebo tažením po grafu přehledu zobrazíte celkovou hodnotu aktiv podle data. Při změně měny se použijí uložené denní kurzy.
 
 Soukromí a zabezpečení
