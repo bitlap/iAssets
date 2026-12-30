@@ -4,6 +4,8 @@
 
 3.4.0 草稿和 TestFlight 共享介绍已完成[各 32 个地区的回读](../../docs/release-checks/3.4.0-pro-copy.md)。
 
+[3.4.0（174）](../../docs/release-checks/3.4.0-174-testflight.md) 仅供内测。核对默认卡、多卡余额和三层拖拽排序。所有设备升级后再同步。
+
 [3.4.0（173）](../../docs/release-checks/3.4.0-173-testflight.md) 仅供内测。检查钱包卡面编辑、下拉收起、账户排序和余额。
 
 [3.4.0（172）](../../docs/release-checks/3.4.0-172-testflight.md) 已关联公测组，尚未送审。检查通知定位、返回及切换语言后的个股名称。
