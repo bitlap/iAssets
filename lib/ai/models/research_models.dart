@@ -28,6 +28,8 @@ class BriefProvider implements ResearchProvider {
     this.service, {
     this.token = '',
     this.client,
+    this.modelDeadline,
+    this.isActive,
     this.onTokens,
     this.onCapabilities,
     this.articles = const {},
@@ -52,6 +54,8 @@ class BriefProvider implements ResearchProvider {
   final List<ResearchStock> stocks;
   final AgentPrompts prompts;
   final http.Client? client;
+  final Future<String> Function(Future<String>)? modelDeadline;
+  final bool Function()? isActive;
   final TokenRecorder? onTokens;
   final Future<void> Function(Set<ModelFeature>)? onCapabilities;
   final Map<int, ArticleContext> articles;
@@ -424,6 +428,8 @@ class BriefProvider implements ResearchProvider {
     Json? tools,
     void Function(Json)? capture,
   }) async {
+    // The task may have stopped while its quota transaction was in flight.
+    if (isActive?.call() == false) throw StateError('Report stopped');
     final String output;
     final research = text != probeText;
     final system = tools != null
@@ -445,14 +451,15 @@ class BriefProvider implements ResearchProvider {
             trend: trend || boundary != null,
           );
     if (service == ModelService.apple) {
+      final response = exploreChannel
+          .invokeMethod<String>('summarize', {
+            'instructions': system,
+            'prompt': text,
+          })
+          .then((value) => value ?? '');
       output =
-          await exploreChannel
-              .invokeMethod<String>('summarize', {
-                'instructions': system,
-                'prompt': text,
-              })
-              .timeout(ResearchLimits.modelTimeout) ??
-          '';
+          await (modelDeadline?.call(response) ??
+              response.timeout(ResearchLimits.modelTimeout));
     } else {
       final wire = profile.wire;
       final request = http.Request('POST', target(profile));
@@ -526,6 +533,7 @@ class BriefProvider implements ResearchProvider {
             client: client,
             limit: 256000,
             timeout: ResearchLimits.modelTimeout,
+            responseDeadline: modelDeadline,
           ),
         ) as Json;
         // Even a response that fails report validation can incur usage.

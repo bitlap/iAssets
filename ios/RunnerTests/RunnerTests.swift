@@ -6,6 +6,19 @@ import StoreKit
 @testable import Runner
 
 class RunnerTests: XCTestCase {
+  func testManualReportBackgroundConfiguration() throws {
+    let bundle = Bundle.main
+    let prefix = try XCTUnwrap(bundle.bundleIdentifier)
+    let ids = try XCTUnwrap(bundle.object(forInfoDictionaryKey: "BGTaskSchedulerPermittedIdentifiers") as? [String])
+    for index in 0..<4 {
+      XCTAssertTrue(ids.contains("\(prefix).report.\(index)"))
+    }
+    XCTAssertTrue(ids.contains("explore-refresh"))
+    let modes = try XCTUnwrap(bundle.object(forInfoDictionaryKey: "UIBackgroundModes") as? [String])
+    XCTAssertTrue(modes.contains("processing") && modes.contains("fetch"))
+    XCTAssertEqual(bundle.object(forInfoDictionaryKey: "NSSupportsLiveActivities") as? Bool, true)
+  }
+
   @MainActor
   func testNotificationTapRouting() {
     var router = NotificationTapRouter()

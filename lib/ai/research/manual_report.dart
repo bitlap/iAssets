@@ -4,6 +4,9 @@ part of 'research_desk.dart';
 class ManualReportTask extends ChangeNotifier {
   ManualReportTask._(this.kind, this.sourceId, this.topic, this.days);
 
+  static int _nextId = 0;
+  final _requestId = 'report-${++_nextId}';
+  ManualReportSession? _session;
   final ReportKind kind;
   final String? sourceId, topic;
   final int days;
@@ -21,6 +24,7 @@ class ManualReportTask extends ChangeNotifier {
   void cancel() {
     if (!running || cancelled) return;
     _cancelled = true;
+    unawaited(_session?.finish());
     notifyListeners();
   }
 
@@ -72,12 +76,25 @@ extension ManualReports on ResearchDesk {
         language == L10n.currentLocale.toLanguageTag();
     _manual[id] = task;
     _reportStateChanged();
+    ManualReportSession? session;
     try {
+      if (Platform.isIOS && !transient) {
+        session = task._session = await ManualReportSession.begin(
+          requestId: task._requestId,
+          title: L10n.t(switch (kind) {
+            ReportKind.combined => 'generateCombined',
+            ReportKind.news => 'generateSource',
+            ReportKind.trend => 'memoryCompare',
+          }),
+        );
+        if (!active()) return task;
+      }
       final j = journal(id);
       var events = visible;
       final combined = kind == ReportKind.combined;
       if (combined && events.isEmpty && !agent.plan.paused && !transient) {
         task._update('exploreNews', '');
+        session?.progress('exploreNews');
         await refresh(agent, onOpen: true);
         if (!active()) return task;
         events = j.visible(agent, bySource: true);
@@ -98,6 +115,7 @@ extension ManualReports on ResearchDesk {
         agent,
         events,
         isActive: active,
+        session: session,
         regenerate: !agent.reuseReports,
         progress: task._update,
         onSource: (value) => task.source = value,
@@ -141,6 +159,8 @@ extension ManualReports on ResearchDesk {
         _manual.remove(id);
       }
       _reportStateChanged();
+      await session?.finish(success: current && task.result != null);
+      task._session = null;
     }
     return task;
   }

@@ -1,5 +1,5 @@
-• Selectați un cont din portofel. Verificați dacă apare doar acel cont și dacă totalul din partea de sus rămâne neschimbat.
-• Apasă lung și trage grupurile, cardurile și activele. Verifică ordinea și numărul de active în listă.
+• În iOS 26 sau o versiune ulterioară, pornește manual un raport de sinteză, de știri sau de tendințe și treci la altă aplicație.
+• Urmărește progresul în activitatea live și anulează generarea raportului. Revino în iAssets și verifică dacă procesul a rămas oprit.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

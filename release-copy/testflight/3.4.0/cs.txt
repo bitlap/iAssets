@@ -1,5 +1,5 @@
-• V peněžence vyberte jeden účet. Ověřte, že vidíte jen tento účet a celková částka nahoře se nezměnila.
-• Podržením a přetažením změňte pořadí skupin, karet a aktiv. V seznamu ověřte pořadí a počty aktiv.
+• V iOS 26 nebo novějším spusťte ručně tvorbu souhrnné zprávy, přehledu zpráv nebo analýzy trendů a přepněte do jiné aplikace.
+• V živé aktivitě zkontrolujte průběh a zrušte tvorbu zprávy. Po návratu do iAssets ověřte, že se proces znovu nespustí.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

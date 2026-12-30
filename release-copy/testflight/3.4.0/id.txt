@@ -1,5 +1,5 @@
-• Pilih satu rekening di dompet. Pastikan hanya rekening itu yang muncul dan jumlah total di bagian atas tidak berubah.
-• Tekan lama lalu seret grup, kartu, dan aset. Periksa urutan dan jumlah aset di tampilan daftar.
+• Di iOS 26 atau yang lebih baru, mulai buat laporan gabungan, berita, atau tren secara manual, lalu beralih ke app lain.
+• Periksa progres di Aktivitas Langsung dan batalkan pembuatan laporan. Kembali ke iAssets dan pastikan proses tidak dimulai lagi.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

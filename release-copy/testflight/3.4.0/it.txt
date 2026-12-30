@@ -1,5 +1,5 @@
-• Seleziona un conto nel portafoglio. Verifica che sia visibile solo quel conto e che il totale in alto non cambi.
-• Tieni premuti e trascina gruppi, carte e beni. Verifica l’ordine e il numero di beni nell’elenco.
+• Su iOS 26 o versioni successive, avvia manualmente un report di sintesi, sulle notizie o sulle tendenze e passa a un’altra app.
+• Controlla l’avanzamento nell’attività in tempo reale e annulla la creazione. Torna in iAssets e verifica che non riparta.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

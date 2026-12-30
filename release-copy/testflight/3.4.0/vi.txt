@@ -1,5 +1,5 @@
-• Chọn một tài khoản trong ví. Kiểm tra xem chỉ tài khoản đó được hiển thị và tổng số tiền ở đầu màn hình vẫn giữ nguyên.
-• Nhấn giữ rồi kéo nhóm, thẻ và tài sản. Kiểm tra thứ tự và số lượng tài sản trong danh sách.
+• Trên iOS 26 trở lên, hãy tự bắt đầu tạo báo cáo tổng hợp, tin tức hoặc xu hướng rồi chuyển sang ứng dụng khác.
+• Xem tiến độ trong Hoạt động trực tiếp rồi hủy tạo báo cáo. Quay lại iAssets và kiểm tra xem quá trình có tự bắt đầu lại không.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

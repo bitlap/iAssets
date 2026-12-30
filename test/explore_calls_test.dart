@@ -80,6 +80,17 @@ void main() {
   });
   tearDown(() async => directory.delete(recursive: true));
 
+  test('a cancellation at the debit boundary costs no model call', () async {
+    await expectLater(
+      calls.lookup(
+        () async => fail('sent after cancellation'),
+        authorize: () async => false,
+      ),
+      throwsA(isA<Exception>()),
+    );
+    expect((await calls.usage()).total, 0);
+  });
+
   test(
     'only a change to the visible screening preview costs a new call',
     () async {

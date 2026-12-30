@@ -1,5 +1,5 @@
-• Selecione uma conta na carteira. Confira se apenas essa conta aparece e se o total no topo da tela continua o mesmo.
-• Toque e segure para arrastar grupos, cartões e ativos. Confira a ordem e a quantidade de ativos na lista.
+• No iOS 26 ou posterior, inicie manualmente um relatório de síntese, notícias ou tendências e troque de app.
+• Confira o progresso na Atividade ao Vivo e cancele a geração. Volte ao iAssets e verifique se ela não recomeçou.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

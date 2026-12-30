@@ -38,8 +38,109 @@ private struct ReadingLanguageSetup: View {
 import FoundationModels
 #endif
 
-/// One registered refresh task shares the app's existing Flutter engine and
-/// data writer. No asset sampling, model invocation or credentials in this path.
+/// Register a bounded set of concrete identifiers once. A late scheduler callback
+/// belongs to its original slot until delivered, never to the next report.
+@available(iOS 26.0, *)
+@MainActor
+final class ContinuedReports {
+  static let shared = ContinuedReports()
+
+  private final class Job {
+    let id: String
+    let title: String
+    var subtitle: String
+    var units: Int64 = 0
+    var task: BGContinuedProcessingTask?
+    var finished: Bool?
+    init(_ id: String, _ title: String, _ subtitle: String) {
+      self.id = id
+      self.title = title
+      self.subtitle = subtitle
+    }
+  }
+
+  private var slots: [String] = []
+  private var jobs: [String: Job] = [:]
+  private var onStop: ((String) -> Void)?
+
+  func install(onStop: @escaping (String) -> Void) {
+    self.onStop = onStop
+    guard slots.isEmpty, let bundle = Bundle.main.bundleIdentifier else { return }
+    for index in 0..<4 {
+      let slot = "\(bundle).report.\(index)"
+      let registered = BGTaskScheduler.shared.register(forTaskWithIdentifier: slot, using: .main) { [weak self] task in
+        MainActor.assumeIsolated {
+          guard let self, let task = task as? BGContinuedProcessingTask,
+                let job = self.jobs[slot] else {
+            task.setTaskCompleted(success: false)
+            return
+          }
+          job.task = task
+          if let success = job.finished {
+            self.complete(slot, job, success)
+            return
+          }
+          let stop: @Sendable () -> Void = { [weak self, weak task] in
+            Task { @MainActor in
+              guard let self, let task, let current = self.jobs[slot], current.task === task else { return }
+              self.complete(slot, current, false)
+              self.onStop?(current.id)
+            }
+          }
+          task.expirationHandler = stop
+          task.progress.cancellationHandler = stop
+          task.progress.totalUnitCount = 1000
+          self.publish(job)
+        }
+      }
+      if registered { slots.append(slot) }
+    }
+  }
+
+  func begin(_ id: String, _ title: String, _ subtitle: String) -> Bool {
+    guard let slot = slots.first(where: { jobs[$0] == nil }) else { return false }
+    let request = BGContinuedProcessingTaskRequest(identifier: slot, title: title, subtitle: subtitle)
+    // No queued replay: the existing Dart pipeline is the sole owner of work.
+    request.strategy = .fail
+    jobs[slot] = Job(id, title, subtitle)
+    do {
+      try BGTaskScheduler.shared.submit(request)
+      return true
+    } catch {
+      jobs.removeValue(forKey: slot)
+      return false
+    }
+  }
+
+  func update(_ id: String, _ units: Int64, _ subtitle: String) {
+    guard let job = jobs.values.first(where: { $0.id == id }), job.finished == nil else { return }
+    job.units = max(job.units, min(999, units))
+    job.subtitle = subtitle
+    publish(job)
+  }
+
+  private func publish(_ job: Job) {
+    guard let task = job.task else { return }
+    task.progress.completedUnitCount = job.units
+    task.updateTitle(job.title, subtitle: job.subtitle)
+  }
+
+  func finish(_ id: String, success: Bool) {
+    guard let (slot, job) = jobs.first(where: { $0.value.id == id }), job.finished == nil else { return }
+    complete(slot, job, success)
+  }
+
+  private func complete(_ slot: String, _ job: Job, _ success: Bool) {
+    job.finished = success
+    guard let task = job.task else { return }
+    jobs.removeValue(forKey: slot)
+    task.expirationHandler = nil
+    task.progress.cancellationHandler = nil
+    if success { task.progress.completedUnitCount = task.progress.totalUnitCount }
+    task.setTaskCompleted(success: success)
+  }
+}
+
 @MainActor
 final class ExploreBridge {
   static let prefix = "iAssets.explore."
@@ -50,11 +151,32 @@ final class ExploreBridge {
   private var pending: BGAppRefreshTask?
   private var ready = false
   private var running = false
+  private var manualReports: [String: UIBackgroundTaskIdentifier] = [:]
+
+  private func endManualReport(_ id: String) {
+    guard let task = manualReports.removeValue(forKey: id) else { return }
+    UIApplication.shared.endBackgroundTask(task)
+  }
+
+  private func beginManualReport() -> String? {
+    let id = UUID().uuidString
+    let task = UIApplication.shared.beginBackgroundTask(withName: "Manual research report") { [weak self] in
+      MainActor.assumeIsolated { self?.endManualReport(id) }
+    }
+    guard task != .invalid else { return nil }
+    manualReports[id] = task
+    return id
+  }
 
   func install(_ engine: FlutterEngine) {
     let channel = FlutterMethodChannel(name: "org.bitlap.assets/explore",
                                        binaryMessenger: engine.binaryMessenger)
     self.channel = channel
+    if #available(iOS 26.0, *) {
+      ContinuedReports.shared.install { [weak self] id in
+        self?.channel?.invokeMethod("manualReportStopped", arguments: id)
+      }
+    }
     channel.setMethodCallHandler { [weak self] call, result in
       Task { @MainActor in
         guard let self else { return result(FlutterMethodNotImplemented) }
@@ -235,6 +357,27 @@ final class ExploreBridge {
     let args = call.arguments as? [String: Any] ?? [:]
     let center = UNUserNotificationCenter.current()
     switch call.method {
+    case "beginManualReport":
+      if #available(iOS 26.0, *), let id = args["id"] as? String,
+         let title = args["title"] as? String, let subtitle = args["subtitle"] as? String,
+         ContinuedReports.shared.begin(id, title, subtitle) {
+        return result(id)
+      }
+      result(beginManualReport())
+    case "manualReportProgress":
+      if #available(iOS 26.0, *), let id = args["id"] as? String,
+         let units = args["units"] as? Int64, let subtitle = args["subtitle"] as? String {
+        ContinuedReports.shared.update(id, units, subtitle)
+      }
+      result(nil)
+    case "endManualReport":
+      if let id = args["id"] as? String {
+        if #available(iOS 26.0, *) {
+          ContinuedReports.shared.finish(id, success: args["success"] as? Bool == true)
+        }
+        endManualReport(id)
+      }
+      result(nil)
     case "canTranslateHeadlines":
       #if canImport(Translation)
       if #available(iOS 26.0, *) { return result(true) }
