@@ -6,7 +6,6 @@ import 'package:flutter/services.dart' show PlatformException;
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:assets/config/app_config.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/main.dart' as app;
 import 'package:assets/services/demo/demo_portfolio.dart';
@@ -292,23 +291,11 @@ void main() {
                 await capture('$prefix-light-asset-activity');
                 navigator.pop();
                 await tester.pumpAndSettle();
-                navigator.pop();
+                await tester.ensureVisible(cash);
+                await tester.tap(cash);
                 await tester.pumpAndSettle();
               }
               if (review) {
-                await tester.tap(
-                  find
-                      .text(StockConfig.assetPositionRatioLabel)
-                      .hitTestable()
-                      .first,
-                );
-                await tester.pumpAndSettle();
-                await tester.tap(find.text(L10n.t('fxCurrency')));
-                await tester.pumpAndSettle();
-                await capture('$prefix-light-currency');
-                Navigator.of(tester.element(find.text(L10n.t('fxCurrency'))))
-                    .pop();
-                await tester.pumpAndSettle();
                 final navigator = Navigator.of(tester.element(cash));
                 navigator.push(
                   MaterialPageRoute<void>(

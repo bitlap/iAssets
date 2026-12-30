@@ -461,6 +461,15 @@ void main() {
     }
 
     void verifySpacing() {
+      final toggle = tester.getRect(keyed('wallet-view'));
+      final filter = tester.getRect(keyed('wallet-account-filter'));
+      expect(filter.left, 16);
+      expect(filter.right, 390 - 16);
+      expect(filter.bottom, lessThanOrEqualTo(toggle.top));
+      expect(
+        toggle.center.dy,
+        tester.getCenter(keyed('wallet-group-brokerage')).dy,
+      );
       final gap = titleGap(WalletGroup.brokerage, 'broker');
       expect(titleGap(WalletGroup.banks, 'bank'), closeTo(gap, 0.01));
       expect(titleGap(WalletGroup.other, 'other'), closeTo(gap, 0.01));
@@ -488,6 +497,10 @@ void main() {
     }
 
     await select('institution:CMB');
+    expect(
+      tester.getCenter(keyed('wallet-view')).dy,
+      tester.getCenter(keyed('wallet-group-banks')).dy,
+    );
     expect(find.byType(WalletCard), findsOneWidget);
     expect(keyed('wallet-bank'), findsOneWidget);
     expect(keyed('wallet-broker'), findsNothing);

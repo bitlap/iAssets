@@ -1270,7 +1270,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                   ),
                 ),
                 if (allGroups != null && _assets.isNotEmpty)
-                  SliverToBoxAdapter(child: _walletFilterBar(allGroups, wide)),
+                  SliverToBoxAdapter(child: _walletFilterBar(allGroups)),
                 if (widget.wallet && (_managing || _assets.isEmpty))
                   SliverToBoxAdapter(child: _walletToolbar(wide)),
                 if (!widget.wallet)
