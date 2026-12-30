@@ -609,7 +609,17 @@ void main() {
       );
       await t.pumpAndSettle();
       expect(t.takeException(), isNull, reason: lang);
-      expect(find.text(L10n.t('tradingAccount')), findsOneWidget);
+      expect(find.text(L10n.t('tradingAccount')), findsNothing, reason: lang);
+      expect(
+        find.byType(TradingAccountFilter).hitTestable(),
+        findsOneWidget,
+        reason: lang,
+      );
+      expect(
+        find.byKey(const ValueKey('closed-positions')).hitTestable(),
+        findsOneWidget,
+        reason: lang,
+      );
       await t.pumpWidget(
         MaterialApp(
           locale: L10n.currentLocale,
