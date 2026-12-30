@@ -17,7 +17,7 @@ enlarge	View full screenshot	查看大图	查看大圖
 overview	Overview	总览	總覽
 overview.info	See your total assets, daily change and monthly earnings in one place.	查看总资产走势、当日变化和每月收益。	查看總資產走勢、當日變動與每月收益。
 assets	Wallet	钱包	錢包
-assets.info	In the 3.4 beta, filter by account and switch between cards and a list. Check balances, recent activity and estimated interest on term deposits.	3.4 测试版支持按账户筛选，切换卡片或列表，查看余额、最近变动和定期存款预计利息。	3.4 測試版支援依帳戶篩選，切換卡片或列表，查看餘額、近期異動與定存預估利息。
+assets.info	In the 3.4 beta, filter cards or list entries by account while keeping the overall total in view. Check balances, recent activity and estimated interest on term deposits.	3.4 测试版支持卡片和列表两种视图。按账户筛选时，顶部仍显示全部账户总额和定期存款预计利息。	3.4 測試版提供卡片與列表兩種檢視方式。依帳戶篩選時，上方仍顯示所有帳戶的總額與定存預估利息。
 analysis-calendar	Earnings calendar	收益日历	收益日曆
 analysis-calendar.info	Check dividend dates and deposit interest by month. Compare estimates with the amounts you record.	按月查看预计派息和定期利息，逐笔核对实际到账金额。	按月查看預計配息和定存利息，逐筆核對實際入帳金額。
 stocks	Stocks across accounts	多账户股票持仓	多帳戶股票持倉

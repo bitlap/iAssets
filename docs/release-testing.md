@@ -40,14 +40,14 @@ Android 内测需额外验证 `store` 包不能获得测试 Pro、`internal` 的
 | [AI 投研](ai-explore/review.md) | 股票卡片入口、Pro、演示返回、平板双栏与窄屏切换、历史筛选、密钥与能力验证、搜索与原文补读、额度及 Token、断网恢复、[研究库重启、隔离与删除](ai-explore/review.md#本机数据验收)、提示词和引文、笔记关联、隐私边界 | `test/app_tab_navigation_test.dart`、`test/explore*_test.dart`、`integration_test/readme_capture_test.dart` |
 | 资产总览 | 核对原币与采样汇率、切换币种保留选中日期、选中历史曲线时资产分布仍显示当前数据、离线合并、旧记录迁移、备份恢复与回滚、演示隔离、手机单列、平板双列、金额隐藏、今日涨跌按类型汇总、缺昨日数据、弹窗换日口径说明、热力图超过六只持仓、多账户合并、双指缩放、拖动与复位、按月跳转 | `test/dashboard_test.dart`、`test/services/asset_history_test.dart` |
 | 分析与主导航 | 中文标签或正文左滑下一页、右滑上一页。分析末页继续左滑进入股票，股票右滑返回总览，轻点底部分析也重置。短拖回弹，取消或竖滑不翻页，减少动态效果时直接落位。核对右到左语言和热力图手势隔离 | `test/analysis_tabs_test.dart`、`test/app_tab_navigation_test.dart` |
-| 玻璃浮窗与选项 | 浅色和深色顶部高光不产生黑带，滚动只裁切实际正文。资产和股票的菜单宽 280 点，窄窗收窄，保持图标和完整文案 | `test/app_glass_test.dart`、`test/popup_option_spacing_test.dart`、`test/asset_move_test.dart` |
+| 玻璃浮窗与选项 | 浅色和深色顶部高光不产生黑带，滚动只裁切实际正文。钱包和股票的菜单宽 280 点，窄窗收窄，保持图标和完整文案 | `test/app_glass_test.dart`、`test/popup_option_spacing_test.dart`、`test/asset_move_test.dart` |
 | 资产变动表单 | 增加、减少和转移等宽。选中「减少」时，在标签或正文左滑到「转移」，右滑到「增加」。输入框聚焦后保留光标和选区操作。短拖回弹，快速滑动翻页，横滑无触感。切换保留金额和备注，滑到首尾时主页面仍停在钱包页。iPad 右栏返回按钮使用原生返回图标 | `test/asset_movement_sheet_test.dart` |
 | 收益日历与股票分析 | 公开源身份、日期、币种及每十股单位；缺字段、失败缓存、重复登记、实际税后到账额及格式 1/2 备份；六标签点按与滑动切换、末页再次滑动进入股票、离开页面后清除筛选、账户选择和试算，保留顶部标签，跨页定位到指定持仓或记录；后续日程默认 30 天、7/30/180 天的自然日边界、历史公告和无日期；同股多账户独立核对、零笔仍显示核对入口、过去 7/30/180 天的起止日、超过一年的记录和收益类型组合、弹窗高度、年度收益与月均收益、历年同期及闰年边界、全部持仓按换算市值降序、缺失汇率排末尾、隐私模式隐藏金额及占比、大字体和卡片边框距离 | `test/dividend_announcement_test.dart`、`test/income_calendar_test.dart`、`test/analysis_page_test.dart`、`test/analysis_tabs_test.dart`、`test/app_tab_navigation_test.dart`、`test/annual_income_test.dart`、`test/trade_entry_sheet_test.dart`、`test/services/backup_service_test.dart`；公开源限流、真机升级与 iCloud 跨设备另验收 |
 | 持仓校正 | 绝对股数与成本、后续买卖、删除重算、独立快照、零／负净投入、精度、磁盘失败重试、今日收益排除差额、备份恢复及 31 语言大字体 | `test/position_adjustment_test.dart`、`test/position_adjustment_sheet_test.dart`、`test/position_adjustment_flow_test.dart`、`test/services/position_adjustment_background_test.dart`、`test/services/backup_service_test.dart`；真机升级和多设备同步另验收 |
 | 交易与收益 | 买卖、部分卖出、平仓、费用、股息税率、历史记录和收益曲线（图下切换今天、1/3/6/12 个月、全部，跨日归档后保留一年以前的记录） | `test/utils/stock_calculator_test.dart`、`test/services/stock_data_manager_test.dart`、`test/stock_close_widget_test.dart`、`test/trade_entry_sheet_test.dart`（参考价精度与币种换算、异步输入保护、独立派息股数、超量卖出、平仓取消、手续费及 31 语言窄屏/大字）、`test/profit_chart_test.dart`、`test/profit_chart_color_test.dart`、`test/services/reliable_profit_store_test.dart` |
-| 钱包 | 筛选账户不改变顶部合计，卡片和列表共用筛选，首组标题同行切换视图，各组标题至少 48 点，分组、卡片和明细长按拖动，松手落位、跨组限制、长列表滚动、多卡备份恢复 | `test/wallet_test.dart`、`test/services/asset_activity_test.dart` |
+| 钱包 | 筛选账户不改变顶部合计，卡片和列表共用筛选，首组标题同行切换视图，各组标题至少 48 点，核对手机展开、列表详情和宽屏右栏中「资产明细」与「最近变动」的上下间距，分组、卡片和明细长按拖动，松手落位、跨组限制、长列表滚动、多卡备份恢复 | `test/wallet_test.dart`、`test/services/asset_activity_test.dart` |
 | 资产分类与记录 | 内置/地区/自定义分类、增删改、排序、移动和金额汇总 | `test/asset_categories_test.dart`、`test/asset_category_sheet_test.dart`（估值菜单按内容定宽、320 宽大字体、长翻译与 iPad）、`test/utils/asset_calculator_test.dart`、`test/utils/asset_reorder_test.dart`、`test/asset_reorder_widget_test.dart`、`test/asset_move_test.dart`（同模板拖动/修改分类、选择取消、iPad 列表宽度、样式切换、错误提示、菜单首项编辑、卡片只读详情及变动快捷入口） |
-| 资产操作记录 | 旧资产基线、原子保存失败、快照及分类名称、编辑/移动/删除/转存、备注、筛选、损坏数据保护、备份恢复不重复事件 | `test/services/asset_activity_test.dart`（资产改名、分类移动/重命名快照、连续并发改名、旧基线、失败重试和备份恢复）、`test/asset_activity_page_test.dart`（历史名称、机构和备注搜索，已删除资产和同名资产筛选，转存本金、跨币种、隐藏金额与 31 种语言窄屏布局）、`test/asset_reorder_widget_test.dart`（双栏记录与左侧分类独立操作）；另做旧版真机升级与 iCloud 多设备验收 |
+| 钱包变更记录 | 旧资产基线、原子保存失败、快照及分类名称、编辑/移动/删除/转存、备注、筛选、损坏数据保护、备份恢复不重复事件 | `test/services/asset_activity_test.dart`（资产改名、分类移动/重命名快照、连续并发改名、旧基线、失败重试和备份恢复）、`test/asset_activity_page_test.dart`（历史名称、机构和备注搜索，已删除资产和同名资产筛选，转存本金、跨币种、隐藏金额与 31 种语言窄屏布局）、`test/asset_reorder_widget_test.dart`（双栏记录与左侧分类独立操作）；另做旧版真机升级与 iCloud 多设备验收 |
 | 收入登记与资产分布 | 按来源筛选、存期重建、实际利息登记与更正、备份恢复、总资产不重复计息、原币明细、汇率缺失与变动试算 | `test/income_calendar_test.dart`、`test/asset_move_test.dart`、`test/analysis_page_test.dart`、`test/annual_income_test.dart` |
 | 定期到期提醒 | 首次解锁后请求权限、拒绝与设置返回、提前 3 天默认值、单笔覆盖、同一时刻合并、关闭与保存失败恢复 | `test/income_calendar_test.dart`、`test/privacy_widget_test.dart`，真机另验通知投递、切换时区和点按跳转 |
 | 详情弹窗 | 标题居中、明暗主题、卡片与按钮边距、长文本、平板横屏、键盘及从右向左的布局 | `test/detail_sheet_layout_test.dart`、`test/ui_consistency_test.dart` |
@@ -87,7 +87,7 @@ Android 内测需额外验证 `store` 包不能获得测试 Pro、`internal` 的
 | 组件 | 小号/中号桌面、行内/矩形锁屏；空数据、过期、不完整、隐藏金额、语言切换和点击跳转。 |
 | 真实链路 | TestFlight 安装、iCloud 多设备、行情/交易所只读连接、StoreKit 沙盒及生产老用户凭据分别记录。 |
 
-修改功能或测试文件后同步维护此索引。详细行为见 [组件](widgets.md)、[加密货币同步](crypto-sync.md)、[资产分类](asset-categories.md)、[Pro](pro.md) 和 [购买测试](pro-testing.md)。
+修改功能或测试文件后同步维护此索引。详细行为见 [组件](widgets.md)、[加密货币同步](crypto-sync.md)、[钱包与资产分类](asset-categories.md)、[Pro](pro.md) 和 [购买测试](pro-testing.md)。
 
 TestFlight 构建 39 的表单保存状态及股票记录权限，检查入口与边界见[表单保存与记录权限](form-save-and-record-permissions.md)。普通交易和校正无编辑删除入口，只有派息可编辑删除；已有测试中的历史交易编辑预期已替换为只读与防删除检查。
 

@@ -30,7 +30,7 @@ iAssets 是支持 iPhone、iPad 和 Android 手机／平板的开源资产管理
 - **资产预测（3.4 测试版 · Pro）**　根据每日记录估算未来 3 个月至 5 年的资产变化。从十种模型中选出最多五种进行比较，用[历史回测](docs/forecast.md)查看预测误差。
 - **股票**　按[交易账户](docs/trading-accounts.md)分别记录同一只股票的成本、盈亏和股息，查看[公司行动](docs/corporate-actions.md)。平仓后仍可查阅交易历史。
 - **加密货币（Pro）**　通过币安只读 API 查看现货、合约和带单资产，无需交易或转账权限。API 凭证不包含在 JSON 备份中。
-- **[钱包](docs/asset-categories.md)（3.4 测试版）**　按账户筛选，切换卡片或列表，查看余额和最近变动。同一银行的多张卡可用别名或尾号区分。查看定期预计利息，设置[到期提醒](docs/asset-categories.md#到期提醒)。
+- **[钱包](docs/asset-categories.md)（3.4 测试版）**　切换卡片或列表，查看余额和最近变动。筛选账户时，顶部仍显示全部账户总额。同一银行的多张卡可用别名或尾号区分。查看定期预计利息，设置[到期提醒](docs/asset-categories.md#到期提醒)。
 
 另有 [AI 投研](docs/ai-explore/README.md)（3.4 测试版 · Pro），可订阅资讯并用自选模型生成研究报告。模型与搜索服务可能收费。
 

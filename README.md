@@ -29,7 +29,7 @@ Beta testing requires no purchase. Android is not on Google Play yet; the App St
 - **Asset forecast (3.4 beta · Pro)** — Project balances 3 months to 5 years ahead using daily snapshots. Compare up to five of ten models and [backtest](docs/forecast.md) them against past balances.
 - **Stocks** — Track costs, gains and dividends separately for each [trading account](docs/trading-accounts.md). Review [corporate actions](docs/corporate-actions.md) and keep your trade history after closing a position.
 - **Crypto (Pro)** — View Binance spot, futures and lead trader balances with read-only API access. No trading or transfer permissions are needed. JSON backups exclude credentials.
-- **[Wallet](docs/asset-categories.md) (3.4 beta)** — Filter by account, switch between cards and a list, and review recent changes. Use a nickname or the last four digits to tell cards from the same bank apart. Track interest and set [maturity reminders](docs/asset-categories.md#到期提醒).
+- **[Wallet](docs/asset-categories.md) (3.4 beta)** — View balances and recent activity as cards or a list. The total at the top always includes all accounts, even when you filter by account. Use a nickname or the last four digits to tell cards from the same bank apart. Track interest and set [maturity reminders](docs/asset-categories.md#到期提醒).
 
 [AI Research](docs/ai-explore/README.md) (3.4 beta · Pro) follows news feeds and generates research reports with your chosen model. Model and search fees may apply.
 
