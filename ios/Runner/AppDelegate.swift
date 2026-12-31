@@ -87,10 +87,19 @@ struct NotificationTapRouter {
   private var widgetNavigationChannel: FlutterMethodChannel?
   private var pendingWidgetDestination: String?
 
+  static func widgetDestination(_ url: URL) -> String? {
+    guard url.scheme == "iassets" else { return nil }
+    if url.host == "assets" { return "assets" }
+    guard url.host == "report", let id = url.pathComponents.last,
+          id.range(of: #"^report-[0-9]{1,20}-[0-9]{1,20}$"#, options: .regularExpression) != nil,
+          url.absoluteString == "iassets://report/\(id)" else { return nil }
+    return "explore:task:" + id
+  }
+
   func openWidgetURL(_ url: URL) -> Bool {
-    guard url.scheme == "iassets", url.host == "assets" else { return false }
-    pendingWidgetDestination = "assets"
-    widgetNavigationChannel?.invokeMethod("openDestination", arguments: "assets")
+    guard let destination = Self.widgetDestination(url) else { return false }
+    pendingWidgetDestination = destination
+    widgetNavigationChannel?.invokeMethod("openDestination", arguments: destination)
     return true
   }
 

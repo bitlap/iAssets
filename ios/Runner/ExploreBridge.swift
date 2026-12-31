@@ -454,11 +454,13 @@ final class ExploreBridge {
          ContinuedReports.shared.begin(id, title: args["shortTitle"] as? String ?? title,
                                        subtitle: subtitle,
                                        locale: (args["locale"] as? String).map { Locale(identifier: $0) } ?? .current) {
-        return result(id)
+        // Distinguish an accepted submission from a short lease or ActivityKit fallback.
+        return result("continued:" + id)
       }
       if #available(iOS 16.2, *), let cancel = args["cancel"] as? String,
          let locale = args["locale"] as? String {
-        let attributes = ReportActivity(requestID: id, title: args["shortTitle"] as? String ?? title,
+        let attributes = ReportActivity(startedAt: Date(), requestID: id,
+                                        title: args["shortTitle"] as? String ?? title,
                                         cancel: cancel, locale: locale)
         if ReportActivities.shared.start(attributes, subtitle) {
           _ = beginManualReport(id)

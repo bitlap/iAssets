@@ -159,7 +159,7 @@ flowchart TB
 
 [手动报告任务](../../lib/ai/research/manual_report.dart)由共享的 ResearchDesk 按智能体 ID 管理。综合报告补拉快讯、资讯筛选、趋势分析和保存不依赖页面生命周期。重新进入时复用任务、计时器和取消操作，恢复对应资讯源或趋势主题与时间范围。综合、资讯和趋势报告生成成功或命中缓存后，立即清除任务提示。仍在发起页面时打开报告，离页后不跳转，可从历史报告查看。失败提示保留到关闭或重试。任务状态仅保存在进程内，已保存的报告保留在 SQLite。
 
-[生成进度](../../lib/widgets/explore/report_progress.dart)按实际筛选批次、原文读取、报告生成和保存更新。计时使用单调时钟，每秒只刷新耗时标签。新报告的 `elapsedMs` 记录从任务开始到写入前的耗时。综合报告包含刷新和各来源处理时间，过程中生成的资讯报告按来源单独计时。该字段不参与模型请求或缓存匹配。
+[生成进度](../../lib/widgets/explore/report_progress.dart)按实际筛选批次、原文读取、报告生成和保存更新。应用与系统共用千分位进度，按阶段和当前来源或批次分配，未完成时整数百分比向下取整。读取原文时合并缓存命中和联网批次，按文章索引去重，失败和摘要不计入原文。计时使用单调时钟，每秒只刷新耗时标签。新报告的 `elapsedMs` 记录从任务开始到写入前的耗时。综合报告包含刷新和各来源处理时间，过程中生成的资讯报告按来源单独计时。该字段不参与模型请求或缓存匹配。
 
 ## 原文缓存与摘要
 
@@ -252,9 +252,11 @@ flowchart TB
 
 未命中时检查密钥、[限流](../../lib/ai/core/research_failure.dart)和额度。共享模型配置的智能体共用每日或累计额度，默认不限。连接测试也计次。发送前在事务中扣一次，失败或超时不退回。HTTP 429 默认冷却 60 秒，429 和 503 支持 `Retry-After`。
 
-### iOS 手动报告的后台执行
+### 手动报告的后台执行与跳转
 
-[手动任务](../../lib/ai/research/manual_report.dart)由 Dart 执行一次。进度通道只传任务 ID、语言、通用文案和进度，不包含资产、模型密钥或报告正文。
+[手动任务](../../lib/ai/research/manual_report.dart)由 Dart 执行一次。进度通道只传任务 ID、语言、通用文案、聚合数量和进度，不包含资产、模型密钥或报告正文。
+
+[进度跳转](../../lib/widgets/explore/report_task_destination.dart)共用手动请求 ID。Android 使用独立的 PendingIntent，iOS 自定义实时活动使用 widgetURL。链接只带请求 ID。先核对运行中或失败的任务，再查对应的本地报告。综合报告的中间结果不继承请求 ID。命中缓存时仅在内存保留最近 64 次请求与报告的映射，不改写历史报告。找不到目标时显示空状态，不按当前智能体或时间猜测。iOS 持续任务系统面板没有逐任务链接。仅系统接受的持续任务标记为 `continued`。App 从后台恢复时按仍在运行的任务数分流，零个保留原页，一个直达进度，多个显示可选择的实时列表。通知或小组件指定的目标优先。短暂失焦不触发。
 
 [Android 前台服务](../../android/app/src/main/kotlin/org/bitlap/assets/ReportProgressService.kt)只在用户发起手动报告时申请 `dataSync` 执行时间。进度和取消使用独立的 `org.bitlap.assets/report-progress` 通道，避免覆盖密钥和提醒调度。多个任务共用服务，每个任务独立更新通知，500 毫秒内合并进度变化。Android 16 起检查 [Live Updates](https://developer.android.com/develop/ui/views/notifications/live-update) 权限，允许时申请提升同一条通知。系统决定实际展示位置。旧系统或未获提升时使用普通进度通知。取消操作通过不可变 PendingIntent 和非导出接收器按 ID 返回 Dart。
 
@@ -262,7 +264,7 @@ flowchart TB
 
 [iOS 桥接](../../ios/Runner/ExploreBridge.swift)按任务 ID 选择一种展示方式。
 
-- 关闭持续执行、系统拒绝或低于 iOS 26 时，申请短时后台执行。iOS 16.2 起通过 [ActivityKit](../../ios/AssetsWidget/ReportActivityWidget.swift) 更新锁屏和灵动岛，iOS 17 起通过 [LiveActivityIntent](../../ios/Shared/ReportActivity.swift) 取消对应任务。实时活动不可用时仍可在 App 内查看和取消。任务结束即移除，重启清理残留活动。
+- 关闭持续执行、系统拒绝或低于 iOS 26 时，申请短时后台执行。iOS 16.2 起通过 [ActivityKit](../../ios/AssetsWidget/ReportActivityWidget.swift) 更新锁屏和灵动岛。每份报告的开始时间随实时活动创建，SwiftUI 自动计时，进度更新不重置计时。紧凑视图显示已用时间，最小视图保留进度环。iOS 17 起通过 [LiveActivityIntent](../../ios/Shared/ReportActivity.swift) 取消对应任务。实时活动不可用时仍可在 App 内查看和取消。任务结束即移除，重启清理残留活动。
 - iOS 26 起默认开启持续后台执行，按设备保存明确选择。启动时注册 4 个任务标识，新任务立即申请 [BGContinuedProcessingTask](https://developer.apple.com/documentation/backgroundtasks/bgcontinuedprocessingtask)。获准时只显示系统进度。申请时显示报告类型和生成状态。系统接管后清空副标题，将本地化的整数百分比并入标题。进度环使用原始进度，标题仅在整数变化时更新，保存成功后才显示 100%。拒绝或无空位时回退到短时执行，不排队补跑。
 
 [进度与取消](../../lib/ai/platform/manual_report_session.dart)按筛选批次、来源、原文、撰写、分批汇总和保存阶段推进。综合报告给来源处理预留 80% 的进度，其余用于汇总和保存。进度表示已到达的阶段，不预测剩余时间。自定义实时活动显示本地化报告类型和阶段，不传递来源名、股票、提示词、笔记或正文。

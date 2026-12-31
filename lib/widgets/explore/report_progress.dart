@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:intl/intl.dart' show NumberFormat;
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/l10n.dart';
@@ -21,40 +22,69 @@ class ReportProgress extends StatelessWidget {
   const ReportProgress({
     super.key,
     required this.stage,
+    required this.units,
     required this.detail,
     required this.elapsed,
     required this.onCancel,
+    this.onOpen,
   });
 
   final String stage, detail;
+  final int units;
   final Duration Function() elapsed;
-  final VoidCallback? onCancel;
+  final VoidCallback? onCancel, onOpen;
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    spacing: AppLayout.listItemGap,
-    children: [
-      Semantics(
-        liveRegion: true,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: AppLayout.listItemGap,
+  Widget build(BuildContext context) {
+    final panel = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppLayout.listItemGap,
+      children: [
+        Semantics(
+          liveRegion: true,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: AppLayout.listItemGap,
+            children: [
+              Row(
+                children: [
+                  Expanded(child: Text(stage, style: ExploreText.title)),
+                  const SizedBox(width: AppLayout.listItemGap),
+                  Text(
+                    NumberFormat.percentPattern(L10n.intlLocale)
+                        .format((units ~/ 10) / 100),
+                    style: ExploreText.title,
+                  ),
+                ],
+              ),
+              if (detail.isNotEmpty) Text(detail, style: ExploreText.detail),
+            ],
+          ),
+        ),
+        // Start at the current value when reopening a task. Animate only new work.
+        TweenAnimationBuilder<double>(
+          tween: Tween<double>(end: units / 1000),
+          curve: Curves.easeOut,
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 300),
+          builder: (_, value, _) => LinearProgressIndicator(value: value),
+        ),
+        Row(
           children: [
-            Text(stage, style: ExploreText.title),
-            if (detail.isNotEmpty) Text(detail, style: ExploreText.detail),
+            Expanded(child: _Elapsed(elapsed)),
+            TextButton(onPressed: onCancel, child: Text(L10n.t('btnCancel'))),
           ],
         ),
-      ),
-      const LinearProgressIndicator(),
-      Row(
-        children: [
-          Expanded(child: _Elapsed(elapsed)),
-          TextButton(onPressed: onCancel, child: Text(L10n.t('btnCancel'))),
-        ],
-      ),
-    ],
-  );
+      ],
+    );
+    if (onOpen == null) return panel;
+    return InkWell(
+      onTap: onOpen,
+      borderRadius: BorderRadius.circular(12),
+      child: panel,
+    );
+  }
 }
 
 class _Elapsed extends StatefulWidget {

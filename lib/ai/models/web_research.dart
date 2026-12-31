@@ -215,6 +215,7 @@ class WebResearch {
     required bool Function() active,
     SearchArticles? search,
     required ReadingLimits reading,
+    void Function(Iterable<int> indices)? onOriginals,
   }) async {
     final eligible = Map.of(items)
       ..removeWhere((_, e) => !ArticleReader.eligible(e));
@@ -240,10 +241,20 @@ class WebResearch {
       }
     }
     if (!active()) return {};
+    onOriginals?.call(
+      result.entries
+          .where(
+            (entry) =>
+                entry.value.kind == ArticleKind.page &&
+                entry.value.text.trim().isNotEmpty,
+          )
+          .map((entry) => entry.key),
+    );
     eligible.removeWhere((id, _) => result[id]?.kind == ArticleKind.page);
     if (eligible.isEmpty) return result;
     final local = await reader.read(
       eligible,
+      onOriginal: onOriginals == null ? null : (index) => onOriginals([index]),
       active: active,
       characters: reading.characters,
     );

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:assets/widgets/explore/report_resume.dart';
 import 'package:assets/ai/core/research_failure.dart';
 import 'package:assets/ai/core/research_limits.dart';
 import 'package:assets/ai/feeds/feed_source.dart';
@@ -22,6 +23,60 @@ void main() {
     () => messenger.setMockMethodCallHandler(androidReportChannel, null),
   );
   tearDown(() => messenger.setMockMethodCallHandler(exploreChannel, null));
+
+  testWidgets('only pause and resume opens progress, explicit links win', (
+    tester,
+  ) async {
+    final gate = ReportResume();
+    var count = 0;
+    void send(AppLifecycleState state) => gate.transition(state, () => count++);
+    send(AppLifecycleState.inactive);
+    send(AppLifecycleState.resumed);
+    await tester.pump(const Duration(seconds: 1));
+    expect(count, 0);
+    for (final before in [true, false]) {
+      send(AppLifecycleState.paused);
+      if (before) gate.overrideDestination();
+      send(AppLifecycleState.resumed);
+      if (!before) gate.overrideDestination();
+      await tester.pump(const Duration(seconds: 1));
+      expect(count, 0);
+    }
+    send(AppLifecycleState.paused);
+    send(AppLifecycleState.inactive);
+    send(AppLifecycleState.resumed);
+    send(AppLifecycleState.resumed);
+    await tester.pump(const Duration(seconds: 1));
+    expect(count, 1);
+  });
+
+  test(
+    'only accepted iOS continued sessions qualify and retain the wire ID',
+    () async {
+      for (final reply in [
+        'continued:report-2-1',
+        'report-2-1',
+        'lease',
+        'continued:other',
+        null,
+      ]) {
+        final calls = <String>[];
+        messenger.setMockMethodCallHandler(exploreChannel, (call) async {
+          if (call.method == 'beginManualReport') return reply;
+          calls.add(call.arguments['id'] as String);
+          return null;
+        });
+        final session = await ManualReportSession.begin(
+          requestId: 'report-2-1',
+          title: 'Test',
+        );
+        expect(session.continued, reply == 'continued:report-2-1');
+        session.progress('reportWriting');
+        await session.finish();
+        if (session.continued) expect(calls, ['report-2-1', 'report-2-1']);
+      }
+    },
+  );
 
   void background(WidgetTester tester) {
     for (final state in [
@@ -233,9 +288,16 @@ void main() {
     session.segment(800, 900, index: 0, total: 2);
     session.progress('reportCombining');
     session.progress('reportCombining');
+    session.progress('reportCombining', counts: '12');
+    session.progress('reportCombining', counts: '12');
+    expect(session.units, 884);
     await session.finish();
     final stage = L10n.t('reportCombining');
-    expect(updates, ['884 $stage · 3/3', '884 $stage · 1/2']);
+    expect(updates, [
+      '884 $stage · 3/3',
+      '884 $stage · 1/2',
+      '884 $stage · 1/2\n12',
+    ]);
   });
 
   testWidgets(

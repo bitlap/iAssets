@@ -5,14 +5,16 @@ class ManualReportTask extends ChangeNotifier {
   ManualReportTask._(this.kind, this.sourceId, this.topic, this.days);
 
   static int _nextId = 0;
-  final _requestId =
+  final requestId =
       'report-${DateTime.now().microsecondsSinceEpoch}-${++_nextId}';
   ManualReportSession? _session;
   final ReportKind kind;
   final String? sourceId, topic;
   final int days;
   final _clock = Stopwatch()..start();
+  int get progressUnits => _session?.units ?? 0;
   Duration get elapsed => _clock.elapsed;
+  bool get continued => running && !cancelled && _session?.continued == true;
   bool get running => _clock.isRunning;
   String stage = 'aiGenerating', detail = '', source = '';
   bool _cancelled = false;
@@ -37,7 +39,43 @@ class ManualReportTask extends ChangeNotifier {
   }
 }
 
+typedef ReportTaskTarget = ({
+  String agentId,
+  ManualReportTask? job,
+  ResearchReport? report,
+});
+
 extension ManualReports on ResearchDesk {
+  // Never substitute a newer job for a stale tap, even within the same agent.
+  ReportTaskTarget? reportTaskTarget(List<ResearchAgent> agents, String id) {
+    if (!_taskPattern.hasMatch(id)) return null;
+    final recent = _recentReports[id];
+    for (final a in agents) {
+      final job = _manual[a.id];
+      if (job != null && job.requestId == id && !job.cancelled) {
+        return (agentId: a.id, job: job, report: null);
+      }
+      if (recent != null && recent.agentId != a.id) continue;
+      final saved = _journals[a.id]?.reports
+          .where(
+            (r) => recent == null ? r.manualTaskId == id : r.key == recent.key,
+          )
+          .firstOrNull;
+      if (saved != null) return (agentId: a.id, job: null, report: saved);
+    }
+    return null;
+  }
+
+  ResearchAlert? get continuedDestination {
+    final active = _manual.values
+        .where((job) => job.continued)
+        .take(2)
+        .toList();
+    if (active.isEmpty) return null;
+    if (active.length > 1) return continuedReportList;
+    return (reports: true, key: active.single.requestId);
+  }
+
   ManualReportTask? manualReport(String id) => _manual[id];
   bool generatingReport(String id) => _manual[id]?.running == true;
 
@@ -81,7 +119,7 @@ extension ManualReports on ResearchDesk {
     try {
       if (_mobile && !transient) {
         session = task._session = await ManualReportSession.begin(
-          requestId: task._requestId,
+          requestId: task.requestId,
           android: Platform.isAndroid,
           shortTitle: L10n.t(switch (kind) {
             ReportKind.combined => 'combinedReport',
@@ -95,13 +133,15 @@ extension ManualReports on ResearchDesk {
           }),
         );
         if (!active()) return task;
+      } else {
+        session = task._session = ManualReportSession.local();
       }
       final j = journal(id);
       var events = visible;
       final combined = kind == ReportKind.combined;
       if (combined && events.isEmpty && !agent.plan.paused && !transient) {
         task._update('exploreNews', '');
-        session?.progress('exploreNews');
+        session.progress('exploreNews');
         await refresh(agent, onOpen: true);
         if (!active()) return task;
         events = j.visible(agent, bySource: true);
@@ -123,6 +163,7 @@ extension ManualReports on ResearchDesk {
         events,
         isActive: active,
         session: session,
+        manualTaskId: task.requestId,
         regenerate: !agent.reuseReports,
         progress: task._update,
         onSource: (value) => task.source = value,
@@ -162,6 +203,13 @@ extension ManualReports on ResearchDesk {
       // the returned task to open it, even when the report came from cache.
       final current = active();
       if (!current) task.result = null;
+      if (task.result case final report?) {
+        // Cache hits retain the original report metadata. Keep recent aliases in memory only.
+        _recentReports[task.requestId] = (agentId: id, key: report.key);
+        if (_recentReports.length > 64) {
+          _recentReports.remove(_recentReports.keys.first);
+        }
+      }
       if (identical(_manual[id], task) && (!current || task.result != null)) {
         _manual.remove(id);
       }

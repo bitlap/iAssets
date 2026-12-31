@@ -103,6 +103,7 @@ class ArticleReader {
     Map<int, PublicEvidence> items, {
     required int characters,
     required bool Function() active,
+    void Function(int index)? onOriginal,
   }) async {
     final output = <int, String>{};
     final transport = client ?? FeedDiscovery.publicClient();
@@ -138,7 +139,10 @@ class ArticleReader {
           if (!active()) return;
           final headline = item.value.fact;
           final value = await _parse(body, headline, characters);
-          if (value != null) output[item.key] = value;
+          if (value != null) {
+            output[item.key] = value;
+            if (active()) onOriginal?.call(item.key);
+          }
         } on ResearchFailure {
           continue;
         } on IOException {

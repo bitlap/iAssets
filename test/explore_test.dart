@@ -751,7 +751,7 @@ void main() {
       desk.journal(other.id).unread[feed] = 20;
       final report = ResearchReport(DateTime(2026), 'model', [], [
         (text: 'Notification target', evidenceIds: <String>{}),
-      ]);
+      ], manualTaskId: 'report-123-1');
       desk.journal(owner.id).reports.add(report);
       final key = researchReportKey(owner.id, report.key);
       expect(desk.reportAlertTarget(agents, '')?.report, report);
@@ -762,6 +762,27 @@ void main() {
         report: null,
       ));
       expect(parseResearchAlert('explore:other:key'), isNull);
+      expect(parseResearchAlert('explore:task:report-123-1/extra'), isNull);
+      for (final id in ['report-123-1', 'report-123-2']) {
+        await t.pumpWidget(
+          MaterialApp(
+            key: UniqueKey(),
+            theme: AppTheme.data(Brightness.light),
+            home: ExplorePage(
+              store: store,
+              desk: desk,
+              alert: parseResearchAlert('explore:task:$id'),
+            ),
+          ),
+        );
+        await t.pumpAndSettle();
+        if (id == report.manualTaskId) {
+          expect(find.textContaining('Notification target'), findsWidgets);
+        } else {
+          expect(find.textContaining('Notification target'), findsNothing);
+          expect(find.text(L10n.t('profitNoData')), findsOneWidget);
+        }
+      }
       await t.pumpWidget(
         MaterialApp(
           theme: AppTheme.data(Brightness.light),

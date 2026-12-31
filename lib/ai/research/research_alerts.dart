@@ -9,12 +9,31 @@ String researchReportKey(String agentId, int reportId) =>
 
 typedef ResearchAlert = ({bool reports, String key});
 
+// Internal route only. External payloads always identify an individual task.
+const ResearchAlert continuedReportList = (
+  reports: true,
+  key: 'continued-list',
+);
+
+final _taskPattern = RegExp(r'^report-[0-9]{1,20}-[0-9]{1,20}$');
+
+extension ReportTaskAlert on ResearchAlert {
+  String? get taskId => reports && _taskPattern.hasMatch(key) ? key : null;
+}
+
 ResearchAlert? parseResearchAlert(String destination) {
   final parts = destination.split(':');
   if (parts.length != 3 || parts.first != 'explore') return null;
   return switch (parts[1]) {
+    'task' when _taskPattern.hasMatch(parts.last) => (
+      reports: true,
+      key: parts.last,
+    ),
     'feed' => (reports: false, key: parts.last),
-    'reports' => (reports: true, key: parts.last),
+    'reports'
+        when parts.last != continuedReportList.key &&
+            !_taskPattern.hasMatch(parts.last) =>
+      (reports: true, key: parts.last),
     _ => null,
   };
 }

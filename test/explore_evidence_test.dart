@@ -1352,6 +1352,42 @@ void main() {
       final elapsed = job.elapsed;
       expect(job.running, isTrue);
       expect(await desk.requestReport(agent, [desk.archive.row.event]), isNull);
+      // Another agent can process the same story while this task is open.
+      final other = ResearchAgent(
+        id: 'parallel',
+        name: 'Parallel',
+        profile: profile,
+        plan: agent.plan,
+      );
+      desk.journal(other.id).origins['story'] = feeds.last.id;
+      await store.save([other, agent], models: [profile]);
+      final concurrent = desk.requestReport(other, [
+        desk.archive.row.event,
+      ], sourceId: feeds.last.id);
+      await t.pump();
+      final second = desk.manualReport(other.id)!;
+      expect(second.running, isTrue);
+      expect(
+        desk.reportTaskTarget([other, agent], job.requestId)?.job,
+        same(job),
+      );
+      expect(
+        desk.reportTaskTarget([agent, other], second.requestId)?.job,
+        same(second),
+      );
+      await t.ensureVisible(progress);
+      await t.pump();
+      await t.tap(progress);
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 500));
+      await t.pump();
+      expect(find.text(agent.name), findsOneWidget);
+      expect(find.text(other.name), findsNothing);
+      expect(t.widget<ReportProgress>(progress).onOpen, isNull);
+      expect(job.cancelled, isFalse);
+      second.cancel();
+      expect(desk.reportTaskTarget([other, agent], second.requestId), isNull);
+      unawaited(concurrent);
       // Drop the entire route, not just the report button.
       await t.pumpWidget(const SizedBox.shrink());
       await t.pump();

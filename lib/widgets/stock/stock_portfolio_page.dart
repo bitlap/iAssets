@@ -165,9 +165,14 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   bool _canSplitExplore = false;
 
   bool _openingExplore = false;
+  ResearchAlert? _pendingReportTap;
 
   Future<void> openExplore({ResearchAlert? alert}) async {
-    if (_openingExplore || !widget.active) return;
+    if (!widget.active) return;
+    if (_openingExplore) {
+      if (alert?.taskId != null) _pendingReportTap = alert;
+      return;
+    }
     final existingPane = _exploreNavigator.currentState;
     if (_explore != null && existingPane == null) return;
     setState(() => _openingExplore = true);
@@ -184,7 +189,14 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         },
       );
     } finally {
-      if (mounted) setState(() => _openingExplore = false);
+      if (mounted) {
+        setState(() => _openingExplore = false);
+        final pending = _pendingReportTap;
+        _pendingReportTap = null;
+        if (pending != null && pending != alert) {
+          await openExplore(alert: pending);
+        }
+      }
     }
   }
 

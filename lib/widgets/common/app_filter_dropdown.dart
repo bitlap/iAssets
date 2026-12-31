@@ -16,6 +16,7 @@ class AppFilterDropdown<T> extends StatefulWidget {
   final ValueChanged<T?> onChanged;
   final TextStyle? style;
   final bool wrapSelectedLabel;
+  final Color? accountAccent;
 
   /// Optional compact representation for the field only, not the menu.
   final Widget? selectedChild;
@@ -26,6 +27,7 @@ class AppFilterDropdown<T> extends StatefulWidget {
     required this.items,
     required this.onChanged,
     this.style,
+    this.accountAccent,
     this.wrapSelectedLabel = false,
     this.selectedChild,
   });
@@ -115,6 +117,34 @@ class _AppFilterDropdownState<T> extends State<AppFilterDropdown<T>> {
       }
     }
 
+    final inSheet =
+        context.findAncestorWidgetOfExactType<AppFormSheet>() != null;
+    final accent = inSheet ? null : widget.accountAccent;
+    final account = accent != null;
+    var decoration = appInputDecoration();
+    if (accent != null) {
+      final filtered = selectedValue != null;
+      final dark = AppColors.isDark;
+      final tint = filtered ? (dark ? .17 : .10) : (dark ? .09 : .045);
+      final edge = filtered ? .42 : (dark ? .24 : .17);
+      final outline = decoration.border!;
+      decoration = decoration.copyWith(
+        fillColor: Color.alphaBlend(
+          accent.withValues(alpha: tint),
+          AppColors.surface,
+        ),
+        enabledBorder: outline.copyWith(
+          borderSide: outline.borderSide.copyWith(
+            color: accent.withValues(alpha: edge),
+          ),
+        ),
+        focusedBorder: outline.copyWith(
+          borderSide: outline.borderSide.copyWith(color: accent),
+        ),
+      );
+    } else if (!inSheet) {
+      decoration = decoration.copyWith(fillColor: Colors.transparent);
+    }
     final field = TapRegion(
       onTapOutside: (_) => _focusNode.unfocus(),
       child: Semantics(
@@ -125,10 +155,7 @@ class _AppFilterDropdownState<T> extends State<AppFilterDropdown<T>> {
           focusNode: _focusNode,
           borderRadius: BorderRadius.circular(16),
           child: InputDecorator(
-            decoration:
-                context.findAncestorWidgetOfExactType<AppFormSheet>() != null
-                ? appInputDecoration()
-                : appInputDecoration().copyWith(fillColor: Colors.transparent),
+            decoration: decoration,
             isFocused: _open,
             child: Row(
               children: [
@@ -139,8 +166,14 @@ class _AppFilterDropdownState<T> extends State<AppFilterDropdown<T>> {
                             label(selected, compact: !widget.wrapSelectedLabel),
                 ),
                 Icon(
-                  _open ? Icons.arrow_drop_up : Icons.arrow_drop_down,
-                  color: _open ? AppColors.accent : AppColors.textSecondary,
+                  account
+                      ? (_open
+                            ? Icons.keyboard_arrow_up_rounded
+                            : Icons.keyboard_arrow_down_rounded)
+                      : (_open ? Icons.arrow_drop_up : Icons.arrow_drop_down),
+                  color:
+                      accent ??
+                      (_open ? AppColors.accent : AppColors.textSecondary),
                 ),
               ],
             ),
@@ -148,7 +181,7 @@ class _AppFilterDropdownState<T> extends State<AppFilterDropdown<T>> {
         ),
       ),
     );
-    if (context.findAncestorWidgetOfExactType<AppFormSheet>() != null) {
+    if (account || inSheet) {
       return field;
     }
     return AppGlass(

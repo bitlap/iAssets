@@ -142,6 +142,18 @@ class StockExploreAction extends StatelessWidget {
             destinationOnly: existingPane != null || (notification && covered),
             holdingName: holdingName,
           );
+    if (alert == continuedReportList || alert?.taskId != null) {
+      final id = alert!.key;
+      final navigation = existingPane != null && !covered
+          ? ResearchNavigation.forNavigator(existingPane)
+          : ResearchNavigation.of(context);
+      navigation.push<void>(
+        ('task', ResearchDesk.shared, id),
+        (_) => page,
+        allowCovered: true,
+      );
+      return;
+    }
     if (notification && covered) {
       ResearchNavigation.of(context)
           .push<void>(('notification', alert), (_) => page);

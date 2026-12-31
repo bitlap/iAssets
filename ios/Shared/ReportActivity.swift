@@ -10,6 +10,9 @@ struct ReportActivity: ActivityAttributes {
     var fraction: Double { Double(units) / 1000 }
   }
 
+  var destination: URL? { URL(string: "iassets://report/\(requestID)") }
+
+  let startedAt: Date
   let requestID: String
   let title: String
   let cancel: String
