@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import '../../config/portfolio_region.dart';
+
 import '../../l10n/l10n.dart';
 import '../../models/asset_account.dart';
 import '../../models/asset_activity.dart';
@@ -42,7 +44,21 @@ class DemoAssets {
       assets.add(asset);
     }
 
-    const currencies = ['USD', 'CNY', 'HKD', 'EUR'];
+    final regional = PortfolioRegion.regionalDemo;
+    final currencies = regional
+        ? <String>{
+            PortfolioRegion.currency,
+            'USD',
+            'EUR',
+            'GBP',
+            'CAD',
+          }.take(4).toList()
+        : ['USD', 'CNY', 'HKD', 'EUR'];
+    final banks = switch (PortfolioRegion.code) {
+      'DE' => ['DB', 'N26', 'BNP', 'CHASE'],
+      'FR' => ['BNP', 'N26', 'DB', 'CHASE'],
+      _ => ['CHASE', 'BOFA', 'N26', 'DB'],
+    };
     String name(String key, int i, String currency) {
       const examples = {
         'cash': [
@@ -85,7 +101,9 @@ class DemoAssets {
       final cash = CashAccount(
         id: 'cash-$i',
         name: name('cash', i, currency),
-        institutionId: const ['CHASE', 'WECHATPAY', 'FUTU', 'N26'][i],
+        institutionId: regional
+            ? banks[i % 4]
+            : const ['CHASE', 'WECHATPAY', 'FUTU', 'N26'][i],
         currency: currency,
         balance: balance(),
       );
@@ -97,7 +115,9 @@ class DemoAssets {
       final current = CurrentAccount(
         id: 'current-$i',
         name: name('current', i, currency),
-        institutionId: const ['CHASE', 'CMB', 'ZA', 'DB'][i % 4],
+        institutionId: regional
+            ? banks[i % 4]
+            : const ['CHASE', 'CMB', 'ZA', 'DB'][i % 4],
         currency: currency,
         balance: balance(),
       );
@@ -119,7 +139,9 @@ class DemoAssets {
         WealthProduct(
           id: 'wealth-$i',
           name: name('wealthProduct', i, currency),
-          institutionId: const ['IBKR', 'ICBC', 'USMART', 'DB'][i],
+          institutionId: regional
+              ? banks[i % 4]
+              : const ['IBKR', 'ICBC', 'USMART', 'DB'][i],
           currency: currency,
           shares: balance(),
           nav: (8400 + random.nextInt(5100)) / 10000,
@@ -130,7 +152,9 @@ class DemoAssets {
         ProvidentFundAccount(
           id: 'fund-$i',
           name: name('providentFund', i, currency),
-          institutionId: const ['BOFA', 'CCB', 'HSBCHK', 'BNP'][i % 4],
+          institutionId: regional
+              ? banks[i % 4]
+              : const ['BOFA', 'CCB', 'HSBCHK', 'BNP'][i % 4],
           currency: currency,
           balance: balance(),
         ),
@@ -141,8 +165,8 @@ class DemoAssets {
       CashAccount(
         id: 'cash-4',
         name: name('cash', 4, 'HKD'),
-        institutionId: 'ALIPAYHK',
-        currency: 'HKD',
+        institutionId: regional ? 'IBKR' : 'ALIPAYHK',
+        currency: regional ? currencies.first : 'HKD',
         balance: balance(),
       ),
       ago(18),
@@ -178,7 +202,9 @@ class DemoAssets {
       final term = TimeDeposit(
         id: 'term-$i',
         name: name('timeDeposit', i, currency),
-        institutionId: const ['BOCUSA', 'CCB', 'CNCBI', 'BNP'][i % 4],
+        institutionId: regional
+            ? banks[i % 4]
+            : const ['BOCUSA', 'CCB', 'CNCBI', 'BNP'][i % 4],
         currency: currency,
         principal: balance(),
         annualRate: (180 + random.nextInt(240)) / 100,

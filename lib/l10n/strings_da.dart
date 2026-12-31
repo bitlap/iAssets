@@ -1070,7 +1070,7 @@ const Map<String, String> stringsDa = {
   "proLifetimeActive": "Levetid Pro oplåst",
   "proSubscriptionActive": "Pro abonnement aktivt",
   "proFeatures": "Pro: Ubegrænsede aktiver (Aktier / Wallet) · Kryptokonti · Import & eksport · Egen aktie · Formueprognose · AI-analyse",
-  "proFreeLimits": "Gratis: op til 3 aktiebeholdningskort på tværs af alle konti, 3 kategorier med aktiver og 3 poster pr. kategori. Eksisterende data bevares, når abonnementet udløber.",
+  "proFreeLimits": "Gratis: op til {limit} aktiebeholdningskort på tværs af alle konti, {limit} kategorier med aktiver og {limit} poster pr. kategori. Eksisterende data bevares, når abonnementet udløber.",
   "proMonthly": "Månedlig · fornyes automatisk hver måned",
   "proYearly": "Årlig · automatisk fornyes hvert år",
   "proLifetime": "Levetid · engangskøb",
@@ -1108,10 +1108,10 @@ const Map<String, String> stringsDa = {
   "proNoPurchasesTesting": "Der blev ikke fundet noget testkøb. TestFlight kan ikke bekræfte en tidligere betalt App Store-download. Den offentlige udgivelse vil tjekke din Apple-købshistorik for eksisterende ejeradgang.",
   "proLinkError": "Kunne ikke åbne linket. Prøv venligst igen.",
   "proReasonStocks":
-      "Grænsen på 3 aktier er nået. Lås Pro op for at tilføje flere.",
+      "Grænsen på {limit} aktier er nået. Lås Pro op for at tilføje flere.",
   "proReasonAssetTypes":
-      "Du har nået grænsen på 3 aktivtyper. Pro låser alle aktivtyper op.",
-  "proReasonAssetRecords": "Denne aktivtype har nået 3 registreringer. Lås Pro op for ubegrænsede registreringer.",
+      "Du har nået grænsen på {limit} aktivtyper. Pro låser alle aktivtyper op.",
+  "proReasonAssetRecords": "Denne aktivtype har nået {limit} registreringer. Lås Pro op for ubegrænsede registreringer.",
   "proReasonCrypto": "Med Pro kan du tilknytte dine konti på kryptobørser.",
   "proReasonBackup": "Import og eksport kræver Pro. Sikkerhedskopier og flyt nemt dine aktivdata.",
   "proReasonExplore": "AI-analyse kræver Pro.",
@@ -1140,7 +1140,6 @@ const Map<String, String> stringsDa = {
   "proBenefitCustom": "Egen aktie",
   "proBenefitExploreDetail":
       "Følg nyheder og opret analyser. Brug af modellen kan koste ekstra.",
-  "proBenefitMore": "Flere funktioner",
   "proBenefitCustomDetail": "Tilføj dine egne navne, beholdninger og priser",
   "proChoosePlan": "Vælg din plan",
   "proPlanAccess": "Lås op for alle funktioner i iAssets Pro",

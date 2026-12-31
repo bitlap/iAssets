@@ -145,19 +145,12 @@ class DepositReminders {
     return job;
   }
 
-  // A local preference marks setup even if the user declined the system prompt.
-  // FirstUse belongs to the guide and may be skipped for existing portfolios.
+  // Startup may restore a schedule, but only explicit actions request permission.
   Future<void> start() => _queue(() async {
     try {
       final raw = await channel.invokeMethod<String>('read');
-      final settings = raw == null
-          ? ReminderSettings()
-          : ReminderSettings.decode(raw);
-      if (raw == null) {
-        final granted = await NotificationAccess.requestAtStartup();
-        await channel.invokeMethod<void>('write', settings.encode());
-        if (!granted) return;
-      }
+      if (raw == null) return;
+      final settings = ReminderSettings.decode(raw);
       if (settings.enabled) await _apply(settings);
     } on MissingPluginException {
       return;

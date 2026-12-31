@@ -10,12 +10,13 @@ import 'platform/internal_store_backend.dart';
 import 'platform/platform_services.dart';
 
 import '../models/asset_account.dart';
+import '../config/free_plan.dart';
 
 /// 数量限制仅约束新增操作，不会截断已有记录。
 class ProAccess {
   final bool isPro;
   const ProAccess({this.isPro = false});
-  static const freeLimit = 3;
+  static const freeLimit = freePortfolioLimit;
 
   bool canAddStock(int count) => isPro || count < freeLimit;
 
@@ -41,7 +42,35 @@ class ProProduct {
   final String id;
   final String price;
   final String? trialPrice;
-  const ProProduct(this.id, this.price, {this.trialPrice});
+  final num? amount;
+  final String? currency;
+  const ProProduct(
+    this.id,
+    this.price, {
+    this.trialPrice,
+    this.amount,
+    this.currency,
+  });
+
+  int? savingsAgainst(ProProduct? month) {
+    final annual = amount;
+    final monthly = month?.amount;
+    if (id != ProService.yearly ||
+        month?.id != ProService.monthly ||
+        currency == null ||
+        currency != month?.currency ||
+        annual == null ||
+        monthly == null ||
+        !annual.isFinite ||
+        !monthly.isFinite ||
+        annual <= 0 ||
+        monthly <= 0 ||
+        annual >= monthly * 12) {
+      return null;
+    }
+    final percent = (100 * (1 - annual / (12 * monthly))).floor();
+    return percent > 0 ? percent : null;
+  }
 
   bool get hasMonthlyTrial => id == ProService.monthly && trialPrice != null;
 }
@@ -172,6 +201,10 @@ class ProService extends ChangeNotifier {
             ProProduct(
               raw['id'] as String,
               raw['price'] as String,
+              amount: raw['amount'] is num ? raw['amount'] as num : null,
+              currency: raw['currency'] is String
+                  ? raw['currency'] as String
+                  : null,
               trialPrice:
                   raw['trialMonths'] == 1 &&
                       raw['trialPrice'] is String &&

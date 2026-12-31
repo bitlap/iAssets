@@ -33,13 +33,19 @@ void main() {
     await drainTestStorage(tester);
   }
 
-  testWidgets('fourth stock opens Pro instead of search and keeps all data', (
+  testWidgets('sixth stock opens Pro instead of search and keeps all data', (
     tester,
   ) async {
     try {
       await tester.runAsync(() async {
         await IcloudStorage.saveStocks(
-          [stock(symbol: 'A'), stock(symbol: 'B'), stock(symbol: 'C')],
+          [
+            stock(symbol: 'A'),
+            stock(symbol: 'B'),
+            stock(symbol: 'C'),
+            stock(symbol: 'D'),
+            stock(symbol: 'E'),
+          ],
           {},
           {},
         );
@@ -55,19 +61,19 @@ void main() {
         () => key.currentState!.isLoaded,
         description: '免费版持仓加载完成',
       );
-      expect(key.currentState!.stocks.length, 3);
+      expect(key.currentState!.stocks.length, 5);
       key.currentState!.showSearchStockDialog();
       await tester.pumpAndSettle();
       expect(find.byType(ProPage), findsOneWidget);
       expect(find.byType(SearchStockDialog), findsNothing);
       expect(find.text(L10n.t('proReasonStocks')), findsOneWidget);
-      expect(key.currentState!.stocks.length, 3);
+      expect(key.currentState!.stocks.length, 5);
     } finally {
       await cleanUpPage(tester);
     }
   });
 
-  testWidgets('fourth asset type is blocked before opening an editor', (
+  testWidgets('sixth asset type is blocked before opening an editor', (
     tester,
   ) async {
     try {
@@ -76,6 +82,8 @@ void main() {
           CashAccount(id: 'cash'),
           CurrentAccount(id: 'current'),
           TimeDeposit(id: 'deposit'),
+          ProvidentFundAccount(id: 'fund'),
+          CashAccount(id: 'custom', categoryId: 'custom'),
         ]);
       });
       final key = GlobalKey<AssetsPageState>();
@@ -95,7 +103,7 @@ void main() {
       // 先排空在测试区域发起的读取/设置任务，不能在 runAsync 中阻塞它们。
       await drainTestStorage(tester);
       await tester.runAsync(() async {
-        expect((await IcloudStorage.loadAssets()).length, 3);
+        expect((await IcloudStorage.loadAssets()).length, 5);
       });
     } finally {
       await cleanUpPage(tester);

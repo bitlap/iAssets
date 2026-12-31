@@ -290,7 +290,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
     }
   }
 
-  bool _canAddAsset(AssetType type, String categoryId) {
+  Future<bool> _canAddAsset(AssetType type, String categoryId) async {
     if (_isLoading) return false;
     if (_demo != null ||
         ProService.instance.access.canAddAsset(
@@ -300,13 +300,12 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
         )) {
       return true;
     }
-    showProPage(
+    return ensurePro(
       context,
       reason: _assets.any((a) => a.categoryKey == categoryId)
           ? ProReason.assetRecordLimit
           : ProReason.assetTypeLimit,
     );
-    return false;
   }
 
   Future<void> _saveMovement(AssetMovement movement) async {
@@ -444,7 +443,11 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
   }
 
   Future<bool> _addAsset(AssetBase asset) async {
-    if (!mounted || !_canAddAsset(asset.type, asset.categoryKey)) return false;
+    if (!mounted ||
+        !await _canAddAsset(asset.type, asset.categoryKey) ||
+        !mounted) {
+      return false;
+    }
     final saved = await _persistAssets([..._assets, asset]);
     if (saved && mounted) await _prioritizeAddedAsset(asset);
     return saved;
@@ -1038,9 +1041,9 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
     ],
   ];
 
-  void onAddAsset(AssetType type, {String? categoryId}) {
+  Future<void> onAddAsset(AssetType type, {String? categoryId}) async {
     final id = categoryId ?? type.name;
-    if (!_canAddAsset(type, id)) return;
+    if (!await _canAddAsset(type, id) || !mounted) return;
     switch (type) {
       case AssetType.cash:
         _onAddCash(id);

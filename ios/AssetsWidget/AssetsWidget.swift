@@ -56,6 +56,7 @@ private enum WidgetWords {
     "empty": ["ar": "افتح التطبيق للتحديث", "bn": "আপডেট করতে অ্যাপ খুলুন", "cs": "Otevřete aplikaci pro aktualizaci", "da": "Åbn app for at opdatere", "de": "Öffnen Sie die App, um sie zu aktualisieren", "el": "Ανοίξτε την εφαρμογή για ενημέρωση", "en": "Open app to update", "es": "Abrir aplicación para actualizar", "fi": "Avaa sovellus päivittääksesi", "fr": "Ouvrir l'application pour mettre à jour", "he": "פתח את האפליקציה כדי לעדכן", "hi": "अपडेट करने के लिए ऐप खोलें", "id": "Buka aplikasi untuk memperbarui", "it": "Apri l'app per aggiornare", "ja": "アプリを開いて更新する", "ko": "업데이트하려면 앱을 여세요.", "ms": "Buka apl untuk mengemas kini", "nb": "Åpne appen for å oppdatere", "nl": "Open de app om te updaten", "pl": "Otwórz aplikację, aby ją zaktualizować", "pt_BR": "Abra o aplicativo para atualizar", "pt_PT": "Abra a aplicação para atualizar", "ro": "Deschideți aplicația pentru a actualiza", "ru": "Откройте приложение для обновления", "sv": "Öppna appen för att uppdatera", "th": "เปิดแอปเพื่ออัปเดต", "tr": "Güncellemek için uygulamayı açın", "uk": "Відкрийте додаток для оновлення", "vi": "Mở ứng dụng để cập nhật", "zh": "打开 App 更新", "zh_Hant": "開啟 App 更新"],
     "hidden": ["ar": "مبالغ مخفية", "bn": "পরিমাণ লুকানো", "cs": "Částky skryté", "da": "Beløb skjult", "de": "Beträge ausgeblendet", "el": "Κρυφά ποσά", "en": "Amounts hidden", "es": "Montos ocultos", "fi": "Summat piilotettu", "fr": "Montants cachés", "he": "סכומים מוסתרים", "hi": "रकम छिपाई गई", "id": "Jumlah yang disembunyikan", "it": "Importi nascosti", "ja": "非表示の金額", "ko": "숨겨진 금액", "ms": "Jumlah tersembunyi", "nb": "Beløp skjult", "nl": "Bedragen verborgen", "pl": "Kwoty ukryte", "pt_BR": "Valores ocultos", "pt_PT": "Valores ocultos", "ro": "Sume ascunse", "ru": "Суммы скрыты", "sv": "Belopp dolda", "th": "จำนวนเงินที่ซ่อนอยู่", "tr": "Gizli tutarlar", "uk": "Приховані суми", "vi": "Số tiền ẩn", "zh": "金额已隐藏", "zh_Hant": "金額已隱藏"],
     "description": ["ar": "اطلع على إجمالي أصولك وملخص المحفظة ووقت التحديث.", "bn": "আপনার মোট সম্পদ, পোর্টফোলিও সারাংশ এবং আপডেট সময় দেখুন।", "cs": "Podívejte se na vaše celková aktiva, souhrn portfolia a čas aktualizace.", "da": "Se dine samlede aktiver, porteføljeoversigt og opdateringstid.", "de": "Sehen Sie sich Ihr Gesamtvermögen, Ihre Portfolioübersicht und die Aktualisierungszeit an.", "el": "Δείτε τα συνολικά περιουσιακά σας στοιχεία, τη σύνοψη του χαρτοφυλακίου και τον χρόνο ενημέρωσης.", "en": "See your total assets, portfolio summary, and update time.", "es": "Vea sus activos totales, resumen de cartera y tiempo de actualización.", "fi": "Katso kokonaisvarallisuutesi, salkun yhteenveto ja päivitysaika.", "fr": "Consultez le total de vos actifs, le résumé de votre portefeuille et l'heure de mise à jour.", "he": "ראה את סך הנכסים שלך, סיכום תיקים וזמן עדכון.", "hi": "अपनी कुल संपत्ति, पोर्टफोलियो सारांश और अद्यतन समय देखें।", "id": "Lihat total aset Anda, ringkasan portofolio, dan waktu pembaruan.", "it": "Visualizza le tue risorse totali, il riepilogo del portafoglio e l'ora di aggiornamento.", "ja": "総資産、ポートフォリオの概要、更新時間を確認します。", "ko": "총 자산, 포트폴리오 요약 및 업데이트 시간을 확인하세요.", "ms": "Lihat jumlah aset anda, ringkasan portfolio dan masa kemas kini.", "nb": "Se totale eiendeler, porteføljesammendrag og oppdateringstid.", "nl": "Bekijk uw totale vermogen, portfoliooverzicht en updatetijd.", "pl": "Zobacz swoje aktywa ogółem, podsumowanie portfela i czas aktualizacji.", "pt_BR": "Veja seu total de ativos, resumo do portfólio e tempo de atualização.", "pt_PT": "Veja o seu total de ativos, resumo da carteira e tempo de atualização.", "ro": "Vedeți activele totale, rezumatul portofoliului și timpul de actualizare.", "ru": "Просматривайте свои общие активы, сводку портфеля и время обновления.", "sv": "Se dina totala tillgångar, portföljsammanfattning och uppdateringstid.", "th": "ดูสินทรัพย์รวม สรุปพอร์ตโฟลิโอ และเวลาอัปเดต", "tr": "Toplam varlıklarınızı, portföy özetinizi ve güncelleme zamanını görün.", "uk": "Перегляньте свої загальні активи, підсумок портфоліо та час оновлення.", "vi": "Xem tổng tài sản, tóm tắt danh mục đầu tư và thời gian cập nhật của bạn.", "zh": "查看总资产、组合摘要及更新时间。", "zh_Hant": "查看總資產、組合摘要及更新時間。"],
+    "incomeNetDividends": ["ar": "توزيعات الأرباح بعد الضريبة", "bn": "কর-পরবর্তী লভ্যাংশ", "cs": "Dividendy po zdanění", "da": "Udbytte efter skat", "de": "Dividenden nach Steuern", "el": "Μερίσματα μετά φόρων", "en": "After-tax dividends", "es": "Dividendos después de impuestos", "fi": "Osingot verojen jälkeen", "fr": "Dividendes après impôts", "he": "דיבידנדים לאחר מס", "hi": "कर-पश्चात लाभांश", "id": "Dividen setelah pajak", "it": "Dividendi al netto delle imposte", "ja": "税引後の配当金", "ko": "세후 배당금", "ms": "Dividen selepas cukai", "nb": "Utbytte etter skatt", "nl": "Dividend na belasting", "pl": "Dywidendy po opodatkowaniu", "pt_BR": "Dividendos após impostos", "pt_PT": "Dividendos após impostos", "ro": "Dividende după impozitare", "ru": "Дивиденды после налогов", "sv": "Utdelning efter skatt", "th": "เงินปันผลหลังหักภาษี", "tr": "Vergi sonrası temettüler", "uk": "Дивіденди після оподаткування", "vi": "Cổ tức sau thuế", "zh": "税后股息", "zh_Hant": "稅後股息"],
   ]
 
   static func language(_ snapshot: AssetWidgetSnapshot?, locale: Locale = .current) -> String {
@@ -86,6 +87,8 @@ private struct AssetWidgetView: View {
               store: UserDefaults(suiteName: AssetWidgetSnapshotStore.group))
   private var biometricLock = false
   let entry: AssetWidgetEntry
+  var income = false
+  private var metric: String { income ? (entry.snapshot?.dividendTitle ?? word("incomeNetDividends")) : word("total") }
 
   // 组件预览不展示资产快照，但仍沿用 App 选择的语言。
   private var language: String {
@@ -97,7 +100,7 @@ private struct AssetWidgetView: View {
   }
   private var total: String {
     if isHidden { return "••••" }
-    return entry.snapshot?.total ?? "—"
+    return (income ? entry.snapshot?.dividends : entry.snapshot?.total) ?? "—"
   }
   private var status: String {
     if isHidden { return word("hidden") }
@@ -131,7 +134,7 @@ private struct AssetWidgetView: View {
   private var inlineView: some View {
     HStack(spacing: 3) {
       Image(systemName: "chart.pie.fill")
-      Text(word("total"))
+      Text(metric)
       Text(total).privacySensitive()
       if entry.stale { Text("· \(word("stale"))") }
     }
@@ -143,7 +146,7 @@ private struct AssetWidgetView: View {
     VStack(alignment: .leading, spacing: 2) {
       HStack(spacing: 4) {
         Image(systemName: "chart.pie.fill")
-        Text(word("total"))
+        Text(metric)
         Spacer(minLength: 0)
         if entry.stale || entry.snapshot?.incomplete == true {
           Image(systemName: "exclamationmark.circle.fill")
@@ -175,7 +178,7 @@ private struct AssetWidgetView: View {
     let content = VStack(alignment: .leading, spacing: 0) {
       header(showCurrency: size != .small)
       Spacer(minLength: 3)
-      if size == .medium {
+      if size == .medium && !income {
         totalAmount(size: size)
         Spacer(minLength: 3)
         HStack(alignment: .top, spacing: 10) {
@@ -216,7 +219,7 @@ private struct AssetWidgetView: View {
 
   private func totalAmount(size: HomeSize) -> some View {
     VStack(alignment: .leading, spacing: 2) {
-      Text(word("total"))
+      Text(metric)
         .font(.system(size: 15, weight: .medium))
         .foregroundStyle(.secondary)
         .lineLimit(1)
@@ -305,10 +308,22 @@ private struct AssetSummaryWidget: Widget {
   }
 }
 
+private struct DividendSummaryWidget: Widget {
+  var body: some WidgetConfiguration {
+    StaticConfiguration(kind: AssetWidgetSnapshotStore.incomeKind, provider: AssetWidgetProvider()) {
+      AssetWidgetView(entry: $0, income: true)
+    }
+    .configurationDisplayName(WidgetWords.text("incomeNetDividends", WidgetWords.language(AssetWidgetSnapshotStore.read())))
+    .supportedFamilies([.systemSmall, .systemMedium])
+    .contentMarginsDisabled()
+  }
+}
+
 @main
 struct AssetsWidgetBundle: WidgetBundle {
   var body: some Widget {
     AssetSummaryWidget()
+    DividendSummaryWidget()
     if #available(iOSApplicationExtension 16.2, *) { ReportActivityWidget() }
   }
 }

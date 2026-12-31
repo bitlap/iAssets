@@ -35,7 +35,7 @@ def main():
     if set(catalogs) != {code for code, _ in languages()}:
         raise ValueError('Dart catalogs differ from the app language registry')
     english = catalogs['en']
-    widget_keys = [key for key in english if key.startswith('widget')]
+    widget_keys = [key for key in english if key.startswith('widget')] + ['incomeNetDividends']
     for code, table in catalogs.items():
         for key in widget_keys + ['iosPhotoLibraryUsage', 'iosFaceIDUsage']:
             assert key in table and table[key], (code, key)

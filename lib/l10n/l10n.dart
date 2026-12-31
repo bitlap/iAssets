@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 
+import '../config/free_plan.dart';
+
 import 'android_strings.dart';
 import 'hong_kong.dart';
 
@@ -200,15 +202,25 @@ class L10n {
   }
 
   static String t(String key) {
+    if (currentLang == langEn && key == 'timeDeposit') {
+      if (deviceLocale.countryCode == 'US') {
+        return 'Certificate of deposit (CD)';
+      }
+      if (deviceLocale.countryCode == 'GB') return 'Fixed-term deposit';
+    }
     final text =
         (isHongKong ? hongKongText[key] : null) ??
         translations[currentLang]?[key] ??
         stringsEn[key] ??
         stringsZh[key] ??
         key;
-    return Platform.isAndroid
+    final value = Platform.isAndroid
         ? androidText(currentLang, key, text) ?? text
         : text;
+    if (value.contains('{limit}')) {
+      return value.replaceAll('{limit}', freePortfolioLimit.toString());
+    }
+    return value;
   }
 
   // 香港的證券戶口和交易所帳戶使用不同稱呼。

@@ -238,6 +238,7 @@ struct NotificationTapRouter {
                                                        value: value)
         AssetWidgetSnapshotStore.applyPrivacy()
         WidgetCenter.shared.reloadTimelines(ofKind: AssetWidgetSnapshotStore.widgetKind)
+        WidgetCenter.shared.reloadTimelines(ofKind: AssetWidgetSnapshotStore.incomeKind)
         result(nil)
       case "setBiometricLock":
         guard let value = call.arguments as? Bool else { result(FlutterMethodNotImplemented); return }
@@ -245,6 +246,7 @@ struct NotificationTapRouter {
                                                        value: value)
         AssetWidgetSnapshotStore.applyPrivacy()
         WidgetCenter.shared.reloadTimelines(ofKind: AssetWidgetSnapshotStore.widgetKind)
+        WidgetCenter.shared.reloadTimelines(ofKind: AssetWidgetSnapshotStore.incomeKind)
         result(nil)
       default:
         result(FlutterMethodNotImplemented)
@@ -261,6 +263,7 @@ struct NotificationTapRouter {
       do {
         try AssetWidgetSnapshotStore.publish(values)
         WidgetCenter.shared.reloadTimelines(ofKind: AssetWidgetSnapshotStore.widgetKind)
+        WidgetCenter.shared.reloadTimelines(ofKind: AssetWidgetSnapshotStore.incomeKind)
         result(nil)
       } catch {
         result(FlutterError(code: "widgetSnapshot", message: "Shared widget storage unavailable", details: nil))
@@ -674,7 +677,8 @@ final class ProStore {
     var catalog: [[String: Any]] = []
     if catalogAvailable {
       for product in products {
-        var row: [String: Any] = ["id": product.id, "price": product.displayPrice]
+        var row: [String: Any] = ["id": product.id, "price": product.displayPrice,
+          "amount": NSDecimalNumber(decimal: product.price), "currency": product.priceFormatStyle.currencyCode]
         if product.id == monthly, let subscription = product.subscription,
            let offer = subscription.introductoryOffer, offer.paymentMode == .freeTrial,
            offer.period.unit == .month, offer.period.value == 1, offer.periodCount == 1,

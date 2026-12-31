@@ -1072,7 +1072,7 @@ const Map<String, String> stringsEs = {
   "proLifetimeActive": "Pro de por vida desbloqueado",
   "proSubscriptionActive": "Suscripción Pro activa",
   "proFeatures": "Pro: Activos ilimitados (Acciones / Monedero) · Cuentas de criptomonedas · Importar y exportar · Acción personalizada · Proyección patrimonial · Investigación IA",
-  "proFreeLimits": "Gratis: hasta 3 tarjetas de posiciones en acciones entre todas las cuentas, 3 categorías con activos y 3 registros por categoría. Los datos existentes se conservan al vencer la suscripción.",
+  "proFreeLimits": "Gratis: hasta {limit} tarjetas de posiciones en acciones entre todas las cuentas, {limit} categorías con activos y {limit} registros por categoría. Los datos existentes se conservan al vencer la suscripción.",
   "proMonthly": "Mensual · se renueva automáticamente cada mes",
   "proYearly": "Anual · se renueva automáticamente cada año",
   "proLifetime": "De por vida · compra única",
@@ -1109,9 +1109,9 @@ const Map<String, String> stringsEs = {
   "proNoPurchasesTesting": "No se encontró ninguna compra de prueba. TestFlight no puede verificar una descarga pagada anterior de App Store. El lanzamiento público verificará su historial de compras de Apple para verificar el acceso de propietarios existentes.",
   "proLinkError": "No se puede abrir el enlace. Por favor inténtalo de nuevo.",
   "proReasonStocks":
-      "Has alcanzado el límite de 3 acciones. Desbloquea Pro para añadir más.",
-  "proReasonAssetTypes": "Ha alcanzado el límite de 3 tipos de activos. Pro desbloquea todos los tipos de activos.",
-  "proReasonAssetRecords": "Este tipo de activo ha alcanzado 3 registros. Desbloquee Pro para registros ilimitados.",
+      "Has alcanzado el límite de {limit} acciones. Desbloquea Pro para añadir más.",
+  "proReasonAssetTypes": "Ha alcanzado el límite de {limit} tipos de activos. Pro desbloquea todos los tipos de activos.",
+  "proReasonAssetRecords": "Este tipo de activo ha alcanzado {limit} registros. Desbloquee Pro para registros ilimitados.",
   "proReasonCrypto":
       "Con Pro puedes conectar tus cuentas para consultar tus criptomonedas.",
   "proReasonBackup": "La importación y exportación requieren Pro. Realice una copia de seguridad y mueva los datos de sus activos con facilidad.",
@@ -1141,7 +1141,6 @@ const Map<String, String> stringsEs = {
       "Haga una copia de seguridad, mueva y restaure sus registros de activos",
   "proBenefitCustom": "Acción personalizada",
   "proBenefitExploreDetail": "Sigue noticias y genera informes de análisis. El uso del modelo puede tener un coste adicional.",
-  "proBenefitMore": "Más funciones",
   "proBenefitCustomDetail":
       "Añade tus propios nombres, participaciones y precios.",
   "proChoosePlan": "Elige tu plan",

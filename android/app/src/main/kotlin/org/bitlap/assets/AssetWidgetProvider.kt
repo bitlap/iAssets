@@ -21,7 +21,7 @@ class AssetWidgetProvider : AppWidgetProvider() {
                 value.put("hidden", true)
             }
             if (value.optBoolean("hidden", true)) {
-                for (key in listOf("total", "stocks", "crypto", "other")) value.remove(key)
+                for (key in listOf("total", "stocks", "crypto", "other", "dividends")) value.remove(key)
             }
             check(context.getSharedPreferences("asset-widget", Context.MODE_PRIVATE).edit().putString("snapshot", value.toString()).commit())
             update(context)
@@ -42,6 +42,9 @@ class AssetWidgetProvider : AppWidgetProvider() {
                 views.setTextViewText(R.id.widget_title, "iAssets · ${labels.optString("total", data.optString("currency", ""))}")
                 views.setTextViewText(R.id.widget_total, if (hidden) "••••" else data.optString("total", "—"))
                 views.setTextViewText(R.id.widget_detail, if (hidden) "" else listOf("stocks", "crypto", "other").joinToString("   ·   ") { "${labels.optString(it, it)} ${data.optString(it, "—")}" })
+                val showIncome = !hidden && !data.isNull("dividends")
+                views.setViewVisibility(R.id.widget_income, if (showIncome) android.view.View.VISIBLE else android.view.View.GONE)
+                views.setTextViewText(R.id.widget_income, if (showIncome) "${data.optString("dividendTitle")}   ${data.optString("dividends")}" else "")
                 val updated = data.optLong("updatedAtMillis", 0)
                 val time = if (updated > 0) java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT, java.text.DateFormat.SHORT).format(java.util.Date(updated)) else ""
                 views.setTextViewText(R.id.widget_updated, (if (data.optBoolean("incomplete", false)) "≈ " else "") + time)

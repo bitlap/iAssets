@@ -8,6 +8,7 @@ import '../common/app_action_button.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:intl/intl.dart';
 
 import '../../l10n/l10n.dart';
 import '../../services/pro_service.dart';
@@ -83,6 +84,13 @@ class ProBenefitsButton extends StatelessWidget {
     icon: const Icon(Icons.auto_awesome, size: 18),
     label: Text(L10n.t('proView')),
   );
+}
+
+class PortfolioPreview extends InheritedWidget {
+  const PortfolioPreview({super.key, required super.child, required this.open});
+  final void Function(ProReason) open;
+  @override
+  bool updateShouldNotify(PortfolioPreview oldWidget) => oldWidget.open != open;
 }
 
 class ProGate extends StatelessWidget {
@@ -165,6 +173,14 @@ class ProGate extends StatelessWidget {
                 ),
                 const SizedBox(height: 28),
                 ProBenefitsButton(reason: reason),
+                if (context
+                        .dependOnInheritedWidgetOfExactType<PortfolioPreview>()
+                    case final preview?)
+                  TextButton.icon(
+                    onPressed: () => preview.open(reason),
+                    icon: const Icon(Icons.layers_outlined),
+                    label: Text(L10n.t('demoTitle')),
+                  ),
                 const SizedBox(height: 14),
                 Text(
                   L10n.t('proLegacyHint'),
@@ -227,6 +243,10 @@ class _ProPageState extends State<ProPage> {
   void _message(String key) {
     if (key == 'proPurchaseSuccess') {
       CenterToast.success(context, L10n.t(key));
+      if (widget.reason != ProReason.general &&
+          ModalRoute.of(context)?.isCurrent == true) {
+        Navigator.maybePop(context);
+      }
     } else if (key == 'proPending' ||
         key == 'proNoPurchases' ||
         key == 'proNoPurchasesTesting') {
@@ -331,10 +351,6 @@ class _ProPageState extends State<ProPage> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
         children: [
-          if (!service.isPro && widget.reason != ProReason.general) ...[
-            _notice(L10n.t(_reasonKey(widget.reason)), Icons.lock_outline),
-            const SizedBox(height: 16),
-          ],
           _hero(),
           const SizedBox(height: 24),
           if (service.isPro) ...[
@@ -457,6 +473,20 @@ class _ProPageState extends State<ProPage> {
     ),
   );
 
+  String get _headline => service.isPro
+      ? 'proHeroTitle'
+      : switch (widget.reason) {
+          ProReason.stockLimit => 'proBenefitUnlimited',
+          ProReason.assetTypeLimit => 'proBenefitCategories',
+          ProReason.assetRecordLimit => 'proBenefitRecords',
+          ProReason.crypto => 'proCryptoTitle',
+          ProReason.forecast => 'assetForecast',
+          ProReason.explore => 'exploreTitle',
+          ProReason.customStock => 'proBenefitCustom',
+          ProReason.backup => 'proBenefitBackup',
+          _ => 'proHeroTitle',
+        };
+
   Widget _hero() => Container(
     clipBehavior: Clip.antiAlias,
     decoration: BoxDecoration(
@@ -541,7 +571,7 @@ class _ProPageState extends State<ProPage> {
               ),
               const SizedBox(height: 24),
               Text(
-                L10n.t('proHeroTitle'),
+                L10n.t(_headline),
                 style: const TextStyle(
                   fontSize: 27,
                   height: 1.35,
@@ -552,7 +582,11 @@ class _ProPageState extends State<ProPage> {
               ),
               const SizedBox(height: 12),
               Text(
-                L10n.t('proHeroSubtitle'),
+                L10n.t(
+                  service.isPro || widget.reason == ProReason.general
+                      ? 'proHeroSubtitle'
+                      : _reasonKey(widget.reason),
+                ),
                 style: TextStyle(
                   fontSize: 13,
                   height: 1.7,
@@ -691,12 +725,6 @@ class _ProPageState extends State<ProPage> {
         'exploreTitle',
         'proBenefitExploreDetail',
       ),
-      (
-        Icons.more_horiz,
-        const Color(0xFF637B96),
-        'proBenefitMore',
-        'assetComingSoonDesc',
-      ),
     ];
     return Column(
       children: [
@@ -706,7 +734,11 @@ class _ProPageState extends State<ProPage> {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                for (var column = 0; column < 2; column++) ...[
+                for (
+                  var column = 0;
+                  column < 2 && row + column < benefits.length;
+                  column++
+                ) ...[
                   if (column > 0) const SizedBox(width: 10),
                   Expanded(
                     child: item(
@@ -771,6 +803,18 @@ class _ProPageState extends State<ProPage> {
       service.willAutoRenew == true ? 'proRenewsAt' : 'proAccessUntil',
     ).replaceAll('{date}', AppDateTime.timestamp(expiry));
     return '$title\n$date';
+  }
+
+  String? _comparison(ProProduct? product) {
+    final savings = product?.savingsAgainst(
+      service.products.where((p) => p.id == ProService.monthly).firstOrNull,
+    );
+    if (savings == null || product == null) return null;
+    final formatted = NumberFormat.simpleCurrency(
+      locale: L10n.intlLocale,
+      name: product.currency,
+    ).format(product.amount! / 12);
+    return '${L10n.t("proMonthlyName")} ≈ $formatted · −${NumberFormat.percentPattern(L10n.intlLocale).format(savings / 100)}';
   }
 
   Widget _plan(String id) {
@@ -880,6 +924,8 @@ class _ProPageState extends State<ProPage> {
                             color: AppColors.textSecondary,
                           ),
                         ),
+                        if (_comparison(product) case final comparison?)
+                          Text(comparison, style: TextStyles.body13Grey),
                         if (product?.hasMonthlyTrial == true) ...[
                           const SizedBox(height: 4),
                           Text(

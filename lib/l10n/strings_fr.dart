@@ -404,7 +404,7 @@ const Map<String, String> stringsFr = {
   "guideStart": "Bienvenue sur iAssets",
   "guideSkip": "Passer",
   "guideCurrency": "Pour totaliser les actifs en devises différentes",
-  "guideStock": "Recherchez une action ou saisissez une position",
+  "guideStock": "Ajoutez un titre sans connecter votre compte",
   "guideCash": "Indiquez le solde et la devise",
   "guideDividend":
       "Consultez les dates de versement et notez les dividendes reçus",
@@ -1067,7 +1067,7 @@ const Map<String, String> stringsFr = {
   "proLifetimeActive": "Pro à vie débloqué",
   "proSubscriptionActive": "Abonnement Pro actif",
   "proFeatures": "Pro: Actifs illimités (Actions / Portefeuille) · Comptes crypto · Importer et exporter · Action personnalisée · Prévision du patrimoine · Recherche IA",
-  "proFreeLimits": "Version gratuite : 3 cartes de positions en actions sur tous les comptes, 3 catégories contenant des actifs et 3 enregistrements par catégorie. Les données existantes sont conservées après expiration de l’abonnement.",
+  "proFreeLimits": "Version gratuite : {limit} cartes de positions en actions sur tous les comptes, {limit} catégories contenant des actifs et {limit} enregistrements par catégorie. Les données existantes sont conservées après expiration de l’abonnement.",
   "proMonthly": "Mensuel · se renouvelle automatiquement chaque mois",
   "proYearly": "Annuel · se renouvelle automatiquement chaque année",
   "proLifetime": "À vie · achat unique",
@@ -1102,10 +1102,9 @@ const Map<String, String> stringsFr = {
   "proNoPurchases": "Aucun accès Pro à restaurer n'a été trouvé.",
   "proNoPurchasesTesting": "Aucun achat test n'a été trouvé. TestFlight ne peut pas vérifier un téléchargement App Store payant antérieur. La version publique vérifiera votre historique d’achats Apple pour l’accès du propriétaire existant.",
   "proLinkError": "Impossible d'ouvrir le lien. Veuillez réessayer.",
-  "proReasonStocks":
-      "La limite de 3 actions est atteinte. Débloquez Pro pour en ajouter.",
-  "proReasonAssetTypes": "Vous avez atteint la limite de 3 types d'actifs. Pro déverrouille tous les types d’actifs.",
-  "proReasonAssetRecords": "Ce type d'actif a atteint 3 enregistrements. Débloquez Pro pour des enregistrements illimités.",
+  "proReasonStocks": "La version gratuite inclut {limit} positions. Un même titre sur deux comptes compte pour deux positions.",
+  "proReasonAssetTypes": "Vous avez atteint la limite de {limit} types d'actifs. Pro déverrouille tous les types d’actifs.",
+  "proReasonAssetRecords": "Ce type d'actif a atteint {limit} enregistrements. Débloquez Pro pour des enregistrements illimités.",
   "proReasonCrypto":
       "Avec Pro, connectez vos comptes pour suivre vos cryptomonnaies.",
   "proReasonBackup": "L'importation et l'exportation nécessitent Pro. Sauvegardez et déplacez facilement vos données d’actifs.",
@@ -1116,7 +1115,7 @@ const Map<String, String> stringsFr = {
   "proLegacyHint": "Les utilisateurs existants reçoivent gratuitement le Pro à vie. Appuyez sur Restaurer pour vérifier.",
   "proLegacyTestingHint": "TestFlight ne peut pas vérifier un téléchargement App Store payant antérieur. Restaurer ici ne récupère que les achats tests Pro. La version publique vérifiera automatiquement l’accès du propriétaire existant.",
   "proRestoreShort": "Restaurer",
-  "proHeroTitle": "Plus d'actifs.\nA image plus claire.",
+  "proHeroTitle": "Tout votre portefeuille en un coup d’œil",
   "proHeroSubtitle":
       "Suivez vos actions et vos cryptos et sauvegardez vos données.",
   "proBenefitsHeading": "Tout pour votre portefeuille",
@@ -1136,7 +1135,6 @@ const Map<String, String> stringsFr = {
       "Sauvegardez, déplacez et restaurez vos enregistrements d'actifs",
   "proBenefitCustom": "Action personnalisée",
   "proBenefitExploreDetail": "Suivez l’actualité et générez des rapports d’analyse. Le modèle peut entraîner des frais supplémentaires.",
-  "proBenefitMore": "Nouvelles fonctions",
   "proBenefitCustomDetail": "Ajoutez vos propres noms, titres et prix",
   "proChoosePlan": "Choisissez votre forfait",
   "proPlanAccess": "Débloquez toutes les fonctionnalités iAssets Pro",

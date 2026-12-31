@@ -1,12 +1,13 @@
 import 'package:flutter/services.dart';
 
 import '../l10n/l10n.dart';
+import '../models/stock_model.dart';
 import '../utils/currency_util.dart';
 import 'crypto/crypto_store.dart';
 import 'privacy_service.dart';
 import 'pro_service.dart';
 
-/// 仅向小组件发布资产汇总卡片中已有的四项金额。
+/// 仅向小组件发布资产汇总金额和本月税后股息。
 /// 交易所凭证、持仓明细和账户记录均不通过此桥接传输。
 class WidgetSnapshotService {
   WidgetSnapshotService._();
@@ -20,6 +21,7 @@ class WidgetSnapshotService {
     required double stocks,
     required double other,
     required String currency,
+    Iterable<DividendRecord> dividends = const [],
     required DateTime stockUpdatedAt,
     required CryptoStore cryptoStore,
     required ProService pro,
@@ -42,7 +44,28 @@ class WidgetSnapshotService {
         cryptoUpdatedAt != null && cryptoUpdatedAt.isBefore(stockUpdatedAt)
         ? cryptoUpdatedAt
         : stockUpdatedAt;
+    final today = DateTime.now();
+    final monthTotal = dividends
+        .where(
+          (d) =>
+              d.date.year == today.year &&
+              d.date.month == today.month &&
+              !d.date.isAfter(today),
+        )
+        .fold<double>(
+          0,
+          (sum, d) =>
+              sum +
+              CurrencyUtil.convertCurrency(
+                d.afterTaxAmount,
+                d.currency,
+                currency,
+              ),
+        );
     await publish(
+      dividends: monthTotal,
+      month: today.month,
+      year: today.year,
       total: stocks + crypto + other,
       stocks: stocks,
       crypto: crypto,
@@ -60,6 +83,9 @@ class WidgetSnapshotService {
     required double other,
     required String currency,
     required DateTime updatedAt,
+    double? dividends,
+    int? month,
+    int? year,
     required bool incomplete,
   }) async {
     final privacy = PrivacyService.instance;
@@ -79,6 +105,11 @@ class WidgetSnapshotService {
       'updatedAtMillis': updatedAt.millisecondsSinceEpoch,
       'incomplete': incomplete || !total.isFinite,
       'hidden': hidden,
+      if (dividends != null && month != null && year != null) ...{
+        'dividendTitle':
+            '${L10n.t("incomeNetDividends")} · $year/${month.toString().padLeft(2, "0")}',
+        'dividends': hidden ? null : display(dividends),
+      },
       'total': hidden ? null : display(total),
       'stocks': hidden ? null : display(stocks),
       'crypto': hidden ? null : display(crypto),

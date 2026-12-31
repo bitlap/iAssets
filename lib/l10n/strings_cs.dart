@@ -1071,7 +1071,7 @@ const Map<String, String> stringsCs = {
   "proLifetimeActive": "Doživotní Pro odemčeno",
   "proSubscriptionActive": "Předplatné Pro je aktivní",
   "proFeatures": "Pro: Neomezený majetek (Akcie / Peněženka) · Kryptoúčty · Import a export · Vlastní akcie · Prognóza majetku · Analýza AI",
-  "proFreeLimits": "Zdarma: až 3 karty akciových pozic na všech účtech dohromady, 3 kategorie s aktivy a 3 záznamy na kategorii. Stávající data zůstanou po skončení předplatného zachována.",
+  "proFreeLimits": "Limity bezplatné verze: pozice na všech účtech – {limit}, kategorie – {limit}, záznamy v kategorii – {limit}. Po skončení předplatného data zůstanou zachována.",
   "proMonthly": "Měsíčně · automaticky se obnovuje každý měsíc",
   "proYearly": "Roční · každý rok se automaticky obnovuje",
   "proLifetime": "Doživotní · jednorázový nákup",
@@ -1108,11 +1108,11 @@ const Map<String, String> stringsCs = {
   "proNoPurchasesTesting": "Nebyl nalezen žádný zkušební nákup. TestFlight nemůže ověřit dřívější placené stažení App Store. Veřejná verze zkontroluje vaši historii nákupů Apple pro přístup stávajícího vlastníka.",
   "proLinkError": "Odkaz nelze otevřít. Zkuste to prosím znovu.",
   "proReasonStocks":
-      "Byl dosažen limit 3 akcií. Odemkněte Pro pro přidání dalších.",
+      "Byl dosažen limit {limit} akcií. Odemkněte Pro pro přidání dalších.",
   "proReasonAssetTypes":
-      "Dosáhli jste limitu 3 typů aktiv. Pro odemkne každý typ aktiva.",
+      "Dosáhli jste limitu {limit} typů aktiv. Pro odemkne každý typ aktiva.",
   "proReasonAssetRecords":
-      "Tento typ aktiv dosáhl 3 záznamů. Odemkněte Pro pro neomezené záznamy.",
+      "Tento typ aktiv dosáhl {limit} záznamů. Odemkněte Pro pro neomezené záznamy.",
   "proReasonCrypto": "S Pro můžete propojit účty na kryptoměnových burzách.",
   "proReasonBackup": "Import a export vyžaduje Pro. Snadno zálohujte a přesouvejte data svých aktiv.",
   "proReasonExplore": "Analýza AI vyžaduje Pro.",
@@ -1139,7 +1139,6 @@ const Map<String, String> stringsCs = {
       "Zálohujte, přesouvejte a obnovujte své záznamy o majetku",
   "proBenefitCustom": "Vlastní akcie",
   "proBenefitExploreDetail": "Sledujte zprávy a vytvářejte analýzy. Použití modelu může být zpoplatněno.",
-  "proBenefitMore": "Další funkce",
   "proBenefitCustomDetail": "Přidejte vlastní jména, podíly a ceny",
   "proChoosePlan": "Vyberte si svůj plán",
   "proPlanAccess": "Odemkněte všechny funkce iAssets Pro",

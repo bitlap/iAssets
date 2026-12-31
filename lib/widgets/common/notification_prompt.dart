@@ -12,7 +12,7 @@ Future<bool> ensureNotificationAccess(
   String title,
 ) async {
   try {
-    if (await NotificationAccess.allowed()) return true;
+    if (await NotificationAccess.requestForReminder()) return true;
     if (!context.mounted) return false;
     final open = await ConfirmDeleteDialog.show(
       context,

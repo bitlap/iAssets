@@ -1078,7 +1078,7 @@ const Map<String, String> stringsTr = {
   "proLifetimeActive": "Ömür boyu Pro'nin kilidi açıldı",
   "proSubscriptionActive": "Pro aboneliği aktif",
   "proFeatures": "Pro: Sınırsız varlık (Hisseler / Cüzdan) · Kripto para hesapları · İçe ve dışa aktarma · Özel hisse · Varlık tahmini · YZ Analizi",
-  "proFreeLimits": "Ücretsiz: tüm hesaplarda toplam 3 hisse pozisyon kartı, varlık içeren 3 kategori ve kategori başına 3 kayıt. Abonelik sona erdiğinde mevcut veriler korunur.",
+  "proFreeLimits": "Ücretsiz: tüm hesaplarda toplam {limit} hisse pozisyon kartı, varlık içeren {limit} kategori ve kategori başına {limit} kayıt. Abonelik sona erdiğinde mevcut veriler korunur.",
   "proMonthly": "Aylık · her ay otomatik olarak yenilenir",
   "proYearly": "Yıllık · her yıl otomatik olarak yenilenir",
   "proLifetime": "Ömür boyu · tek seferlik satın alma",
@@ -1114,10 +1114,10 @@ const Map<String, String> stringsTr = {
   "proNoPurchasesTesting": "Deneme amaçlı satın alma bulunamadı. TestFlight, daha önce ödenmiş bir App Store indirmesini doğrulayamaz. Herkese açık sürüm, mevcut sahip erişimi için Apple satın alma geçmişinizi kontrol edecek.",
   "proLinkError": "Bağlantı açılamıyor. Lütfen tekrar deneyin.",
   "proReasonStocks":
-      "3 hisse sınırına ulaştınız. Daha fazla eklemek için Pro kilidini açın.",
+      "{limit} hisse sınırına ulaştınız. Daha fazla eklemek için Pro kilidini açın.",
   "proReasonAssetTypes":
-      "3 öğe türü sınırına ulaştınız. Pro her varlık türünün kilidini açar.",
-  "proReasonAssetRecords": "Bu varlık türü 3 kayda ulaştı. Sınırsız kayıt için Pro'nin kilidini açın.",
+      "{limit} öğe türü sınırına ulaştınız. Pro her varlık türünün kilidini açar.",
+  "proReasonAssetRecords": "Bu varlık türü {limit} kayda ulaştı. Sınırsız kayıt için Pro'nin kilidini açın.",
   "proReasonCrypto":
       "Pro ile kripto para borsalarındaki hesaplarınızı bağlayın.",
   "proReasonBackup": "İçe ve dışa aktarma Pro gerektirir. Varlık verilerinizi kolaylıkla yedekleyin ve taşıyın.",
@@ -1147,7 +1147,6 @@ const Map<String, String> stringsTr = {
       "Varlık kayıtlarınızı yedekleyin, taşıyın ve geri yükleyin",
   "proBenefitCustom": "Özel hisse",
   "proBenefitExploreDetail": "Haberleri takip edin ve araştırma raporları oluşturun. Model kullanımı ek ücrete tabi olabilir.",
-  "proBenefitMore": "Daha fazla özellik",
   "proBenefitCustomDetail":
       "Kendi adlarınızı, varlıklarınızı ve fiyatlarınızı ekleyin",
   "proChoosePlan": "Planınızı seçin",

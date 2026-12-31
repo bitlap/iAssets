@@ -1070,7 +1070,7 @@ const Map<String, String> stringsPtBr = {
   "proLifetimeActive": "Pro vitalício desbloqueado",
   "proSubscriptionActive": "Assinatura Pro ativa",
   "proFeatures": "Pro: Ativos ilimitados (Ações / Carteira) · Contas de criptomoedas · Importar e exportar · Ação personalizada · Projeção patrimonial · Pesquisa IA",
-  "proFreeLimits": "Grátis: até 3 cartões de posições em ações entre todas as contas, 3 categorias com ativos e 3 registros por categoria. Os dados existentes são mantidos após o vencimento da assinatura.",
+  "proFreeLimits": "Grátis: até {limit} cartões de posições em ações entre todas as contas, {limit} categorias com ativos e {limit} registros por categoria. Os dados existentes são mantidos após o vencimento da assinatura.",
   "proMonthly": "Mensalmente · renovação automática todos os meses",
   "proYearly": "Anual · renovação automática todos os anos",
   "proLifetime": "Vitalício · compra única",
@@ -1106,9 +1106,9 @@ const Map<String, String> stringsPtBr = {
   "proNoPurchasesTesting": "Nenhuma compra de teste foi encontrada. TestFlight não pode verificar um download App Store pago anteriormente. O lançamento público verificará seu histórico de compras da Apple para acesso do proprietário existente.",
   "proLinkError": "Não foi possível abrir o link. Por favor, tente novamente.",
   "proReasonStocks":
-      "Você atingiu o limite de 3 ações. Desbloqueie Pro para adicionar mais.",
-  "proReasonAssetTypes": "Você atingiu o limite de 3 tipos de ativos. Pro desbloqueia todos os tipos de ativos.",
-  "proReasonAssetRecords": "Este tipo de recurso atingiu 3 registros. Desbloqueie Pro para registros ilimitados.",
+      "Você atingiu o limite de {limit} ações. Desbloqueie Pro para adicionar mais.",
+  "proReasonAssetTypes": "Você atingiu o limite de {limit} tipos de ativos. Pro desbloqueia todos os tipos de ativos.",
+  "proReasonAssetRecords": "Este tipo de recurso atingiu {limit} registros. Desbloqueie Pro para registros ilimitados.",
   "proReasonCrypto":
       "Com o Pro, conecte suas contas nas corretoras de criptomoedas.",
   "proReasonBackup": "A importação e a exportação requerem Pro. Faça backup e mova seus dados de ativos com facilidade.",
@@ -1138,7 +1138,6 @@ const Map<String, String> stringsPtBr = {
       "Faça backup, mova e restaure seus registros de ativos",
   "proBenefitCustom": "Ação personalizada",
   "proBenefitExploreDetail": "Acompanhe notícias e gere relatórios de pesquisa. O uso do modelo pode ter custo adicional.",
-  "proBenefitMore": "Mais recursos",
   "proBenefitCustomDetail":
       "Adicione seus próprios nomes, participações e preços",
   "proChoosePlan": "Escolha seu plano",
