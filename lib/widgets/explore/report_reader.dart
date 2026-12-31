@@ -76,7 +76,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
         for (final f in agent.plan.sources)
           FeedSource(f.address, f.branch).id: f.purpose.isEmpty
               ? Uri.parse(f.address).host
-              : f.purpose,
+              : StatisticLabels.source(f.purpose, L10n.currentLang),
       };
     }
     return sourceNames[report.sourceId] ??
@@ -131,7 +131,12 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
             _ => e.source.host == group?.host ? null : e.source.host,
           };
     return appOptionTile(
-      title: _ReadingText(desk, e.fact, publicTitle: true, number: number),
+      title: _ReadingText(
+        desk,
+        _displayHeadline(e),
+        publicTitle: true,
+        number: number,
+      ),
       subtitle: _tileDetail(
         Column(
           spacing: AppLayout.listItemGap,

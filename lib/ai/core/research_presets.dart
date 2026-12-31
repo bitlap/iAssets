@@ -1,4 +1,5 @@
 import '../../l10n/l10n.dart';
+import 'previous_macro_defaults.dart';
 import 'research_agent.dart';
 import 'research_plan.dart';
 
@@ -133,10 +134,26 @@ List<ResearchAgent> rebindSources(
 bool _defaultText(String key, String text) =>
     L10n.translations.values.any((strings) => strings[key] == text);
 
-bool _defaultDescription(AgentPreset preset, String text) => L10n
-    .translations
-    .values
-    .any((strings) => preset.describe((key) => strings[key] ?? key) == text);
+// The editor appends a number when a template name is already taken.
+String? _defaultNameSuffix(AgentPreset preset, String name) {
+  if (preset != AgentPreset.macro) {
+    return _defaultText(preset.nameKey, name) ? '' : null;
+  }
+  final suffix =
+      RegExp(r' (?:[2-9]|[1-9]\d+)$').firstMatch(name)?.group(0) ?? '';
+  final base = name.substring(0, name.length - suffix.length);
+  return previousMacroNames.containsValue(base) ||
+          _defaultText(AgentPreset.macro.nameKey, base)
+      ? suffix
+      : null;
+}
+
+bool _defaultDescription(AgentPreset preset, String text) =>
+    (preset == AgentPreset.macro &&
+        previousMacroDescriptions.containsValue(text)) ||
+    L10n.translations.values.any(
+      (strings) => preset.describe((key) => strings[key] ?? key) == text,
+    );
 
 ResearchAgent _localized(ResearchAgent agent, String Function(String) t) {
   final preset = AgentPreset.byId(agent.prompts.template);
@@ -157,9 +174,8 @@ ResearchAgent _localized(ResearchAgent agent, String Function(String) t) {
         : agent.copyWith(plan: agent.plan.copyWith(description: localized));
   }
   if (preset == null) return agent;
-  final name = _defaultText(preset.nameKey, agent.name)
-      ? t(preset.nameKey)
-      : agent.name;
+  final suffix = _defaultNameSuffix(preset, agent.name);
+  final name = suffix == null ? agent.name : '${t(preset.nameKey)}$suffix';
   final plan = agent.plan;
   final description = _defaultDescription(preset, plan.description)
       ? preset.describe(t)
@@ -181,7 +197,7 @@ bool _canCopy(ResearchAgent agent) {
   if (agent.prompts.focus.isNotEmpty) return true;
   final preset = AgentPreset.byId(agent.prompts.template);
   if (preset != null &&
-      _defaultText(preset.nameKey, agent.name) &&
+      _defaultNameSuffix(preset, agent.name) != null &&
       _defaultDescription(preset, agent.plan.description)) {
     return true;
   }
@@ -193,7 +209,9 @@ bool _canCopy(ResearchAgent agent) {
   final strings = L10n.translations[L10n.currentLang]!;
   return AgentPreset.values.any(
     (p) =>
-        strings[p.nameKey] == base &&
+        (strings[p.nameKey] == base ||
+            (p == AgentPreset.macro &&
+                previousMacroNames[L10n.currentLang] == base)) &&
         (agent.plan.description.isEmpty ||
             p.describe(L10n.t) == agent.plan.description),
   );

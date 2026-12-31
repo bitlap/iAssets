@@ -128,9 +128,9 @@ void main() {
       await tester.pumpAndSettle();
       L10n.applyLanguage('en');
       await tester.pumpAndSettle();
-      expect(find.text('US Market Macro'), findsOneWidget);
+      expect(find.text('US Macro'), findsOneWidget);
       expect(find.text(L10n.t('researchMacroDesc')), findsOneWidget);
-      expect(find.text('美股宏观'), findsNothing);
+      expect(find.text('美国宏观'), findsNothing);
       await tester.pageBack();
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('new-researcher')));
@@ -141,18 +141,18 @@ void main() {
         find.byKey(const ValueKey('agent-entry-saved.preset.us-macro')),
         findsNothing,
       );
-      expect(find.text('US Market Macro'), findsWidgets);
+      expect(find.text('US Macro'), findsWidgets);
       expect(find.text('中文跟踪'), findsNothing);
       await tester.tap(
         find.byKey(const ValueKey('agent-entry-preset.us-macro')),
       );
       await tester.pumpAndSettle();
-      expect(find.text('US Market Macro 2'), findsOneWidget);
+      expect(find.text('US Macro 2'), findsOneWidget);
       L10n.applyLanguage('zh');
       await tester.pumpAndSettle();
-      expect(find.text('美股宏观 2'), findsOneWidget);
+      expect(find.text('美国宏观 2'), findsOneWidget);
       expect(find.text('中文跟踪'), findsNothing);
-      expect(find.text('US Market Macro'), findsNothing);
+      expect(find.text('US Macro'), findsNothing);
     },
   );
 
@@ -243,7 +243,8 @@ void main() {
     expect(await store.initialized(), isFalse);
     final agents = await starterAgents(alerts: true);
     expect(agents.map((a) => a.name), [
-      '美股宏观',
+      '美国宏观',
+      '美国经济数据',
       'AI 半导体',
       '科技与通信',
       '消费与零售',
@@ -257,7 +258,7 @@ void main() {
       expect(a.profile.remote, isFalse);
       expect(a.webResearch, isTrue);
     }
-    for (final a in agents.skip(1)) {
+    for (final a in agents.skip(2)) {
       expect(
         a.plan.sources.any((s) => s.address.contains('gdeltproject.org')),
         isFalse,
@@ -267,7 +268,12 @@ void main() {
         a.plan.stocks.length,
       );
       final fromOldLibrary = sectorTemplate(a, {});
-      expect(fromOldLibrary.plan.sources.length, a.plan.stocks.length);
+      expect(
+        fromOldLibrary.plan.sources.where(
+          (f) => f.address.contains('sec.gov/'),
+        ),
+        hasLength(2 * a.plan.stocks.length),
+      );
       expect(resolveTemplate(a, {}).plan.sources, isEmpty);
       expect(a.plan.stocks.length, greaterThanOrEqualTo(2));
       expect(a.plan.stocks.every((s) => s.id.startsWith('105.')), isTrue);
@@ -294,7 +300,7 @@ void main() {
         expected.map((a) => a.plan.description),
         reason: lang,
       );
-      expect(researchTemplates(restored, L10n.t), hasLength(5));
+      expect(researchTemplates(restored, L10n.t), hasLength(6));
     }
     await store.save([agents.last.copyWith(name: 'Personal')]);
     await install();
@@ -321,12 +327,13 @@ void main() {
     }
 
     await open();
-    expect(find.text('美股宏观'), findsOneWidget);
+    expect(find.text('美国宏观'), findsOneWidget);
+    expect(find.text('美国经济数据'), findsOneWidget);
     expect(find.text('公司分析'), findsNothing);
-    expect(await store.load(), hasLength(5));
+    expect(await store.load(), hasLength(6));
     await store.save([]);
     await open();
-    expect(find.text('美股宏观'), findsNothing);
+    expect(find.text('美国宏观'), findsNothing);
     await t.tap(find.text('添加智能体'));
     await t.pumpAndSettle();
     expect(find.text('从预置模板创建'), findsOneWidget);
@@ -441,13 +448,21 @@ void main() {
 
       Future<void> company() async {
         expect(key('agent-settings'), findsNothing);
-        expect(find.text('美股宏观'), findsNothing);
+        expect(find.text('美国宏观'), findsNothing);
         await tap(key('new-researcher'));
         expect(
           t.widget<PopupMenuItem<VoidCallback>>(key('agent-copy')).enabled,
           isFalse,
         );
         await tap(key('agent-from-preset'));
+        await tap(key('agent-group-agentMacro'));
+        expect(find.text('宏观经济 · 11'), findsOneWidget);
+        await t.enterText(key('agent-search'), '关税');
+        await t.pumpAndSettle();
+        expect(key('agent-entry-preset.us-trade'), findsOneWidget);
+        expect(key('agent-entry-preset.us-banks'), findsNothing);
+        await t.enterText(key('agent-search'), '');
+        await t.pumpAndSettle();
         await tap(key('agent-group-marketUS'));
         await t.enterText(key('agent-search'), '英伟达');
         await t.pumpAndSettle();
@@ -530,7 +545,7 @@ void main() {
       expect(find.text(L10n.t('researchTemplate')), findsWidgets, reason: lang);
       expect(t.takeException(), isNull, reason: lang);
     }
-    expect(await store.load(), hasLength(5));
+    expect(await store.load(), hasLength(6));
   });
 
   testWidgets('creation menu fits narrow screens in every language', (t) async {
@@ -572,7 +587,7 @@ void main() {
     () async {
       L10n.applyLanguage('zh');
       final presets = researchPresets(L10n.t);
-      expect(presets.map((p) => p.name), ['美股宏观', '公司分析', 'AI 半导体']);
+      expect(presets.map((p) => p.name), ['美国宏观', '公司分析', 'AI 半导体']);
       for (final p in presets) {
         expect(p.webResearch, isTrue);
         expect(p.plan.hours, 3);
@@ -1758,7 +1773,7 @@ void main() {
     }
 
     Future<void> save() => tap(find.text('保存'));
-    for (final name in ['美股宏观', '公司分析', 'AI 半导体']) {
+    for (final name in ['美国宏观', '公司分析', 'AI 半导体']) {
       expect(find.text(name), findsOneWidget);
     }
     expect(find.text('数据权限'), findsNothing);

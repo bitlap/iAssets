@@ -5,11 +5,22 @@ import 'package:flutter/services.dart';
 import 'feed_catalog.dart';
 import 'company_search.dart';
 import 'sec_filings.dart';
+import 'sec_facts.dart';
+import 'market_data.dart';
 import '../core/research_agent.dart';
 import '../core/research_plan.dart';
 import '../core/research_presets.dart';
 
-enum MatchKind { issuer, filing, topic, industry, market, search }
+enum MatchKind {
+  issuer,
+  filing,
+  facts,
+  ownership,
+  topic,
+  industry,
+  market,
+  search,
+}
 
 typedef SourceMatch = ({
   FeedSpec feed,
@@ -25,7 +36,9 @@ extension SourceMatchType on SourceMatch {
     if (kind == MatchKind.search) return 'sourceNewsSearch';
     if (kind == MatchKind.issuer) return 'issuerNews';
     final uri = Uri.parse(feed.address);
-    if (uri.host == 'www.sec.gov' || uri.host == 'sec.gov') {
+    if (uri.host == 'www.sec.gov' ||
+        uri.host == 'sec.gov' ||
+        uri.host == 'data.sec.gov') {
       return 'sourceRegulator';
     }
     if (uri.host == 'www.gov.uk') {
@@ -70,6 +83,7 @@ class CompanySources {
     if ({
           'sec.gov',
           'www.sec.gov',
+          'data.sec.gov',
           'www.fca.org.uk',
           'www.esma.europa.eu',
         }.contains(host) ||
@@ -136,6 +150,23 @@ class CompanySources {
   List<({FeedSpec feed, MatchKind kind})> _resolve(Json data) {
     final choices = <({FeedSpec feed, MatchKind kind})>[];
     for (final kind in MatchKind.values) {
+      if (kind == MatchKind.facts || kind == MatchKind.ownership) {
+        if (data['cik'] case final String cik) {
+          choices.add((
+            kind: kind,
+            feed: (
+              branch: ResearchBranch.company,
+              address: kind == MatchKind.ownership
+                  ? MarketData.company(cik)
+                  : SecFacts.url(cik),
+              purpose: kind == MatchKind.ownership
+                  ? 'SEC 4 / 13D / 13G / 13F · ${data["ticker"]}'
+                  : 'SEC Company Facts · ${data["ticker"]}',
+            ),
+          ));
+        }
+        continue;
+      }
       if (kind == MatchKind.filing) {
         if (data['cik'] case final String cik) {
           choices.add((

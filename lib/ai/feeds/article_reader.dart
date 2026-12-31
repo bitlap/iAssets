@@ -11,16 +11,20 @@ import '../core/research_failure.dart';
 import 'feed_discovery.dart';
 import 'feed_source.dart';
 import 'feed_rights.dart';
+import 'market_data.dart';
+import 'feed_pacer.dart';
+import 'sec_disclosures.dart';
 
-/// Only links in the selected feed packet can be opened. No URL from tool
-/// output, article markup or an HTTP redirect is ever requested.
+/// Only selected articles and their strictly scoped SEC filing tables.
+/// No model-supplied URL or HTTP redirect is requested.
 class ArticleReader {
   ArticleReader({this.client});
   final http.Client? client;
 
   static bool eligible(PublicEvidence item) {
     final uri = item.source;
-    return FeedDiscovery.allowed(uri) &&
+    return !MarketData.observation(uri) &&
+        FeedDiscovery.allowed(uri) &&
         uri.path.length > 1 &&
         !uri.hasQuery &&
         !uri.host.endsWith('.internal') &&
@@ -116,6 +120,40 @@ class ArticleReader {
         final item = jobs.current;
         final uri = item.value.source;
         try {
+          final headline = item.value.fact;
+          if (SecDisclosures.supports(uri, headline)) {
+            final deadline = DateTime.now().add(
+              const Duration(seconds: 10) - clock.elapsed,
+            );
+            final excerpt = await SecDisclosures.read(
+              uri,
+              headline,
+              characters,
+              (link) => FeedPacer.shared.run(link.host, () async {
+                final left = deadline.difference(DateTime.now());
+                if (!active() || left <= Duration.zero) {
+                  throw const HttpException('Expired');
+                }
+                return researchRequest(
+                  http.Request('GET', link),
+                  client: transport,
+                  limit: 1500000,
+                  timeout: left,
+                  validateHeaders: (h) =>
+                      !_restricted.hasMatch(h['x-robots-tag'] ?? '') &&
+                      RegExp(
+                        r'^(?:text/html|application/xml|text/xml)(?:;|$)',
+                        caseSensitive: false,
+                      ).hasMatch(h['content-type'] ?? ''),
+                );
+              }, deadline: deadline),
+            );
+            if (excerpt != null && active()) {
+              output[item.key] = excerpt;
+              onOriginal?.call(item.key);
+            }
+            continue;
+          }
           final request = http.Request('GET', uri)
             ..headers.addAll({
               'Accept': 'text/html, application/xhtml+xml',
@@ -137,7 +175,7 @@ class ArticleReader {
             },
           );
           if (!active()) return;
-          final headline = item.value.fact;
+
           final value = await _parse(body, headline, characters);
           if (value != null) {
             output[item.key] = value;

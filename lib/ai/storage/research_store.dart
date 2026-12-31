@@ -62,7 +62,7 @@ class SqliteResearchStore implements ResearchStore {
     }
   }
 
-  static const _starterVersion = 'library-starters-v1';
+  static const _starterVersion = 'library-starters-v2';
 
   static void _writeLibrary(Database db, FeedLibrary library) {
     db.execute('DELETE FROM feed_library');
@@ -110,13 +110,21 @@ class SqliteResearchStore implements ResearchStore {
 
       // Only add new starters once. Keep custom IDs, edited URLs, and removals
       // from the previous eight-source starter set.
+      final upgrading = db
+          .select("SELECT 1 FROM settings WHERE key='library-starters-v1'")
+          .isNotEmpty;
       final known = {
-        for (final f in library.values) f.address,
+        for (final f in library.values)
+          ResearchPlan.canonicalFeedUrl(f.address),
         if (existing)
-          for (final f in initialLibrary([]).values) f.address,
+          for (final f in initialLibrary([]).values)
+            ResearchPlan.canonicalFeedUrl(f.address),
       };
       for (final f in starters) {
-        if (known.add(f.address)) library.putIfAbsent(sourceKey(f), () => f);
+        if (upgrading && f.branch != ResearchBranch.economic) continue;
+        if (known.add(ResearchPlan.canonicalFeedUrl(f.address))) {
+          library.putIfAbsent(sourceKey(f), () => f);
+        }
       }
       _writeLibrary(db, library);
       return library;

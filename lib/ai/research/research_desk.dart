@@ -17,6 +17,8 @@ import '../core/research_limits.dart';
 import '../core/research_plan.dart';
 import '../core/research_runtime.dart';
 import '../feeds/feed_source.dart';
+import '../feeds/official_data.dart';
+import '../feeds/market_data.dart';
 import '../feeds/feed_throttle.dart';
 import '../feeds/protocols/feed_protocols.dart';
 import '../models/model_calls.dart';
@@ -617,10 +619,18 @@ class ResearchDesk extends ChangeNotifier {
         return age >= 0 && age < ttl;
       }
 
+      int ttl(FeedSource feed) =>
+          Duration(hours: feed.minimumCacheHours).inMilliseconds;
+      int effectiveInterval(FeedSource feed) => manual
+          ? ttl(feed)
+          : interval > ttl(feed)
+          ? interval
+          : ttl(feed);
       feeds.removeWhere((feed) {
         if (sourceId != null && sourceId != feed.id) return true;
         final issue = issues[feed.id];
         if (issue?.retryAt?.isAfter(DateTime.now()) == true) return true;
+        if (ttl(feed) > 0 && fresh(j.checked[feed.id], ttl(feed))) return true;
         if (manual) {
           return issue == null &&
               fresh(
@@ -640,7 +650,13 @@ class ResearchDesk extends ChangeNotifier {
       notifyListeners();
       feeds.sort((x, y) {
         if (x.isSearch != y.isSearch) return x.isSearch ? 1 : -1;
-        return (j.attempts[x.id] ?? 0).compareTo(j.attempts[y.id] ?? 0);
+        final age = (j.attempts[x.id] ?? 0).compareTo(j.attempts[y.id] ?? 0);
+        if (age != 0 ||
+            OfficialData.matches(x.address) ==
+                OfficialData.matches(y.address)) {
+          return age;
+        }
+        return OfficialData.matches(x.address) ? -1 : 1;
       });
       final updates = Stopwatch()..start();
       for (final feed in feeds) {
@@ -659,18 +675,19 @@ class ResearchDesk extends ChangeNotifier {
           final key = feed.cacheKey;
           final recent = _recent[key];
           final checked = j.checked[feed.id] ?? 0;
+          final useScheduled = !manual || ttl(feed) > 0;
           final cached =
-              !manual &&
+              useScheduled &&
                   recent != null &&
-                  fresh(recent.fetched, interval) &&
+                  fresh(recent.fetched, effectiveInterval(feed)) &&
                   recent.fetched > checked
               ? recent
               : await archive.sharedBatch(
                   a.id,
                   feed,
                   checked,
-                  manual: manual,
-                  interval: interval,
+                  manual: !useScheduled,
+                  interval: effectiveInterval(feed),
                 );
           if (!valid()) return;
           final items =

@@ -7,7 +7,14 @@ import '../core/research_plan.dart';
 
 /// The bundled directory is independent of the user's library and subscriptions.
 class CatalogFeed {
-  CatalogFeed._(this.source, this.markets, this.auditGroup, this.starter);
+  CatalogFeed._(
+    this.source,
+    this.markets,
+    this.auditGroup,
+    this.starter,
+    this._keywords,
+  );
+  final String _keywords;
   final bool starter;
   final FeedSpec source;
   // Original grouping in the source review ledger, independent of UI categories.
@@ -15,6 +22,7 @@ class CatalogFeed {
   final List<String> markets;
   late final String search = [
     source.purpose,
+    _keywords,
     Uri.parse(source.address).host,
     ...markets,
   ].join(' ').toLowerCase();
@@ -45,6 +53,7 @@ class CatalogFeed {
           List<String>.unmodifiable(r['markets']),
           r['group'],
           r['starter'] == true,
+          r['keywords'] as String? ?? '',
         ),
       ),
     );

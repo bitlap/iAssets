@@ -838,6 +838,25 @@ class _NewsState extends State<_News>
               onTap: widget.openList,
               trailing: _disclosure,
             ),
+            if (!desk.transient &&
+                agent.plan.sources.any(
+                  (f) =>
+                      OfficialData.matches(f.address) &&
+                      !OfficialData.treasury(f.address),
+                ))
+              appOptionTile(
+                leading: Icon(
+                  Icons.calendar_month_outlined,
+                  size: 20,
+                  color: AppColors.accent,
+                ),
+                title: Text(L10n.t('blsCalendar'), style: _ExploreText.title),
+                subtitle: _tileDetail(
+                  Text(L10n.t('blsLocal'), style: _ExploreText.detail),
+                ),
+                trailing: _disclosure,
+                onTap: () => _openCalendar(context, desk),
+              ),
             if (!desk.transient)
               appOptionTile(
                 key: const ValueKey('research-memory'),
@@ -929,7 +948,9 @@ class _NewsState extends State<_News>
         .where((item) => linkFilter.matches(counts.containsKey(item.id)))
         .toList();
     final limit = limits[id] ?? 6;
-    final title = feed.purpose.isEmpty ? uri.host : feed.purpose;
+    final title = feed.purpose.isEmpty
+        ? uri.host
+        : StatisticLabels.source(feed.purpose, L10n.currentLang);
     return DetailPanel.list(
       key: ValueKey('source-$id'),
       child: Material(

@@ -2466,7 +2466,7 @@ void main() {
               dividends: {
                 'AAPL': [
                   DividendRecord(
-                    date: DateTime(now.year, 1, 2),
+                    date: DateTime(now.year),
                     amount: 1,
                     shares: 10,
                     receivedAmount: 12.34,

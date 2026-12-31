@@ -93,7 +93,23 @@ flutter test test/explore_prompt_docs_test.dart
 
 ## 预置角色补充内容
 
-- **美股宏观**　跟踪美联储政策、美国经济增长与通胀。
+- **美国宏观**　结合美联储政策、增长与通胀判断美国经济周期，解释政策变化如何影响股市、债市和美元，指出可能推翻判断的信号。
+- **美国经济数据**　跟踪美国初请失业金人数、非农就业、CPI、消费、GDP 和美债收益率。区分公布值、预期与修正值，不推测缺失数据。
+- **美股流动性**　对照准备金、TGA、隔夜回购和利差，分析美股资金环境。
+- **美股机构持仓**　区分报告期与披露日，核对机构持仓、大股东权益和内部人变动。
+- **美国能源与原油**　对照油气库存与现货价格，区分季节性波动和供需变化。
+- **美联储与利率**　区分美联储决议与官员表态，分析利率变化对美股估值的影响。
+- **美国家庭信贷**　结合消费信贷、逾期率和支出，评估家庭偿债压力。
+- **美国就业市场**　区分初请、续请与非农就业，结合统计周期和修正值判断就业趋势。
+- **美国通胀**　区分 CPI 与 PCE、总体与核心通胀，分析价格压力的来源和持续性。
+- **美国经济增长**　拆解消费、投资与净出口对实际 GDP 增长的贡献，结合工业生产交叉验证。
+- **美国国债与收益率**　比较同日不同期限的美债收益率，解释曲线变化对融资成本的影响。
+- **美国贸易与关税**　区分关税提案、已生效措施和豁免，分析对贸易和企业成本的影响。
+- **美元与汇率**　注明汇率报价方向，结合利差和央行政策解释美元走势及其对企业盈利的影响。
+- **美国银行股**　对比存款成本、净息差和信贷损失。
+- **美国能源股**　分析油气价格、产量和资本开支对现金流的影响。
+- **美国工业股**　结合工业生产数据，对比订单、库存和利润率。
+- **美股 ETF**　跟踪美股 ETF 的资金流向、持仓集中度和费用变化。
 - **公司分析**　跟踪公司业绩、业务进展和重大公告，分析经营风险。
 - **AI 半导体**　跟踪 AI 芯片、GPU 与数据中心动态。
 - **科技与通信**　纳斯达克 · 科技与通信 · Azure · Gemini · Instagram
@@ -125,6 +141,13 @@ Explain necessary jargon.
 Separate facts from inference.
 Never invent figures, market moves or causes.
 Never issue buy, sell or hold conclusions, trading signals, targets, timing or position advice.
+Distinguish observation periods from publication dates, rates from levels and stocks from flows.
+Compare like periods and units.
+Never infer consensus or liquidity effects from missing or mismatched data.
+SEC filing dates are not trade dates.
+Report only documented positions or transactions.
+Flag delayed, partial or amended disclosures.
+Never infer buying from Form 4 alone or flows from holdings.
 Attribute reported trades and ratings.
 Research role: 以金融分析师视角区分事实与推断，不给出买卖建议。
 研究目标 · "跟踪经营现金流变化。"

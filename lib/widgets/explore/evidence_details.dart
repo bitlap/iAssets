@@ -1,7 +1,21 @@
 part of 'explore_page.dart';
 
-Widget _publishedAt(PublicEvidence event) =>
-    Text(AppDateTime.timestamp(event.publishedAt), style: _ExploreText.detail);
+// The dated fact stays intact in the archive and model input.
+String _displayHeadline(PublicEvidence event) =>
+    MarketData.observation(event.source)
+    ? event.fact.replaceFirst(RegExp(r' · \d{4}-\d\d-\d\d$'), '')
+    : event.fact;
+
+Widget _publishedAt(PublicEvidence event) => Text(
+  OfficialData.observation(event.source) ||
+          MarketData.observation(event.source) ||
+          event.source.host == 'www.sec.gov' &&
+              event.source.path.endsWith('-index.htm') &&
+              event.fact.contains(' ended ')
+      ? AppDateTime.date(event.publishedAt.toUtc())
+      : AppDateTime.timestamp(event.publishedAt),
+  style: _ExploreText.detail,
+);
 
 String? _relatedReports(int? count) =>
     count != null && count > 0 ? _countLabel('relatedReports', count) : null;
@@ -265,7 +279,7 @@ class _ArticleTextState extends State<_ArticleText> {
       children: [
         _ReadingText(
           widget.desk,
-          widget.row.event.fact,
+          _displayHeadline(widget.row.event),
           publicTitle: true,
           detail: true,
         ),
