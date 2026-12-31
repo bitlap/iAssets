@@ -5,40 +5,42 @@
 <p align="center">
   <a href="https://bitlap.org/iAssets/zh-hans/">官网</a> ·
   <a href="https://apps.apple.com/us/app/iassets/id6790114856">App Store 下载</a> ·
-  <a href="https://testflight.apple.com/join/ZwARcf86">iOS TestFlight 测试版</a> ·
+  <a href="https://testflight.apple.com/join/ZwARcf86">iOS TestFlight</a> ·
   <a href="https://github.com/bitlap/iAssets/releases">Android 内测 APK</a> ·
-  <a href="changelog/3.4.0.md">3.4.0 测试版更新日志</a> ·
+  <a href="changelog/3.4.0.md">3.4.0 更新日志</a> ·
   <a href="docs/README.md">使用与开发文档</a> ·
   <a href="#反馈与交流">反馈与交流</a>
 </p>
 <p align="center">
   <a href="https://github.com/bitlap/iAssets/releases/latest"><img src="https://img.shields.io/github/v/release/bitlap/iAssets?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC" alt="GitHub 最新正式版本"></a>
   <a href="#使用与开发"><img src="https://img.shields.io/badge/iOS-16%2B-000000.svg" alt="最低支持 iOS 16"></a>
-  <a href="docs/android-testing.md"><img src="https://img.shields.io/badge/Android-7.0%2B_%E5%86%85%E6%B5%8B-3DDC84.svg" alt="Android 7.0 及以上内测"></a>
+  <a href="docs/android-testing.md"><img src="https://img.shields.io/badge/Android-7.0%2B-3DDC84.svg" alt="Android 7.0 及以上"></a>
   <a href="https://github.com/bitlap/iAssets/actions/workflows/flutter-ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/bitlap/iAssets/flutter-ci.yml?branch=master&amp;label=%E6%9E%84%E5%BB%BA%E6%A3%80%E6%9F%A5" alt="主分支 CI 状态"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-BSD--3--Clause-blue.svg" alt="BSD 3-Clause 许可证"></a>
 </p>
 
 iAssets 是支持 iPhone、iPad 和 Android 手机／平板的开源资产管理 App，集中查看股票、股息、存款与多币种资产。
 
-测试版无需购买。Android 尚未上架 Google Play；App Store 正式版在中国大陆以外地区提供。
+TestFlight 和 Android 内测 APK 可免费体验 Pro。Android 尚未上架 Google Play；App Store 正式版在中国大陆以外地区提供。
 
 ## 主要功能
 
 - **总览**　在[总览](docs/dividend-analysis.md)查看总资产、今日涨跌和持仓热力图。拖动曲线回看历史余额，按当天记录的汇率换算。
 - **收益日历**　在[日历](docs/dividend-analysis.md)核对股息和定期利息，分账户登记实际到账金额，对比去年同期收入。
 - **股票**　按[交易账户](docs/trading-accounts.md)分别记录同一只股票的成本、盈亏和股息，查看[公司行动](docs/corporate-actions.md)。平仓后仍可查阅交易历史。
-- **资产预测（3.4 测试版 · Pro）**　根据每日记录估算未来 3 个月至 5 年的资产变化。从十种模型中选出最多五种进行比较，用[历史回测](docs/forecast.md)查看预测误差。
+- **资产预测（Pro）**　根据每日记录估算未来 3 个月至 5 年的资产变化。从十种模型中选出最多五种进行比较，用[历史回测](docs/forecast.md)查看预测误差。
 - **加密货币（Pro）**　通过币安只读 API 查看现货、合约和带单资产，无需交易或转账权限。API 凭证不包含在 JSON 备份中。
-- **[钱包](docs/asset-categories.md)（3.4 测试版）**　切换卡片或列表，查看余额和最近变动。筛选账户时，顶部仍显示全部账户总额。同一银行的多张卡可用别名或尾号区分。查看定期预计利息，设置[到期提醒](docs/asset-categories.md#到期提醒)。
+- **[钱包](docs/asset-categories.md)**　切换卡片或列表，查看余额和最近变动。筛选账户时，顶部仍显示全部账户总额。同一银行的多张卡可用别名或尾号区分。查看定期预计利息，设置[到期提醒](docs/asset-categories.md#到期提醒)。
 
-另有 [AI 投研](docs/ai-explore/README.md)（3.4 测试版 · Pro），可订阅资讯并用自选模型生成研究报告。模型与搜索服务可能收费。
+另有 [AI 投研](docs/ai-explore/README.md)（Pro），可订阅资讯并用自选模型生成研究报告。模型与搜索服务可能收费。
+
+货币符号位置和数字分隔符跟随手动选择的 App 语言。选择「跟随系统」时，按设备地区显示。
 
 手动记账无需注册或连接券商，无广告、无跟踪。iOS 版 Pro 支持订阅或一次买断。资产记录保存在本机，支持生物识别、桌面组件和深浅主题。iOS 可选 iCloud 同步，Android 暂不支持云同步。
 
 ## 界面预览
 
-以下为测试版演示界面，点击查看大图。
+截图使用演示数据，点击可查看大图。
 
 ### iPhone
 
@@ -52,7 +54,7 @@ iAssets 是支持 iPhone、iPad 和 Android 手机／平板的开源资产管理
 
 [iPad 展示图](docs/images/ipad-air-13/showcase/zh-light-overview.webp) · [更多 iPhone 截图](docs/images/iphone-17-pro)
 
-### Android（测试版）
+### Android
 
 | 总览 | 收益日历 | 股票 |
 | --- | --- | --- |
@@ -92,7 +94,7 @@ iAssets 是支持 iPhone、iPad 和 Android 手机／平板的开源资产管理
 ```bash
 flutter pub get
 flutter run                    # iOS
-flutter run --flavor internal  # Android 测试版
+flutter run --flavor internal  # Android 内测构建
 ```
 
 界面修改需兼顾窄屏、大字体、RTL 和深浅主题；文档与注释使用中文。欢迎提交 Issue 或 PR，项目采用 [BSD 3-Clause](LICENSE) 许可证。

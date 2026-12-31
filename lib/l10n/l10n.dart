@@ -42,6 +42,20 @@ import 'strings_cs.dart';
 import 'strings_ro.dart';
 import 'strings_el.dart';
 
+// Switching between a fixed language and the system may change number and
+// date formats even when the resolved translation is identical.
+class _LanguageNotifier extends ValueNotifier<String> {
+  _LanguageNotifier(super.value);
+
+  void update(String language, {required bool modeChanged}) {
+    if (value == language && modeChanged) {
+      notifyListeners();
+    } else {
+      value = language;
+    }
+  }
+}
+
 /// Shared language registry for preferences, Flutter locales and translations.
 class L10n {
   L10n._();
@@ -131,7 +145,8 @@ class L10n {
   static Locale currentLocale = const Locale('zh', 'CN');
   static bool followSystem = false;
   static Locale deviceLocale = const Locale('zh', 'CN');
-  static final ValueNotifier<String> notifier = ValueNotifier(langZh);
+  static final _language = _LanguageNotifier(langZh);
+  static ValueNotifier<String> get notifier => _language;
 
   // 英文共用一份翻译。跟随系统时保留支持的区域日期、时制和每周首日。
   static const _regionalEnglish = [
@@ -185,6 +200,7 @@ class L10n {
 
   static void applyLanguage(String preferred) {
     unawaited(_dateFormatting);
+    final wasSystem = followSystem;
     followSystem = preferred == langSystem;
     final lang = followSystem
         ? resolveSystemLang(deviceLocale)
@@ -198,7 +214,7 @@ class L10n {
       currentLocale = region;
     }
     Intl.defaultLocale = intlLocale;
-    notifier.value = lang;
+    _language.update(lang, modeChanged: wasSystem != followSystem);
   }
 
   static String t(String key) {

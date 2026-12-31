@@ -7,14 +7,43 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('currency position follows region even with a fixed UI language', () {
+  test(
+    'manual language overrides device region without changing the currency',
+    () {
+      final device = L10n.deviceLocale;
+      final language = L10n.followSystem ? L10n.langSystem : L10n.currentLang;
+      addTearDown(() {
+        L10n.deviceLocale = device;
+        L10n.applyLanguage(language);
+      });
+      L10n.deviceLocale = const Locale('en', 'DE');
+      for (final entry in {
+        'en': r'$1,234.56',
+        'zh': r'$1,234.56',
+        'de': '1.234,56\u00a0\$',
+        'fr': '1\u202f234,56\u00a0\$',
+        'nl': '\$\u00a01.234,56',
+        L10n.langSystem: '1.234,56\u00a0\$',
+      }.entries) {
+        L10n.applyLanguage(entry.key);
+        expect(CurrencyUtil.formatMoney(1234.56, 'USD'), entry.value);
+        expect(
+          CurrencyUtil.moneyFromNumericText('1234.56', 'USD'),
+          entry.value,
+        );
+        expect(CurrencyUtil.formatInput(1234.56), '1234.56');
+      }
+    },
+  );
+
+  test('system mode uses the region even with a different system language', () {
     final device = L10n.deviceLocale;
     final language = L10n.followSystem ? L10n.langSystem : L10n.currentLang;
     addTearDown(() {
       L10n.deviceLocale = device;
       L10n.applyLanguage(language);
     });
-    L10n.applyLanguage('zh');
+    L10n.applyLanguage(L10n.langSystem);
     for (final region in [
       'DE',
       'FR',
@@ -52,8 +81,13 @@ void main() {
 
   test('regional grouping never changes saved decimals', () {
     final old = L10n.deviceLocale;
-    addTearDown(() => L10n.deviceLocale = old);
+    final language = L10n.followSystem ? L10n.langSystem : L10n.currentLang;
+    addTearDown(() {
+      L10n.deviceLocale = old;
+      L10n.applyLanguage(language);
+    });
     L10n.deviceLocale = const Locale('de', 'DE');
+    L10n.applyLanguage(L10n.langSystem);
     expect(CurrencyUtil.formatMoney(-1234.5, 'EUR'), '-1.234,50\u00a0€');
     expect(CurrencyUtil.formatInput(1234.5), '1234.5');
     expect(

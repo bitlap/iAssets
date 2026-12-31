@@ -61,7 +61,7 @@ void main() {
         final unit = i < names.length ? names[i] : names.last;
         expect(
           CurrencyUtil.formatStockShares(double.parse(number)),
-          '$number$gap$unit',
+          '${CurrencyUtil.localizeNumericText(number)}$gap$unit',
           reason: entry.key,
         );
       }
@@ -72,12 +72,12 @@ void main() {
       ('en', .99999, '1 share'),
       ('en', 1.00001, '1 share'),
       ('en', 1.0001, '1.0001 shares'),
-      ('fr', 1.75, '1.75 action'),
-      ('da', 1.75, '1.75 aktie'),
+      ('fr', 1.75, '1,75 action'),
+      ('da', 1.75, '1,75 aktie'),
       ('he', .75, '0.75 מניה'),
       ('he', 1.25, '1.25 מניות'),
-      ('pt_BR', 1.75, '1.75 ação'),
-      ('pt_PT', 1.75, '1.75 ações'),
+      ('pt_BR', 1.75, '1,75 ação'),
+      ('pt_PT', 1.75, '1,75 ações'),
       ('ru', 11.0, '11 акций'),
       ('ru', 21.0, '21 акция'),
       ('uk', 22.0, '22 акції'),

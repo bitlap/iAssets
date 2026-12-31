@@ -99,9 +99,10 @@ void main() {
           );
           expect(
             find.text(
-              feeType == SettingsService.feeTypeFixed
-                  ? r'+$1.2312'
-                  : r'+$0.2955',
+              CurrencyUtil.moneyFromNumericText(
+                feeType == SettingsService.feeTypeFixed ? '+1.2312' : '+0.2955',
+                'USD',
+              ),
             ),
             findsOneWidget,
             reason: language,

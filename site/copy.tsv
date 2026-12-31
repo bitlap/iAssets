@@ -4,10 +4,10 @@ headline	Your portfolio.	资产一目了然，	資產一目瞭然，
 accent	One clear view.	收入心中有数。	收入心中有數。
 intro	Track stocks, ETFs and dividends across accounts. No sign-up, ads or tracking. Choose a subscription or buy Pro once on iOS.	分账户追踪持仓、股息与利息。无需注册，无广告、无跟踪。iOS 版 Pro 可订阅或一次买断。	分帳戶追蹤持倉、股息與利息。免註冊、無廣告、不追蹤。iOS 版 Pro 可訂閱或一次買斷。
 languages	Language	语言	語言
-platform	iOS · Android Beta	iOS · Android 内测版	iOS · Android 內測版
+platform	iOS · Android	iOS · Android	iOS · Android
 download	Download on the App Store	在 App Store 下载	在 App Store 下載
 source	View source	查看源代码	查看原始碼
-availability	iOS is available outside mainland China. Android is in testing, not on Google Play.	iOS 在中国大陆以外地区提供。Android 为测试版，尚未上架 Google Play。	iOS 在中國大陸以外地區提供。Android 為測試版，尚未上架 Google Play。
+availability	iOS is available outside mainland China. Android is in testing, not on Google Play.	iOS 在中国大陆以外地区提供。Android 尚未上架 Google Play。	iOS 在中國大陸以外地區提供。Android 尚未上架 Google Play。
 privacy	Privacy	隐私政策	隱私權政策
 privacy.info	How iAssets handles your data, how to delete it and how to contact the developer.	了解 iAssets 如何处理数据、如何删除数据以及如何联系开发者。	瞭解 iAssets 如何處理資料、如何刪除資料及如何聯絡開發者。
 contents	On this page	本页目录	本頁目錄
@@ -17,13 +17,13 @@ enlarge	View full screenshot	查看大图	查看大圖
 overview	Overview	总览	總覽
 overview.info	See your total assets, daily change and monthly earnings in one place.	查看总资产走势、当日变化和每月收益。	查看總資產走勢、當日變動與每月收益。
 assets	Wallet	钱包	錢包
-assets.info	In the 3.4 beta, filter cards or list entries by account while keeping the overall total in view. Check balances, recent activity and estimated interest on term deposits.	3.4 测试版支持卡片和列表两种视图。按账户筛选时，顶部仍显示全部账户总额和定期存款预计利息。	3.4 測試版提供卡片與列表兩種檢視方式。依帳戶篩選時，上方仍顯示所有帳戶的總額與定存預估利息。
+assets.info	Filter cards or list entries by account while keeping the overall total in view. Check balances, recent activity and estimated interest on term deposits.	钱包支持卡片和列表两种视图。按账户筛选时，顶部仍显示全部账户总额和定期存款预计利息。	錢包提供卡片與列表兩種檢視方式。依帳戶篩選時，上方仍顯示所有帳戶的總額與定存預估利息。
 analysis-calendar	Income Calendar	收益日历	收益日曆
 analysis-calendar.info	Check dividend dates and deposit interest by month. Compare estimates with the amounts you record.	按月查看预计派息和定期利息，逐笔核对实际到账金额。	按月查看預計配息和定存利息，逐筆核對實際入帳金額。
 stocks	Stocks across accounts	多账户股票持仓	多帳戶股票持倉
 stocks.info	Keep trades, costs and dividends separate for the same stock in different accounts. Your history stays available after you sell.	同一只股票可在不同交易账户分别记录买卖、成本和股息，平仓后仍可查看历史。	同一檔股票可在不同交易帳戶分別記錄買賣、成本及股息，平倉後仍可查看歷史。
 analysis-forecast	Asset forecast · Pro	资产预测 · Pro	資產預測 · Pro
-analysis-forecast.info	In the 3.4 Pro beta, open Analysis → Asset Forecast. Use daily asset snapshots to project 3 months to 5 years ahead. Choose from ten models, compare up to five and backtest against past balances. Each model shows how much history it needs.	在 3.4 测试版中打开「分析 → 资产预测」（Pro）。用每日资产快照估算未来 3 个月至 5 年的变化。十种模型可选，最多同时比较五种，并用实际余额回测。每种模型会显示所需记录。	在 3.4 測試版中開啟「分析 → 資產預測」（Pro）。用每日資產快照估算未來 3 個月至 5 年的變化。十種模型可選，最多同時比較五種，並用實際餘額回測。每種模型會顯示所需紀錄。
+analysis-forecast.info	Open Analysis → Asset Forecast (Pro). Use daily asset snapshots to project 3 months to 5 years ahead. Choose from ten models, compare up to five and backtest against past balances. Each model shows how much history it needs.	打开「分析 → 资产预测」（Pro）。用每日资产快照估算未来 3 个月至 5 年的变化。十种模型可选，最多同时比较五种，并用实际余额回测。每种模型会显示所需记录。	開啟「分析 → 資產預測」（Pro）。用每日資產快照估算未來 3 個月至 5 年的變化。十種模型可選，最多同時比較五種，並用實際餘額回測。每種模型會顯示所需紀錄。
 analysis-annual	Annual income & monthly reviews	年度收入与月度复盘	年度收入與月度回顧
 analysis-annual.info	Compare each stock’s income share, year-over-year change and account totals. Select a month to review dividends and deposit interest; individual dividend receipts stay in dividend records.	按股票查看收入占比、同比和账户合计。点选月份复盘股息与定期利息，股息记录保留逐笔到账。	依股票查看收入佔比、年增率及帳戶合計。點選月份回顧股息與定存利息，股息記錄保留逐筆入帳。
 reminders	Deposit reminders	存款到期提醒	存款到期提醒
@@ -41,19 +41,19 @@ workflow.review.title	A review for every month.	每个月，看懂变化	每個�
 workflow.review.info	Review actual dividends and deposit interest, compare month-over-month and year-over-year changes, and explore the sources behind them.	一起复盘股息与定期利息的实际到账、环比和同比，查看股票与存款的收入变化。	一起回顧股息與定存利息的實際入帳、月增率及年增率，查看股票與存款的收入變化。
 workflow.preview	Screenshots preview features in testing. Availability follows each platform’s release.	截图包含测试中的功能，实际可用功能以各平台版本为准。	截圖包含測試中的功能，實際可用功能以各平台版本為準。
 workflow.devices	Record on your phone. Compare analysis and receipts side by side on a tablet.	手机便捷记录，平板分栏对照分析与明细。	手機方便記錄，平板分欄對照分析與明細。
-beta	Beta	测试版	測試版
 ios.button	App Store	App Store	App Store
-android.button	Get beta	获取测试版	取得測試版
+android.button	Test APK	内测 APK	內測 APK
 preview.platform	Preview platform	预览平台	預覽平台
 preview.tablet	Tablet screenshots ↗	平板截图 ↗	平板截圖 ↗
-ios.test	Get beta	获取测试版	取得測試版
-android.store.pending	Official release in preparation. Not available yet.	正式版准备中，暂未上线	正式版準備中，暫未上線
+ios.test	TestFlight	TestFlight	TestFlight
+android.store.pending	Not on Google Play yet	尚未上架 Google Play	尚未在 Google Play 上架
 ipad.title	Designed for the iPad’s larger screen	为 iPad 的大屏而设计	為 iPad 的大螢幕而設計
 ipad.info	Compare annual contributions and monthly reviews with receipts side by side. Select a dividend record and view its details on the right.	年度贡献、月度复盘与到账明细分栏并排，对照更直观。选择股息记录，即可在右侧查看详情。	年度貢獻、月度回顧與到帳明細分欄並排，對照更直觀。選擇股息記錄，即可在右側查看詳情。
 ipad.preview	Show iPad preview	切换到 iPad 展示图	切換至 iPad 展示圖
-beta.purchase.info	Beta: no purchase required	测试版无需购买	測試版無需購買
+ios.test.info	Try Pro free with TestFlight	TestFlight 可免费体验 Pro	TestFlight 可免費體驗 Pro
+android.test.info	Pro included at no charge	内测期间免费体验 Pro	內測期間免費體驗 Pro
 preview.device	Preview device	预览设备	預覽裝置
 preview.phone	Phone	手机	手機
 preview.android.tablet	Tablet	平板	平板
-explorePreview	AI Research (3.4 beta · Pro)	AI 投研（3.4 测试版 · Pro）	AI 投研（3.4 測試版 · Pro）
+explorePreview	AI Research (Pro)	AI 投研（Pro）	AI 投研（Pro）
 exploreSummary	Follow news and generate reports with your chosen model. Model and search fees may apply. Reports are not investment advice.	订阅资讯，用自选模型生成研究报告。模型和搜索服务可能收费。报告不构成投资建议。	訂閱資訊，使用自選模型產生研究報告。模型與搜尋服務可能收費。報告不構成投資建議。

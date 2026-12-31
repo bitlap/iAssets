@@ -108,8 +108,8 @@ def product(root, prefix, text, folder):
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5 M6 5H19V18"/></svg></a>'''
     android = f'<a class="download android-download" href="{REPO}/releases">{text["android.button"]}</a>'
     ios_test = f'<a class="download ios-test" href="{TESTFLIGHT}">{text["ios.test"]}</a>'
-    downloads = f'''<div class="download-options"><article><div><strong>iOS</strong><small>iPhone · iPad</small><small>{text["beta.purchase.info"]}</small></div><div class="ios-downloads">{download}{ios_test}</div></article>
-      <article><div><strong>Android <span class="badge">{text['beta']}</span></strong><small>{text["beta.purchase.info"]}</small><small class="store-pending">{text['android.store.pending']}</small></div>{android}</article></div>
+    downloads = f'''<div class="download-options"><article><div><strong>iOS</strong><small>iPhone · iPad</small><small>{text["ios.test.info"]}</small></div><div class="ios-downloads">{download}{ios_test}</div></article>
+      <article><div><strong>Android</strong><small>{text["android.test.info"]}</small><small class="store-pending">{text['android.store.pending']}</small></div>{android}</article></div>
 '''
     workflow = ''
     for number, (key, scene) in enumerate((('accounts', 'stocks'),
@@ -128,7 +128,7 @@ def product(root, prefix, text, folder):
         <a class="source" href="{REPO}">{text['source']} <span aria-hidden="true">↗</span></a>
       </div>
     </div>
-    <div class="preview"><div class="platform-switch" role="tablist" aria-label="{text['preview.platform']}"><button type="button" role="tab" id="preview-ios" data-platform="ios" aria-controls="device-options" aria-selected="true">iOS</button><button type="button" role="tab" id="preview-android" data-platform="android" aria-controls="device-options" aria-selected="false" tabindex="-1">Android · {text['beta']}</button></div>
+    <div class="preview"><div class="platform-switch" role="tablist" aria-label="{text['preview.platform']}"><button type="button" role="tab" id="preview-ios" data-platform="ios" aria-controls="device-options" aria-selected="true">iOS</button><button type="button" role="tab" id="preview-android" data-platform="android" aria-controls="device-options" aria-selected="false" tabindex="-1">Android</button></div>
     <div id="device-options" role="tabpanel" aria-labelledby="preview-ios">
       <div class="device-switch" data-device-group="ios" role="tablist" aria-label="{text['preview.device']}"><button type="button" role="tab" id="device-ios" data-device="ios" aria-controls="preview-panel" aria-selected="true">iPhone</button><button type="button" role="tab" id="device-ipad" data-device="ipad" aria-controls="preview-panel" aria-selected="false" tabindex="-1">iPad</button></div>
       <div class="device-switch" data-device-group="android" role="tablist" aria-label="{text['preview.device']}" hidden><button type="button" role="tab" id="device-android" data-device="android" aria-controls="preview-panel" aria-selected="true">{text['preview.phone']}</button><button type="button" role="tab" id="device-androidtablet" data-device="androidtablet" aria-controls="preview-panel" aria-selected="false" tabindex="-1">{text['preview.android.tablet']}</button></div>
@@ -154,8 +154,8 @@ def product(root, prefix, text, folder):
     <a href="{root}privacy/{folder or '?lang=en'}#explore">{text['privacy']} ↗</a>
   </section>
   <section class="closing"><div class="closing-platforms">
-    <div class="closing-platform"><h3>iOS <span>iPhone · iPad</span></h3><div class="closing-downloads">{download}{ios_test}</div><small>{text["beta.purchase.info"]}</small></div>
-    <div class="closing-platform"><h3>Android <span class="badge">{text['beta']}</span></h3><div class="closing-downloads">{android}</div><small>{text["beta.purchase.info"]}<br>{text['android.store.pending']}</small></div>
+    <div class="closing-platform"><h3>iOS <span>iPhone · iPad</span></h3><div class="closing-downloads">{download}{ios_test}</div><small>{text["ios.test.info"]}</small></div>
+    <div class="closing-platform"><h3>Android</h3><div class="closing-downloads">{android}</div><small>{text["android.test.info"]}<br>{text['android.store.pending']}</small></div>
     </div><small>{text['availability']}</small></section>'''
 
 

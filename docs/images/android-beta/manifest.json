@@ -433,9 +433,9 @@
     }
   ],
   "review": {
-    "uiSha256": "719c464e233f679683503b54a9616b8f763212be1b3045787df0c9bb452e08a0",
+    "uiSha256": "a4c1c04e99fb6e5b4f82b4baec7b88b45be89083ca9ada8484bd0ed6abd0ab50",
     "iosManifestSha256": "a69d011909f240c25c2b29c75e09ca0f66ffac0f57deca5b63810e8b67aab4ab",
     "androidCaptureSha256": "663b564e8622b3d65bb0ebc639a9074682db86683c8cf69511cf743744874fc7",
-    "reason": "已核对三语手机和平板 6 个场景。中、美、台展示图币种和符号位置未变，此次修复系统地区切换刷新及其他地区的排版与小数股数解析。"
+    "reason": "复核英、简中、繁中四种设备各六个场景。三种展示语言沿用符号前置与原分隔符，下载标签和功能说明在截图外，复用原图。"
   }
 }

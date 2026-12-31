@@ -5,39 +5,41 @@
 <p align="center">
   <a href="https://bitlap.org/iAssets/">Website</a> ·
   <a href="https://apps.apple.com/us/app/iassets/id6790114856">Download on the App Store</a> ·
-  <a href="https://testflight.apple.com/join/ZwARcf86">iOS TestFlight beta</a> ·
+  <a href="https://testflight.apple.com/join/ZwARcf86">iOS TestFlight</a> ·
   <a href="https://github.com/bitlap/iAssets/releases">Android test APK</a> ·
-  <a href="changelog/3.4.0.md#english">3.4.0 beta notes</a> ·
+  <a href="changelog/3.4.0.md">3.4.0 release notes (Chinese)</a> ·
   <a href="#feedback-and-community">Feedback &amp; community</a>
 </p>
 <p align="center">
   <a href="https://github.com/bitlap/iAssets/releases/latest"><img src="https://img.shields.io/github/v/release/bitlap/iAssets?label=Release" alt="Latest GitHub release"></a>
   <a href="#use-and-develop"><img src="https://img.shields.io/badge/iOS-16%2B-000000.svg" alt="Requires iOS 16 or later"></a>
-  <a href="docs/android-testing.md"><img src="https://img.shields.io/badge/Android-7.0%2B_beta-3DDC84.svg" alt="Android 7.0 or later beta"></a>
+  <a href="docs/android-testing.md"><img src="https://img.shields.io/badge/Android-7.0%2B-3DDC84.svg" alt="Android 7.0 or later"></a>
   <a href="https://github.com/bitlap/iAssets/actions/workflows/flutter-ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/bitlap/iAssets/flutter-ci.yml?branch=master&amp;label=CI" alt="Default branch CI status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-BSD--3--Clause-blue.svg" alt="BSD 3-Clause license"></a>
 </p>
 
 iAssets is an open-source asset tracker for iPhone, iPad, and Android phones and tablets. Track stocks, ETFs, dividends and savings across accounts. Manual tracking requires no sign-up or broker login. No ads or tracking. On iOS, subscribe to Pro or buy it once.
 
-Beta testing requires no purchase. Android is not on Google Play yet; the App Store version is available outside mainland China.
+TestFlight and Android test builds include Pro at no charge. Android is not on Google Play yet; the App Store version is available outside mainland China.
 
 ## Features
 
 - **Overview** — Check total assets, daily changes and the holdings heatmap. Drag along the [chart](docs/dividend-analysis.md) to see past balances at each day’s saved exchange rates.
 - **Income Calendar** — Check dividends and deposit interest in the [calendar](docs/dividend-analysis.md), record payments by account and compare income year over year.
 - **Stocks** — Track costs, gains and dividends separately for each [trading account](docs/trading-accounts.md). Review [corporate actions](docs/corporate-actions.md) and keep your trade history after closing a position.
-- **Asset forecast (3.4 beta · Pro)** — Project balances 3 months to 5 years ahead using daily snapshots. Compare up to five of ten models and [backtest](docs/forecast.md) them against past balances.
+- **Asset forecast (Pro)** — Project balances 3 months to 5 years ahead using daily snapshots. Compare up to five of ten models and [backtest](docs/forecast.md) them against past balances.
 - **Crypto (Pro)** — View Binance spot, futures and lead trader balances with read-only API access. No trading or transfer permissions are needed. JSON backups exclude credentials.
-- **[Wallet](docs/asset-categories.md) (3.4 beta)** — View balances and recent activity as cards or a list. The total at the top always includes all accounts, even when you filter by account. Use a nickname or the last four digits to tell cards from the same bank apart. Track interest and set [maturity reminders](docs/asset-categories.md#到期提醒).
+- **[Wallet](docs/asset-categories.md)** — View balances and recent activity as cards or a list. The total at the top always includes all accounts, even when you filter by account. Use a nickname or the last four digits to tell cards from the same bank apart. Track interest and set [maturity reminders](docs/asset-categories.md#到期提醒).
 
-[AI Research](docs/ai-explore/README.md) (3.4 beta · Pro) follows news feeds and generates research reports with your chosen model. Model and search fees may apply.
+[AI Research](docs/ai-explore/README.md) (Pro) follows news feeds and generates research reports with your chosen model. Model and search fees may apply.
+
+Currency symbols and number separators follow your chosen app language. With the system language setting, they follow your device’s region.
 
 Portfolio records stay on your device. The app supports biometrics, Home Screen widgets, and light and dark themes. iCloud sync is optional on iOS. Android cloud sync is not available yet.
 
 ## Screenshots
 
-Beta previews with sample data. Select an image to enlarge it.
+Screenshots use sample data. Select an image to enlarge it.
 
 ### iPhone
 
@@ -51,7 +53,7 @@ Beta previews with sample data. Select an image to enlarge it.
 
 [iPad screenshots](docs/images/ipad-air-13/showcase/en-light-overview.webp) · [More iPhone screenshots](docs/images/iphone-17-pro)
 
-### Android · Beta
+### Android
 
 | Overview | Income Calendar | Stocks |
 | --- | --- | --- |
@@ -91,7 +93,7 @@ Use Flutter 3.50.3 / Dart 3.14.3. Set up your environment using the platform gui
 ```bash
 flutter pub get
 flutter run                    # iOS
-flutter run --flavor internal  # Android beta
+flutter run --flavor internal  # Android internal build
 ```
 
 UI changes should support narrow screens, large text, RTL and both themes. Documentation and code comments are maintained in Chinese. Issues and PRs are welcome. Licensed under [BSD 3-Clause](LICENSE).

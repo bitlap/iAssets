@@ -72,31 +72,36 @@ void main() {
       L10n.applyLanguage(lang);
       expect(
         CurrencyUtil.formatMoney(-339.36, 'USD'),
-        r'-$339.36',
+        CurrencyUtil.moneyFromNumericText('-339.36', 'USD'),
         reason: lang,
       );
       expect(
         CurrencyUtil.formatMoney(-1500000, 'USD', compact: true),
-        lang == L10n.langZh ? r'-$150万' : r'-$1.5M',
+        lang == L10n.langZh
+            ? r'-$150万'
+            : CurrencyUtil.formatMoney(-1.5, 'USD').replaceFirst(
+                CurrencyUtil.formatDecimal(1.5),
+                "${CurrencyUtil.formatQuantity(1.5)}M",
+              ),
         reason: lang,
       );
     }
   });
   test(
-    'exact decimal display keeps standard separators without losing precision',
+    'exact decimal display localizes separators without losing precision',
     () {
       L10n.applyLanguage('fr');
       expect(
         CurrencyUtil.localizeNumericText('1856.41924497'),
-        '1856.41924497',
+        '1856,41924497',
       );
       expect(
         CurrencyUtil.moneyFromNumericText('-0.00000001', 'USD'),
-        r'-$0.00000001',
+        '-0,00000001\u00a0\$',
       );
       expect(
         CurrencyUtil.localizeNumericText('9999999999999999.12345678'),
-        '9999999999999999.12345678',
+        '9999999999999999,12345678',
       );
       L10n.applyLanguage('ar');
       expect(CurrencyUtil.localizeNumericText('12.34'), '12.34');

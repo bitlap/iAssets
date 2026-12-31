@@ -8,37 +8,47 @@ import '../services/exchange_rate_service.dart';
 
 /// 货币格式化与转换工具（数据源来自 ExchangeRateService）
 class CurrencyUtil {
-  /// Use the device region for display. Input, storage and API numbers stay canonical.
-  static String get numberLocale => switch (L10n.deviceLocale.countryCode) {
-    'DE' => 'de_DE',
-    'AT' => 'de_AT',
-    'FR' => 'fr_FR',
-    'CA' when L10n.deviceLocale.languageCode == 'fr' => 'fr_CA',
-    'CZ' => 'cs_CZ',
-    'GR' => 'el_GR',
-    'RO' => 'ro_RO',
-    'RU' => 'ru_RU',
-    'UA' => 'uk_UA',
-    'HU' => 'hu_HU',
-    'BG' => 'bg_BG',
-    'SK' => 'sk_SK',
-    'HR' => 'hr_HR',
-    'LV' => 'lv_LV',
-    'LT' => 'lt_LT',
-    'SI' => 'sl_SI',
-    'EE' => 'et_EE',
-    'IT' => 'it_IT',
-    'ES' => 'es_ES',
-    'NL' => 'nl_NL',
-    'PT' => 'pt_PT',
-    'PL' => 'pl_PL',
-    'SE' => 'sv_SE',
-    'FI' => 'fi_FI',
-    'DK' => 'da_DK',
-    'NO' => 'nb_NO',
-    'BE' => L10n.deviceLocale.languageCode == 'nl' ? 'nl_BE' : 'fr_BE',
-    _ => 'en_US',
-  };
+  /// Display only. Never use the language preference to select a currency.
+  static String get numberLocale {
+    if (!L10n.followSystem) return L10n.intlLocale;
+    return switch (L10n.deviceLocale.countryCode) {
+      null => L10n.intlLocale,
+      'BR' => 'pt_BR',
+      'ID' => 'id_ID',
+      'TR' => 'tr_TR',
+      'VN' => 'vi_VN',
+      'IL' => 'he_IL',
+      'BD' => 'bn_BD',
+      'DE' => 'de_DE',
+      'AT' => 'de_AT',
+      'FR' => 'fr_FR',
+      'CA' when L10n.deviceLocale.languageCode == 'fr' => 'fr_CA',
+      'CZ' => 'cs_CZ',
+      'GR' => 'el_GR',
+      'RO' => 'ro_RO',
+      'RU' => 'ru_RU',
+      'UA' => 'uk_UA',
+      'HU' => 'hu_HU',
+      'BG' => 'bg_BG',
+      'SK' => 'sk_SK',
+      'HR' => 'hr_HR',
+      'LV' => 'lv_LV',
+      'LT' => 'lt_LT',
+      'SI' => 'sl_SI',
+      'EE' => 'et_EE',
+      'IT' => 'it_IT',
+      'ES' => 'es_ES',
+      'NL' => 'nl_NL',
+      'PT' => 'pt_PT',
+      'PL' => 'pl_PL',
+      'SE' => 'sv_SE',
+      'FI' => 'fi_FI',
+      'DK' => 'da_DK',
+      'NO' => 'nb_NO',
+      'BE' => L10n.deviceLocale.languageCode == 'nl' ? 'nl_BE' : 'fr_BE',
+      _ => 'en_US',
+    };
+  }
 
   static final _patterns = <String, NumberFormat>{};
   static NumberFormat get _pattern => _patterns.putIfAbsent(
@@ -54,7 +64,10 @@ class CurrencyUtil {
   ) {
     final symbol = getSymbol(currency);
     if (_pattern.positiveSuffix.isNotEmpty) {
-      return '$sign$number\u00a0$symbol';
+      final separator = _pattern.positiveSuffix.startsWith('\u00a0')
+          ? '\u00a0'
+          : '';
+      return '$sign$number$separator$symbol';
     }
     final separator = gap.isEmpty && _pattern.positivePrefix.endsWith('\u00a0')
         ? '\u00a0'
@@ -82,7 +95,7 @@ class CurrencyUtil {
     }
   }
 
-  /// 保留货币标识，按地区决定前置或后置。
+  /// 保留货币标识，按手动选择的语言或系统地区决定前置或后置。
   static String formatMoney(
     double value,
     String currency, {
@@ -153,11 +166,22 @@ class CurrencyUtil {
         : formatDecimal(rate, digits: 4);
   }
 
+  // Align with exact decimal text and editable fields, which use ASCII digits.
+  static String _decimal(String pattern, num value) {
+    final formatter = NumberFormat(pattern, numberLocale);
+    final zero = formatter.symbols.ZERO_DIGIT.codeUnitAt(0);
+    final text = formatter.format(value);
+    if (zero == 48) return text;
+    return String.fromCharCodes(
+      text.codeUnits.map(
+        (unit) => unit >= zero && unit < zero + 10 ? unit - zero + 48 : unit,
+      ),
+    );
+  }
+
   /// 股数与份额最多四位，不在整数后补零。
   static String formatQuantity(double? value) =>
-      value == null || !value.isFinite
-      ? '—'
-      : NumberFormat('0.####', numberLocale).format(value);
+      value == null || !value.isFinite ? '—' : _decimal('0.####', value);
 
   /// 仅为独立股数加单位。选择词形时使用界面上可见的数量，正负号不参与判断。
   static String formatStockShares(double shares, {String sign = ''}) {
@@ -232,7 +256,7 @@ class CurrencyUtil {
       4 => '$integer.00##',
       _ => '$integer.${'0' * digits}',
     };
-    return NumberFormat(pattern, numberLocale).format(value);
+    return _decimal(pattern, value);
   }
 
   /// 简体中文摘要使用万、亿，其他语言使用 K、M、B。

@@ -1,3 +1,4 @@
+import 'package:assets/utils/currency_util.dart';
 import 'package:assets/widgets/common/record_card_frame.dart';
 import 'package:assets/widgets/stock/market_badges.dart';
 import 'package:assets/config/institution.dart';
@@ -798,7 +799,11 @@ void main() {
       await tester.pumpWidget(host(const AssetActivityPage()));
       await settleStorage(tester);
       expect(tester.takeException(), isNull, reason: language);
-      expect(find.text(r'$1,200.00'), findsOneWidget, reason: language);
+      expect(
+        find.text(CurrencyUtil.formatMoney(1200, 'USD')),
+        findsOneWidget,
+        reason: language,
+      );
       expect(find.byType(CurrencyBadge), findsNothing, reason: language);
       expect(
         find.text(Institution.label('CMB')),
@@ -814,7 +819,11 @@ void main() {
       );
       await tester.tap(find.byType(AssetActivityCard).first);
       await tester.pumpAndSettle();
-      expect(find.text(r'$1,200.00'), findsOneWidget, reason: language);
+      expect(
+        find.text(CurrencyUtil.formatMoney(1200, 'USD')),
+        findsOneWidget,
+        reason: language,
+      );
       await tester.ensureVisible(find.byType(TextField));
       expect(tester.takeException(), isNull, reason: '$language/详情');
       await tester.pumpWidget(const SizedBox.shrink());
