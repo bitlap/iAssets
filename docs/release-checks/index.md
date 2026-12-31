@@ -28,7 +28,8 @@
 | 3.4.0 历史文案 | 预测说明已同步到 App Store 草稿和 TestFlight，3.3.1 的更新说明已并入同版本 GitHub 草稿 | [渠道文案核对](3.4.0-forecast-copy.md) |
 | App Store 历史草稿 | 3.2.0 送审前曾精简 32 份更新说明，最终文案见送审记录 | [更新说明核对](3.2.0-无构建-whats-new.md) |
 | 发布文案 | 32 个 Apple 地区已同步描述、关键词和版本更新说明 | [构建 117 送审](3.3.0-117-app-store.md) |
-| TestFlight 当前 | 3.4.0（180）手动报告后台执行，仅内部组可用 | [构建 180](3.4.0-180-testflight.md) |
+| TestFlight 当前 | 3.4.0（181）报告进度模式与灵动岛，仅内部组可用 | [构建 181](3.4.0-181-testflight.md) |
+| TestFlight | 3.4.0（180）手动报告后台执行，仅内部组可用 | [构建 180](3.4.0-180-testflight.md) |
 | TestFlight | 3.4.0（179）仅内部组可用 | [构建 179](3.4.0-179-testflight.md) |
 | TestFlight | 3.4.0（178）内测可用，公测审核申请受旧队列阻挡 | [构建 178](3.4.0-178-testflight.md) |
 | TestFlight | 3.4.0（177）仅内部组可用 | [构建 177](3.4.0-177-testflight.md) |
