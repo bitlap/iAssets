@@ -87,7 +87,7 @@ void main() {
             await tester.pumpAndSettle();
             if (row.$3 > 0) {
               expect(
-                find.text('${row.$2}${CurrencyUtil.formatPrice(row.$3)}'),
+                find.text(CurrencyUtil.formatMoney(row.$3, row.$2, digits: 4)),
                 findsOneWidget,
               );
             }

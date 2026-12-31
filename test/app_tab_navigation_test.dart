@@ -50,7 +50,7 @@ void main() {
     expect(IcloudStorage.hasPendingStorageWork, isFalse);
   }
 
-  testWidgets('固定语言切换地区时原地刷新股票金额', (tester) async {
+  testWidgets('手动语言与跟随系统原地切换股票金额格式', (tester) async {
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
     final device = L10n.deviceLocale;
     final language = L10n.followSystem ? L10n.langSystem : L10n.currentLang;
@@ -68,11 +68,13 @@ void main() {
     final prefix = find.textContaining(RegExp(r'^\$\d'));
     final suffix = find.textContaining('\u00a0\$');
     expect(prefix, findsWidgets);
-    for (final country in ['DE', 'FR', 'US']) {
-      tester.platformDispatcher.localesTestValue = [Locale('en', country)];
+    tester.platformDispatcher.localesTestValue = [const Locale('en', 'DE')];
+    await tester.pumpAndSettle();
+    expect(prefix, findsWidgets);
+    for (final choice in ['de', 'en', L10n.langSystem, 'en', L10n.langSystem]) {
+      L10n.applyLanguage(choice);
       await tester.pumpAndSettle();
-      expect(L10n.currentLang, 'zh');
-      expect(country == 'US' ? prefix : suffix, findsWidgets);
+      expect(choice == 'en' ? prefix : suffix, findsWidgets);
       expect(
         tester
             .widget<FloatingBottomBar>(find.byType(FloatingBottomBar))
@@ -80,6 +82,9 @@ void main() {
         1,
       );
     }
+    tester.platformDispatcher.localesTestValue = [const Locale('en', 'US')];
+    await tester.pumpAndSettle();
+    expect(prefix, findsWidgets);
     await tester.pumpWidget(const SizedBox.shrink());
   });
 

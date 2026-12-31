@@ -1,3 +1,5 @@
+import 'package:assets/utils/currency_util.dart';
+
 import 'dart:async';
 
 import 'package:assets/services/privacy_service.dart';
@@ -253,7 +255,11 @@ void main() {
               : StockConfig.recordsDivDeleteHint;
           expect(note, isNot(contains('{')), reason: language);
           if (kind == StockRecordKind.dividends) {
-            expect(find.text(r'$9.00'), findsOneWidget, reason: language);
+            expect(
+              find.text(CurrencyUtil.formatMoney(9, 'USD')),
+              findsOneWidget,
+              reason: language,
+            );
             expect(note, contains(L10n.t('analysisTitle')), reason: language);
           }
           final scrollable = find.byType(Scrollable).last;

@@ -28,7 +28,7 @@
 | [桌面组件](widgets.md) | 尺寸、语言、数据更新、隐私与 App Groups。 |
 | [资产预测](forecast.md) | 十种模型、模拟区间、历史回测和最低记录要求。 |
 | [加密货币只读同步](crypto-sync.md) | 账户范围、权限、估值、凭据与刷新边界。 |
-| [AI 投研](ai-explore/README.md) | 3.4 测试版 · Pro。[模型能力与调用流程](ai-explore/architecture.md)、[提示词清单](ai-explore/prompts.md)、[本地表结构](ai-explore/architecture.md#本地存储)、[记忆与删除](ai-explore/README.md#长期记忆与删除)、[资讯源](ai-explore/feeds.md)、[股票推荐来源](ai-explore/companies.md)、[送审检查](ai-explore/review.md)。 |
+| [AI 投研](ai-explore/README.md) | Pro。[模型能力与调用流程](ai-explore/architecture.md)、[提示词清单](ai-explore/prompts.md)、[本地表结构](ai-explore/architecture.md#本地存储)、[记忆与删除](ai-explore/README.md#长期记忆与删除)、[资讯源](ai-explore/feeds.md)、[股票推荐来源](ai-explore/companies.md)、[送审检查](ai-explore/review.md)。 |
 | [Pro 说明](pro.md) / [购买测试](pro-testing.md) | 免费限制、Apple／Google 分开购买、内测 Pro、StoreKit 与沙盒验证。 |
 | [构建53后仓库复查](implementation-checks/repository-audit-build53.md) | 文档、注释、33语言、间距、36张展示图及商店文案核对。 |
 | [全语言国际化复查](implementation-checks/2026-12-11-i18n-audit.md) | 33语言术语、数量词形、键/参数、原生权限及区域格式；区分自动检查与真人验收。 |
@@ -40,7 +40,7 @@
 
 `docs/release-checks/` 保存带时间、源码 SHA 和实际结果的历史记录，不随新语言或新流程出现而追溯标为通过。[早期文档审查](release-checks/documentation-review.md) 和 [后续文档审查](release-checks/documentation-review-build27.md) 分别记录当时的修正及验证范围。
 
-[默认英文首页](../README.md)和[简体中文首页](../README.zh-CN.md)分别展示对应语言的六张 iPhone、六张 Android 手机图片。Android 独立标注「内测版／Beta」，README 中 iPad 和 Android 平板只提供截图链接。官网三语页面先切换 iOS／Android，再选择 iPhone／iPad 或 Android 手机／平板，直接展示对应设备的截图，截图语言随页面切换。
+[默认英文首页](../README.md)和[简体中文首页](../README.zh-CN.md)分别展示对应语言的六张 iPhone、六张 Android 手机图片。Android 下载入口标明内测渠道，README 中 iPad 和 Android 平板只提供截图链接。官网三语页面先切换 iOS／Android，再选择 iPhone／iPad 或 Android 手机／平板，直接展示对应设备的截图，截图语言随页面切换。
 
 [产品描述](../changelog/README.md#产品描述)先列基础功能，再列 Pro 功能。商店、官网和根目录 README 的截图依次展示总览、收益日历、股票、资产预测、加密货币和钱包。[产品官网](https://bitlap.org/iAssets/zh-hans/)使用真实手机与 iPad 界面展示功能和下载入口，构建与部署见[网站维护说明](../site/README.md)。
 

@@ -149,7 +149,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
         L10n.followSystem ? L10n.langSystem : L10n.currentLang,
       );
     }
-    // A region change also affects amounts when the UI language stays fixed.
+    // In system mode the region can change without changing the UI language.
     setState(() {});
   }
 

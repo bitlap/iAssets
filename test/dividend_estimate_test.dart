@@ -1,3 +1,5 @@
+import 'package:assets/utils/currency_util.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -351,7 +353,13 @@ void main() {
         expect(
           t.getTopLeft(find.text(item.subtitle)).dy,
           greaterThan(
-            t.getBottomLeft(find.textContaining(r'$0.123456789123')).dy,
+            t
+                .getBottomLeft(
+                  find.textContaining(
+                    CurrencyUtil.moneyFromNumericText('0.123456789123', 'USD'),
+                  ),
+                )
+                .dy,
           ),
           reason: lang,
         );

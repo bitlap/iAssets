@@ -68,5 +68,6 @@
   "185": { "historical": true },
   "186": { "historical": true },
   "187": { "historical": true },
-  "188": { "includeChangelog": false }
+  "188": { "historical": true },
+  "189": { "includeChangelog": false }
 }

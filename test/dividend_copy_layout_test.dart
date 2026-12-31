@@ -1,3 +1,4 @@
+import 'package:assets/utils/currency_util.dart';
 import 'package:assets/widgets/dividend/dividend_receipt_card.dart';
 
 import 'dart:io';
@@ -205,10 +206,20 @@ void main() {
       );
       expect(t.widget<DividendReceiptCard>(list).recordCount, 2);
       final a = t.getRect(
-        find.descendant(of: list, matching: find.text(r'$2.37')).last,
+        find
+            .descendant(
+              of: list,
+              matching: find.text(CurrencyUtil.formatMoney(2.37, 'USD')),
+            )
+            .last,
       );
       final b = t.getRect(
-        find.descendant(of: list, matching: find.text(r'$9,870.00')).last,
+        find
+            .descendant(
+              of: list,
+              matching: find.text(CurrencyUtil.formatMoney(9870.00, 'USD')),
+            )
+            .last,
       );
       expect(
         L10n.isRtl ? a.left : a.right,

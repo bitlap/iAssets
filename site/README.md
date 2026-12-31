@@ -63,15 +63,9 @@ bash site/check.sh
 
 ## 双平台下载与预览
 
-首屏使用 iOS 与 Android 两张紧凑下载卡片，手机纵排，桌面与预览并列。Android 首尾下载卡片统一标注测试版、“测试版无需购买”和正式版准备中；不宣传已上架 Google Play。预览先通过 iOS／Android Tab 选平台，再选择 iPhone／iPad 或 Android 手机／平板，六项功能同步换成对应设备、对应语言的截图。支持方向键、Home／End，并分别记住两个平台的设备选择，切语言后继续保留。iPad 和 Android 平板均直接展示真实截图，采用独立屏幕比例与边框；README 继续保留平板链接。
+首屏和页尾按平台分组。iOS 提供 App Store 和 [TestFlight](https://testflight.apple.com/join/ZwARcf86)，仅在 TestFlight 入口说明可免费体验 Pro。Android 内测 APK 入口指向 [Releases](https://github.com/bitlap/iAssets/releases)，注明尚未上架 Google Play。公开访客只能看到已发布的版本。
 
-iOS 卡片同时提供 App Store 正式版和 [TestFlight 测试版](https://testflight.apple.com/join/ZwARcf86)，测试按钮写“获取测试版”，旁边说明“测试版无需购买”。页尾及双语 README 也保留测试入口。Android 当前只有测试版入口，下载卡片明确提示“正式版准备中，暂未上线”。窄屏下 iOS 两个按钮自动换行，测试入口使用次级样式，与正式商店入口区分。
-
-页尾下载区分别用 iOS 与 Android 卡片分组，按钮归属在各自平台标题下，手机改为纵排。两端均显示“测试版无需购买”，Android 后面再说明正式版准备中。首屏下边距及横向平板预览容器收紧，避免图片结束后留下大段空白。独立的 iPad 特性区说明分析与到账明细分栏、股息详情在右侧显示；“切换到 iPad 展示图”直接选择 iOS 下的 iPad，不跳转 GitHub 图片页。构建与部署回读覆盖三语、六场景的四种设备图片，iPad 展示图变化会触发官网 CI。
-
-下载按钮下面不再重复展示 APK／CI 提示或额外发布说明链接。Android 首尾“获取测试版”统一指向仓库的 [Releases 页面](https://github.com/bitlap/iAssets/releases)，从最新版本的发布说明中获取测试版，不直接下载 APK。此入口保留 GitHub 自身的登录权限：有权限的账号能看到最新草稿，普通访客只能看到公开版本。不使用排除草稿的 `/releases/latest`，也不把私有凭据放到静态网站。iOS 和 Android 的测试按钮均使用浅色次级样式，正式 App Store 入口使用深色样式。
-
-页面不再请求或缓存 Release API 数据，`platform.mjs` 仅负责截图预览。禁用 JavaScript 时 App Store、TestFlight 与 Android 发布说明链接仍可访问。浏览器检查核对首尾测试按钮的目标、设备切换与偏好，不依赖 GitHub API 网络或额度。Android 截图与清单也会触发官网工作流，并纳入部署内容回读。
+预览先选平台，再选手机或平板。六个场景随设备和语言切换。支持方向键、Home 和 End，分别记住各平台的设备选择。iPad 专区可直接切换到 iPad 展示图。
 
 ## 部署与核对
 

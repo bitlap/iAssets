@@ -1,3 +1,4 @@
+import 'package:assets/utils/currency_util.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/dividend_announcement.dart';
 import 'package:assets/models/stock_model.dart';
@@ -73,7 +74,8 @@ void main() {
       ],
     );
     const manual = DividendEstimateOverride(amount: .325, currency: 'USD');
-    final left = find.text(r'$0.325641'), right = find.text(r'$0.27');
+    Finder amount(String value) =>
+        find.text(CurrencyUtil.moneyFromNumericText(value, 'USD'));
     Future<void> pump(
       double scale, {
       DividendEstimateOverride? estimate,
@@ -117,7 +119,10 @@ void main() {
 
     L10n.applyLanguage('zh');
     await pump(1);
-    expect(tester.getCenter(left).dy, tester.getCenter(right).dy);
+    expect(
+      tester.getCenter(amount('0.325641')).dy,
+      tester.getCenter(amount('0.27')).dy,
+    );
     expect(CompanyActionItem.forDividend(row, () {}).title, contains('待核对'));
     await pump(1, estimate: manual);
     expect(find.text(r'$0.325'), findsOneWidget);
@@ -128,8 +133,8 @@ void main() {
     );
     hidden.value = true;
     await tester.pump();
-    expect(left, findsNothing);
-    expect(right, findsNothing);
+    expect(amount('0.325641'), findsNothing);
+    expect(amount('0.27'), findsNothing);
     expect(find.text(r'$0.325'), findsNothing);
     expect(find.text(row.description!), findsNothing);
     hidden.value = false;
@@ -140,8 +145,8 @@ void main() {
         AppColors.applyBrightness(theme);
         await pump(1.8);
         expect(
-          tester.getCenter(left).dy,
-          lessThan(tester.getCenter(right).dy),
+          tester.getCenter(amount('0.325641')).dy,
+          lessThan(tester.getCenter(amount('0.27')).dy),
           reason: lang,
         );
       }
@@ -281,7 +286,12 @@ void main() {
         findsOneWidget,
         reason: lang,
       );
-      expect(find.text(r'≈ $0.12345678'), findsOneWidget);
+      expect(
+        find.text(
+          "≈ ${CurrencyUtil.moneyFromNumericText('0.12345678', 'USD')}",
+        ),
+        findsOneWidget,
+      );
       expect(find.text('Nasdaq · Yahoo Chart'), findsOneWidget);
       final button = find.text(L10n.t('analysisViewSource'));
       expect(button, findsOneWidget, reason: lang);
@@ -869,7 +879,9 @@ void main() {
               find.textContaining(L10n.t('analysisReferenceOnly')),
               findsNothing,
             );
-            final title = tester.getRect(find.textContaining(r'$0.13'));
+            final title = tester.getRect(
+              find.textContaining(CurrencyUtil.formatMoney(.13, 'USD')),
+            );
             final date = tester.getRect(find.text(items[2].subtitle));
             expect(title.overlaps(date), isFalse, reason: lang);
             expect(

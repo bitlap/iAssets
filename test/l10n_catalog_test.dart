@@ -337,15 +337,20 @@ void main() {
     }
   });
 
-  test('financial decimals stay fixed while dates follow each language', () {
+  test('financial displays and dates follow each language', () {
     for (final language in L10n.languages.keys) {
       L10n.applyLanguage(language);
+      final symbols = NumberFormat.decimalPattern(L10n.intlLocale).symbols;
       expect(
         CurrencyUtil.formatDecimal(-1234.56),
-        '-1234.56',
+        '${symbols.MINUS_SIGN}1234${symbols.DECIMAL_SEP}56',
         reason: language,
       );
-      expect(CurrencyUtil.formatRate(1.2345), '1.2345', reason: language);
+      expect(
+        CurrencyUtil.formatRate(1.2345),
+        '1${symbols.DECIMAL_SEP}2345',
+        reason: language,
+      );
       expect(
         '0.03'.allMatches(L10n.t('feeValueHint')),
         hasLength(2),
@@ -515,8 +520,12 @@ void main() {
       await tester.tap(metrics.last);
       await tester.pumpAndSettle();
       expect(find.text(StockConfig.assetTotalDividendsHelp), findsOneWidget);
-      final original = tester.getRect(find.text('¥864,197.46'));
-      final converted = tester.getRect(find.text(r'≈ $123,456.78'));
+      final original = tester.getRect(
+        find.text(CurrencyUtil.formatMoney(864197.46, 'CNY')),
+      );
+      final converted = tester.getRect(
+        find.text("≈ ${CurrencyUtil.formatMoney(123456.78, 'USD')}"),
+      );
       final rtl =
           Directionality.of(tester.element(find.byType(AppFormSheet))) ==
           TextDirection.rtl;
