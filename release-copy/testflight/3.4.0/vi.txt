@@ -1,5 +1,5 @@
-• Khi mở ứng dụng lần đầu, hãy kiểm tra loại tiền mặc định và xem danh mục mẫu.
-• Thêm năm khoản nắm giữ trong bản miễn phí. Kiểm tra xem đề xuất nâng cấp lên Pro có xuất hiện khi bạn thêm khoản thứ sáu không.
+• Đổi vùng của thiết bị và giữ nguyên ngôn ngữ ứng dụng.
+• Kiểm tra dấu phân cách số, vị trí ký hiệu tiền tệ và số cổ phiếu có phần thập phân. Loại tiền đã chọn phải giữ nguyên.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

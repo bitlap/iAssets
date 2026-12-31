@@ -1,5 +1,5 @@
-• Al primo avvio, controlla la valuta predefinita ed esplora il portafoglio di esempio.
-• Aggiungi cinque posizioni con il piano gratuito. Verifica che alla sesta venga proposto Pro.
+• Cambia la regione del dispositivo senza modificare la lingua dell’app.
+• Verifica i separatori, la posizione del simbolo della valuta e le frazioni di azioni. La valuta scelta deve rimanere invariata.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

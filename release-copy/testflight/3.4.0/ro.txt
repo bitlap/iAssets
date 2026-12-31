@@ -1,5 +1,5 @@
-• La prima deschidere, verifică moneda implicită și explorează portofoliul demonstrativ.
-• Adaugă cinci poziții în versiunea gratuită. Verifică dacă apare oferta Pro când încerci să adaugi a șasea poziție.
+• Schimbați regiunea dispozitivului fără a schimba limba aplicației.
+• Verificați separatorii numerici, poziția simbolului monetar și fracțiunile de acțiuni. Moneda aleasă trebuie să rămână aceeași.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

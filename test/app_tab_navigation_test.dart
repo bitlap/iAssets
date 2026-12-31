@@ -50,6 +50,39 @@ void main() {
     expect(IcloudStorage.hasPendingStorageWork, isFalse);
   }
 
+  testWidgets('固定语言切换地区时原地刷新股票金额', (tester) async {
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+    final device = L10n.deviceLocale;
+    final language = L10n.followSystem ? L10n.langSystem : L10n.currentLang;
+    addTearDown(() {
+      L10n.deviceLocale = device;
+      L10n.applyLanguage(language);
+    });
+    L10n.deviceLocale = const Locale('en', 'US');
+    L10n.applyLanguage('zh');
+    final sample = DemoPortfolio(DateTime(2026, 12, 23));
+    addTearDown(sample.crypto.dispose);
+    addTearDown(sample.dividendEstimatesRevision.dispose);
+    await tester.pumpWidget(DemoScope(portfolio: sample, child: const MyApp()));
+    await tester.pumpAndSettle();
+    final prefix = find.textContaining(RegExp(r'^\$\d'));
+    final suffix = find.textContaining('\u00a0\$');
+    expect(prefix, findsWidgets);
+    for (final country in ['DE', 'FR', 'US']) {
+      tester.platformDispatcher.localesTestValue = [Locale('en', country)];
+      await tester.pumpAndSettle();
+      expect(L10n.currentLang, 'zh');
+      expect(country == 'US' ? prefix : suffix, findsWidgets);
+      expect(
+        tester
+            .widget<FloatingBottomBar>(find.byType(FloatingBottomBar))
+            .selectedIndex,
+        1,
+      );
+    }
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
   testWidgets('资讯提醒在编辑页上打开，返回保留原页面', (tester) async {
     await setTestPro();
     addTearDown(() => setTestPro(enabled: false));

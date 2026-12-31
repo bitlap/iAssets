@@ -13,6 +13,20 @@ class CurrencyUtil {
     'DE' => 'de_DE',
     'AT' => 'de_AT',
     'FR' => 'fr_FR',
+    'CA' when L10n.deviceLocale.languageCode == 'fr' => 'fr_CA',
+    'CZ' => 'cs_CZ',
+    'GR' => 'el_GR',
+    'RO' => 'ro_RO',
+    'RU' => 'ru_RU',
+    'UA' => 'uk_UA',
+    'HU' => 'hu_HU',
+    'BG' => 'bg_BG',
+    'SK' => 'sk_SK',
+    'HR' => 'hr_HR',
+    'LV' => 'lv_LV',
+    'LT' => 'lt_LT',
+    'SI' => 'sl_SI',
+    'EE' => 'et_EE',
     'IT' => 'it_IT',
     'ES' => 'es_ES',
     'NL' => 'nl_NL',
@@ -39,10 +53,13 @@ class CurrencyUtil {
     String gap,
   ) {
     final symbol = getSymbol(currency);
-    if (numberLocale != 'en_US' && _pattern.positivePrefix.isEmpty) {
+    if (_pattern.positiveSuffix.isNotEmpty) {
       return '$sign$number\u00a0$symbol';
     }
-    return '$sign$symbol$gap$number';
+    final separator = gap.isEmpty && _pattern.positivePrefix.endsWith('\u00a0')
+        ? '\u00a0'
+        : gap;
+    return '$sign$symbol$separator$number';
   }
 
   /// 获取货币符号
@@ -146,7 +163,9 @@ class CurrencyUtil {
   static String formatStockShares(double shares, {String sign = ''}) {
     if (!shares.isFinite) return '—';
     final number = formatQuantity(shares);
-    final count = num.parse(number).abs();
+    final count = num.parse(
+      number.replaceFirst(_pattern.symbols.DECIMAL_SEP, '.'),
+    ).abs();
     final text = '$sign$number';
     // 右到左界面中将交易符号与数字作为一个从左到右的片段。
     final label = L10n.isRtl && sign.isNotEmpty ? '\u2066$text\u2069' : text;

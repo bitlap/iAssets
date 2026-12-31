@@ -1,5 +1,5 @@
-• Ao abrir o app pela primeira vez, confira a moeda padrão e explore a carteira de exemplo.
-• Adicione cinco posições no plano gratuito. Confira se o aviso do Pro aparece ao tentar adicionar a sexta.
+• Altere a região do dispositivo sem mudar o idioma do app.
+• Confira os separadores, a posição do símbolo da moeda e as frações de ações. A moeda selecionada deve continuar a mesma.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

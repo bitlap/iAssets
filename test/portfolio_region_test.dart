@@ -7,6 +7,49 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('currency position follows region even with a fixed UI language', () {
+    final device = L10n.deviceLocale;
+    final language = L10n.followSystem ? L10n.langSystem : L10n.currentLang;
+    addTearDown(() {
+      L10n.deviceLocale = device;
+      L10n.applyLanguage(language);
+    });
+    L10n.applyLanguage('zh');
+    for (final region in [
+      'DE',
+      'FR',
+      'CZ',
+      'GR',
+      'RO',
+      'RU',
+      'UA',
+      'HU',
+      'BG',
+      'SK',
+      'HR',
+      'LV',
+      'LT',
+      'SI',
+      'EE',
+    ]) {
+      L10n.deviceLocale = Locale('zh', region);
+      expect(
+        CurrencyUtil.formatMoney(12.5, 'EUR'),
+        '12,50\u00a0€',
+        reason: region,
+      );
+      expect(
+        CurrencyUtil.formatStockShares(.5),
+        contains('0,5'),
+        reason: region,
+      );
+    }
+    L10n.deviceLocale = const Locale('zh', 'NL');
+    expect(CurrencyUtil.formatMoney(12.5, 'EUR'), '€\u00a012,50');
+    L10n.deviceLocale = const Locale('zh', 'US');
+    expect(CurrencyUtil.formatMoney(12.5, 'EUR'), '€12.50');
+  });
+
   test('regional grouping never changes saved decimals', () {
     final old = L10n.deviceLocale;
     addTearDown(() => L10n.deviceLocale = old);

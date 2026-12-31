@@ -1,5 +1,5 @@
-• Controleer bij de eerste start de standaardvaluta en bekijk de voorbeeldportefeuille.
-• Voeg gratis vijf posities toe. Krijg je bij de zesde een melding over Pro?
+• Wijzig de regio van je apparaat en laat de app-taal ongewijzigd.
+• Controleer de getalnotatie, de plaats van het valutateken en de weergave van fracties van aandelen. De gekozen valuta moet gelijk blijven.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

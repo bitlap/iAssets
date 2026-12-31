@@ -1,5 +1,5 @@
-• Sjekk standardvalutaen ved første oppstart og prøv demoporteføljen.
-• Legg til fem posisjoner i gratisversjonen. Får du informasjon om Pro når du prøver å legge til en sjette?
+• Bytt region på enheten uten å endre språket i appen.
+• Sjekk tallformat, plassering av valutasymbolet og visning av brøkdeler av aksjer. Valgt valuta skal være uendret.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

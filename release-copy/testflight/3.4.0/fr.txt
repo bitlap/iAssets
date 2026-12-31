@@ -1,5 +1,5 @@
-• Au premier lancement, vérifiez la devise proposée et explorez le portefeuille de démonstration.
-• Ajoutez cinq positions avec la version gratuite. Vérifiez que Pro est proposé à la sixième.
+• Changez la région de l’appareil sans modifier la langue de l’app.
+• Vérifiez les séparateurs, la position du symbole monétaire et les fractions d’actions. La devise choisie doit rester la même.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 
