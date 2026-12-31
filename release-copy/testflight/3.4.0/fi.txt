@@ -1,5 +1,5 @@
-• Valitse lompakosta yksi tili. Tarkista, että vain valittu tili näkyy ja yläreunan yhteissumma pysyy ennallaan.
-• Paina lyhennettyä tilin nimeä pitkään, niin näet koko nimen. Avaa luettelo uudelleen ja tarkista, että valittu tili näkyy.
+• Vertaa viimeisten 30 päivän osinkoja osakekorteilla ja tulokalenterissa. Tarkista korteilta myös yhtiötapahtumat 90 päivän ajalta tästä päivästä alkaen.
+• Avaa osinko, jossa on ≈. Muuta esitäytettyä osakekohtaista summaa ja tarkista, että huomautus poistuu. Tallenna ja tarkista maksu.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

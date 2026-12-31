@@ -335,6 +335,11 @@ const Map<String, String> stringsPl = {
   "incomeReviewEmpty": "Brak dochodów do sprawdzenia",
   "incomeReviewHint":
       "Minął termin wypłaty lub zapadalności, a wpływ nie został zapisany.",
+  "stockActionWindow": "Karty akcji pokazują zdarzenia korporacyjne do sprawdzenia z ostatnich 30 dni oraz planowane na 90 dni od dziś.",
+  "incomeReviewUndated": "Data nieustalona",
+  "incomeReviewIncomplete": "Brak danych",
+  "incomeReviewUndatedHint":
+      "Dywidendy bez daty wypłaty nie są liczone jako zaległe.",
   "incomeEntryCount": "{n}",
   "incomeExpectedInterest": "Szacowane odsetki",
   "incomeThisYear": "Otrzymano w tym roku",
@@ -1422,7 +1427,7 @@ const Map<String, String> stringsPl = {
   "analysisViewSource": "Zobacz źródło danych",
   "analysisEstimateHelp": "Tylko referencyjne. Brakujące transakcje lub podziały akcji mogą spowodować zmianę kwalifikujących się akcji. Przed zarejestrowaniem wypłaty dywidendy potwierdź udziały i podatek.",
   "analysisConfirmReceipt": "W kolejnym formularzu potwierdź faktyczny termin wypłaty dywidendy, walutę, akcje, podatek i kwotę. Nic nie jest rejestrowane, dopóki nie zapiszesz.",
-  "analysisDataNotice": "Harmonogramy dywidend stron trzecich nie stanowią potwierdzonych płatności. Wyświetlane są tylko opublikowane daty; nie przewiduje się przyszłych dywidend.",
+  "analysisDataNotice": "Sprawdzaj dywidendy według daty wypłaty, nawet jeśli brakuje daty ogłoszenia. Zapisz otrzymane płatności.",
   "analysisPartialData": "* Suma częściowa: brakujące kwoty, udziały lub kursy wymiany są wyłączone.",
   "analysisSourceHelp": "Niektóre źródła są niedostępne lub nieobsługiwane. Brak harmonogramu nie oznacza braku dywidendy.",
   "analysisUnavailable": "Tymczasowo niedostępne",
@@ -1451,6 +1456,9 @@ const Map<String, String> stringsPl = {
   "analysisNoDividendAmount": "Brak kwoty dywidendy",
   "analysisNoSourceAmount": "Brak kwoty ze źródła",
   "analysisNoCurrency": "Brak danych o walucie",
+  "analysisReferenceHelp": "Kwoty z ≈ nie są wliczane do przewidywanych dochodów. Przed zapisaniem sprawdź automatycznie wpisaną dywidendę na akcję.",
+  "entryDividendReferenceHint":
+      "Kwota orientacyjna. Sprawdź faktyczną dywidendę na akcję.",
   "analysisReferenceOnly": "Tylko orientacyjnie",
   "analysisAmountReview": "Sprawdź kwotę",
   "analysisTapToFill": "Stuknij, aby wypełnić",

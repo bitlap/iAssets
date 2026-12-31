@@ -1,5 +1,5 @@
-• Pilih satu rekening di dompet. Pastikan hanya rekening itu yang muncul dan jumlah total di bagian atas tidak berubah.
-• Tekan lama nama rekening yang terpotong untuk melihat nama lengkapnya. Buka kembali daftar dan pastikan rekening yang dipilih terlihat.
+• Bandingkan dividen 30 hari terakhir di kartu saham dan kalender pendapatan. Periksa juga aksi korporasi selama 90 hari mulai hari ini di kartu.
+• Buka dividen bertanda ≈. Ubah nilai per saham yang terisi otomatis dan pastikan pengingat hilang. Simpan lalu periksa pembayaran.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

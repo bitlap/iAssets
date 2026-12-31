@@ -249,7 +249,7 @@ App仍有持仓股票的盈亏包含部分卖出影响，并不等于纯未实�
 
 ### 派息金额与日期提示
 
-2026-12-18 对照 [31 种语言目录](../lib/l10n/)中的 `analysisDeclaredDate`、`analysisSourceAmount` 和 `incomeReview`，按[派息详情](../lib/widgets/dividend/dividend_announcement_sheet.dart)和[校正表单](../lib/widgets/dividend/dividend_estimate_sheet.dart)区分提示。沿用各语言已有的公告日与金额术语。缺失公告日使用 `analysisNoDeclaredDate`，参考金额使用 `analysisReferenceOnly`，多个待核对金额使用 `analysisAmountReview`。`analysisTapToFill` 只表示填入表单，不能译作确认到账或保存。
+2026-12-18 对照 [31 种语言目录](../lib/l10n/)中的 `analysisDeclaredDate`、`analysisSourceAmount` 和 `incomeReview`，按[派息详情](../lib/widgets/dividend/dividend_announcement_sheet.dart)和[校正表单](../lib/widgets/dividend/dividend_estimate_sheet.dart)区分提示。沿用各语言已有的公告日与金额术语。缺失公告日使用 `analysisNoDeclaredDate`，参考金额使用 `analysisReferenceOnly` 和「≈」。派息详情用 `analysisReferenceHelp` 说明参考金额不计入预计收益，登记时会预填每股单价。表单用 `entryDividendReferenceHint` 提醒核对实际金额。多个待核对金额使用 `analysisAmountReview`。`analysisTapToFill` 只表示填入表单，不能译作确认到账或保存。
 
 2026-12-19 收益日历已登记到账卡片与年度统计收益明细共用 `analysisAfterTaxReceived`，表示已实际到账的税后金额，简中为「税后到账」、繁中为「稅後到帳」、英文为 After-tax received，沿用各语言 `analysisAfterTax` 的税后用语并搭配已到账表达。31 种语言均已补齐，尚未经母语者审校。
 
@@ -400,7 +400,7 @@ AI 投研的「个股影响」与关联股票优先采用持仓页名称，其�
 
 「待核对收益」入口使用 `incomeReviewDays` 表示过去 30 天。弹窗和日历「后续日程」标题下方的筛选共用 `marketAll` 和 `profitRange7d/30d/180d`。日期范围按应用语言显示，弹窗截至昨天，日程从今天开始。右侧收益类型菜单使用相同译文，放不下时换行。空列表使用 `incomeReviewEmpty`，保留时间按钮和收益类型菜单。测试说明沿用各语言现有股息与交易账户术语。
 
-「待核对收益」先显示「派息日」或「到期日」，后接与收益日历一致的短日期。到期提醒的时分是用户指定的本地钟点，切换语言只改变显示方式。
+「待核对收益」按派息日或到期日显示短日期。缺派息日时，单列为「日期待确认」，标注实际可用日期的类型。各语言的 `stockActionWindow`、`analysisDataNotice` 与 `incomeReviewUndatedHint` 沿用同一语言的公司行动、派息日和公告日术语，分别对应股票卡片显示范围、股息登记和缺日期时的计数规则。到期提醒的时分是用户指定的本地钟点，切换语言只改变显示方式。
 
 派息日期、除息日、存入日期和到期日属于业务日期，只按原年月日进行本地化展示，不将UTC零点转换到本地时区而提前或延后一天。日历、年度和月份标题保留相应语言的长日期格式；原生小组件使用语言对应的紧凑月日及含秒时间，并转换为本地时区。存储、API、备份时间及备份文件名继续使用稳定格式，不随界面语言重写。
 

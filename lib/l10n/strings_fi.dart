@@ -331,6 +331,11 @@ const Map<String, String> stringsFi = {
   "incomeReviewEmpty": "Ei tarkistettavia tuloja",
   "incomeReviewHint":
       "Maksu- tai eräpäivä on ohitettu, mutta suoritusta ei ole kirjattu.",
+  "stockActionWindow": "Osakekorteilla näkyvät viimeisten 30 päivän tarkistettavat yhtiötapahtumat ja tulevat tapahtumat 90 päivän ajalta tästä päivästä alkaen.",
+  "incomeReviewUndated": "Päivä avoin",
+  "incomeReviewIncomplete": "Tietoja puuttuu",
+  "incomeReviewUndatedHint":
+      "Osinkoja, joilta puuttuu maksupäivä, ei lasketa erääntyneiksi.",
   "incomeEntryCount": "{n}",
   "incomeExpectedInterest": "Arvioitu korko",
   "incomeThisYear": "Saatu tänä vuonna",
@@ -1418,7 +1423,7 @@ const Map<String, String> stringsFi = {
   "analysisViewSource": "Näytä tietolähde",
   "analysisEstimateHelp": "Vain viite. Puuttuvat kaupat tai osakesplit voivat muuttaa hyväksyttäviä osakkeita. Vahvista osakkeet ja verot ennen osingonmaksun kirjaamista.",
   "analysisConfirmReceipt": "Vahvista todellinen osingonmaksupäivä, valuutta, osakkeet, vero ja määrä seuraavassa lomakkeessa. Mitään ei tallenneta ennen kuin tallennat.",
-  "analysisDataNotice": "Kolmannen osapuolen osinkoaikataulut eivät ole vahvistettuja maksuja. Vain julkaistut päivämäärät näytetään; tulevia osinkoja ei ennusteta.",
+  "analysisDataNotice": "Tarkista osingot maksupäivän mukaan, vaikka ilmoituspäivä puuttuisi. Kirjaa saamasi maksut.",
   "analysisPartialData": "* Osittainen summa: puuttuvat summat, osakkeet tai valuuttakurssit eivät sisälly.",
   "analysisSourceHelp": "Jotkut lähteet eivät ole käytettävissä tai niitä ei tueta. Puuttuva aikataulu ei tarkoita, ettei osinkoa ole.",
   "analysisUnavailable": "Tilapäisesti poissa käytöstä",
@@ -1447,6 +1452,9 @@ const Map<String, String> stringsFi = {
   "analysisNoDividendAmount": "Osingon määrä ei ole tiedossa",
   "analysisNoSourceAmount": "Summa puuttuu lähteestä",
   "analysisNoCurrency": "Valuutta ei ole tiedossa",
+  "analysisReferenceHelp": "Merkinnällä ≈ varustettuja summia ei lasketa odotettuihin tuloihin. Tarkista esitäytetty osakekohtainen osinko ennen tallentamista.",
+  "entryDividendReferenceHint":
+      "Arvio. Tarkista todellinen osakekohtainen osinko.",
   "analysisReferenceOnly": "Vain viitteellinen",
   "analysisAmountReview": "Tarkista summa",
   "analysisTapToFill": "Täytä napauttamalla",

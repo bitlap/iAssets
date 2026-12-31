@@ -15,7 +15,7 @@ class DividendAnnouncement {
   final List<DividendComponent> components;
   bool get hasMultipleAmounts => components.length > 1;
 
-  /// 发行人暂估值或数据商提供的近似金额，仅供展示，不用于登记预填、到账匹配或收入统计。
+  /// 发行人暂估值或数据商提供的近似金额，可预填登记草稿，不用于自动匹配到账或预计收益统计。
   final double? estimatedAmount;
   final String? currency;
   final DateTime fetchedAt;

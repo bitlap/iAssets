@@ -1,5 +1,5 @@
-• V peněžence vyberte jeden účet. Ověřte, že vidíte jen tento účet a celková částka nahoře se nezměnila.
-• Podržením zkráceného názvu účtu zobrazte celý název. Po opětovném otevření seznamu zkontrolujte, že je vybraný účet vidět.
+• Porovnejte dividendy za posledních 30 dní na kartách akcií a v kalendáři příjmů. Na kartách ověřte i firemní události na 90 dní ode dneška.
+• Otevřete dividendu s ≈. Upravte předvyplněnou částku na akcii a ověřte, že upozornění zmizí. Po uložení zkontrolujte platbu.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

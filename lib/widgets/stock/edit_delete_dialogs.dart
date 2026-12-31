@@ -138,7 +138,7 @@ class MoreOptionsDialog extends StatelessWidget {
   final bool anchored;
   final StockModel stock;
   final VoidCallback onDelete;
-  final VoidCallback? onAdjust;
+  final VoidCallback? onAdjust, onOlderSplit;
   final VoidCallback onChangeAccount;
 
   const MoreOptionsDialog({
@@ -147,6 +147,7 @@ class MoreOptionsDialog extends StatelessWidget {
     required this.stock,
     required this.onDelete,
     this.onAdjust,
+    this.onOlderSplit,
     required this.onChangeAccount,
   });
 
@@ -169,6 +170,13 @@ class MoreOptionsDialog extends StatelessWidget {
             title: L10n.t('opChangeAssignedAccount'),
             onTap: () => select(onChangeAccount),
           ),
+          if (onOlderSplit != null)
+            AppSheetAction(
+              compact: anchored,
+              icon: Icons.call_split_rounded,
+              title: L10n.t('corporateDue'),
+              onTap: () => select(onOlderSplit!),
+            ),
           if (onAdjust != null)
             AppSheetAction(
               compact: anchored,

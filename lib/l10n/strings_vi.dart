@@ -337,6 +337,11 @@ const Map<String, String> stringsVi = {
   "incomeReviewEmpty": "Không có thu nhập cần kiểm tra",
   "incomeReviewHint":
       "Đã qua ngày trả hoặc ngày đáo hạn nhưng chưa ghi nhận tiền về.",
+  "stockActionWindow": "Thẻ cổ phiếu hiển thị sự kiện doanh nghiệp cần kiểm tra trong 30 ngày qua và sự kiện dự kiến trong 90 ngày kể từ hôm nay.",
+  "incomeReviewUndated": "Chưa rõ ngày",
+  "incomeReviewIncomplete": "Thiếu thông tin",
+  "incomeReviewUndatedHint":
+      "Cổ tức chưa có ngày thanh toán không được tính là quá hạn.",
   "incomeEntryCount": "{n} khoản",
   "incomeExpectedInterest": "Lãi dự kiến",
   "incomeThisYear": "Đã nhận năm nay",
@@ -1425,7 +1430,7 @@ const Map<String, String> stringsVi = {
   "analysisViewSource": "Xem nguồn dữ liệu",
   "analysisEstimateHelp": "Chỉ tham khảo. Thiếu giao dịch hoặc chia tách cổ phiếu có thể thay đổi cổ phiếu đủ điều kiện. Xác nhận cổ phiếu và thuế trước khi ghi nhận việc trả cổ tức.",
   "analysisConfirmReceipt": "Xác nhận ngày trả cổ tức thực tế, loại tiền tệ, cổ phiếu, thuế và số tiền theo mẫu tiếp theo. Không có gì được ghi lại cho đến khi bạn lưu.",
-  "analysisDataNotice": "Lịch trình cổ tức của bên thứ ba không được xác nhận thanh toán. Chỉ ngày xuất bản mới được hiển thị; cổ tức trong tương lai không được dự kiến.",
+  "analysisDataNotice": "Kiểm tra cổ tức theo ngày thanh toán kể cả khi thiếu ngày công bố. Ghi lại khoản tiền khi nhận được.",
   "analysisPartialData": "* Tổng một phần: số tiền còn thiếu, cổ phiếu hoặc tỷ giá hối đoái không được loại trừ.",
   "analysisSourceHelp": "Một số nguồn không có sẵn hoặc không được hỗ trợ. Thiếu lịch trình không có nghĩa là không có cổ tức.",
   "analysisUnavailable": "Tạm thời không có",
@@ -1454,6 +1459,9 @@ const Map<String, String> stringsVi = {
   "analysisNoDividendAmount": "Chưa có số tiền cổ tức",
   "analysisNoSourceAmount": "Chưa có số tiền từ nguồn",
   "analysisNoCurrency": "Chưa có thông tin tiền tệ",
+  "analysisReferenceHelp": "Số tiền có dấu ≈ không tính vào thu nhập dự kiến. Hãy kiểm tra cổ tức trên mỗi cổ phiếu được điền sẵn trước khi lưu.",
+  "entryDividendReferenceHint":
+      "Số tiền ước tính. Hãy kiểm tra cổ tức thực tế trên mỗi cổ phiếu.",
   "analysisReferenceOnly": "Chỉ để tham khảo",
   "analysisAmountReview": "Kiểm tra số tiền",
   "analysisTapToFill": "Chạm để điền",

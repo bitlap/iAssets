@@ -6,6 +6,20 @@ import 'income_review.dart';
 import 'stock_calculator.dart';
 import 'currency_util.dart';
 
+/// 仅在公告详情和登记表单之间传递，保存时表单创建普通到账记录。
+class DividendRegistrationDraft extends DividendRecord {
+  final bool approximate;
+  DividendRegistrationDraft({
+    required this.approximate,
+    required super.date,
+    required super.amount,
+    required super.shares,
+    required super.taxRate,
+    required super.currency,
+    required super.announcementId,
+  });
+}
+
 /// 手工校正、来源单价与仅供显示的参考值分开处理。校正不会改变公告核验状态。
 class DividendProjection {
   final DividendAnnouncement row;
@@ -105,8 +119,15 @@ bool dividendAlreadyRecorded(
           (r.amount - announcement.amount!).abs() < 1e-8),
 );
 
+/// 股票卡片按本地自然日展示，收益日历独立选择时间范围。
+bool upcomingStockAction(DateTime date, DateTime today) =>
+    isUpcomingDividendDate(date, today, 90);
+
+bool stockSplitInWindow(DateTime date, DateTime today) =>
+    IncomeRange.initial.includesPast(date, today) ||
+    upcomingStockAction(date, today);
+
 /// 证券共用公告。是否需要提醒取决于本次持仓的交易、校正与到账记录。
-/// 仅保留未来日程、今天的日程和默认核对期内已确认的逾期派息。
 List<DividendAnnouncement> stockDividendActions(
   StockModel stock,
   List<OperationRecord> records,
@@ -123,7 +144,7 @@ List<DividendAnnouncement> stockDividendActions(
     final date = event.noticeDate;
     if (event.symbol != stock.symbol ||
         date == null ||
-        (!isUpcomingDividendDate(date, today, null) &&
+        (!upcomingStockAction(date, today) &&
             !IncomeRange.initial.includesPastDividend(event, today)) ||
         dividendAlreadyRecorded(event, dividends)) {
       continue;

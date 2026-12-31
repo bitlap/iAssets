@@ -736,6 +736,9 @@ class AnalysisPageState extends State<AnalysisPage>
         row.estimateIn(_overrides, positionId: stock.positionId),
       );
 
+  String _displayGross(DividendProjection projection, double gross) =>
+      '${projection.approximate ? '≈ ' : ''}${_money(gross, projection.currency)}';
+
   double? _gross(StockModel stock, DividendAnnouncement row) {
     final projection = _projection(stock, row);
     if (projection.registerAmount == null) return null;
@@ -1632,11 +1635,12 @@ class AnalysisPageState extends State<AnalysisPage>
     final seenPayouts = <(String, String)>{};
     return <IncomeReviewItem>[
       for (final (stock, event) in _unrecorded)
-        if (IncomeRange.all.includesPastDividend(event, today) &&
+        if ((IncomeRange.all.includesPastDividend(event, today) ||
+                IncomeRange.needsPaymentDate(event, today)) &&
             _shares(stock, event) != 0 &&
             seenPayouts.add((stock.positionKey, event.id)))
           (
-            date: event.paymentDate!,
+            date: event.paymentDate,
             source: IncomeSource.dividend,
             row: (_) => _reviewDividend(stock, event),
             open: () => _showDetail(stock, event),
@@ -1649,7 +1653,7 @@ class AnalysisPageState extends State<AnalysisPage>
             row: (_) => _termRow(term, review: true),
             open: () => _openTerm(term),
           ),
-    ]..sort((a, b) => a.date.compareTo(b.date));
+    ]..sort((a, b) => (a.date ?? today).compareTo(b.date ?? today));
   }
 
   Widget _termCard(DepositTerm term) => InkWell(
@@ -1689,18 +1693,38 @@ class AnalysisPageState extends State<AnalysisPage>
   }
 
   Widget _reviewDividend(StockModel stock, DividendAnnouncement row) {
-    final gross = _gross(stock, row);
     final projection = _projection(stock, row);
+    final gross = projection.gross(_shares(stock, row));
+    final perShare = gross == null && projection.approximate;
+    final amount = perShare
+        ? projection.perShareText(exact: true)
+        : gross == null
+        ? null
+        : _displayGross(projection, gross);
+    final (label, date) = switch (row) {
+      DividendAnnouncement(paymentDate: final DateTime day) => (
+        'analysisPaymentDate',
+        day,
+      ),
+      DividendAnnouncement(exDate: final DateTime day) => (
+        'analysisExDate',
+        day,
+      ),
+      DividendAnnouncement(recordDate: final DateTime day) => (
+        'analysisRecordDate',
+        day,
+      ),
+      _ => ('analysisDeclaredDate', row.declaredDate!),
+    };
     return _incomeRow(
       icon: StockDetailRow.icon(stock),
       title: withAccount(stock.companyName, stock),
-      date:
-          "${L10n.t('analysisPaymentDate')} ${AppDateTime.date(row.paymentDate!)}",
-      amount: gross == null
-          ? projection.amountNotice ?? L10n.t('profitNoData')
-          : _money(gross, projection.currency),
-      amountWarning: projection.amountNotice != null,
-      caption: L10n.t('analysisBeforeTax'),
+      date: "${L10n.t(label)} ${AppDateTime.date(date)}",
+      amount: amount ?? L10n.t('incomeReviewIncomplete'),
+      amountWarning: amount == null,
+      caption: L10n.t(
+        perShare ? 'recordsDivAmountPerShare' : 'analysisBeforeTax',
+      ),
       paid: false,
     );
   }
@@ -2053,7 +2077,7 @@ class AnalysisPageState extends State<AnalysisPage>
     final notice = projection.amountNotice;
     final grossText = gross == null
         ? L10n.t('profitNoData')
-        : '${projection.approximate ? '≈ ' : ''}${_money(gross, projection.currency)}';
+        : _displayGross(projection, gross);
     Widget grossLabel() => notice != null
         ? Text(
             notice,

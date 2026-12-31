@@ -333,6 +333,11 @@ const Map<String, String> stringsHi = {
   "incomeReviewEmpty": "जाँच के लिए कोई आय नहीं है",
   "incomeReviewHint":
       "भुगतान या परिपक्वता की तारीख बीत गई है और प्राप्ति दर्ज नहीं हुई है।",
+  "stockActionWindow": "शेयर कार्ड में पिछले 30 दिनों की जाँच के लिए लंबित और आज से 90 दिनों की आगामी कॉर्पोरेट कार्रवाइयाँ दिखती हैं।",
+  "incomeReviewUndated": "तारीख तय नहीं",
+  "incomeReviewIncomplete": "जानकारी अधूरी",
+  "incomeReviewUndatedHint":
+      "भुगतान की तारीख के बिना लाभांश को अतिदेय नहीं माना जाता।",
   "incomeEntryCount": "{n}",
   "incomeExpectedInterest": "अनुमानित ब्याज",
   "incomeThisYear": "इस वर्ष प्राप्त",
@@ -1418,7 +1423,7 @@ const Map<String, String> stringsHi = {
   "analysisViewSource": "डेटा स्रोत देखें",
   "analysisEstimateHelp": "केवल संदर्भ. छूटे हुए व्यापार या स्टॉक विभाजन से पात्र शेयर बदल सकते हैं। लाभांश भुगतान रिकॉर्ड करने से पहले शेयर और कर की पुष्टि करें।",
   "analysisConfirmReceipt": "अगले फॉर्म में वास्तविक लाभांश भुगतान तिथि, मुद्रा, शेयर, कर और राशि की पुष्टि करें। जब तक आप सेव नहीं करते तब तक कुछ भी रिकॉर्ड नहीं किया जाता.",
-  "analysisDataNotice": "तृतीय-पक्ष लाभांश कार्यक्रम पुष्ट भुगतान नहीं हैं। केवल प्रकाशित तिथियाँ दिखाई गई हैं; भविष्य के लाभांश का अनुमान नहीं लगाया गया है।",
+  "analysisDataNotice": "घोषणा की तारीख न होने पर भी भुगतान की तारीख से लाभांश जाँचें। राशि मिलने पर दर्ज करें।",
   "analysisPartialData":
       "* आंशिक कुल: गायब राशि, शेयर या विनिमय दर को बाहर रखा गया है।",
   "analysisSourceHelp": "कुछ स्रोत अनुपलब्ध या असमर्थित हैं। अनुपलब्ध शेड्यूल का मतलब कोई लाभांश नहीं है।",
@@ -1448,6 +1453,9 @@ const Map<String, String> stringsHi = {
   "analysisNoDividendAmount": "लाभांश राशि उपलब्ध नहीं है",
   "analysisNoSourceAmount": "स्रोत की राशि उपलब्ध नहीं है",
   "analysisNoCurrency": "मुद्रा उपलब्ध नहीं है",
+  "analysisReferenceHelp": "≈ वाली राशियाँ अनुमानित आय में शामिल नहीं हैं। सहेजने से पहले प्रति शेयर लाभांश की पहले से भरी राशि जाँचें।",
+  "entryDividendReferenceHint":
+      "अनुमानित राशि। प्रति शेयर वास्तविक लाभांश जाँचें।",
   "analysisReferenceOnly": "केवल संदर्भ के लिए",
   "analysisAmountReview": "राशि जाँचें",
   "analysisTapToFill": "भरने के लिए टैप करें",

@@ -86,10 +86,14 @@ class IncomeRangePills extends StatelessWidget {
   const IncomeRangePills({
     super.key,
     required this.prefix,
+    this.undated = false,
+    this.onUndated,
     required this.range,
     required this.onChanged,
   });
   final String prefix;
+  final bool undated;
+  final VoidCallback? onUndated;
   final IncomeRange range;
   final ValueChanged<IncomeRange> onChanged;
 
@@ -103,8 +107,15 @@ class IncomeRangePills extends StatelessWidget {
           FilterPill(
             key: ValueKey('$prefix-range-${option.days ?? 'all'}'),
             label: option.label,
-            selected: range == option,
+            selected: !undated && range == option,
             onTap: () => onChanged(option),
+          ),
+        if (onUndated != null)
+          FilterPill(
+            key: ValueKey('$prefix-undated'),
+            label: L10n.t('incomeReviewUndated'),
+            selected: undated,
+            onTap: onUndated!,
           ),
       ],
     ),
@@ -122,6 +133,8 @@ class IncomeRangeFilters extends StatelessWidget {
     required this.source,
     required this.onSourceChanged,
     this.showRanges = true,
+    this.undated = false,
+    this.onUndated,
     this.showPeriod = true,
   });
   final DateTime today;
@@ -131,6 +144,8 @@ class IncomeRangeFilters extends StatelessWidget {
   final IncomeSource source;
   final ValueChanged<IncomeSource> onSourceChanged;
   final bool showRanges;
+  final bool undated;
+  final VoidCallback? onUndated;
   final bool showPeriod;
 
   @override
@@ -158,7 +173,13 @@ class IncomeRangeFilters extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (showRanges)
-          IncomeRangePills(prefix: prefix, range: range, onChanged: onChanged),
+          IncomeRangePills(
+            prefix: prefix,
+            range: range,
+            onChanged: onChanged,
+            undated: undated,
+            onUndated: onUndated,
+          ),
         Wrap(
           alignment: WrapAlignment.spaceBetween,
           crossAxisAlignment: WrapCrossAlignment.center,

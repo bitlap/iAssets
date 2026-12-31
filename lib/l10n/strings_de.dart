@@ -336,6 +336,11 @@ const Map<String, String> stringsDe = {
   "incomeReviewEmpty": "Keine Einnahmen zu prüfen",
   "incomeReviewHint":
       "Zahlungs- oder Fälligkeitstag verstrichen, Eingang noch nicht erfasst.",
+  "stockActionWindow": "Aktienkarten zeigen offene Kapitalmaßnahmen der letzten 30 Tage und anstehende Maßnahmen für 90 Tage ab heute.",
+  "incomeReviewUndated": "Datum offen",
+  "incomeReviewIncomplete": "Angaben fehlen",
+  "incomeReviewUndatedHint":
+      "Dividenden ohne Zahltag zählen nicht als überfällig.",
   "incomeEntryCount": "{n}",
   "incomeExpectedInterest": "Erwartete Zinsen",
   "incomeThisYear": "Dieses Jahr erhalten",
@@ -1426,7 +1431,7 @@ const Map<String, String> stringsDe = {
   "analysisViewSource": "Datenquelle anzeigen",
   "analysisEstimateHelp": "Nur als Referenz. Fehlende Trades oder Aktiensplits können zu einer Änderung der berechtigten Aktien führen. Bestätigen Sie Aktien und Steuern, bevor Sie eine Dividendenzahlung verbuchen.",
   "analysisConfirmReceipt": "Bestätigen Sie im nächsten Formular das tatsächliche Dividendenzahlungsdatum, die Währung, die Aktien, die Steuer und den Betrag. Bis zum Speichern wird nichts aufgezeichnet.",
-  "analysisDataNotice": "Bei den Dividendenplänen Dritter handelt es sich nicht um bestätigte Zahlungen. Es werden nur veröffentlichte Daten angezeigt; Zukünftige Dividenden sind nicht vorgesehen.",
+  "analysisDataNotice": "Prüfe Dividenden anhand des Zahltags, auch wenn das Ankündigungsdatum fehlt. Erfasse den Zahlungseingang manuell.",
   "analysisPartialData": "* Teilsumme: Fehlende Beträge, Anteile oder Wechselkurse sind ausgeschlossen.",
   "analysisSourceHelp": "Einige Quellen sind nicht verfügbar oder werden nicht unterstützt. Ein fehlender Zeitplan bedeutet nicht, dass es keine Dividende gibt.",
   "analysisUnavailable": "Vorübergehend nicht verfügbar",
@@ -1454,6 +1459,9 @@ const Map<String, String> stringsDe = {
   "analysisNoDividendAmount": "Dividendenbetrag fehlt",
   "analysisNoSourceAmount": "Betrag laut Quelle fehlt",
   "analysisNoCurrency": "Währung fehlt",
+  "analysisReferenceHelp": "Beträge mit ≈ zählen nicht zu den erwarteten Erträgen. Prüfe die vorausgefüllte Dividende je Aktie vor dem Speichern.",
+  "entryDividendReferenceHint":
+      "Schätzwert. Prüfe die tatsächliche Dividende je Aktie.",
   "analysisReferenceOnly": "Nur zur Orientierung",
   "analysisAmountReview": "Betrag prüfen",
   "analysisTapToFill": "Zum Übernehmen tippen",

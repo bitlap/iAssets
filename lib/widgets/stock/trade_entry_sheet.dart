@@ -1,3 +1,4 @@
+import '../../utils/dividend_analysis.dart';
 import '../common/scroll_edges.dart';
 import 'trade_execution_time_field.dart';
 import 'trading_account.dart';
@@ -217,6 +218,14 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
     if (_changingFee) return;
     _manualFee = true;
     setState(() {});
+  }
+
+  bool get _showReferenceHint {
+    final draft = widget.initialDividend;
+    return _addingDividend &&
+        draft is DividendRegistrationDraft &&
+        draft.approximate &&
+        _p == draft.amount;
   }
 
   bool get _futureReceipt =>
@@ -481,6 +490,10 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                           ),
                         AppFormFieldGroup(
                           key: const ValueKey('trade-price-group'),
+                          helper: _showReferenceHint
+                              ? L10n.t('entryDividendReferenceHint')
+                              : null,
+                          helperColor: AppColors.warningText,
                           label: _dividend
                               ? StockConfig.dividendAmountLabel
                               : StockConfig.editPriceHint,

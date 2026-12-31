@@ -336,6 +336,11 @@ const Map<String, String> stringsDa = {
   "incomeReviewEmpty": "Ingen indtægter til kontrol",
   "incomeReviewHint":
       "Betalings- eller udløbsdatoen er passeret uden registreret indbetaling.",
+  "stockActionWindow": "Aktiekort viser selskabshændelser til kontrol fra de seneste 30 dage og kommende hændelser i 90 dage fra i dag.",
+  "incomeReviewUndated": "Dato afventes",
+  "incomeReviewIncomplete": "Mangler oplysninger",
+  "incomeReviewUndatedHint":
+      "Udbytte uden betalingsdato tæller ikke som forfaldent.",
   "incomeEntryCount": "{n}",
   "incomeExpectedInterest": "Anslåede renter",
   "incomeThisYear": "Modtaget i år",
@@ -1424,7 +1429,7 @@ const Map<String, String> stringsDa = {
   "analysisViewSource": "Vis datakilde",
   "analysisEstimateHelp": "Kun reference. Manglende handler eller aktieopdelinger kan ændre berettigede aktier. Bekræft aktier og skat, før der registreres en udbyttebetaling.",
   "analysisConfirmReceipt": "Bekræft den faktiske udbyttebetalingsdato, valuta, aktier, skat og beløb i den næste formular. Der bliver ikke registreret noget, før du gemmer.",
-  "analysisDataNotice": "Tredjeparts udbytteplaner er ikke bekræftede betalinger. Kun offentliggjorte datoer vises; fremtidige udbytter forventes ikke.",
+  "analysisDataNotice": "Kontrollér udbytte efter betalingsdato, også når meddelelsesdatoen mangler. Registrer beløbet ved modtagelse.",
   "analysisPartialData": "* Delvis total: manglende beløb, aktier eller valutakurser er ekskluderet.",
   "analysisSourceHelp": "Nogle kilder er ikke tilgængelige eller understøttes ikke. En manglende tidsplan betyder ikke noget udbytte.",
   "analysisUnavailable": "Midlertidigt utilgængelig",
@@ -1453,6 +1458,9 @@ const Map<String, String> stringsDa = {
   "analysisNoDividendAmount": "Udbyttebeløb mangler",
   "analysisNoSourceAmount": "Beløb fra kilden mangler",
   "analysisNoCurrency": "Valuta mangler",
+  "analysisReferenceHelp": "Beløb med ≈ tæller ikke med i forventet indkomst. Kontrollér det forudfyldte udbytte pr. aktie, før du gemmer.",
+  "entryDividendReferenceHint":
+      "Vejledende beløb. Kontrollér det faktiske udbytte pr. aktie.",
   "analysisReferenceOnly": "Kun vejledende",
   "analysisAmountReview": "Kontrollér beløbet",
   "analysisTapToFill": "Tryk for at udfylde",

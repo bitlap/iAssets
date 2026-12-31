@@ -1,5 +1,5 @@
-• Pilih satu akaun dalam dompet. Pastikan hanya akaun itu dipaparkan dan jumlah di bahagian atas tidak berubah.
-• Tekan lama nama akaun yang dipendekkan untuk melihat nama penuh. Buka semula senarai dan pastikan akaun yang dipilih kelihatan.
+• Bandingkan dividen 30 hari lalu pada kad saham dan kalendar pendapatan. Semak juga tindakan korporat selama 90 hari mulai hari ini pada kad.
+• Buka dividen bertanda ≈. Ubah amaun sesaham yang diisi secara automatik dan pastikan peringatan hilang. Simpan dan semak bayaran.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

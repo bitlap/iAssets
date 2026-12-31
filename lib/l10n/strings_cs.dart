@@ -332,6 +332,11 @@ const Map<String, String> stringsCs = {
   "incomeReviewEmpty": "Žádné příjmy ke kontrole",
   "incomeReviewHint":
       "Datum výplaty nebo splatnosti již uplynulo a příjem není zaznamenán.",
+  "stockActionWindow": "Karty akcií ukazují neověřené firemní události za posledních 30 dní a plánované události na 90 dní ode dneška.",
+  "incomeReviewUndated": "Datum neurčeno",
+  "incomeReviewIncomplete": "Chybí údaje",
+  "incomeReviewUndatedHint":
+      "Dividendy bez data výplaty se nepočítají mezi zpožděné platby.",
   "incomeEntryCount": "{n}",
   "incomeExpectedInterest": "Odhadovaný úrok",
   "incomeThisYear": "Přijato letos",
@@ -1426,7 +1431,7 @@ const Map<String, String> stringsCs = {
   "analysisViewSource": "Zobrazit zdroj dat",
   "analysisEstimateHelp": "Pouze reference. Chybějící obchody nebo rozdělení akcií mohou změnit způsobilé akcie. Před zaúčtováním výplaty dividendy potvrďte akcie a daň.",
   "analysisConfirmReceipt": "V dalším formuláři potvrďte skutečné datum výplaty dividendy, měnu, akcie, daň a částku. Dokud neuložíte, nic se nezaznamená.",
-  "analysisDataNotice": "Rozvrhy dividend třetích stran nejsou potvrzenými platbami. Jsou zobrazena pouze publikovaná data; budoucí dividendy se nepředpokládají.",
+  "analysisDataNotice": "Dividendy ověřte podle data výplaty i bez data oznámení. Po přijetí platbu zapište.",
   "analysisPartialData": "* Částečný součet: chybějící částky, podíly nebo směnné kurzy jsou vyloučeny.",
   "analysisSourceHelp": "Některé zdroje jsou nedostupné nebo nepodporované. Chybějící harmonogram neznamená žádnou dividendu.",
   "analysisUnavailable": "Dočasně nedostupné",
@@ -1455,6 +1460,9 @@ const Map<String, String> stringsCs = {
   "analysisNoDividendAmount": "Výše dividendy není k dispozici",
   "analysisNoSourceAmount": "Částka ze zdroje není k dispozici",
   "analysisNoCurrency": "Měna není k dispozici",
+  "analysisReferenceHelp": "Částky označené ≈ se nezapočítávají do očekávaných příjmů. Před uložením ověřte předvyplněnou dividendu na akcii.",
+  "entryDividendReferenceHint":
+      "Orientační částka. Ověřte skutečnou dividendu na akcii.",
   "analysisReferenceOnly": "Pouze orientační",
   "analysisAmountReview": "Ověřte částku",
   "analysisTapToFill": "Klepnutím vyplníte",

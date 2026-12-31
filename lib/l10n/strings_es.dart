@@ -333,6 +333,11 @@ const Map<String, String> stringsEs = {
   "incomeReviewEmpty": "No hay ingresos por revisar",
   "incomeReviewHint":
       "Ya pasó la fecha de pago o vencimiento y no se ha registrado el cobro.",
+  "stockActionWindow": "Las tarjetas de acciones muestran eventos corporativos pendientes de los últimos 30 días y previstos para 90 días desde hoy.",
+  "incomeReviewUndated": "Fecha pendiente",
+  "incomeReviewIncomplete": "Faltan datos",
+  "incomeReviewUndatedHint":
+      "Los dividendos sin fecha de pago no cuentan como vencidos.",
   "incomeEntryCount": "{n}",
   "incomeExpectedInterest": "Intereses estimados",
   "incomeThisYear": "Cobrado este año",
@@ -1429,7 +1434,7 @@ const Map<String, String> stringsEs = {
   "analysisViewSource": "Ver fuente de datos",
   "analysisEstimateHelp": "Sólo referencia. Las operaciones faltantes o las divisiones de acciones pueden cambiar las acciones elegibles. Confirme las acciones y los impuestos antes de registrar un pago de dividendos.",
   "analysisConfirmReceipt": "Confirme la fecha real de pago del dividendo, la moneda, las acciones, los impuestos y el monto en el siguiente formulario. No se registra nada hasta que lo guardas.",
-  "analysisDataNotice": "Los calendarios de dividendos de terceros no son pagos confirmados. Sólo se muestran las fechas publicadas; No se proyectan dividendos futuros.",
+  "analysisDataNotice": "Revisa los dividendos por fecha de pago aunque falte la de anuncio. Registra los cobros al recibirlos.",
   "analysisPartialData": "* Total parcial: se excluyen importes faltantes, participaciones o tipos de cambio.",
   "analysisSourceHelp": "Algunas fuentes no están disponibles o no son compatibles. Un cronograma faltante no significa que no haya dividendos.",
   "analysisUnavailable": "No disponible temporalmente",
@@ -1458,6 +1463,9 @@ const Map<String, String> stringsEs = {
   "analysisNoDividendAmount": "Importe del dividendo no disponible",
   "analysisNoSourceAmount": "Importe de la fuente no disponible",
   "analysisNoCurrency": "Moneda no disponible",
+  "analysisReferenceHelp": "Los importes con ≈ se excluyen de los ingresos previstos. Antes de guardar, revisa el dividendo por acción que se ha rellenado automáticamente.",
+  "entryDividendReferenceHint":
+      "Importe orientativo. Comprueba el dividendo real por acción.",
   "analysisReferenceOnly": "Solo como referencia",
   "analysisAmountReview": "Revisar importe",
   "analysisTapToFill": "Toca para rellenar",
