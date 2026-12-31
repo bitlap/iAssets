@@ -20,12 +20,17 @@ class RunnerTests: XCTestCase {
   }
 
   @MainActor
-  func testContinuedReportUsesTitleOnly() throws {
+  func testContinuedReportSwitchesFromStatusToLocalizedPercent() throws {
     guard #available(iOS 26.0, *) else { throw XCTSkip("Requires iOS 26") }
-    for title in ["生成资讯报告", "生成综合报告", "生成趋势报告", "Generate news report"] {
-      let request = ContinuedReports.request(identifier: "org.bitlap.assets.report.0", title: title)
+    for title in ["资讯报告", "综合报告", "趋势报告", "News report"] {
+      let request = ContinuedReports.request(identifier: "org.bitlap.assets.report.0", title: title, subtitle: "Generating")
       XCTAssertEqual(request.title, title)
-      XCTAssertEqual(request.subtitle, "")
+      XCTAssertEqual(request.subtitle, "Generating")
+      for percent in [0, 1, 45, 99, 100] {
+        let label = ContinuedReports.progressTitle(title, percent: percent, locale: Locale(identifier: "zh-Hans"))
+        XCTAssertEqual(label, "\(title) · \(percent)%")
+      }
+      XCTAssertTrue(ContinuedReports.progressTitle(title, percent: 45, locale: Locale(identifier: "fr-FR")).hasSuffix("45 %"))
       XCTAssertEqual(request.strategy, .fail)
     }
   }
