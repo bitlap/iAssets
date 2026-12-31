@@ -96,7 +96,14 @@ final class ContinuedReports {
     var units: Int64 = 0
     var task: BGContinuedProcessingTask?
     var finished: Bool?
-    init(_ id: String) { self.id = id }
+    let title: String
+    let locale: Locale
+    var displayedPercent: Int?
+    init(_ id: String, title: String, locale: Locale) {
+      self.id = id
+      self.title = title
+      self.locale = locale
+    }
   }
 
   private var slots: [String] = []
@@ -137,19 +144,22 @@ final class ContinuedReports {
     }
   }
 
-  static func request(identifier: String, title: String) -> BGContinuedProcessingTaskRequest {
-    // iOS anchors the title to the icon. A subtitle extends below that centerline.
-    // Keep the system presentation single-line; detailed stages stay in the app.
-    let request = BGContinuedProcessingTaskRequest(identifier: identifier, title: title, subtitle: "")
+  static func progressTitle(_ title: String, percent: Int, locale: Locale) -> String {
+    let value = (Double(percent) / 100).formatted(.percent.precision(.fractionLength(0)).locale(locale))
+    return "\(title) · \(value)"
+  }
+
+  static func request(identifier: String, title: String, subtitle: String) -> BGContinuedProcessingTaskRequest {
+    let request = BGContinuedProcessingTaskRequest(identifier: identifier, title: title, subtitle: subtitle)
     // No queued replay: the existing Dart pipeline is the sole owner of work.
     request.strategy = .fail
     return request
   }
 
-  func begin(_ id: String, _ title: String) -> Bool {
+  func begin(_ id: String, title: String, subtitle: String, locale: Locale) -> Bool {
     guard let slot = slots.first(where: { jobs[$0] == nil }) else { return false }
-    let request = Self.request(identifier: slot, title: title)
-    jobs[slot] = Job(id)
+    let request = Self.request(identifier: slot, title: title, subtitle: subtitle)
+    jobs[slot] = Job(id, title: title, locale: locale)
     do {
       try BGTaskScheduler.shared.submit(request)
       return true
@@ -167,6 +177,12 @@ final class ContinuedReports {
 
   private func publish(_ job: Job) {
     guard let task = job.task else { return }
+    // Replace the initial status once the task starts. iOS controls the layout.
+    let percent = Int(job.units / 10)
+    if job.displayedPercent != percent {
+      job.displayedPercent = percent
+      task.updateTitle(Self.progressTitle(job.title, percent: percent, locale: job.locale), subtitle: "")
+    }
     task.progress.completedUnitCount = job.units
   }
 
@@ -181,7 +197,10 @@ final class ContinuedReports {
     jobs.removeValue(forKey: slot)
     task.expirationHandler = nil
     task.progress.cancellationHandler = nil
-    if success { task.progress.completedUnitCount = task.progress.totalUnitCount }
+    if success {
+      job.units = 1000
+      publish(job)
+    }
     task.setTaskCompleted(success: success)
   }
 }
@@ -432,7 +451,9 @@ final class ExploreBridge {
       // A continued task always provides system UI. Never start a second
       // activity when the scheduler accepts the same report.
       if #available(iOS 26.0, *), UserDefaults.standard.usesSystemReportProgress,
-         ContinuedReports.shared.begin(id, title) {
+         ContinuedReports.shared.begin(id, title: args["shortTitle"] as? String ?? title,
+                                       subtitle: subtitle,
+                                       locale: (args["locale"] as? String).map { Locale(identifier: $0) } ?? .current) {
         return result(id)
       }
       if #available(iOS 16.2, *), let cancel = args["cancel"] as? String,
