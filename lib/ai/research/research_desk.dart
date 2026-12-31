@@ -942,7 +942,8 @@ class ResearchDesk extends ChangeNotifier {
       ProService.instance.addListener(_syncBadge);
       _syncBadge();
     }
-    exploreChannel.setMethodCallHandler((call) async {
+    final channel = Platform.isAndroid ? androidReportChannel : exploreChannel;
+    channel.setMethodCallHandler((call) async {
       if (call.method == 'manualReportStopped') {
         for (final task in _manual.values.toList()) {
           if (task._requestId == call.arguments) task.cancel();

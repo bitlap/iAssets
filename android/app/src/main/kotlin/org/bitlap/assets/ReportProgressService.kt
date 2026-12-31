@@ -22,7 +22,7 @@ import java.util.Locale
 
 // A foreground lease for the current Flutter engine. Never enqueue a second model request.
 class ReportProgressBridge(private val context: Context, messenger: BinaryMessenger) {
-    private val channel = MethodChannel(messenger, "org.bitlap.assets/explore")
+    private val channel = MethodChannel(messenger, "org.bitlap.assets/report-progress")
 
     init {
         channel.setMethodCallHandler { call, result ->

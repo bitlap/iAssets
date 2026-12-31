@@ -18,6 +18,9 @@ void main() {
   setUp(
     () => messenger.setMockMethodCallHandler(exploreChannel, (_) async => null),
   );
+  tearDown(
+    () => messenger.setMockMethodCallHandler(androidReportChannel, null),
+  );
   tearDown(() => messenger.setMockMethodCallHandler(exploreChannel, null));
 
   void background(WidgetTester tester) {
@@ -45,7 +48,7 @@ void main() {
     (tester) async {
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       final calls = <String>[];
-      messenger.setMockMethodCallHandler(exploreChannel, (call) async {
+      messenger.setMockMethodCallHandler(androidReportChannel, (call) async {
         calls.add(call.method);
         expect(call.arguments['id'], 'android');
         if (call.method == 'beginManualReport') {
@@ -85,7 +88,7 @@ void main() {
     tester,
   ) async {
     final methods = <String>[];
-    messenger.setMockMethodCallHandler(exploreChannel, (call) async {
+    messenger.setMockMethodCallHandler(androidReportChannel, (call) async {
       methods.add(call.method);
       return null;
     });

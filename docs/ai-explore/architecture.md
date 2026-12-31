@@ -256,7 +256,7 @@ flowchart TB
 
 [手动任务](../../lib/ai/research/manual_report.dart)由 Dart 执行一次。进度通道只传任务 ID、语言、通用文案和进度，不包含资产、模型密钥或报告正文。
 
-[Android 前台服务](../../android/app/src/main/kotlin/org/bitlap/assets/ReportProgressService.kt)只在用户发起手动报告时申请 `dataSync` 执行时间。多个任务共用服务，每个任务独立更新通知，500 毫秒内合并进度变化。Android 16 起检查 [Live Updates](https://developer.android.com/develop/ui/views/notifications/live-update) 权限，允许时申请提升同一条通知。系统决定实际展示位置。旧系统或未获提升时使用普通进度通知。取消操作通过不可变 PendingIntent 和非导出接收器按 ID 返回 Dart。
+[Android 前台服务](../../android/app/src/main/kotlin/org/bitlap/assets/ReportProgressService.kt)只在用户发起手动报告时申请 `dataSync` 执行时间。进度和取消使用独立的 `org.bitlap.assets/report-progress` 通道，避免覆盖密钥和提醒调度。多个任务共用服务，每个任务独立更新通知，500 毫秒内合并进度变化。Android 16 起检查 [Live Updates](https://developer.android.com/develop/ui/views/notifications/live-update) 权限，允许时申请提升同一条通知。系统决定实际展示位置。旧系统或未获提升时使用普通进度通知。取消操作通过不可变 PendingIntent 和非导出接收器按 ID 返回 Dart。
 
 服务启动被拒时仍执行原任务，不保证后台完成。Android 保留 45 秒模型请求超时，系统服务限时到期时停止相关任务。最后一个任务结束即停止服务。从最近任务移除 App 或进程终止后不重启服务，不交给 WorkManager 重发。定时任务仍由 WorkManager 调度。
 

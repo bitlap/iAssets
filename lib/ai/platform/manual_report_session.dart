@@ -11,8 +11,14 @@ import 'research_channel.dart';
 /// A single Dart pipeline owns each request. The mobile host only extends its
 /// execution time and mirrors non-sensitive, localized progress.
 class ManualReportSession {
-  ManualReportSession._(this._id, this._hasProgress, this._pauseDeadline);
+  ManualReportSession._(
+    this._channel,
+    this._id,
+    this._hasProgress,
+    this._pauseDeadline,
+  );
 
+  final MethodChannel _channel;
   final String? _id;
   final bool _hasProgress;
   final bool _pauseDeadline;
@@ -37,9 +43,10 @@ class ManualReportSession {
     String? shortTitle,
     bool android = false,
   }) async {
+    final channel = android ? androidReportChannel : exploreChannel;
     String? id;
     try {
-      id = await exploreChannel.invokeMethod<String>('beginManualReport', {
+      id = await channel.invokeMethod<String>('beginManualReport', {
         'id': requestId,
         if (android) 'channel': L10n.t('reportDisplay'),
         'title': title,
@@ -53,7 +60,7 @@ class ManualReportSession {
     } on MissingPluginException {
       // A host without background execution support.
     }
-    return ManualReportSession._(id, id == requestId, !android);
+    return ManualReportSession._(channel, id, id == requestId, !android);
   }
 
   int _start = 0, _end = 1000, _units = 0;
@@ -94,7 +101,7 @@ class ManualReportSession {
   Future<void> _signal(String name, Map<String, Object> fields) async {
     if (_id == null) return;
     try {
-      await exploreChannel.invokeMethod<void>(name, {'id': _id, ...fields});
+      await _channel.invokeMethod<void>(name, {'id': _id, ...fields});
     } on PlatformException {
       // A system UI update must not fail the model request.
     } on MissingPluginException {
