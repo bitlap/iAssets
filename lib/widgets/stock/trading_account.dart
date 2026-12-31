@@ -148,7 +148,20 @@ class TradingAccountFilter extends StatelessWidget {
       items: [
         DropdownMenuItem(value: null, child: Text(L10n.allStockAccounts)),
         for (final id in ids)
-          DropdownMenuItem(value: id, child: TradingAccountLabel(id)),
+          DropdownMenuItem(
+            value: id,
+            child: AccountFilterLabel(
+              name: accountName(id),
+              icon: switch (Institution.find(id)) {
+                final item? => InstitutionIcon(item, size: 20),
+                null => Icon(
+                  Icons.account_balance_outlined,
+                  size: 20,
+                  color: AppColors.textSecondary,
+                ),
+              },
+            ),
+          ),
       ],
     );
   }

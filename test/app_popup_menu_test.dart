@@ -8,6 +8,36 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  testWidgets('菜单在同一帧重复触发只打开一次，取消后可以重开', (tester) async {
+    var opens = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: AppPopupMenuButton<int>(
+            constraints: const BoxConstraints(maxWidth: 160),
+            icon: const Icon(Icons.more_horiz),
+            itemBuilder: (_) => const [
+              PopupMenuItem(value: 1, child: Text('Item')),
+            ],
+            onOpened: () => opens++,
+            onSelected: (_) {},
+          ),
+        ),
+      ),
+    );
+    final open = tester.widget<IconButton>(find.byType(IconButton)).onPressed!;
+    open();
+    open();
+    await tester.pumpAndSettle();
+    expect(opens, 1);
+    await tester.tapAt(const Offset(500, 400));
+    await tester.pumpAndSettle();
+    expect(find.text('Item'), findsNothing);
+    open();
+    await tester.pumpAndSettle();
+    expect(opens, 2);
+  });
+
   final button = find.byType(AppPopupMenuButton<int>);
   final menu = find.byWidgetPredicate(
     (w) => w is Material && w.type == MaterialType.card,

@@ -1,6 +1,8 @@
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../common/app_tap_surface.dart';
+
 /// At fit scale, leave vertical scrolling to the surrounding page.
 class _MapScale extends ScaleGestureRecognizer {
   bool zoomed = false;
@@ -48,6 +50,9 @@ class _ZoomableHeatmapState extends State<ZoomableHeatmap> {
           offset = bounded(focus - point * scale, size);
         });
       }
+
+      String target(double next) =>
+          '${(next.clamp(1.0, maxScale) * 100).round()}%';
 
       void step(double next) {
         final center = size.center(Offset.zero);
@@ -112,22 +117,25 @@ class _ZoomableHeatmapState extends State<ZoomableHeatmap> {
             children: [
               IconButton(
                 key: const ValueKey('heat-minus'),
+                tooltip: '−  ${target(scale / 2)}',
                 icon: const Icon(Icons.remove, size: 18),
                 onPressed: scale > 1 ? () => step(scale / 2) : null,
               ),
-              InkWell(
-                key: const ValueKey('heat-fit'),
-                onTap: () => step(1),
-                child: SizedBox(
-                  width: 54,
-                  height: 44,
-                  child: Center(
-                    child: FittedBox(child: Text('${(scale * 100).round()}%')),
+              Tooltip(
+                message: target(1),
+                child: AppTapSurface(
+                  key: const ValueKey('heat-fit'),
+                  onTap: scale > 1 ? () => step(1) : null,
+                  child: SizedBox(
+                    width: 54,
+                    height: 44,
+                    child: Center(child: FittedBox(child: Text(target(scale)))),
                   ),
                 ),
               ),
               IconButton(
                 key: const ValueKey('heat-plus'),
+                tooltip: '+  ${target(scale * 2)}',
                 icon: const Icon(Icons.add, size: 18),
                 onPressed: scale < maxScale ? () => step(scale * 2) : null,
               ),

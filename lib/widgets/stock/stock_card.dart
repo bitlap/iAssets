@@ -84,9 +84,9 @@ class StockCard extends StatelessWidget {
             button: true,
             expanded: isExpanded,
             label: '${stock.companyName} ${stock.symbol}',
-            child: GestureDetector(
+            child: AppTapSurface(
               onTap: onExpandTap,
-              behavior: HitTestBehavior.opaque,
+              scaleOnPress: false,
               child: Column(
                 children: [
                   Row(

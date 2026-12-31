@@ -1,5 +1,5 @@
-• Start in iOS 26 of nieuwer handmatig een overzichts-, nieuws- of trendrapport en ga naar een andere app.
-• Controleer beide voortgangsweergaven op het Dynamic Island en het toegangsscherm. Annuleer en controleer of het rapport niet opnieuw wordt aangemaakt.
+• Kies één rekening in de portemonnee. Controleer of alleen die rekening wordt getoond en het totaalbedrag bovenaan gelijk blijft.
+• Houd een afgekorte rekeningnaam ingedrukt om de volledige naam te zien. Open de lijst opnieuw en controleer of de gekozen rekening in beeld is.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

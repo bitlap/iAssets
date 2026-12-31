@@ -45,7 +45,7 @@ Widget buildPercentSelector(
               );
             }).toList(),
           );
-          if (result != null) onChanged(result);
+          if (btnCtx.mounted && result != null) onChanged(result);
         },
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),

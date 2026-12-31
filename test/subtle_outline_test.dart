@@ -53,20 +53,35 @@ void main() {
           findsNothing,
         );
         final idle = fill();
-        fills.add(idle);
-        expect(idle, isNot(AppColors.surfaceMuted));
+        expect(idle, AppColors.surfaceMuted);
         expect(
           tester
               .widget<Icon>(find.byIcon(Icons.keyboard_arrow_down_rounded))
               .color,
-          accent,
+          AppColors.textSecondary,
         );
         final height = tester.getSize(field).height;
         for (final label in ['银行', '全部账户']) {
           await tester.tap(field);
           await tester.pumpAndSettle();
+          final check = find.byIcon(Icons.check);
+          expect(tester.widget<Icon>(check).color, accent);
+          final background = find.ancestor(
+            of: check,
+            matching: find.byWidgetPredicate(
+              (w) =>
+                  w is Container &&
+                  w.decoration is BoxDecoration &&
+                  (w.decoration as BoxDecoration).color ==
+                      accent.withValues(
+                        alpha: brightness == Brightness.dark ? .12 : .07,
+                      ),
+            ),
+          );
+          expect(background, findsOneWidget);
           await tester.tap(find.text(label));
           await tester.pumpAndSettle();
+          if (label == "银行") fills.add(fill());
           expect(fill(), label == '银行' ? isNot(idle) : equals(idle));
           expect(tester.getSize(field).height, height);
           expect(

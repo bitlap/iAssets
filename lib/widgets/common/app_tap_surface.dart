@@ -9,12 +9,14 @@ class AppTapSurface extends StatefulWidget {
   final Widget child;
   final BorderRadius borderRadius;
   final bool scaleOnPress;
+  final bool? selected;
   final Size minimumSize;
   const AppTapSurface({
     super.key,
     required this.onTap,
     required this.child,
     this.scaleOnPress = true,
+    this.selected,
     this.minimumSize = const Size(44, 44),
     this.borderRadius = const BorderRadius.all(Radius.circular(12)),
   });
@@ -27,6 +29,7 @@ class _AppTapSurfaceState extends State<AppTapSurface> {
   @override
   Widget build(BuildContext context) => Semantics(
     button: true,
+    selected: widget.selected,
     enabled: widget.onTap != null,
     child: ConstrainedBox(
       constraints: BoxConstraints(

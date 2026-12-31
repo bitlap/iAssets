@@ -30,6 +30,7 @@ import '../common/sensitive_text.dart';
 import 'add_exchange_sheet.dart';
 import 'crypto_text.dart';
 import 'crypto_style.dart';
+import 'exchange_icon.dart';
 import '../../services/pro_service.dart';
 import '../pro/pro_page.dart';
 
@@ -348,11 +349,10 @@ class CryptoPageState extends State<CryptoPage>
                               ...connections.map(
                                 (c) => DropdownMenuItem(
                                   value: c.id,
-                                  child: Text(
-                                    '${cryptoExchangeName(c.exchange)}-${c.name}',
-                                    maxLines: 1,
-                                    softWrap: false,
-                                    overflow: TextOverflow.ellipsis,
+                                  child: AccountFilterLabel(
+                                    icon: ExchangeIcon(c.exchange),
+                                    name:
+                                        '${cryptoExchangeName(c.exchange)} · ${c.name}',
                                   ),
                                 ),
                               ),
@@ -491,6 +491,7 @@ class CryptoPageState extends State<CryptoPage>
     return appOptionTile(
       key: ValueKey('account-option-${connection?.id}'),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+      leading: connection == null ? null : ExchangeIcon(connection.exchange),
       title: AppMenuSelection(
         selected: selected,
         child: Column(

@@ -531,7 +531,9 @@ void main() {
         );
         expect(tester.widget<InstitutionIcon>(icon).item.id, 'CMB');
         expect(tester.getSize(icon), const Size.square(20));
-        await tester.tap(bank);
+        await tester.tap(
+          find.ancestor(of: bank, matching: find.byType(PopupMenuItem<int>)),
+        );
       } else {
         await tester.tap(find.text((option as Text).data!).last);
       }

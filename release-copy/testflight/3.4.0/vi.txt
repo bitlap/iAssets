@@ -1,5 +1,5 @@
-• Trên iOS 26 trở lên, hãy tự bắt đầu tạo báo cáo tổng hợp, tin tức hoặc xu hướng rồi chuyển sang ứng dụng khác.
-• Kiểm tra cả hai kiểu hiển thị tiến độ trên Dynamic Island và Màn hình khóa. Hủy tạo báo cáo và xác nhận quá trình không tự khởi động lại.
+• Chọn một tài khoản trong ví. Kiểm tra xem chỉ tài khoản đó được hiển thị và tổng số tiền ở đầu màn hình vẫn giữ nguyên.
+• Nhấn giữ tên tài khoản bị rút gọn để xem tên đầy đủ. Mở lại danh sách và kiểm tra xem tài khoản đã chọn có hiển thị trên màn hình không.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

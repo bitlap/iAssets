@@ -1,5 +1,5 @@
-• No iOS 26 ou posterior, inicie manualmente um relatório de síntese, notícias ou tendências e troque de app.
-• Teste os dois indicadores de progresso na Dynamic Island e na Tela Bloqueada. Cancele a geração e confira se ela não reinicia.
+• Selecione uma conta na carteira. Confira se apenas essa conta aparece e se o total no topo da tela continua o mesmo.
+• Toque no nome abreviado de uma conta e mantenha o dedo pressionado para ver o nome completo. Abra a lista novamente e confira se a conta selecionada está visível.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

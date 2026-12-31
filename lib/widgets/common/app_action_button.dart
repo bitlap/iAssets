@@ -63,10 +63,7 @@ class _AppActionButtonState extends State<AppActionButton> {
     if (_pending || widget.loading || widget.onTap == null) return;
     final result = widget.onTap!();
     if (result is! Future) return;
-    if (!widget.autoLoading) {
-      await result;
-      return;
-    }
+    // 自管加载提示的表单同样需要防止重复提交。
     if (mounted) setState(() => _pending = true);
     try {
       await result;
@@ -77,8 +74,8 @@ class _AppActionButtonState extends State<AppActionButton> {
 
   @override
   Widget build(BuildContext context) {
-    final busy = _pending || widget.loading;
-    final enabled = widget.onTap != null && !busy;
+    final busy = (_pending && widget.autoLoading) || widget.loading;
+    final enabled = widget.onTap != null && !_pending && !widget.loading;
     final style =
         AppButtonStyle.filled(
           busy: busy,

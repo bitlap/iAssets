@@ -1,5 +1,5 @@
-• W systemie iOS 26 lub nowszym uruchom ręcznie tworzenie raportu zbiorczego, raportu z wiadomości lub raportu trendów i przejdź do innej aplikacji.
-• Sprawdź oba wskaźniki postępu na Dynamic Island i ekranie blokady. Anuluj tworzenie raportu i sprawdź, czy nie rozpocznie się ponownie.
+• Wybierz jedno konto w portfelu. Sprawdź, czy widać tylko to konto, a suma u góry ekranu się nie zmienia.
+• Przytrzymaj skróconą nazwę konta, aby zobaczyć ją w całości. Otwórz listę ponownie i sprawdź, czy widać wybrane konto.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

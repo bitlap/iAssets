@@ -1112,7 +1112,7 @@ Widget _durationSelector(int selected, ValueChanged<int> onChanged) {
               );
             }).toList(),
           );
-          if (result != null) onChanged(result);
+          if (btnCtx.mounted && result != null) onChanged(result);
         },
         child: Container(
           constraints: const BoxConstraints(minHeight: 48),
@@ -1120,7 +1120,7 @@ Widget _durationSelector(int selected, ValueChanged<int> onChanged) {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: AppColors.surface,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: AppColors.controlBorder,
               width: AppBorders.width,

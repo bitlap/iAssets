@@ -1,5 +1,5 @@
-• iOS 26 veya daha yeni bir sürümde özet, haber veya eğilim raporunu elle başlatıp başka bir uygulamaya geçin.
-• Dynamic Island ve Kilitli Ekran’da her iki ilerleme göstergesini de deneyin. İptal ettikten sonra rapor oluşturmanın yeniden başlamadığını kontrol edin.
+• Cüzdanda bir hesap seçin. Yalnızca o hesabın göründüğünü ve üstteki toplam tutarın değişmediğini kontrol edin.
+• Tamamını görmek için kısaltılmış hesap adına basılı tutun. Listeyi yeniden açıp seçtiğiniz hesabın göründüğünü kontrol edin.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler hesap verilerini içeren biçim 4 yedeklerini içe aktaramaz. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

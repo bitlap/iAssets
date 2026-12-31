@@ -699,6 +699,14 @@ void main() {
     expect(canSave(), isTrue);
     expect(report.remembers(agent), isTrue);
     await reopenMemory();
+    final memoryIcon = t.widget<Icon>(
+      find.descendant(
+        of: key('report-memory'),
+        matching: find.byIcon(Icons.psychology_outlined),
+      ),
+    );
+    expect(memoryIcon.size, 18);
+    expect(memoryIcon.color, AppColors.accent);
     expect(t.widget<SwitchListTile>(key('report-memory')).value, isTrue);
     expect(canSave(), isFalse);
     await tap('report-memory');

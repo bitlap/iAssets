@@ -35,6 +35,7 @@ import 'package:assets/services/exchange_rate_service.dart';
 import 'package:assets/widgets/crypto/crypto_page.dart';
 import 'package:assets/widgets/crypto/crypto_text.dart';
 import 'package:assets/widgets/crypto/add_exchange_sheet.dart';
+import 'package:assets/widgets/crypto/exchange_icon.dart';
 import 'package:assets/widgets/asset/asset_header.dart';
 
 import 'crypto_store_test.dart' as fixtures;
@@ -44,6 +45,25 @@ import 'package:http/testing.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  testWidgets('交易所图标从本地资源加载，保持统一尺寸', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Row(
+            children: [
+              for (final exchange in CryptoExchange.values)
+                ExchangeIcon(exchange),
+            ],
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    for (final icon in find.byType(ExchangeIcon).evaluate()) {
+      expect(icon.size, const Size.square(20));
+    }
+    expect(tester.takeException(), isNull);
+  });
   late Directory testDirectory;
   setUpAll(
     () => testDirectory = Directory.systemTemp.createTempSync(
@@ -989,8 +1009,12 @@ void main() {
         final fieldRect = tester.getRect(filterField);
         await tester.tap(filterField);
         await tester.pumpAndSettle();
-        expect(find.text('Binance-Account'), findsOneWidget);
-        final option = find.text('Binance-$longName').last;
+        expect(find.text('Binance · Account'), findsOneWidget);
+        final option = find.text('Binance · $longName').last;
+        expect(find.byType(ExchangeIcon), findsNWidgets(2));
+        expect(tester.widget<Text>(option).maxLines, 1);
+        expect(tester.widget<Text>(option).overflow, TextOverflow.ellipsis);
+        expect(findTooltip('Binance · $longName'), findsOneWidget);
         final optionRect = tester.getRect(option);
         expect(optionRect.left, greaterThanOrEqualTo(0));
         expect(optionRect.right, lessThanOrEqualTo(320));
@@ -1019,7 +1043,7 @@ void main() {
         expect(tester.takeException(), isNull);
         await tester.tap(option);
         await tester.pumpAndSettle();
-        expect(find.text('Binance-$longName'), findsWidgets);
+        expect(find.text('Binance · $longName'), findsWidgets);
         expect(find.text(r'$1,250.00'), findsOneWidget);
         expect(find.text(r'$1,050.00'), findsNothing);
         expect(find.text(r'$200'), findsOneWidget);
