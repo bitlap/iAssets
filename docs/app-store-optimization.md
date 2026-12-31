@@ -24,7 +24,7 @@
 
 2026-12-12 按用户确认将方案落实到仓库：33种 App 语言的名称、副标题、推广文本和描述首屏已统一维护；三语手机与 iPad 共36张展示图已替换 `docs/images/` 原路径，两份 README 使用对应语言和新顺序。随后经用户明确授权，已撤回旧审核，保存32个locale的文案和384张展示图并重新送审，后台回读见[本轮发布记录](release-checks/3.0.0-55-aso.md)。后续[状态回读](release-checks/3.0.0-55-age-rating.md)确认 3.0.0 已通过审核并可供分发。
 
-标题、副标题和推广文本维护在 [metadata.json](../release-copy/app_store/metadata.json)，关键词继续使用 [keywords.json](../release-copy/app_store/keywords.json)，描述继续使用各语言 `.txt`，避免关键词出现两份来源。`metadata.json` 是本地维护格式，发布时按字段映射为 Apple 的 `name`、`subtitle`、`promotionalText`，不能直接将整个文件发送给 API。31 种 App 语言对应 32 个商店地区，英文文案供 en-US 和 en-GB 共用。仅维护可映射到 App Store Connect 的语言。
+标题、副标题和推广文本维护在 [metadata.json](../release-copy/app_store/metadata.json)，关键词继续使用 [keywords.json](../release-copy/app_store/keywords.json)，描述继续使用各语言 `.txt`，避免关键词出现两份来源。`metadata.json` 是本地维护格式，发布时按字段映射为 Apple 的 `name`、`subtitle`、`promotionalText`，不能直接将整个文件发送给 API。31 种 App 语言对应 32 个商店地区，en-US 和 en-GB 共用描述，推广文本分开维护。仅维护可映射到 App Store Connect 的语言。
 
 ## 已发现的问题与调整
 
@@ -42,17 +42,19 @@
 | 日本語 | iAssets - 資産管理と投資記録 | 株式・投資信託・配当金・定期預金の満期通知 |
 | 한국어 | iAssets - 자산 관리 | 주식, 펀드, 배당금과 예금 만기 알림 |
 
-3.4.0 的 31 种语言描述先展示核心功能。32 个地区推广文本突出股票、基金、加密货币和存款，注明加密货币为 Pro 只读功能。预测排在收益日历之后，订阅方案放在功能介绍之后。模型对比与回测沿用应用术语，各语言关键词按 100 字节限制取舍。六项主功能之后简述 AI 投研、本地存储、iCloud、小组件与 Pro 权益。简繁中文名称已包含基金，关键词改用 ETF。商店副标题中的「股息日历」对应 App 内的「收益日历」。
+## 3.4.0 本地文案
+
+英文名称为 iAssets: Portfolio Tracker，副标题为 Stocks, ETFs & Dividends。美、英、德、法的推广文本突出跨账户跟踪、核对股息或按本地货币汇总。手动记账无需连接券商。31 种语言的产品描述先介绍基础功能，再说明 Pro 功能和购买方案。
 
 - [搜索样本](../test/fixtures/stock_search_global.json)和[市场映射](../lib/utils/market_util.dart)区分基金、ETF 和股票。只描述可搜索、记录的品种，不承诺覆盖所有基金或自动更新全部净值。
 - 收益日历、月均收益和定期利息对照各语言的 `analysisCalendar`、`incomeMonthlyAverage`、`incomeTermInterest` 与[收入说明](dividend-analysis.md)。持仓盈亏与税后股息分开显示。证券与币安术语沿用[金融术语依据](localization.md#金融术语依据)及原有只读查询文案。
-- 按 [Pro 说明](pro.md)标明币安只读查询、手动导入导出及数量限制，区分[可选的 iCloud 同步](sync-storage.md)与手动备份。未修改 App 内金融字段。
+- 按 [Pro 说明](pro.md)标明币安只读查询、手动导入导出及数量限制，区分[可选的 iCloud 同步](sync-storage.md)与手动备份。
 
 本地结构校验不涵盖母语审校或商店回读。选词依据产品功能，尚无搜索量或转化率数据验证效果。
 
 ## 展示图
 
-简中、繁中和英文各有 iPhone、iPad 两组，每组六张，合计 36 张。用浅色主题和演示数据，完整保留界面。第 2 张说明实收需手动核对，第 3 张介绍资产预测，第 5 张说明加密货币只读访问。官网和根目录 README 使用同一批未排版原图。
+简中、繁中和英文各有 iPhone、iPad 两组，每组六张，合计 36 张。用浅色主题和演示数据，完整保留界面。第 2 张说明实收需手动核对，第 3 张介绍股票，第 4 张介绍资产预测，第 5 张说明加密货币只读访问。官网和根目录 README 使用同一批未排版原图。
 
 ## 图片维护与复现
 

@@ -152,7 +152,7 @@ Android 构建成功后，[APK 同步工作流](../.github/workflows/android-pre
 
 ## App Store 与 TestFlight 文案
 
-App Store 产品描述和 TestFlight Beta 产品描述使用 `release-copy/app_store/<App 语言代码>.txt`。产品描述先列总览、收益日历、股票与基金、存款与理财、隐私与同步、设备支持，再列资产预测、加密货币和 AI 投研。标题只保留功能名和适用的 Pro 标记。TestFlight 以推广文本开场，仅在总览正文与推广文本相同时省略重复段落，并去掉商店购买方案。名称、副标题与推广文本使用同目录 `metadata.json`，其中 31 种 App 语言对应 32 个商店地区，英美共用英文。使用前运行发布文案检查。重要功能变更同时维护全部语言的产品描述与 `keywords.json`，不得仅更新版本日志或测试重点；每次发布比较本地来源与后台现状，按授权更新并回读共享产品描述。版本更新说明只维护 `changelog/<版本>.md` 的中简、中繁、英文三段；App Store/TestFlight 发布时按平台需要另行翻译其他语言，译文及回读结果保存在本次发布证据目录，不要求写回版本日志。
+App Store 产品描述和 TestFlight Beta 产品描述使用 `release-copy/app_store/<App 语言代码>.txt`。产品描述先列总览、收益日历、股票与基金、存款与理财、隐私与同步、设备支持，再列资产预测、加密货币和 AI 投研。标题只保留功能名和适用的 Pro 标记。TestFlight 以推广文本开场，仅在总览正文与推广文本相同时省略重复段落，并去掉商店购买方案。名称、副标题与推广文本使用同目录 `metadata.json`，其中 31 种 App 语言对应 32 个商店地区，英美共用描述，推广文本按地区单独维护。使用前运行发布文案检查。重要功能变更同时维护全部语言的产品描述与 `keywords.json`，不得仅更新版本日志或测试重点；每次发布比较本地来源与后台现状，按授权更新并回读共享产品描述。版本更新说明只维护 `changelog/<版本>.md` 的中简、中繁、英文三段；App Store/TestFlight 发布时按平台需要另行翻译其他语言，译文及回读结果保存在本次发布证据目录，不要求写回版本日志。
 
 TestFlight 的 What to Test 保留两条测试重点与必要限制，可按构建选择省略重复的版本日志。生成方式、历史构建保护和翻译规则见 [测试说明维护](../release-copy/testflight/README.md)。
 
@@ -211,7 +211,7 @@ StoreKit 2 交易在设备端验证，应用启动、回到前台、收到交易
 
 只复查股票时使用 `--stock-pages`，保持所有股票卡片收起。复查更多页面时使用 `--review`，额外截取现货余额、合约仓位和股息记录。窄屏再单独截平仓和资产变更记录，宽屏在主页右侧展示。两种复查模式互斥，请单独指定输出目录，正式排版仍用标准六场景。
 
-展示图统一按总览、收益日历、资产预测、股票、加密货币、钱包排序。`scripts/app_store/screenshots.json` 维护三语标题与说明，`screenshot.html` 负责手机/iPad版式。使用完整真实界面等比例排版，不重绘行情或功能。仓库只保留官网和根目录 README 共用的 36 张 iOS 原图 WebP 与 36 张 Android 原图 PNG；除项目根目录的 README 及其译版外，其他 Markdown 不嵌入截图或链接截图文件。验收截图放在本地忽略目录 `output/`。
+展示图统一按总览、收益日历、股票、资产预测、加密货币、钱包排序。`scripts/app_store/screenshots.json` 维护三语标题与说明，`screenshot.html` 负责手机/iPad版式。使用完整真实界面等比例排版，不重绘行情或功能。仓库只保留官网和根目录 README 共用的 36 张 iOS 原图 WebP 与 36 张 Android 原图 PNG；除项目根目录的 README 及其译版外，其他 Markdown 不嵌入截图或链接截图文件。验收截图放在本地忽略目录 `output/`。
 
 将手机和 iPad 的采集结果分别保存到 `output/readme-refresh/iphone-17-pro` 和 `output/readme-refresh/ipad-air-13`。两台设备使用同一干净提交，保留各自的 `captures.json`。原图校验需要 Python 3.9+ 和 Pillow。以下命令只更新本地素材，使用原始截图避免重复加标题。
 
