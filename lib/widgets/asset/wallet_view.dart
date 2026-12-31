@@ -105,21 +105,18 @@ extension _WalletView on AssetsPageState {
               for (final (index, account) in accounts.indexed)
                 DropdownMenuItem(
                   value: account.id,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    spacing: AppLayout.sectionGap,
-                    children: [
-                      if (Institution.find(account.institutionId)
-                          case final item?)
-                        InstitutionIcon(item, size: 20),
-                      Flexible(
-                        child: Text(
-                          counts[labels[index]] == 1
-                              ? labels[index]
-                              : '${labels[index]} · ${index + 1}',
-                        ),
+                  child: AccountFilterLabel(
+                    name: counts[labels[index]] == 1
+                        ? labels[index]
+                        : '${labels[index]} · ${index + 1}',
+                    icon: switch (Institution.find(account.institutionId)) {
+                      final item? => InstitutionIcon(item, size: 20),
+                      null => Icon(
+                        Icons.account_balance_wallet_outlined,
+                        size: 20,
+                        color: AppColors.textSecondary,
                       ),
-                    ],
+                    },
                   ),
                 ),
             ],

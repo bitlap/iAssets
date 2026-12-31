@@ -1,5 +1,5 @@
-• În iOS 26 sau o versiune ulterioară, pornește manual un raport de sinteză, de știri sau de tendințe și treci la altă aplicație.
-• Verifică ambele moduri de afișare pe Dynamic Island și pe ecranul blocat. Anulează generarea raportului și verifică dacă rămâne oprită.
+• Selectați un cont din portofel. Verificați dacă apare doar acel cont și dacă totalul din partea de sus rămâne neschimbat.
+• Țineți apăsat pe numele prescurtat al unui cont pentru a-l vedea integral. Redeschideți lista și verificați dacă este vizibil contul selectat.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

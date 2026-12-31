@@ -729,9 +729,9 @@ class _NewsState extends State<_News>
                 style: _ExploreText.detail,
               )
             else
-              GestureDetector(
+              AppTapSurface(
                 key: const ValueKey('latest-report'),
-                behavior: HitTestBehavior.opaque,
+                scaleOnPress: false,
                 onTap: () => _report(latest),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,

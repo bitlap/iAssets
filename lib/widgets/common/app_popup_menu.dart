@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import 'app_glass.dart';
 import 'app_button_style.dart';
 
+const appMenuTransitionMs = 180;
+
 /// 根据菜单实际高度决定展开方向，保留原有 PopupMenuItem 的选择和返回行为。
 Future<T?> showAppMenu<T>({
   required BuildContext context,
@@ -72,7 +74,7 @@ Future<T?> showAnchoredPanel<T>({
     barrierDismissible: true,
     barrierLabel: MaterialLocalizations.of(context).menuDismissLabel,
     barrierColor: Colors.transparent,
-    transitionDuration: AppButtonStyle.duration(context, 180),
+    transitionDuration: AppButtonStyle.duration(context, appMenuTransitionMs),
     transitionBuilder: (context, animation, secondary, child) => FadeTransition(
       opacity: CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
       child: child,
@@ -198,7 +200,7 @@ class _MenuLayout extends SingleChildLayoutDelegate {
       preferAbove != oldDelegate.preferAbove;
 }
 
-class AppPopupMenuButton<T> extends StatelessWidget {
+class AppPopupMenuButton<T> extends StatefulWidget {
   final String? tooltip;
   final Widget? icon;
   final Widget? child;
@@ -223,23 +225,38 @@ class AppPopupMenuButton<T> extends StatelessWidget {
   }) : assert((icon == null) != (child == null));
 
   @override
-  Widget build(BuildContext context) {
-    Future<void> open() async {
-      final items = itemBuilder(context);
+  State<AppPopupMenuButton<T>> createState() => _AppPopupMenuButtonState<T>();
+}
+
+class _AppPopupMenuButtonState<T> extends State<AppPopupMenuButton<T>> {
+  bool _open = false;
+
+  Future<void> open() async {
+    if (_open) return;
+    _open = true;
+    try {
+      final items = widget.itemBuilder(context);
       if (items.isEmpty) return;
-      onOpened?.call();
+      widget.onOpened?.call();
+      if (!mounted) return;
       final selected = await showAppMenu<T>(
         context: context,
         items: items,
-        constraints: constraints,
-        menuPadding: menuPadding,
-        alignEnd: alignEnd,
+        constraints: widget.constraints,
+        menuPadding: widget.menuPadding,
+        alignEnd: widget.alignEnd,
       );
-      if (context.mounted && selected != null) onSelected(selected);
+      if (mounted && selected != null) widget.onSelected(selected);
+    } finally {
+      _open = false;
     }
+  }
 
-    final label = tooltip ?? MaterialLocalizations.of(context).showMenuTooltip;
-    if (icon != null) {
+  @override
+  Widget build(BuildContext context) {
+    final label =
+        widget.tooltip ?? MaterialLocalizations.of(context).showMenuTooltip;
+    if (widget.icon != null) {
       return IconButton(
         tooltip: label,
         style: IconButton.styleFrom(
@@ -248,14 +265,14 @@ class AppPopupMenuButton<T> extends StatelessWidget {
           backgroundColor: Colors.transparent,
         ),
         onPressed: open,
-        icon: icon!,
+        icon: widget.icon!,
       );
     }
     return Tooltip(
       message: label,
       child: Semantics(
         button: true,
-        child: InkWell(onTap: open, child: child),
+        child: InkWell(onTap: open, child: widget.child),
       ),
     );
   }

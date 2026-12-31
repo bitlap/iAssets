@@ -856,8 +856,13 @@ class _ForecastState extends State<_ForecastPage> {
       Text(message, textAlign: TextAlign.center, style: TextStyles.body13Grey),
       IconButton(
         key: const ValueKey('forecastRefresh'),
+        tooltip: MaterialLocalizations.of(context)
+            .refreshIndicatorSemanticLabel,
         onPressed: widget.waiting || computing ? null : owner._refreshDashboard,
-        icon: Icon(Icons.refresh, color: AppColors.accent),
+        icon: Icon(
+          Icons.refresh,
+          color: widget.waiting || computing ? null : AppColors.accent,
+        ),
       ),
     ],
   );

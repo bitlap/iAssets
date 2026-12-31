@@ -11,6 +11,36 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  testWidgets('表单自管加载时禁止重复提交，完成后恢复且不出现第二个转圈', (tester) async {
+    final completion = Completer<void>();
+    var count = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: confirmButton(
+            text: 'Save',
+            autoLoading: false,
+            onTap: () async {
+              count++;
+              await completion.future;
+            },
+          ),
+        ),
+      ),
+    );
+    final save = find.byType(FilledButton);
+    await tester.tap(save);
+    await tester.pump();
+    await tester.tap(save);
+    expect(count, 1);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    completion.complete();
+    await tester.pumpAndSettle();
+    await tester.tap(save);
+    await tester.pumpAndSettle();
+    expect(count, 2);
+  });
+
   tearDown(() => L10n.applyLanguage('zh'));
   for (final brightness in Brightness.values) {
     test('处理中保留主色，普通禁用操作使用灰色底 $brightness', () {

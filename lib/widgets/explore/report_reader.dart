@@ -826,9 +826,9 @@ class _ReportContributionsState extends State<_ReportContributions>
                   child: appSwitchTile(
                     key: const ValueKey('report-memory'),
                     contentPadding: EdgeInsets.zero,
-                    title: Text(
+                    title: _sectionHeading(
+                      Icons.psychology_outlined,
                       L10n.t('noteMemory'),
-                      style: _ExploreText.title,
                     ),
                     subtitle: _tileDetail(
                       Text(

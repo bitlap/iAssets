@@ -6,6 +6,98 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  testWidgets('长按查看账户全名，松开不会误选或关闭菜单', (tester) async {
+    const name = 'Long account name · 123456789012345678901234567890';
+    var changes = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SizedBox(
+            width: 230,
+            child: AppFilterDropdown<String>(
+              accountAccent: AppColors.accent,
+              value: null,
+              items: const [
+                DropdownMenuItem(child: Text('All')),
+                DropdownMenuItem(
+                  value: 'id',
+                  child: AccountFilterLabel(
+                    name: name,
+                    icon: Icon(Icons.account_balance_outlined),
+                  ),
+                ),
+              ],
+              onChanged: (_) => changes++,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byType(InputDecorator));
+    await tester.pumpAndSettle();
+    await tester.longPress(find.text(name));
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(find.text(name, findRichText: true), findsNWidgets(2));
+    expect(changes, 0);
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(name));
+    await tester.pumpAndSettle();
+    expect(changes, 1);
+  });
+  testWidgets('长菜单定位已选账户，刷新后不回传已删除或禁用的旧选项', (tester) async {
+    final values = <int?>[];
+    late StateSetter rebuild;
+    var removed = false;
+    var disabled = false;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Center(
+            child: StatefulBuilder(
+              builder: (context, setState) {
+                rebuild = setState;
+                return AppFilterDropdown<int>(
+                  accountAccent: AppColors.accent,
+                  value: 29,
+                  items: [
+                    for (var i = 0; i < 30; i++)
+                      if (i != 28 || !removed)
+                        DropdownMenuItem(
+                          value: i,
+                          enabled: !disabled,
+                          child: Text('account $i'),
+                        ),
+                  ],
+                  onChanged: values.add,
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+    final field = find.byType(InputDecorator);
+    await tester.tap(field);
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.check).hitTestable(), findsOneWidget);
+    rebuild(() => removed = true);
+    await tester.pump();
+    await tester.tap(find.text('account 28'));
+    await tester.pumpAndSettle();
+    expect(values, isEmpty);
+    await tester.tap(field);
+    await tester.pumpAndSettle();
+    rebuild(() => disabled = true);
+    await tester.pump();
+    await tester.tap(find.text('account 27'));
+    await tester.pumpAndSettle();
+    expect(values, isEmpty);
+    await tester.tap(field);
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.check), findsNothing);
+  });
+
   for (final direction in TextDirection.values) {
     for (final width in [320.0, 1366.0]) {
       testWidgets('选择菜单与输入框对齐：$direction / $width', (tester) async {

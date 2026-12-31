@@ -1,5 +1,5 @@
-• Starta en sammanfattande rapport, nyhetsrapport eller trendrapport manuellt i iOS 26 eller senare och byt till en annan app.
-• Kontrollera båda förloppsvisningarna på Dynamic Island och låsskärmen. Avbryt och kontrollera att rapporten inte skapas på nytt.
+• Välj ett konto i plånboken. Kontrollera att bara det kontot visas och att totalsumman högst upp är oförändrad.
+• Tryck och håll på ett förkortat kontonamn för att se hela namnet. Öppna listan igen och kontrollera att det valda kontot syns.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

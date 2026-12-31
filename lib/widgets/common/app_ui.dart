@@ -370,8 +370,9 @@ class FilterPill extends StatelessWidget {
     final solidSelection = selectionColor == null;
     return AppTapSurface(
       scaleOnPress: false,
+      selected: selected,
       onTap: () {
-        appSelectionFeedback();
+        if (!selected) appSelectionFeedback();
         onTap();
       },
       child: AnimatedContainer(

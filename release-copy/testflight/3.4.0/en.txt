@@ -1,5 +1,5 @@
-• On iOS 26 or later, start a combined, news or trend report manually, then switch to another app.
-• Try both system and custom progress. Check the layout on the Dynamic Island and Lock Screen. Cancel and verify the report doesn’t restart.
+• Select one account in Wallet. Check that only that account appears and the total at the top stays the same.
+• Touch and hold a shortened account name to see the full name. Reopen the list and check that the selected account is in view.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

@@ -1,5 +1,5 @@
-• Start manuelt en samlet rapport, en nyhedsrapport eller en trendrapport i iOS 26 eller nyere, og skift til en anden app.
-• Tjek begge visninger på Dynamic Island og låseskærmen. Annuller, og kontrollér, at rapporten ikke oprettes igen.
+• Vælg én konto i tegnebogen. Tjek, at kun den valgte konto vises, og at det samlede beløb øverst er uændret.
+• Tryk og hold på et forkortet kontonavn for at se hele navnet. Åbn listen igen, og tjek, at den valgte konto er synlig.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 
