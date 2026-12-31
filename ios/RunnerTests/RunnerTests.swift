@@ -6,6 +6,18 @@ import StoreKit
 @testable import Runner
 
 class RunnerTests: XCTestCase {
+  func testManualReportProgressDefaultsToSystemAndPreservesOptOut() throws {
+    let suite = UUID().uuidString
+    let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    XCTAssertTrue(defaults.usesSystemReportProgress)
+    defaults.usesSystemReportProgress = false
+    let reopened = try XCTUnwrap(UserDefaults(suiteName: suite))
+    XCTAssertFalse(reopened.usesSystemReportProgress)
+    reopened.usesSystemReportProgress = true
+    XCTAssertTrue(defaults.usesSystemReportProgress)
+  }
+
   func testManualReportBackgroundConfiguration() throws {
     let bundle = Bundle.main
     let prefix = try XCTUnwrap(bundle.bundleIdentifier)

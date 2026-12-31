@@ -1,3 +1,4 @@
+import ActivityKit
 import BackgroundTasks
 import Flutter
 import UIKit
@@ -38,6 +39,51 @@ private struct ReadingLanguageSetup: View {
 import FoundationModels
 #endif
 
+/// ActivityKit owns presentation only. Model calls and cache writes stay in Dart.
+@available(iOS 16.2, *)
+@MainActor
+private final class ReportActivities {
+  static let shared = ReportActivities()
+  private var activities: [String: Activity<ReportActivity>] = [:]
+  private var updates: [String: Task<Void, Never>] = [:]
+
+  func removeOrphans() {
+    for activity in Activity<ReportActivity>.activities where activities[activity.attributes.requestID] == nil {
+      Task { await activity.end(nil, dismissalPolicy: .immediate) }
+    }
+  }
+
+  func start(_ attributes: ReportActivity, _ stage: String) -> Bool {
+    guard ActivityAuthorizationInfo().areActivitiesEnabled,
+          activities[attributes.requestID] == nil else { return false }
+    let state = ReportActivity.ContentState(units: 0, stage: stage)
+    do {
+      let activity = try Activity.request(attributes: attributes,
+        content: ActivityContent(state: state, staleDate: nil), pushType: nil)
+      activities[attributes.requestID] = activity
+      return true
+    } catch {
+      return false
+    }
+  }
+
+  func update(_ id: String, units: Int, stage: String) {
+    guard let activity = activities[id] else { return }
+    let state = ReportActivity.ContentState(units: min(999, max(0, units)), stage: stage)
+    updates[id]?.cancel()
+    updates[id] = Task {
+      guard !Task.isCancelled else { return }
+      await activity.update(ActivityContent(state: state, staleDate: nil))
+    }
+  }
+
+  func finish(_ id: String) async {
+    guard let activity = activities.removeValue(forKey: id) else { return }
+    updates.removeValue(forKey: id)?.cancel()
+    await activity.end(nil, dismissalPolicy: .immediate)
+  }
+}
+
 /// Register a bounded set of concrete identifiers once. A late scheduler callback
 /// belongs to its original slot until delivered, never to the next report.
 @available(iOS 26.0, *)
@@ -76,6 +122,7 @@ final class ContinuedReports {
             return
           }
           job.task = task
+          task.progress.totalUnitCount = 1000
           if let success = job.finished {
             self.complete(slot, job, success)
             return
@@ -89,7 +136,6 @@ final class ContinuedReports {
           }
           task.expirationHandler = stop
           task.progress.cancellationHandler = stop
-          task.progress.totalUnitCount = 1000
           self.publish(job)
         }
       }
@@ -136,8 +182,20 @@ final class ContinuedReports {
     jobs.removeValue(forKey: slot)
     task.expirationHandler = nil
     task.progress.cancellationHandler = nil
+    // The system supplies the final status icon. Remove the stale in-progress
+    // subtitle before either 100% progress or completion can render it.
+    task.updateTitle(job.title, subtitle: "")
     if success { task.progress.completedUnitCount = task.progress.totalUnitCount }
     task.setTaskCompleted(success: success)
+  }
+}
+
+extension UserDefaults {
+  private static let progressModeKey = "explore.systemReportProgress"
+
+  var usesSystemReportProgress: Bool {
+    get { object(forKey: Self.progressModeKey) as? Bool ?? true }
+    set { set(newValue, forKey: Self.progressModeKey) }
   }
 }
 
@@ -158,8 +216,7 @@ final class ExploreBridge {
     UIApplication.shared.endBackgroundTask(task)
   }
 
-  private func beginManualReport() -> String? {
-    let id = UUID().uuidString
+  private func beginManualReport(_ id: String = UUID().uuidString) -> String? {
     let task = UIApplication.shared.beginBackgroundTask(withName: "Manual research report") { [weak self] in
       MainActor.assumeIsolated { self?.endManualReport(id) }
     }
@@ -172,6 +229,16 @@ final class ExploreBridge {
     let channel = FlutterMethodChannel(name: "org.bitlap.assets/explore",
                                        binaryMessenger: engine.binaryMessenger)
     self.channel = channel
+    if #available(iOS 16.2, *) { ReportActivities.shared.removeOrphans() }
+    if #available(iOS 17.0, *) {
+      CancelReportIntent.stop = { [weak self] id in
+        self?.channel?.invokeMethod("manualReportStopped", arguments: id)
+        Task { @MainActor in
+          await ReportActivities.shared.finish(id)
+          self?.endManualReport(id)
+        }
+      }
+    }
     if #available(iOS 26.0, *) {
       ContinuedReports.shared.install { [weak self] id in
         self?.channel?.invokeMethod("manualReportStopped", arguments: id)
@@ -357,17 +424,40 @@ final class ExploreBridge {
     let args = call.arguments as? [String: Any] ?? [:]
     let center = UNUserNotificationCenter.current()
     switch call.method {
+    case "reportProgressMode":
+      guard #available(iOS 26.0, *) else { return result(nil) }
+      if let system = args["system"] as? Bool {
+        UserDefaults.standard.usesSystemReportProgress = system
+      }
+      result(UserDefaults.standard.usesSystemReportProgress)
     case "beginManualReport":
-      if #available(iOS 26.0, *), let id = args["id"] as? String,
-         let title = args["title"] as? String, let subtitle = args["subtitle"] as? String,
+      guard let id = args["id"] as? String, let title = args["title"] as? String,
+            let subtitle = args["subtitle"] as? String else { return result(nil) }
+      // A continued task always provides system UI. Never start a second
+      // activity when the scheduler accepts the same report.
+      if #available(iOS 26.0, *), UserDefaults.standard.usesSystemReportProgress,
          ContinuedReports.shared.begin(id, title, subtitle) {
         return result(id)
       }
+      if #available(iOS 16.2, *), let cancel = args["cancel"] as? String,
+         let locale = args["locale"] as? String {
+        let attributes = ReportActivity(requestID: id, title: args["shortTitle"] as? String ?? title,
+                                        cancel: cancel, locale: locale)
+        if ReportActivities.shared.start(attributes, subtitle) {
+          _ = beginManualReport(id)
+          return result(id)
+        }
+      }
       result(beginManualReport())
     case "manualReportProgress":
-      if #available(iOS 26.0, *), let id = args["id"] as? String,
-         let units = args["units"] as? Int64, let subtitle = args["subtitle"] as? String {
-        ContinuedReports.shared.update(id, units, subtitle)
+      if let id = args["id"] as? String, let units = args["units"] as? Int,
+         let subtitle = args["subtitle"] as? String {
+        if #available(iOS 26.0, *) {
+          ContinuedReports.shared.update(id, Int64(units), subtitle)
+        }
+        if #available(iOS 16.2, *) {
+          ReportActivities.shared.update(id, units: units, stage: subtitle)
+        }
       }
       result(nil)
     case "endManualReport":
@@ -375,6 +465,7 @@ final class ExploreBridge {
         if #available(iOS 26.0, *) {
           ContinuedReports.shared.finish(id, success: args["success"] as? Bool == true)
         }
+        if #available(iOS 16.2, *) { await ReportActivities.shared.finish(id) }
         endManualReport(id)
       }
       result(nil)

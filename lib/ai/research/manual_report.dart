@@ -5,7 +5,8 @@ class ManualReportTask extends ChangeNotifier {
   ManualReportTask._(this.kind, this.sourceId, this.topic, this.days);
 
   static int _nextId = 0;
-  final _requestId = 'report-${++_nextId}';
+  final _requestId =
+      'report-${DateTime.now().microsecondsSinceEpoch}-${++_nextId}';
   ManualReportSession? _session;
   final ReportKind kind;
   final String? sourceId, topic;
@@ -81,6 +82,11 @@ extension ManualReports on ResearchDesk {
       if (Platform.isIOS && !transient) {
         session = task._session = await ManualReportSession.begin(
           requestId: task._requestId,
+          shortTitle: L10n.t(switch (kind) {
+            ReportKind.combined => 'combinedReport',
+            ReportKind.news => 'newsReportLabel',
+            ReportKind.trend => 'memoryTitle',
+          }),
           title: L10n.t(switch (kind) {
             ReportKind.combined => 'generateCombined',
             ReportKind.news => 'generateSource',

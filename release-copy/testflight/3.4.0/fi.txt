@@ -1,5 +1,5 @@
 • Aloita yhteenveto-, uutis- tai trendiraportin luonti käsin iOS 26:ssa tai uudemmassa ja vaihda toiseen appiin.
-• Seuraa edistymistä live-aktiviteetissa ja peru raportin luonti. Palaa iAssetsiin ja tarkista, ettei luonti käynnisty uudelleen.
+• Tarkista molemmat edistymisnäkymät Dynamic Islandissa ja lukitulla näytöllä. Peruuta ja varmista, ettei raportin luonti käynnisty uudelleen.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

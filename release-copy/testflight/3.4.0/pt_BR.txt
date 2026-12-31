@@ -1,5 +1,5 @@
 • No iOS 26 ou posterior, inicie manualmente um relatório de síntese, notícias ou tendências e troque de app.
-• Confira o progresso na Atividade ao Vivo e cancele a geração. Volte ao iAssets e verifique se ela não recomeçou.
+• Teste os dois indicadores de progresso na Dynamic Island e na Tela Bloqueada. Cancele a geração e confira se ela não reinicia.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

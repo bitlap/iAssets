@@ -1,5 +1,5 @@
 • No iOS 26 ou posterior, inicie manualmente um relatório de síntese, notícias ou tendências e mude de aplicação.
-• Veja o progresso na atividade em tempo real e cancele a criação do relatório. Volte ao iAssets e confirme que o processo não recomeça.
+• Teste os dois indicadores de progresso na Dynamic Island e no ecrã bloqueado. Cancele a criação do relatório e confirme que não recomeça.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

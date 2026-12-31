@@ -1,5 +1,5 @@
 • Starten Sie unter iOS 26 oder neuer manuell einen Gesamt-, Nachrichten- oder Trendbericht und wechseln Sie zu einer anderen App.
-• Prüfen Sie den Fortschritt in der Live-Aktivität und brechen Sie den Vorgang ab. Prüfen Sie in iAssets, dass er nicht erneut startet.
+• Prüfe beide Fortschrittsanzeigen auf der Dynamic Island und dem Sperrbildschirm. Brich die Erstellung ab und prüfe, ob sie gestoppt bleibt.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

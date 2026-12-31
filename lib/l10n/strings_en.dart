@@ -1,5 +1,10 @@
 /// 英文字符串表
 const Map<String, String> stringsEn = {
+  "reportDisplay": "Report progress",
+  "systemReportProgress": "Extended background processing",
+  "customReportHint": "Custom progress on the Dynamic Island and Lock Screen. Background time is limited.",
+  "systemReportHint":
+      "Use system progress to let reports run longer in the background.",
   "sectionTotal": "Total: {n}",
   "readFullAnalysis": "Show full analysis",
   "collapseAnalysis": "Collapse analysis",

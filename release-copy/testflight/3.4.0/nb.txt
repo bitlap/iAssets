@@ -1,5 +1,5 @@
 • Start en samlet rapport, nyhetsrapport eller trendrapport manuelt i iOS 26 eller nyere, og bytt til en annen app.
-• Se fremdriften i sanntidsaktiviteten og avbryt rapporten. Gå tilbake til iAssets og sjekk at arbeidet ikke starter på nytt.
+• Sjekk begge visningene på Dynamic Island og låst skjerm. Avbryt og kontroller at rapporten ikke opprettes på nytt.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

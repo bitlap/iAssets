@@ -1,6 +1,11 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明.
 // 其余文案仍需母语使用者审校.
 const Map<String, String> stringsKo = {
+  "reportDisplay": "보고서 진행 상황",
+  "systemReportProgress": "백그라운드 실행 연장",
+  "customReportHint":
+      "Dynamic Island와 잠금 화면에 맞춤 진행 상황을 표시합니다. 백그라운드 실행 시간은 짧습니다.",
+  "systemReportHint": "시스템 진행 표시를 사용해 백그라운드에서 더 오래 실행합니다.",
   "sectionTotal": "총 {n}개",
   "readFullAnalysis": "분석 전체 보기",
   "collapseAnalysis": "분석 접기",

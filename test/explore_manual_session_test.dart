@@ -6,6 +6,7 @@ import 'package:assets/ai/feeds/feed_source.dart';
 import 'package:assets/ai/platform/manual_report_session.dart';
 import 'package:assets/ai/platform/research_channel.dart';
 import 'package:flutter/widgets.dart';
+import 'package:assets/l10n/l10n.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -124,6 +125,24 @@ void main() {
     },
   );
 
+  test(
+    'report mode reads without writing and persists explicit changes',
+    () async {
+      var system = false;
+      messenger.setMockMethodCallHandler(exploreChannel, (call) async {
+        expect(call.method, 'reportProgressMode');
+        if (call.arguments.containsKey('system')) {
+          system = call.arguments['system'];
+        }
+        return system;
+      });
+      expect(await ManualReportSession.systemProgress(), false);
+      expect(await ManualReportSession.systemProgress(enabled: true), true);
+      expect(await ManualReportSession.systemProgress(), true);
+      expect(await ManualReportSession.systemProgress(enabled: false), false);
+    },
+  );
+
   testWidgets(
     'system progress is monotonic, localized and omits private details',
     (tester) async {
@@ -132,10 +151,18 @@ void main() {
       messenger.setMockMethodCallHandler(exploreChannel, (call) async {
         final args = Map<String, dynamic>.from(call.arguments);
         expect(args['id'], 'lease');
-        if (call.method == 'beginManualReport') return args['id'];
+        if (call.method == 'beginManualReport') {
+          expect(args['locale'], L10n.currentLocale.toLanguageTag());
+          expect(args['cancel'], L10n.t('btnCancel'));
+          expect(args['shortTitle'], 'Report');
+          return args['id'];
+        }
         if (call.method == 'manualReportProgress') {
           expect(args.keys, unorderedEquals(['id', 'units', 'subtitle']));
-          expect(args['subtitle'], isNotEmpty);
+          expect(
+            args['subtitle'],
+            args['units'] == 995 ? L10n.t('reportSaving') : endsWith(' · 2/2'),
+          );
           units.add(args['units']);
         } else {
           expect(call.method, 'endManualReport');
@@ -146,6 +173,7 @@ void main() {
       final session = await ManualReportSession.begin(
         requestId: 'lease',
         title: 'Generate report',
+        shortTitle: 'Report',
       );
       session.segment(0, 800, index: 1, total: 2);
       session.progress('reportReading');

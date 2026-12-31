@@ -254,7 +254,10 @@ flowchart TB
 
 ### iOS 手动报告的后台执行
 
-[手动任务](../../lib/ai/research/manual_report.dart)始终由原 Dart 流程执行。[iOS 桥接](../../ios/Runner/ExploreBridge.swift)在启动时注册 4 个独立的持续任务标识。iOS 26 起用户主动发起任务时申请 [BGContinuedProcessingTask](https://developer.apple.com/documentation/backgroundtasks/bgcontinuedprocessingtask)。采用立即执行策略，系统拒绝、槽位不足或旧系统时回退到短时后台执行，不排队补跑。系统回调只接管进度和取消，不启动第二份报告。
+[手动任务](../../lib/ai/research/manual_report.dart)由 Dart 执行一次。[iOS 桥接](../../ios/Runner/ExploreBridge.swift)按任务 ID 选择一种展示方式。
+
+- 关闭持续执行、系统拒绝或低于 iOS 26 时，申请短时后台执行。iOS 16.2 起通过 [ActivityKit](../../ios/AssetsWidget/ReportActivityWidget.swift) 更新锁屏和灵动岛，iOS 17 起通过 [LiveActivityIntent](../../ios/Shared/ReportActivity.swift) 取消对应任务。实时活动不可用时仍可在 App 内查看和取消。任务结束即移除，重启清理残留活动。
+- iOS 26 起默认开启持续后台执行，按设备保存明确选择。启动时注册 4 个任务标识，新任务立即申请 [BGContinuedProcessingTask](https://developer.apple.com/documentation/backgroundtasks/bgcontinuedprocessingtask)。获准时仅使用系统进度，拒绝或无空位时回退到短时执行，不排队补跑。
 
 [进度与取消](../../lib/ai/platform/manual_report_session.dart)按筛选批次、来源、原文、撰写、分批汇总和保存阶段推进。综合报告给来源处理预留 80% 的进度，其余用于汇总和保存。进度表示已到达的阶段，不预测剩余时间。系统实时活动只用本地化报告类型和阶段，不传递来源名、股票、提示词、笔记或正文。
 

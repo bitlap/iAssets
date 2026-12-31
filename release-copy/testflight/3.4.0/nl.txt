@@ -1,5 +1,5 @@
 • Start in iOS 26 of nieuwer handmatig een overzichts-, nieuws- of trendrapport en ga naar een andere app.
-• Bekijk de voortgang in de liveactiviteit en annuleer het rapport. Ga terug naar iAssets en controleer of het proces niet opnieuw begint.
+• Controleer beide voortgangsweergaven op het Dynamic Island en het toegangsscherm. Annuleer en controleer of het rapport niet opnieuw wordt aangemaakt.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

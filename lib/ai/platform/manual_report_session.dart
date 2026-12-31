@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/services.dart';
+import 'package:intl/intl.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../l10n/l10n.dart';
@@ -10,22 +11,38 @@ import 'research_channel.dart';
 /// A single Dart pipeline owns each request. The iOS host only extends its
 /// execution time and mirrors non-sensitive, localized progress.
 class ManualReportSession {
-  ManualReportSession._(this._id, this._continued);
+  ManualReportSession._(this._id, this._hasProgress);
 
   final String? _id;
-  final bool _continued;
+  final bool _hasProgress;
   bool _finished = false;
   final _pending = <Completer<String>>{};
+
+  static Future<bool?> systemProgress({bool? enabled}) async {
+    try {
+      return await exploreChannel.invokeMethod<bool>('reportProgressMode', {
+        'system': ?enabled,
+      });
+    } on PlatformException {
+      return null;
+    } on MissingPluginException {
+      return null;
+    }
+  }
 
   static Future<ManualReportSession> begin({
     required String requestId,
     required String title,
+    String? shortTitle,
   }) async {
     String? id;
     try {
       id = await exploreChannel.invokeMethod<String>('beginManualReport', {
         'id': requestId,
         'title': title,
+        'shortTitle': shortTitle ?? title,
+        'locale': L10n.currentLocale.toLanguageTag(),
+        'cancel': L10n.t('btnCancel'),
         'subtitle': L10n.t('aiGenerating'),
       });
     } on PlatformException {
@@ -38,16 +55,21 @@ class ManualReportSession {
 
   int _start = 0, _end = 1000, _units = 0;
   String? _stage;
+  String _counter = '';
 
   /// Divide a phase among real batches or sources. Index is zero-based.
   void segment(int from, int to, {int index = 0, int total = 1}) {
     if (total <= 0) return;
+    final format = NumberFormat.decimalPattern(L10n.intlLocale);
+    _counter = total > 1
+        ? ' · ${format.format(index + 1)}/${format.format(total)}'
+        : '';
     _start = from + (to - from) * index ~/ total;
     _end = from + (to - from) * (index + 1) ~/ total;
   }
 
   void progress(String key, {double? fraction}) {
-    if (!_continued || _finished) return;
+    if (!_hasProgress || _finished) return;
     final part =
         fraction ??
         switch (key) {
@@ -63,7 +85,7 @@ class ManualReportSession {
     unawaited(
       _signal('manualReportProgress', {
         'units': value,
-        'subtitle': L10n.t(key),
+        'subtitle': '${L10n.t(key)}$_counter',
       }),
     );
   }

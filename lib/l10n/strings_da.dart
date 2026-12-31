@@ -1,6 +1,11 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsDa = {
+  "reportDisplay": "Rapportstatus",
+  "systemReportProgress": "Kør længere i baggrunden",
+  "customReportHint": "Tilpasset visning på Dynamic Island og låseskærmen. Begrænset tid i baggrunden.",
+  "systemReportHint":
+      "Systemets visning giver mere tid til at oprette rapporter i baggrunden.",
   "sectionTotal": "I alt: {n}",
   "readFullAnalysis": "Vis hele analysen",
   "collapseAnalysis": "Fold analysen sammen",

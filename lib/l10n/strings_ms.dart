@@ -1,6 +1,10 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsMs = {
+  "reportDisplay": "Kemajuan laporan",
+  "systemReportProgress": "Lanjutkan masa di latar belakang",
+  "customReportHint": "Paparan tersuai pada Dynamic Island dan Skrin Kunci. Masa di latar belakang terhad.",
+  "systemReportHint": "Penunjuk sistem membolehkan laporan diproses lebih lama di latar belakang.",
   "sectionTotal": "Jumlah: {n}",
   "readFullAnalysis": "Lihat analisis penuh",
   "collapseAnalysis": "Sembunyikan butiran",

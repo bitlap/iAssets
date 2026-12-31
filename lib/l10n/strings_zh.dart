@@ -1,5 +1,9 @@
 /// 简体中文字符串表
 const Map<String, String> stringsZh = {
+  "reportDisplay": "报告进度",
+  "systemReportProgress": "持续后台执行",
+  "customReportHint": "使用自定义灵动岛和锁屏进度，后台运行时间较短。",
+  "systemReportHint": "使用系统进度，报告可在后台运行更久。",
   "sectionTotal": "共 {n} 项",
   "readFullAnalysis": "展开完整分析",
   "collapseAnalysis": "收起分析",
