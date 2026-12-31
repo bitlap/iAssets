@@ -194,7 +194,11 @@ void main() {
     );
     expect(
       free.canAddAsset(
-        [...assets, CashAccount(id: 'd', categoryId: 'template.property')],
+        [
+          ...assets,
+          for (final id in ['d', 'e', 'f'])
+            CashAccount(id: id, categoryId: 'template.property'),
+        ],
         AssetType.cash,
         categoryId: 'template.property',
       ),
@@ -203,6 +207,7 @@ void main() {
     expect(
       free.canAddAsset([
         ...assets,
+        CashAccount(id: 'extra', categoryId: 'extra'),
         CurrentAccount(id: 'current'),
         TimeDeposit(id: 'deposit'),
       ], AssetType.wealthProduct),

@@ -7,6 +7,7 @@ import 'package:assets/models/asset_activity.dart';
 import 'package:assets/models/deposit_term.dart';
 import 'package:assets/services/backup_service.dart';
 import 'package:assets/services/deposit_reminders.dart';
+import 'package:assets/services/notification_access.dart';
 import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/widgets/analysis/analysis_page.dart';
@@ -186,7 +187,7 @@ void main() {
   });
   for (final grant in [true, false]) {
     test(
-      'first open requests once, preserves settings and schedules only with permission ($grant)',
+      'startup never prompts, explicit opt-in requests once, preserves settings and schedules only with permission ($grant)',
       () async {
         final messenger =
             TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
@@ -231,6 +232,11 @@ void main() {
         final service = DepositReminders();
         await Future.wait([service.start(), service.start()]);
         await DepositReminders().start();
+        expect(requests, 0);
+        expect(raw, isNull);
+        expect(pending, isEmpty);
+        expect(await NotificationAccess.requestForReminder(), grant);
+        await service.save(ReminderSettings());
         expect(requests, 1);
         expect(raw, ReminderSettings().encode());
         expect(pending.length, grant ? 1 : 0);
@@ -720,6 +726,8 @@ void main() {
         switch (call.method) {
           case 'read':
             return ReminderSettings().encode();
+          case 'request':
+            return null;
           case 'authorized':
             return granted;
           case 'schedule':

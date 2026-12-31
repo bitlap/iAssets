@@ -171,7 +171,7 @@ class DemoStocks {
     ]);
     // Keep one security in two independent accounts.
     final second = PortfolioRegion.regionalDemo
-        ? holdings.first.openIn(null)
+        ? holdings.first.openIn(null, separate: true)
         : holdings
               .firstWhere((s) => s.marketType == MarketUtil.exchangeHK)
               .openIn('USMART');

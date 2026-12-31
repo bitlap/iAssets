@@ -39,11 +39,13 @@ class DepositReminderBridge(private val activity: MainActivity) {
                 "request" -> {
                     if (Build.VERSION.SDK_INT >= 33 && !allowed()) {
                         if (permission != null) result.error("permission_pending", null, null)
+                        else if (preferences.getBoolean("prompted", false)) result.success(null)
                         else {
+                            preferences.edit().putBoolean("prompted", true).apply()
                             permission = result
                             ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.POST_NOTIFICATIONS), 4301)
                         }
-                    } else result.success(allowed())
+                    } else result.success(if (allowed()) true else null)
                 }
                 "settings" -> {
                     val settings = if (Build.VERSION.SDK_INT >= 26)

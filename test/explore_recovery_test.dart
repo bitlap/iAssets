@@ -280,6 +280,7 @@ void main() {
         call,
       ) async {
         if (call.method == 'authorized') return allowed;
+        if (call.method == 'request') return null;
         if (call.method == 'settings') {
           opened++;
           return true;
