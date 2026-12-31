@@ -1,5 +1,5 @@
-• Comparez les dividendes des 30 derniers jours sur les fiches actions et dans le calendrier des revenus. Les fiches affichent aussi les opérations sur titres prévues sur 90 jours dès aujourd’hui.
-• Ouvrez un dividende marqué ≈. Modifiez le montant par action prérempli et vérifiez que le rappel disparaît. Enregistrez puis vérifiez le paiement.
+• Au premier lancement, vérifiez la devise proposée et explorez le portefeuille de démonstration.
+• Ajoutez cinq positions avec la version gratuite. Vérifiez que Pro est proposé à la sixième.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

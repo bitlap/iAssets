@@ -1,5 +1,5 @@
-• Porovnejte dividendy za posledních 30 dní na kartách akcií a v kalendáři příjmů. Na kartách ověřte i firemní události na 90 dní ode dneška.
-• Otevřete dividendu s ≈. Upravte předvyplněnou částku na akcii a ověřte, že upozornění zmizí. Po uložení zkontrolujte platbu.
+• Při prvním spuštění zkontrolujte výchozí měnu a prohlédněte si ukázkové portfolio.
+• V bezplatné verzi přidejte pět pozic. Zobrazí se při pokusu o přidání šesté nabídka Pro?
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

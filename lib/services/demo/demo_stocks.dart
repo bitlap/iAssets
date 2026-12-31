@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import '../../config/portfolio_region.dart';
+
 import '../../config/stock_config.dart';
 import '../../l10n/l10n.dart';
 import '../../models/corporate_action.dart';
@@ -28,21 +30,31 @@ class DemoStocks {
     final closed = <ClosedPosition>[];
 
     // 每个市场保留多个持仓和已平仓周期，随机选择不能抽空整个市场。
-    void market(String exchange, String prefix, List<_Listing> listings) {
+    void market(
+      String exchange,
+      String prefix,
+      List<_Listing> listings, {
+      String? currency,
+    }) {
       final pool = List.of(listings)..shuffle(random);
       for (final (i, listing) in pool.indexed) {
         final (symbol, original, english, price) = listing;
         final custom = exchange == MarketUtil.customMarket;
         final stock = StockModel(
           symbol: symbol,
-          institutionId: switch (exchange) {
-            MarketUtil.exchangeNASDAQ ||
-            MarketUtil.exchangeNYSE => i.isEven ? 'IBKR' : 'FUTU',
-            MarketUtil.exchangeHK => i.isEven ? 'FUTU' : 'USMART',
-            MarketUtil.customMarket => i.isEven ? 'ALIPAY' : null,
-            _ => i.isEven ? 'CMB' : null,
-          },
-          companyName: custom && L10n.currentLang != L10n.langZh
+          currency: currency,
+          institutionId: PortfolioRegion.regionalDemo
+              ? (i.isEven ? 'IBKR' : null)
+              : switch (exchange) {
+                  MarketUtil.exchangeNASDAQ ||
+                  MarketUtil.exchangeNYSE => i.isEven ? 'IBKR' : 'FUTU',
+                  MarketUtil.exchangeHK => i.isEven ? 'FUTU' : 'USMART',
+                  MarketUtil.customMarket => i.isEven ? 'ALIPAY' : null,
+                  _ => i.isEven ? 'CMB' : null,
+                },
+          companyName:
+              (PortfolioRegion.regionalDemo || custom) &&
+                  L10n.currentLang != L10n.langZh
               ? english
               : original,
           englishName: english,
@@ -91,36 +103,78 @@ class DemoStocks {
       ('V', '维萨', 'Visa', 310),
       ('DIS', '迪士尼', 'Disney', 106),
     ]);
-    market(MarketUtil.exchangeHK, MarketUtil.secidHK, [
-      ('00700', '腾讯控股', 'Tencent', 425),
-      ('00941', '中国移动', 'China Mobile', 72),
-      ('00005', '汇丰控股', 'HSBC', 85),
-      ('01299', '友邦保险', 'AIA', 62),
-    ]);
-    market(MarketUtil.exchangeSH, MarketUtil.secidSH, [
-      ('600036', '招商银行', 'China Merchants Bank', 41),
-      ('600900', '长江电力', 'China Yangtze Power', 28),
-      ('601318', '中国平安', 'Ping An', 55),
-      ('601088', '中国神华', 'China Shenhua', 39),
-    ]);
-    market(MarketUtil.exchangeSZ, MarketUtil.secidSZ, [
-      ('000333', '美的集团', 'Midea', 74),
-      ('000651', '格力电器', 'Gree Electric', 44),
-      ('000858', '五粮液', 'Wuliangye', 125),
-      ('000001', '平安银行', 'Ping An Bank', 12),
-    ]);
+    if (PortfolioRegion.regionalDemo) {
+      final local = PortfolioRegion.currency;
+      market(MarketUtil.exchangeAMEX, MarketUtil.secidUS107, [
+        ('VOO', 'VOO', 'Vanguard S&P 500 ETF', 546),
+        ('SCHD', 'SCHD', 'Schwab US Dividend Equity ETF', 28),
+      ]);
+      // Demo-only listings never enter the quote or order services.
+      final pair = switch (local) {
+        'GBP' => [
+          ('VUSA', 'Vanguard S&P 500 UCITS ETF', 93.0),
+          ('VWRL', 'Vanguard FTSE All-World UCITS ETF', 113.0),
+        ],
+        'EUR' => [
+          ('VWRL', 'Vanguard FTSE All-World UCITS ETF', 129.0),
+          ('VUSA', 'Vanguard S&P 500 UCITS ETF', 109.0),
+        ],
+        'CAD' => [
+          ('RY', 'Royal Bank of Canada', 158.0),
+          ('TD', 'Toronto-Dominion Bank', 85.0),
+        ],
+        'AUD' => [
+          ('CBA', 'Commonwealth Bank', 154.0),
+          ('BHP', 'BHP Group', 42.0),
+        ],
+        _ => [('HD', 'Home Depot', 390.0), ('PG', 'Procter & Gamble', 168.0)],
+      };
+      market(
+        switch (local) {
+          'GBP' => MarketUtil.exchangeLSE,
+          'USD' => MarketUtil.exchangeNYSE,
+          _ => MarketUtil.customMarket,
+        },
+        'demo-local',
+        [for (final (ticker, name, price) in pair) (ticker, name, name, price)],
+        currency: local,
+      );
+      market(MarketUtil.exchangeNYSE, MarketUtil.secidUSAlt, [
+        ('JNJ', 'Johnson & Johnson', 'Johnson & Johnson', 155),
+        ('MCD', 'McDonald’s', 'McDonald’s', 291),
+      ]);
+    } else {
+      market(MarketUtil.exchangeHK, MarketUtil.secidHK, [
+        ('00700', '腾讯控股', 'Tencent', 425),
+        ('00941', '中国移动', 'China Mobile', 72),
+        ('00005', '汇丰控股', 'HSBC', 85),
+        ('01299', '友邦保险', 'AIA', 62),
+      ]);
+      market(MarketUtil.exchangeSH, MarketUtil.secidSH, [
+        ('600036', '招商银行', 'China Merchants Bank', 41),
+        ('600900', '长江电力', 'China Yangtze Power', 28),
+        ('601318', '中国平安', 'Ping An', 55),
+        ('601088', '中国神华', 'China Shenhua', 39),
+      ]);
+      market(MarketUtil.exchangeSZ, MarketUtil.secidSZ, [
+        ('000333', '美的集团', 'Midea', 74),
+        ('000651', '格力电器', 'Gree Electric', 44),
+        ('000858', '五粮液', 'Wuliangye', 125),
+        ('000001', '平安银行', 'Ping An Bank', 12),
+      ]);
+    }
     market(MarketUtil.customMarket, 'demo', [
       ('DEMO-A', '星河科技', 'Stellar Labs', 36),
       ('DEMO-B', '远峰能源', 'Summit Energy', 51),
       ('DEMO-C', '蓝湾制造', 'Bay Works', 62),
       ('DEMO-D', '森屿设计', 'Forest Design', 49),
     ]);
-    // 港股同一公告在两个账户分别待核对。保留原账户的旧代码键，
-    // 第二个账户使用新持仓键，交易和已到账股息不共用。
-    final hk = holdings.firstWhere(
-      (s) => s.marketType == MarketUtil.exchangeHK,
-    );
-    final second = hk.openIn('USMART');
+    // Keep one security in two independent accounts.
+    final second = PortfolioRegion.regionalDemo
+        ? holdings.first.openIn(null, separate: true)
+        : holdings
+              .firstWhere((s) => s.marketType == MarketUtil.exchangeHK)
+              .openIn('USMART');
     final index = holdings.length;
     final rows = _operations(second, index, 0);
     holdings.add(second);

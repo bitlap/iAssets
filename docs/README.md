@@ -25,7 +25,7 @@
 | [交易表单与资产变更记录](trade-forms-asset-activity.md) | 开仓、加减仓、派息股数、资产变更快照及深浅主题。 |
 | [平板弹窗](button-styles-and-motion.md#平板弹窗) | iPad 和 Android 平板的资产分布、定期表单和今日涨跌布局。 |
 | [底部弹窗验证记录](implementation-checks/bottom-action-sheets.md) | 自适应高度、仅变化项对照、统一按钮及多语言主题验证。 |
-| [iOS 组件](widgets.md) | 尺寸、语言、数据更新、隐私与 App Groups。 |
+| [桌面组件](widgets.md) | 尺寸、语言、数据更新、隐私与 App Groups。 |
 | [资产预测](forecast.md) | 十种模型、模拟区间、历史回测和最低记录要求。 |
 | [加密货币只读同步](crypto-sync.md) | 账户范围、权限、估值、凭据与刷新边界。 |
 | [AI 投研](ai-explore/README.md) | 3.4 测试版 · Pro。[模型能力与调用流程](ai-explore/architecture.md)、[提示词清单](ai-explore/prompts.md)、[本地表结构](ai-explore/architecture.md#本地存储)、[记忆与删除](ai-explore/README.md#长期记忆与删除)、[资讯源](ai-explore/feeds.md)、[股票推荐来源](ai-explore/companies.md)、[送审检查](ai-explore/review.md)。 |
@@ -42,7 +42,7 @@
 
 [默认英文首页](../README.md)和[简体中文首页](../README.zh-CN.md)分别展示对应语言的六张 iPhone、六张 Android 手机图片。Android 独立标注「内测版／Beta」，README 中 iPad 和 Android 平板只提供截图链接。官网三语页面先切换 iOS／Android，再选择 iPhone／iPad 或 Android 手机／平板，直接展示对应设备的截图，截图语言随页面切换。
 
-[产品描述](../changelog/README.md#产品描述)先列基础功能，再列 Pro 功能。商店、官网和根目录 README 的截图依次展示总览、收益日历、资产预测、股票、加密货币和钱包。[产品官网](https://bitlap.org/iAssets/zh-hans/)使用真实手机与 iPad 界面展示功能和下载入口，构建与部署见[网站维护说明](../site/README.md)。
+[产品描述](../changelog/README.md#产品描述)先列基础功能，再列 Pro 功能。商店、官网和根目录 README 的截图依次展示总览、收益日历、股票、资产预测、加密货币和钱包。[产品官网](https://bitlap.org/iAssets/zh-hans/)使用真实手机与 iPad 界面展示功能和下载入口，构建与部署见[网站维护说明](../site/README.md)。
 
 仓库只保存官网和根目录 README 使用的 72 张界面原图。三种语言、四类设备各有六张，来源与校验值见 [iOS 清单](images/manifest.json)和 [Android 清单](images/android-beta/manifest.json)。商店排版图和验收截图保存在本地 `output/`。
 

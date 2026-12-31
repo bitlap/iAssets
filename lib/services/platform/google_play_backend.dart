@@ -229,6 +229,8 @@ class GooglePlayBackend implements StoreBackend {
           view = {
             'id': entry.key,
             'price': phases.last.formattedPrice,
+            'amount': phases.last.priceAmountMicros / 1000000,
+            'currency': phases.last.priceCurrencyCode,
             if (trial) 'trialPrice': phases.first.formattedPrice,
             if (trial) 'trialMonths': 1,
           };

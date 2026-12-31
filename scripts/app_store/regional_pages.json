@@ -1,0 +1,26 @@
+{
+  "en-GB": {
+    "overview": [["See your portfolio", "in pounds"], "Bring shares, funds and cash together."],
+    "analysis-calendar": [["Dividends", "and interest"], "Check what is due and record payments."],
+    "stocks": [["Track returns", "by account"], "Compare gains and costs across accounts."],
+    "analysis-forecast": [["Explore future", "balances"], "Compare projections with historical data. Pro."],
+    "crypto": [["Check crypto", "balances"], "Read-only Binance access with Pro."],
+    "assets": [["Organise cash", "and savings"], "Review balances and recent activity."]
+  },
+  "de-DE": {
+    "overview": [["Ihr Vermögen", "in Euro"], "Depots und Guthaben im Überblick."],
+    "analysis-calendar": [["Dividenden", "und Zinsen"], "Erwartete und erfasste Zahlungen vergleichen."],
+    "stocks": [["Depots", "vergleichen"], "Käufe, Kosten und Erträge je Depot verfolgen."],
+    "analysis-forecast": [["Szenarien", "vergleichen"], "Prognosen mit früheren Werten prüfen. Mit Pro."],
+    "crypto": [["Kryptowerte", "im Blick"], "Binance mit Pro verbinden. Nur Lesezugriff."],
+    "assets": [["Konten", "im Überblick"], "Guthaben und letzte Buchungen prüfen."]
+  },
+  "fr-FR": {
+    "overview": [["Votre patrimoine", "en euros"], "Titres et épargne réunis dans une seule vue."],
+    "analysis-calendar": [["Dividendes", "et intérêts"], "Comparez les revenus prévus et reçus."],
+    "stocks": [["Vos résultats", "par compte"], "Suivez les frais et les gains de chaque compte."],
+    "analysis-forecast": [["Comparez les", "projections"], "Testez les modèles sur votre historique avec Pro."],
+    "crypto": [["Vos soldes", "en crypto"], "Accès à Binance en lecture seule avec Pro."],
+    "assets": [["Vos comptes", "au quotidien"], "Consultez les soldes et les dernières opérations."]
+  }
+}

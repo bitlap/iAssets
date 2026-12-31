@@ -382,9 +382,9 @@ AI 投研的「个股影响」与关联股票优先采用持仓页名称，其�
 
 ## 数字输入与显示
 
-金额在所有界面语言下都按 `1,234,567.89` 显示。大额摘要在简体中文下使用「万、亿」，其他语言使用 K、M、B。切换语言不改动存储的数值。
+金额展示按设备地区选择分隔符和货币符号位置，独立于界面语言。德国为 `1.234,56 €`，法国为 `1 234,56 €`。其他适配地区见 [CurrencyUtil](../lib/utils/currency_util.dart)，未列出的地区沿用 `1,234,567.89`。大额摘要在简体中文下使用「万、亿」，其他语言使用 K、M、B。切换语言不改动存储的数值。
 
-普通金额按正负号、货币符号、数值的顺序展示，如 `-$1,234.56`、`HK$42.68`。股票搜索保留原报价精度，平仓详情按派息原币分列，冲突预览保留可供比对的小数位。金额已带符号时，汇总标题与收益日历日期旁不重复标注币种。币种选择、证券标识、无符号输入框和合约计价或结算单位仍显示对应代码。
+货币符号前置地区按正负号、货币符号、数值的顺序展示，如 `-$1,234.56`、`HK$42.68`。股票搜索保留原报价精度，平仓详情按派息原币分列，冲突预览保留可供比对的小数位。金额已带符号时，汇总标题与收益日历日期旁不重复标注币种。币种选择、证券标识、无符号输入框和合约计价或结算单位仍显示对应代码。
 
 金额、总额、盈亏、到账股息和百分比通常展示两位小数，单价、每股股息、净值、汇率和手续费保留两到四位小数，例如 `143.52`、`0.125`、`0.0025`。股数和份额最多四位，不补末尾零。资产占比和持仓权重统一显示两位小数。年利率输入框的标题标明单位，只读时百分号跟在数字后。加密货币沿用最多八位的规则。
 
@@ -496,3 +496,9 @@ TestFlight 测试重点覆盖全部 App 语言，按实际版本与构建生成�
 ### 钱包名称
 
 底部导航、Pro 权益、商店描述和展示图使用 App 的 `institutionWalletType` 译名（钱包、錢包、Wallet）。`tabAsset` 表示记录对象，保留「资产」用于笔数、余额调整和备份数据类型。总资产、资产预测、资产分布仍按原有财务含义翻译。历史发布记录保留当时的页面名称。
+
+### 欧美投资组合用语和市场核验
+
+- 英文日历采用 Income Calendar，展示股息和利息。[Yahoo Finance 的 Earnings Calendar](https://finance.yahoo.com/calendar/earnings) 展示公司财报。美区定期存款示例参考 [Investor.gov 的 CD 说明](https://www.investor.gov/introduction-investing/investing-basics/glossary/certificate-deposit)，英国界面采用 Fixed-term deposit。
+- 英欧演示参考 [Vanguard S&P 500 UCITS ETF](https://www.vanguard.co.uk/professional/product/etf/equity/9503/vanguard-sp-500-ucits-etf-usd-distributing) 和 [FTSE All-World UCITS ETF](https://www.vanguard.co.uk/professional/product/etf/equity/9505/ftse-all-world-ucits-etf-usd-distributing)。金额和公司行动均为模拟值。切换设备地区不会改动用户账户。
+- 2026-12-31 使用应用的搜索接口核对。VOO、SCHD 返回美国代码，VUSA 和 IWDA 返回伦敦代码。伦敦报价按 GBP、GBp、GBX 区分，见[报价测试](../test/services/lse_currency_quote_test.dart)。IE00B3XXRP09 和 EUNL 没有返回结果。ASML 和 RY 命中美股，CBA 命中英股，不能据此判断已支持阿姆斯特丹、多伦多或悉尼挂牌。未确认 Xetra、Euronext 或通用 ISIN 检索，商店文案不承诺这些功能。

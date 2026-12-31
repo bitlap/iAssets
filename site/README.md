@@ -45,7 +45,7 @@ bash site/check.sh
 
 三种语言分别构建产品首页和隐私政策，共六个静态页面。构建时将 `language.js` 内嵌到页面头部。功能文案在 `copy.tsv` 中维护，页面使用原生折叠面板，展示 iOS 和 Android 的手机与平板原始截图。首尾下载入口和 [Safari 智能横幅](https://developer.apple.com/documentation/webkit/promoting-apps-with-smart-app-banners) 指向同一 App。横幅展示取决于系统和商店可用性。
 
-官网封面并排展示总览和股票，分享预览使用总览。中英文 README 和三语官网依次展示总览、收益日历、资产预测、股票、加密货币和钱包。四类设备共 72 张原始界面图，App Store 使用相同顺序的六张排版图。
+官网封面并排展示总览和股票，分享预览使用总览。中英文 README 和三语官网依次展示总览、收益日历、股票、资产预测、加密货币和钱包。四类设备共 72 张原始界面图，App Store 使用相同顺序的六张排版图。
 
 ### 更新展示图
 

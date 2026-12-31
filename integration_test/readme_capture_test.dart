@@ -9,6 +9,7 @@ import 'dart:io';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/main.dart' as app;
 import 'package:assets/services/demo/demo_portfolio.dart';
+import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/services/exchange_rate_service.dart';
 import 'package:assets/widgets/common/demo_scope.dart';
 import 'package:assets/services/deposit_reminders.dart';
@@ -186,6 +187,14 @@ void main() {
           (L10n.langZhHant, 'zh-hant'),
         ]) {
           if (captureLanguage.isNotEmpty && captureLanguage != prefix) continue;
+          L10n.deviceLocale = switch (language) {
+            L10n.langEn => const Locale('en', 'US'),
+            L10n.langZhHant => const Locale('zh', 'TW'),
+            _ => const Locale('zh', 'CN'),
+          };
+          AppColors.applyMarketColorPreference(
+            SettingsService.defaultRedUpGreenDown(L10n.deviceLocale),
+          );
           L10n.applyLanguage(language);
           await SettingsService.setPreferredLanguage(language);
 

@@ -11,6 +11,8 @@ struct AssetWidgetSnapshot: Codable {
   var stocks: String?
   var crypto: String?
   var other: String?
+  var dividends: String?
+  var dividendTitle: String?
 
   var updatedAt: Date {
     Date(timeIntervalSince1970: TimeInterval(updatedAtMillis) / 1000)
@@ -32,11 +34,13 @@ struct AssetWidgetSnapshot: Codable {
     stocks = nil
     crypto = nil
     other = nil
+    dividends = nil
   }
 }
 
 enum AssetWidgetSnapshotStore {
   static let group = "group.org.bitlap.assets"
+  static let incomeKind = "org.bitlap.assets.dividends"
   static let widgetKind = "org.bitlap.assets.summary"
   static let hideAmountsKey = "privacy.hideAmounts"
   static let biometricLockKey = "privacy.biometricLock"
@@ -94,7 +98,9 @@ enum AssetWidgetSnapshotStore {
       total: values["total"] as? String,
       stocks: values["stocks"] as? String,
       crypto: values["crypto"] as? String,
-      other: values["other"] as? String
+      other: values["other"] as? String,
+      dividends: values["dividends"] as? String,
+      dividendTitle: values["dividendTitle"] as? String
     )
     let protected = protectedSnapshot(snapshot, privacyEnabled: privateMode)
     try JSONEncoder().encode(protected).write(to: url, options: .atomic)

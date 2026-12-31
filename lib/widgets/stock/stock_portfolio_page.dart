@@ -2173,8 +2173,16 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     return false;
   }
 
+  Future<bool> _resumeAfterUpgrade() async {
+    if (_demo != null ||
+        ProService.instance.access.canAddStock(stocks.length)) {
+      return true;
+    }
+    return await ensurePro(context, reason: ProReason.stockLimit) && mounted;
+  }
+
   Future<void> showAddStockMenu() async {
-    if (!_canAddStock()) return;
+    if (!await _resumeAfterUpgrade() || !mounted) return;
     collapseExpandedStock();
     final method = await showAddStockMethodSheet(context);
     if (!mounted || method == null) return;
@@ -2269,7 +2277,15 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   }
 
   void showSearchStockDialog() {
-    if (!_canAddStock()) return;
+    if (_demo == null &&
+        !ProService.instance.access.canAddStock(stocks.length)) {
+      unawaited(
+        _resumeAfterUpgrade().then((ok) {
+          if (ok && mounted) showSearchStockDialog();
+        }),
+      );
+      return;
+    }
     collapseExpandedStock();
 
     showAppBottomSheet(

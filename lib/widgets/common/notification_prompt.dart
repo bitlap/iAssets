@@ -12,7 +12,8 @@ Future<bool> ensureNotificationAccess(
   String title,
 ) async {
   try {
-    if (await NotificationAccess.allowed()) return true;
+    final decision = await NotificationAccess.requestForReminder();
+    if (decision != null) return decision;
     if (!context.mounted) return false;
     final open = await ConfirmDeleteDialog.show(
       context,

@@ -2,9 +2,9 @@
 
 关键词和描述按平台支持的语言分别维护。
 
-3.4.0 的展示图按总览、收益日历、资产预测、股票、加密货币、钱包排序。产品描述先介绍基础功能，再列出资产预测、加密货币和 AI 投研三项 Pro 功能。
+3.4.0 的展示图按总览、收益日历、股票、资产预测、加密货币、钱包排序。产品描述先介绍基础功能，再列出资产预测、加密货币和 AI 投研三项 Pro 功能。
 
-3.4.0 草稿和 TestFlight 共享描述已更新，并完成[两个渠道各 32 个地区的回读](release-checks/3.4.0-pro-copy.md)。商店截图待送审前同步。
+本地文案与截图待同步。上次 3.4.0 草稿和 TestFlight 共享描述已完成[两个渠道各 32 个地区的回读](release-checks/3.4.0-pro-copy.md)。商店截图待送审前同步。
 
 ## 版本与状态
 
@@ -24,7 +24,7 @@
 
 2026-12-12 按用户确认将方案落实到仓库：33种 App 语言的名称、副标题、推广文本和描述首屏已统一维护；三语手机与 iPad 共36张展示图已替换 `docs/images/` 原路径，两份 README 使用对应语言和新顺序。随后经用户明确授权，已撤回旧审核，保存32个locale的文案和384张展示图并重新送审，后台回读见[本轮发布记录](release-checks/3.0.0-55-aso.md)。后续[状态回读](release-checks/3.0.0-55-age-rating.md)确认 3.0.0 已通过审核并可供分发。
 
-标题、副标题和推广文本维护在 [metadata.json](../release-copy/app_store/metadata.json)，关键词继续使用 [keywords.json](../release-copy/app_store/keywords.json)，描述继续使用各语言 `.txt`，避免关键词出现两份来源。`metadata.json` 是本地维护格式，发布时按字段映射为 Apple 的 `name`、`subtitle`、`promotionalText`，不能直接将整个文件发送给 API。31 种 App 语言对应 32 个商店地区，英文文案供 en-US 和 en-GB 共用。仅维护可映射到 App Store Connect 的语言。
+标题、副标题和推广文本维护在 [metadata.json](../release-copy/app_store/metadata.json)，关键词继续使用 [keywords.json](../release-copy/app_store/keywords.json)，描述继续使用各语言 `.txt`，避免关键词出现两份来源。`metadata.json` 是本地维护格式，发布时按字段映射为 Apple 的 `name`、`subtitle`、`promotionalText`，不能直接将整个文件发送给 API。31 种 App 语言对应 32 个商店地区，en-US 和 en-GB 共用描述，推广文本分开维护。仅维护可映射到 App Store Connect 的语言。
 
 ## 已发现的问题与调整
 
@@ -42,17 +42,19 @@
 | 日本語 | iAssets - 資産管理と投資記録 | 株式・投資信託・配当金・定期預金の満期通知 |
 | 한국어 | iAssets - 자산 관리 | 주식, 펀드, 배당금과 예금 만기 알림 |
 
-3.4.0 的 31 种语言描述先展示核心功能。32 个地区推广文本突出股票、基金、加密货币和存款，注明加密货币为 Pro 只读功能。预测排在收益日历之后，订阅方案放在功能介绍之后。模型对比与回测沿用应用术语，各语言关键词按 100 字节限制取舍。六项主功能之后简述 AI 投研、本地存储、iCloud、小组件与 Pro 权益。简繁中文名称已包含基金，关键词改用 ETF。商店副标题中的「股息日历」对应 App 内的「收益日历」。
+## 3.4.0 本地文案
+
+英文名称为 iAssets: Portfolio Tracker，副标题为 Stocks, ETFs & Dividends。美、英、德、法的推广文本突出跨账户跟踪、核对股息或按本地货币汇总。手动记账无需连接券商。31 种语言的产品描述先介绍基础功能，再说明 Pro 功能和购买方案。
 
 - [搜索样本](../test/fixtures/stock_search_global.json)和[市场映射](../lib/utils/market_util.dart)区分基金、ETF 和股票。只描述可搜索、记录的品种，不承诺覆盖所有基金或自动更新全部净值。
 - 收益日历、月均收益和定期利息对照各语言的 `analysisCalendar`、`incomeMonthlyAverage`、`incomeTermInterest` 与[收入说明](dividend-analysis.md)。持仓盈亏与税后股息分开显示。证券与币安术语沿用[金融术语依据](localization.md#金融术语依据)及原有只读查询文案。
-- 按 [Pro 说明](pro.md)标明币安只读查询、手动导入导出及数量限制，区分[可选的 iCloud 同步](sync-storage.md)与手动备份。未修改 App 内金融字段。
+- 按 [Pro 说明](pro.md)标明币安只读查询、手动导入导出及数量限制，区分[可选的 iCloud 同步](sync-storage.md)与手动备份。
 
 本地结构校验不涵盖母语审校或商店回读。选词依据产品功能，尚无搜索量或转化率数据验证效果。
 
 ## 展示图
 
-简中、繁中和英文各有 iPhone、iPad 两组，每组六张，合计 36 张。用浅色主题和演示数据，完整保留界面。第 2 张说明实收需手动核对，第 3 张介绍资产预测，第 5 张说明加密货币只读访问。官网和根目录 README 使用同一批未排版原图。
+简中、繁中和英文各有 iPhone、iPad 两组，每组六张，合计 36 张。用浅色主题和演示数据，完整保留界面。第 2 张说明实收需手动核对，第 3 张介绍股票，第 4 张介绍资产预测，第 5 张说明加密货币只读访问。官网和根目录 README 使用同一批未排版原图。
 
 ## 图片维护与复现
 
@@ -102,3 +104,11 @@ iPhone 与 iPad 三语共 48 张原图通过大小及来源校验，排版图通
 - [Product Page Optimization](https://developer.apple.com/app-store/product-page-optimization/)：截图、图标和预览的实验与效果评估。
 - [平台本地化语言](https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations)：核对支持语言及回退范围。
 - [截图规格](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications)：核对设备尺寸及 PNG/JPEG 格式。
+
+## 地区素材与转化核对
+
+默认前三张为总览、收益日历、股票。英美共用名称与副标题，单独维护推广文案。英、美、德、法手机素材使用各自的币种和演示组合。用 [地区排版工具](../scripts/prepare_regional_pages.py) 指定美区原图目录、英德法原图目录、Playwright 路径和新的本地输出目录。地区文件名按 `gb-light-overview.png` 格式，场景键与[主图清单](../scripts/app_store/screenshots.json)一致。只用专用模拟器采集的真实画面，排版文案见[地区文案](../scripts/app_store/regional_pages.json)。保留本地预览，提交前另核对设备规格和商店实际版本。
+
+先按地区测试股票与预测的第三张位置，固定标题、价格和流量来源。下一轮单独对比免费 3 笔和 5 笔的构建，不按账户随机分配。试用转付费只统计已结束试用且有结算结果的同批用户。买断单独核对，不计作订阅转化。
+
+用 `python3 scripts/portfolio_conversion.py <汇总.json>` 比较同地区、同期、同币种的汇总。输入为数组，每项包含 region、cohort、variant、currency，其他字段见[计算脚本](../scripts/portfolio_conversion.py)。按同批首次下载人数计算每次下载所得，按商品页访问量计算自定义下载比率。后者可包含未访问商品页的下载，不能当成平台官方转化率。缺少数据或分母为零时输出 null。首笔及第三笔持仓、付费页浏览等 App 内事件仅在有独立测试统计时填写。工具不上传数据，App 未增加行为追踪。

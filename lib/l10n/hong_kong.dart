@@ -58,7 +58,7 @@ const hongKongText = <String, String>{
   'tradingAccount': '交易戶口',
   'unassignedAccount': '未指定戶口',
   'cryptoPnl': '未實現盈虧',
-  'proFreeLimits': '免費版：所有戶口合計最多 3 張股票持倉卡片、3 個有資產的分類，每類最多 3 條記錄。訂閱到期不刪除已有資料。',
+  'proFreeLimits': '免費版：所有戶口合計最多 {limit} 張股票持倉卡片、{limit} 個有資產的分類，每類最多 {limit} 條記錄。訂閱到期不刪除已有資料。',
   'proCryptoDescription': "使用 Pro 連接交易所帳戶，\n查看結餘、現貨資產及合約持倉。\n只供查閱，不能交易。",
   'proBenefitUnlimitedDetail': '不限所有戶口的股票持倉卡片數量',
   'proBenefitCryptoDetail': "唯讀同步交易所結餘及持倉",

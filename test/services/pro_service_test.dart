@@ -72,39 +72,41 @@ void main() {
   test('free stock limit counts all holdings, Pro has no limit', () {
     const free = ProAccess();
     expect(free.canAddStock(2), isTrue);
-    expect(free.canAddStock(3), isFalse);
+    expect(free.canAddStock(4), isTrue);
+    expect(free.canAddStock(5), isFalse);
     expect(free.canAddStock(8), isFalse);
     expect(const ProAccess(isPro: true).canAddStock(100), isTrue);
   });
 
-  test(
-    'free assets allow three types with three records each independently',
-    () {
-      final assets = <AssetBase>[
-        CashAccount(id: 'c1'),
-        CashAccount(id: 'c2'),
-        CashAccount(id: 'c3'),
-        CurrentAccount(id: 'b1'),
-        TimeDeposit(id: 't1'),
-      ];
-      const free = ProAccess();
-      expect(free.canAddAsset(assets, AssetType.cash), isFalse);
-      expect(free.canAddAsset(assets, AssetType.current), isTrue);
-      expect(free.canAddAsset(assets, AssetType.wealthProduct), isFalse);
-      expect(
-        free.canAddAsset(
-          assets.where((a) => a.type != AssetType.timeDeposit),
-          AssetType.wealthProduct,
-        ),
-        isTrue,
-      );
-      expect(
-        const ProAccess(isPro: true).canAddAsset(assets, AssetType.cash),
-        isTrue,
-      );
-      expect(assets.length, 5, reason: 'Quota checks do not truncate data');
-    },
-  );
+  test('free assets allow five types with five records each independently', () {
+    final assets = <AssetBase>[
+      CashAccount(id: 'c1'),
+      CashAccount(id: 'c2'),
+      CashAccount(id: 'c3'),
+      CashAccount(id: 'c4'),
+      CashAccount(id: 'c5'),
+      ProvidentFundAccount(id: 'fund'),
+      CashAccount(id: 'custom', categoryId: 'custom'),
+      CurrentAccount(id: 'b1'),
+      TimeDeposit(id: 't1'),
+    ];
+    const free = ProAccess();
+    expect(free.canAddAsset(assets, AssetType.cash), isFalse);
+    expect(free.canAddAsset(assets, AssetType.current), isTrue);
+    expect(free.canAddAsset(assets, AssetType.wealthProduct), isFalse);
+    expect(
+      free.canAddAsset(
+        assets.where((a) => a.type != AssetType.timeDeposit),
+        AssetType.wealthProduct,
+      ),
+      isTrue,
+    );
+    expect(
+      const ProAccess(isPro: true).canAddAsset(assets, AssetType.cash),
+      isTrue,
+    );
+    expect(assets.length, 9, reason: 'Quota checks do not truncate data');
+  });
 
   test('verified legacy owner is lifetime Pro without a purchase', () async {
     snapshot['kind'] = 'legacy';

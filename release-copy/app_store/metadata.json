@@ -1,6 +1,6 @@
 {
   "status": "local_ready",
-  "scope": "31 种 App 语言映射到 32 个商店地区，英美共用英文文案。后台同步状态见 docs/release-checks/ 中对应版本的回读记录。",
+  "scope": "31 种 App 语言映射到 32 个商店地区。英美共用名称和描述，推广文案分别维护。此文件为本地待同步文案。",
   "keywords_source": "keywords.json",
   "description_source": "<app_language>.txt",
   "localizations": {
@@ -18,15 +18,15 @@
     },
     "en-US": {
       "app_language": "en",
-      "name": "iAssets: Stocks & Funds",
-      "subtitle": "Dividend Calendar & Deposits",
-      "promotional_text": "See stocks, funds, crypto and deposits in one currency. Compare gains by account, track dividends and set maturity reminders. Crypto is read-only with Pro."
+      "name": "iAssets: Portfolio Tracker",
+      "subtitle": "Stocks, ETFs & Dividends",
+      "promotional_text": "Track stocks and ETFs across accounts. See upcoming dividends and record what you receive. No sign-up or broker login needed for manual tracking."
     },
     "en-GB": {
       "app_language": "en",
-      "name": "iAssets: Stocks & Funds",
-      "subtitle": "Dividend Calendar & Deposits",
-      "promotional_text": "See stocks, funds, crypto and deposits in one currency. Compare gains by account, track dividends and set maturity reminders. Crypto is read-only with Pro."
+      "name": "iAssets: Portfolio Tracker",
+      "subtitle": "Stocks, ETFs & Dividends",
+      "promotional_text": "Track shares and ETFs in pounds. Check dividends and savings interest across accounts. No sign-up or broker login needed for manual tracking."
     },
     "ja": {
       "app_language": "ja",
@@ -43,14 +43,14 @@
     "fr-FR": {
       "app_language": "fr",
       "name": "iAssets : Portefeuille",
-      "subtitle": "Actions, dividendes et crypto",
-      "promotional_text": "Actions, fonds, cryptomonnaies et dépôts dans une seule devise. Comparez vos comptes et suivez dividendes et intérêts. Crypto en lecture seule avec Pro."
+      "subtitle": "Actions, ETF et dividendes",
+      "promotional_text": "Suivez vos placements en euros et comparez les dividendes attendus aux montants reçus. Saisie manuelle sans inscription ni connexion à votre banque."
     },
     "de-DE": {
       "app_language": "de",
       "name": "iAssets: Vermögen & Dividenden",
-      "subtitle": "Aktien, Dividenden & Krypto",
-      "promotional_text": "Aktien, Fonds, Krypto und Einlagen in einer Währung. Vergleichen Sie Depots und verfolgen Sie Dividenden und Zinsen. Krypto mit Pro nur lesbar."
+      "subtitle": "Aktien, ETFs und Zinsen",
+      "promotional_text": "Behalten Sie Ihre Depots in Euro im Blick. Vergleichen Sie erwartete Dividenden mit Ihren Gutschriften. Manuelle Erfassung ohne Anmeldung oder Bankzugang."
     },
     "es-ES": {
       "app_language": "es",

@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCENES = ('overview', 'analysis-calendar', 'analysis-forecast', 'stocks', 'crypto', 'assets')
+SCENES = ('overview', 'analysis-calendar', 'stocks', 'analysis-forecast', 'crypto', 'assets')
 DEVICES = {
     'iphone-17-pro': ('', 'webp'),
     'ipad-air-13': ('ipad-', 'webp'),

@@ -1,5 +1,5 @@
-• Compare dividends for the past 30 days on stock cards and in the income calendar. Stock cards also show corporate actions for 90 days starting today.
-• Open a dividend marked ≈. Check the prefilled amount per share, edit it and verify the reminder disappears. Save and check the recorded payment.
+• On first launch, check the default currency and explore the demo portfolio.
+• On the free plan, add five holdings. Try adding a sixth and check the Pro prompt.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

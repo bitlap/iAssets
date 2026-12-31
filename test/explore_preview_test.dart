@@ -82,7 +82,7 @@ void main() {
     },
   );
   testWidgets(
-    'free first-use preview opens history, sources and reports without configuration',
+    'free guide preview opens history, sources and reports without configuration',
     (t) async {
       await setTestPro(enabled: false);
       bool? start;
@@ -93,11 +93,7 @@ void main() {
             body: Builder(
               builder: (context) => TextButton(
                 onPressed: () async {
-                  final choice = await showUsageGuide(
-                    context,
-                    'USD',
-                    first: true,
-                  );
+                  final choice = await showUsageGuide(context, 'USD');
                   if (context.mounted &&
                       choice?.action == GuideAction.explore) {
                     start = await showResearchPreview(context);

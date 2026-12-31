@@ -2,8 +2,8 @@
   "order": [
     "overview",
     "analysis-calendar",
-    "analysis-forecast",
     "stocks",
+    "analysis-forecast",
     "crypto",
     "assets"
   ],
@@ -107,45 +107,45 @@
       "scenes": {
         "overview": {
           "title": [
-            "Your assets",
-            "over time"
+            "Your portfolio,",
+            "one clear view"
           ],
-          "caption": "See today’s change and review past balances"
+          "caption": "See stocks, funds and cash in one currency."
         },
         "analysis-calendar": {
           "title": [
-            "Dividends and",
-            "interest, by date"
+            "Track dividends",
+            "and interest"
           ],
-          "caption": "Track dividends and interest. Log actual receipts."
+          "caption": "Compare expected income with actual payments."
         },
         "analysis-forecast": {
           "title": [
-            "Forecast your",
-            "assets"
+            "Explore possible",
+            "outcomes"
           ],
-          "caption": "Explore ten models and backtest estimates with Pro."
+          "caption": "Compare forecasts with past results using Pro."
         },
         "stocks": {
           "title": [
-            "Track trades",
-            "and returns"
+            "Compare returns",
+            "by account"
           ],
-          "caption": "Keep your trade history even after you sell."
+          "caption": "Track costs and gains, even after you sell."
         },
         "crypto": {
           "title": [
-            "Check crypto",
-            "balances"
+            "Keep crypto",
+            "in view"
           ],
-          "caption": "Read-only · Requires Pro · No trading or transfers"
+          "caption": "Read-only Binance balances with Pro."
         },
         "assets": {
           "title": [
-            "Wallet",
-            "by account"
+            "Organize cash",
+            "and savings"
           ],
-          "caption": "Switch views to check balances and recent activity"
+          "caption": "See balances and recent changes by account."
         }
       }
     }

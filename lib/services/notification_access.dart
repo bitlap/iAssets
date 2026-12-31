@@ -26,9 +26,13 @@ abstract final class NotificationAccess {
     }
   }
 
-  // Called only by first-run setup. Individual features never request again.
-  static Future<bool> requestAtStartup() async =>
-      await allowed() || (await channel.invokeMethod<bool>('request') ?? false);
+  // Only call from an explicit reminder action.
+  // null means the system can no longer prompt. A fresh refusal ends the
+  // interaction without immediately presenting a second settings alert.
+  static Future<bool?> requestForReminder() async {
+    if (await allowed()) return true;
+    return channel.invokeMethod<bool>('request');
+  }
 
   static Future<bool> openSettings() async {
     final returned = Completer<void>();

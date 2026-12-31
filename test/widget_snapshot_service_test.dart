@@ -45,6 +45,9 @@ void main() {
 
   Future<void> publish({double total = 150, bool incomplete = false}) =>
       WidgetSnapshotService.publish(
+        dividends: 10,
+        month: 12,
+        year: 2026,
         total: total,
         stocks: 50,
         crypto: 20,
@@ -60,6 +63,8 @@ void main() {
     expect(captured?['stocks'], '\$50.00');
     expect(captured?['crypto'], '\$20.00');
     expect(captured?['other'], '\$80.00');
+    expect(captured?['dividends'], r'$10.00');
+    expect(captured?['dividendTitle'], contains('2026/12'));
     expect(captured?['updatedAtMillis'], 1234567890000);
     expect(captured?['incomplete'], false);
   });
@@ -76,7 +81,10 @@ void main() {
         L10n.applyLanguage(followSystem ? L10n.langSystem : entry.key);
         await publish();
         expect(captured?['language'], entry.key);
-        expect(captured?['total'], '\$${CurrencyUtil.formatCompact(150)}');
+        expect(
+          captured?['total'],
+          CurrencyUtil.formatMoney(150, 'USD', compact: true),
+        );
         expect(captured?['updatedAtMillis'], 1234567890000);
       }
     }
@@ -88,7 +96,7 @@ void main() {
       PrivacyService.instance.biometricLock.value = mode == 'locked';
       await publish();
       expect(captured?['hidden'], true);
-      for (final key in ['total', 'stocks', 'crypto', 'other']) {
+      for (final key in ['total', 'stocks', 'crypto', 'other', 'dividends']) {
         expect(captured?[key], isNull);
       }
     }

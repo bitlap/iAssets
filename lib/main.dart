@@ -17,6 +17,8 @@ import 'services/deposit_reminders.dart';
 import 'services/first_use.dart';
 import 'services/app_review.dart';
 import 'services/demo/demo_portfolio.dart';
+import 'config/portfolio_region.dart';
+import 'widgets/pro/pro_page.dart';
 import 'services/demo/demo_sources.dart';
 import 'widgets/usage_guide.dart';
 import 'widgets/explore/explore_page.dart';
@@ -221,10 +223,12 @@ class _AppShell extends StatefulWidget {
   final DividendAnnouncementService? dividendService;
   final bool firstUse;
   final String? demoCurrency;
+  final ProReason? preview;
   const _AppShell({
     this.dividendService,
     this.firstUse = false,
     this.demoCurrency,
+    this.preview,
   });
 
   @override
@@ -348,7 +352,11 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       // Mount the stock page once so the overview receives the demo snapshot.
       if (widget.demoCurrency != null) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted && _tabTransition == 0) unawaited(_onTabChanged(0));
+          if (!mounted || _tabTransition != 0) return;
+          if (widget.preview == ProReason.forecast) {
+            _analysisKey.currentState?.showForecastPreview();
+          }
+          unawaited(_onTabChanged(widget.preview == ProReason.crypto ? 2 : 0));
         });
       }
       return;
@@ -442,11 +450,11 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   }
 
   Future<void> _guide({bool first = false}) async {
-    final choice = await showUsageGuide(
-      context,
-      _selectedCurrency,
-      first: first,
-    );
+    final currency = first
+        ? await SettingsService.getDefaultCurrency() ?? PortfolioRegion.currency
+        : _selectedCurrency;
+    if (!mounted) return;
+    final choice = await showUsageGuide(context, currency, first: first);
     if (!mounted || choice == null) return;
     if (choice.action == GuideAction.explore) {
       final start = await showResearchPreview(context);
@@ -893,6 +901,10 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         stocks: stocks,
         other: other,
         currency: _selectedCurrency,
+        dividends: [
+          ...stock.dividendRecords.values.expand((items) => items),
+          ...stock.closedPositions.expand((position) => position.dividends),
+        ],
         stockUpdatedAt: stock.lastRefreshedAt!,
         cryptoStore: _crypto,
         pro: ProService.instance,
@@ -1011,235 +1023,251 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<String>(
-      valueListenable: AppTheme.notifier,
-      builder: (context, themeMode, _) {
-        return ValueListenableBuilder<String>(
-          valueListenable: L10n.notifier,
-          builder: (context, lang, _) => Scaffold(
-            resizeToAvoidBottomInset: false,
-            backgroundColor: AppColors.surface,
-            body: SafeArea(
-              // 悬浮导航自行处理底部手势留白，避免整页安全区将导航额外托高。
-              bottom: false,
-              child: Column(
-                children: [
-                  AnimatedBuilder(
-                    animation: _pageController,
-                    builder: (context, _) => AnimatedHomeHeader(
-                      page:
-                          (_pageController.hasClients
-                              ? (_pageController.page ??
-                                    _currentIndex.toDouble())
-                              : _currentIndex.toDouble()) -
-                          1,
-                      onExitDemo: widget.demoCurrency == null
-                          ? null
-                          : () => Navigator.of(
-                              context,
-                              rootNavigator: true,
-                            ).pop(),
-                      analysisTitle: L10n.t('analysisTitle'),
-                      currency: _selectedCurrency,
-                      onSelectCurrency: (ctx) => CurrencySelector.show(
-                        context: ctx,
-                        selectedCurrency: _selectedCurrency,
-                        onOpen: _currentIndex == 1
-                            ? _stockKey.currentState?.collapseExpandedStock
-                            : null,
-                        onCurrencyChanged: _changeCurrency,
-                      ),
-                      analysisUpdatedAt: _analysisUpdatedAt,
-                      stockTitle: StockConfig.tabStock,
-                      stockUpdatedAt: _stockKey.currentState?.lastRefreshedAt,
-                      cryptoTitle: L10n.t('cryptoTitle'),
-                      cryptoUpdatedAt: _crypto.oldestUpdate,
-                      assetTitle: StockConfig.tabAsset,
-                      assetUpdatedAt: ExchangeRateService().lastUpdatedAt,
-                      onBackup: () =>
-                          _stockKey.currentState?.showBackupDialog(),
-                      onSettings: () =>
-                          _stockKey.currentState?.showSettingsPage(),
-                      onPrivacy: () async {
-                        final service = PrivacyService.instance;
-                        try {
-                          await service.setHideAmounts(
-                            !service.hideAmounts.value,
-                          );
-                          if (context.mounted) CenterToast.saved(context);
-                        } catch (error) {
-                          if (context.mounted) {
-                            CenterToast.failure(
-                              context,
-                              error,
-                              message: L10n.t('privacySaveFailed'),
-                            );
-                          }
-                        }
-                      },
-                    ),
-                  ),
-                  const SizedBox(height: AppLayout.listItemGap),
-                  Expanded(
-                    child: Stack(
-                      children: [
-                        PageView(
-                          key: const ValueKey('app-pages'),
-                          controller: _pageController,
-                          onPageChanged: (i) {
-                            _syncStockTotalValue();
-                            if (!_isTabAnimating) {
-                              setState(() => _currentIndex = i);
-                            }
-                          },
-                          children: [
-                            AnalysisPage(
-                              key: _analysisKey,
-                              stockValuationIssue: () =>
-                                  _stockKey.currentState?.valuationIssue,
-                              dashboard: (
-                                load:
-                                    _demo?.loadCategoryState ??
-                                    AssetDataManager.loadCategoryState,
-                                stockValue: _stockTotalValue,
-                                cryptoUsd: _showCrypto
-                                    ? _crypto.totalUsd.toDouble()
-                                    : 0.0,
-                                includeCrypto: _showCrypto,
-                                status: _valuationStatus,
-                                loading: _dashboardLoading,
-                                sampling:
-                                    _demo == null &&
-                                    (_automaticSamplesInFlight > 0 ||
-                                        (_stockRefreshPending &&
-                                            _stockKey
-                                                    .currentState
-                                                    ?.portfolioReady !=
-                                                false)),
-                                demo: _demo != null,
-                                historyRevision: _portfolioHistoryRevision,
-                                loadHistory: () =>
-                                    IcloudStorage.portfolioDaysForDisplay(
-                                      _showCrypto ||
-                                          !ProService
-                                              .instance
-                                              .portfolioAccessKnown,
-                                    ),
-                                refresh: _refreshOverview,
-                              ),
-                              currencyInHeader: true,
-                              stockLedger: _stockKey.currentState?.stockLedger,
-                              loadAnnualCloses:
-                                  _demo?.loadDailyProfitHistory ??
-                                  IcloudStorage.loadDailyProfitHistory,
-                              stockRecordsReady:
-                                  _stockKey.currentState?.portfolioReady,
-                              loadTerms:
-                                  _demo?.loadDepositTerms ??
-                                  IcloudStorage.loadDepositTerms,
-                              onDeposit: (id) async {
-                                await _onTabChanged(3);
-                                await WidgetsBinding.instance.endOfFrame;
-                                if (mounted && _currentIndex == 3) {
-                                  await _assetKey.currentState?.revealAsset(id);
-                                }
-                              },
-                              service: _dividendService,
-                              onRefreshRecords: () =>
-                                  _stockKey.currentState?.refreshData() ??
-                                  Future<void>.value(),
-                              onDataUpdated: (time) {
-                                if (mounted) {
-                                  setState(() => _analysisUpdatedAt = time);
-                                }
-                              },
-                              closed:
-                                  _stockKey.currentState?.closedPositions ??
-                                  const [],
-                              stocks: _stockKey.currentState?.stocks ?? [],
-                              operations:
-                                  _stockKey.currentState?.operationRecords ??
-                                  {},
-                              dividends:
-                                  _stockKey.currentState?.dividendRecords ?? {},
-                              currency: _selectedCurrency,
-                              active: _currentIndex == 0,
-                              onCurrencyChanged: _changeCurrency,
-                              onRegister: (stock, initial) => _stockKey
-                                  .currentState
-                                  ?.showDividendEntry(stock, initial),
-                            ),
-                            StockPortfolioPage(
-                              active: _currentIndex == 1,
-                              key: _stockKey,
-                              corporateActionService: _demo == null
-                                  ? null
-                                  : _demoActions,
-                              onGuide: _demo != null ? null : () => _guide(),
-                              onFirstTrade: (closed) {
-                                if (!_guided) return;
-                                _stockKey.currentState?.showGuideHint(
-                                  closed: closed,
-                                  onTap: closed
-                                      ? _openCash
-                                      : () {
-                                          _analysisKey.currentState
-                                              ?.showCalendar();
-                                          _onTabChanged(0);
-                                        },
-                                );
-                                if (closed) _guided = false;
-                              },
-                              dividendService: _dividendService,
-                              selectedCurrency: _selectedCurrency,
-                              onHeaderChanged: _refreshHeader,
-                              onFreshValuation: _demo == null
-                                  ? _recordOverviewAfterStockRefresh
-                                  : null,
-                              onRefreshingChanged: (refreshing) {
-                                if (mounted) {
-                                  setState(
-                                    () => _stockRefreshPending = refreshing,
-                                  );
-                                }
-                              },
-                              onCurrencyChanged: (currency) =>
-                                  _changeCurrency(currency, notify: false),
-                            ),
-                            CryptoPage(
-                              key: _cryptoKey,
-                              onRefresh: _refreshCryptoAndOverview,
-                              store: _crypto,
-                              currency: _selectedCurrency,
-                            ),
-                            AssetsPage(
-                              key: _assetKey,
-                              stockCount:
-                                  _stockKey.currentState?.stocks.length ?? 0,
-                              onRefreshValuation: () =>
-                                  _sampleOverviewFromCurrentInputs(),
-                              currency: _selectedCurrency,
-                              onHeaderChanged: _refreshHeader,
-                            ),
-                          ],
-                        ),
-                        Positioned(
-                          left: 0,
-                          right: 0,
-                          bottom: 0,
-                          child: OperationFeedbackAnchor(
-                            child: _buildBottomTabBar(),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
+    return PortfolioPreview(
+      open: (reason) {
+        if (_demo != null) return;
+        Navigator.push<void>(
+          context,
+          MaterialPageRoute(
+            builder: (_) =>
+                _DemoRoute(currency: _selectedCurrency, preview: reason),
           ),
         );
       },
+      child: ValueListenableBuilder<String>(
+        valueListenable: AppTheme.notifier,
+        builder: (context, themeMode, _) {
+          return ValueListenableBuilder<String>(
+            valueListenable: L10n.notifier,
+            builder: (context, lang, _) => Scaffold(
+              resizeToAvoidBottomInset: false,
+              backgroundColor: AppColors.surface,
+              body: SafeArea(
+                // 悬浮导航自行处理底部手势留白，避免整页安全区将导航额外托高。
+                bottom: false,
+                child: Column(
+                  children: [
+                    AnimatedBuilder(
+                      animation: _pageController,
+                      builder: (context, _) => AnimatedHomeHeader(
+                        page:
+                            (_pageController.hasClients
+                                ? (_pageController.page ??
+                                      _currentIndex.toDouble())
+                                : _currentIndex.toDouble()) -
+                            1,
+                        onExitDemo: widget.demoCurrency == null
+                            ? null
+                            : () => Navigator.of(
+                                context,
+                                rootNavigator: true,
+                              ).pop(),
+                        analysisTitle: L10n.t('analysisTitle'),
+                        currency: _selectedCurrency,
+                        onSelectCurrency: (ctx) => CurrencySelector.show(
+                          context: ctx,
+                          selectedCurrency: _selectedCurrency,
+                          onOpen: _currentIndex == 1
+                              ? _stockKey.currentState?.collapseExpandedStock
+                              : null,
+                          onCurrencyChanged: _changeCurrency,
+                        ),
+                        analysisUpdatedAt: _analysisUpdatedAt,
+                        stockTitle: StockConfig.tabStock,
+                        stockUpdatedAt: _stockKey.currentState?.lastRefreshedAt,
+                        cryptoTitle: L10n.t('cryptoTitle'),
+                        cryptoUpdatedAt: _crypto.oldestUpdate,
+                        assetTitle: StockConfig.tabAsset,
+                        assetUpdatedAt: ExchangeRateService().lastUpdatedAt,
+                        onBackup: () =>
+                            _stockKey.currentState?.showBackupDialog(),
+                        onSettings: () =>
+                            _stockKey.currentState?.showSettingsPage(),
+                        onPrivacy: () async {
+                          final service = PrivacyService.instance;
+                          try {
+                            await service.setHideAmounts(
+                              !service.hideAmounts.value,
+                            );
+                            if (context.mounted) CenterToast.saved(context);
+                          } catch (error) {
+                            if (context.mounted) {
+                              CenterToast.failure(
+                                context,
+                                error,
+                                message: L10n.t('privacySaveFailed'),
+                              );
+                            }
+                          }
+                        },
+                      ),
+                    ),
+                    const SizedBox(height: AppLayout.listItemGap),
+                    Expanded(
+                      child: Stack(
+                        children: [
+                          PageView(
+                            key: const ValueKey('app-pages'),
+                            controller: _pageController,
+                            onPageChanged: (i) {
+                              _syncStockTotalValue();
+                              if (!_isTabAnimating) {
+                                setState(() => _currentIndex = i);
+                              }
+                            },
+                            children: [
+                              AnalysisPage(
+                                key: _analysisKey,
+                                stockValuationIssue: () =>
+                                    _stockKey.currentState?.valuationIssue,
+                                dashboard: (
+                                  load:
+                                      _demo?.loadCategoryState ??
+                                      AssetDataManager.loadCategoryState,
+                                  stockValue: _stockTotalValue,
+                                  cryptoUsd: _showCrypto
+                                      ? _crypto.totalUsd.toDouble()
+                                      : 0.0,
+                                  includeCrypto: _showCrypto,
+                                  status: _valuationStatus,
+                                  loading: _dashboardLoading,
+                                  sampling:
+                                      _demo == null &&
+                                      (_automaticSamplesInFlight > 0 ||
+                                          (_stockRefreshPending &&
+                                              _stockKey
+                                                      .currentState
+                                                      ?.portfolioReady !=
+                                                  false)),
+                                  demo: _demo != null,
+                                  historyRevision: _portfolioHistoryRevision,
+                                  loadHistory: () =>
+                                      IcloudStorage.portfolioDaysForDisplay(
+                                        _showCrypto ||
+                                            !ProService
+                                                .instance
+                                                .portfolioAccessKnown,
+                                      ),
+                                  refresh: _refreshOverview,
+                                ),
+                                currencyInHeader: true,
+                                stockLedger:
+                                    _stockKey.currentState?.stockLedger,
+                                loadAnnualCloses:
+                                    _demo?.loadDailyProfitHistory ??
+                                    IcloudStorage.loadDailyProfitHistory,
+                                stockRecordsReady:
+                                    _stockKey.currentState?.portfolioReady,
+                                loadTerms:
+                                    _demo?.loadDepositTerms ??
+                                    IcloudStorage.loadDepositTerms,
+                                onDeposit: (id) async {
+                                  await _onTabChanged(3);
+                                  await WidgetsBinding.instance.endOfFrame;
+                                  if (mounted && _currentIndex == 3) {
+                                    await _assetKey.currentState?.revealAsset(
+                                      id,
+                                    );
+                                  }
+                                },
+                                service: _dividendService,
+                                onRefreshRecords: () =>
+                                    _stockKey.currentState?.refreshData() ??
+                                    Future<void>.value(),
+                                onDataUpdated: (time) {
+                                  if (mounted) {
+                                    setState(() => _analysisUpdatedAt = time);
+                                  }
+                                },
+                                closed:
+                                    _stockKey.currentState?.closedPositions ??
+                                    const [],
+                                stocks: _stockKey.currentState?.stocks ?? [],
+                                operations:
+                                    _stockKey.currentState?.operationRecords ??
+                                    {},
+                                dividends:
+                                    _stockKey.currentState?.dividendRecords ??
+                                    {},
+                                currency: _selectedCurrency,
+                                active: _currentIndex == 0,
+                                onCurrencyChanged: _changeCurrency,
+                                onRegister: (stock, initial) => _stockKey
+                                    .currentState
+                                    ?.showDividendEntry(stock, initial),
+                              ),
+                              StockPortfolioPage(
+                                active: _currentIndex == 1,
+                                key: _stockKey,
+                                corporateActionService: _demo == null
+                                    ? null
+                                    : _demoActions,
+                                onGuide: _demo != null ? null : () => _guide(),
+                                onFirstTrade: (closed) {
+                                  if (!_guided) return;
+                                  _stockKey.currentState?.showGuideHint(
+                                    closed: closed,
+                                    onTap: closed
+                                        ? _openCash
+                                        : () {
+                                            _analysisKey.currentState
+                                                ?.showCalendar();
+                                            _onTabChanged(0);
+                                          },
+                                  );
+                                  if (closed) _guided = false;
+                                },
+                                dividendService: _dividendService,
+                                selectedCurrency: _selectedCurrency,
+                                onHeaderChanged: _refreshHeader,
+                                onFreshValuation: _demo == null
+                                    ? _recordOverviewAfterStockRefresh
+                                    : null,
+                                onRefreshingChanged: (refreshing) {
+                                  if (mounted) {
+                                    setState(
+                                      () => _stockRefreshPending = refreshing,
+                                    );
+                                  }
+                                },
+                                onCurrencyChanged: (currency) =>
+                                    _changeCurrency(currency, notify: false),
+                              ),
+                              CryptoPage(
+                                key: _cryptoKey,
+                                onRefresh: _refreshCryptoAndOverview,
+                                store: _crypto,
+                                currency: _selectedCurrency,
+                              ),
+                              AssetsPage(
+                                key: _assetKey,
+                                stockCount:
+                                    _stockKey.currentState?.stocks.length ?? 0,
+                                onRefreshValuation: () =>
+                                    _sampleOverviewFromCurrentInputs(),
+                                currency: _selectedCurrency,
+                                onHeaderChanged: _refreshHeader,
+                              ),
+                            ],
+                          ),
+                          Positioned(
+                            left: 0,
+                            right: 0,
+                            bottom: 0,
+                            child: OperationFeedbackAnchor(
+                              child: _buildBottomTabBar(),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
+      ),
     );
   }
 
@@ -1265,7 +1293,8 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
 /// to the same in-memory portfolio, even while the app is backgrounded.
 class _DemoRoute extends StatefulWidget {
   final String currency;
-  const _DemoRoute({required this.currency});
+  final ProReason? preview;
+  const _DemoRoute({required this.currency, this.preview});
   @override
   State<_DemoRoute> createState() => _DemoRouteState();
 }
@@ -1287,7 +1316,8 @@ class _DemoRouteState extends State<_DemoRoute> {
       child: Navigator(
         key: _key,
         onGenerateRoute: (_) => MaterialPageRoute<void>(
-          builder: (_) => _AppShell(demoCurrency: widget.currency),
+          builder: (_) =>
+              _AppShell(demoCurrency: widget.currency, preview: widget.preview),
         ),
       ),
     ),

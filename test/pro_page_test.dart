@@ -61,7 +61,6 @@ void main() {
           'forecastReview',
           'exploreTitle',
           'proBenefitExploreDetail',
-          'proBenefitMore',
         ]) {
           expect(find.text(L10n.t(key)), findsOneWidget);
         }

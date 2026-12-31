@@ -235,7 +235,13 @@ void main() {
               expect(
                 find.descendant(
                   of: plan(id),
-                  matching: find.text(L10n.t('proPlanAccess')),
+                  matching: find.text(
+                    L10n.t(switch (id) {
+                      ProService.monthly => 'proMonthlyName',
+                      ProService.yearly => 'proYearlyName',
+                      _ => 'proLifetimeName',
+                    }),
+                  ),
                 ),
                 findsOneWidget,
               );

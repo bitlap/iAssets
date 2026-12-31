@@ -1,5 +1,5 @@
-• Confronta i dividendi degli ultimi 30 giorni nelle schede dei titoli e nel calendario dei proventi. Controlla anche le operazioni societarie previste per 90 giorni da oggi.
-• Apri un dividendo con ≈. Modifica l’importo per azione precompilato e verifica che l’avviso scompaia. Salva e controlla l’incasso.
+• Al primo avvio, controlla la valuta predefinita ed esplora il portafoglio di esempio.
+• Aggiungi cinque posizioni con il piano gratuito. Verifica che alla sesta venga proposto Pro.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

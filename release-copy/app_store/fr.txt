@@ -1,7 +1,7 @@
 iAssets : Portefeuille
 
 Aperçu
-• Actions, fonds, cryptomonnaies et dépôts dans une seule devise. Comparez vos comptes et suivez dividendes et intérêts. Crypto en lecture seule avec Pro.
+• Suivez vos placements, dividendes et intérêts en euros, sans inscription. Crypto en lecture seule avec Pro.
 
 Calendrier des revenus
 • Comparez les dividendes et intérêts des dépôts à terme prévus aux montants reçus, à saisir manuellement. Consultez votre moyenne mensuelle et comparez les mêmes périodes d’une année à l’autre. Les statistiques annuelles affichent la part de chaque action dans les revenus, les variations par rapport à l’année précédente et les totaux par compte ; l’historique des dividendes détaille chaque versement. Consultez les revenus mensuels et comparez-les au mois précédent et à l’année précédente.
@@ -30,7 +30,7 @@ Recherche IA (Pro)
 • Suivez l’actualité et générez des rapports d’analyse. Le modèle peut entraîner des frais supplémentaires. Planifiez séparément les rapports d’actualité, de synthèse et de tendances. La génération automatique est désactivée par défaut.
 
 iAssets Pro
-• Utilisez les fonctions de base gratuitement ou débloquez Pro par abonnement ou achat à vie. Pro permet de suivre un nombre illimité de titres et d’actifs, d’ajouter des titres personnalisés et d’importer ou d’exporter vos données. Les comptes éligibles peuvent essayer l’abonnement mensuel gratuitement pendant 1 mois. Il se renouvelle ensuite automatiquement au tarif mensuel local. Apple détermine l’éligibilité.
+• Cinq positions gratuites, comptées par compte. Passez à Pro par abonnement ou achat à vie. Pro permet de suivre un nombre illimité de titres et d’actifs, d’ajouter des titres personnalisés et d’importer ou d’exporter vos données. Les comptes éligibles peuvent essayer l’abonnement mensuel gratuitement pendant 1 mois. Il se renouvelle ensuite automatiquement au tarif mensuel local. Apple détermine l’éligibilité.
 
 Aucun ordre exécuté ni conseil en investissement. Les cours, taux de change et avis d’opérations sur titres peuvent être retardés ou incomplets.
 

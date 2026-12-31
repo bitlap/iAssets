@@ -75,13 +75,14 @@ Future<GuideChoice?> showUsageGuide(
               subtitle: L10n.t('guideStock'),
               onTap: () => select(GuideAction.stock),
             ),
-            AppSheetAction(
-              icon: Icons.account_balance_wallet_outlined,
-              iconColor: AppColors.greenAccent,
-              title: L10n.t('titleAddCash'),
-              subtitle: L10n.t('guideCash'),
-              onTap: () => select(GuideAction.cash),
-            ),
+            if (!first)
+              AppSheetAction(
+                icon: Icons.account_balance_wallet_outlined,
+                iconColor: AppColors.greenAccent,
+                title: L10n.t('titleAddCash'),
+                subtitle: L10n.t('guideCash'),
+                onTap: () => select(GuideAction.cash),
+              ),
             AppSheetAction(
               icon: Icons.layers_outlined,
               iconColor: AppColors.purple,
@@ -89,7 +90,7 @@ Future<GuideChoice?> showUsageGuide(
               subtitle: L10n.t('guideDemo'),
               onTap: () => select(GuideAction.demo),
             ),
-            if (StockExploreAction.supported)
+            if (!first && StockExploreAction.supported)
               AppSheetAction(
                 key: const ValueKey('guide-explore'),
                 icon: Icons.auto_awesome,
