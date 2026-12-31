@@ -1,5 +1,5 @@
-• So sánh cổ tức 30 ngày qua trên thẻ cổ phiếu và lịch thu nhập. Kiểm tra cả sự kiện doanh nghiệp trong 90 ngày kể từ hôm nay trên thẻ.
-• Mở cổ tức có dấu ≈. Sửa số tiền trên mỗi cổ phiếu được điền sẵn và kiểm tra xem lời nhắc có biến mất không. Lưu và kiểm tra khoản đã nhận.
+• Khi mở ứng dụng lần đầu, hãy kiểm tra loại tiền mặc định và xem danh mục mẫu.
+• Thêm năm khoản nắm giữ trong bản miễn phí. Kiểm tra xem đề xuất nâng cấp lên Pro có xuất hiện khi bạn thêm khoản thứ sáu không.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

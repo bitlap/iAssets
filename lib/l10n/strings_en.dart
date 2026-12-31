@@ -1144,13 +1144,13 @@ const Map<String, String> stringsEn = {
   "proNoPurchasesTesting": "No test purchase was found. TestFlight cannot verify an earlier paid App Store download. The public release will check your Apple purchase history for existing-owner access.",
   "proLinkError": "Unable to open the link. Please try again.",
   "proReasonStocks": "Free includes {limit} holdings across all accounts. The same stock in two accounts counts twice.",
-  "proReasonAssetTypes":
-      "You have reached the {limit}-asset-type limit. Pro unlocks every asset type.",
+  "proReasonAssetTypes": "You have reached the {limit}-asset-type limit. Pro unlocks every asset type.",
   "proReasonAssetRecords": "This asset type has reached {limit} records. Unlock Pro for unlimited records.",
   "proReasonCrypto":
       "Connect your exchange accounts with Pro to track your crypto.",
   "proReasonBackup": "Import and export require Pro. Back up and move your asset data with ease.",
-  "proReasonExplore": "Use your own model API key. Your provider may charge for reports.",
+  "proReasonExplore":
+      "Use your own model API key. Your provider may charge for reports.",
   "proReasonCustom": "Custom stocks require Pro.",
   "proCryptoTitle": "Your crypto in one place",
   "proCryptoDescription": "Connect your exchange accounts with Pro to track your crypto.\nView balances, spot assets and futures positions.\nRead-only access. No trading.",
@@ -1158,7 +1158,8 @@ const Map<String, String> stringsEn = {
   "proLegacyTestingHint": "TestFlight cannot verify an earlier paid App Store download. Restore here only recovers Pro test purchases. The public release will verify existing-owner access automatically.",
   "proRestoreShort": "Restore",
   "proHeroTitle": "Unlock your full portfolio",
-  "proHeroSubtitle": "Unlimited holdings, forecasts and backups. Subscribe or pay once.",
+  "proHeroSubtitle":
+      "Unlimited holdings, forecasts and backups. Subscribe or pay once.",
   "proBenefitsHeading": "Everything for your portfolio",
   "proBenefitUnlimited": "Track every holding",
   "proBenefitUnlimitedDetail":

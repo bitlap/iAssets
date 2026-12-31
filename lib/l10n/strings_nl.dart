@@ -1102,7 +1102,8 @@ const Map<String, String> stringsNl = {
   "proLinkError": "Kan de link niet openen. Probeer het opnieuw.",
   "proReasonStocks": "De limiet van {limit} aandelen is bereikt. Ontgrendel Pro om meer toe te voegen.",
   "proReasonAssetTypes": "Gratis kunt u {limit} categorieën gebruiken. Met Pro vervalt deze limiet.",
-  "proReasonAssetRecords": "Gratis kunt u {limit} posten per categorie opslaan.",
+  "proReasonAssetRecords":
+      "Gratis kunt u {limit} posten per categorie opslaan.",
   "proReasonCrypto": "Met Pro koppelt u uw accounts bij cryptobeurzen.",
   "proReasonBackup": "Voor import en export is Pro vereist. Maak eenvoudig een back-up van uw assetgegevens en verplaats deze.",
   "proReasonExplore": "AI-onderzoek vereist Pro.",

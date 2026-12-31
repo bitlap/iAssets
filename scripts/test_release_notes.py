@@ -71,11 +71,15 @@ class ReleaseNotesTests(unittest.TestCase):
     def test_shared_beta_copy_keeps_features_but_omits_billing(self):
         texts = checker.descriptions(self.root)
         self.assertEqual(len(texts), 32)
-        self.assertEqual(texts['en-US'], texts['en-GB'])
+        metadata = json.loads((self.root / 'release-copy/app_store/metadata.json').read_text())['localizations']
+        self.assertEqual(texts['en-US'].split('\n\n')[2:], texts['en-GB'].split('\n\n')[2:])
+        self.assertIn('stocks and ETFs', texts['en-US'].split('\n\n')[1])
+        self.assertIn('shares and ETFs in pounds', texts['en-GB'].split('\n\n')[1])
         for locale, text in texts.items():
             self.assertLess(text.index('Face ID'), text.index('API'), locale)
             self.assertIn('https://bitlap.org/iAssets/privacy/', text)
-            self.assertIn('Pro', text.split('\n\n')[1], locale)
+            self.assertEqual(text.split('\n\n')[1], metadata[locale]['promotional_text'], locale)
+            self.assertIn('Pro', text, locale)
         for code, locale in [('zh', 'zh-Hans'), ('zh_Hant', 'zh-Hant'),
                              ('en', 'en-US'), ('ja', 'ja')]:
             overview = checker.product_path(code).read_text().split('\n\n')[1]
@@ -94,8 +98,8 @@ class ReleaseNotesTests(unittest.TestCase):
             ('zh_Hant', 'zh-Hant', ('股票', '基金', '加密貨幣', '存款')),
             ('en', 'en-US', ('stocks', 'funds', 'crypto', 'deposits')),
         ]:
-            for text in (checker.product_path(code).read_text(), beta[locale]):
-                opening = text.split('\n\n')[1].lower()
+            store = checker.product_path(code).read_text()
+            for opening in (store.split('\n\n')[1].lower(), '\n\n'.join(beta[locale].split('\n\n')[1:3]).lower()):
                 for topic in topics:
                     self.assertIn(topic, opening)
 

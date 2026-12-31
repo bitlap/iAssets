@@ -1,5 +1,5 @@
-• Compare os dividendos dos últimos 30 dias nos cartões de ações e no calendário de rendimentos. Confira também os eventos corporativos para 90 dias a partir de hoje.
-• Abra um dividendo com ≈. Altere o valor por ação preenchido automaticamente e confira se o aviso desaparece. Salve e confira o recebimento.
+• Ao abrir o app pela primeira vez, confira a moeda padrão e explore a carteira de exemplo.
+• Adicione cinco posições no plano gratuito. Confira se o aviso do Pro aparece ao tentar adicionar a sexta.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

@@ -1113,10 +1113,8 @@ const Map<String, String> stringsTr = {
   "proNoPurchases": "Geri yüklenecek Pro erişimi bulunamadı.",
   "proNoPurchasesTesting": "Deneme amaçlı satın alma bulunamadı. TestFlight, daha önce ödenmiş bir App Store indirmesini doğrulayamaz. Herkese açık sürüm, mevcut sahip erişimi için Apple satın alma geçmişinizi kontrol edecek.",
   "proLinkError": "Bağlantı açılamıyor. Lütfen tekrar deneyin.",
-  "proReasonStocks":
-      "{limit} hisse sınırına ulaştınız. Daha fazla eklemek için Pro kilidini açın.",
-  "proReasonAssetTypes":
-      "{limit} öğe türü sınırına ulaştınız. Pro her varlık türünün kilidini açar.",
+  "proReasonStocks": "{limit} hisse sınırına ulaştınız. Daha fazla eklemek için Pro kilidini açın.",
+  "proReasonAssetTypes": "{limit} öğe türü sınırına ulaştınız. Pro her varlık türünün kilidini açar.",
   "proReasonAssetRecords": "Bu varlık türü {limit} kayda ulaştı. Sınırsız kayıt için Pro'nin kilidini açın.",
   "proReasonCrypto":
       "Pro ile kripto para borsalarındaki hesaplarınızı bağlayın.",

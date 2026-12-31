@@ -1050,8 +1050,7 @@ const Map<String, String> stringsJa = {
   "proLifetimeActive": "ライフタイム Pro ロック解除",
   "proSubscriptionActive": "Pro サブスクリプションがアクティブです",
   "proFeatures": "Pro: 無制限の資産 (株式 / ウォレット) · 暗号資産口座 · インポートとエクスポート · カスタム銘柄 · 資産予測 · AIリサーチ",
-  "proFreeLimits":
-      "無料版：全口座合計で株式保有カード{limit}枚、資産のあるカテゴリ{limit}個、各カテゴリ{limit}件まで。サブスクリプション終了後も既存データは保持されます。",
+  "proFreeLimits": "無料版：全口座合計で株式保有カード{limit}枚、資産のあるカテゴリ{limit}個、各カテゴリ{limit}件まで。サブスクリプション終了後も既存データは保持されます。",
   "proMonthly": "毎月・毎月自動更新",
   "proYearly": "年次・毎年自動更新",
   "proLifetime": "生涯・1回限りの購入",
@@ -1085,7 +1084,8 @@ const Map<String, String> stringsJa = {
   "proNoPurchasesTesting": "テスト購入は見つかりませんでした。 TestFlight は、以前の有料の App Store ダウンロードを検証できません。公開リリースでは、既存の所有者によるアクセスについて Apple の購入履歴がチェックされます。",
   "proLinkError": "リンクを開けません。もう一度試してください。",
   "proReasonStocks": "無料枠の{limit}銘柄に達しました。追加するには Pro をご利用ください。",
-  "proReasonAssetTypes": "{limit} つのアセット タイプの制限に達しました。 Pro はすべての資産タイプのロックを解除します。",
+  "proReasonAssetTypes":
+      "{limit} つのアセット タイプの制限に達しました。 Pro はすべての資産タイプのロックを解除します。",
   "proReasonAssetRecords":
       "この資産タイプは {limit} レコードに達しました。 Pro のロックを解除すると、無制限のレコードが得られます。",
   "proReasonCrypto": "Pro で暗号資産取引所の口座と連携できます。",

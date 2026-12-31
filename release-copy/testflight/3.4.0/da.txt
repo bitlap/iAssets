@@ -1,5 +1,5 @@
-• Sammenlign de seneste 30 dages udbytter på aktiekortene og i indkomstkalenderen. Kortene viser også selskabshændelser 90 dage frem fra i dag.
-• Åbn et udbytte med ≈. Ret det forudfyldte beløb pr. aktie, og se, om påmindelsen forsvinder. Gem, og kontrollér betalingen.
+• Tjek standardvalutaen ved første start, og prøv demoporteføljen.
+• Tilføj fem positioner i gratisversionen. Ser du en besked om Pro, når du prøver at tilføje den sjette?
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

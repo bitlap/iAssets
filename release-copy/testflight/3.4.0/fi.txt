@@ -1,5 +1,5 @@
-• Vertaa viimeisten 30 päivän osinkoja osakekorteilla ja tulokalenterissa. Tarkista korteilta myös yhtiötapahtumat 90 päivän ajalta tästä päivästä alkaen.
-• Avaa osinko, jossa on ≈. Muuta esitäytettyä osakekohtaista summaa ja tarkista, että huomautus poistuu. Tallenna ja tarkista maksu.
+• Tarkista oletusvaluutta ensimmäisellä käynnistyskerralla ja tutustu esimerkkisalkkuun.
+• Lisää maksuttomassa versiossa viisi omistusta. Näkyykö Pro-ilmoitus, kun yrität lisätä kuudennen?
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

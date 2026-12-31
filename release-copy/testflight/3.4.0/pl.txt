@@ -1,5 +1,5 @@
-• Porównaj dywidendy z ostatnich 30 dni na kartach akcji i w kalendarzu dochodów. Sprawdź też zdarzenia korporacyjne na 90 dni od dziś.
-• Otwórz dywidendę z ≈. Zmień automatycznie wpisaną kwotę na akcję i sprawdź, czy komunikat zniknął. Zapisz i sprawdź płatność.
+• Przy pierwszym uruchomieniu sprawdź domyślną walutę i wypróbuj przykładowy portfel.
+• Dodaj pięć pozycji w bezpłatnej wersji. Sprawdź, czy przy próbie dodania szóstej pojawia się informacja o Pro.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

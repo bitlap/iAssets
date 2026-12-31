@@ -1101,8 +1101,7 @@ const Map<String, String> stringsBn = {
   "proLinkError": "লিঙ্ক খুলতে অক্ষম. আবার চেষ্টা করুন.",
   "proReasonStocks":
       "{limit}টি শেয়ারের সীমা পূর্ণ হয়েছে। আরও যোগ করতে Pro আনলক করুন।",
-  "proReasonAssetTypes":
-      "আপনি {limit}-সম্পদ-টাইপ সীমাতে পৌঁছেছেন। Pro প্রতিটি সম্পদের ধরন আনলক করে।",
+  "proReasonAssetTypes": "আপনি {limit}-সম্পদ-টাইপ সীমাতে পৌঁছেছেন। Pro প্রতিটি সম্পদের ধরন আনলক করে।",
   "proReasonAssetRecords": "এই সম্পদের ধরন {limit}টি রেকর্ডে পৌঁছেছে৷ সীমাহীন রেকর্ডের জন্য Pro আনলক করুন।",
   "proReasonCrypto":
       "Pro দিয়ে আপনার ক্রিপ্টো এক্সচেঞ্জ অ্যাকাউন্ট যুক্ত করুন।",

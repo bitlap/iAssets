@@ -1,5 +1,5 @@
-• Sammenlign utbytte for de siste 30 dagene på aksjekortene og i inntektskalenderen. Sjekk også selskapshendelser 90 dager frem fra i dag på kortene.
-• Åpne et utbytte merket ≈. Endre det forhåndsutfylte beløpet per aksje og sjekk at påminnelsen forsvinner. Lagre og kontroller betalingen.
+• Sjekk standardvalutaen ved første oppstart og prøv demoporteføljen.
+• Legg til fem posisjoner i gratisversjonen. Får du informasjon om Pro når du prøver å legge til en sjette?
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

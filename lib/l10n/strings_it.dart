@@ -1103,8 +1103,7 @@ const Map<String, String> stringsIt = {
   "proNoPurchases": "Nessun accesso Pro trovato da ripristinare.",
   "proNoPurchasesTesting": "Non è stato trovato alcun acquisto di prova. TestFlight non può verificare un download App Store a pagamento precedente. La versione pubblica controllerà la cronologia degli acquisti Apple per l'accesso del proprietario esistente.",
   "proLinkError": "Impossibile aprire il collegamento. Per favore riprova.",
-  "proReasonStocks":
-      "Hai raggiunto il limite di {limit} azioni. Sblocca Pro per aggiungerne altre.",
+  "proReasonStocks": "Hai raggiunto il limite di {limit} azioni. Sblocca Pro per aggiungerne altre.",
   "proReasonAssetTypes": "Hai raggiunto il limite di {limit} tipi di asset. Pro sblocca ogni tipo di risorsa.",
   "proReasonAssetRecords": "Questo tipo di risorsa ha raggiunto {limit} record. Sblocca Pro per record illimitati.",
   "proReasonCrypto":

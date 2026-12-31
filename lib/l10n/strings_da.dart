@@ -1109,8 +1109,7 @@ const Map<String, String> stringsDa = {
   "proLinkError": "Kunne ikke åbne linket. Prøv venligst igen.",
   "proReasonStocks":
       "Grænsen på {limit} aktier er nået. Lås Pro op for at tilføje flere.",
-  "proReasonAssetTypes":
-      "Du har nået grænsen på {limit} aktivtyper. Pro låser alle aktivtyper op.",
+  "proReasonAssetTypes": "Du har nået grænsen på {limit} aktivtyper. Pro låser alle aktivtyper op.",
   "proReasonAssetRecords": "Denne aktivtype har nået {limit} registreringer. Lås Pro op for ubegrænsede registreringer.",
   "proReasonCrypto": "Med Pro kan du tilknytte dine konti på kryptobørser.",
   "proReasonBackup": "Import og eksport kræver Pro. Sikkerhedskopier og flyt nemt dine aktivdata.",

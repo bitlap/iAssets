@@ -1108,8 +1108,7 @@ const Map<String, String> stringsId = {
   "proNoPurchases": "Tidak ada akses Pro yang ditemukan untuk memulihkan.",
   "proNoPurchasesTesting": "Tidak ada pembelian tes yang ditemukan. TestFlight tidak dapat memverifikasi unduhan App Store berbayar sebelumnya. Rilis publik akan memeriksa riwayat pembelian Apple Anda untuk akses pemilik yang ada.",
   "proLinkError": "Tidak dapat membuka tautan. Silakan coba lagi.",
-  "proReasonStocks":
-      "Batas {limit} saham telah tercapai. Buka Pro untuk menambah lebih banyak.",
+  "proReasonStocks": "Batas {limit} saham telah tercapai. Buka Pro untuk menambah lebih banyak.",
   "proReasonAssetTypes": "Anda telah mencapai batas {limit} jenis aset. Pro membuka kunci setiap jenis aset.",
   "proReasonAssetRecords": "Jenis aset ini telah mencapai {limit} catatan. Buka kunci Pro untuk rekaman tanpa batas.",
   "proReasonCrypto": "Hubungkan akun bursa kripto Anda dengan Pro.",

@@ -1104,8 +1104,7 @@ const Map<String, String> stringsRo = {
   "proNoPurchases": "Nu a fost găsit niciun acces Pro pentru restabilire.",
   "proNoPurchasesTesting": "Nu a fost găsită nicio achiziție de probă. TestFlight nu poate verifica o descărcare App Store plătită anterior. Versiunea publică va verifica istoricul achizițiilor Apple pentru accesul proprietarului existent.",
   "proLinkError": "Nu se poate deschide linkul. Vă rugăm să încercați din nou.",
-  "proReasonStocks":
-      "Ați atins limita de {limit} acțiuni. Deblocați Pro pentru a adăuga altele.",
+  "proReasonStocks": "Ați atins limita de {limit} acțiuni. Deblocați Pro pentru a adăuga altele.",
   "proReasonAssetTypes": "Ați atins limita de {limit} tipuri de active. Pro deblochează fiecare tip de activ.",
   "proReasonAssetRecords": "Acest tip de material a ajuns la {limit} înregistrări. Deblocați Pro pentru înregistrări nelimitate.",
   "proReasonCrypto":

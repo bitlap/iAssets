@@ -1103,7 +1103,8 @@ const Map<String, String> stringsFi = {
   "proNoPurchasesTesting": "Koeostosta ei löytynyt. TestFlight ei voi vahvistaa aikaisempaa maksettua App Store-latausta. Julkinen julkaisu tarkistaa Applen ostohistoriasi olemassa olevien omistajien pääsyn varalta.",
   "proLinkError": "Linkkiä ei voi avata. Yritä uudelleen.",
   "proReasonStocks": "Maksuttomaan versioon sisältyy {limit} omistusta. Pro poistaa rajoituksen.",
-  "proReasonAssetTypes": "Maksuttomaan versioon sisältyy {limit} omaisuusluokkaa.",
+  "proReasonAssetTypes":
+      "Maksuttomaan versioon sisältyy {limit} omaisuusluokkaa.",
   "proReasonAssetRecords": "Tämä sisältötyyppi on saavuttanut {limit} tietuetta. Avaa Pro rajattomasti tallenteita varten.",
   "proReasonCrypto": "Pro-versiolla voit yhdistää kryptopörssien tilit.",
   "proReasonBackup": "Tuonti ja vienti vaativat Pro:n. Varmuuskopioi ja siirrä omaisuustietosi helposti.",

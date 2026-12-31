@@ -1108,9 +1108,9 @@ const Map<String, String> stringsPl = {
   "proLinkError": "Nie można otworzyć linku. Spróbuj ponownie.",
   "proReasonStocks":
       "Osiągnięto limit {limit} akcji. Odblokuj Pro, aby dodać więcej.",
-  "proReasonAssetTypes":
-      "Osiągnąłeś limit typów {limit} zasobów. Pro odblokowuje każdy typ zasobu.",
-  "proReasonAssetRecords": "Limit wpisów w kategorii wynosi {limit}. W Pro nie ma ograniczeń.",
+  "proReasonAssetTypes": "Osiągnąłeś limit typów {limit} zasobów. Pro odblokowuje każdy typ zasobu.",
+  "proReasonAssetRecords":
+      "Limit wpisów w kategorii wynosi {limit}. W Pro nie ma ograniczeń.",
   "proReasonCrypto": "Z Pro połączysz konta na giełdach kryptowalut.",
   "proReasonBackup": "Import i eksport wymagają Pro. Z łatwością twórz kopie zapasowe i przenoś dane zasobów.",
   "proReasonExplore": "Analiza AI wymaga wersji Pro.",

@@ -1089,7 +1089,8 @@ const Map<String, String> stringsKo = {
   "proLinkError": "링크를 열 수 없습니다. 다시 시도해 주세요.",
   "proReasonStocks": "무료 한도인 {limit}종목에 도달했습니다. 더 추가하려면 Pro를 이용하세요.",
   "proReasonAssetTypes": "{limit}개 자산 유형 한도에 도달했습니다. Pro는 모든 자산 유형을 잠금 해제합니다.",
-  "proReasonAssetRecords": "이 자산 유형은 {limit}개의 기록에 도달했습니다. 무제한 기록을 위해 Pro를 잠금 해제하세요.",
+  "proReasonAssetRecords":
+      "이 자산 유형은 {limit}개의 기록에 도달했습니다. 무제한 기록을 위해 Pro를 잠금 해제하세요.",
   "proReasonCrypto": "Pro로 암호화폐 거래소 계정을 연결하세요.",
   "proReasonBackup": "가져오기 및 내보내기에는 Pro가 필요합니다. 자산 데이터를 쉽게 백업하고 이동하세요.",
   "proReasonExplore": "AI 리서치에는 Pro가 필요합니다.",

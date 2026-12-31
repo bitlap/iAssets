@@ -1107,9 +1107,9 @@ const Map<String, String> stringsAr = {
   "proNoPurchasesTesting": "لم يتم العثور على شراء تجريبي. لا يمكن لـ TestFlight التحقق من تنزيل App Store مدفوع مسبقًا. سيتحقق الإصدار العام من سجل شراء Apple الخاص بك للوصول إلى المالك الحالي.",
   "proLinkError": "غير قادر على فتح الرابط. يرجى المحاولة مرة أخرى.",
   "proReasonStocks": "بلغت حد {limit} أسهم. افتح Pro لإضافة المزيد.",
-  "proReasonAssetTypes": "تشمل النسخة المجانية {limit} فئات من الأصول. أضف المزيد مع Pro.",
-  "proReasonAssetRecords":
-      "لقد وصل نوع الأصول هذا إلى {limit} سجلات. فتح Pro لعدد غير محدود من السجلات.",
+  "proReasonAssetTypes":
+      "تشمل النسخة المجانية {limit} فئات من الأصول. أضف المزيد مع Pro.",
+  "proReasonAssetRecords": "لقد وصل نوع الأصول هذا إلى {limit} سجلات. فتح Pro لعدد غير محدود من السجلات.",
   "proReasonCrypto": "اربط حساباتك في منصات تداول العملات المشفرة مع Pro.",
   "proReasonBackup": "يتطلب الاستيراد والتصدير Pro. قم بالنسخ الاحتياطي ونقل بيانات الأصول الخاصة بك بسهولة.",
   "proReasonExplore": "تتطلب الأبحاث الذكية اشتراك Pro.",

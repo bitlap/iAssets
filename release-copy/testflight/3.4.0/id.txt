@@ -1,5 +1,5 @@
-• Bandingkan dividen 30 hari terakhir di kartu saham dan kalender pendapatan. Periksa juga aksi korporasi selama 90 hari mulai hari ini di kartu.
-• Buka dividen bertanda ≈. Ubah nilai per saham yang terisi otomatis dan pastikan pengingat hilang. Simpan lalu periksa pembayaran.
+• Saat pertama membuka aplikasi, periksa mata uang default dan coba portofolio contoh.
+• Tambahkan lima posisi di versi gratis. Apakah penawaran Pro muncul saat Anda mencoba menambahkan posisi keenam?
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

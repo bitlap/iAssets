@@ -1104,8 +1104,10 @@ const Map<String, String> stringsHe = {
   "proNoPurchases": "לא נמצאה גישת Pro לשחזור.",
   "proNoPurchasesTesting": "לא נמצאה רכישת בדיקה. TestFlight לא יכול לאמת הורדה קודמת של App Store בתשלום. המהדורה הציבורית תבדוק את היסטוריית הרכישות שלך ב-Apple עבור גישת בעלים קיים.",
   "proLinkError": "לא מצליח לפתוח את הקישור. אנא נסה שוב.",
-  "proReasonStocks": "הגעת למגבלת {limit} מניות. יש לפתוח את Pro כדי להוסיף עוד.",
-  "proReasonAssetTypes": "הגעת למגבלה של {limit} סוגי נכסים. Pro פותח כל סוג נכס.",
+  "proReasonStocks":
+      "הגעת למגבלת {limit} מניות. יש לפתוח את Pro כדי להוסיף עוד.",
+  "proReasonAssetTypes":
+      "הגעת למגבלה של {limit} סוגי נכסים. Pro פותח כל סוג נכס.",
   "proReasonAssetRecords": "סוג הנכס הזה הגיע ל-{limit} רשומות. פתח את הנעילה של Pro לרשומות בלתי מוגבלות.",
   "proReasonCrypto": "עם Pro אפשר לחבר חשבונות בבורסות קריפטו.",
   "proReasonBackup":

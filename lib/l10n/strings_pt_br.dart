@@ -1105,8 +1105,7 @@ const Map<String, String> stringsPtBr = {
   "proNoPurchases": "Nenhum acesso Pro foi encontrado para restauração.",
   "proNoPurchasesTesting": "Nenhuma compra de teste foi encontrada. TestFlight não pode verificar um download App Store pago anteriormente. O lançamento público verificará seu histórico de compras da Apple para acesso do proprietário existente.",
   "proLinkError": "Não foi possível abrir o link. Por favor, tente novamente.",
-  "proReasonStocks":
-      "Você atingiu o limite de {limit} ações. Desbloqueie Pro para adicionar mais.",
+  "proReasonStocks": "Você atingiu o limite de {limit} ações. Desbloqueie Pro para adicionar mais.",
   "proReasonAssetTypes": "Você atingiu o limite de {limit} tipos de ativos. Pro desbloqueia todos os tipos de ativos.",
   "proReasonAssetRecords": "Este tipo de recurso atingiu {limit} registros. Desbloqueie Pro para registros ilimitados.",
   "proReasonCrypto":

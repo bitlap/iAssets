@@ -1106,9 +1106,9 @@ const Map<String, String> stringsVi = {
   "proNoPurchases": "Không tìm thấy quyền truy cập Pro nào để khôi phục.",
   "proNoPurchasesTesting": "Không tìm thấy giao dịch mua thử nghiệm nào. TestFlight không thể xác minh bản tải xuống App Store trả phí trước đó. Bản phát hành công khai sẽ kiểm tra lịch sử mua hàng Apple của bạn để biết quyền truy cập của chủ sở hữu hiện tại.",
   "proLinkError": "Không thể mở liên kết. Vui lòng thử lại.",
-  "proReasonStocks": "Đã đạt giới hạn {limit} cổ phiếu. Mở khóa Pro để thêm nữa.",
-  "proReasonAssetTypes":
-      "Bạn đã đạt đến giới hạn {limit} loại nội dung. Pro mở khóa mọi loại tài sản.",
+  "proReasonStocks":
+      "Đã đạt giới hạn {limit} cổ phiếu. Mở khóa Pro để thêm nữa.",
+  "proReasonAssetTypes": "Bạn đã đạt đến giới hạn {limit} loại nội dung. Pro mở khóa mọi loại tài sản.",
   "proReasonAssetRecords": "Loại tài sản này đã đạt tới {limit} bản ghi. Mở khóa Pro để có hồ sơ không giới hạn.",
   "proReasonCrypto":
       "Dùng Pro để kết nối tài khoản trên các sàn giao dịch tiền mã hóa.",

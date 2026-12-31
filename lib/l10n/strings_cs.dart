@@ -1111,8 +1111,7 @@ const Map<String, String> stringsCs = {
       "Byl dosažen limit {limit} akcií. Odemkněte Pro pro přidání dalších.",
   "proReasonAssetTypes":
       "Dosáhli jste limitu {limit} typů aktiv. Pro odemkne každý typ aktiva.",
-  "proReasonAssetRecords":
-      "Tento typ aktiv dosáhl {limit} záznamů. Odemkněte Pro pro neomezené záznamy.",
+  "proReasonAssetRecords": "Tento typ aktiv dosáhl {limit} záznamů. Odemkněte Pro pro neomezené záznamy.",
   "proReasonCrypto": "S Pro můžete propojit účty na kryptoměnových burzách.",
   "proReasonBackup": "Import a export vyžaduje Pro. Snadno zálohujte a přesouvejte data svých aktiv.",
   "proReasonExplore": "Analýza AI vyžaduje Pro.",

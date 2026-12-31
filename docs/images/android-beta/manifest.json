@@ -433,9 +433,9 @@
     }
   ],
   "review": {
-    "uiSha256": "96fc5e353716ea13b048c8187c00a42b9e4c909d4f1c1f8beb0e71071d356769",
+    "uiSha256": "59f09d410a938689ba962a653e56f64effc1aa818e63e7fd6293089a3ab8f56a",
     "iosManifestSha256": "a69d011909f240c25c2b29c75e09ca0f66ffac0f57deca5b63810e8b67aab4ab",
     "androidCaptureSha256": "663b564e8622b3d65bb0ebc639a9074682db86683c8cf69511cf743744874fc7",
-    "reason": "手机和平板中文、繁体、英文六场景重拍，已对照核查新版收益日历、总览、股票、钱包、加密货币、资产预测。"
+    "reason": "手机与平板三语六场景截图均已复核。构建 187 仅追加 Dart 自动排版和测试说明，界面与已重拍的截图一致。"
   }
 }

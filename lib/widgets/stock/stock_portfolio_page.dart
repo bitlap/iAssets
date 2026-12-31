@@ -2174,7 +2174,8 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   }
 
   Future<bool> _resumeAfterUpgrade() async {
-    if (_demo != null || ProService.instance.access.canAddStock(stocks.length)) {
+    if (_demo != null ||
+        ProService.instance.access.canAddStock(stocks.length)) {
       return true;
     }
     return await ensurePro(context, reason: ProReason.stockLimit) && mounted;
