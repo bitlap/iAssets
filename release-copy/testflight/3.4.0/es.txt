@@ -1,5 +1,5 @@
-• Selecciona una cuenta en la cartera. Comprueba que solo aparece esa cuenta y que el total de arriba no cambia.
-• Mantén pulsado un nombre de cuenta abreviado para verlo completo. Vuelve a abrir la lista y comprueba que la cuenta seleccionada esté a la vista.
+• Compara los dividendos de los últimos 30 días en las tarjetas de acciones y el calendario de ingresos. Las tarjetas también muestran eventos corporativos para 90 días desde hoy.
+• Abre un dividendo con ≈. Cambia el importe por acción que aparece y comprueba que desaparece el aviso. Guarda y revisa el cobro.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no pueden importar copias con datos de cuentas en formato 4. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

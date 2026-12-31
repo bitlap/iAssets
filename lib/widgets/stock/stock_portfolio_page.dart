@@ -316,10 +316,11 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     );
     return [
       for (final event in splits)
-        CompanyActionItem.forSplit(
-          event,
-          () => _showCorporateAction(stock, event),
-        ),
+        if (stockSplitInWindow(event.date, now))
+          CompanyActionItem.forSplit(
+            event,
+            () => _showCorporateAction(stock, event),
+          ),
       for (final event in dividends)
         CompanyActionItem.forDividend(
           event,
@@ -1972,11 +1973,19 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       unawaited(showProPage(context, reason: ProReason.customStock));
       return;
     }
+    final pending = _pendingCorporate(stock);
+    final now = DateTime.now();
     showAnchoredPanel<void>(
       context: anchor,
       withinPane: true,
       constraints: AppActionSheet.anchoredConstraints,
       child: MoreOptionsDialog(
+        onOlderSplit:
+            pending != null &&
+                IncomeRange.all.includesPast(pending.date, now) &&
+                !IncomeRange.initial.includesPast(pending.date, now)
+            ? () => _showCorporateAction(stock, pending)
+            : null,
         anchored: true,
         stock: stock,
         onDelete: () => _showDeleteDialog(stock),

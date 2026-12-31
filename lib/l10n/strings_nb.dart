@@ -336,6 +336,11 @@ const Map<String, String> stringsNb = {
   "incomeReviewEmpty": "Ingen inntekter å kontrollere",
   "incomeReviewHint":
       "Betalings- eller forfallsdatoen er passert uten registrert innbetaling.",
+  "stockActionWindow": "Aksjekort viser selskapshendelser til kontroll fra de siste 30 dagene og kommende hendelser i 90 dager fra i dag.",
+  "incomeReviewUndated": "Dato ikke fastsatt",
+  "incomeReviewIncomplete": "Mangler opplysninger",
+  "incomeReviewUndatedHint":
+      "Utbytte uten betalingsdato regnes ikke som forfalt.",
   "incomeEntryCount": "{n}",
   "incomeExpectedInterest": "Anslåtte renter",
   "incomeThisYear": "Mottatt i år",
@@ -1430,7 +1435,7 @@ const Map<String, String> stringsNb = {
   "analysisViewSource": "Vis datakilde",
   "analysisEstimateHelp": "Kun referanse. Manglende handler eller aksjesplitter kan endre kvalifiserte aksjer. Bekreft aksjer og skatt før du registrerer en utbyttebetaling.",
   "analysisConfirmReceipt": "Bekreft faktisk utbyttebetalingsdato, valuta, aksjer, skatt og beløp i neste skjema. Ingenting blir registrert før du lagrer.",
-  "analysisDataNotice": "Tredjeparts utbytteplaner er ikke bekreftede betalinger. Kun publiserte datoer vises; fremtidig utbytte er ikke anslått.",
+  "analysisDataNotice": "Sjekk utbytte etter betalingsdato selv om kunngjøringsdatoen mangler. Registrer beløpet når det kommer inn.",
   "analysisPartialData":
       "* Delvis sum: manglende beløp, aksjer eller valutakurser er ekskludert.",
   "analysisSourceHelp": "Noen kilder er utilgjengelige eller støttes ikke. En manglende tidsplan betyr ikke at det ikke er utbytte.",
@@ -1459,6 +1464,9 @@ const Map<String, String> stringsNb = {
   "analysisNoDividendAmount": "Utbyttebeløp mangler",
   "analysisNoSourceAmount": "Beløp fra kilden mangler",
   "analysisNoCurrency": "Valuta mangler",
+  "analysisReferenceHelp": "Beløp merket med ≈ regnes ikke med i forventet inntekt. Sjekk det forhåndsutfylte utbyttet per aksje før du lagrer.",
+  "entryDividendReferenceHint":
+      "Veiledende beløp. Sjekk faktisk utbytte per aksje.",
   "analysisReferenceOnly": "Kun veiledende",
   "analysisAmountReview": "Kontroller beløpet",
   "analysisTapToFill": "Trykk for å fylle ut",

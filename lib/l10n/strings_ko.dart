@@ -324,6 +324,11 @@ const Map<String, String> stringsKo = {
   "incomeReviewDays": "최근 {days}일",
   "incomeReviewEmpty": "확인할 수입이 없습니다",
   "incomeReviewHint": "지급일 또는 만기일이 지났지만 입금 기록이 없습니다.",
+  "stockActionWindow":
+      "종목 카드에는 지난 30일간 확인이 필요한 기업 이벤트와 오늘부터 90일간 예정된 이벤트가 표시됩니다.",
+  "incomeReviewUndated": "날짜 미정",
+  "incomeReviewIncomplete": "정보 부족",
+  "incomeReviewUndatedHint": "지급일을 알 수 없는 배당은 기한이 지난 건수에 포함되지 않습니다.",
   "incomeEntryCount": "{n}건",
   "incomeExpectedInterest": "예상 이자",
   "incomeThisYear": "올해 입금액",
@@ -1392,8 +1397,7 @@ const Map<String, String> stringsKo = {
   "analysisEstimateHelp": "참고용입니다. 누락된 거래 또는 주식 분할로 인해 적격 주식이 변경될 수 있습니다. 배당금 지급을 기록하기 전에 주식과 세금을 확인하세요.",
   "analysisConfirmReceipt":
       "실제 배당금 지급일, 통화, 주식, 세금, 금액을 다음 양식에서 확인하세요. 저장하기 전까지는 아무 것도 기록되지 않습니다.",
-  "analysisDataNotice":
-      "제3자 배당 일정은 지급이 확정되지 않습니다. 게시된 날짜만 표시됩니다. 향후 배당금은 예상되지 않습니다.",
+  "analysisDataNotice": "발표일이 없어도 지급일 기준으로 배당을 확인할 수 있습니다. 입금 후 직접 기록하세요.",
   "analysisPartialData": "* 부분합계 : 누락금액, 지분, 환율 등은 제외됩니다.",
   "analysisSourceHelp":
       "일부 소스를 사용할 수 없거나 지원되지 않습니다. 일정이 누락되었다고 해서 배당이 없는 것은 아닙니다.",
@@ -1423,6 +1427,9 @@ const Map<String, String> stringsKo = {
   "analysisNoDividendAmount": "배당금 정보 없음",
   "analysisNoSourceAmount": "출처 금액 정보 없음",
   "analysisNoCurrency": "통화 정보 없음",
+  "analysisReferenceHelp":
+      "≈ 표시 금액은 예상 수익에 포함되지 않습니다. 자동 입력된 주당 배당금을 확인한 후 저장하세요.",
+  "entryDividendReferenceHint": "참고 금액입니다. 실제 주당 배당금을 확인하세요.",
   "analysisReferenceOnly": "참고용",
   "analysisAmountReview": "금액 확인 필요",
   "analysisTapToFill": "탭하여 입력",

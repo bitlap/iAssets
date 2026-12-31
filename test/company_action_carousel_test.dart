@@ -4,6 +4,7 @@ import 'package:assets/models/stock_model.dart';
 import 'package:assets/services/privacy_service.dart';
 import 'package:assets/widgets/dividend/dividend_amount_comparison.dart';
 import 'package:assets/utils/dividend_analysis.dart';
+import 'package:assets/utils/income_review.dart';
 import 'package:assets/widgets/common/app_borders.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
@@ -376,7 +377,7 @@ void main() {
       [events[2], events[1], events[3]],
     );
   });
-  testWidgets('ETF 估算显示近似金额，确认登记时不预填暂估股息', (tester) async {
+  testWidgets('ETF 估算显示近似金额，登记时预填参考单价', (tester) async {
     L10n.applyLanguage('zh');
     double? registered;
     final sheet = DividendAnnouncementSheet(
@@ -398,10 +399,61 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(r'≈ $0.13'), findsOneWidget);
     expect(find.text(L10n.t('analysisReferenceOnly')), findsOneWidget);
+    expect(find.text(L10n.t('analysisReferenceHelp')), findsOneWidget);
     await tester
         .widget<CompanyActionForm>(find.byType(CompanyActionForm))
         .onConfirm();
-    expect(registered, 0);
+    expect(registered, .13);
+  });
+  test('核对按日历日跨年，保留参考金额并跳过未来公告，无派息日不能用其他日期算逾期', () {
+    final now = DateTime(2027, 1, 1, 9);
+    final yesterday = DateTime(2026, 12, 31, 23, 59);
+    DividendAnnouncement event({
+      DateTime? pay,
+      DateTime? ex,
+      DateTime? declared,
+      double? estimate,
+    }) => DividendAnnouncement(
+      symbol: 'TEST',
+      source: 'fixture',
+      sourceUrl: '',
+      fetchedAt: now,
+      paymentDate: pay,
+      exDate: ex,
+      declaredDate: declared,
+      estimatedAmount: estimate,
+      currency: 'USD',
+    );
+    bool due(DividendAnnouncement row) =>
+        IncomeRange.initial.includesPastDividend(row, now);
+    expect(due(event(pay: yesterday)), isTrue);
+    expect(due(event(pay: DateTime(2026, 12, 2))), isTrue);
+    expect(due(event(pay: DateTime(2026, 12, 1, 23))), isFalse);
+    expect(due(event(pay: DateTime(2027, 1, 1))), isFalse);
+    final reference = event(
+      pay: yesterday,
+      declared: DateTime(2026, 12, 25),
+      estimate: 1,
+    );
+    expect(due(reference), isTrue);
+    expect(reference.announcementConfirmed, isFalse);
+    expect(DividendProjection(reference, null).registerAmount, isNull);
+    expect(stockDividendActions(stock(), [], [], [reference], now: now), [
+      reference,
+    ]);
+    expect(
+      CompanyActionItem.forDividend(reference, () {}, review: true).title,
+      contains('≈'),
+    );
+    expect(due(event(pay: yesterday, declared: DateTime(2027, 1, 2))), isFalse);
+    expect(due(event(ex: yesterday)), isFalse);
+    expect(IncomeRange.needsPaymentDate(event(ex: yesterday), now), isTrue);
+    expect(
+      IncomeRange.needsPaymentDate(event(ex: yesterday, estimate: 1), now),
+      isTrue,
+    );
+    expect(IncomeRange.needsPaymentDate(event(ex: now), now), isFalse);
+    expect(IncomeRange.needsPaymentDate(event(), now), isFalse);
   });
   test('同股两账户各自核对过去 30 天的派息，登记和校正互不影响', () {
     final now = DateTime(2026, 12, 18, 14);
@@ -421,14 +473,16 @@ void main() {
     final a = stock().copyWith(institutionId: 'FUTU');
     final b = stock().openIn('IBKR');
     final recent = event(30), today = event(0), next = event(-1);
-    final events = [
-      recent,
-      recent,
-      event(31),
-      event(1, confirmed: false),
-      today,
-      next,
-    ];
+    final events = [recent, recent, event(31), event(-90), today, next];
+    final missingDeclaration = event(1, confirmed: false);
+    final last = event(-89);
+    expect(
+      stockDividendActions(a, [], [], [last, missingDeclaration], now: now),
+      [missingDeclaration, last],
+    );
+    for (final days in [-90, -89, 0, 30, 31]) {
+      expect(stockSplitInWindow(ago(days), now), days >= -89 && days <= 30);
+    }
     final paid = DividendRecord(
       date: recent.paymentDate!,
       shares: 10,

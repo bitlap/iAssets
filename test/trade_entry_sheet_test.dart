@@ -16,6 +16,7 @@ import 'package:http/testing.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/utils/date_time_util.dart';
+import 'package:assets/utils/dividend_analysis.dart';
 import 'package:assets/widgets/records/record_card_sizing.dart';
 import 'package:assets/widgets/stock/edit_delete_dialogs.dart';
 import 'package:assets/widgets/stock/trade_entry_sheet.dart';
@@ -84,6 +85,54 @@ void main() {
     expect(saved!.receivedAmount, isNull);
     expect(saved!.afterTaxAmount, closeTo(.123456 * 10 * .9, 1e-12));
   });
+  for (final change in [false, true]) {
+    testWidgets('参考单价保留精度，保存才确认到账（修改 $change）', (tester) async {
+      L10n.applyLanguage('zh');
+      DividendRecord? saved;
+      await tester.pumpWidget(
+        host(
+          TradeEntrySheet(
+            stock: stock(),
+            mode: TradeEntryMode.dividend,
+            canSelectCurrency: true,
+            initialDividend: DividendRegistrationDraft(
+              approximate: true,
+              date: DateTime.now(),
+              amount: .123456789123,
+              shares: 10,
+              taxRate: .1,
+              currency: 'USD',
+              announcementId: 'approx',
+            ),
+            onDividend: (value) => saved = value,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final price = find.descendant(
+        of: find.byKey(const ValueKey('trade-price-group')),
+        matching: find.byType(TextField),
+      );
+      expect(
+        tester.widget<TextField>(price).controller!.text,
+        '0.123456789123',
+      );
+      final hint = find.text(L10n.t('entryDividendReferenceHint'));
+      expect(tester.widget<Text>(hint).style!.color, AppColors.warningText);
+      if (change) {
+        await tester.enterText(price, '0.25');
+        await tester.pumpAndSettle();
+        expect(hint, findsNothing);
+      }
+      expect(saved, isNull);
+      await tester.tap(find.byKey(const ValueKey('trade-submit')));
+      await tester.pumpAndSettle();
+      expect(saved!.amount, change ? 0.25 : 0.123456789123);
+      expect(saved!.announcementId, 'approx');
+      expect(saved, isNot(isA<DividendRegistrationDraft>()));
+      expect(saved!.afterTaxAmount, closeTo(saved!.amount * 9, 1e-10));
+    });
+  }
   testWidgets('公告缺单价时留空，手动输入实际单价后保留精度与关联', (tester) async {
     L10n.applyLanguage('zh');
     DividendRecord? saved;

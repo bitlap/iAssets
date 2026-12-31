@@ -322,6 +322,10 @@ const Map<String, String> stringsJa = {
   "incomeReviewDays": "過去{days}日間",
   "incomeReviewEmpty": "確認が必要な収入はありません",
   "incomeReviewHint": "支払日または満期日を過ぎていますが、入金が記録されていません。",
+  "stockActionWindow": "銘柄カードには過去30日間の要確認分と今日から90日間のコーポレートアクションを表示します。",
+  "incomeReviewUndated": "日付未定",
+  "incomeReviewIncomplete": "情報不足",
+  "incomeReviewUndatedHint": "支払日が不明な配当は期日を過ぎた件数に含めません。",
   "incomeEntryCount": "{n} 件",
   "incomeExpectedInterest": "予想利息",
   "incomeThisYear": "今年の入金額",
@@ -1390,8 +1394,7 @@ const Map<String, String> stringsJa = {
       "参照のみ。取引の欠落または株式分割により、適格株式が変更される場合があります。配当金を記録する前に株式と税金を確認してください。",
   "analysisConfirmReceipt":
       "実際の配当金支払日、通貨、株式、税金、金額を次のフォームで確認してください。保存するまでは何も記録されません。",
-  "analysisDataNotice":
-      "第三者の配当スケジュールは支払いが確認されたものではありません。発行日のみが表示されます。今後の配当は見込んでおりません。",
+  "analysisDataNotice": "発表日が不明でも支払日で配当を確認できます。入金後に手動で記録してください。",
   "analysisPartialData": "* 合計の一部: 欠損金額、株式、為替レートは除外されます。",
   "analysisSourceHelp": "一部のソースは利用できないか、サポートされていません。スケジュールが外れても配当がないわけではありません。",
   "analysisUnavailable": "一時的に利用できません",
@@ -1419,6 +1422,9 @@ const Map<String, String> stringsJa = {
   "analysisNoDividendAmount": "配当金額不明",
   "analysisNoSourceAmount": "提供元の金額不明",
   "analysisNoCurrency": "通貨不明",
+  "analysisReferenceHelp":
+      "≈ は参考額で、予想収益には含まれません。自動入力された1株当たり配当額を確認してから保存してください。",
+  "entryDividendReferenceHint": "参考額です。実際の1株当たり配当額を確認してください。",
   "analysisReferenceOnly": "参考値",
   "analysisAmountReview": "金額を要確認",
   "analysisTapToFill": "タップして入力",

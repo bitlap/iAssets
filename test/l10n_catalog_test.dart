@@ -271,7 +271,8 @@ void main() {
     final keys = english.keys.where(
       (key) => key.startsWith('entry') || key.startsWith('activity'),
     );
-    expect(keys.length, 51);
+    expect(keys.length, 52);
+    expect(keys, contains('entryDividendReferenceHint'));
     for (final language in L10n.languages.keys) {
       if (language == L10n.langEn) continue;
       final table = L10n.translations[language]!;

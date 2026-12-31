@@ -103,7 +103,7 @@ class YahooDividendChart {
       if (rows.containsKey(ex) && rows[ex]!.estimatedAmount != amount) {
         conflicts.add(ex);
       }
-      // 供应商可能已舍入金额。只提供除息日参考，绝不生成公告日、到账日或登记单价。
+      // 供应商可能已舍入金额。参考单价可预填草稿，不推算公告日、派息日或已确认金额。
       rows[ex] = DividendAnnouncement(
         symbol: symbol,
         source: source,

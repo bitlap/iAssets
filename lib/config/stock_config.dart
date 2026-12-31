@@ -38,7 +38,7 @@ class StockConfig {
   static String get assetTotalAssetsHelp => L10n.t('assetTotalAssetsHelp');
   static String get assetOverallAssetsHelp => L10n.t('assetOverallAssetsHelp');
   static String get assetTotalDividendsHelp =>
-      L10n.t('assetTotalDividendsHelp');
+      "${L10n.t('assetTotalDividendsHelp')}\n\n${L10n.t('stockActionWindow')}";
   static String get assetTotalSellAmount => L10n.t('assetTotalSellAmount');
   static String get assetCostDetailLabel => L10n.t('assetCostDetailLabel');
   static String get assetFloatProfitLabel => L10n.t('assetFloatProfitLabel');

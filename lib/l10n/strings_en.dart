@@ -330,6 +330,11 @@ const Map<String, String> stringsEn = {
   "incomeReviewEmpty": "No earnings to review",
   "incomeReviewHint":
       "The payment or maturity date has passed. No receipt has been recorded.",
+  "stockActionWindow": "Stock cards show pending actions from the past 30 days and upcoming actions for 90 days starting today.",
+  "incomeReviewUndated": "Date pending",
+  "incomeReviewIncomplete": "Missing details",
+  "incomeReviewUndatedHint":
+      "Dividends without a payment date don’t count as overdue.",
   "incomeEntryCount": "{n}",
   "incomeExpectedInterest": "Estimated interest",
   "incomeThisYear": "Received this year",
@@ -1460,7 +1465,7 @@ const Map<String, String> stringsEn = {
   "analysisEstimateHelp": "Check shares and tax before recording. Missing trades or splits can affect the estimate.",
   "analysisConfirmReceipt":
       "Check the payment date, currency, shares, tax and amount before saving.",
-  "analysisDataNotice": "Only announced dividend dates are shown. Record payments manually when received.",
+  "analysisDataNotice": "Check dividends by payment date even if the announcement date is missing. Record payments when received.",
   "analysisPartialData": "* Totals exclude incomplete entries.",
   "analysisSourceHelp":
       "Some schedules are unavailable. Dividends may still be paid.",
@@ -1490,6 +1495,9 @@ const Map<String, String> stringsEn = {
   "analysisNoDividendAmount": "Dividend amount unavailable",
   "analysisNoSourceAmount": "Source amount unavailable",
   "analysisNoCurrency": "Currency unavailable",
+  "analysisReferenceHelp": "Amounts marked ≈ are excluded from expected income. Check the prefilled dividend per share before saving.",
+  "entryDividendReferenceHint":
+      "Estimate only. Check the actual dividend per share.",
   "analysisReferenceOnly": "For reference only",
   "analysisAmountReview": "Check amount",
   "analysisTapToFill": "Tap to fill",

@@ -225,9 +225,10 @@ class DividendAnnouncementSheet extends StatelessWidget {
       confirmText: L10n.t(recorded ? 'analysisRecorded' : 'analysisRegister'),
       confirmEnabled: !recorded,
       onConfirm: () async => onRegister(
-        DividendRecord(
+        DividendRegistrationDraft(
+          approximate: projection.approximate,
           date: row.paymentDate ?? DateTime.now(),
-          amount: projection.registerAmount ?? 0,
+          amount: projection.amount ?? 0,
           shares: shares ?? stock.shares,
           taxRate: estimate?.taxRate ?? 0,
           currency: projection.currency ?? stock.currency,
@@ -306,7 +307,13 @@ class DividendAnnouncementSheet extends StatelessWidget {
           ],
         ),
         const SizedBox(height: AppLayout.sectionGap),
-        DetailNote(L10n.t('analysisEstimateHelp')),
+        DetailNote(
+          L10n.t(
+            projection.approximate
+                ? 'analysisReferenceHelp'
+                : 'analysisEstimateHelp',
+          ),
+        ),
         Align(
           alignment: AlignmentDirectional.centerEnd,
           child: TextButton(

@@ -91,7 +91,6 @@ const hongKongText = <String, String>{
   'forecastCashMin': '需同一來源至少 2 筆持續的規律收支，間隔至少 5 天，或預測期內至少 1 筆已確認且可算出稅後金額的派息。',
   'forecastSkipped': '另有 {count} 天的總資產無法換算為目前貨幣，未計入。',
   'analysisConfirmReceipt': '下一步核對入帳日期、貨幣、股數、稅率和金額，儲存後生效。',
-  'analysisDataNotice': '只列已公告的派息日期，實際入帳需手動登記。',
   'analysisSourceHelp': '部分派息日程暫時查不到，仍可能有派息。',
   'analysisHoldingsNotice': '僅統計目前持倉，持倉盈虧不含股息。\n\n累計股息按稅後實收金額計算。',
   'analysisNoCurrency': '暫無貨幣資料',

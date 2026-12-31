@@ -206,7 +206,8 @@ void main() {
       declaredDate: ago(days + 10),
       exDate: ago(days + 5),
       paymentDate: ago(days),
-      amount: 1,
+      amount: days == 180 ? null : 1,
+      estimatedAmount: days == 180 ? 0.5 : null,
       currency: 'USD',
     );
     final event = payout(30);
@@ -311,6 +312,8 @@ void main() {
     await tap(find.text(L10n.t('incomeDividends')).last);
     expect(firstRow, findsNWidgets(2));
     expect(secondRow, findsNWidgets(2));
+    expect(inside(r'≈ $5.00'), findsOneWidget);
+    expect(inside(r'≈ $10.00'), findsOneWidget);
     await selectRange('all');
     final list = find.descendant(of: sheet, matching: find.byType(ListView));
     expect(tester.widget<ListView>(list).semanticChildCount, 8);
@@ -356,7 +359,7 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('待核对跨月排除已登记、未确认、仅除息、今天及未来，切换来源自适应高度', (tester) async {
+  testWidgets('待核对跨月保留缺公告日的股息，缺派息日单列，排除已登记、今天及未来，切换来源自适应高度', (tester) async {
     L10n.applyLanguage('zh');
     final originalLocale = L10n.deviceLocale;
     addTearDown(() => L10n.deviceLocale = originalLocale);
@@ -382,7 +385,8 @@ void main() {
       declaredDate: confirmed ? day(offset - 8) : null,
       exDate: day(offset - 5),
       paymentDate: payment ? day(offset) : null,
-      amount: 1,
+      amount: payment ? 1 : null,
+      estimatedAmount: payment ? null : 0.125,
       currency: 'USD',
     );
     final service = FixtureDividendService(
@@ -476,6 +480,7 @@ void main() {
       '7天',
       '30天',
       '180天',
+      '日期待确认',
     ]);
     expect(
       tester.getTopLeft(source).dy,
@@ -545,12 +550,17 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('股息分红').last);
     await tester.pumpAndSettle();
-    expect(tester.getSize(sheet).height, lessThan(tall / 2));
+    expect(tester.getSize(sheet).height, lessThan(tall));
     expect(find.text('派息日 ${chineseDate(day(-45))}'), findsOneWidget);
+    expect(find.text('派息日 ${chineseDate(day(-35))}'), findsOneWidget);
+    expect(
+      find.descendant(of: sheet, matching: find.text('信息待补充')),
+      findsNWidgets(2),
+    );
     checkNote();
     expect(
       find.descendant(of: sheet, matching: find.text('TEST company')),
-      findsOneWidget,
+      findsNWidgets(2),
     );
     // 列表内不绘制分隔线，仅保留标题栏下方的一条。
     expect(
@@ -574,7 +584,7 @@ void main() {
       reviewBounds.center.dx,
     );
     await tester.tap(
-      find.descendant(of: sheet, matching: find.text('TEST company')),
+      find.descendant(of: sheet, matching: find.text('TEST company')).first,
     );
     await tester.pumpAndSettle();
     expect(find.text(L10n.t('analysisDetails')).hitTestable(), findsOneWidget);
@@ -625,7 +635,7 @@ void main() {
     );
     // 返回后可以继续点开同一条或其他记录查看详情。
     await tester.tap(
-      find.descendant(of: sheet, matching: find.text('TEST company')),
+      find.descendant(of: sheet, matching: find.text('TEST company')).first,
     );
     await tester.pumpAndSettle();
     expect(find.byType(AppFormSheet), findsNWidgets(2));
@@ -633,6 +643,31 @@ void main() {
     await tester.tap(find.byIcon(Icons.close).hitTestable().last);
     await tester.pumpAndSettle();
     expect(find.byType(AppFormSheet), findsOneWidget);
+    final undated = find.byKey(const ValueKey('income-review-undated'));
+    await tester.ensureVisible(undated);
+    await tester.pumpAndSettle();
+    await tester.tap(undated);
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(of: sheet, matching: find.text('TEST company')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: sheet,
+        matching: find.text('除息日 ${chineseDate(day(-39))}'),
+      ),
+      findsOneWidget,
+    );
+    expect(find.text(L10n.t('incomeReviewUndatedHint')), findsOneWidget);
+    expect(
+      find.descendant(of: sheet, matching: find.text(r'≈ $0.125')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: sheet, matching: find.text('每股')),
+      findsOneWidget,
+    );
     await tester.tap(find.byIcon(Icons.close).hitTestable().last);
     await tester.pumpAndSettle();
     expect(find.byType(AppFormSheet), findsNothing);

@@ -1,5 +1,5 @@
-• Selecione uma conta na carteira. Confira se apenas essa conta aparece e se o total no topo da tela continua o mesmo.
-• Toque no nome abreviado de uma conta e mantenha o dedo pressionado para ver o nome completo. Abra a lista novamente e confira se a conta selecionada está visível.
+• Compare os dividendos dos últimos 30 dias nos cartões de ações e no calendário de rendimentos. Confira também os eventos corporativos para 90 dias a partir de hoje.
+• Abra um dividendo com ≈. Altere o valor por ação preenchido automaticamente e confira se o aviso desaparece. Salve e confira o recebimento.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

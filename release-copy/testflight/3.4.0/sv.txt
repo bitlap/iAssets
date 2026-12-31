@@ -1,5 +1,5 @@
-• Välj ett konto i plånboken. Kontrollera att bara det kontot visas och att totalsumman högst upp är oförändrad.
-• Tryck och håll på ett förkortat kontonamn för att se hela namnet. Öppna listan igen och kontrollera att det valda kontot syns.
+• Jämför utdelningar för de senaste 30 dagarna på aktiekorten och i inkomstkalendern. Kontrollera även bolagshändelser under 90 dagar från och med i dag.
+• Öppna en utdelning märkt ≈. Ändra det förifyllda beloppet per aktie och kontrollera att påminnelsen försvinner. Spara och kontrollera betalningen.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

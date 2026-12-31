@@ -1,5 +1,5 @@
-• Wähle in der Wallet ein Konto aus. Prüfe, ob nur dieses Konto angezeigt wird und der Gesamtbetrag oben gleich bleibt.
-• Halte einen gekürzten Kontonamen gedrückt, um ihn vollständig zu sehen. Öffne die Liste erneut und prüfe, ob das ausgewählte Konto sichtbar ist.
+• Vergleiche die Dividenden der letzten 30 Tage auf den Aktienkarten und im Ertragskalender. Prüfe auch die Kapitalmaßnahmen für 90 Tage ab heute auf den Karten.
+• Öffne eine Dividende mit ≈. Ändere den vorausgefüllten Betrag je Aktie und prüfe, ob der Hinweis verschwindet. Kontrolliere den Zahlungseingang nach dem Speichern.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

@@ -1,5 +1,5 @@
-• Selectați un cont din portofel. Verificați dacă apare doar acel cont și dacă totalul din partea de sus rămâne neschimbat.
-• Țineți apăsat pe numele prescurtat al unui cont pentru a-l vedea integral. Redeschideți lista și verificați dacă este vizibil contul selectat.
+• Compară dividendele din ultimele 30 de zile pe cardurile acțiunilor și în calendarul veniturilor. Verifică și evenimentele corporative pentru 90 de zile de azi.
+• Deschide un dividend cu ≈. Modifică suma pe acțiune completată automat și verifică dacă dispare mesajul. Salvează și verifică încasarea.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

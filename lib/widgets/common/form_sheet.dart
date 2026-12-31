@@ -217,6 +217,7 @@ class AppFormSpacing {
 }
 
 class AppFormFieldGroup extends StatelessWidget {
+  final Color? helperColor;
   final String label;
   final Widget child;
   final AppFormFieldAction? action;
@@ -227,6 +228,7 @@ class AppFormFieldGroup extends StatelessWidget {
     required this.child,
     this.action,
     this.helper,
+    this.helperColor,
   });
 
   @override
@@ -266,7 +268,7 @@ class AppFormFieldGroup extends StatelessWidget {
         child,
         if (helper != null) ...[
           const SizedBox(height: AppFormSpacing.label),
-          Text(helper!, style: TextStyles.caption),
+          Text(helper!, style: TextStyles.caption.copyWith(color: helperColor)),
         ],
       ],
     );

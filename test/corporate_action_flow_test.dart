@@ -1,3 +1,5 @@
+import 'package:assets/widgets/stock/stock_card.dart';
+
 import 'dart:io';
 import 'dart:convert';
 
@@ -84,13 +86,29 @@ void main() {
         );
         await waitForTestCondition(
           tester,
-          () => find.byType(CorporateActionNotice).evaluate().isNotEmpty,
-          description: '持仓及公司行动提示加载完成',
+          () => find.byType(StockCard).evaluate().isNotEmpty,
+          description: '持仓加载完成',
         );
-        expect(find.byType(CorporateActionNotice), findsOneWidget);
-        await tester.ensureVisible(find.byType(CorporateActionNotice));
-        await tester.tap(find.byType(CorporateActionNotice));
         await tester.pumpAndSettle();
+        await tester.tap(
+          find.descendant(
+            of: find.byType(StockCard),
+            matching: find.text('TEST'),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final more = find.descendant(
+          of: find.byType(StockCard),
+          matching: find.byIcon(Icons.more_horiz),
+        );
+        await tester.ensureVisible(more);
+        await tester.pumpAndSettle();
+        expect(find.byType(CorporateActionNotice), findsNothing);
+        await tester.tap(more);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(L10n.t('corporateDue')));
+        await tester.pumpAndSettle();
+        expect(find.byType(CorporateActionSheet), findsOneWidget);
         await drainTestStorage(tester);
         Future<void>? externalWrite;
         Object? writeError;

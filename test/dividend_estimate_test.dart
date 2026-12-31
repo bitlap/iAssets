@@ -250,7 +250,7 @@ void main() {
     expect(saved!.amount, .0000000123);
     expect(saved!.currency, 'USD');
   });
-  testWidgets('参考值不预填，手动单价允许登记，实际到账记录不变', (t) async {
+  testWidgets('参考单价只预填草稿，手动单价优先，实际到账记录不变', (t) async {
     final approx = variant({
       'amount': null,
       'estimatedAmount': .123,
@@ -283,7 +283,11 @@ void main() {
       await t
           .widget<CompanyActionForm>(find.byType(CompanyActionForm))
           .onConfirm();
-      expect(prefill!.amount, override?.amount ?? 0);
+      expect(prefill!.amount, override?.amount ?? .123);
+      expect(
+        (prefill as DividendRegistrationDraft).approximate,
+        override == null,
+      );
       expect(prefill!.shares, 10);
       expect(prefill!.currency, 'USD');
       expect(prefill!.receivedAmount, isNull);

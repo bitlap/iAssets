@@ -343,6 +343,11 @@ const Map<String, String> stringsTr = {
   "incomeReviewEmpty": "Kontrol edilecek gelir yok",
   "incomeReviewHint":
       "Ödeme veya vade tarihi geçti ancak tahsilat kaydedilmedi.",
+  "stockActionWindow": "Hisse kartlarında son 30 günden kontrol bekleyen ve bugünden itibaren 90 gün içinde gerçekleşecek şirket işlemleri gösterilir.",
+  "incomeReviewUndated": "Tarih belirsiz",
+  "incomeReviewIncomplete": "Eksik bilgi",
+  "incomeReviewUndatedHint":
+      "Ödeme tarihi olmayan temettüler gecikmiş sayılmaz.",
   "incomeEntryCount": "{n}",
   "incomeExpectedInterest": "Tahmini faiz",
   "incomeThisYear": "Bu yıl alınan",
@@ -1431,7 +1436,7 @@ const Map<String, String> stringsTr = {
   "analysisViewSource": "Veri kaynağını görüntüle",
   "analysisEstimateHelp": "Yalnızca referans. Eksik işlemler veya hisse bölünmeleri uygun hisseleri değiştirebilir. Temettü ödemesini kaydetmeden önce hisseleri ve vergiyi onaylayın.",
   "analysisConfirmReceipt": "Bir sonraki formda fiili temettü ödeme tarihini, para birimini, hisseleri, vergiyi ve tutarı onaylayın. Siz kaydedene kadar hiçbir şey kaydedilmez.",
-  "analysisDataNotice": "Üçüncü taraf temettü planları onaylanmış ödemeler değildir. Yalnızca yayınlanan tarihler gösterilir; gelecekteki temettüler öngörülmemektedir.",
+  "analysisDataNotice": "İlan tarihi olmasa da temettüleri ödeme tarihine göre kontrol edin. Ödemeleri aldığınızda kaydedin.",
   "analysisPartialData":
       "* Kısmi toplam: eksik tutarlar, hisseler veya döviz kurları hariçtir.",
   "analysisSourceHelp": "Bazı kaynaklar kullanılamıyor veya desteklenmiyor. Eksik bir program, temettü olmadığı anlamına gelmez.",
@@ -1460,6 +1465,9 @@ const Map<String, String> stringsTr = {
   "analysisNoDividendAmount": "Temettü tutarı yok",
   "analysisNoSourceAmount": "Kaynakta tutar yok",
   "analysisNoCurrency": "Para birimi bilgisi yok",
+  "analysisReferenceHelp": "≈ işaretli tutarlar beklenen gelire dahil edilmez. Kaydetmeden önce otomatik doldurulan hisse başına temettü tutarını kontrol edin.",
+  "entryDividendReferenceHint":
+      "Tahmini tutar. Hisse başına gerçek temettüyü kontrol edin.",
   "analysisReferenceOnly": "Yalnızca bilgi amaçlı",
   "analysisAmountReview": "Tutarı kontrol edin",
   "analysisTapToFill": "Doldurmak için dokunun",

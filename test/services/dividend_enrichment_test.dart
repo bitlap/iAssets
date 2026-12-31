@@ -135,7 +135,7 @@ void main() {
     );
   });
 
-  test('日历只补日期；仅普通现金明细可补足金额，参考值不进入登记', () {
+  test('日历只补日期；仅普通现金明细可补足金额，参考值不作为已确认单价', () {
     final rows = [event(ex: 15, approx: .93)];
     final exact = event(
       source: 'B',

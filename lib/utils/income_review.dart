@@ -11,7 +11,8 @@ enum IncomeRange {
   final int? days;
   static const initial = days30;
 
-  bool includesPast(DateTime date, DateTime now) {
+  bool includesPast(DateTime? date, DateTime now) {
+    if (date == null) return false;
     final day = DateTime(date.year, date.month, date.day);
     final limit = days;
     return day.isBefore(DateTime(now.year, now.month, now.day)) &&
@@ -20,7 +21,17 @@ enum IncomeRange {
   }
 
   bool includesPastDividend(DividendAnnouncement event, DateTime now) =>
-      event.announcementConfirmed &&
-      event.paymentDate != null &&
-      includesPast(event.paymentDate!, now);
+      _reviewable(event) && includesPast(event.paymentDate, now);
+
+  // 核对资格与预计收益分开。缺公告日或只有参考金额也可核对。
+  static bool _reviewable(DividendAnnouncement event) =>
+      !(event.declaredDate?.isAfter(event.fetchedAt) ?? false);
+
+  static bool needsPaymentDate(DividendAnnouncement event, DateTime now) =>
+      event.paymentDate == null &&
+      _reviewable(event) &&
+      all.includesPast(
+        event.exDate ?? event.recordDate ?? event.declaredDate,
+        now,
+      );
 }
