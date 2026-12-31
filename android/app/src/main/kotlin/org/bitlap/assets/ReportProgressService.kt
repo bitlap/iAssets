@@ -58,6 +58,7 @@ private const val CHANNEL = "research_report_progress"
 private var nextNotification = 41000
 
 internal class ReportJob(val id: String, val owner: MethodChannel, args: Map<*, *>) {
+    private val startedAt = System.currentTimeMillis()
     val notificationId = nextNotification++
     val channelName = args["channel"] as String
     private val title = args["title"] as String
@@ -69,6 +70,8 @@ internal class ReportJob(val id: String, val owner: MethodChannel, args: Map<*, 
     fun notification(context: Context, manager: NotificationManager): Notification {
         val flags = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         val open = Intent(context, MainActivity::class.java)
+            .setAction("org.bitlap.assets.OPEN_REPORT.$id")
+            .putExtra("destination", "explore:task:$id")
             .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
         // The URI is part of PendingIntent identity. An old tap cannot cancel another report.
         val stop = Intent(context, CancelReportReceiver::class.java)
@@ -83,7 +86,9 @@ internal class ReportJob(val id: String, val owner: MethodChannel, args: Map<*, 
             .setOnlyAlertOnce(true)
             .setSilent(Build.VERSION.SDK_INT < 26)
             .setOngoing(true)
-            .setShowWhen(false)
+            .setWhen(startedAt)
+            .setShowWhen(true)
+            .setUsesChronometer(true)
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
             .setContentIntent(PendingIntent.getActivity(context, notificationId, open, flags))
             .addAction(0, cancel, PendingIntent.getBroadcast(context, notificationId, stop, flags))

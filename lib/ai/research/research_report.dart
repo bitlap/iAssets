@@ -134,6 +134,7 @@ class ResearchReport {
     this.originalCount,
     this.coverage,
     this.generationTime,
+    this.manualTaskId,
     Map<String, int> noteVersions = const {},
     this.sourceId,
     this.requestKey,
@@ -153,6 +154,7 @@ class ResearchReport {
        locale = locale ?? L10n.currentLocale.toLanguageTag();
   final String locale;
   final Duration? generationTime;
+  final String? manualTaskId;
   // Local market-qualified identifiers at generation, never model input.
   final Set<String> stockIds;
   final int feedbackCount;
@@ -286,6 +288,7 @@ class ResearchReport {
     if (impacts.isNotEmpty) 'impacts': [for (final i in impacts) i.toJson()],
     if (_memoryOff) 'memoryOff': true,
     'review': review?.toJson(),
+    if (manualTaskId != null) 'manualTaskId': manualTaskId,
     if (generationTime case final duration?)
       'elapsedMs': duration.inMilliseconds,
     'noteVersions': noteVersions,
@@ -363,6 +366,7 @@ class ResearchReport {
           stockIds: (j['stockIds'] as List?)?.cast<String>() ?? const [],
           originalCount: j['originalCount'],
           coverage: j['coverage'],
+          manualTaskId: j['manualTaskId'] as String?,
           generationTime: j['elapsedMs'] == null
               ? null
               : Duration(milliseconds: j['elapsedMs']),

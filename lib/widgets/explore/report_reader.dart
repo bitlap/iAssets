@@ -19,6 +19,7 @@ typedef _ReportNotebook = ({
   ValueNotifier<Map<String, CompanyAgent>> companies,
   String? Function(ResearchStock)? holdingName,
   ResearchAgent Function() read,
+  ValueChanged<String> openTask,
   Future<void> Function() stopSharing,
   Future<void> Function(String, ResearchReport, ReportDraft) save,
   Future<void> Function(ResearchNote) edit,

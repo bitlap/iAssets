@@ -26,14 +26,25 @@ class ResearchNavigation {
   }
 
   // Only the original caller consumes a picker result.
-  Future<T?> push<T>(Object key, WidgetBuilder builder) async {
-    if (!_navigator.mounted || contains(key)) return null;
+  Future<T?> push<T>(
+    Object key,
+    WidgetBuilder builder, {
+    bool allowCovered = false,
+  }) async {
+    final previous = _pages[key];
+    if (!_navigator.mounted ||
+        (contains(key) && (!allowCovered || previous!.isCurrent))) {
+      return null;
+    }
     final route = MaterialPageRoute<T>(builder: builder);
     _pages[key] = route;
     try {
       return await _navigator.push(route);
     } finally {
-      if (identical(_pages[key], route)) _pages.remove(key);
+      if (identical(_pages[key], route)) {
+        _pages.remove(key);
+        if (previous != null && previous.isActive) _pages[key] = previous;
+      }
     }
   }
 }

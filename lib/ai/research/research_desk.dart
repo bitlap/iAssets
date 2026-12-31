@@ -88,6 +88,7 @@ class ResearchDesk extends ChangeNotifier {
   final Future<List<PublicEvidence>> Function(FeedSource)? fetcher;
   final _journals = <String, Journal>{};
   final _manual = <String, ManualReportTask>{};
+  final _recentReports = <String, ({String agentId, int key})>{};
   final _automating = <String>{};
   final _attempted = <(String, ReportKind), int>{};
   final automationErrors = <(String, ReportKind), ResearchFailure>{};
@@ -946,7 +947,7 @@ class ResearchDesk extends ChangeNotifier {
     channel.setMethodCallHandler((call) async {
       if (call.method == 'manualReportStopped') {
         for (final task in _manual.values.toList()) {
-          if (task._requestId == call.arguments) task.cancel();
+          if (task.requestId == call.arguments) task.cancel();
         }
         return null;
       }

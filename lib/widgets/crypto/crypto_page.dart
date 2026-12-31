@@ -334,6 +334,7 @@ class CryptoPageState extends State<CryptoPage>
                         Semantics(
                           label: L10n.exchangeAccount,
                           child: AppFilterDropdown<String>(
+                            accountAccent: CryptoStyle.lead,
                             value: active,
                             items: [
                               DropdownMenuItem(

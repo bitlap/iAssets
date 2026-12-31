@@ -15,13 +15,15 @@ class ManualReportSession {
     this._channel,
     this._id,
     this._hasProgress,
-    this._pauseDeadline,
-  );
+    this._pauseDeadline, {
+    this.continued = false,
+  });
 
   final MethodChannel _channel;
   final String? _id;
   final bool _hasProgress;
   final bool _pauseDeadline;
+  final bool continued;
   bool _finished = false;
   final _pending = <Completer<String>>{};
 
@@ -60,9 +62,20 @@ class ManualReportSession {
     } on MissingPluginException {
       // A host without background execution support.
     }
-    return ManualReportSession._(channel, id, id == requestId, !android);
+    final continued = !android && id == 'continued:$requestId';
+    if (continued) id = requestId;
+    return ManualReportSession._(
+      channel,
+      id,
+      id == requestId,
+      !android,
+      continued: continued,
+    );
   }
 
+  ManualReportSession.local() : this._(exploreChannel, null, false, false);
+
+  int get units => _units;
   int _start = 0, _end = 1000, _units = 0;
   String? _lastSubtitle;
   String _counter = '';
@@ -78,8 +91,9 @@ class ManualReportSession {
     _end = from + (to - from) * (index + 1) ~/ total;
   }
 
-  void progress(String key, {double? fraction}) {
-    if (!_hasProgress || _finished) return;
+  /// Only localized aggregate counts are safe to mirror on a locked device.
+  void progress(String key, {double? fraction, String counts = ''}) {
+    if (_finished) return;
     final part =
         fraction ??
         switch (key) {
@@ -89,7 +103,14 @@ class ManualReportSession {
           _ => 0.0,
         };
     final value = (_start + (_end - _start) * part).floor().clamp(_units, 999);
-    final subtitle = '${L10n.t(key)}$_counter';
+    if (!_hasProgress) {
+      _units = value;
+      return;
+    }
+    final subtitle = [
+      '${L10n.t(key)}$_counter',
+      if (counts.isNotEmpty) counts,
+    ].join(_channel == androidReportChannel ? ' · ' : '\n');
     if (value == _units && subtitle == _lastSubtitle) return;
     _units = value;
     _lastSubtitle = subtitle;

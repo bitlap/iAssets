@@ -545,16 +545,13 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
     ].join(' · ');
   }
 
-  Widget _taskStatus(ManualReportTask job) {
+  Widget _taskStatus(ManualReportTask job, {bool interactive = true}) {
     if (job.running) {
-      return ListenableBuilder(
-        listenable: job,
-        builder: (_, _) => ReportProgress(
-          stage: L10n.t(job.cancelled ? 'btnProcessing' : job.stage),
-          detail: job.detail,
-          elapsed: () => job.elapsed,
-          onCancel: job.cancelled ? null : job.cancel,
-        ),
+      return _liveProgress(
+        job,
+        onOpen: interactive && !job.cancelled && notebook != null
+            ? () => notebook!.openTask(job.requestId)
+            : null,
       );
     }
     return Row(
@@ -827,63 +824,64 @@ class _NewsState extends State<_News>
           ),
           _gap,
         ],
-        _options([
-          appOptionTile(
-            key: const ValueKey('open-news'),
-            leading: Icon(
-              Icons.dynamic_feed_outlined,
-              size: 20,
-              color: AppColors.accent,
-            ),
-            title: Text(L10n.t('exploreNews'), style: _ExploreText.title),
-            subtitle: _tileDetail(_refreshStatus(busy, events.length)),
-            onTap: widget.openList,
-            trailing: _disclosure,
-          ),
-          if (!desk.transient)
+        if (widget.openList != null)
+          _options([
             appOptionTile(
-              key: const ValueKey('research-memory'),
+              key: const ValueKey('open-news'),
               leading: Icon(
-                Icons.trending_up,
+                Icons.dynamic_feed_outlined,
                 size: 20,
                 color: AppColors.accent,
               ),
-              title: Text(L10n.t('memoryTitle'), style: _ExploreText.title),
-              subtitle: _tileDetail(
-                Text(L10n.t('memoryHint'), style: _ExploreText.detail),
-              ),
+              title: Text(L10n.t('exploreNews'), style: _ExploreText.title),
+              subtitle: _tileDetail(_refreshStatus(busy, events.length)),
+              onTap: widget.openList,
               trailing: _disclosure,
-              onTap: () => ResearchNavigation.of(context).push<void>((
-                'trends',
-                desk,
-                agent.id,
-              ), (_) => _MemoryPage(agent, desk, notebook)),
             ),
-          if (widget.showHistory)
-            appOptionTile(
-              key: const ValueKey('report-history'),
-              leading: Icon(
-                Icons.description_outlined,
-                size: 20,
-                color: AppColors.accent,
+            if (!desk.transient)
+              appOptionTile(
+                key: const ValueKey('research-memory'),
+                leading: Icon(
+                  Icons.trending_up,
+                  size: 20,
+                  color: AppColors.accent,
+                ),
+                title: Text(L10n.t('memoryTitle'), style: _ExploreText.title),
+                subtitle: _tileDetail(
+                  Text(L10n.t('memoryHint'), style: _ExploreText.detail),
+                ),
+                trailing: _disclosure,
+                onTap: () => ResearchNavigation.of(context).push<void>((
+                  'trends',
+                  desk,
+                  agent.id,
+                ), (_) => _MemoryPage(agent, desk, notebook)),
               ),
-              title: Text(L10n.t('reportHistory'), style: _ExploreText.title),
-              subtitle: _tileDetail(
-                reports.isEmpty
-                    ? _explanation('historySearch')
-                    : Text(
-                        [
-                          _countLabel('exploreReport', reports.length),
-                          if (agent.notes.isNotEmpty)
-                            _countLabel('exploreNotes', agent.notes.length),
-                        ].join(' · '),
-                        style: _ExploreText.detail,
-                      ),
+            if (widget.showHistory)
+              appOptionTile(
+                key: const ValueKey('report-history'),
+                leading: Icon(
+                  Icons.description_outlined,
+                  size: 20,
+                  color: AppColors.accent,
+                ),
+                title: Text(L10n.t('reportHistory'), style: _ExploreText.title),
+                subtitle: _tileDetail(
+                  reports.isEmpty
+                      ? _explanation('historySearch')
+                      : Text(
+                          [
+                            _countLabel('exploreReport', reports.length),
+                            if (agent.notes.isNotEmpty)
+                              _countLabel('exploreNotes', agent.notes.length),
+                          ].join(' · '),
+                          style: _ExploreText.detail,
+                        ),
+                ),
+                trailing: _disclosure,
+                onTap: _history,
               ),
-              trailing: _disclosure,
-              onTap: _history,
-            ),
-        ]),
+          ]),
       ],
     );
   }

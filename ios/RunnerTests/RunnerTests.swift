@@ -35,6 +35,34 @@ class RunnerTests: XCTestCase {
     }
   }
 
+  @MainActor
+  func testReportLinksRouteOnlyExactTaskIDs() throws {
+    guard #available(iOS 16.2, *) else { throw XCTSkip("Requires iOS 16.2") }
+    for id in ["report-12345-1", "report-12345-2"] {
+      let attributes = ReportActivity(startedAt: Date(), requestID: id, title: "Report",
+                                      cancel: "Cancel", locale: "en")
+      XCTAssertEqual(AppDelegate.widgetDestination(try XCTUnwrap(attributes.destination)), "explore:task:" + id)
+    }
+    for path in ["", "report-12", "report-1-2?x=3", "foo/report-1-2", "report-1-2/"] {
+      XCTAssertNil(AppDelegate.widgetDestination(try XCTUnwrap(URL(string: "iassets://report/" + path))))
+    }
+  }
+
+  func testReportActivityKeepsStartTimeAcrossStageChanges() throws {
+    guard #available(iOS 16.2, *) else { throw XCTSkip("Requires iOS 16.2") }
+    let start = Date(timeIntervalSince1970: 1_800_000_000)
+    let attributes = ReportActivity(startedAt: start, requestID: "test", title: "综合报告",
+                                    cancel: "取消", locale: "zh-Hans")
+    let encoded = try JSONEncoder().encode(attributes)
+    let decoded = try JSONDecoder().decode(ReportActivity.self, from: encoded)
+    XCTAssertEqual(decoded.startedAt, start)
+    XCTAssertEqual(decoded.requestID, "test")
+    let state = ReportActivity.ContentState(units: 450, stage: "撰写中")
+    let data = try JSONEncoder().encode(state)
+    let fields = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+    XCTAssertNil(fields["startedAt"])
+  }
+
   func testManualReportBackgroundConfiguration() throws {
     let bundle = Bundle.main
     let prefix = try XCTUnwrap(bundle.bundleIdentifier)

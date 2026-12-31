@@ -116,6 +116,24 @@ void main() {
     );
   }
 
+  test('original progress counts only cached pages, once per batch', () async {
+    const excerpt = (text: 'Published text', kind: ArticleKind.excerpt);
+    await read('a', (_) async => {1: excerpt, 3: excerpt});
+    final hits = <List<int>>[];
+    await cache.context(
+      items,
+      await cache.index('b', items),
+      reading: ResearchLimits.reading,
+      trend: true,
+      active: () => true,
+      fetch: (_) async => {},
+      onOriginals: (indices) => hits.add(indices.toList()..sort()),
+    );
+    expect(hits, [
+      [1, 3],
+    ]);
+  });
+
   test('details reuse only matching cached revisions and never claim a missing article', () async {
     final e = items.last;
     final meta = await cache.index('a', [e]);

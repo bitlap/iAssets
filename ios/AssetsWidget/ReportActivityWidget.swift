@@ -53,6 +53,23 @@ private struct ReportTitle: View {
 }
 
 @available(iOSApplicationExtension 16.2, *)
+private struct ReportElapsed: View {
+  let attributes: ReportActivity
+  var compact = false
+
+  var body: some View {
+    // SwiftUI advances the timer without waking the app or publishing new activity states.
+    Text(attributes.startedAt, style: .timer)
+      .font(.subheadline.monospacedDigit())
+      .foregroundStyle(.white.opacity(0.85))
+      .environment(\.locale, Locale(identifier: attributes.locale))
+      .lineLimit(1).minimumScaleFactor(0.7)
+      .multilineTextAlignment(.trailing)
+      .frame(width: compact ? 48 : 60, alignment: .trailing)
+  }
+}
+
+@available(iOSApplicationExtension 16.2, *)
 private struct ReportPercent: View {
   let context: ActivityViewContext<ReportActivity>
   var body: some View {
@@ -73,6 +90,7 @@ private struct ReportPanel: View {
         HStack(spacing: 10) {
           ReportTitle(context: context, size: 34)
           Spacer(minLength: 2)
+          ReportElapsed(attributes: context.attributes)
           ReportPercent(context: context)
         }
       }
@@ -106,6 +124,7 @@ struct ReportActivityWidget: Widget {
   var body: some WidgetConfiguration {
     ActivityConfiguration(for: ReportActivity.self) { context in
       ReportPanel(context: context, expanded: false)
+        .widgetURL(context.attributes.destination)
         .activityBackgroundTint(Color(red: 0.06, green: 0.09, blue: 0.14).opacity(0.92))
         .activitySystemActionForegroundColor(.white)
     } dynamicIsland: { context in
@@ -123,7 +142,10 @@ struct ReportActivityWidget: Widget {
           .frame(minHeight: 28).padding(.leading, 6)
         }
         DynamicIslandExpandedRegion(.trailing) {
-          ReportPercent(context: context).frame(height: 28).padding(.trailing, 6)
+          HStack(spacing: 8) {
+            ReportElapsed(attributes: context.attributes)
+            ReportPercent(context: context)
+          }.frame(height: 28).padding(.trailing, 6)
         }
         DynamicIslandExpandedRegion(.bottom) {
           ReportPanel(context: context, expanded: true)
@@ -131,10 +153,10 @@ struct ReportActivityWidget: Widget {
       } compactLeading: {
         ReportIcon(size: 23)
       } compactTrailing: {
-        ReportRing(context: context)
+        ReportElapsed(attributes: context.attributes, compact: true)
       } minimal: {
         ReportRing(context: context)
-      }.keylineTint(reportBlue)
+      }.widgetURL(context.attributes.destination).keylineTint(reportBlue)
     }
   }
 }

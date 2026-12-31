@@ -237,6 +237,12 @@ void main() {
       await reopened.load();
       final saved = reopened.journal(a.id).reports;
       expect(saved, hasLength(3));
+      for (final task in [first, combined, trend]) {
+        expect(
+          reopened.reportTaskTarget([a], task.requestId)?.report?.key,
+          task.result!.key,
+        );
+      }
       for (final r in saved) {
         expect(r.impacts.single.stock.code, 'EX');
         expect(r.impacts.single.ids, [e.id]);

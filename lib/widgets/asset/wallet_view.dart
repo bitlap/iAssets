@@ -97,6 +97,7 @@ extension _WalletView on AssetsPageState {
             counts[label] = (counts[label] ?? 0) + 1;
           }
           final filter = AppFilterDropdown<String>(
+            accountAccent: AssetStyle.deposit,
             key: const ValueKey('wallet-account-filter'),
             value: _accountFilter,
             items: [

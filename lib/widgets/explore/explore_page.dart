@@ -84,6 +84,7 @@ part 'explore_memory.dart';
 part 'explore_history.dart';
 part 'explore_news.dart';
 part 'report_reader.dart';
+part 'report_task_destination.dart';
 part 'report_impacts.dart';
 part 'report_tile.dart';
 part 'headlines.dart';
@@ -408,7 +409,12 @@ class _ExplorePageState extends State<ExplorePage>
   Future<void> _load() async {
     if (_error) setState(() => _error = false);
     try {
-      await (widget.alert == null ? desk.load() : desk.loadForAlert());
+      // Manual progress belongs to this isolate. Only worker notifications need a merge.
+      await (widget.alert == null ||
+              widget.alert == continuedReportList ||
+              widget.alert?.taskId != null
+          ? desk.load()
+          : desk.loadForAlert());
       models = await widget.store.loadModels();
       await _refreshReady();
       final loaded = switch (desk) {
@@ -418,6 +424,18 @@ class _ExplorePageState extends State<ExplorePage>
       library = await widget.store.loadLibrary(loaded);
       if (mounted) {
         final alert = widget.alert;
+        if (alert == continuedReportList) {
+          setState(() => _agents = _localized(loaded));
+          return;
+        }
+        if (alert?.taskId case final id?) {
+          final target = desk.reportTaskTarget(loaded, id);
+          setState(() {
+            _agents = _localized(loaded);
+            _index = loaded.indexWhere((a) => a.id == target?.agentId);
+          });
+          return;
+        }
         final report = alert != null && alert.reports
             ? desk.reportAlertTarget(loaded, alert.key)
             : null;
@@ -533,6 +551,20 @@ class _ExplorePageState extends State<ExplorePage>
     companies: _catalog,
     holdingName: widget.holdingName,
     read: () => _agent,
+    openTask: (id) {
+      final navigation = ResearchNavigation.of(context);
+      navigation.push<void>(
+        ('task', desk, id),
+        (_) => ExplorePage(
+          store: widget.store,
+          desk: desk,
+          holdingName: widget.holdingName,
+          alert: (reports: true, key: id),
+          destinationOnly: true,
+        ),
+        allowCovered: true,
+      );
+    },
     stopSharing: () async {
       final updated = await desk.stopSharing(_agent);
       if (!mounted) return;
@@ -926,6 +958,19 @@ class _ExplorePageState extends State<ExplorePage>
                 ),
               )
             : const Center(child: CircularProgressIndicator()),
+      );
+    }
+    if (widget.alert == continuedReportList) {
+      return _continuedTasks(context, desk, _agents!, _notebook.openTask);
+    }
+    if (widget.alert?.taskId case final id?) {
+      if (_index < 0 || _index >= _agents!.length) return _missingTask(context);
+      return _ReportTaskDestination(
+        id,
+        desk,
+        _notebook,
+        () => _edit(_Section.agent),
+        !desk.transient && !_ready(_agent.profile),
       );
     }
     if (_agents!.isEmpty) {

@@ -1,4 +1,7 @@
+import 'package:assets/widgets/asset/asset_style.dart';
+import 'package:assets/widgets/crypto/crypto_style.dart';
 import 'package:assets/widgets/common/app_colors.dart';
+import 'package:assets/widgets/common/app_glass.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/app_number_field.dart';
 import 'package:assets/widgets/common/app_filter_dropdown.dart';
@@ -8,6 +11,72 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   for (final brightness in Brightness.values) {
+    testWidgets('账户筛选使用单层底色，选择和清除时更新颜色：$brightness', (tester) async {
+      final previous = AppColors.isDark ? Brightness.dark : Brightness.light;
+      AppColors.applyBrightness(brightness);
+      addTearDown(() => AppColors.applyBrightness(previous));
+      final fills = <Color?>{};
+      for (final accent in [
+        AppColors.accent,
+        CryptoStyle.lead,
+        AssetStyle.deposit,
+      ]) {
+        String? account;
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.data(brightness),
+            home: Scaffold(
+              body: Center(
+                child: StatefulBuilder(
+                  builder: (context, setState) => AppFilterDropdown<String>(
+                    accountAccent: accent,
+                    value: account,
+                    items: const [
+                      DropdownMenuItem(child: Text('全部账户')),
+                      DropdownMenuItem(value: 'bank', child: Text('银行')),
+                    ],
+                    onChanged: (value) => setState(() => account = value),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        final field = find.byType(InputDecorator);
+        Color? fill() =>
+            tester.widget<InputDecorator>(field).decoration.fillColor;
+        expect(
+          find.descendant(
+            of: find.byType(AppFilterDropdown<String>),
+            matching: find.byType(AppGlass),
+          ),
+          findsNothing,
+        );
+        final idle = fill();
+        fills.add(idle);
+        expect(idle, isNot(AppColors.surfaceMuted));
+        expect(
+          tester
+              .widget<Icon>(find.byIcon(Icons.keyboard_arrow_down_rounded))
+              .color,
+          accent,
+        );
+        final height = tester.getSize(field).height;
+        for (final label in ['银行', '全部账户']) {
+          await tester.tap(field);
+          await tester.pumpAndSettle();
+          await tester.tap(find.text(label));
+          await tester.pumpAndSettle();
+          expect(fill(), label == '银行' ? isNot(idle) : equals(idle));
+          expect(tester.getSize(field).height, height);
+          expect(
+            find.byIcon(Icons.keyboard_arrow_down_rounded),
+            findsOneWidget,
+          );
+        }
+      }
+      expect(fills, hasLength(3));
+    });
     testWidgets('普通输入、数字、备注、筛选和按钮各状态使用相同细轮廓：$brightness', (tester) async {
       final previous = AppColors.isDark ? Brightness.dark : Brightness.light;
       AppColors.applyBrightness(brightness);

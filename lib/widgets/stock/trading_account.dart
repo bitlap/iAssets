@@ -142,6 +142,7 @@ class TradingAccountFilter extends StatelessWidget {
               ),
       );
     return AppFilterDropdown<String>(
+      accountAccent: AppColors.accent,
       value: value,
       onChanged: onChanged,
       items: [

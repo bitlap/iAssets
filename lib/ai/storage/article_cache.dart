@@ -76,6 +76,7 @@ class ArticleCache {
     required bool trend,
     required bool Function() active,
     SearchArticles? fetch,
+    void Function(Iterable<int> indices)? onOriginals,
   }) async {
     final data = <int, ArticleContext>{};
     final counts = <String, int>{};
@@ -101,6 +102,9 @@ class ArticleCache {
       while (pending.isNotEmpty && active()) {
         final batch = await _claim(keys, refs, pending);
         resolved.addAll(batch.hits);
+        if (batch.hits.isNotEmpty && active()) {
+          onOriginals?.call(batch.hits.keys.map((key) => chosen[key]!));
+        }
         if (batch.missing.isNotEmpty) {
           final found = <String, ArticleContext>{};
           // A cancelled job or a provider authentication/rate error must not

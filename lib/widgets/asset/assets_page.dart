@@ -47,6 +47,7 @@ import '../common/confirm_delete_dialog.dart';
 import '../common/app_ui.dart';
 
 import 'asset_header.dart';
+import 'asset_style.dart';
 import 'asset_dialogs.dart';
 import 'asset_category_sheet.dart';
 import '../../services/pro_service.dart';

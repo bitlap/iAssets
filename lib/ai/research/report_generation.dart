@@ -7,6 +7,7 @@ extension ReportGeneration on ResearchDesk {
     List<PublicEvidence> events, {
     required bool Function() isActive,
     ManualReportSession? session,
+    String? manualTaskId,
     Future<bool> Function()? stillAuthorized,
     void Function(String, String)? progress,
     void Function(String)? onSource,
@@ -51,10 +52,11 @@ extension ReportGeneration on ResearchDesk {
     if (!active()) return null;
     final format = NumberFormat.decimalPattern(L10n.intlLocale);
     String count(int n) => format.format(n);
-    void stage(String key, String detail, {double? fraction}) {
+    var source = '';
+    void stage(String key, String counts, {double? fraction}) {
       if (!active()) return;
-      session?.progress(key, fraction: fraction);
-      progress?.call(key, detail);
+      session?.progress(key, fraction: fraction, counts: counts);
+      progress?.call(key, source.isEmpty ? counts : '$source · $counts');
     }
 
     final observed = <ModelFeature>{};
@@ -101,7 +103,6 @@ extension ReportGeneration on ResearchDesk {
     }
 
     final clock = started ?? (Stopwatch()..start());
-    var source = '';
     var sourceStart = Duration.zero;
     String stories(String n) => '${L10n.t("reportNews")} $n';
     final headlineLimit = cache.headlineLimit(desk.transient);
@@ -194,7 +195,6 @@ extension ReportGeneration on ResearchDesk {
           ? 'reportTrending'
           : 'reportWriting';
       String description([int? originals]) => [
-        if (source.isNotEmpty) source,
         if (synthesis != null)
           '${L10n.t("exploreFeed")} ${count(synthesis.sourceReportKeys.length)}',
         stories(count(packet.length)),
@@ -271,18 +271,30 @@ extension ReportGeneration on ResearchDesk {
         if (!await prepare(packet)) return null;
         var articles = <int, ArticleContext>{};
         Future<void> enrich() async {
+          final originals = <int>{};
+          void readOriginals(Iterable<int> indices) {
+            final before = originals.length;
+            originals.addAll(indices);
+            if (originals.length != before) {
+              stage('reportReading', description(originals.length));
+            }
+          }
+
+          final onOriginals = progress == null ? null : readOriginals;
           articles = await articlesCache.context(
             packet,
             index,
             reading: snapshot.reading,
             trend: review != null,
             active: active,
+            onOriginals: onOriginals,
             fetch: !online
                 ? null
                 : (unread) => WebResearch().gatherSelected(
                     config,
                     unread,
                     active: active,
+                    onOriginals: onOriginals,
                     reading: snapshot.reading,
                     search: remote
                         ? (items) async {
@@ -378,6 +390,8 @@ extension ReportGeneration on ResearchDesk {
         originalCount: request.coverage == null
             ? originalCount
             : 'O'.allMatches(request.coverage!).length,
+        // Intermediate source reports must never inherit the combined task link.
+        manualTaskId: combine && origin != null ? null : manualTaskId,
         generationTime:
             clock.elapsed - (origin == null ? Duration.zero : sourceStart),
         requestKey: request.fingerprint,
@@ -510,6 +524,18 @@ extension ReportGeneration on ResearchDesk {
       final candidates = bounded
           ? ranking.candidates(sources)
           : sources.entries;
+      void startSource(String label, int index, int total) {
+        sourceStart = combine ? clock.elapsed : Duration.zero;
+        source = total > 1
+            ? '${L10n.t("exploreFeed")} ${count(index + 1)}/${count(total)} · $label'
+            : label;
+        onSource?.call(
+          total > 1
+              ? '${L10n.t("reportProcessed")} ${count(index)}/${count(total)} · $label'
+              : label,
+        );
+      }
+
       final candidateCount = candidates.length;
       for (final (i, entry) in candidates.indexed) {
         session?.segment(
@@ -522,15 +548,12 @@ extension ReportGeneration on ResearchDesk {
           index: i,
           total: candidateCount,
         );
-        session?.progress('reportScreening');
         if (!active()) return null;
-        sourceStart = combine ? clock.elapsed : Duration.zero;
-        source = [
-          if (sources.length > 1)
-            '${L10n.t("reportProcessed")} ${count(i)}/${count(sources.length)}',
+        startSource(
           labels[entry.key] ?? entry.value.first.source.host,
-        ].join(' · ');
-        onSource?.call(source);
+          i,
+          candidateCount,
+        );
         if (!await valid(entry.value)) return null;
         final metadata = desk.transient
             ? <String, ArticleMeta>{}
@@ -559,7 +582,7 @@ extension ReportGeneration on ResearchDesk {
                       : '${count(first)}–${count(last)}/${count(total)}';
                   stage(
                     'reportScreening',
-                    '$source · ${stories(range)}',
+                    stories(range),
                     fraction: (first - 1) / total * (bounded ? 1 : .3),
                   );
                 },
@@ -590,10 +613,11 @@ extension ReportGeneration on ResearchDesk {
         for (final (i, id) in winners.indexed) {
           session?.segment(250, 800, index: i, total: winners.length);
           final packet = pending[id]!;
-          sourceStart = clock.elapsed;
-          source =
-              '${L10n.t("reportProcessed")} ${count(i)}/${count(winners.length)} · ${labels[id] ?? packet.items.first.source.host}';
-          onSource?.call(source);
+          startSource(
+            labels[id] ?? packet.items.first.source.host,
+            i,
+            winners.length,
+          );
           if (!await collect(id, packet.items, packet.metadata, packet.key)) {
             return null;
           }

@@ -1,5 +1,6 @@
 import 'services/market_calendar_service.dart';
 import 'ai/research/research_desk.dart';
+import 'widgets/explore/report_resume.dart';
 import 'widgets/common/app_system_bars.dart';
 import 'widgets/common/app_glass.dart';
 
@@ -364,7 +365,10 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     PrivacyService.instance.biometricLock.addListener(_scheduleWidgetSnapshot);
     L10n.notifier.addListener(_scheduleWidgetSnapshot);
     _widgetNavigation.setMethodCallHandler((call) async {
-      if (call.method == 'openDestination') await _consumeWidgetDestination();
+      if (call.method == 'openDestination') {
+        _reportResume.overrideDestination();
+        await _consumeWidgetDestination();
+      }
     });
     IcloudStorage.dataRevision.addListener(_incomeChanged);
     IcloudStorage.assetRevision.addListener(_onAssetRevision);
@@ -528,8 +532,19 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     return future;
   }
 
+  final _reportResume = ReportResume();
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (Platform.isIOS && _demo == null) {
+      _reportResume.transition(state, () {
+        if (!mounted || !_foreground) return;
+        final target = ResearchDesk.shared.continuedDestination;
+        if (target != null) {
+          unawaited(_openExplore(alert: target, returning: true));
+        }
+      });
+    }
     AppReview.instance.cancel();
     _foreground = state == AppLifecycleState.resumed;
     if (_foreground) {
@@ -565,10 +580,18 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     });
   }
 
-  Future<void> _openExplore({ResearchAlert? alert}) async {
+  Future<void> _openExplore({
+    ResearchAlert? alert,
+    bool returning = false,
+  }) async {
     await _onTabChanged(1);
     await WidgetsBinding.instance.endOfFrame;
     if (mounted && _currentIndex == 1) {
+      if (returning) {
+        if (!_foreground || !_reportResume.canOpen) return;
+        alert = ResearchDesk.shared.continuedDestination;
+        if (alert == null) return;
+      }
       await _stockKey.currentState?.openExplore(alert: alert);
     }
   }
@@ -979,6 +1002,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       IcloudStorage.assetRevision.removeListener(_onAssetRevision);
       L10n.notifier.removeListener(DepositReminders.instance.refresh);
       DepositReminders.instance.stop();
+      _reportResume.overrideDestination();
       _widgetNavigation.setMethodCallHandler(null);
     }
     _pageController.dispose();
