@@ -4,6 +4,8 @@
 
 3.4.0 草稿和 TestFlight 共享介绍已完成[各 32 个地区的回读](../../docs/release-checks/3.4.0-pro-copy.md)。
 
+[3.4.0（182）](../../docs/release-checks/3.4.0-182-testflight.md) 仅内部组可用。检查系统单行提示、批次更新与取消。
+
 [3.4.0（181）](../../docs/release-checks/3.4.0-181-testflight.md) 仅内部组可用。检查两种报告进度的显示与取消。
 
 [3.4.0（180）](../../docs/release-checks/3.4.0-180-testflight.md) 仅内部组可用。检查手动报告的实时活动、取消和短时后台回退。
