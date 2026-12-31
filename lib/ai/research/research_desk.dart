@@ -935,8 +935,8 @@ class ResearchDesk extends ChangeNotifier {
   }
 
   Future<void> install() async {
-    if (!Platform.isIOS) return;
-    if (!_badgeEnabled && identical(this, shared)) {
+    if (!_mobile) return;
+    if (Platform.isIOS && !_badgeEnabled && identical(this, shared)) {
       _badgeEnabled = true;
       addListener(_syncBadge);
       ProService.instance.addListener(_syncBadge);
@@ -949,6 +949,7 @@ class ResearchDesk extends ChangeNotifier {
         }
         return null;
       }
+      if (!Platform.isIOS) throw MissingPluginException();
       if (call.method == 'expired') {
         _epoch++;
         _feedAlerts.feeds.clear();
@@ -961,6 +962,7 @@ class ResearchDesk extends ChangeNotifier {
       }
       throw MissingPluginException();
     });
+    if (!Platform.isIOS) return;
     try {
       try {
         await exploreChannel.invokeMethod('protect');

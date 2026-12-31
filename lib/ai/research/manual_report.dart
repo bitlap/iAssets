@@ -79,9 +79,10 @@ extension ManualReports on ResearchDesk {
     _reportStateChanged();
     ManualReportSession? session;
     try {
-      if (Platform.isIOS && !transient) {
+      if (_mobile && !transient) {
         session = task._session = await ManualReportSession.begin(
           requestId: task._requestId,
+          android: Platform.isAndroid,
           shortTitle: L10n.t(switch (kind) {
             ReportKind.combined => 'combinedReport',
             ReportKind.news => 'newsReportLabel',

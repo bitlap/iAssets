@@ -40,6 +40,73 @@ void main() {
     }
   }
 
+  testWidgets(
+    'Android progress uses one task and keeps the model deadline in background',
+    (tester) async {
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      final calls = <String>[];
+      messenger.setMockMethodCallHandler(exploreChannel, (call) async {
+        calls.add(call.method);
+        expect(call.arguments['id'], 'android');
+        if (call.method == 'beginManualReport') {
+          expect(call.arguments['channel'], L10n.t('reportDisplay'));
+          return 'android';
+        }
+        return null;
+      });
+      final session = await ManualReportSession.begin(
+        requestId: 'android',
+        title: 'Report',
+        android: true,
+      );
+      final response = Completer<String>();
+      final expired = expectLater(
+        session.waitForModel(response.future),
+        throwsA(isA<TimeoutException>()),
+      );
+      background(tester);
+      session.progress('reportWriting');
+      await tester.pump(ResearchLimits.modelTimeout);
+      await expired;
+      foreground(tester);
+      response.complete('late');
+      await session.finish();
+      await session.finish();
+      await tester.pump();
+      expect(calls, [
+        'beginManualReport',
+        'manualReportProgress',
+        'endManualReport',
+      ]);
+    },
+  );
+
+  testWidgets('Android service denial leaves foreground requests cancellable', (
+    tester,
+  ) async {
+    final methods = <String>[];
+    messenger.setMockMethodCallHandler(exploreChannel, (call) async {
+      methods.add(call.method);
+      return null;
+    });
+    final session = await ManualReportSession.begin(
+      requestId: 'denied',
+      title: 'Report',
+      android: true,
+    );
+    session.progress('reportWriting');
+    final response = Completer<String>();
+    final stopped = expectLater(
+      session.waitForModel(response.future),
+      throwsStateError,
+    );
+    await session.finish();
+    await stopped;
+    response.complete('late');
+    await tester.pump();
+    expect(methods, ['beginManualReport']);
+  });
+
   testWidgets('suspension does not expire or resend a manual model POST', (
     tester,
   ) async {
@@ -142,6 +209,31 @@ void main() {
       expect(await ManualReportSession.systemProgress(enabled: false), false);
     },
   );
+
+  testWidgets('a new batch is shown even when progress is clamped', (
+    tester,
+  ) async {
+    final updates = <String>[];
+    messenger.setMockMethodCallHandler(exploreChannel, (call) async {
+      if (call.method == 'beginManualReport') return 'multi';
+      if (call.method == 'manualReportProgress') {
+        updates.add("${call.arguments['units']} ${call.arguments['subtitle']}");
+      }
+      return null;
+    });
+    final session = await ManualReportSession.begin(
+      requestId: 'multi',
+      title: 'Report',
+    );
+    session.segment(800, 900, index: 2, total: 3);
+    session.progress('reportCombining');
+    session.segment(800, 900, index: 0, total: 2);
+    session.progress('reportCombining');
+    session.progress('reportCombining');
+    await session.finish();
+    final stage = L10n.t('reportCombining');
+    expect(updates, ['884 $stage · 3/3', '884 $stage · 1/2']);
+  });
 
   testWidgets(
     'system progress is monotonic, localized and omits private details',
