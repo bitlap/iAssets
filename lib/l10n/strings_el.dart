@@ -1,6 +1,10 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsEl = {
+  "reportDisplay": "Πρόοδος αναφοράς",
+  "systemReportProgress": "Παράταση εκτέλεσης στο παρασκήνιο",
+  "customReportHint": "Προσαρμοσμένη ένδειξη στο Dynamic Island και στην οθόνη κλειδώματος. Περιορισμένος χρόνος στο παρασκήνιο.",
+  "systemReportHint": "Με την ένδειξη συστήματος η αναφορά μπορεί να δημιουργείται για περισσότερο χρόνο στο παρασκήνιο.",
   "sectionTotal": "Σύνολο: {n}",
   "readFullAnalysis": "Προβολή πλήρους ανάλυσης",
   "collapseAnalysis": "Σύμπτυξη ανάλυσης",

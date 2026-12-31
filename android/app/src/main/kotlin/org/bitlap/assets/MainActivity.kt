@@ -9,6 +9,7 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterFragmentActivity() {
+    private var reports: ReportProgressBridge? = null
     private var navigation: MethodChannel? = null
     private var destination: String? = null
     private var reminders: DepositReminderBridge? = null
@@ -22,6 +23,7 @@ class MainActivity : FlutterFragmentActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         val messenger = flutterEngine.dartExecutor.binaryMessenger
+        reports = ReportProgressBridge(applicationContext, messenger)
         reminders = DepositReminderBridge(this)
         MethodChannel(messenger, "org.bitlap.assets/deposit-reminders").setMethodCallHandler { call, result ->
             reminders!!.handle(call, result)
@@ -90,6 +92,7 @@ class MainActivity : FlutterFragmentActivity() {
     }
 
     override fun onDestroy() {
+        reports?.dispose()
         reminders?.dispose()
         super.onDestroy()
     }

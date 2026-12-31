@@ -44,6 +44,11 @@ void main() {
             'secret': 'not-a-real-secret',
           }),
         });
+        // The activity's report bridge must coexist with credentials and schedules.
+        await androidReportChannel.invokeMethod<void>('endManualReport', {
+          'id': 'inactive-test-report',
+          'success': false,
+        });
         await exploreChannel.invokeMethod<void>('saveKey', {
           ...model,
           'value': 'test-token',

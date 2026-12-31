@@ -1,3 +1,4 @@
+import BackgroundTasks
 import UserNotifications
 import Flutter
 import UIKit
@@ -6,6 +7,29 @@ import StoreKit
 @testable import Runner
 
 class RunnerTests: XCTestCase {
+  func testManualReportProgressDefaultsToSystemAndPreservesOptOut() throws {
+    let suite = UUID().uuidString
+    let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    XCTAssertTrue(defaults.usesSystemReportProgress)
+    defaults.usesSystemReportProgress = false
+    let reopened = try XCTUnwrap(UserDefaults(suiteName: suite))
+    XCTAssertFalse(reopened.usesSystemReportProgress)
+    reopened.usesSystemReportProgress = true
+    XCTAssertTrue(defaults.usesSystemReportProgress)
+  }
+
+  @MainActor
+  func testContinuedReportUsesTitleOnly() throws {
+    guard #available(iOS 26.0, *) else { throw XCTSkip("Requires iOS 26") }
+    for title in ["生成资讯报告", "生成综合报告", "生成趋势报告", "Generate news report"] {
+      let request = ContinuedReports.request(identifier: "org.bitlap.assets.report.0", title: title)
+      XCTAssertEqual(request.title, title)
+      XCTAssertEqual(request.subtitle, "")
+      XCTAssertEqual(request.strategy, .fail)
+    }
+  }
+
   func testManualReportBackgroundConfiguration() throws {
     let bundle = Bundle.main
     let prefix = try XCTUnwrap(bundle.bundleIdentifier)

@@ -307,5 +307,8 @@ private struct AssetSummaryWidget: Widget {
 
 @main
 struct AssetsWidgetBundle: WidgetBundle {
-  var body: some Widget { AssetSummaryWidget() }
+  var body: some Widget {
+    AssetSummaryWidget()
+    if #available(iOSApplicationExtension 16.2, *) { ReportActivityWidget() }
+  }
 }

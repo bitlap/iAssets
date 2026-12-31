@@ -86,6 +86,7 @@ gradle.taskGraph.whenReady {
 }
 
 dependencies {
+    implementation("androidx.core:core:1.17.0")
     implementation("androidx.appcompat:appcompat:1.7.1")
     implementation("com.google.android.play:review:2.0.2")
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")

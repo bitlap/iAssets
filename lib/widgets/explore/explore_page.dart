@@ -13,6 +13,7 @@ import 'model_usage_panel.dart';
 import 'explore_unread_badge.dart';
 import 'research_navigation.dart';
 import 'report_progress.dart';
+import '../../ai/platform/manual_report_session.dart';
 import '../../ai/feeds/company_sources.dart';
 import '../../ai/feeds/article_reader.dart';
 import '../../ai/storage/article_cache.dart';
@@ -350,6 +351,7 @@ class _ExplorePageState extends State<ExplorePage>
     super.initState();
     L10n.notifier.addListener(_languageChanged);
     unawaited(desk.headlines.initialize());
+    if (Platform.isIOS) unawaited(_loadProgressMode());
     _load();
     unawaited(_loadCompanyNames());
   }
@@ -796,6 +798,61 @@ class _ExplorePageState extends State<ExplorePage>
     );
   }
 
+  bool? _systemProgress;
+  Future<void> _loadProgressMode() async {
+    final mode = await ManualReportSession.systemProgress();
+    if (mounted && mode != null) setState(() => _systemProgress = mode);
+  }
+
+  void _progressSettings() {
+    var busy = false;
+    ResearchNavigation.of(context).push<void>(
+      'reportProgress',
+      (_) => StatefulBuilder(
+        builder: (context, update) => _frame(
+          context,
+          L10n.t('reportDisplay'),
+          ListView(
+            padding: _pagePadding,
+            children: [
+              _options([
+                appSwitchTile(
+                  value: _systemProgress!,
+                  title: Text(
+                    L10n.t('systemReportProgress'),
+                    style: _ExploreText.title,
+                  ),
+                  subtitle: _tileDetail(
+                    Text(
+                      L10n.t(
+                        _systemProgress!
+                            ? 'systemReportHint'
+                            : 'customReportHint',
+                      ),
+                      style: _ExploreText.detail,
+                    ),
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+                  onChanged: busy
+                      ? null
+                      : (value) async {
+                          update(() => busy = true);
+                          final saved =
+                              await ManualReportSession.systemProgress(
+                                enabled: value,
+                              );
+                          if (saved != null) _systemProgress = saved;
+                          if (context.mounted) update(() => busy = false);
+                        },
+                ),
+              ]),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _settingsMenu() {
     PopupMenuItem<VoidCallback> entry(
       IconData icon,
@@ -819,6 +876,8 @@ class _ExplorePageState extends State<ExplorePage>
       onSelected: (open) => open(),
       itemBuilder: (_) => [
         entry(Icons.hub_outlined, 'exploreModel', _models),
+        if (_systemProgress != null)
+          entry(Icons.timelapse_rounded, 'reportDisplay', _progressSettings),
         entry(Icons.rss_feed, 'exploreFeed', () => _edit(_Section.feed)),
         if (desk.headlines.available)
           entry(Icons.language_rounded, 'translationSettings', () {

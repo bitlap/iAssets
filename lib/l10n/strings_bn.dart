@@ -1,6 +1,10 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsBn = {
+  "reportDisplay": "রিপোর্টের অগ্রগতি",
+  "systemReportProgress": "ব্যাকগ্রাউন্ডে সময় বাড়ান",
+  "customReportHint": "Dynamic Island ও লক স্ক্রিনে নিজস্ব সূচক দেখায়। ব্যাকগ্রাউন্ডে সময় সীমিত।",
+  "systemReportHint": "সিস্টেমের সূচক ব্যবহার করলে ব্যাকগ্রাউন্ডে রিপোর্ট তৈরির জন্য বেশি সময় পাওয়া যায়।",
   "sectionTotal": "মোট {n}টি",
   "readFullAnalysis": "সম্পূর্ণ বিশ্লেষণ দেখুন",
   "collapseAnalysis": "বিশ্লেষণ গুটিয়ে নিন",

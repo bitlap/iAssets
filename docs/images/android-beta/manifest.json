@@ -433,9 +433,9 @@
     }
   ],
   "review": {
-    "uiSha256": "8b35840a99a18d3a8da96fe27aeecd63fbd6bb30b02107bad0fcf834b91ec1eb",
+    "uiSha256": "4b614771adcaba9a42e606d23a82689b3b292389b68ff4472dca99e8026a3f15",
     "iosManifestSha256": "f5303376f34f14d2bfb123f47b67f58460b6755284e6bc0bd959c56416df48df",
     "androidCaptureSha256": "dc6f187644cd0f28b99f38ee6e45b72f447c0b3e0a9306c28ef9998a5de7b3d6",
-    "reason": "重拍手机和平板简中、繁中及英文共 36 张，核对股票与加密货币的账户筛选、平仓记录入口、钱包视图切换与全部变动记录的相对位置。"
+    "reason": "报告进度菜单和实时活动仅在 iOS 启用，Android 入口及展示内容未变，沿用现有截图。"
   }
 }

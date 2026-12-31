@@ -1,5 +1,9 @@
 /// 繁体中文字符串表
 const Map<String, String> stringsZhHant = {
+  "reportDisplay": "報告進度",
+  "systemReportProgress": "持續在背景執行",
+  "customReportHint": "在動態島和鎖定畫面顯示自訂進度，背景執行時間較短。",
+  "systemReportHint": "使用系統進度，報告可在背景執行更久。",
   "sectionTotal": "共 {n} 項",
   "readFullAnalysis": "展開完整分析",
   "collapseAnalysis": "收合分析",

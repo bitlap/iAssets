@@ -1,6 +1,10 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsIt = {
+  "reportDisplay": "Avanzamento del report",
+  "systemReportProgress": "Estendi l’esecuzione in background",
+  "customReportHint": "Indicatore personalizzato su Dynamic Island e schermata di blocco. Tempo limitato in background.",
+  "systemReportHint": "L’indicatore di sistema consente di elaborare i report più a lungo in background.",
   "sectionTotal": "Totale: {n}",
   "readFullAnalysis": "Mostra analisi completa",
   "collapseAnalysis": "Comprimi analisi",

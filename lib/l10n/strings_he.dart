@@ -1,6 +1,12 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsHe = {
+  "reportDisplay": "התקדמות הדוח",
+  "systemReportProgress": "הארכת הפעילות ברקע",
+  "customReportHint":
+      "תצוגה מותאמת ב-Dynamic Island ובמסך הנעילה. זמן הפעילות ברקע מוגבל.",
+  "systemReportHint":
+      "מחוון המערכת מאפשר להמשיך בהפקת דוחות ברקע לזמן רב יותר.",
   "sectionTotal": "סה״כ: {n}",
   "readFullAnalysis": "הצגת הניתוח המלא",
   "collapseAnalysis": "כיווץ הניתוח",

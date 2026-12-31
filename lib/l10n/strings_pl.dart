@@ -1,6 +1,11 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsPl = {
+  "reportDisplay": "Postęp raportu",
+  "systemReportProgress": "Wydłuż pracę w tle",
+  "customReportHint": "Własny wskaźnik na Dynamic Island i ekranie blokady. Krótki czas pracy w tle.",
+  "systemReportHint":
+      "Wskaźnik systemowy pozwala dłużej tworzyć raporty w tle.",
   "sectionTotal": "Łącznie: {n}",
   "readFullAnalysis": "Pokaż pełną analizę",
   "collapseAnalysis": "Zwiń analizę",

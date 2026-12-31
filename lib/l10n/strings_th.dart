@@ -1,6 +1,11 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsTh = {
+  "reportDisplay": "ความคืบหน้าของรายงาน",
+  "systemReportProgress": "ขยายเวลาทำงานเบื้องหลัง",
+  "customReportHint": "แสดงผลแบบกำหนดเองบน Dynamic Island และหน้าจอล็อค เวลาทำงานเบื้องหลังมีจำกัด",
+  "systemReportHint":
+      "ใช้ตัวแสดงสถานะของระบบเพื่อสร้างรายงานในเบื้องหลังได้นานขึ้น",
   "sectionTotal": "ทั้งหมด {n} รายการ",
   "readFullAnalysis": "ดูบทวิเคราะห์ฉบับเต็ม",
   "collapseAnalysis": "ย่อบทวิเคราะห์",

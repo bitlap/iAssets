@@ -1,5 +1,5 @@
 • Sous iOS 26 ou version ultérieure, lancez manuellement un rapport de synthèse, d’actualité ou de tendance, puis changez d’app.
-• Suivez la progression dans l’activité en direct et annulez la création. Revenez dans iAssets et vérifiez qu’elle ne redémarre pas.
+• Essayez les deux modes d’affichage sur la Dynamic Island et l’écran verrouillé. Annulez la génération et vérifiez qu’elle ne reprend pas.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

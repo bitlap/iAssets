@@ -1,31 +1,58 @@
 import 'dart:async';
 
 import 'package:flutter/services.dart';
+import 'package:intl/intl.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../l10n/l10n.dart';
 import '../core/research_limits.dart';
 import 'research_channel.dart';
 
-/// A single Dart pipeline owns each request. The iOS host only extends its
+/// A single Dart pipeline owns each request. The mobile host only extends its
 /// execution time and mirrors non-sensitive, localized progress.
 class ManualReportSession {
-  ManualReportSession._(this._id, this._continued);
+  ManualReportSession._(
+    this._channel,
+    this._id,
+    this._hasProgress,
+    this._pauseDeadline,
+  );
 
+  final MethodChannel _channel;
   final String? _id;
-  final bool _continued;
+  final bool _hasProgress;
+  final bool _pauseDeadline;
   bool _finished = false;
   final _pending = <Completer<String>>{};
+
+  static Future<bool?> systemProgress({bool? enabled}) async {
+    try {
+      return await exploreChannel.invokeMethod<bool>('reportProgressMode', {
+        'system': ?enabled,
+      });
+    } on PlatformException {
+      return null;
+    } on MissingPluginException {
+      return null;
+    }
+  }
 
   static Future<ManualReportSession> begin({
     required String requestId,
     required String title,
+    String? shortTitle,
+    bool android = false,
   }) async {
+    final channel = android ? androidReportChannel : exploreChannel;
     String? id;
     try {
-      id = await exploreChannel.invokeMethod<String>('beginManualReport', {
+      id = await channel.invokeMethod<String>('beginManualReport', {
         'id': requestId,
+        if (android) 'channel': L10n.t('reportDisplay'),
         'title': title,
+        'shortTitle': shortTitle ?? title,
+        'locale': L10n.currentLocale.toLanguageTag(),
+        'cancel': L10n.t('btnCancel'),
         'subtitle': L10n.t('aiGenerating'),
       });
     } on PlatformException {
@@ -33,21 +60,26 @@ class ManualReportSession {
     } on MissingPluginException {
       // A host without background execution support.
     }
-    return ManualReportSession._(id, id == requestId);
+    return ManualReportSession._(channel, id, id == requestId, !android);
   }
 
   int _start = 0, _end = 1000, _units = 0;
-  String? _stage;
+  String? _lastSubtitle;
+  String _counter = '';
 
   /// Divide a phase among real batches or sources. Index is zero-based.
   void segment(int from, int to, {int index = 0, int total = 1}) {
     if (total <= 0) return;
+    final format = NumberFormat.decimalPattern(L10n.intlLocale);
+    _counter = total > 1
+        ? ' · ${format.format(index + 1)}/${format.format(total)}'
+        : '';
     _start = from + (to - from) * index ~/ total;
     _end = from + (to - from) * (index + 1) ~/ total;
   }
 
   void progress(String key, {double? fraction}) {
-    if (!_continued || _finished) return;
+    if (!_hasProgress || _finished) return;
     final part =
         fraction ??
         switch (key) {
@@ -57,21 +89,19 @@ class ManualReportSession {
           _ => 0.0,
         };
     final value = (_start + (_end - _start) * part).floor().clamp(_units, 999);
-    if (value == _units && key == _stage) return;
+    final subtitle = '${L10n.t(key)}$_counter';
+    if (value == _units && subtitle == _lastSubtitle) return;
     _units = value;
-    _stage = key;
+    _lastSubtitle = subtitle;
     unawaited(
-      _signal('manualReportProgress', {
-        'units': value,
-        'subtitle': L10n.t(key),
-      }),
+      _signal('manualReportProgress', {'units': value, 'subtitle': subtitle}),
     );
   }
 
   Future<void> _signal(String name, Map<String, Object> fields) async {
     if (_id == null) return;
     try {
-      await exploreChannel.invokeMethod<void>(name, {'id': _id, ...fields});
+      await _channel.invokeMethod<void>(name, {'id': _id, ...fields});
     } on PlatformException {
       // A system UI update must not fail the model request.
     } on MissingPluginException {
@@ -90,7 +120,7 @@ class ManualReportSession {
     await _signal('endManualReport', {'success': success});
   }
 
-  /// Keep receiving data in the background. Suspend only the local deadline,
+  /// Keep receiving data in the background. Only iOS suspends the local deadline,
   /// retaining the foreground time already spent across multiple app switches.
   Future<String> waitForModel(Future<String> response) {
     const budget = ResearchLimits.modelTimeout;
@@ -99,8 +129,9 @@ class ManualReportSession {
     _pending.add(result);
     Timer? timer;
     void update(AppLifecycleState? state) {
-      if (state == AppLifecycleState.hidden ||
-          state == AppLifecycleState.paused) {
+      if (_pauseDeadline &&
+          (state == AppLifecycleState.hidden ||
+              state == AppLifecycleState.paused)) {
         elapsed.stop();
         timer?.cancel();
         timer = null;

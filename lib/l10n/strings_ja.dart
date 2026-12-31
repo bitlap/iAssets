@@ -1,6 +1,10 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsJa = {
+  "reportDisplay": "レポートの進捗",
+  "systemReportProgress": "バックグラウンド処理を延長",
+  "customReportHint": "Dynamic Islandとロック画面に独自の進捗を表示します。バックグラウンド処理は短時間に限られます。",
+  "systemReportHint": "システムの進捗表示を使い、バックグラウンドでより長く処理を続けます。",
   "sectionTotal": "全{n}件",
   "readFullAnalysis": "分析の全文を表示",
   "collapseAnalysis": "分析を折りたたむ",

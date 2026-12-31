@@ -1,6 +1,10 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsRo = {
+  "reportDisplay": "Progresul raportului",
+  "systemReportProgress": "Prelungește rularea în fundal",
+  "customReportHint": "Indicator personalizat pe Dynamic Island și pe ecranul blocat. Timp limitat în fundal.",
+  "systemReportHint": "Indicatorul sistemului permite generarea rapoartelor în fundal mai mult timp.",
   "sectionTotal": "Total: {n}",
   "readFullAnalysis": "Vezi analiza completă",
   "collapseAnalysis": "Restrânge analiza",

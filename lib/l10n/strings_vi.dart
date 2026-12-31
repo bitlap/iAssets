@@ -1,6 +1,11 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsVi = {
+  "reportDisplay": "Tiến độ báo cáo",
+  "systemReportProgress": "Kéo dài thời gian chạy nền",
+  "customReportHint": "Hiển thị riêng trên Dynamic Island và Màn hình khóa. Thời gian chạy nền có hạn.",
+  "systemReportHint":
+      "Dùng chỉ báo hệ thống để xử lý báo cáo lâu hơn trong nền.",
   "sectionTotal": "Tổng cộng: {n}",
   "readFullAnalysis": "Xem toàn bộ phân tích",
   "collapseAnalysis": "Thu gọn phân tích",

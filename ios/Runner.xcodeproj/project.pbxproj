@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C041EEF00000000000000007 /* icon_60@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = C041EEF00000000000000003 /* icon_60@3x.png */; };
+		C041EEF00000000000000006 /* ReportActivityWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = C041EEF00000000000000002 /* ReportActivityWidget.swift */; };
+		C041EEF00000000000000005 /* ReportActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = C041EEF00000000000000001 /* ReportActivity.swift */; };
+		C041EEF00000000000000004 /* ReportActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = C041EEF00000000000000001 /* ReportActivity.swift */; };
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
 		331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331C807B294A618700263BE5 /* RunnerTests.swift */; };
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
@@ -97,10 +101,14 @@
 		A12345678900000000000003 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		A12345678900000000000004 /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = Base; path = Base.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		AA991CFD9F950C1A1508BEFD /* AssetsWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AssetsWidget.swift; sourceTree = "<group>"; };
+		C041EEF00000000000000003 /* icon_60@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "../Runner/Assets.xcassets/AppIcon.appiconset/icon_60@3x.png"; sourceTree = "<group>"; };
+		C041EEF00000000000000002 /* ReportActivityWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ReportActivityWidget.swift"; sourceTree = "<group>"; };
 		C0DE20000000000000000002 /* ProStoreKitTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProStoreKitTests.swift; sourceTree = "<group>"; };
 		C0DE20000000000000000004 /* Pro.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Pro.storekit; sourceTree = "<group>"; };
 		C80AEDEF99A76F6B3A8955AA /* Widget.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Widget.xcconfig; sourceTree = "<group>"; };
 		E789D193FD3CBF64AA3DCAA0 /* AssetWidgetSnapshot.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AssetWidgetSnapshot.swift; sourceTree = "<group>"; };
+		C041EEF00000000000000001 /* ReportActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ReportActivity.swift"; sourceTree = "<group>"; };
+		F345FA5A693B4A448AE016F4 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		B10CA1000000000000000000 /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ar"; path = "ar.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		B10CA1000000000000000001 /* bn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "bn"; path = "bn.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		B10CA1000000000000000002 /* cs */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "cs"; path = "cs.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
@@ -129,7 +137,6 @@
 		B10CA1000000000000000019 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "tr"; path = "tr.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		B10CA100000000000000001A /* uk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "uk"; path = "uk.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		B10CA100000000000000001B /* vi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "vi"; path = "vi.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
-		F345FA5A693B4A448AE016F4 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -164,6 +171,8 @@
 			isa = PBXGroup;
 			children = (
 				AA991CFD9F950C1A1508BEFD /* AssetsWidget.swift */,
+				C041EEF00000000000000003 /* icon_60@3x.png */,
+				C041EEF00000000000000002 /* ReportActivityWidget.swift */,
 				5F3B48AD72F4A2E82A3E930D /* Info.plist */,
 				94F549574330590104F50012 /* AssetsWidget.entitlements */,
 				C80AEDEF99A76F6B3A8955AA /* Widget.xcconfig */,
@@ -209,6 +218,7 @@
 			children = (
 				F345FA5A693B4A448AE016F4 /* PrivacyInfo.xcprivacy */,
 				E789D193FD3CBF64AA3DCAA0 /* AssetWidgetSnapshot.swift */,
+				C041EEF00000000000000001 /* ReportActivity.swift */,
 			);
 			name = Shared;
 			path = Shared;
@@ -434,6 +444,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F345FA5A693B4A448AE016F6 /* PrivacyInfo.xcprivacy in Resources */,
+				C041EEF00000000000000007 /* icon_60@3x.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -540,7 +551,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				93C57E46BF8DEFF448BA487F /* AssetsWidget.swift in Sources */,
+				C041EEF00000000000000006 /* ReportActivityWidget.swift in Sources */,
 				8416F23BDA3A515B00937E95 /* AssetWidgetSnapshot.swift in Sources */,
+				C041EEF00000000000000004 /* ReportActivity.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -562,6 +575,7 @@
 				1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */,
 				7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */,
 				D5F0CA736BB5F26AB6C25B22 /* AssetWidgetSnapshot.swift in Sources */,
+				C041EEF00000000000000005 /* ReportActivity.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -1,5 +1,5 @@
 • Pada iOS 26 atau lebih baharu, mulakan penjanaan laporan gabungan, berita atau trend secara manual, kemudian beralih ke aplikasi lain.
-• Semak kemajuan dalam Aktiviti Langsung dan batalkan penjanaan laporan. Kembali ke iAssets dan pastikan proses tidak bermula semula.
+• Cuba kedua-dua paparan kemajuan pada Dynamic Island dan Skrin Kunci. Batalkan penjanaan laporan dan pastikan proses tidak bermula semula.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

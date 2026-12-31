@@ -1,5 +1,5 @@
 • În iOS 26 sau o versiune ulterioară, pornește manual un raport de sinteză, de știri sau de tendințe și treci la altă aplicație.
-• Urmărește progresul în activitatea live și anulează generarea raportului. Revino în iAssets și verifică dacă procesul a rămas oprit.
+• Verifică ambele moduri de afișare pe Dynamic Island și pe ecranul blocat. Anulează generarea raportului și verifică dacă rămâne oprită.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 
