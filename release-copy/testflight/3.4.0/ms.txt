@@ -1,5 +1,5 @@
-• Semasa membuka aplikasi buat kali pertama, semak mata wang lalai dan cuba portfolio contoh.
-• Tambah lima pegangan dalam versi percuma. Adakah tawaran Pro muncul apabila anda cuba menambah pegangan keenam?
+• Tukar rantau peranti tanpa menukar bahasa aplikasi.
+• Semak pemisah nombor, kedudukan simbol mata wang dan paparan pecahan saham. Mata wang yang dipilih sepatutnya kekal sama.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

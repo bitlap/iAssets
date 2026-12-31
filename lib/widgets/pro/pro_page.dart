@@ -13,6 +13,7 @@ import 'package:intl/intl.dart';
 import '../../l10n/l10n.dart';
 import '../../services/pro_service.dart';
 import '../../utils/date_time_util.dart';
+import '../../utils/currency_util.dart';
 import '../common/app_colors.dart';
 import '../common/app_ui.dart';
 import '../common/dialog_utils.dart';
@@ -839,7 +840,7 @@ class _ProPageState extends State<ProPage> {
     );
     if (savings == null || product == null) return null;
     final formatted = NumberFormat.simpleCurrency(
-      locale: L10n.intlLocale,
+      locale: CurrencyUtil.numberLocale,
       name: product.currency,
     ).format(product.amount! / 12);
     return '${L10n.t("proMonthlyName")} ≈ $formatted · −${NumberFormat.percentPattern(L10n.intlLocale).format(savings / 100)}';

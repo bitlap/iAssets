@@ -1,5 +1,5 @@
-• Kontrollera den förvalda valutan när du öppnar appen första gången och prova demoportföljen.
-• Lägg till fem innehav i gratisversionen. Visas information om Pro när du försöker lägga till ett sjätte?
+• Byt region på enheten utan att ändra appens språk.
+• Kontrollera talformat, valutasymbolens placering och aktieandelar. Den valda valutan ska vara oförändrad.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

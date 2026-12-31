@@ -1,5 +1,5 @@
-• On first launch, check the default currency and explore the demo portfolio.
-• On the free plan, add five holdings. Try adding a sixth and check the Pro prompt.
+• Change your device region without changing the app language.
+• Check number separators, currency symbol placement and fractional shares. Your selected currency should stay the same.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

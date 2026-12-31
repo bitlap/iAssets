@@ -1,5 +1,5 @@
-• Przy pierwszym uruchomieniu sprawdź domyślną walutę i wypróbuj przykładowy portfel.
-• Dodaj pięć pozycji w bezpłatnej wersji. Sprawdź, czy przy próbie dodania szóstej pojawia się informacja o Pro.
+• Zmień region urządzenia bez zmiany języka aplikacji.
+• Sprawdź separatory liczb, położenie symbolu waluty i wyświetlanie ułamków akcji. Wybrana waluta powinna pozostać bez zmian.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

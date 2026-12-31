@@ -142,18 +142,15 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
   @override
   void didChangeLocales(List<Locale>? locales) {
     if (locales == null || locales.isEmpty) return;
+    if (L10n.deviceLocale == locales.first) return;
     L10n.deviceLocale = locales.first;
     if (L10n.followSystem || L10n.currentLang == L10n.langZhHant) {
-      final previous = L10n.currentLocale;
       L10n.applyLanguage(
         L10n.followSystem ? L10n.langSystem : L10n.currentLang,
       );
-      // Changing regions leaves the language notifier unchanged.
-      if (previous != L10n.currentLocale &&
-          previous.languageCode == L10n.currentLocale.languageCode) {
-        setState(() {});
-      }
     }
+    // A region change also affects amounts when the UI language stays fixed.
+    setState(() {});
   }
 
   @override
@@ -541,6 +538,11 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   }
 
   final _reportResume = ReportResume();
+
+  @override
+  void didChangeLocales(List<Locale>? locales) {
+    if (locales != null && locales.isNotEmpty) _scheduleWidgetSnapshot();
+  }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {

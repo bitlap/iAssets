@@ -1,5 +1,5 @@
-• Al abrir la app por primera vez, comprueba la moneda predeterminada y explora la cartera de ejemplo.
-• Añade cinco posiciones con el plan gratuito. Al intentar añadir la sexta, comprueba si aparece el aviso de Pro.
+• Cambia la región del dispositivo sin cambiar el idioma de la app.
+• Comprueba los separadores, la posición del símbolo de la moneda y las fracciones de acciones. La moneda elegida debe mantenerse.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no pueden importar copias con datos de cuentas en formato 4. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

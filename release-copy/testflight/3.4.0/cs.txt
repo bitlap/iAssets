@@ -1,5 +1,5 @@
-• Při prvním spuštění zkontrolujte výchozí měnu a prohlédněte si ukázkové portfolio.
-• V bezplatné verzi přidejte pět pozic. Zobrazí se při pokusu o přidání šesté nabídka Pro?
+• Změňte oblast zařízení, ale ponechte jazyk aplikace.
+• Zkontrolujte oddělovače čísel, umístění symbolu měny a zobrazení zlomkových akcií. Zvolená měna se nesmí změnit.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 
