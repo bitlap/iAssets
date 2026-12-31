@@ -1144,10 +1144,8 @@ const Map<String, String> stringsEs = {
   "proBenefitCustomDetail":
       "Añade tus propios nombres, participaciones y precios.",
   "proChoosePlan": "Elige tu plan",
-  "proPlanAccess": "Desbloquea todas las funciones de iAssets Pro",
   "proNoAds": "Sin anuncios ni seguimiento",
   "proDataStorage": "Almacenamiento local · Tu propio iCloud",
-  "proSameBenefits": "Las mismas funciones completas de Pro con cada plan",
   "proMonthlyName": "Mensual",
   "proYearlyName": "Anual",
   "proLifetimeName": "Toda la vida",

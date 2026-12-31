@@ -1140,10 +1140,8 @@ const Map<String, String> stringsId = {
   "proBenefitCustomDetail":
       "Tambahkan nama, kepemilikan, dan harga Anda sendiri",
   "proChoosePlan": "Pilih paket Anda",
-  "proPlanAccess": "Buka semua fitur iAssets Pro",
   "proNoAds": "Tanpa iklan atau pelacakan",
   "proDataStorage": "Penyimpanan lokal · iCloud milik Anda",
-  "proSameBenefits": "Fitur Pro lengkap yang sama di setiap paket",
   "proMonthlyName": "Bulanan",
   "proYearlyName": "Tahunan",
   "proLifetimeName": "Seumur hidup",

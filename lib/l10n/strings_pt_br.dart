@@ -1141,10 +1141,8 @@ const Map<String, String> stringsPtBr = {
   "proBenefitCustomDetail":
       "Adicione seus próprios nomes, participações e preços",
   "proChoosePlan": "Escolha seu plano",
-  "proPlanAccess": "Desbloqueie todos os recursos do iAssets Pro",
   "proNoAds": "Sem anúncios nem rastreamento",
   "proDataStorage": "Armazenamento local · Seu próprio iCloud",
-  "proSameBenefits": "Os mesmos recursos completos do Pro em todos os planos",
   "proMonthlyName": "Mensalmente",
   "proYearlyName": "Anual",
   "proLifetimeName": "Vitalício",

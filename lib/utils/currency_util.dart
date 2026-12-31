@@ -8,8 +8,42 @@ import '../services/exchange_rate_service.dart';
 
 /// 货币格式化与转换工具（数据源来自 ExchangeRateService）
 class CurrencyUtil {
-  /// 金融数字的分隔符和数字字形固定，日期等仍按界面语言显示。
-  static const numberLocale = 'en_US';
+  /// Use the device region for display. Input, storage and API numbers stay canonical.
+  static String get numberLocale => switch (L10n.deviceLocale.countryCode) {
+    'DE' => 'de_DE',
+    'AT' => 'de_AT',
+    'FR' => 'fr_FR',
+    'IT' => 'it_IT',
+    'ES' => 'es_ES',
+    'NL' => 'nl_NL',
+    'PT' => 'pt_PT',
+    'PL' => 'pl_PL',
+    'SE' => 'sv_SE',
+    'FI' => 'fi_FI',
+    'DK' => 'da_DK',
+    'NO' => 'nb_NO',
+    'BE' => L10n.deviceLocale.languageCode == 'nl' ? 'nl_BE' : 'fr_BE',
+    _ => 'en_US',
+  };
+
+  static final _patterns = <String, NumberFormat>{};
+  static NumberFormat get _pattern => _patterns.putIfAbsent(
+    numberLocale,
+    () => NumberFormat.simpleCurrency(locale: numberLocale),
+  );
+
+  static String _money(
+    String sign,
+    String currency,
+    String number,
+    String gap,
+  ) {
+    final symbol = getSymbol(currency);
+    if (numberLocale != 'en_US' && _pattern.positivePrefix.isEmpty) {
+      return '$sign$number\u00a0$symbol';
+    }
+    return '$sign$symbol$gap$number';
+  }
 
   /// 获取货币符号
   static String getSymbol(String currency) {
@@ -31,7 +65,7 @@ class CurrencyUtil {
     }
   }
 
-  /// 带货币符号的金额统一按「正负号、货币符号、绝对值」排列。
+  /// 保留货币标识，按地区决定前置或后置。
   static String formatMoney(
     double value,
     String currency, {
@@ -50,7 +84,7 @@ class CurrencyUtil {
     final number = compact
         ? formatCompact(value.abs(), grouped: grouped)
         : formatDecimal(value.abs(), digits: digits, grouped: grouped);
-    return '$sign${getSymbol(currency)}$symbolSeparator$number';
+    return _money(sign, currency, number, symbolSeparator);
   }
 
   /// 为 Decimal 或精度回退产生的 ASCII 数字添加货币符号，不转为 double。
@@ -62,24 +96,32 @@ class CurrencyUtil {
     final signed = number.startsWith('-') || number.startsWith('+');
     final sign = signed ? number[0] : '';
     final magnitude = signed ? number.substring(1) : number;
-    return '$sign${getSymbol(currency)}${localizeNumericText(magnitude, grouped: grouped)}';
+    return _money(
+      sign,
+      currency,
+      localizeNumericText(magnitude, grouped: grouped),
+      '',
+    );
   }
 
   /// 直接为精确数字文本的整数部分分组，保留小数精度和科学计数法。
   static String localizeNumericText(String number, {bool grouped = false}) {
-    if (!grouped || !RegExp(r'^[+-]?\d+(?:\.\d+)?$').hasMatch(number)) {
+    if (!RegExp(r'^[+-]?\d+(?:\.\d+)?$').hasMatch(number)) {
       return number;
     }
     final point = number.indexOf('.');
     final end = point < 0 ? number.length : point;
     final start = number.startsWith('-') || number.startsWith('+') ? 1 : 0;
-    if (end - start <= 3) return number;
+    final symbols = _pattern.symbols;
+    if (!grouped || end - start <= 3) {
+      return number.replaceFirst('.', symbols.DECIMAL_SEP);
+    }
     final result = StringBuffer();
     for (var i = 0; i < end; i++) {
-      if (i > start && (end - i) % 3 == 0) result.write(',');
+      if (i > start && (end - i) % 3 == 0) result.write(symbols.GROUP_SEP);
       result.write(number[i]);
     }
-    result.write(number.substring(end));
+    result.write(number.substring(end).replaceFirst('.', symbols.DECIMAL_SEP));
     return result.toString();
   }
 
@@ -157,7 +199,7 @@ class CurrencyUtil {
     return value != null && value.isFinite ? value : null;
   }
 
-  /// 各语言统一使用半角数字、逗号分组和小数点。
+  /// 使用地区分组和小数符号，保留半角数字。
   static String formatDecimal(
     double value, {
     int digits = 2,

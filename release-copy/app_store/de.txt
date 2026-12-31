@@ -1,7 +1,7 @@
 iAssets: Vermögen & Dividenden
 
 Übersicht
-• Aktien, Fonds, Krypto und Einlagen in einer Währung. Vergleichen Sie Depots und verfolgen Sie Dividenden und Zinsen. Krypto mit Pro nur lesbar.
+• Erfassen Sie Wertpapiere ohne Registrierung oder Bankzugang. Aktien, Fonds, Krypto und Einlagen in einer Währung. Vergleichen Sie Depots und verfolgen Sie Dividenden und Zinsen. Kryptobestände mit Pro nur einsehen.
 
 Einnahmenkalender
 • Gleichen Sie erwartete Dividenden und Festgeldzinsen mit manuell erfassten Zahlungen ab. Vergleichen Sie Monatsdurchschnitte und dieselben Zeiträume mehrerer Jahre. Die Jahresstatistik zeigt für jede Aktie den Anteil an den Einnahmen, Veränderungen zum Vorjahr und Summen je Konto; die Dividendenhistorie zeigt einzelne Zahlungen. Prüfe Monatseinnahmen im Vergleich zum Vormonat und Vorjahr.
@@ -30,7 +30,7 @@ KI-Research (Pro)
 • Nachrichten abonnieren und Analysen erstellen. Für das Modell können zusätzliche Kosten anfallen. Plane Nachrichten-, Gesamt- und Trendberichte unabhängig voneinander. Die automatische Erstellung ist standardmäßig deaktiviert.
 
 iAssets Pro
-• Nutzen Sie Grundfunktionen kostenlos oder schalten Sie Pro per Abo oder einmaligem Kauf dauerhaft frei. Mit Pro erfassen Sie unbegrenzt viele Aktien und Vermögenswerte, legen eigene Titel an und importieren oder exportieren Ihre Daten. Berechtigte Accounts können das Monatsabo 1 Monat kostenlos testen. Danach verlängert es sich automatisch zum lokalen Monatspreis. Apple bestimmt die Berechtigung.
+• Die kostenlose Version umfasst fünf Positionen über alle Depots hinweg. Dieselbe Aktie in zwei Depots zählt doppelt. Nutzen Sie Grundfunktionen kostenlos oder schalten Sie Pro per Abo oder einmaligem Kauf dauerhaft frei. Mit Pro erfassen Sie unbegrenzt viele Aktien und Vermögenswerte, legen eigene Titel an und importieren oder exportieren Ihre Daten. Berechtigte Accounts können das Monatsabo 1 Monat kostenlos testen. Danach verlängert es sich automatisch zum lokalen Monatspreis. Apple bestimmt die Berechtigung.
 
 Keine Handelsausführung oder Anlageberatung. Kurse, Wechselkurse und Meldungen zu Kapitalmaßnahmen können verzögert oder unvollständig sein.
 

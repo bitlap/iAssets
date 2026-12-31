@@ -1150,10 +1150,8 @@ const Map<String, String> stringsTr = {
   "proBenefitCustomDetail":
       "Kendi adlarınızı, varlıklarınızı ve fiyatlarınızı ekleyin",
   "proChoosePlan": "Planınızı seçin",
-  "proPlanAccess": "Tüm iAssets Pro özelliklerinin kilidini açın",
   "proNoAds": "Reklam veya takip yok",
   "proDataStorage": "Yerel depolama · Kendi iCloud eşitlemeniz",
-  "proSameBenefits": "Her planda aynı eksiksiz Pro özellikleri",
   "proMonthlyName": "Aylık",
   "proYearlyName": "Yıllık",
   "proLifetimeName": "Ömür boyu",

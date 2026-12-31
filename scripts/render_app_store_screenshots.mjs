@@ -20,6 +20,13 @@ const require = createRequire(path.join(playwrightRoot, 'package.json'));
 const { chromium } = require('playwright');
 const manifest = JSON.parse(await fs.readFile(path.join(sourceRoot, 'manifest.json'), 'utf8'));
 const copy = JSON.parse(await fs.readFile(path.join(root, 'scripts/app_store/screenshots.json'), 'utf8'));
+const regional = JSON.parse(await fs.readFile(path.join(root, 'scripts/app_store/regional_pages.json'), 'utf8'));
+for (const [locale, scenes] of Object.entries(regional)) {
+  copy.languages[locale] = { scenes: Object.fromEntries(copy.order.map(key => {
+    const [title, caption] = scenes[key];
+    return [key, {title, caption}];
+  })) };
+}
 const template = await fs.readFile(path.join(root, 'scripts/app_store/screenshot.html'), 'utf8');
 const icon = 'data:image/png;base64,' + (await fs.readFile(path.join(root, 'ios/Runner/Assets.xcassets/AppIcon.appiconset/icon_1024.png'))).toString('base64');
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
@@ -39,7 +46,7 @@ try {
       document.querySelector('h1').replaceChildren(...text.title.map(line => {
         const span = document.createElement('span'); span.textContent = line; return span;
       }));
-      if (entry.device.includes('ipad') && language !== 'en') document.querySelector('h1 span').textContent += '，';
+      if (entry.device.includes('ipad') && language.startsWith('zh')) document.querySelector('h1 span').textContent += '，';
       document.querySelector('.caption').textContent = text.caption;
       document.querySelector('.number').textContent = `${String(order.indexOf(entry.scene) + 1).padStart(2, '0')} / ${String(order.length).padStart(2, '0')}`;
     }, { text, icon, source, entry, language, order: copy.order });

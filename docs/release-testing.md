@@ -49,7 +49,7 @@ Android 内测需额外验证 `store` 包不能获得测试 Pro、`internal` 的
 | 资产分类与记录 | 内置/地区/自定义分类、增删改、排序、移动和金额汇总 | `test/asset_categories_test.dart`、`test/asset_category_sheet_test.dart`（估值菜单按内容定宽、320 宽大字体、长翻译与 iPad）、`test/utils/asset_calculator_test.dart`、`test/asset_move_test.dart`（单笔修改分类、取消及金额校验）、`test/wallet_test.dart`（大类、账户与明细排序，卡片和列表共用顺序） |
 | 钱包变更记录 | 旧资产基线、原子保存失败、快照及分类名称、编辑/移动/删除/转存、备注、筛选、损坏数据保护、备份恢复不重复事件 | `test/services/asset_activity_test.dart`（资产改名、分类移动/重命名快照、连续并发改名、旧基线、失败重试和备份恢复）、`test/asset_activity_page_test.dart`（历史名称、机构和备注搜索，已删除资产和同名资产筛选，转存本金、跨币种、隐藏金额与 31 种语言窄屏布局）；另做旧版真机升级与 iCloud 多设备验收 |
 | 收入登记与资产分布 | 按来源筛选、存期重建、实际利息登记与更正、备份恢复、总资产不重复计息、原币明细、汇率缺失与变动试算 | `test/income_calendar_test.dart`、`test/asset_move_test.dart`、`test/analysis_page_test.dart`、`test/annual_income_test.dart` |
-| 定期到期提醒 | 首次解锁后请求权限、拒绝与设置返回、提前 3 天默认值、单笔覆盖、同一时刻合并、关闭与保存失败恢复 | `test/income_calendar_test.dart`、`test/privacy_widget_test.dart`，真机另验通知投递、切换时区和点按跳转 |
+| 定期到期提醒 | 首次解锁不请求权限，主动启用提醒时再请求、拒绝与设置返回、提前 3 天默认值、单笔覆盖、同一时刻合并、关闭与保存失败恢复 | `test/income_calendar_test.dart`、`test/privacy_widget_test.dart`，真机另验通知投递、切换时区和点按跳转 |
 | 详情弹窗 | 标题居中、明暗主题、卡片与按钮边距、长文本、平板横屏、键盘及从右向左的布局 | `test/detail_sheet_layout_test.dart`、`test/ui_consistency_test.dart` |
 | 定期自动转存 | 默认关闭与序列化、到期/闰月、跨多期补算、并发读取幂等、金额溢出/保存失败恢复、删除失败后重试、开关持久化、31 语言窄屏/大字体布局、到期日期标记 | `test/time_deposit_auto_renew_test.dart`；另做真机跨日、重启、iCloud 多设备和银行金额核对 |
 | 定期本息转存 | 31 语言预填、实际银行金额/新利率、到期限制、取消、免费超额记录更新、保存失败重试、单笔落盘与金额汇总 | `test/time_deposit_rollover_test.dart`；另做真机到期转存验收 |

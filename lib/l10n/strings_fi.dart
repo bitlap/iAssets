@@ -1135,11 +1135,8 @@ const Map<String, String> stringsFi = {
   "proBenefitExploreDetail": "Seuraa uutisia ja luo tutkimusraportteja. Mallin käytöstä voi aiheutua lisäkuluja.",
   "proBenefitCustomDetail": "Lisää omat nimesi, omistusosuutesi ja hinnat",
   "proChoosePlan": "Valitse suunnitelmasi",
-  "proPlanAccess": "Avaa kaikki iAssets Pro -ominaisuudet",
   "proNoAds": "Ei mainoksia tai seurantaa",
   "proDataStorage": "Paikallinen tallennus · Oma iCloud-synkronointi",
-  "proSameBenefits":
-      "Samat täydelliset Pro-ominaisuudet kaikissa suunnitelmissa",
   "proMonthlyName": "Kuukausittain",
   "proYearlyName": "Vuosittainen",
   "proLifetimeName": "Elinikäinen",

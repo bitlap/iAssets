@@ -1140,10 +1140,8 @@ const Map<String, String> stringsEl = {
   "proBenefitCustomDetail":
       "Προσθέστε τα δικά σας ονόματα, εκμεταλλεύσεις και τιμές",
   "proChoosePlan": "Επιλέξτε το σχέδιό σας",
-  "proPlanAccess": "Ξεκλειδώστε όλες τις λειτουργίες iAssets Pro",
   "proNoAds": "Χωρίς διαφημίσεις ή παρακολούθηση",
   "proDataStorage": "Τοπική αποθήκευση · Το δικό σας iCloud",
-  "proSameBenefits": "Τα ίδια πλήρη χαρακτηριστικά Pro με κάθε σχέδιο",
   "proMonthlyName": "Μηνιαία",
   "proYearlyName": "Ετήσιο",
   "proLifetimeName": "Διάρκεια ζωής",

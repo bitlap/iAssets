@@ -1,8 +1,8 @@
 key	en	zh-Hans	zh-Hant
 title	iAssets — Stock portfolio, dividends and deposits	iAssets — 股票、股息与多币种资产管理	iAssets — 股票、股息與多幣別資產管理
-headline	All your assets.	资产一目了然，	資產一目瞭然，
+headline	Your portfolio.	资产一目了然，	資產一目瞭然，
 accent	One clear view.	收入心中有数。	收入心中有數。
-intro	Track balances and income across accounts. Explore ten asset forecast models in the 3.4 Pro beta.	分账户看资产与收入。3.4 测试版新增 Pro 资产预测，用十种模型对比未来走势。	分帳戶看資產與收入。3.4 測試版新增 Pro 資產預測，用十種模型比較未來走勢。
+intro	Track stocks, ETFs and dividends across accounts. No sign-up, ads or tracking. Choose a subscription or buy Pro once on iOS.	分账户追踪持仓、股息与利息。无需注册，无广告、无跟踪。iOS 版 Pro 可订阅或一次买断。	分帳戶追蹤持倉、股息與利息。免註冊、無廣告、不追蹤。iOS 版 Pro 可訂閱或一次買斷。
 languages	Language	语言	語言
 platform	iOS · Android Beta	iOS · Android 内测版	iOS · Android 內測版
 download	Download on the App Store	在 App Store 下载	在 App Store 下載
@@ -18,7 +18,7 @@ overview	Overview	总览	總覽
 overview.info	See your total assets, daily change and monthly earnings in one place.	查看总资产走势、当日变化和每月收益。	查看總資產走勢、當日變動與每月收益。
 assets	Wallet	钱包	錢包
 assets.info	In the 3.4 beta, filter cards or list entries by account while keeping the overall total in view. Check balances, recent activity and estimated interest on term deposits.	3.4 测试版支持卡片和列表两种视图。按账户筛选时，顶部仍显示全部账户总额和定期存款预计利息。	3.4 測試版提供卡片與列表兩種檢視方式。依帳戶篩選時，上方仍顯示所有帳戶的總額與定存預估利息。
-analysis-calendar	Earnings calendar	收益日历	收益日曆
+analysis-calendar	Income Calendar	收益日历	收益日曆
 analysis-calendar.info	Check dividend dates and deposit interest by month. Compare estimates with the amounts you record.	按月查看预计派息和定期利息，逐笔核对实际到账金额。	按月查看預計配息和定存利息，逐筆核對實際入帳金額。
 stocks	Stocks across accounts	多账户股票持仓	多帳戶股票持倉
 stocks.info	Keep trades, costs and dividends separate for the same stock in different accounts. Your history stays available after you sell.	同一只股票可在不同交易账户分别记录买卖、成本和股息，平仓后仍可查看历史。	同一檔股票可在不同交易帳戶分別記錄買賣、成本及股息，平倉後仍可查看歷史。

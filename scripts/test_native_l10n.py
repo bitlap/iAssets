@@ -65,8 +65,9 @@ print(String(data: output, encoding: .utf8)!)
             code = path.stem.removeprefix('strings_')
             code = {'zh_hant': 'zh_Hant', 'pt_br': 'pt_BR', 'pt_pt': 'pt_PT'}.get(code, code)
             for key, value in catalog(path).items():
-                if key.startswith('widget'):
-                    name = key[6].lower() + key[7:]
+                if key.startswith('widget') or key == 'incomeNetDividends':
+                    native = key.removeprefix('widget')
+                    name = native[0].lower() + native[1:]
                     expected.setdefault(name, {})[code] = value
         self.assertEqual(actual, expected)
 

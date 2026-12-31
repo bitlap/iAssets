@@ -352,7 +352,7 @@ class _ProPageState extends State<ProPage> {
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
         children: [
           _hero(),
-          const SizedBox(height: 24),
+          const SizedBox(height: 16),
           if (service.isPro) ...[
             _notice(
               _membershipStatus(),
@@ -373,7 +373,7 @@ class _ProPageState extends State<ProPage> {
             ),
             const SizedBox(height: 6),
             Text(
-              L10n.t('proSameBenefits'),
+              _highlights,
               style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
             ),
             const SizedBox(height: 16),
@@ -487,6 +487,34 @@ class _ProPageState extends State<ProPage> {
           _ => 'proHeroTitle',
         };
 
+  String get _highlights {
+    final keys = switch (widget.reason) {
+      ProReason.stockLimit || ProReason.customStock => [
+        'proBenefitCustom',
+        'assetForecast',
+        'proBenefitBackup',
+      ],
+      ProReason.forecast => [
+        'forecastReview',
+        'proBenefitUnlimited',
+        'proBenefitBackup',
+      ],
+      ProReason.assetTypeLimit || ProReason.assetRecordLimit => [
+        'proBenefitCategories',
+        'proBenefitRecords',
+        'proBenefitBackup',
+      ],
+      ProReason.crypto => [
+        'proBenefitCrypto',
+        'proBenefitUnlimited',
+        'assetForecast',
+      ],
+      ProReason.explore => ['proNoAds', 'assetForecast', 'proBenefitBackup'],
+      _ => ['proBenefitUnlimited', 'proBenefitBackup', 'assetForecast'],
+    };
+    return keys.map(L10n.t).join('  ·  ');
+  }
+
   Widget _hero() => Container(
     clipBehavior: Clip.antiAlias,
     decoration: BoxDecoration(
@@ -569,7 +597,7 @@ class _ProPageState extends State<ProPage> {
                   ),
                 ],
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 16),
               Text(
                 L10n.t(_headline),
                 style: const TextStyle(
@@ -907,23 +935,15 @@ class _ProPageState extends State<ProPage> {
                           ],
                         ),
                         const SizedBox(height: 5),
-                        Text(
-                          L10n.t('proPlanAccess'),
-                          style: TextStyle(
-                            fontSize: 12,
-                            height: 1.5,
-                            color: AppColors.textSecondary,
+                        if (product?.hasMonthlyTrial != true)
+                          Text(
+                            L10n.t(detail),
+                            style: TextStyle(
+                              fontSize: 11,
+                              height: 1.4,
+                              color: AppColors.textSecondary,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          L10n.t(detail),
-                          style: TextStyle(
-                            fontSize: 11,
-                            height: 1.4,
-                            color: AppColors.textSecondary,
-                          ),
-                        ),
                         if (_comparison(product) case final comparison?)
                           Text(comparison, style: TextStyles.body13Grey),
                         if (product?.hasMonthlyTrial == true) ...[

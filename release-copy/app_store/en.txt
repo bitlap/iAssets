@@ -1,10 +1,10 @@
-iAssets: Stocks & Funds
+iAssets: Portfolio Tracker
 
 Overview
-• See your stocks, funds, crypto and deposits in one currency. Check today’s change or drag along the chart to see past balances at each day’s saved exchange rates.
+• Track your portfolio across accounts without signing up or linking your broker. See your stocks, funds, crypto and deposits in one currency. Check today’s change or drag along the chart to see past balances at each day’s saved exchange rates.
 
-Earnings calendar
-• Check upcoming dividends and interest in the earnings calendar, then record what you received. The annual summary separates stock gains and losses from dividends and interest. Expand a stock to see results and trade counts by account and compare with last year.
+Income Calendar
+• Check upcoming dividends and interest in the calendar, then record what you received. The annual summary separates stock gains and losses from dividends and interest. Expand a stock to see results and trade counts by account and compare with last year.
 
 Stocks and funds
 • Track costs, gains and after-tax dividends separately for each account. Find stocks, ETFs and funds across markets including the US, Hong Kong and mainland China. Check dividend and split notices, and revisit trades after closing a position.
@@ -29,7 +29,7 @@ AI Research (Pro)
 • Try the free demo with sample data. With Pro, follow news feeds and use your own AI service to generate reports with sources. Schedule news, combined and trend reports separately. Automatic reports are off by default. Your provider may charge separately. For research only.
 
 Free and Pro
-• Start for free. Pro also removes limits on stocks and manual asset entries, lets you add custom stocks and supports backup imports and exports. Subscribe or make a one-time lifetime purchase. Eligible accounts can try the monthly plan free for one month. It then renews automatically at the local monthly price. Apple determines eligibility.
+• Start free with up to five holdings across all accounts. Holding the same stock in two accounts counts twice. Pro also removes limits on stocks and manual asset entries, lets you add custom stocks and supports backup imports and exports. Subscribe or make a one-time lifetime purchase. Eligible accounts can try the monthly plan free for one month. It then renews automatically at the local monthly price. Apple determines eligibility.
 
 iAssets is an open-source portfolio tracker. It doesn’t execute trades or provide investment advice. Quotes, exchange rates and corporate action notices may be delayed or unavailable.
 

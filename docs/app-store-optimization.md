@@ -2,9 +2,9 @@
 
 关键词和描述按平台支持的语言分别维护。
 
-3.4.0 的展示图按总览、收益日历、资产预测、股票、加密货币、钱包排序。产品描述先介绍基础功能，再列出资产预测、加密货币和 AI 投研三项 Pro 功能。
+3.4.0 的展示图按总览、收益日历、股票、资产预测、加密货币、钱包排序。产品描述先介绍基础功能，再列出资产预测、加密货币和 AI 投研三项 Pro 功能。
 
-3.4.0 草稿和 TestFlight 共享描述已更新，并完成[两个渠道各 32 个地区的回读](release-checks/3.4.0-pro-copy.md)。商店截图待送审前同步。
+本地文案与截图待同步。上次 3.4.0 草稿和 TestFlight 共享描述已完成[两个渠道各 32 个地区的回读](release-checks/3.4.0-pro-copy.md)。商店截图待送审前同步。
 
 ## 版本与状态
 
@@ -102,3 +102,11 @@ iPhone 与 iPad 三语共 48 张原图通过大小及来源校验，排版图通
 - [Product Page Optimization](https://developer.apple.com/app-store/product-page-optimization/)：截图、图标和预览的实验与效果评估。
 - [平台本地化语言](https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations)：核对支持语言及回退范围。
 - [截图规格](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications)：核对设备尺寸及 PNG/JPEG 格式。
+
+## 地区素材与转化核对
+
+默认前三张为总览、收益日历、股票。英美共用名称与副标题，单独维护推广文案。英、美、德、法手机素材使用各自的币种和演示组合。用 [地区排版工具](../scripts/prepare_regional_pages.py) 指定美区原图目录、英德法原图目录、Playwright 路径和新的本地输出目录。地区文件名按 `gb-light-overview.png` 格式，场景键与[主图清单](../scripts/app_store/screenshots.json)一致。只用专用模拟器采集的真实画面，排版文案见[地区文案](../scripts/app_store/regional_pages.json)。保留本地预览，提交前另核对设备规格和商店实际版本。
+
+先按地区测试股票与预测的第三张位置，固定标题、价格和流量来源。下一轮单独对比免费 3 笔和 5 笔的构建，不按账户随机分配。试用转付费只统计已结束试用且有结算结果的同批用户。买断单独核对，不计作订阅转化。
+
+用 `python3 scripts/portfolio_conversion.py <汇总.json>` 比较同地区、同期、同币种的汇总。输入为数组，每项包含 region、cohort、variant、currency，其他字段见[计算脚本](../scripts/portfolio_conversion.py)。按同批首次下载人数计算每次下载所得，按商品页访问量计算自定义下载比率。后者可包含未访问商品页的下载，不能当成平台官方转化率。缺少数据或分母为零时输出 null。首笔及第三笔持仓、付费页浏览等 App 内事件仅在有独立测试统计时填写。工具不上传数据，App 未增加行为追踪。

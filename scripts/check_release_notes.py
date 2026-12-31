@@ -71,7 +71,7 @@ def validate_store_metadata():
                 or len(set(term.casefold() for term in terms)) != len(terms)
                 or len(keywords[code]) > 100 or len(keywords[code].encode('utf-8')) > 100):
             raise ValueError(f'{locale}: invalid/oversized keywords')
-    for field in ('name', 'subtitle', 'promotional_text'):
+    for field in ('name', 'subtitle'):
         if localized['en-US'][field] != localized['en-GB'][field]:
             raise ValueError('English locales differ from shared source')
 

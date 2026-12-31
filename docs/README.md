@@ -25,7 +25,7 @@
 | [交易表单与资产变更记录](trade-forms-asset-activity.md) | 开仓、加减仓、派息股数、资产变更快照及深浅主题。 |
 | [平板弹窗](button-styles-and-motion.md#平板弹窗) | iPad 和 Android 平板的资产分布、定期表单和今日涨跌布局。 |
 | [底部弹窗验证记录](implementation-checks/bottom-action-sheets.md) | 自适应高度、仅变化项对照、统一按钮及多语言主题验证。 |
-| [iOS 组件](widgets.md) | 尺寸、语言、数据更新、隐私与 App Groups。 |
+| [桌面组件](widgets.md) | 尺寸、语言、数据更新、隐私与 App Groups。 |
 | [资产预测](forecast.md) | 十种模型、模拟区间、历史回测和最低记录要求。 |
 | [加密货币只读同步](crypto-sync.md) | 账户范围、权限、估值、凭据与刷新边界。 |
 | [AI 投研](ai-explore/README.md) | 3.4 测试版 · Pro。[模型能力与调用流程](ai-explore/architecture.md)、[提示词清单](ai-explore/prompts.md)、[本地表结构](ai-explore/architecture.md#本地存储)、[记忆与删除](ai-explore/README.md#长期记忆与删除)、[资讯源](ai-explore/feeds.md)、[股票推荐来源](ai-explore/companies.md)、[送审检查](ai-explore/review.md)。 |
