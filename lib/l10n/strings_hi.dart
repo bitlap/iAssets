@@ -1,6 +1,16 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsHi = {
+  "progressPreparing": "तैयारी जारी",
+  "progressScreening": "खबरों का चयन",
+  "progressReading": "मूल लेख की जाँच",
+  "progressWriting": "लेखन जारी",
+  "progressCombining": "सारांश तैयार हो रहा है",
+  "progressTrending": "विश्लेषण जारी",
+  "progressSaving": "सहेज रहे हैं",
+  "progressNews": "खबरें: {n}",
+  "progressOriginals": "मूल लेख: {n}",
+  "progressSources": "स्रोत: {n}",
   "reportDisplay": "रिपोर्ट की प्रगति",
   "systemReportProgress": "बैकग्राउंड का समय बढ़ाएँ",
   "customReportHint": "Dynamic Island और लॉक स्क्रीन पर कस्टम प्रगति दिखती है। बैकग्राउंड में समय सीमित है।",

@@ -1,5 +1,15 @@
 /// 繁体中文字符串表
 const Map<String, String> stringsZhHant = {
+  "progressPreparing": "準備中",
+  "progressScreening": "篩選新聞",
+  "progressReading": "核對原文",
+  "progressWriting": "撰寫報告",
+  "progressCombining": "彙整報告",
+  "progressTrending": "分析趨勢",
+  "progressSaving": "儲存報告",
+  "progressNews": "{n} 則新聞",
+  "progressOriginals": "{n} 篇原文",
+  "progressSources": "{n} 個來源",
   "reportDisplay": "報告進度",
   "systemReportProgress": "持續在背景執行",
   "customReportHint": "在動態島和鎖定畫面顯示自訂進度，背景執行時間較短。",

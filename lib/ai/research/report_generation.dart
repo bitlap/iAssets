@@ -53,9 +53,19 @@ extension ReportGeneration on ResearchDesk {
     final format = NumberFormat.decimalPattern(L10n.intlLocale);
     String count(int n) => format.format(n);
     var source = '';
-    void stage(String key, String counts, {double? fraction}) {
+    void stage(
+      String key,
+      String counts, {
+      double? fraction,
+      String? compactCounts,
+    }) {
       if (!active()) return;
-      session?.progress(key, fraction: fraction, counts: counts);
+      session?.progress(
+        key,
+        fraction: fraction,
+        counts: counts,
+        compactCounts: compactCounts,
+      );
       progress?.call(key, source.isEmpty ? counts : '$source · $counts');
     }
 
@@ -104,6 +114,8 @@ extension ReportGeneration on ResearchDesk {
 
     final clock = started ?? (Stopwatch()..start());
     var sourceStart = Duration.zero;
+    String metric(String key, String value) =>
+        L10n.t(key).replaceAll('{n}', value);
     String stories(String n) => '${L10n.t("reportNews")} $n';
     final headlineLimit = cache.headlineLimit(desk.transient);
     Future<List<int>> screen(
@@ -200,6 +212,23 @@ extension ReportGeneration on ResearchDesk {
         stories(count(packet.length)),
         if (originals != null) '${L10n.t("originalsRead")} ${count(originals)}',
       ].join(' · ');
+      void reportStage(String key, [int? originals]) {
+        stage(
+          key,
+          description(originals),
+          compactCounts: [
+            if (synthesis != null)
+              metric(
+                'progressSources',
+                count(synthesis.sourceReportKeys.length),
+              ),
+            metric('progressNews', count(packet.length)),
+            if (originals != null)
+              metric('progressOriginals', count(originals)),
+          ].join(' · '),
+        );
+      }
+
       final direct = synthesis == null && !desk.transient;
       final online =
           direct && snapshot.webResearch && (origin != null || review != null);
@@ -264,9 +293,9 @@ extension ReportGeneration on ResearchDesk {
         claims = cached;
       } else {
         if (direct && online) {
-          stage('reportReading', description());
+          reportStage('reportReading');
         } else {
-          stage(writing, description());
+          reportStage(writing);
         }
         if (!await prepare(packet)) return null;
         var articles = <int, ArticleContext>{};
@@ -276,7 +305,7 @@ extension ReportGeneration on ResearchDesk {
             final before = originals.length;
             originals.addAll(indices);
             if (originals.length != before) {
-              stage('reportReading', description(originals.length));
+              reportStage('reportReading', originals.length);
             }
           }
 
@@ -326,7 +355,7 @@ extension ReportGeneration on ResearchDesk {
           ).join();
           request.coverage = levels;
           originalCount = 'O'.allMatches(levels).length;
-          stage(writing, description(originalCount));
+          reportStage(writing, originalCount);
         }
 
         if (remote) {
@@ -359,7 +388,7 @@ extension ReportGeneration on ResearchDesk {
           })) {
         return previous;
       }
-      stage('reportSaving', description(originalCount));
+      reportStage('reportSaving', originalCount);
       final result = ResearchReport(
         DateTime.now(),
         title,
@@ -437,6 +466,10 @@ extension ReportGeneration on ResearchDesk {
           stage(
             'reportCombining',
             '${count(index)}/${count(total)} · ${L10n.t("exploreFeed")} ${count(batch.inputs.length)} · ${stories(count(batch.events.length))}',
+            compactCounts: [
+              metric('progressSources', count(batch.inputs.length)),
+              metric('progressNews', count(batch.events.length)),
+            ].join(' · '),
           );
           final request = ModelRequest(
             config,
@@ -583,6 +616,7 @@ extension ReportGeneration on ResearchDesk {
                   stage(
                     'reportScreening',
                     stories(range),
+                    compactCounts: metric('progressNews', range),
                     fraction: (first - 1) / total * (bounded ? 1 : .3),
                   );
                 },

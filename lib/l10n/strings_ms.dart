@@ -1,6 +1,16 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsMs = {
+  "progressPreparing": "Menyediakan",
+  "progressScreening": "Menapis",
+  "progressReading": "Membaca",
+  "progressWriting": "Menulis",
+  "progressCombining": "Merumuskan",
+  "progressTrending": "Menganalisis",
+  "progressSaving": "Menyimpan",
+  "progressNews": "Berita: {n}",
+  "progressOriginals": "Teks penuh: {n}",
+  "progressSources": "Sumber: {n}",
   "reportDisplay": "Kemajuan laporan",
   "systemReportProgress": "Lanjutkan masa di latar belakang",
   "customReportHint": "Paparan tersuai pada Dynamic Island dan Skrin Kunci. Masa di latar belakang terhad.",

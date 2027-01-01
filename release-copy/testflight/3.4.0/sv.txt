@@ -1,4 +1,4 @@
-• Aktivera fortsatt körning i bakgrunden. Starta varje rapporttyp och gå tillbaka till hemskärmen. Kontrollera att rapporttyp och procent visas på samma rad från början.
+• Skapa alla tre rapporttyperna. Kontrollera steg och antal på låsskärmen och i Dynamic Island. Stäng av utökad bakgrundsbearbetning och tryck på den avslutade aktiviteten för att öppna rapporten.
 • Kör två rapporter samtidigt. Jämför den lodräta placeringen av text, ikon och förloppsring med visningen för en rapport.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.

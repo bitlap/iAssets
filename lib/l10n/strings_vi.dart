@@ -1,6 +1,16 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsVi = {
+  "progressPreparing": "Chuẩn bị",
+  "progressScreening": "Lọc tin",
+  "progressReading": "Đọc bài gốc",
+  "progressWriting": "Viết báo cáo",
+  "progressCombining": "Tổng hợp",
+  "progressTrending": "Phân tích",
+  "progressSaving": "Đang lưu",
+  "progressNews": "Tin: {n}",
+  "progressOriginals": "Bài gốc: {n}",
+  "progressSources": "Nguồn: {n}",
   "reportDisplay": "Tiến độ báo cáo",
   "systemReportProgress": "Kéo dài thời gian chạy nền",
   "customReportHint": "Hiển thị riêng trên Dynamic Island và Màn hình khóa. Thời gian chạy nền có hạn.",

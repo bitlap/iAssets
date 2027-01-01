@@ -81,10 +81,44 @@ private struct ReportPercent: View {
 }
 
 @available(iOSApplicationExtension 16.2, *)
+private struct ReportOutcome: View {
+  let state: ReportActivity.ContentState
+  var body: some View {
+    let success = state.succeeded == true
+    Image(systemName: success ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
+      .font(.system(size: 20, weight: .semibold))
+      .foregroundStyle(success ? Color.green : Color.orange)
+      .accessibilityLabel(Text(verbatim: state.stage))
+  }
+}
+
+@available(iOSApplicationExtension 16.2, *)
 private struct ReportPanel: View {
   let context: ActivityViewContext<ReportActivity>
   let expanded: Bool
   var body: some View {
+    if context.state.succeeded != nil {
+      HStack(spacing: 12) {
+        if !expanded { ReportIcon(size: 34) }
+        VStack(alignment: .leading, spacing: 3) {
+          if !expanded {
+            Text(verbatim: context.attributes.title).font(.headline).lineLimit(1).minimumScaleFactor(0.75)
+          }
+          Text(verbatim: context.state.stage).font(.subheadline)
+            .foregroundStyle(.white.opacity(0.85)).lineLimit(3).minimumScaleFactor(0.8)
+        }
+        Spacer(minLength: 0)
+        if !expanded { ReportOutcome(state: context.state).accessibilityHidden(true) }
+      }
+      .foregroundStyle(.white)
+      .padding(.horizontal, expanded ? 6 : 18)
+      .padding(.vertical, expanded ? 4 : 16)
+    } else {
+      running
+    }
+  }
+
+  private var running: some View {
     VStack(spacing: 10) {
       if !expanded {
         HStack(spacing: 10) {
@@ -143,8 +177,12 @@ struct ReportActivityWidget: Widget {
         }
         DynamicIslandExpandedRegion(.trailing) {
           HStack(spacing: 8) {
-            ReportElapsed(attributes: context.attributes)
-            ReportPercent(context: context)
+            if context.state.succeeded != nil {
+              ReportOutcome(state: context.state).accessibilityHidden(true)
+            } else {
+              ReportElapsed(attributes: context.attributes)
+              ReportPercent(context: context)
+            }
           }.frame(height: 28).padding(.trailing, 6)
         }
         DynamicIslandExpandedRegion(.bottom) {
@@ -153,9 +191,17 @@ struct ReportActivityWidget: Widget {
       } compactLeading: {
         ReportIcon(size: 23)
       } compactTrailing: {
-        ReportElapsed(attributes: context.attributes, compact: true)
+        if context.state.succeeded != nil {
+          ReportOutcome(state: context.state)
+        } else {
+          ReportElapsed(attributes: context.attributes, compact: true)
+        }
       } minimal: {
-        ReportRing(context: context)
+        if context.state.succeeded != nil {
+          ReportOutcome(state: context.state)
+        } else {
+          ReportRing(context: context)
+        }
       }.widgetURL(context.attributes.destination).keylineTint(reportBlue)
     }
   }

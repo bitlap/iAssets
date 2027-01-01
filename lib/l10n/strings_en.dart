@@ -1,5 +1,15 @@
 /// 英文字符串表
 const Map<String, String> stringsEn = {
+  "progressPreparing": "Preparing",
+  "progressScreening": "Filtering",
+  "progressReading": "Reading",
+  "progressWriting": "Writing",
+  "progressCombining": "Combining",
+  "progressTrending": "Analyzing",
+  "progressSaving": "Saving",
+  "progressNews": "News: {n}",
+  "progressOriginals": "Full text: {n}",
+  "progressSources": "Sources: {n}",
   "reportDisplay": "Report progress",
   "systemReportProgress": "Extended background processing",
   "customReportHint": "Custom progress on the Dynamic Island and Lock Screen. Background time is limited.",

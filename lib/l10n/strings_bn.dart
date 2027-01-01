@@ -1,6 +1,16 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsBn = {
+  "progressPreparing": "প্রস্তুতি চলছে",
+  "progressScreening": "খবর বাছাই",
+  "progressReading": "মূল লেখা যাচাই",
+  "progressWriting": "লেখা চলছে",
+  "progressCombining": "সারাংশ তৈরি",
+  "progressTrending": "বিশ্লেষণ চলছে",
+  "progressSaving": "সংরক্ষণ চলছে",
+  "progressNews": "খবর: {n}",
+  "progressOriginals": "মূল লেখা: {n}",
+  "progressSources": "উৎস: {n}",
   "reportDisplay": "রিপোর্টের অগ্রগতি",
   "systemReportProgress": "ব্যাকগ্রাউন্ডে সময় বাড়ান",
   "customReportHint": "Dynamic Island ও লক স্ক্রিনে নিজস্ব সূচক দেখায়। ব্যাকগ্রাউন্ডে সময় সীমিত।",

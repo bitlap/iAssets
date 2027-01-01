@@ -1,4 +1,4 @@
-• Ota jatkuva taustakäsittely käyttöön. Käynnistä kukin raporttityyppi vuorollaan ja palaa Koti-valikkoon. Tarkista, että tyyppi ja prosenttiluku näkyvät alusta asti samalla rivillä.
+• Luo kaikki kolme raporttityyppiä. Tarkista vaiheet ja lukumäärät lukitulta näytöltä ja Dynamic Islandista. Poista pidennetty taustakäsittely käytöstä ja avaa raportti napauttamalla päättynyttä toimintoa.
 • Käynnistä kaksi raporttia yhtä aikaa. Vertaa tekstin, kuvakkeen ja etenemisrenkaan pystykohdistusta yhden raportin näkymään.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.

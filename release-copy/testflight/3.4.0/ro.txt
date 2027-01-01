@@ -1,4 +1,4 @@
-• Activează procesarea continuă în fundal. Pornește fiecare tip de raport și revino la ecranul principal. Verifică dacă tipul și procentajul apar pe același rând de la început.
+• Generează toate cele trei tipuri de rapoarte. Verifică etapele și numerele pe ecranul de blocare și în Dynamic Island. Dezactivează procesarea prelungită în fundal și atinge activitatea finalizată pentru a deschide raportul.
 • Pornește două rapoarte simultan. Compară alinierea verticală a textului, pictogramei și indicatorului circular cu afișarea unui singur raport.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.

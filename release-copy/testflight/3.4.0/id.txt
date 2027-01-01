@@ -1,4 +1,4 @@
-• Aktifkan pemrosesan berkelanjutan di latar belakang. Mulai tiap jenis laporan dan kembali ke layar utama. Pastikan jenis laporan dan persentase tampil dalam satu baris sejak awal.
+• Buat ketiga jenis laporan. Periksa tahap dan jumlah di Layar Terkunci dan Dynamic Island. Matikan pemrosesan latar belakang yang diperpanjang, lalu ketuk aktivitas yang selesai untuk membuka laporan.
 • Jalankan dua laporan sekaligus. Bandingkan posisi vertikal teks, ikon, dan cincin progres dengan tampilan satu laporan.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.

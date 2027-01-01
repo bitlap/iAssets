@@ -1,4 +1,4 @@
-• Aktiviere die fortlaufende Hintergrundverarbeitung. Starte jeden der drei Berichtstypen und wechsle zum Home-Bildschirm. Stehen Berichtstyp und Prozentwert von Anfang an in einer Zeile?
+• Erstelle alle drei Berichtsarten. Prüfe die Schritte und Zahlen auf dem Sperrbildschirm und in der Dynamic Island. Deaktiviere die verlängerte Hintergrundverarbeitung und tippe nach Abschluss auf die Live-Aktivität, um den Bericht zu öffnen.
 • Starte zwei Berichte gleichzeitig. Vergleiche die vertikale Ausrichtung von Text, Symbol und Fortschrittsring mit der bei einem einzelnen Bericht.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.

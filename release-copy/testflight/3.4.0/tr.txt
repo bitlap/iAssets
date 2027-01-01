@@ -1,4 +1,4 @@
-• Arka planda kesintisiz çalışmayı açın. Her rapor türünü sırayla başlatıp Ana Ekran’a dönün. Tür ve yüzde değerinin en baştan aynı satırda göründüğünü kontrol edin.
+• Üç rapor türünü de oluşturun. Kilitli Ekran’da ve Dynamic Island’da aşamaları ve sayıları kontrol edin. Arka planda uzun süreli işlemeyi kapatın ve raporu açmak için tamamlanan etkinliğe dokunun.
 • Aynı anda iki rapor başlatın. Metnin, simgenin ve ilerleme halkasının dikey hizasını tek rapor görünümüyle karşılaştırın.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler hesap verilerini içeren biçim 4 yedeklerini içe aktaramaz. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.

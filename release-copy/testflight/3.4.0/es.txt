@@ -1,4 +1,4 @@
-• Activa la ejecución continua en segundo plano. Inicia cada tipo de informe y vuelve a la pantalla de inicio. Comprueba que el tipo y el porcentaje aparezcan en la misma línea desde el principio.
+• Genera los tres tipos de informe. Revisa las etapas y las cantidades en la pantalla de bloqueo y en la Dynamic Island. Desactiva el procesamiento prolongado en segundo plano y toca el aviso de finalización para abrir el informe.
 • Genera dos informes a la vez. Compara la alineación vertical del texto, el icono y el anillo de progreso con la de un solo informe.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no pueden importar copias con datos de cuentas en formato 4. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.

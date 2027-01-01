@@ -1,4 +1,4 @@
-• Zapněte průběžné zpracování na pozadí. Spusťte postupně všechny tři typy zpráv a vraťte se na plochu. Ověřte, že se typ a procenta od začátku zobrazují na jednom řádku.
+• Vytvořte všechny tři typy zpráv. Zkontrolujte fáze a počty na zamčené obrazovce a v Dynamic Islandu. Vypněte prodloužené zpracování na pozadí a klepnutím na dokončenou aktivitu otevřete zprávu.
 • Spusťte dvě zprávy současně. Porovnejte svislé zarovnání textu, ikony a ukazatele průběhu s jednou zprávou.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.

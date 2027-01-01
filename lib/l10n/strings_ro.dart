@@ -1,6 +1,16 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsRo = {
+  "progressPreparing": "Pregătire",
+  "progressScreening": "Filtrare",
+  "progressReading": "Citire",
+  "progressWriting": "Redactare",
+  "progressCombining": "Sinteză",
+  "progressTrending": "Analiză",
+  "progressSaving": "Salvare",
+  "progressNews": "Știri: {n}",
+  "progressOriginals": "Texte: {n}",
+  "progressSources": "Surse: {n}",
   "reportDisplay": "Progresul raportului",
   "systemReportProgress": "Prelungește rularea în fundal",
   "customReportHint": "Indicator personalizat pe Dynamic Island și pe ecranul blocat. Timp limitat în fundal.",

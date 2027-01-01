@@ -1,6 +1,16 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsPtBr = {
+  "progressPreparing": "Preparando",
+  "progressScreening": "Filtrando",
+  "progressReading": "Lendo",
+  "progressWriting": "Redigindo",
+  "progressCombining": "Resumindo",
+  "progressTrending": "Analisando",
+  "progressSaving": "Salvando",
+  "progressNews": "Notícias: {n}",
+  "progressOriginals": "Textos: {n}",
+  "progressSources": "Fontes: {n}",
   "reportDisplay": "Progresso do relatório",
   "systemReportProgress": "Estender execução em segundo plano",
   "customReportHint": "Indicador personalizado na Dynamic Island e na Tela Bloqueada. Tempo limitado em segundo plano.",

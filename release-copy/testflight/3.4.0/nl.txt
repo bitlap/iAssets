@@ -1,4 +1,4 @@
-• Schakel doorlopende verwerking op de achtergrond in. Start elk rapporttype en ga terug naar het beginscherm. Controleer of type en percentage vanaf het begin op één regel staan.
+• Maak alle drie de soorten rapporten. Controleer de stappen en aantallen op het toegangsscherm en in het Dynamic Island. Schakel verlengde achtergrondverwerking uit en tik op de voltooide activiteit om het rapport te openen.
 • Start twee rapporten tegelijk. Vergelijk de verticale uitlijning van tekst, pictogram en voortgangsring met de weergave van één rapport.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.

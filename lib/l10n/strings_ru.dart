@@ -1,6 +1,16 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsRu = {
+  "progressPreparing": "Подготовка",
+  "progressScreening": "Отбор",
+  "progressReading": "Чтение",
+  "progressWriting": "Составление",
+  "progressCombining": "Сводка",
+  "progressTrending": "Анализ",
+  "progressSaving": "Сохранение",
+  "progressNews": "Новостей: {n}",
+  "progressOriginals": "Текстов: {n}",
+  "progressSources": "Источников: {n}",
   "reportDisplay": "Создание отчёта",
   "systemReportProgress": "Продлить фоновую работу",
   "customReportHint": "Свой индикатор на Dynamic Island и экране блокировки. Время в фоне ограничено.",

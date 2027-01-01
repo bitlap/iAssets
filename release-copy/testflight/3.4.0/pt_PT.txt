@@ -1,4 +1,4 @@
-• Ative a execução contínua em segundo plano. Inicie cada tipo de relatório e volte ao ecrã principal. Confirme que o tipo e a percentagem aparecem na mesma linha desde o início.
+• Gere os três tipos de relatório. Verifica as etapas e as contagens no ecrã bloqueado e na Dynamic Island. Desativa o processamento prolongado em segundo plano e toca na atividade concluída para abrir o relatório.
 • Gere dois relatórios em simultâneo. Compare o alinhamento vertical do texto, do ícone e do anel de progresso com o de um só relatório.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
