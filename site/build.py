@@ -24,6 +24,7 @@ ICONS = {
     'stocks': 'M2 17L9 10L13 14L22 5 M16 5H22V11',
     'analysis-annual': 'M4 20V13 M12 20V4 M20 20V9',
     'analysis-calendar': 'M3 5H21V21H3Z M7 3V7 M17 3V7 M3 10H21 M8 15H9 M14 15H15',
+    'explore': 'M10 2L12.5 9 20 12 12.5 15 10 22 7.5 15 1 12 7.5 9Z M19 2V8 M16 5H22',
     'assets': 'M21 8H5a2 2 0 0 1 0-4h13v4M3 6v12a2 2 0 0 0 2 2h16V8M21 12h-5v4h5',
     'reminders': 'M4 17H20L18 13V9A6 6 0 0 0 6 9V13Z M10 21H14 M12 1V3',
     'crypto': 'M4 6L18 2V6 M4 6H21V21H4Z M21 11H15V16H21 M17 13.5H18',
@@ -100,9 +101,11 @@ def product(root, prefix, text, folder):
     features = ''
     for i, scene in enumerate(SCENES):
         icon = ICONS[scene]
+        privacy = (f'<a href="{root}privacy/{folder or "?lang=en"}#explore">{text["privacy"]} ↗</a>'
+                   if scene == 'explore' else '')
         features += f'''<details name="features" {'open' if i == 0 else ''}>
           <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{icon}"/></svg>{text[scene]}</summary>
-          <p>{text[scene+'.info']}</p><div class="example">{screen(scene)}</div>
+          <p>{text[scene+'.info']} {privacy}</p><div class="example">{screen(scene)}</div>
         </details>'''
     download = f'''<a class="download" href="{STORE}">{text['ios.button']}
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5 M6 5H19V18"/></svg></a>'''
@@ -132,7 +135,7 @@ def product(root, prefix, text, folder):
     <div id="device-options" role="tabpanel" aria-labelledby="preview-ios">
       <div class="device-switch" data-device-group="ios" role="tablist" aria-label="{text['preview.device']}"><button type="button" role="tab" id="device-ios" data-device="ios" aria-controls="preview-panel" aria-selected="true">iPhone</button><button type="button" role="tab" id="device-ipad" data-device="ipad" aria-controls="preview-panel" aria-selected="false" tabindex="-1">iPad</button></div>
       <div class="device-switch" data-device-group="android" role="tablist" aria-label="{text['preview.device']}" hidden><button type="button" role="tab" id="device-android" data-device="android" aria-controls="preview-panel" aria-selected="true">{text['preview.phone']}</button><button type="button" role="tab" id="device-androidtablet" data-device="androidtablet" aria-controls="preview-panel" aria-selected="false" tabindex="-1">{text['preview.android.tablet']}</button></div>
-      <div class="art" id="preview-panel" role="tabpanel" aria-labelledby="device-ios">{screen('overview', True)}{screen('stocks', True)}</div>
+      <div class="art" id="preview-panel" role="tabpanel" aria-labelledby="device-ios">{screen('stocks', True)}{screen('overview', True)}</div>
     </div></div>
   </section>
   <section class="workflow" aria-labelledby="workflow-title">
@@ -149,9 +152,8 @@ def product(root, prefix, text, folder):
   <section class="tour"><h2>{text['tour']}</h2>
     <div class="showcase">{features}</div>
   </section>
-  <section class="explore-preview">
-    <h2>{text['explorePreview']}</h2><p>{text['exploreSummary']}</p>
-    <a href="{root}privacy/{folder or '?lang=en'}#explore">{text['privacy']} ↗</a>
+  <section class="wallet-preview">
+    <h2>{text['assets']}</h2><p>{text['assets.info']}</p>
   </section>
   <section class="closing"><div class="closing-platforms">
     <div class="closing-platform"><h3>iOS <span>iPhone · iPad</span></h3><div class="closing-downloads">{download}{ios_test}</div><small>{text["ios.test.info"]}</small></div>

@@ -25,14 +25,14 @@ TestFlight 和 Android 内测 APK 可免费体验 Pro。Android 尚未上架 Goo
 
 ## 主要功能
 
-- **总览**　在[总览](docs/dividend-analysis.md)查看总资产、今日涨跌和持仓热力图。拖动曲线回看历史余额，按当天记录的汇率换算。
-- **收益日历**　在[日历](docs/dividend-analysis.md)核对股息和定期利息，分账户登记实际到账金额，对比去年同期收入。
+- **[AI 投研](docs/ai-explore/README.md)（Pro）**　跟踪公司公告、行业动态和经济指标。可选 **100+ 智能体模板、700+ 预置资讯源**。用自己的模型生成研究报告，点击引用核对原文。免费示例无需密钥，模型和搜索服务可能另行收费。
+- **分析**
+  - **资产总览**　在[总览](docs/dividend-analysis.md)查看总资产、今日涨跌和持仓热力图。拖动曲线回看历史余额，按当天记录的汇率换算。
+  - **收益日历**　在[日历](docs/dividend-analysis.md)核对股息和定期利息，分账户登记实际到账金额，对比去年同期收入。
+  - **资产预测（Pro）**　根据每日记录估算未来 3 个月至 5 年的资产变化。从十种模型中选出最多五种进行比较，用[历史回测](docs/forecast.md)查看预测误差。
 - **股票**　按[交易账户](docs/trading-accounts.md)分别记录同一只股票的成本、盈亏和股息，查看[公司行动](docs/corporate-actions.md)。平仓后仍可查阅交易历史。
-- **资产预测（Pro）**　根据每日记录估算未来 3 个月至 5 年的资产变化。从十种模型中选出最多五种进行比较，用[历史回测](docs/forecast.md)查看预测误差。
-- **加密货币（Pro）**　通过币安只读 API 查看现货、合约和带单资产，无需交易或转账权限。API 凭证不包含在 JSON 备份中。
 - **[钱包](docs/asset-categories.md)**　切换卡片或列表，查看余额和最近变动。筛选账户时，顶部仍显示全部账户总额。同一银行的多张卡可用别名或尾号区分。查看定期预计利息，设置[到期提醒](docs/asset-categories.md#到期提醒)。
-
-**[AI 投研](docs/ai-explore/README.md)（Pro）** 跟踪公司公告、行业动态和经济指标。可选 **100+ 智能体模板、700+ 预置资讯源**。用自己的模型生成研究报告，点击引用核对原文。免费示例无需密钥，模型和搜索服务可能另行收费。
+  - **加密货币（Pro）**　通过币安只读 API 查看现货、合约和带单资产，无需交易或转账权限。API 凭证不包含在 JSON 备份中。
 
 货币符号位置和数字分隔符跟随手动选择的 App 语言。选择「跟随系统」时，按设备地区显示。
 
@@ -44,27 +44,27 @@ TestFlight 和 Android 内测 APK 可免费体验 Pro。Android 尚未上架 Goo
 
 ### iPhone
 
-| 总览 | 收益日历 | 股票 |
+| 股票 | 资产总览 | 收益日历 |
 | --- | --- | --- |
-| [<img src="docs/images/iphone-17-pro/showcase/zh-light-overview.webp" width="220" alt="总览">](docs/images/iphone-17-pro/showcase/zh-light-overview.webp) | [<img src="docs/images/iphone-17-pro/showcase/zh-light-analysis-calendar.webp" width="220" alt="收益日历">](docs/images/iphone-17-pro/showcase/zh-light-analysis-calendar.webp) | [<img src="docs/images/iphone-17-pro/showcase/zh-light-stocks.webp" width="220" alt="股票">](docs/images/iphone-17-pro/showcase/zh-light-stocks.webp) |
+| [<img src="docs/images/iphone-17-pro/showcase/zh-light-stocks.webp" width="220" alt="股票">](docs/images/iphone-17-pro/showcase/zh-light-stocks.webp) | [<img src="docs/images/iphone-17-pro/showcase/zh-light-overview.webp" width="220" alt="资产总览">](docs/images/iphone-17-pro/showcase/zh-light-overview.webp) | [<img src="docs/images/iphone-17-pro/showcase/zh-light-analysis-calendar.webp" width="220" alt="收益日历">](docs/images/iphone-17-pro/showcase/zh-light-analysis-calendar.webp) |
 
-| 资产预测 · Pro | 加密货币 · Pro | 钱包 |
+| 资产预测 · Pro | 加密货币 · Pro | AI 投研 · Pro |
 | --- | --- | --- |
-| [<img src="docs/images/iphone-17-pro/showcase/zh-light-analysis-forecast.webp" width="220" alt="资产预测 · Pro">](docs/images/iphone-17-pro/showcase/zh-light-analysis-forecast.webp) | [<img src="docs/images/iphone-17-pro/showcase/zh-light-crypto.webp" width="220" alt="加密货币 · Pro">](docs/images/iphone-17-pro/showcase/zh-light-crypto.webp) | [<img src="docs/images/iphone-17-pro/showcase/zh-light-assets.webp" width="220" alt="钱包">](docs/images/iphone-17-pro/showcase/zh-light-assets.webp) |
+| [<img src="docs/images/iphone-17-pro/showcase/zh-light-analysis-forecast.webp" width="220" alt="资产预测 · Pro">](docs/images/iphone-17-pro/showcase/zh-light-analysis-forecast.webp) | [<img src="docs/images/iphone-17-pro/showcase/zh-light-crypto.webp" width="220" alt="加密货币 · Pro">](docs/images/iphone-17-pro/showcase/zh-light-crypto.webp) | [<img src="docs/images/iphone-17-pro/showcase/zh-light-explore.webp" width="220" alt="AI 投研 · Pro">](docs/images/iphone-17-pro/showcase/zh-light-explore.webp) |
 
-[iPad 展示图](docs/images/ipad-air-13/showcase/zh-light-overview.webp) · [更多 iPhone 截图](docs/images/iphone-17-pro)
+[iPad 展示图](docs/images/ipad-air-13/showcase/zh-light-stocks.webp) · [更多 iPhone 截图](docs/images/iphone-17-pro)
 
 ### Android
 
-| 总览 | 收益日历 | 股票 |
+| 股票 | 资产总览 | 收益日历 |
 | --- | --- | --- |
-| [<img src="docs/images/android-beta/phone/zh-light-overview.png" width="220" alt="总览">](docs/images/android-beta/phone/zh-light-overview.png) | [<img src="docs/images/android-beta/phone/zh-light-analysis-calendar.png" width="220" alt="收益日历">](docs/images/android-beta/phone/zh-light-analysis-calendar.png) | [<img src="docs/images/android-beta/phone/zh-light-stocks.png" width="220" alt="股票">](docs/images/android-beta/phone/zh-light-stocks.png) |
+| [<img src="docs/images/android-beta/phone/zh-light-stocks.png" width="220" alt="股票">](docs/images/android-beta/phone/zh-light-stocks.png) | [<img src="docs/images/android-beta/phone/zh-light-overview.png" width="220" alt="资产总览">](docs/images/android-beta/phone/zh-light-overview.png) | [<img src="docs/images/android-beta/phone/zh-light-analysis-calendar.png" width="220" alt="收益日历">](docs/images/android-beta/phone/zh-light-analysis-calendar.png) |
 
-| 资产预测 · Pro | 加密货币 · Pro | 钱包 |
+| 资产预测 · Pro | 加密货币 · Pro | AI 投研 · Pro |
 | --- | --- | --- |
-| [<img src="docs/images/android-beta/phone/zh-light-analysis-forecast.png" width="220" alt="资产预测 · Pro">](docs/images/android-beta/phone/zh-light-analysis-forecast.png) | [<img src="docs/images/android-beta/phone/zh-light-crypto.png" width="220" alt="加密货币 · Pro">](docs/images/android-beta/phone/zh-light-crypto.png) | [<img src="docs/images/android-beta/phone/zh-light-assets.png" width="220" alt="钱包">](docs/images/android-beta/phone/zh-light-assets.png) |
+| [<img src="docs/images/android-beta/phone/zh-light-analysis-forecast.png" width="220" alt="资产预测 · Pro">](docs/images/android-beta/phone/zh-light-analysis-forecast.png) | [<img src="docs/images/android-beta/phone/zh-light-crypto.png" width="220" alt="加密货币 · Pro">](docs/images/android-beta/phone/zh-light-crypto.png) | [<img src="docs/images/android-beta/phone/zh-light-explore.png" width="220" alt="AI 投研 · Pro">](docs/images/android-beta/phone/zh-light-explore.png) |
 
-[平板展示图](docs/images/android-beta/tablet/zh-light-overview.png) · [更多 Android 截图](docs/images/android-beta/phone)
+[平板展示图](docs/images/android-beta/tablet/zh-light-stocks.png) · [更多 Android 截图](docs/images/android-beta/phone)
 
 ## 反馈与交流
 
