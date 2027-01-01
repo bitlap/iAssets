@@ -1,5 +1,5 @@
-• Pull down to refresh. Check that only the selected agent updates and that the spinner and refresh time appear.
-• Export and reimport just your research. Check that your portfolio stays unchanged.
+• Open and close Settings and the account filter. Check that both menus animate smoothly.
+• Press and hold + at the bottom, dismiss the menu, then tap + to add an item.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

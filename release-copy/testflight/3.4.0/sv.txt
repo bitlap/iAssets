@@ -1,5 +1,5 @@
-• Dra nedåt och kontrollera att bara den valda agenten uppdateras. Kontrollera laddningsindikatorn och tiden för uppdateringen.
-• Exportera och importera enbart analyserna. Kontrollera att portföljen är oförändrad.
+• Kontrollera att inställningsmenyn och kontofiltret öppnas och stängs utan att hacka.
+• Håll ned plusknappen längst ned, stäng menyn och tryck sedan på plusknappen för att lägga till en post.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

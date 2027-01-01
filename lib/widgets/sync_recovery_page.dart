@@ -1,3 +1,4 @@
+import 'common/app_glass_transition.dart';
 import 'common/market_time_display.dart';
 import '../utils/market_hours.dart';
 import 'common/scroll_edges.dart';
@@ -146,7 +147,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
   });
 
   Future<bool> _confirm(String title, Widget preview, {String? action}) async =>
-      await showDialog<bool>(
+      await showAppDialog<bool>(
         context: context,
         builder: (context) => dialogFrame(
           context: context,
@@ -803,7 +804,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
           expanded: expanded,
           child: AppTapSurface(
             key: ValueKey('sync-conflict-group-$kind'),
-            scaleOnPress: false,
+            effect: AppPress.row,
             onTap: () => setState(() {
               if (!_expandedKinds.remove(kind)) {
                 _expandedKinds.add(kind);

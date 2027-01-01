@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'app_button_style.dart';
 import 'app_colors.dart';
 import 'app_ui.dart';
 
@@ -51,6 +52,46 @@ class EmptyStateWidget extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// 首次添加入口。保持提示和操作整体居中，普通筛选空结果仍使用 EmptyStateWidget。
+class EmptyAddAction extends StatelessWidget {
+  final Widget child;
+  final String label;
+  final VoidCallback onAdd;
+  const EmptyAddAction({
+    super.key,
+    required this.child,
+    required this.label,
+    required this.onAdd,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    if (ModalRoute.isCurrentOf(context) == false) {
+      return const SizedBox.shrink();
+    }
+    return Padding(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          child,
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            onPressed: onAdd,
+            style: AppButtonStyle.filled().copyWith(
+              padding: const WidgetStatePropertyAll(
+                EdgeInsets.symmetric(horizontal: 22, vertical: 12),
+              ),
+            ),
+            icon: const Icon(Icons.add, size: 20),
+            label: Text(label, textAlign: TextAlign.center),
+          ),
+        ],
       ),
     );
   }

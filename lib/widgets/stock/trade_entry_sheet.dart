@@ -1,3 +1,4 @@
+import '../common/app_press_motion.dart';
 import '../../utils/dividend_analysis.dart';
 import '../common/scroll_edges.dart';
 import 'trade_execution_time_field.dart';
@@ -457,7 +458,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                             helper: _futureReceipt
                                 ? L10n.t('analysisReceiptDateError')
                                 : null,
-                            child: InkWell(
+                            child: appPressTile(
                               borderRadius: BorderRadius.circular(12),
                               onTap: () async {
                                 final date = await showDatePickerDialog(

@@ -353,9 +353,14 @@ class CryptoPageState extends State<CryptoPage>
                 ),
                 SliverEmptyState(
                   bottomInset: FloatingBottomBar.contentInset(context),
-                  child: EmptyStateWidget(
-                    icon: Icons.currency_bitcoin_outlined,
-                    title: L10n.t('cryptoEmpty'),
+                  child: EmptyAddAction(
+                    label: L10n.t('cryptoConnectExchange'),
+                    onAdd: addConnection,
+                    child: EmptyStateWidget(
+                      icon: Icons.currency_bitcoin_outlined,
+                      title: L10n.t('cryptoEmpty'),
+                      padding: EdgeInsets.zero,
+                    ),
                   ),
                 ),
               ] else if (connections.isNotEmpty) ...[
@@ -443,7 +448,7 @@ class CryptoPageState extends State<CryptoPage>
                           child: AppTapSurface(
                             key: const ValueKey('crypto-small-balance-filter'),
 
-                            scaleOnPress: false,
+                            effect: AppPress.choice,
                             onTap: () =>
                                 setState(() => _hideSmall = !_hideSmall),
                             child: Row(

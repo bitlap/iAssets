@@ -86,7 +86,7 @@ class StockCard extends StatelessWidget {
             label: '${stock.companyName} ${stock.symbol}',
             child: AppTapSurface(
               onTap: onExpandTap,
-              scaleOnPress: false,
+              effect: AppPress.row,
               child: Column(
                 children: [
                   Row(

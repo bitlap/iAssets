@@ -126,6 +126,7 @@ const Map<String, String> stringsHe = {
   "deleteAgentsWarning": "גם הדוחות, המשוב וההערות של הסוכנים שנבחרו יימחקו. לא ניתן לבטל פעולה זו.",
   "exploreAgents": "הסוכנים שלי",
   "exploreAgent": "הגדרות סוכן",
+  "exploreNoAgents": "עדיין אין סוכנים",
   "exploreNew": "סוכן חדש",
   "agentPrompts": "הנחיות לסוכן",
   "reportPrompts": "ההנחיות ששימשו להפקת הדוח",
@@ -1052,6 +1053,7 @@ const Map<String, String> stringsHe = {
   "cryptoRemove": "הסר את החיבור",
   "cryptoRemoveConfirm": "להסיר את החיבור הזה ואת פרטי הגישה שלו מצרור המפתחות של iCloud? ההסרה מסתנכרנת עם המכשירים האחרים ואינה משפיעה על החשבון בבורסה.",
   "cryptoCancel": "בטל",
+  "cryptoConnectExchange": "חיבור לבורסה",
   "cryptoEmpty": "לא מחוברת מרכזייה",
   "cryptoEmptyHint":
       "הוסף API לקריאה בלבד כדי להציג נכסים. משוך למטה כדי לרענן.",

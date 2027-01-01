@@ -123,6 +123,7 @@ const Map<String, String> stringsEn = {
   "deleteAgentsWarning": "This also deletes the selected agents’ reports, feedback and notes. This can’t be undone.",
   "exploreAgents": "My agents",
   "exploreAgent": "Agent settings",
+  "exploreNoAgents": "No agents yet",
   "exploreNew": "Add agent",
   "agentPrompts": "Research prompts",
   "reportPrompts": "Prompts used",
@@ -1092,6 +1093,7 @@ const Map<String, String> stringsEn = {
   "cryptoRemove": "Remove connection",
   "cryptoRemoveConfirm": "Remove this connection and its iCloud Keychain credentials? Removal syncs to your other devices and does not affect your exchange account.",
   "cryptoCancel": "Cancel",
+  "cryptoConnectExchange": "Connect exchange",
   "cryptoEmpty": "No exchange connected",
   "cryptoEmptyHint":
       "Add a read-only API to view assets. Pull down to refresh.",

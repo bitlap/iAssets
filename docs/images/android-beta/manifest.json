@@ -433,9 +433,9 @@
     }
   ],
   "review": {
-    "uiSha256": "1d4536cd4dd70d8d5f3395313124d064abdd9676166f8713c0a338ba9651c807",
+    "uiSha256": "832bd5605c44b43c3d9f5601e62e363b92b8d68ffb75bb00e12adf5b5534f693",
     "iosManifestSha256": "6bd9699cab7a16de6456879c37065abd3407e80ff2432ebf0b234d844ffe76e3",
     "androidCaptureSha256": "4f876ba1f338c473cf869bb629526cd446b81d5351881d9c39eb258ae9858ce8",
-    "reason": "重拍手机和平板三语六个场景，股票置首，AI 投研替换钱包。核对投研示例标记、历史报告分栏和内测角标。"
+    "reason": "复核 Android 手机、平板中英繁 36 张已有持仓和投研内容的展示图。未打开菜单且不处于空状态，底栏加号常驻文字仅限宽屏 iPad。保留原图。"
   }
 }

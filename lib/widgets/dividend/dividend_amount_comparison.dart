@@ -1,3 +1,5 @@
+import '../common/app_press_motion.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/l10n.dart';
@@ -68,7 +70,7 @@ class DividendAmountComparison extends StatelessWidget {
             color: chosen
                 ? AppColors.accent.withValues(alpha: .10)
                 : AppColors.surface,
-            child: InkWell(
+            child: appPressTile(
               borderRadius: border,
               onTap: () => onSelect!(c),
               child: ConstrainedBox(

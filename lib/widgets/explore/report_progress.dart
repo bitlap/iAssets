@@ -1,3 +1,5 @@
+import '../common/app_press_motion.dart';
+
 import 'dart:async';
 
 import 'package:intl/intl.dart' show NumberFormat;
@@ -79,7 +81,7 @@ class ReportProgress extends StatelessWidget {
       ],
     );
     if (onOpen == null) return panel;
-    return InkWell(
+    return appPressTile(
       onTap: onOpen,
       borderRadius: BorderRadius.circular(12),
       child: panel,

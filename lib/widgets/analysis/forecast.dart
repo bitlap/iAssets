@@ -712,6 +712,7 @@ class _ForecastState extends State<_ForecastPage> {
         context,
         owner._refreshDashboard,
         Icons.trending_up,
+        onAddStock: widget.waiting ? null : owner._firstStockAction,
         filters: column([controls(), ranges()]),
       );
     }

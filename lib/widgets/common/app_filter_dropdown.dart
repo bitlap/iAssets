@@ -1,3 +1,4 @@
+import 'app_press_motion.dart';
 import 'app_glass.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -250,13 +251,16 @@ class _AppFilterDropdownState<T> extends State<AppFilterDropdown<T>> {
         ),
       ),
     );
-    if (account || inSheet) {
-      return field;
-    }
-    return AppGlass(
-      shadow: false,
-      borderRadius: BorderRadius.circular(16),
-      child: field,
+    return AppPressMotion(
+      enabled: enabled,
+      effect: AppPress.choice,
+      child: account || inSheet
+          ? field
+          : AppGlass(
+              shadow: false,
+              borderRadius: BorderRadius.circular(16),
+              child: field,
+            ),
     );
   }
 }

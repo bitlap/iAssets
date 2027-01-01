@@ -1,5 +1,5 @@
-• Puxe para baixo e confirme que só o agente selecionado é atualizado. Verifique o indicador de carregamento e a hora da atualização.
-• Exporte e volte a importar apenas as análises. Confirme que a carteira não sofreu alterações.
+• Verifique se o menu de definições e o filtro de contas abrem e fecham de forma fluida.
+• Mantenha premido o botão + na parte inferior, feche o menu e toque em + para adicionar um elemento.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

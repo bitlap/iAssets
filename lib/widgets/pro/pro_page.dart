@@ -1,3 +1,5 @@
+import '../common/app_glass_transition.dart';
+import '../common/app_press_motion.dart';
 import '../common/scroll_edges.dart';
 import '../../services/platform/platform_services.dart';
 import '../../utils/center_toast.dart';
@@ -269,7 +271,7 @@ class _ProPageState extends State<ProPage> {
   Future<void> _purchase() async {
     final id = _selectedId;
     if (id == ProService.lifetime && service.hasSubscription) {
-      final confirmed = await showDialog<bool>(
+      final confirmed = await showAppDialog<bool>(
         context: context,
         builder: (context) => dialogFrame(
           context: context,
@@ -901,7 +903,7 @@ class _ProPageState extends State<ProPage> {
             ),
           ),
           clipBehavior: Clip.antiAlias,
-          child: InkWell(
+          child: appPressTile(
             key: ValueKey('pro-plan-$id'),
             onTap: service.busy ? null : () => setState(() => _selected = id),
             child: Padding(

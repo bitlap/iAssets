@@ -1,5 +1,5 @@
-• Trekk ned og sjekk at bare den valgte agenten oppdateres. Se etter lasteindikatoren og tidspunktet for oppdateringen.
-• Eksporter bare analysene og importer dem igjen. Sjekk at porteføljen er uendret.
+• Sjekk at innstillingsmenyen og kontofilteret åpnes og lukkes uten hakking.
+• Hold inne plussknappen nederst, lukk menyen og trykk på plussknappen for å legge til en oppføring.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

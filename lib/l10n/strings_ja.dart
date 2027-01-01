@@ -121,6 +121,7 @@ const Map<String, String> stringsJa = {
   "deleteAgentsWarning": "選択したエージェントのレポート、評価、メモも削除されます。元に戻せません。",
   "exploreAgents": "マイエージェント",
   "exploreAgent": "エージェント設定",
+  "exploreNoAgents": "エージェントはまだありません",
   "exploreNew": "エージェントを追加",
   "agentPrompts": "エージェントのプロンプト",
   "reportPrompts": "生成時のプロンプト",
@@ -1027,6 +1028,7 @@ const Map<String, String> stringsJa = {
   "cryptoRemoveConfirm":
       "この接続とiCloudキーチェーンの認証情報を削除しますか？削除は他の端末にも同期されます。取引所の口座には影響しません。",
   "cryptoCancel": "キャンセル",
+  "cryptoConnectExchange": "取引所を接続",
   "cryptoEmpty": "取引所が接続されていません",
   "cryptoEmptyHint": "アセットを表示するには、読み取り専用の API を追加します。プルダウンして更新します。",
   "cryptoNoBalances": "表示するアセットがありません",

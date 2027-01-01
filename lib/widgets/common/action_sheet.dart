@@ -1,3 +1,5 @@
+import 'app_glass_transition.dart';
+import 'app_press_motion.dart';
 import 'scroll_edges.dart';
 import 'demo_scope.dart';
 import 'app_option_tile.dart';
@@ -20,11 +22,10 @@ Future<T?> showAppBottomSheet<T>({
   final display = View.of(context).display;
   if (MediaQuery.sizeOf(context).shortestSide >= 600 ||
       display.size.shortestSide / display.devicePixelRatio >= 600) {
-    return showDialog<T>(
+    return showAppDialog<T>(
       context: context,
       useRootNavigator: root,
       barrierColor: scrim,
-      animationStyle: appSheetAnimationStyle(context),
       builder: (context) => Center(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -44,17 +45,16 @@ Future<T?> showAppBottomSheet<T>({
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: Colors.transparent,
-    builder: builder,
+    builder: (context) => AppGlassTransition(
+      progress: ModalRoute.of(context)!.animation!,
+      presentation: GlassPresentation.sheet,
+      child: Builder(builder: builder),
+    ),
   );
 }
 
 AnimationStyle appSheetAnimationStyle(BuildContext context) =>
-    MediaQuery.disableAnimationsOf(context)
-    ? AnimationStyle.noAnimation
-    : const AnimationStyle(
-        duration: Duration(milliseconds: 260),
-        reverseDuration: Duration(milliseconds: 220),
-      );
+    AppGlassTransition.timing(context);
 
 /// 操作菜单随内容展开，较小窗口下正文滚动，标题和底部操作保留。
 class AppActionSheet extends StatelessWidget {
@@ -172,7 +172,7 @@ class AppSheetAction extends StatelessWidget {
       ),
     );
     if (compact) {
-      return InkWell(
+      return appPressTile(
         onTap: onTap,
         child: ConstrainedBox(
           constraints: const BoxConstraints(

@@ -1,3 +1,5 @@
+import '../common/app_press_motion.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/l10n.dart';
@@ -47,7 +49,8 @@ class TradeExecutionTimeField extends StatelessWidget {
             ? null
             : () => onChanged(null),
       ),
-      child: InkWell(
+      child: appPressTile(
+        effect: AppPress.choice,
         key: const ValueKey('trade-execution-time'),
         borderRadius: BorderRadius.circular(16),
         onTap: onChanged == null ? null : () => _selectExecutionTime(context),

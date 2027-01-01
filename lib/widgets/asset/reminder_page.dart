@@ -1,3 +1,4 @@
+import '../common/app_press_motion.dart';
 import '../common/app_switch.dart';
 import '../common/scroll_edges.dart';
 import '../common/notification_prompt.dart';
@@ -29,7 +30,7 @@ const _gap = SizedBox(height: AppLayout.sectionGap);
 Widget _toggle(bool value, ValueChanged<bool>? change) =>
     appSwitch(value: value, onChanged: change);
 Widget _choice(String label, bool selected, VoidCallback select, {Key? key}) =>
-    InkWell(
+    appPressTile(
       key: key,
       onTap: select,
       child: ConstrainedBox(

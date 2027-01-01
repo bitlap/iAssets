@@ -248,7 +248,7 @@ class _ResearchPickerState extends State<_ResearchPicker> {
             chosen[s.id] = s;
           }
         });
-        return InkWell(
+        return appPressTile(
           onTap: disabled ? null : toggle,
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: AppLayout.sectionGap),

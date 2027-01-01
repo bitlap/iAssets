@@ -1,3 +1,4 @@
+import 'app_press_motion.dart';
 import 'app_glass.dart';
 import 'app_popup_menu.dart';
 import 'app_borders.dart';
@@ -79,41 +80,44 @@ class CurrencySelectorButton extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) => Builder(
-    builder: (buttonContext) => AppGlass(
-      shadow: false,
-      borderRadius: BorderRadius.circular(100),
-      child: TextButton(
-        onPressed: () => onTap(buttonContext),
-        style: TextButton.styleFrom(
-          minimumSize: const Size(44, 44),
-          padding: const EdgeInsetsDirectional.only(start: 10, end: 7),
-          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-          foregroundColor: AppColors.headerAction,
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Flexible(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  currency,
-                  style: TextStyles.body13.copyWith(
-                    fontSize: 12.5,
-                    height: 1.2,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.headerAction,
+    builder: (buttonContext) => AppPressMotion(
+      effect: AppPress.choice,
+      child: AppGlass(
+        shadow: false,
+        borderRadius: BorderRadius.circular(100),
+        child: TextButton(
+          onPressed: () => onTap(buttonContext),
+          style: TextButton.styleFrom(
+            minimumSize: const Size(44, 44),
+            padding: const EdgeInsetsDirectional.only(start: 10, end: 7),
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            foregroundColor: AppColors.headerAction,
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    currency,
+                    style: TextStyles.body13.copyWith(
+                      fontSize: 12.5,
+                      height: 1.2,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.headerAction,
+                    ),
                   ),
                 ),
               ),
-            ),
-            const SizedBox(width: 3),
-            Icon(
-              Icons.keyboard_arrow_down_rounded,
-              size: 15,
-              color: AppColors.headerAction,
-            ),
-          ],
+              const SizedBox(width: 3),
+              Icon(
+                Icons.keyboard_arrow_down_rounded,
+                size: 15,
+                color: AppColors.headerAction,
+              ),
+            ],
+          ),
         ),
       ),
     ),

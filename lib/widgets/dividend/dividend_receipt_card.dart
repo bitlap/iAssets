@@ -1,3 +1,5 @@
+import '../common/app_press_motion.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
@@ -128,7 +130,7 @@ class _DividendReceiptCardState extends State<DividendReceiptCard> {
           Semantics(
             button: true,
             expanded: _expanded,
-            child: InkWell(
+            child: appPressTile(
               key: ValueKey(
                 'dividend-receipt-toggle-${widget.stock.securityKey}',
               ),
@@ -313,7 +315,7 @@ class _DividendReceiptRow extends StatelessWidget {
         ],
       ),
     );
-    return InkWell(
+    return appPressTile(
       key: ValueKey('dividend-receipt-${row.id}'),
       onTap: onTap,
       child: content,

@@ -1,3 +1,5 @@
+import 'app_press_motion.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
@@ -30,7 +32,7 @@ class AppOptionList extends StatelessWidget {
   );
 }
 
-ListTile appOptionTile({
+Widget appOptionTile({
   Key? key,
   required Widget title,
   Widget? subtitle,
@@ -39,21 +41,25 @@ ListTile appOptionTile({
   VoidCallback? onTap,
   bool enabled = true,
   EdgeInsetsGeometry contentPadding = const EdgeInsets.symmetric(horizontal: 4),
-}) => ListTile(
-  key: key,
-  title: title,
-  subtitle: subtitle,
-  leading: leading,
-  trailing: trailing,
-  onTap: onTap,
-  enabled: enabled,
-  contentPadding: contentPadding,
-  minTileHeight: AppOptionSpacing.height,
-  minVerticalPadding: AppOptionSpacing.vertical,
-  horizontalTitleGap: AppOptionSpacing.gap,
-  minLeadingWidth: 40,
-  titleAlignment: ListTileTitleAlignment.center,
-  visualDensity: VisualDensity.standard,
+}) => AppPressMotion(
+  enabled: enabled && onTap != null,
+  effect: AppPress.row,
+  child: ListTile(
+    key: key,
+    title: title,
+    subtitle: subtitle,
+    leading: leading,
+    trailing: trailing,
+    onTap: onTap,
+    enabled: enabled,
+    contentPadding: contentPadding,
+    minTileHeight: AppOptionSpacing.height,
+    minVerticalPadding: AppOptionSpacing.vertical,
+    horizontalTitleGap: AppOptionSpacing.gap,
+    minLeadingWidth: 40,
+    titleAlignment: ListTileTitleAlignment.center,
+    visualDensity: VisualDensity.standard,
+  ),
 );
 
 class AppMethodTile extends StatelessWidget {

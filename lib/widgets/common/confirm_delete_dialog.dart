@@ -1,3 +1,5 @@
+import 'app_glass_transition.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../config/app_config.dart';
@@ -29,7 +31,7 @@ class ConfirmDeleteDialog extends StatelessWidget {
     Color iconColor = AppColors.danger,
     String? confirmText,
     Color confirmColor = AppColors.destructiveButton,
-  }) => showDialog<bool>(
+  }) => showAppDialog<bool>(
     context: context,
     builder: (ctx) => _ConfirmationDialog(
       title: title,

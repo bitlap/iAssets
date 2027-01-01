@@ -298,7 +298,7 @@ class WalletCard extends StatelessWidget {
         AppTapSurface(
           onTap: onTap,
           borderRadius: radius,
-          scaleOnPress: false,
+          effect: AppPress.row,
           child: card,
         ),
         if (selected)

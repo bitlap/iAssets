@@ -72,7 +72,7 @@ class SummaryMetric extends StatelessWidget {
     );
     if (action == null) return content;
     final button = AppTapSurface(
-      scaleOnPress: false,
+      effect: AppPress.row,
       onTap: action,
       child: content,
     );

@@ -406,7 +406,7 @@ class FilterPill extends StatelessWidget {
     // 蓝底选中态统一白字；未选中时保留市场颜色，显式 selectionColor 用于彩色筛选。
     final solidSelection = selectionColor == null;
     return AppTapSurface(
-      scaleOnPress: false,
+      effect: AppPress.choice,
       selected: selected,
       onTap: () {
         if (!selected) appSelectionFeedback();

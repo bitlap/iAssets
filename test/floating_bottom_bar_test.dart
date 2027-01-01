@@ -1,3 +1,5 @@
+import 'package:assets/l10n/l10n.dart';
+
 import 'support/material_finders.dart';
 
 import 'package:assets/widgets/common/app_theme.dart';
@@ -10,6 +12,83 @@ import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart';
 
 void main() {
+  testWidgets('iPad 操作随语言切换，跨页宽度稳定，窄窗和横屏手机恢复圆形', (tester) async {
+    final original = L10n.currentLang;
+    addTearDown(() => L10n.applyLanguage(original));
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    int taps = 0;
+    Future<Rect> render(
+      BottomAddAction action,
+      Size size, {
+      bool compact = false,
+      double scale = 1,
+    }) async {
+      tester.view.physicalSize = size;
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData(platform: TargetPlatform.iOS),
+          home: Scaffold(
+            body: MediaQuery(
+              data: MediaQueryData(
+                size: size,
+                textScaler: TextScaler.linear(scale),
+              ),
+              child: Directionality(
+                textDirection: L10n.isRtl
+                    ? TextDirection.rtl
+                    : TextDirection.ltr,
+                child: FloatingBottomBar(
+                  selectedIndex: 0,
+                  labels: const ['AI', '分析', '股票', '钱包', '+'],
+                  action: action,
+                  onSelected: (_) {},
+                  onAdd: () => taps++,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(tester.takeException(), isNull, reason: L10n.currentLang);
+      expect(
+        find.text(action.label),
+        compact ? findsNothing : findsOneWidget,
+        reason: L10n.currentLang,
+      );
+      final button = findTooltip(compact ? '+' : action.label);
+      return tester.getRect(button);
+    }
+
+    for (final language in L10n.languages.keys) {
+      L10n.applyLanguage(language);
+      Rect? first;
+      for (final action in BottomAddAction.values) {
+        final rect = await render(action, const Size(1366, 1024));
+        first ??= rect;
+        expect(rect, first, reason: language);
+        expect(rect.width, greaterThan(rect.height));
+        expect(tester.getSize(find.byIcon(Icons.add_rounded)).width, 24);
+      }
+    }
+    L10n.applyLanguage('zh');
+    for (final size in const [Size(460, 1024), Size(844, 390)]) {
+      final rect = await render(BottomAddAction.stock, size, compact: true);
+      expect(rect.width, rect.height);
+      await tester.tapAt(rect.center);
+    }
+    await render(
+      BottomAddAction.exchange,
+      const Size(620, 1000),
+      compact: true,
+      scale: 2,
+    );
+    await render(BottomAddAction.dividend, const Size(1024, 1366), scale: 2);
+    await tester.tap(find.text(BottomAddAction.dividend.label));
+    expect(taps, 3);
+    await tester.pumpAndSettle();
+  });
+
   for (final direction in TextDirection.values) {
     for (final width in [390.0, 1024.0]) {
       testWidgets('实色回退时横栏绘制不能侵入加号区域：$direction/$width', (tester) async {

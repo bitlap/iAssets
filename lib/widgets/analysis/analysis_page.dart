@@ -1,3 +1,4 @@
+import '../common/app_press_motion.dart';
 import '../common/ordered_notes.dart';
 import 'analysis_amount.dart';
 import '../common/scroll_edges.dart';
@@ -156,11 +157,22 @@ Widget _emptyAnalysis(
   RefreshCallback refresh,
   IconData icon, {
   String title = 'profitNoData',
+  VoidCallback? onAddStock,
   Widget? filters,
 }) => _analysisPlaceholder(
   context,
   refresh,
-  EmptyStateWidget(icon: icon, title: L10n.t(title)),
+  onAddStock == null
+      ? EmptyStateWidget(icon: icon, title: L10n.t(title))
+      : EmptyAddAction(
+          label: L10n.t('addStockMethodTitle'),
+          onAdd: onAddStock,
+          child: EmptyStateWidget(
+            icon: icon,
+            title: L10n.t(title),
+            padding: EdgeInsets.zero,
+          ),
+        ),
   filters: filters,
 );
 
@@ -171,6 +183,7 @@ bool _hasValuation(PortfolioDay day, bool includeCrypto) =>
 /// 资产总览、收益日历、实际到账统计和持仓分析。公告从不写入资产或实际股息记录。
 class AnalysisPage extends StatefulWidget {
   final DashboardInput? dashboard;
+  final VoidCallback? onAddStock;
   final String? Function()? stockValuationIssue;
   final StockSnapshot? stockLedger;
   final Future<List<ProfitSnapshot>> Function({required String targetCurrency})?
@@ -196,6 +209,7 @@ class AnalysisPage extends StatefulWidget {
   const AnalysisPage({
     super.key,
     this.dashboard,
+    this.onAddStock,
     this.stockValuationIssue,
     this.stockLedger,
     this.loadAnnualCloses,
@@ -430,6 +444,22 @@ class AnalysisPageState extends State<AnalysisPage>
   List<DepositTerm> _terms = [];
   late bool _termsLoading = widget.loadTerms != null;
   bool _termError = false;
+
+  VoidCallback? get _firstStockAction {
+    final input = widget.dashboard;
+    if (widget.stocks.isNotEmpty ||
+        widget.stockRecordsReady != true ||
+        _balancesLoading ||
+        _balanceError ||
+        _balances?.$1.isEmpty != true ||
+        input == null ||
+        input.loading ||
+        input.sampling ||
+        (input.includeCrypto && input.cryptoUsd != 0)) {
+      return null;
+    }
+    return widget.onAddStock;
+  }
 
   bool get _stockRecordsLoading => widget.stockRecordsReady == null;
   bool get _stockRecordsFailed => widget.stockRecordsReady == false;
@@ -920,6 +950,7 @@ class AnalysisPageState extends State<AnalysisPage>
               context,
               refreshEmpty,
               Icons.event_note_outlined,
+              onAddStock: widget.onAddStock,
               filters: Column(
                 children: [
                   _calendarToolbar(DateUtils.dateOnly(DateTime.now()), 0),
@@ -935,6 +966,7 @@ class AnalysisPageState extends State<AnalysisPage>
               refreshEmpty,
               Icons.candlestick_chart_outlined,
               title: 'homeEmptyTitle',
+              onAddStock: widget.stocks.isEmpty ? widget.onAddStock : null,
             );
           }
           if (index == 2) {
@@ -943,6 +975,7 @@ class AnalysisPageState extends State<AnalysisPage>
                 context,
                 refreshEmpty,
                 Icons.bar_chart_outlined,
+                onAddStock: widget.onAddStock,
                 filters: _annualFilters(
                   _annualYears(DateTime.now()),
                   PortfolioPanes.fits(context, box),
@@ -955,6 +988,11 @@ class AnalysisPageState extends State<AnalysisPage>
         if (index == 3) {
           return GlobalDividendPage(
             key: _dividendPage,
+            onEmptyAdd: hasData
+                ? null
+                : widget.stocks.isEmpty
+                ? widget.onAddStock
+                : showAddDividendPicker,
             onHoldings: (stock) => _showHoldings(stock.securityKey),
             onSecurityHoldings: _showHoldings,
             closed: widget.closed,
@@ -1256,7 +1294,7 @@ class AnalysisPageState extends State<AnalysisPage>
       children: [
         Expanded(
           flex: 2,
-          child: InkWell(
+          child: appPressTile(
             key: const ValueKey('income-review'),
             onTap: () =>
                 showIncomeReview(context, () => _reviewItems(today), today),
@@ -1665,7 +1703,7 @@ class AnalysisPageState extends State<AnalysisPage>
     ]..sort((a, b) => (a.date ?? today).compareTo(b.date ?? today));
   }
 
-  Widget _termCard(DepositTerm term) => InkWell(
+  Widget _termCard(DepositTerm term) => appPressTile(
     key: ValueKey('income-${term.id}'),
     onTap: () => _openTerm(term),
     child: _panel(_termRow(term)),
@@ -1993,7 +2031,7 @@ class AnalysisPageState extends State<AnalysisPage>
     return Semantics(
       selected: selected,
       label: DateFormat.yMMMMEEEEd(L10n.intlLocale).format(date),
-      child: InkWell(
+      child: appPressTile(
         borderRadius: BorderRadius.circular(12),
         onTap: () => setState(() => _selected = date),
         child: ConstrainedBox(
@@ -2044,7 +2082,7 @@ class AnalysisPageState extends State<AnalysisPage>
     button: true,
     label:
         '${L10n.t('analysisReceived')} ${_date(row.date)} · ${L10n.t('dividendOverviewTitle')}',
-    child: InkWell(
+    child: appPressTile(
       key: ValueKey('calendar-receipt-${row.id}'),
       borderRadius: BorderRadius.circular(AppLayout.cardRadius),
       onTap: () => _openRecord(stock, row),
@@ -2102,7 +2140,7 @@ class AnalysisPageState extends State<AnalysisPage>
         row.paymentDate != null &&
         _sameDay(row.paymentDate!, _selected) &&
         row.announcementConfirmed) {
-      return InkWell(
+      return appPressTile(
         onTap: () => _showDetail(stock, row),
         child: _panel(
           Row(
@@ -2138,7 +2176,7 @@ class AnalysisPageState extends State<AnalysisPage>
         ),
       );
     }
-    return InkWell(
+    return appPressTile(
       borderRadius: BorderRadius.circular(AppLayout.cardRadius),
       onTap: () => _showDetail(stock, row),
       child: _panel(
@@ -2198,7 +2236,7 @@ class AnalysisPageState extends State<AnalysisPage>
     );
   }
 
-  Widget _sourceStatus() => InkWell(
+  Widget _sourceStatus() => appPressTile(
     borderRadius: BorderRadius.circular(AppLayout.cardRadius),
     onTap: _loading ? null : () => refresh(force: true),
     child: _panel(
@@ -2258,7 +2296,7 @@ class AnalysisPageState extends State<AnalysisPage>
         Semantics(
           expanded: _annualFiltersExpanded,
           button: true,
-          child: InkWell(
+          child: appPressTile(
             key: const ValueKey('annual-filters'),
             onTap: () => setState(
               () => _annualFiltersExpanded = !_annualFiltersExpanded,

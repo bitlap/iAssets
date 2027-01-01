@@ -1,3 +1,4 @@
+import '../common/app_press_motion.dart';
 import '../common/scroll_edges.dart';
 import '../common/empty_state_widget.dart';
 import '../common/search_loading_indicator.dart';
@@ -588,7 +589,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
             grouped: false,
           );
 
-    return InkWell(
+    return appPressTile(
       key: _rowKeys.putIfAbsent(stock.secid, () => GlobalKey()),
       onTap: () => _addStock(stock),
       child: Container(

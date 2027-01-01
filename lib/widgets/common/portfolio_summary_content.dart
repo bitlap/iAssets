@@ -109,7 +109,7 @@ class PortfolioSummaryContent extends StatelessWidget {
         : Tooltip(
             message: actionLabel ?? label,
             child: AppTapSurface(
-              scaleOnPress: false,
+              effect: AppPress.icon,
               onTap: onHelp,
               child: summary,
             ),

@@ -48,14 +48,32 @@ class AppGlass extends StatelessWidget {
       MediaQuery.accessibleNavigationOf(context) ||
       MediaQuery.invertColorsOf(context);
 
+  // 只在面板进出时改变轮廓。模糊核固定，不随动画反复创建。
+  static final _panelBlur = ImageFilter.blur(sigmaX: 24, sigmaY: 24);
+  static final _controlBlur = ImageFilter.blur(sigmaX: 16, sigmaY: 16);
+
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<bool>(
     valueListenable: reduceTransparency,
     child: child,
-    builder: (context, reduced, _) => _surface(context, reduced),
+    builder: (context, reduced, _) {
+      final animation = panel && !MediaQuery.disableAnimationsOf(context)
+          ? ModalRoute.of(context)?.animation
+          : null;
+      if (animation == null) return _surface(context, reduced, borderRadius);
+      return AnimatedBuilder(
+        animation: animation,
+        builder: (context, _) => _surface(
+          context,
+          reduced,
+          borderRadius *
+              (1 + .55 * (1 - Curves.easeOut.transform(animation.value))),
+        ),
+      );
+    },
   );
 
-  Widget _surface(BuildContext context, bool reduced) {
+  Widget _surface(BuildContext context, bool reduced, BorderRadius radius) {
     final dark = Theme.brightnessOf(context) == Brightness.dark;
     final solid = reduced || opaque(context);
     final base =
@@ -69,7 +87,7 @@ class AppGlass extends StatelessWidget {
             : Colors.white.withValues(alpha: dark ? .19 : .78));
     return DecoratedBox(
       decoration: BoxDecoration(
-        borderRadius: borderRadius,
+        borderRadius: radius,
         boxShadow: shadow
             ? [
                 BoxShadow(
@@ -81,16 +99,13 @@ class AppGlass extends StatelessWidget {
             : null,
       ),
       child: ClipRRect(
-        borderRadius: borderRadius,
+        borderRadius: radius,
         child: BackdropFilter.grouped(
           enabled: !solid,
-          filter: ImageFilter.blur(
-            sigmaX: panel ? 24 : 16,
-            sigmaY: panel ? 24 : 16,
-          ),
+          filter: panel ? _panelBlur : _controlBlur,
           child: DecoratedBox(
             decoration: BoxDecoration(
-              borderRadius: borderRadius,
+              borderRadius: radius,
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -109,7 +124,7 @@ class AppGlass extends StatelessWidget {
             child: DecoratedBox(
               position: DecorationPosition.foreground,
               decoration: BoxDecoration(
-                borderRadius: borderRadius,
+                borderRadius: radius,
                 gradient: solid
                     ? null
                     : LinearGradient(

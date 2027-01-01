@@ -1,5 +1,5 @@
-• Potáhněte dolů a ověřte, že se aktualizuje jen vybraný agent. Zkontrolujte indikátor načítání a čas aktualizace.
-• Exportujte pouze analýzy a znovu je importujte. Ověřte, že se portfolio nezměnilo.
+• Zkontrolujte, zda se nabídka nastavení a filtr účtů plynule otevírají a zavírají.
+• Podržte tlačítko + dole na obrazovce, zavřete nabídku a klepnutím na + přidejte položku.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

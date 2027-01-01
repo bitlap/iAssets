@@ -143,7 +143,7 @@ extension _AnalysisInsights on AnalysisPageState {
                 Semantics(
                   selected: _sameDay(date, _selected),
                   button: true,
-                  child: InkWell(
+                  child: appPressTile(
                     onTap: () => select(date),
                     borderRadius: BorderRadius.circular(8),
                     child: Container(
@@ -354,7 +354,7 @@ extension _AnalysisInsights on AnalysisPageState {
     return Semantics(
       selected: selected,
       button: onTap != null,
-      child: InkWell(
+      child: appPressTile(
         key: group.multi
             ? ValueKey('holding-group-${group.key}')
             : ValueKey('holding-weights-${stock.positionKey}'),
@@ -448,7 +448,7 @@ extension _AnalysisInsights on AnalysisPageState {
             return Semantics(
               selected: active,
               button: true,
-              child: InkWell(
+              child: appPressTile(
                 key: ValueKey('holding-weights-${s.positionKey}'),
                 onTap: () => onSelect(p),
                 borderRadius: BorderRadius.circular(8),
@@ -691,7 +691,7 @@ extension _ChangeDetails on AnalysisPageState {
                 spacing: 4,
                 children: [
                   if (e.key == 'incomeInterestChange')
-                    InkWell(
+                    appPressTile(
                       key: const ValueKey('interest-change'),
                       onTap: () => _changeSheet(
                         date,
@@ -783,7 +783,7 @@ extension _ChangeDetails on AnalysisPageState {
             spacing: AppLayout.listItemGap,
             children: [
               for (final d in changes)
-                InkWell(
+                appPressTile(
                   onTap: () => _changeSheet(date, d.before, d.after, item: d),
                   key: ValueKey('income-change-${d.symbol}'),
                   child: ConstrainedBox(
@@ -830,7 +830,7 @@ extension _ChangeDetails on AnalysisPageState {
             spacing: AppLayout.listItemGap,
             children: [
               for (final d in data.interestChanges)
-                InkWell(
+                appPressTile(
                   key: ValueKey('income-interest-change-${d.deposit.id}'),
                   onTap: () => _changeSheet(
                     date,

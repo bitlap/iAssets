@@ -1634,6 +1634,40 @@ void main() {
       await drainTestStorage(tester);
     });
   }
+  testWidgets('有持仓但没有股息时可选择持仓登记派息', (tester) async {
+    final holding = stock(custom: true);
+    String? selected;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: AnalysisPage(
+            active: false,
+            stocks: [holding],
+            currencyInHeader: true,
+            currency: 'USD',
+            operations: const {},
+            dividends: const {},
+            onCurrencyChanged: (_) {},
+            onRegister: (stock, _) => selected = stock.positionKey,
+            onAddStock: () => fail('已有持仓'),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    tester
+        .widget<PageView>(find.byKey(const ValueKey('analysis-pages')))
+        .controller!
+        .jumpToPage(3);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(L10n.t('dividendAddTitle')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(holding.companyName));
+    await tester.pumpAndSettle();
+    expect(selected, holding.positionKey);
+    await drainTestStorage(tester);
+  });
+
   testWidgets('分析各页等本机记录读完才显示空状态', (tester) async {
     L10n.applyLanguage('zh');
     final terms = Completer<List<DepositTerm>>();

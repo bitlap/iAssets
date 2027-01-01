@@ -1,7 +1,9 @@
+import 'app_press_motion.dart';
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/scheduler.dart';
+
 import 'package:flutter/services.dart';
 
 import '../../l10n/l10n.dart';
@@ -34,31 +36,6 @@ class AppActionButton extends StatefulWidget {
 
 class _AppActionButtonState extends State<AppActionButton> {
   bool _pending = false;
-  late final _states = WidgetStatesController()..addListener(_syncPressed);
-  final _pressed = ValueNotifier(false);
-
-  void _syncPressed() {
-    void update() {
-      if (mounted) _pressed.value = _states.value.contains(WidgetState.pressed);
-    }
-
-    if (_pressed.value == _states.value.contains(WidgetState.pressed)) return;
-    // Material 会在自身构建时同步 disabled/pressed，父层动效延后一帧更新。
-    if (SchedulerBinding.instance.schedulerPhase ==
-        SchedulerPhase.persistentCallbacks) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => update());
-    } else {
-      update();
-    }
-  }
-
-  @override
-  void dispose() {
-    _states.dispose();
-    _pressed.dispose();
-    super.dispose();
-  }
-
   Future<void> _run() async {
     if (_pending || widget.loading || widget.onTap == null) return;
     final result = widget.onTap!();
@@ -88,13 +65,13 @@ class _AppActionButtonState extends State<AppActionButton> {
         );
     final button = FilledButton(
       key: widget.buttonKey,
-      statesController: _states,
       onPressed: enabled ? _run : null,
       style: style,
       child: AppButtonLabel(text: widget.text, loading: busy),
     );
-    return ValueListenableBuilder<bool>(
-      valueListenable: _pressed,
+    return AppPressMotion(
+      effect: AppPress.primary,
+      enabled: enabled,
       child: widget.gradient == null || !enabled
           ? button
           : DecoratedBox(
@@ -104,20 +81,6 @@ class _AppActionButtonState extends State<AppActionButton> {
               ),
               child: button,
             ),
-      builder: (context, pressed, child) {
-        final reduced = MediaQuery.disableAnimationsOf(context);
-        return TweenAnimationBuilder<double>(
-          tween: Tween(end: pressed && !reduced ? .98 : 1),
-          duration: AppButtonStyle.duration(context, pressed ? 90 : 140),
-          curve: Curves.easeOutCubic,
-          builder: (context, scale, child) => Transform.scale(
-            scale: scale,
-            transformHitTests: false,
-            child: child,
-          ),
-          child: child,
-        );
-      },
     );
   }
 }

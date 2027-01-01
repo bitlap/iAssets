@@ -283,12 +283,14 @@ void main() {
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = Size(width, 870);
       addTearDown(tester.view.reset);
+      int additions = 0;
       await setTestPro(enabled: false);
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
             body: AnalysisPage(
               active: true,
+              onAddStock: () => additions++,
               currency: 'USD',
               currencyInHeader: true,
               onCurrencyChanged: (_) {},
@@ -325,6 +327,7 @@ void main() {
         find.widgetWithIcon(ProBenefitsButton, Icons.auto_awesome),
         findsOneWidget,
       );
+      expect(find.byType(EmptyAddAction).hitTestable(), findsNothing);
       await tester.tap(gate);
       await tester.pumpAndSettle();
       expect(find.byType(ProPage), findsOneWidget);
@@ -372,10 +375,13 @@ void main() {
             tester.widget<SliverEmptyState>(sliver).bottomInset;
         expect(tester.getCenter(row).dx, closeTo(width / 2, .1), reason: key);
         expect(
-          tester.getCenter(row).dy,
+          tester.getCenter(find.byType(EmptyAddAction).hitTestable()).dy,
           closeTo((top + bottom) / 2, .1),
           reason: key,
         );
+        final add = find.text(L10n.t('addStockMethodTitle')).hitTestable();
+        expect(add, findsOneWidget, reason: key);
+        await tester.tap(add);
         final pane = tester.widget<PortfolioPanes>(
           find.ancestor(of: empty, matching: find.byType(PortfolioPanes)),
         );
@@ -391,6 +397,7 @@ void main() {
         expect(pane.details, isNull);
         expect(find.byKey(const ValueKey('stock-explore')), findsNothing);
       }
+      expect(additions, 6);
       await tester.tap(find.byKey(const ValueKey('assetForecast')));
       await tester.pumpAndSettle();
       await setTestPro(enabled: false);

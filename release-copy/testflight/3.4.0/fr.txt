@@ -1,5 +1,5 @@
-• Tirez vers le bas pour actualiser uniquement l’agent sélectionné. Vérifiez l’indicateur de chargement et l’heure de mise à jour.
-• Exportez puis réimportez uniquement les analyses. Vérifiez que votre portefeuille reste intact.
+• Vérifiez la fluidité des animations à l’ouverture et à la fermeture du menu des réglages et du filtre de comptes.
+• Maintenez le doigt sur le bouton + en bas de l’écran, fermez le menu, puis touchez + pour ajouter un élément.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

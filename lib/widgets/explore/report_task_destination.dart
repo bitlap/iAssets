@@ -158,7 +158,7 @@ Widget _continuedTasks(
           DetailPanel(
             key: ValueKey(job.requestId),
             children: [
-              InkWell(
+              appPressTile(
                 onTap: select,
                 child: _sectionHeading(
                   Icons.description_outlined,

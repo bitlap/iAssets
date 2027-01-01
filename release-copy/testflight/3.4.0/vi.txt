@@ -1,5 +1,5 @@
-• Kéo xuống và kiểm tra xem chỉ tác nhân đã chọn được cập nhật hay không. Kiểm tra biểu tượng tải và giờ cập nhật.
-• Chỉ xuất rồi nhập lại dữ liệu nghiên cứu. Kiểm tra xem danh mục có giữ nguyên không.
+• Kiểm tra xem trình đơn cài đặt và bộ lọc tài khoản có mở và đóng mượt mà không.
+• Nhấn giữ nút + ở dưới cùng, đóng trình đơn rồi chạm vào + để thêm mục.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

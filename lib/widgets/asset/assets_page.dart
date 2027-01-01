@@ -935,9 +935,14 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                 if (_assets.isEmpty)
                   SliverEmptyState(
                     bottomInset: FloatingBottomBar.contentInset(context),
-                    child: EmptyStateWidget(
-                      icon: Icons.account_balance_wallet_outlined,
-                      title: AssetConfig.emptyTitle,
+                    child: EmptyAddAction(
+                      label: L10n.t('titleAddAsset'),
+                      onAdd: showAddAssetPicker,
+                      child: EmptyStateWidget(
+                        icon: Icons.account_balance_wallet_outlined,
+                        title: AssetConfig.emptyTitle,
+                        padding: EdgeInsets.zero,
+                      ),
                     ),
                   )
                 else ...[

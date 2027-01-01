@@ -1,3 +1,4 @@
+import 'app_press_motion.dart';
 import 'app_borders.dart';
 import 'app_option_tile.dart';
 
@@ -105,7 +106,7 @@ class SettingsSelectableItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
+    return appPressTile(
       onTap: onTap,
       child: Container(
         constraints: const BoxConstraints(minHeight: 48),

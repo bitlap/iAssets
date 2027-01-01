@@ -923,7 +923,7 @@ class _ReportContributionsState extends State<_ReportContributions>
         else
           Material(
             type: MaterialType.transparency,
-            child: InkWell(
+            child: appPressTile(
               key: const ValueKey('note-details'),
               onTap: openNote,
               child: header,
