@@ -174,7 +174,7 @@ void main() {
         Future<void> navigation(int index) async {
           tester
               .widget<FloatingBottomBar>(find.byType(FloatingBottomBar))
-              .onSelected(index + 1);
+              .onSelected(index);
           await tester.pumpAndSettle();
         }
 
@@ -264,7 +264,7 @@ void main() {
                 await tester.pumpAndSettle();
               }
               if (stockPages) continue;
-              await navigation(2);
+              await navigation(3);
               final switcher = find.byKey(const ValueKey('wallet-switch'));
               await tester.tap(switcher);
               await tester.pumpAndSettle();
@@ -285,7 +285,7 @@ void main() {
               await tester.pumpAndSettle();
               final cash = find.byKey(const ValueKey('wallet-cash-0'));
               expect(cash, findsOneWidget);
-              await capture('$prefix-light-assets');
+              if (review) await capture('$prefix-light-assets');
               if (review && !inlineHistory) {
                 await tester.tap(cash);
                 await tester.pumpAndSettle();
@@ -320,10 +320,13 @@ void main() {
                 navigator.pop();
                 await tester.pumpAndSettle();
               }
+              await navigation(0);
+              await Future<void>.delayed(const Duration(milliseconds: 900));
+              await tester.pumpAndSettle();
+              expect(find.text(L10n.t('exploreTitle')), findsWidgets);
+              await capture('$prefix-light-explore');
             }
-            tester
-                .widget<FloatingBottomBar>(find.byType(FloatingBottomBar))
-                .onSelected(1);
+            await navigation(1);
             await tester.pumpAndSettle();
             await Future<void>.delayed(const Duration(milliseconds: 900));
             await tester.pumpAndSettle();
