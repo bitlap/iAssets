@@ -18,7 +18,7 @@ Gizlilik ve güvenlik
 • Portföyünüzü ve ayarlarınızı iCloud ile eşzamanlayabilirsiniz. Araştırma eşzamanlaması varsayılan olarak kapalıdır.
 
 iPhone ve iPad’de
-• Ana Ekran ve Kilitli Ekran araç takımlarıyla varlık özetinizi hızla kontrol edin. Koyu mod da desteklenir.
+• Ana Ekran ve Kilitli Ekran araç takımlarıyla varlık özetinizi hızla kontrol edin. Koyu mod da desteklenir. Eklemek istediğiniz öğeyi seçmek için alttaki + düğmesini basılı tutun.
 
 Varlık tahmini (Pro)
 • Ek veri girmeden geçmiş kayıtlarla 3 ay ile 5 yıl arasındaki varlıklarınızı tahmin edin. On model arasından seçim yapın, aynı anda en fazla beşini karşılaştırın ve geçmiş bakiyelerle hataları ölçün. Yalnızca tahmindir. Geçmiş sonuçlar geleceği garanti etmez.

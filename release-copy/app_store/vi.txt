@@ -18,7 +18,7 @@ Quyền riêng tư và bảo mật
 • Bạn có thể đồng bộ danh mục và cài đặt qua iCloud. Tính năng đồng bộ dữ liệu nghiên cứu mặc định tắt.
 
 Trên iPhone và iPad
-• Xem nhanh tổng quan tài sản bằng tiện ích trên Màn hình chính và Màn hình khóa. Ứng dụng cũng hỗ trợ chế độ tối.
+• Xem nhanh tổng quan tài sản bằng tiện ích trên Màn hình chính và Màn hình khóa. Ứng dụng cũng hỗ trợ chế độ tối. Nhấn giữ nút + ở cuối màn hình để chọn mục bạn muốn thêm.
 
 Dự báo tài sản (Pro)
 • Ước tính tài sản từ 3 tháng đến 5 năm dựa trên lịch sử mà không cần nhập thêm. Chọn từ mười mô hình, so sánh tối đa năm mô hình cùng lúc và kiểm tra sai số với số dư trước đây. Chỉ là ước tính. Kết quả quá khứ không đảm bảo kết quả tương lai.

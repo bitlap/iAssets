@@ -18,7 +18,7 @@ Prywatność i bezpieczeństwo
 • Portfel i ustawienia można synchronizować przez iCloud. Synchronizacja analiz jest domyślnie wyłączona.
 
 Na iPhonie i iPadzie
-• Sprawdzaj majątek w widżetach na ekranie początkowym i ekranie blokady. Dostępny jest też tryb ciemny.
+• Sprawdzaj majątek w widżetach na ekranie początkowym i ekranie blokady. Dostępny jest też tryb ciemny. Przytrzymaj przycisk + u dołu ekranu i wybierz, co chcesz dodać.
 
 Prognoza aktywów (Pro)
 • Oszacuj aktywa na okres od 3 miesięcy do 5 lat na podstawie historii bez dodatkowych danych. Wybierz spośród dziesięciu modeli, porównuj do pięciu naraz i sprawdź błędy na wcześniejszych saldach. Tylko szacunki. Wyniki historyczne nie gwarantują przyszłych.

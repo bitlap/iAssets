@@ -17,7 +17,7 @@ Privacy and sync
 • Sync your portfolio and settings with iCloud if you like. Research sync is off by default.
 
 On iPhone and iPad
-• Use Dark Mode and check your totals with Home Screen and Lock Screen widgets.
+• Use Dark Mode and check your totals with Home Screen and Lock Screen widgets. Press and hold the + button at the bottom to choose what to add.
 
 Asset forecasts (Pro)
 • Explore how your total assets might change over the next 3 months to 5 years using your existing records. Choose from ten models, compare up to five at once and check predictions against past balances. Estimates are for reference only. Past performance does not predict future results.

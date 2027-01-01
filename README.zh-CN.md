@@ -12,7 +12,8 @@
   <a href="#反馈与交流">反馈与交流</a>
 </p>
 <p align="center">
-  <a href="https://github.com/bitlap/iAssets/releases/latest"><img src="https://img.shields.io/github/v/release/bitlap/iAssets?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC" alt="GitHub 最新正式版本"></a>
+  <a href="pubspec.yaml"><img src="https://img.shields.io/badge/%E6%BA%90%E7%A0%81-3.4.0-007AFF.svg" alt="源码版本 3.4.0"></a>
+  <a href="https://github.com/bitlap/iAssets/releases/latest"><img src="https://img.shields.io/github/v/release/bitlap/iAssets?label=%E6%AD%A3%E5%BC%8F%E7%89%88" alt="GitHub 最新正式版本"></a>
   <a href="#使用与开发"><img src="https://img.shields.io/badge/iOS-16%2B-000000.svg" alt="最低支持 iOS 16"></a>
   <a href="docs/android-testing.md"><img src="https://img.shields.io/badge/Android-7.0%2B-3DDC84.svg" alt="Android 7.0 及以上"></a>
   <a href="https://github.com/bitlap/iAssets/actions/workflows/flutter-ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/bitlap/iAssets/flutter-ci.yml?branch=master&amp;label=%E6%9E%84%E5%BB%BA%E6%A3%80%E6%9F%A5" alt="主分支 CI 状态"></a>
@@ -24,6 +25,8 @@ iAssets 是支持 iPhone、iPad 和 Android 手机／平板的开源资产管理
 TestFlight 和 Android 内测 APK 可免费体验 Pro。Android 尚未上架 Google Play；App Store 正式版在中国大陆以外地区提供。
 
 ## 主要功能
+
+轻点底部 **＋** 添加当前页面的记录，长按 **＋** 选择其他操作。
 
 - **[AI 投研](docs/ai-explore/README.md)（Pro）**　跟踪公司公告、行业动态和经济指标。可选 **100+ 智能体模板、700+ 预置资讯源**。用自己的模型生成研究报告，点击引用核对原文。免费示例无需密钥，模型和搜索服务可能另行收费。
 - **分析**
