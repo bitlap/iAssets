@@ -1,3 +1,5 @@
+import 'app_press_motion.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
@@ -25,19 +27,32 @@ class AppButtonStyle {
     BuildContext context,
     Set<WidgetState> states,
     Widget? child,
-  ) => AnimatedScale(
-    scale:
-        states.contains(WidgetState.pressed) &&
-            !MediaQuery.disableAnimationsOf(context)
-        ? .98
-        : 1,
-    duration: duration(
-      context,
-      states.contains(WidgetState.pressed) ? 90 : 140,
-    ),
-    curve: Curves.easeOutCubic,
-    child: child,
-  );
+  ) => _content(context, states, child, AppPress.primary);
+
+  static Widget pressedIcon(
+    BuildContext context,
+    Set<WidgetState> states,
+    Widget? child,
+  ) => _content(context, states, child, AppPress.icon);
+
+  static Widget _content(
+    BuildContext context,
+    Set<WidgetState> states,
+    Widget? child,
+    AppPress effect,
+  ) {
+    if (child == null) return const SizedBox.shrink();
+    if (context.findAncestorWidgetOfExactType<AppPressMotion>() != null) {
+      return child;
+    }
+    return AppPressMotion(
+      effect: effect,
+      foreground: true,
+      enabled: !states.contains(WidgetState.disabled),
+      highlighted: states.contains(WidgetState.pressed),
+      child: child,
+    );
+  }
 
   static ButtonStyle base({bool compact = false}) => ButtonStyle(
     minimumSize: WidgetStatePropertyAll(Size(44, compact ? 44 : 48)),

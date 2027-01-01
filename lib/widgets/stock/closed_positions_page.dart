@@ -1,3 +1,4 @@
+import '../common/app_press_motion.dart';
 import '../common/scroll_edges.dart';
 import 'trading_account.dart';
 
@@ -324,7 +325,7 @@ class _HistoryCard extends StatelessWidget {
       ),
       color: AppColors.surface,
       clipBehavior: Clip.antiAlias,
-      child: InkWell(
+      child: appPressTile(
         onTap: onTap,
         child: Padding(
           padding: AppLayout.listCardPadding,

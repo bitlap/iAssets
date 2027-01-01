@@ -91,7 +91,7 @@ class AppFilterTabs<T extends Object> extends StatelessWidget {
                     child: Semantics(
                       selected: i == selected,
                       child: AppTapSurface(
-                        scaleOnPress: false,
+                        effect: AppPress.choice,
                         key: ValueKey(
                           '$prefix-${option is Enum ? option.name : option}',
                         ),

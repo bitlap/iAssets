@@ -1,3 +1,5 @@
+import 'app_press_motion.dart';
+
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
@@ -117,7 +119,8 @@ class ChartPeriodSelector extends StatelessWidget {
                 child: Semantics(
                   button: true,
                   selected: selected == option,
-                  child: InkWell(
+                  child: appPressTile(
+                    effect: AppPress.choice,
                     key: ValueKey('chart-period-${option.name}'),
                     borderRadius: BorderRadius.circular(10),
                     onTap: () => onChanged(option),

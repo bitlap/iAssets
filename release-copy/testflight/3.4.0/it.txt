@@ -1,5 +1,5 @@
-• Trascina verso il basso e verifica che si aggiorni solo l’agente selezionato. Controlla l’indicatore di caricamento e l’orario di aggiornamento.
-• Esporta e reimporta solo le analisi. Verifica che il portafoglio non cambi.
+• Controlla che il menu delle impostazioni e il filtro dei conti si aprano e si chiudano in modo fluido.
+• Tieni premuto il pulsante + in basso, chiudi il menu e tocca + per aggiungere un elemento.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

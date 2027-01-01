@@ -32,6 +32,7 @@ class GlobalDividendPage extends StatefulWidget {
   final String selectedCurrency;
   final Future<void> Function()? onRefresh;
   final bool embedded;
+  final VoidCallback? onEmptyAdd;
   final ValueChanged<StockModel>? onHoldings;
   final ValueChanged<String>? onSecurityHoldings;
 
@@ -44,6 +45,7 @@ class GlobalDividendPage extends StatefulWidget {
     required this.selectedCurrency,
     this.onRefresh,
     this.embedded = false,
+    this.onEmptyAdd,
     this.onHoldings,
     this.onSecurityHoldings,
   });
@@ -115,6 +117,28 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
           if (!r.date.isAfter(now)) r.date.year,
       ?_year,
     }.toList()..sort((a, b) => b.compareTo(a));
+  }
+
+  Widget _emptyRecords() {
+    final add = widget.onEmptyAdd;
+    final showAdd =
+        add != null &&
+        _scope == PositionScope.all &&
+        _filterMarket == null &&
+        _year == null;
+    final message = EmptyStateWidget(
+      icon: Icons.payments_outlined,
+      title: StockConfig.dividendOverviewEmpty,
+      padding: showAdd ? EdgeInsets.zero : const EdgeInsets.all(20),
+    );
+    if (!showAdd) return message;
+    return EmptyAddAction(
+      label: L10n.t(
+        widget.stocks.isEmpty ? 'addStockMethodTitle' : 'dividendAddTitle',
+      ),
+      onAdd: add,
+      child: message,
+    );
   }
 
   GlobalDividendOverview _calculateOverview() {
@@ -281,13 +305,7 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
           slivers: [
             SliverToBoxAdapter(child: header),
             if (items.isEmpty)
-              SliverEmptyState(
-                bottomInset: inset,
-                child: EmptyStateWidget(
-                  icon: Icons.payments_outlined,
-                  title: StockConfig.dividendOverviewEmpty,
-                ),
-              )
+              SliverEmptyState(bottomInset: inset, child: _emptyRecords())
             else ...[
               const SliverToBoxAdapter(child: gap),
               SliverToBoxAdapter(

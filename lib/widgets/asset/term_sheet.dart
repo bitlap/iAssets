@@ -1,3 +1,5 @@
+import '../common/app_press_motion.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
@@ -163,7 +165,7 @@ class _ReceiptFormState extends State<_ReceiptForm> {
       fields: [
         Text(L10n.t('incomeDate'), style: TextStyles.body13Grey),
         const SizedBox(height: AppFormSpacing.label),
-        InkWell(
+        appPressTile(
           onTap: () async {
             final picked = await showDatePickerDialog(
               context,

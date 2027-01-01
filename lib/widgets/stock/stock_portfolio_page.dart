@@ -2626,10 +2626,20 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
           if (sorted.isEmpty)
             SliverEmptyState(
               bottomInset: FloatingBottomBar.contentInset(context),
-              child: EmptyStateWidget(
-                icon: Icons.candlestick_chart_outlined,
-                title: StockConfig.homeEmptyTitle,
-              ),
+              child: stocks.isEmpty
+                  ? EmptyAddAction(
+                      label: L10n.t('addStockMethodTitle'),
+                      onAdd: showAddStockMenu,
+                      child: EmptyStateWidget(
+                        icon: Icons.candlestick_chart_outlined,
+                        title: StockConfig.homeEmptyTitle,
+                        padding: EdgeInsets.zero,
+                      ),
+                    )
+                  : EmptyStateWidget(
+                      icon: Icons.candlestick_chart_outlined,
+                      title: StockConfig.homeEmptyTitle,
+                    ),
             )
           else ...[
             SliverToBoxAdapter(

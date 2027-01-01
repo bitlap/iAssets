@@ -125,6 +125,7 @@ const Map<String, String> stringsKo = {
   "deleteAgentsWarning": "선택한 에이전트의 보고서, 평가, 메모도 삭제되며 복구할 수 없습니다.",
   "exploreAgents": "내 에이전트",
   "exploreAgent": "에이전트 설정",
+  "exploreNoAgents": "아직 에이전트가 없습니다",
   "exploreNew": "새 에이전트",
   "agentPrompts": "에이전트 프롬프트",
   "reportPrompts": "생성 시 사용한 프롬프트",
@@ -1033,6 +1034,7 @@ const Map<String, String> stringsKo = {
   "cryptoRemoveConfirm":
       "이 연결과 iCloud 키체인의 인증 정보를 삭제할까요? 삭제는 다른 기기에도 동기화되며 거래소 계정에는 영향을 주지 않습니다.",
   "cryptoCancel": "취소",
+  "cryptoConnectExchange": "거래소 연결",
   "cryptoEmpty": "연결된 거래소 없음",
   "cryptoEmptyHint": "자산을 보려면 읽기 전용 API를 추가하세요. 아래로 당겨 새로고침하세요.",
   "cryptoNoBalances": "표시할 애셋이 없습니다.",

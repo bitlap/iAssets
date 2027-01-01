@@ -746,7 +746,7 @@ class _NewsState extends State<_News>
             else
               AppTapSurface(
                 key: const ValueKey('latest-report'),
-                scaleOnPress: false,
+                effect: AppPress.row,
                 onTap: () => _report(latest),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,

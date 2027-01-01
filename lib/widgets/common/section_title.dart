@@ -328,7 +328,7 @@ class _UpdateTitle extends StatelessWidget {
                 onTap: toggle,
                 child: AppTapSurface(
                   minimumSize: const Size(44, 44),
-                  scaleOnPress: false,
+                  effect: AppPress.choice,
                   onTap: toggle,
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -380,7 +380,7 @@ class _UpdateTitle extends StatelessWidget {
           onTap: toggle,
           child: AppTapSurface(
             onTap: toggle,
-            scaleOnPress: false,
+            effect: AppPress.choice,
             child: content,
           ),
         );

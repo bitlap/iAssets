@@ -1,5 +1,5 @@
-• Aşağı çektiğinizde yalnızca seçili aracının yenilendiğini doğrulayın. Yükleme göstergesini ve güncelleme saatini kontrol edin.
-• Yalnızca araştırma verilerini dışa aktarıp yeniden içe aktarın. Portföyünüzün değişmediğini doğrulayın.
+• Ayarlar menüsünün ve hesap filtresinin takılmadan açılıp kapandığını kontrol edin.
+• Alttaki + düğmesini basılı tutun, menüyü kapatın ve yeni bir kayıt eklemek için + düğmesine dokunun.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler hesap verilerini içeren biçim 4 yedeklerini içe aktaramaz. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

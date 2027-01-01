@@ -74,6 +74,7 @@ class AppTheme {
       ),
       iconButtonTheme: IconButtonThemeData(
         style: AppButtonStyle.base(compact: true).copyWith(
+          foregroundBuilder: AppButtonStyle.pressedIcon,
           padding: const WidgetStatePropertyAll(EdgeInsets.all(10)),
           shape: const WidgetStatePropertyAll(CircleBorder()),
           overlayColor: WidgetStatePropertyAll(accent.withValues(alpha: .10)),

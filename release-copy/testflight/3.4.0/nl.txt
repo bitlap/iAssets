@@ -1,5 +1,5 @@
-• Trek omlaag en controleer of alleen de geselecteerde agent wordt bijgewerkt. Let op de laadindicator en het tijdstip van de update.
-• Exporteer alleen je analyses en importeer ze opnieuw. Controleer of je portefeuille ongewijzigd blijft.
+• Controleer of het instellingenmenu en het accountfilter soepel openen en sluiten.
+• Houd onderaan de plusknop ingedrukt, sluit het menu en tik op de plusknop om iets toe te voegen.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

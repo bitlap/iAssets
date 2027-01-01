@@ -58,6 +58,7 @@ extension _DashboardPage on AnalysisPageState {
         previous.currency == widget.currency;
     rows.sort((a, b) => a.date.compareTo(b.date));
     return _Dashboard(
+      onAddStock: _firstStockAction,
       onCrypto: widget.onCrypto,
       input: widget.dashboard!,
       stockValuationIssue: widget.stockValuationIssue,
@@ -99,7 +100,9 @@ extension _DashboardPage on AnalysisPageState {
 
 class _Dashboard extends StatefulWidget {
   final VoidCallback? onCrypto;
+  final VoidCallback? onAddStock;
   const _Dashboard({
+    this.onAddStock,
     this.onCrypto,
     required this.input,
     required this.stockValuationIssue,
@@ -384,7 +387,7 @@ class _DashboardState extends State<_Dashboard>
         ),
     ],
   );
-  Widget link(String key, VoidCallback tap) => InkWell(
+  Widget link(String key, VoidCallback tap) => appPressTile(
     onTap: tap,
     child: Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
@@ -815,7 +818,7 @@ class _DashboardState extends State<_Dashboard>
       Color color,
       VoidCallback? tap,
     ) => Expanded(
-      child: InkWell(
+      child: appPressTile(
         onTap: tap,
         child: card([
           FittedBox(
@@ -881,7 +884,7 @@ class _DashboardState extends State<_Dashboard>
     VoidCallback? onTap,
     bool muted = false,
     bool percentage = false,
-  }) => InkWell(
+  }) => appPressTile(
     onTap: onTap,
     child: Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
@@ -1229,7 +1232,7 @@ class _DashboardState extends State<_Dashboard>
               ),
               borderRadius: BorderRadius.circular(inset * 6),
               clipBehavior: Clip.antiAlias,
-              child: InkWell(
+              child: appPressTile(
                 onTap: () => widget.holding(c.stock.securityKey),
                 child: Center(
                   child: Padding(
@@ -1326,7 +1329,7 @@ class _DashboardState extends State<_Dashboard>
             ),
         for (final (index, event) in widget.rows.indexed) ...[
           const SizedBox(height: AppLayout.listItemGap),
-          InkWell(
+          appPressTile(
             onTap: () => widget.calendar(event.date),
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 44),
@@ -1414,6 +1417,8 @@ class _DashboardState extends State<_Dashboard>
           context,
           widget.refresh,
           Icons.insights_outlined,
+          title: widget.onAddStock == null ? 'profitNoData' : 'homeEmptyTitle',
+          onAddStock: widget.onAddStock,
           filters: hidden ? null : _periodFilter(),
         ),
       );

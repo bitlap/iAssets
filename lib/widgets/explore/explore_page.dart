@@ -1,3 +1,4 @@
+import '../common/app_press_motion.dart';
 import '../common/backup_dialog.dart';
 import '../../services/backup_service.dart';
 import '../common/dialog_utils.dart' show InfoDialog, showAppTimePicker;
@@ -1170,18 +1171,21 @@ class _ExplorePageState extends ExplorePageState
         context,
         L10n.t('exploreTitle'),
         home: widget.home,
-        _emptyResults(
-          icon: Icons.smart_toy_outlined,
-          title: L10n.t('profitNoData'),
-          footer: Padding(
-            padding: _pagePadding,
-            child: AppActionButton(
-              key: const ValueKey('new-researcher'),
-              text: L10n.t('exploreNew'),
-              autoLoading: false,
-              onTap: addAgent,
+        CustomScrollView(
+          slivers: [
+            SliverEmptyState(
+              child: EmptyAddAction(
+                key: const ValueKey('new-researcher'),
+                label: L10n.t('exploreNew'),
+                onAdd: addAgent,
+                child: EmptyStateWidget(
+                  icon: Icons.smart_toy_outlined,
+                  title: L10n.t('exploreNoAgents'),
+                  padding: EdgeInsets.zero,
+                ),
+              ),
             ),
-          ),
+          ],
         ),
         actions: [_settingsMenu()],
       );

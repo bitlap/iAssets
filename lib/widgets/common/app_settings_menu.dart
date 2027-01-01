@@ -1,3 +1,5 @@
+import 'app_press_motion.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/l10n.dart';
@@ -74,6 +76,9 @@ class AppSettingsMenu extends StatelessWidget {
       ],
     );
     if (inGlassGroup) return button;
-    return AppGlass(borderRadius: BorderRadius.circular(24), child: button);
+    return AppPressMotion(
+      effect: AppPress.icon,
+      child: AppGlass(borderRadius: BorderRadius.circular(24), child: button),
+    );
   }
 }

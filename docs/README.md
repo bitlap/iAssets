@@ -42,7 +42,7 @@
 
 [默认英文首页](../README.md)和[简体中文首页](../README.zh-CN.md)分别展示对应语言的六张 iPhone、六张 Android 手机图片。Android 下载入口标明内测渠道，README 中 iPad 和 Android 平板只提供截图链接。官网三语页面先切换 iOS／Android，再选择 iPhone／iPad 或 Android 手机／平板，直接展示对应设备的截图，截图语言随页面切换。
 
-[产品描述](../changelog/README.md#产品描述)先列基础功能，再列 Pro 功能。商店、官网和根目录 README 的截图依次展示总览、收益日历、股票、资产预测、加密货币和钱包。[产品官网](https://bitlap.org/iAssets/zh-hans/)使用真实手机与 iPad 界面展示功能和下载入口，构建与部署见[网站维护说明](../site/README.md)。
+[产品描述](../changelog/README.md#产品描述)先列基础功能，再列 Pro 功能。商店素材模板、官网和根目录 README 的截图依次展示股票、资产总览、收益日历、资产预测、加密货币和 AI 投研。[产品官网](https://bitlap.org/iAssets/zh-hans/)使用真实手机与 iPad 界面展示功能和下载入口，构建与部署见[网站维护说明](../site/README.md)。
 
 仓库只保存官网和根目录 README 使用的 72 张界面原图。三种语言、四类设备各有六张，来源与校验值见 [iOS 清单](images/manifest.json)和 [Android 清单](images/android-beta/manifest.json)。商店排版图和验收截图保存在本地 `output/`。
 

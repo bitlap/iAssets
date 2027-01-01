@@ -1,3 +1,4 @@
+import '../common/app_press_motion.dart';
 import '../stock/stock_card_identity.dart';
 import '../stock/trading_account.dart';
 
@@ -44,7 +45,7 @@ class DividendStockSection extends StatelessWidget {
     return Semantics(
       selected: selected,
       button: true,
-      child: InkWell(
+      child: appPressTile(
         onTap: onTap,
         borderRadius: radius,
         child: Container(
@@ -159,7 +160,7 @@ class DividendStockDetails extends StatelessWidget {
                 Flexible(
                   child: Align(
                     alignment: AlignmentDirectional.centerEnd,
-                    child: InkWell(
+                    child: appPressTile(
                       key: const ValueKey('dividend-holdings'),
                       onTap: onHoldings,
                       child: ConstrainedBox(

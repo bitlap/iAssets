@@ -1,3 +1,5 @@
+import '../common/app_press_motion.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../common/app_colors.dart';
@@ -78,7 +80,7 @@ class DividendAccountRow extends StatelessWidget {
     return Semantics(
       selected: selected,
       button: true,
-      child: InkWell(onTap: onTap, borderRadius: radius, child: row),
+      child: appPressTile(onTap: onTap, borderRadius: radius, child: row),
     );
   }
 }

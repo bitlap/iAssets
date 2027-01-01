@@ -1,3 +1,6 @@
+import 'common/app_glass_transition.dart';
+import 'common/app_press_motion.dart';
+
 import 'dart:io' show Platform;
 
 import '../services/icloud_storage.dart';
@@ -1008,7 +1011,7 @@ class _SettingsPageState extends State<SettingsPage> {
     String? trailing,
     VoidCallback? onTap,
   }) {
-    return InkWell(
+    return appPressTile(
       onTap: onTap,
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: AppOptionSpacing.height),
@@ -1034,7 +1037,7 @@ class _SettingsPageState extends State<SettingsPage> {
   }
 
   void _showFeedbackDialog() {
-    showDialog(
+    showAppDialog(
       context: context,
       builder: (ctx) => dialogFrame(
         context: ctx,

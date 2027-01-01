@@ -1,5 +1,5 @@
-• Tarik ke bawah dan pastikan hanya agen yang dipilih yang diperbarui. Periksa indikator pemuatan dan waktu pembaruan.
-• Ekspor lalu impor kembali data riset saja. Pastikan portofolio tidak berubah.
+• Pastikan menu pengaturan dan filter akun dapat dibuka dan ditutup dengan lancar.
+• Tekan lama tombol + di bagian bawah, tutup menu, lalu ketuk + untuk menambahkan item.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

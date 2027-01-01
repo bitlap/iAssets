@@ -1,21 +1,23 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'app_button_style.dart';
 import 'app_colors.dart';
+import 'app_press_motion.dart';
+
+export 'app_press_motion.dart' show AppPress;
 
 /// 自绘操作入口保留原布局，补齐键盘、触摸反馈及可访问按钮语义。
 class AppTapSurface extends StatefulWidget {
   final VoidCallback? onTap;
   final Widget child;
   final BorderRadius borderRadius;
-  final bool scaleOnPress;
+  final AppPress effect;
   final bool? selected;
   final Size minimumSize;
   const AppTapSurface({
     super.key,
     required this.onTap,
     required this.child,
-    this.scaleOnPress = true,
+    this.effect = AppPress.primary,
     this.selected,
     this.minimumSize = const Size(44, 44),
     this.borderRadius = const BorderRadius.all(Radius.circular(12)),
@@ -46,15 +48,10 @@ class _AppTapSurfaceState extends State<AppTapSurface> {
           splashFactory: NoSplash.splashFactory,
           overlayColor: const WidgetStatePropertyAll(Colors.transparent),
           onHighlightChanged: (value) => setState(() => _highlighted = value),
-          child: AnimatedScale(
-            scale:
-                widget.scaleOnPress &&
-                    _highlighted &&
-                    !MediaQuery.disableAnimationsOf(context)
-                ? .98
-                : 1,
-            duration: AppButtonStyle.duration(context, _highlighted ? 90 : 140),
-            curve: Curves.easeOutCubic,
+          child: AppPressMotion(
+            effect: widget.effect,
+            enabled: widget.onTap != null,
+            highlighted: _highlighted,
             child: DecoratedBox(
               position: DecorationPosition.foreground,
               decoration: BoxDecoration(

@@ -1,5 +1,5 @@
-• Træk ned, og tjek, at kun den valgte agent opdateres. Kontrollér indlæsningsindikatoren og tidspunktet for opdateringen.
-• Eksportér kun analyserne, og importér dem igen. Tjek, at porteføljen er uændret.
+• Tjek, at indstillingsmenuen og kontofilteret åbner og lukker uden hakken.
+• Hold plusknappen nederst nede, luk menuen, og tryk på plusknappen for at tilføje en post.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

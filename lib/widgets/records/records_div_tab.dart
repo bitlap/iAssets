@@ -1,3 +1,4 @@
+import '../common/app_press_motion.dart';
 import '../../l10n/l10n.dart';
 import '../common/action_sheet.dart';
 import 'record_card.dart';
@@ -124,7 +125,7 @@ class _DividendRecordsTabState extends State<DividendRecordsTab> {
               onDismissed: (_) {
                 setState(() => allRecords.remove(record));
               },
-              child: InkWell(
+              child: appPressTile(
                 onTap: () => _showEditDividendDialog(context, index, record),
                 child: StockRecordCard(
                   stock: widget.stock,

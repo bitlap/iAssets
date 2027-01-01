@@ -124,6 +124,7 @@ const Map<String, String> stringsTh = {
   "deleteAgentsWarning": "รายงาน การประเมิน และบันทึกของเอเจนต์ที่เลือกจะถูกลบด้วย และไม่สามารถกู้คืนได้",
   "exploreAgents": "เอเจนต์ของฉัน",
   "exploreAgent": "ตั้งค่าเอเจนต์",
+  "exploreNoAgents": "ยังไม่มีเอเจนต์",
   "exploreNew": "เพิ่มเอเจนต์",
   "agentPrompts": "คำสั่งของเอเจนต์",
   "reportPrompts": "คำสั่งที่ใช้สร้างรายงาน",
@@ -1055,6 +1056,7 @@ const Map<String, String> stringsTh = {
   "cryptoRemove": "ถอดการเชื่อมต่อ",
   "cryptoRemoveConfirm": "ลบการเชื่อมต่อนี้และข้อมูลรับรองในพวงกุญแจ iCloud หรือไม่? การลบจะซิงค์ไปยังอุปกรณ์อื่น โดยไม่กระทบบัญชีศูนย์ซื้อขายของคุณ",
   "cryptoCancel": "ยกเลิก",
+  "cryptoConnectExchange": "เชื่อมต่อศูนย์ซื้อขาย",
   "cryptoEmpty": "ไม่มีการเชื่อมต่อการแลกเปลี่ยน",
   "cryptoEmptyHint":
       "เพิ่ม API แบบอ่านอย่างเดียวเพื่อดูเนื้อหา ดึงลงเพื่อรีเฟรช",

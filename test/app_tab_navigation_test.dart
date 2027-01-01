@@ -1,3 +1,4 @@
+import 'package:assets/widgets/common/action_sheet.dart';
 import 'package:assets/ai/feeds/company_agents.dart';
 import 'package:assets/widgets/asset/asset_activity_page.dart';
 import 'package:assets/widgets/common/app_filter_dropdown.dart';
@@ -384,7 +385,13 @@ void main() {
       final capsule = tester.getRect(
         find.descendant(of: bar, matching: find.byType(ClipRRect)).first,
       );
-      final add = tester.getRect(findTooltip('添加'));
+      final add = tester.getRect(
+        findTooltip(
+          width >= 600 && height >= 600
+              ? BottomAddAction.stock.label
+              : AppConfig.btnAdd,
+        ),
+      );
       final gap = height - capsule.bottom;
       expect(add.bottom, closeTo(capsule.bottom, .1));
       if (inset > 0) {
@@ -544,26 +551,42 @@ void main() {
         );
         await tester.pump(const Duration(milliseconds: 10));
       }
-      await tester.tap(findTooltip(AppConfig.btnAdd));
-      await tester.pump();
-      // 文件锁重试同时需要真实 IO 与测试时钟推进；等待可见结果而非固定帧数。
-      for (
-        var attempt = 0;
-        attempt < 1000 &&
-            find.text(AssetConfig.titleAddAsset).evaluate().isEmpty;
-        attempt++
-      ) {
-        await tester.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 10)),
-        );
-        await tester.pump(const Duration(milliseconds: 10));
-      }
-      expect(find.text(AssetConfig.titleAddAsset), findsOneWidget);
-      await tester.pump(const Duration(seconds: 1));
-      await tester.tap(find.byIcon(Icons.close));
-      await tester.pump();
-      await tester.pump(const Duration(seconds: 1));
+      final sheet = find.widgetWithText(
+        AppActionSheet,
+        AssetConfig.titleAddAsset,
+      );
+      final centerAdd = find.widgetWithText(
+        FilledButton,
+        AssetConfig.titleAddAsset,
+      );
+      for (final entry in [
+        findTooltip(
+          width >= 600 ? AssetConfig.titleAddAsset : AppConfig.btnAdd,
+        ),
+        centerAdd,
+      ]) {
+        await tester.tap(entry);
+        await tester.pump();
+        // 文件锁重试同时需要真实 IO 与测试时钟推进；等待可见结果而非固定帧数。
+        for (
+          var attempt = 0;
+          attempt < 1000 && sheet.evaluate().isEmpty;
+          attempt++
+        ) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 10)),
+          );
+          await tester.pump(const Duration(milliseconds: 10));
+        }
+        expect(sheet, findsOneWidget);
+        expect(centerAdd, findsNothing);
+        await tester.pump(const Duration(seconds: 1));
+        await tester.tap(find.byIcon(Icons.close));
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
 
+        expect(centerAdd, findsOneWidget);
+      }
       await select(1);
       await staysSelected(1);
       await select(3);

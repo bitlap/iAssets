@@ -5,7 +5,7 @@
     "stocks": [["Track returns", "by account"], "Compare gains and costs across accounts."],
     "analysis-forecast": [["Explore future", "balances"], "Compare projections with historical data. Pro."],
     "crypto": [["Check crypto", "balances"], "Read-only Binance access with Pro."],
-    "assets": [["Organise cash", "and savings"], "Review balances and recent activity."]
+    "explore": [["AI research", "with sources"], "Check citations with your own model. Pro."]
   },
   "de-DE": {
     "overview": [["Ihr Vermögen", "in Euro"], "Depots und Guthaben im Überblick."],
@@ -13,7 +13,7 @@
     "stocks": [["Depots", "vergleichen"], "Käufe, Kosten und Erträge je Depot verfolgen."],
     "analysis-forecast": [["Szenarien", "vergleichen"], "Prognosen mit früheren Werten prüfen. Mit Pro."],
     "crypto": [["Kryptowerte", "im Blick"], "Binance mit Pro verbinden. Nur Lesezugriff."],
-    "assets": [["Konten", "im Überblick"], "Guthaben und letzte Buchungen prüfen."]
+    "explore": [["KI-Analysen", "mit Quellen"], "Berichte mit eigenem Modell erstellen. Pro."]
   },
   "fr-FR": {
     "overview": [["Votre patrimoine", "en euros"], "Titres et épargne réunis dans une seule vue."],
@@ -21,6 +21,6 @@
     "stocks": [["Vos résultats", "par compte"], "Suivez les frais et les gains de chaque compte."],
     "analysis-forecast": [["Comparez les", "projections"], "Testez les modèles sur votre historique avec Pro."],
     "crypto": [["Vos soldes", "en crypto"], "Accès à Binance en lecture seule avec Pro."],
-    "assets": [["Vos comptes", "au quotidien"], "Consultez les soldes et les dernières opérations."]
+    "explore": [["Analyse par IA", "avec sources"], "Utilisez votre modèle et vérifiez les sources. Pro."]
   }
 }

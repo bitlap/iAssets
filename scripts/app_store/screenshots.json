@@ -1,11 +1,11 @@
 {
   "order": [
+    "stocks",
     "overview",
     "analysis-calendar",
-    "stocks",
     "analysis-forecast",
     "crypto",
-    "assets"
+    "explore"
   ],
   "languages": {
     "zh": {
@@ -46,12 +46,12 @@
           ],
           "caption": "需 Pro · 不提供交易或转账"
         },
-        "assets": {
+        "explore": {
           "title": [
-            "钱包",
-            "按账户管理"
+            "AI 投研",
+            "追踪市场动态"
           ],
-          "caption": "切换卡片或列表，查看余额与最近变动"
+          "caption": "用自己的模型生成报告，核对原文 · Pro"
         }
       }
     },
@@ -93,12 +93,12 @@
           ],
           "caption": "需 Pro · 不提供交易或轉帳"
         },
-        "assets": {
+        "explore": {
           "title": [
-            "錢包",
-            "依帳戶管理"
+            "AI 投資研究",
+            "掌握市場動態"
           ],
-          "caption": "切換卡片或列表，查看餘額與近期異動"
+          "caption": "用自己的模型產生報告，查閱原文 · Pro"
         }
       }
     },
@@ -140,12 +140,12 @@
           ],
           "caption": "Read-only Binance balances with Pro."
         },
-        "assets": {
+        "explore": {
           "title": [
-            "Organize cash",
-            "and savings"
+            "AI Research",
+            "with sources"
           ],
-          "caption": "See balances and recent changes by account."
+          "caption": "Use your own model and check citations · Pro"
         }
       }
     }

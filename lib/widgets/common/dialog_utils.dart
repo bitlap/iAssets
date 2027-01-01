@@ -1,3 +1,4 @@
+import 'app_glass_transition.dart';
 import '../../utils/date_time_util.dart';
 import 'scroll_edges.dart';
 import 'app_glass.dart';
@@ -229,7 +230,7 @@ class InfoDialog extends StatelessWidget {
     String? closeText,
     bool pinClose = false,
   }) {
-    return showDialog(
+    return showAppDialog(
       context: context,
       builder: (_) => InfoDialog(
         title: title,
@@ -315,13 +316,14 @@ class HintRow extends StatelessWidget {
 /// Use the app locale for both the time label and the picker, even when
 /// the device uses a different 12/24-hour preference.
 Future<TimeOfDay?> showAppTimePicker(BuildContext context, int minutes) =>
-    showTimePicker(
+    showAppDialog<TimeOfDay>(
       context: context,
-      initialTime: TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60),
-      builder: (context, child) => MediaQuery(
+      builder: (context) => MediaQuery(
         data: MediaQuery.of(context)
             .copyWith(alwaysUse24HourFormat: AppDateTime.uses24HourFormat),
-        child: child!,
+        child: TimePickerDialog(
+          initialTime: TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60),
+        ),
       ),
     );
 
@@ -332,8 +334,7 @@ Future<DateTime?> showDatePickerDialog(
   DateTime? firstDate,
   DateTime? lastDate,
 }) {
-  return showDatePicker(
-    context: context,
+  final picker = DatePickerDialog(
     initialDate: initialDate,
     firstDate:
         firstDate ??
@@ -345,7 +346,10 @@ Future<DateTime?> showDatePickerDialog(
         (initialDate.isAfter(DateTime(2100, 12, 31))
             ? DateUtils.dateOnly(initialDate)
             : DateTime(2100, 12, 31)),
-    builder: (context, child) {
+  );
+  return showAppDialog<DateTime>(
+    context: context,
+    builder: (context) {
       return Theme(
         data: Theme.of(context).copyWith(
           colorScheme: Theme.of(context).colorScheme.copyWith(
@@ -355,7 +359,7 @@ Future<DateTime?> showDatePickerDialog(
             onSurface: AppColors.textPrimary,
           ),
         ),
-        child: child!,
+        child: picker,
       );
     },
   );

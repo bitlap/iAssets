@@ -13,11 +13,17 @@ String _stockCount(int count) =>
     L10n.t('dividendStockCount').replaceAll('{n}', _count(count));
 
 /// Glass belongs to navigation, never to every row of a long feed.
-Widget _navGlass(Widget child) => AppGlass(
-  shadow: false,
-  borderRadius: BorderRadius.circular(24),
-  child: Material(type: MaterialType.transparency, child: child),
-);
+Widget _navGlass(Widget child) {
+  final glass = AppGlass(
+    shadow: false,
+    borderRadius: BorderRadius.circular(24),
+    child: Material(type: MaterialType.transparency, child: child),
+  );
+
+  return child is IconButton && child.onPressed != null
+      ? AppPressMotion(effect: AppPress.icon, child: glass)
+      : glass;
+}
 
 typedef _ExploreText = ExploreText;
 

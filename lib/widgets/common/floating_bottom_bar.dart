@@ -1,3 +1,8 @@
+import 'package:flutter/services.dart' show HapticFeedback;
+
+import '../../l10n/l10n.dart';
+import 'app_ui.dart';
+import 'app_popup_menu.dart';
 import 'app_borders.dart';
 import 'app_glass.dart';
 
@@ -5,7 +10,21 @@ import 'app_button_style.dart';
 
 import 'package:material_ui/material_ui.dart';
 
-/// 悬浮胶囊栏包含页面标签，并提供独立的圆形添加按钮。
+enum BottomAddAction {
+  agent('exploreNew', Icons.auto_awesome, pro: true),
+  stock('addStockMethodTitle', Icons.show_chart_rounded),
+  dividend('dividendAddTitle', Icons.payments_outlined),
+  asset('titleAddAsset', Icons.account_balance_wallet_outlined),
+  exchange('cryptoConnectExchange', Icons.currency_bitcoin_rounded, pro: true);
+
+  const BottomAddAction(this.key, this.icon, {this.pro = false});
+  final IconData icon;
+  final bool pro;
+  final String key;
+  String get label => L10n.t(key);
+}
+
+/// 悬浮胶囊栏包含页面标签与独立的添加按钮。
 class FloatingBottomBar extends StatefulWidget {
   static const pressedItemScale = 1.4;
   static const pressedBarScale = 1.08;
@@ -14,6 +33,10 @@ class FloatingBottomBar extends StatefulWidget {
   final ValueChanged<int> onSelected;
   final Widget? researchBadge;
   final VoidCallback onAdd;
+  final BottomAddAction? action;
+  final bool hasHoldings;
+  final bool pro;
+  final ValueChanged<BottomAddAction>? onQuickAdd;
 
   const FloatingBottomBar({
     super.key,
@@ -22,6 +45,10 @@ class FloatingBottomBar extends StatefulWidget {
     required this.onSelected,
     this.researchBadge,
     required this.onAdd,
+    this.action,
+    this.hasHoldings = false,
+    this.pro = false,
+    this.onQuickAdd,
   }) : assert(labels.length == 4 || labels.length == 5),
        assert(selectedIndex >= 0 && selectedIndex < labels.length - 1);
 
@@ -83,14 +110,124 @@ class _FloatingBottomBarState extends State<FloatingBottomBar> {
     if (commit) widget.onSelected(index);
   }
 
+  final _addKey = GlobalKey();
+  bool _menuOpen = false;
+  int _addGestureEpoch = 0;
+
+  Future<void> _quickMenu() async {
+    final anchor = _addKey.currentContext;
+    if (anchor == null || _menuOpen) return;
+    _menuOpen = true;
+    HapticFeedback.lightImpact();
+    try {
+      final actions = <BottomAddAction>{
+        ?widget.action,
+        BottomAddAction.stock,
+        if (widget.hasHoldings) BottomAddAction.dividend,
+        BottomAddAction.asset,
+        BottomAddAction.exchange,
+        BottomAddAction.agent,
+      };
+      final selected = await showAppMenu<BottomAddAction>(
+        context: anchor,
+        preferAbove: true,
+        alignEnd: true,
+        constraints: const BoxConstraints(minWidth: 208, maxWidth: 320),
+        items: [
+          for (final action in actions)
+            PopupMenuItem(
+              value: action,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: 10,
+                children: [
+                  Icon(
+                    action.icon,
+                    size: 21,
+                    color: TextStyles.bodyRegular.color,
+                  ),
+                  Flexible(
+                    child: Text(action.label, style: TextStyles.bodyRegular),
+                  ),
+                  if (action.pro && !widget.pro)
+                    Text('Pro', style: TextStyles.body13Grey),
+                ],
+              ),
+            ),
+        ],
+      );
+      if (mounted && selected != null) widget.onQuickAdd?.call(selected);
+    } finally {
+      _menuOpen = false;
+      // 弹出菜单会取消仍按住的指针。关闭时仅重置添加按钮的手势，
+      // 避免未收到抬起事件的长按识别器吞掉下一次短按。
+      if (mounted) setState(() => _addGestureEpoch++);
+    }
+  }
+
+  // 给最宽的操作留出同一块空间，切换标签、连接交易所或新增持仓时导航不移动。
+  double? _actionWidth(
+    BuildContext context,
+    double width,
+    double height,
+    TextStyle style,
+  ) {
+    if (widget.action == null ||
+        Theme.of(context).platform != TargetPlatform.iOS ||
+        MediaQuery.sizeOf(context).shortestSide < 600 ||
+        width < 600) {
+      return null;
+    }
+    final measure = TextPainter(
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      locale: Localizations.maybeLocaleOf(context),
+      maxLines: 1,
+    );
+    var longest = 0.0;
+    try {
+      for (final action in BottomAddAction.values) {
+        measure.text = TextSpan(text: action.label, style: style);
+        measure.layout();
+        if (measure.height > height - 12) return null;
+        if (measure.width > longest) longest = measure.width;
+      }
+    } finally {
+      measure.dispose();
+    }
+    final button = longest.ceilToDouble() + 24 + 6 + 36;
+    // 两侧各 20，间隔 8，导航每项至少 100。
+    return width >= 48 + 100 * (labels.length - 1) + button ? button : null;
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => LayoutBuilder(builder: _buildBar);
+
+  Widget _buildBar(BuildContext context, BoxConstraints bounds) {
     final dark = Theme.brightnessOf(context) == Brightness.dark;
     final highContrast = MediaQuery.highContrastOf(context);
     final accent = dark ? const Color(0xFF5B9CF6) : const Color(0xFF008AFF);
     final foreground = dark ? const Color(0xFFF5F5F7) : const Color(0xFF19181E);
     // 标签字号放大时，添加按钮同步增高，避免与导航胶囊比例失衡。
     final addDiameter = FloatingBottomBar.addButtonDiameter(context);
+    final actionStyle = DefaultTextStyle.of(context).style
+        .merge(TextStyles.appBarTitle)
+        .copyWith(
+          color: foreground,
+          fontWeight: MediaQuery.boldTextOf(context)
+              ? FontWeight.bold
+              : FontWeight.w600,
+        );
+    final actionWidth = _actionWidth(
+      context,
+      bounds.maxWidth,
+      addDiameter,
+      actionStyle,
+    );
+    final actionLabel = actionWidth == null
+        ? labels.last
+        : widget.action!.label;
     final duration = Duration(
       milliseconds: MediaQuery.disableAnimationsOf(context) ? 0 : 240,
     );
@@ -132,7 +269,9 @@ class _FloatingBottomBarState extends State<FloatingBottomBar> {
       child: Center(
         heightFactor: 1,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 560),
+          constraints: BoxConstraints(
+            maxWidth: 560 + (actionWidth ?? addDiameter) - addDiameter,
+          ),
           child: BackdropGroup(
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.end,
@@ -392,22 +531,47 @@ class _FloatingBottomBarState extends State<FloatingBottomBar> {
                 ),
                 const SizedBox(width: 8),
                 Tooltip(
-                  message: labels.last,
+                  key: _addKey,
+                  message: actionLabel,
+                  excludeFromSemantics: true,
                   // 按住是缩放反馈，不用长按提示与按钮争夺手势；鼠标悬停仍可提示。
                   triggerMode: TooltipTriggerMode.manual,
                   child: Semantics(
                     button: true,
-                    label: labels.last,
+                    label: widget.action?.label ?? labels.last,
                     child: _NavigationTab(
+                      key: ValueKey(_addGestureEpoch),
                       onTap: widget.onAdd,
+                      onLongPress: widget.onQuickAdd == null
+                          ? null
+                          : _quickMenu,
+                      pressedScale: actionWidth == null
+                          ? FloatingBottomBar.pressedItemScale
+                          : 1.06,
                       child: glass(
-                        SizedBox.square(
-                          dimension: addDiameter,
-                          child: Center(
-                            child: Icon(
-                              Icons.add_rounded,
-                              size: addDiameter / 2,
-                              color: foreground,
+                        SizedBox(
+                          width: actionWidth ?? addDiameter,
+                          height: addDiameter,
+                          child: ExcludeSemantics(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(
+                                  Icons.add_rounded,
+                                  size: actionWidth == null
+                                      ? addDiameter / 2
+                                      : 24,
+                                  color: foreground,
+                                ),
+                                if (actionWidth != null) ...[
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    actionLabel,
+                                    style: actionStyle,
+                                    maxLines: 1,
+                                  ),
+                                ],
+                              ],
                             ),
                           ),
                         ),
@@ -429,12 +593,17 @@ class _NavigationTab extends StatefulWidget {
   final VoidCallback onTap;
   final Widget child;
   final bool? pressed;
+  final double pressedScale;
+  final VoidCallback? onLongPress;
 
   final ValueChanged<bool>? onPressedChanged;
   const _NavigationTab({
+    super.key,
     required this.onTap,
     required this.child,
     this.pressed,
+    this.onLongPress,
+    this.pressedScale = FloatingBottomBar.pressedItemScale,
     this.onPressedChanged,
   });
 
@@ -483,6 +652,13 @@ class _NavigationTabState extends State<_NavigationTab> {
           return Colors.transparent;
         }),
         onTap: widget.onTap,
+        onLongPress: widget.onLongPress == null
+            ? null
+            : () {
+                _setPressed(false);
+                widget.onLongPress!();
+              },
+        enableFeedback: widget.onLongPress == null,
         onHighlightChanged: (value) {
           if (!_pointerDown) _setPressed(value);
         },
@@ -490,7 +666,7 @@ class _NavigationTabState extends State<_NavigationTab> {
           scale:
               (widget.pressed ?? _pressed) &&
                   !MediaQuery.disableAnimationsOf(context)
-              ? FloatingBottomBar.pressedItemScale
+              ? widget.pressedScale
               : 1,
           duration: AppButtonStyle.duration(
             context,

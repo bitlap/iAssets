@@ -1,3 +1,5 @@
+import '../common/app_press_motion.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
@@ -56,7 +58,8 @@ class _DividendHeaderState extends State<DividendHeader> {
           child: Semantics(
             expanded: expanded,
             button: true,
-            child: InkWell(
+            child: appPressTile(
+              effect: AppPress.choice,
               key: const ValueKey('dividend-filters'),
               onTap: () => setState(() => expanded = !expanded),
               child: Container(

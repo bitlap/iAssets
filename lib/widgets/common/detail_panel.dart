@@ -1,3 +1,5 @@
+import 'app_press_motion.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
@@ -123,7 +125,7 @@ class DetailRow extends StatelessWidget {
       },
     );
     if (onTap == null) return content;
-    return InkWell(
+    return appPressTile(
       onTap: onTap,
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 48),
@@ -234,7 +236,7 @@ Widget detailOption(
   Key? key,
 }) {
   final c = color ?? AppColors.accent;
-  return InkWell(
+  return appPressTile(
     key: key,
     onTap: tap,
     child: Padding(

@@ -1,5 +1,5 @@
-• Przeciągnij w dół i sprawdź, czy odświeża się tylko wybrany agent. Sprawdź wskaźnik ładowania i godzinę aktualizacji.
-• Wyeksportuj tylko analizy i zaimportuj je ponownie. Upewnij się, że portfel pozostał bez zmian.
+• Sprawdź, czy menu ustawień i filtr kont otwierają się i zamykają płynnie.
+• Przytrzymaj przycisk + u dołu ekranu, zamknij menu, a następnie stuknij +, aby dodać wpis.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

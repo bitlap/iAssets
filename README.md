@@ -24,14 +24,14 @@ TestFlight and Android test builds include Pro at no charge. Android is not on G
 
 ## Features
 
-- **Overview** — Check total assets, daily changes and the holdings heatmap. Drag along the [chart](docs/dividend-analysis.md) to see past balances at each day’s saved exchange rates.
-- **Income Calendar** — Check dividends and deposit interest in the [calendar](docs/dividend-analysis.md), record payments by account and compare income year over year.
+- **[AI Research](docs/ai-explore/README.md) (Pro)** — Track company announcements, industry news and economic indicators with **100+ agent templates** and **700+ built-in sources**. Generate reports with your own API key and follow citations to check filings and data. The free demo needs no key. Model and search fees may apply.
+- **Analysis**
+  - **Portfolio overview** — Check total assets, daily changes and the holdings heatmap. Drag along the [chart](docs/dividend-analysis.md) to see past balances at each day’s saved exchange rates.
+  - **Income Calendar** — Check dividends and deposit interest in the [calendar](docs/dividend-analysis.md), record payments by account and compare income year over year.
+  - **Asset forecast (Pro)** — Project balances 3 months to 5 years ahead using daily snapshots. Compare up to five of ten models and [backtest](docs/forecast.md) them against past balances.
 - **Stocks** — Track costs, gains and dividends separately for each [trading account](docs/trading-accounts.md). Review [corporate actions](docs/corporate-actions.md) and keep your trade history after closing a position.
-- **Asset forecast (Pro)** — Project balances 3 months to 5 years ahead using daily snapshots. Compare up to five of ten models and [backtest](docs/forecast.md) them against past balances.
-- **Crypto (Pro)** — View Binance spot, futures and lead trader balances with read-only API access. No trading or transfer permissions are needed. JSON backups exclude credentials.
 - **[Wallet](docs/asset-categories.md)** — View balances and recent activity as cards or a list. The total at the top always includes all accounts, even when you filter by account. Use a nickname or the last four digits to tell cards from the same bank apart. Track interest and set [maturity reminders](docs/asset-categories.md#到期提醒).
-
-**[AI Research](docs/ai-explore/README.md) (Pro)** — Track company announcements, industry news and economic indicators with **100+ agent templates** and **700+ built-in sources**. Generate reports with your own API key and follow citations to check filings and data. The free demo needs no key. Model and search fees may apply.
+  - **Crypto (Pro)** — View Binance spot, futures and lead trader balances with read-only API access. No trading or transfer permissions are needed. JSON backups exclude credentials.
 
 Currency symbols and number separators follow your chosen app language. With the system language setting, they follow your device’s region.
 
@@ -43,27 +43,27 @@ Screenshots use sample data. Select an image to enlarge it.
 
 ### iPhone
 
-| Overview | Income Calendar | Stocks |
+| Stocks | Portfolio overview | Income Calendar |
 | --- | --- | --- |
-| [<img src="docs/images/iphone-17-pro/showcase/en-light-overview.webp" width="220" alt="Overview">](docs/images/iphone-17-pro/showcase/en-light-overview.webp) | [<img src="docs/images/iphone-17-pro/showcase/en-light-analysis-calendar.webp" width="220" alt="Income Calendar">](docs/images/iphone-17-pro/showcase/en-light-analysis-calendar.webp) | [<img src="docs/images/iphone-17-pro/showcase/en-light-stocks.webp" width="220" alt="Stocks">](docs/images/iphone-17-pro/showcase/en-light-stocks.webp) |
+| [<img src="docs/images/iphone-17-pro/showcase/en-light-stocks.webp" width="220" alt="Stocks">](docs/images/iphone-17-pro/showcase/en-light-stocks.webp) | [<img src="docs/images/iphone-17-pro/showcase/en-light-overview.webp" width="220" alt="Portfolio overview">](docs/images/iphone-17-pro/showcase/en-light-overview.webp) | [<img src="docs/images/iphone-17-pro/showcase/en-light-analysis-calendar.webp" width="220" alt="Income Calendar">](docs/images/iphone-17-pro/showcase/en-light-analysis-calendar.webp) |
 
-| Asset forecast · Pro | Crypto · Pro | Wallet |
+| Asset forecast · Pro | Crypto · Pro | AI Research · Pro |
 | --- | --- | --- |
-| [<img src="docs/images/iphone-17-pro/showcase/en-light-analysis-forecast.webp" width="220" alt="Asset forecast · Pro">](docs/images/iphone-17-pro/showcase/en-light-analysis-forecast.webp) | [<img src="docs/images/iphone-17-pro/showcase/en-light-crypto.webp" width="220" alt="Crypto · Pro">](docs/images/iphone-17-pro/showcase/en-light-crypto.webp) | [<img src="docs/images/iphone-17-pro/showcase/en-light-assets.webp" width="220" alt="Wallet">](docs/images/iphone-17-pro/showcase/en-light-assets.webp) |
+| [<img src="docs/images/iphone-17-pro/showcase/en-light-analysis-forecast.webp" width="220" alt="Asset forecast · Pro">](docs/images/iphone-17-pro/showcase/en-light-analysis-forecast.webp) | [<img src="docs/images/iphone-17-pro/showcase/en-light-crypto.webp" width="220" alt="Crypto · Pro">](docs/images/iphone-17-pro/showcase/en-light-crypto.webp) | [<img src="docs/images/iphone-17-pro/showcase/en-light-explore.webp" width="220" alt="AI Research · Pro">](docs/images/iphone-17-pro/showcase/en-light-explore.webp) |
 
-[iPad screenshots](docs/images/ipad-air-13/showcase/en-light-overview.webp) · [More iPhone screenshots](docs/images/iphone-17-pro)
+[iPad screenshots](docs/images/ipad-air-13/showcase/en-light-stocks.webp) · [More iPhone screenshots](docs/images/iphone-17-pro)
 
 ### Android
 
-| Overview | Income Calendar | Stocks |
+| Stocks | Portfolio overview | Income Calendar |
 | --- | --- | --- |
-| [<img src="docs/images/android-beta/phone/en-light-overview.png" width="220" alt="Overview">](docs/images/android-beta/phone/en-light-overview.png) | [<img src="docs/images/android-beta/phone/en-light-analysis-calendar.png" width="220" alt="Income Calendar">](docs/images/android-beta/phone/en-light-analysis-calendar.png) | [<img src="docs/images/android-beta/phone/en-light-stocks.png" width="220" alt="Stocks">](docs/images/android-beta/phone/en-light-stocks.png) |
+| [<img src="docs/images/android-beta/phone/en-light-stocks.png" width="220" alt="Stocks">](docs/images/android-beta/phone/en-light-stocks.png) | [<img src="docs/images/android-beta/phone/en-light-overview.png" width="220" alt="Portfolio overview">](docs/images/android-beta/phone/en-light-overview.png) | [<img src="docs/images/android-beta/phone/en-light-analysis-calendar.png" width="220" alt="Income Calendar">](docs/images/android-beta/phone/en-light-analysis-calendar.png) |
 
-| Asset forecast · Pro | Crypto · Pro | Wallet |
+| Asset forecast · Pro | Crypto · Pro | AI Research · Pro |
 | --- | --- | --- |
-| [<img src="docs/images/android-beta/phone/en-light-analysis-forecast.png" width="220" alt="Asset forecast · Pro">](docs/images/android-beta/phone/en-light-analysis-forecast.png) | [<img src="docs/images/android-beta/phone/en-light-crypto.png" width="220" alt="Crypto · Pro">](docs/images/android-beta/phone/en-light-crypto.png) | [<img src="docs/images/android-beta/phone/en-light-assets.png" width="220" alt="Wallet">](docs/images/android-beta/phone/en-light-assets.png) |
+| [<img src="docs/images/android-beta/phone/en-light-analysis-forecast.png" width="220" alt="Asset forecast · Pro">](docs/images/android-beta/phone/en-light-analysis-forecast.png) | [<img src="docs/images/android-beta/phone/en-light-crypto.png" width="220" alt="Crypto · Pro">](docs/images/android-beta/phone/en-light-crypto.png) | [<img src="docs/images/android-beta/phone/en-light-explore.png" width="220" alt="AI Research · Pro">](docs/images/android-beta/phone/en-light-explore.png) |
 
-[Tablet screenshot](docs/images/android-beta/tablet/en-light-overview.png) · [More Android screenshots](docs/images/android-beta/phone)
+[Tablet screenshot](docs/images/android-beta/tablet/en-light-stocks.png) · [More Android screenshots](docs/images/android-beta/phone)
 
 ## Feedback and community
 

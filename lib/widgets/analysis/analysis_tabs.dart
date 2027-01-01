@@ -287,6 +287,7 @@ class AnalysisTab extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
     selected: selected,
     child: AppTapSurface(
+      effect: AppPress.choice,
       onTap: onTap,
       borderRadius: BorderRadius.circular(14),
       child: Padding(

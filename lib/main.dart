@@ -1101,17 +1101,73 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     }
   }
 
-  void _onAddTap() {
-    switch (_currentIndex) {
-      case _analysisIndex:
-        if (_stockKey.currentState?.stocks.isNotEmpty == true) {
-          _analysisKey.currentState?.showAddDividendPicker();
-        } else {
-          _stockKey.currentState?.showAddStockMenu();
-        }
-      case _stockIndex:
+  BottomAddAction get _addAction => switch (_currentIndex) {
+    _researchIndex => BottomAddAction.agent,
+    _analysisIndex when _stockKey.currentState?.stocks.isNotEmpty == true =>
+      BottomAddAction.dividend,
+    _analysisIndex || _stockIndex => BottomAddAction.stock,
+    _ => _walletCrypto ? BottomAddAction.exchange : BottomAddAction.asset,
+  };
+
+  Future<void> _quickAdd(BottomAddAction action) async {
+    if (action == BottomAddAction.dividend &&
+        _stockKey.currentState?.stocks.isNotEmpty != true) {
+      return;
+    }
+    if (_demo != null && action.pro) {
+      CenterToast.info(
+        context,
+        L10n.t(action == BottomAddAction.agent ? "guideDemo" : "demoCrypto"),
+      );
+      return;
+    }
+    if (action.pro) {
+      final origin = _currentIndex;
+      final revision = _tabTransition;
+      bool active() =>
+          mounted && _currentIndex == origin && _tabTransition == revision;
+      if (!await ensurePro(
+            context,
+            isActive: active,
+            reason: action == BottomAddAction.agent
+                ? ProReason.explore
+                : ProReason.crypto,
+          ) ||
+          !mounted ||
+          !active()) {
+        return;
+      }
+    }
+    final target = switch (action) {
+      BottomAddAction.agent => _researchIndex,
+      BottomAddAction.stock => _stockIndex,
+      BottomAddAction.dividend => _analysisIndex,
+      BottomAddAction.exchange || BottomAddAction.asset => 3,
+    };
+    // PageView 按需挂载。快捷操作先定位到对应页面，复用原有权限和表单。
+    if (target == 3 && _walletCrypto != (action == BottomAddAction.exchange)) {
+      unawaited(_selectWallet(action == BottomAddAction.exchange));
+    }
+    final transition = _tabTransition + (target == _currentIndex ? 0 : 1);
+    if (target != _currentIndex) await _onTabChanged(target);
+    await WidgetsBinding.instance.endOfFrame;
+    if (!mounted ||
+        _currentIndex != target ||
+        transition != _tabTransition ||
+        ModalRoute.isCurrentOf(context) == false ||
+        _addAction != action) {
+      return;
+    }
+    _runAdd(action);
+  }
+
+  void _runAdd(BottomAddAction action) {
+    switch (action) {
+      case BottomAddAction.dividend:
+        _analysisKey.currentState?.showAddDividendPicker();
+      case BottomAddAction.stock:
         _stockKey.currentState?.showAddStockMenu();
-      case _researchIndex:
+      case BottomAddAction.agent:
         if (_demo != null) {
           CenterToast.success(context, L10n.t('guideDemo'));
           return;
@@ -1121,12 +1177,10 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
           return;
         }
         unawaited(_researchKey.currentState?.addAgent());
-      case 3:
-        if (_walletCrypto) {
-          _cryptoKey.currentState?.addConnection();
-        } else {
-          _assetKey.currentState?.showAddAssetPicker();
-        }
+      case BottomAddAction.exchange:
+        _cryptoKey.currentState?.addConnection();
+      case BottomAddAction.asset:
+        _assetKey.currentState?.showAddAssetPicker();
     }
   }
 
@@ -1307,6 +1361,8 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                                 enabled: _currentIndex == _analysisIndex,
                                 child: AnalysisPage(
                                   key: _analysisKey,
+                                  onAddStock: () => _stockKey.currentState
+                                      ?.showAddStockMenu(),
                                   stockValuationIssue: () =>
                                       _stockKey.currentState?.valuationIssue,
                                   dashboard: (
@@ -1476,6 +1532,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   }
 
   Widget _buildBottomTabBar() => FloatingBottomBar(
+    action: _addAction,
     researchBadge: _demo != null
         ? null
         : ListenableBuilder(
@@ -1502,7 +1559,10 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       if (index == _analysisIndex) _analysisKey.currentState?.showOverview();
       unawaited(_onTabChanged(index));
     },
-    onAdd: _onAddTap,
+    hasHoldings: _stockKey.currentState?.stocks.isNotEmpty == true,
+    pro: _demo != null || ProService.instance.isPro,
+    onAdd: () => _runAdd(_addAction),
+    onQuickAdd: _quickAdd,
   );
 }
 

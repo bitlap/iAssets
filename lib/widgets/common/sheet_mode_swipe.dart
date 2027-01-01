@@ -272,7 +272,7 @@ class _SheetModeTabs<M extends Enum> extends StatelessWidget {
                         selected: mode == selected,
                         child: AppTapSurface(
                           key: ValueKey('$prefix-${mode.name}'),
-                          scaleOnPress: false,
+                          effect: AppPress.choice,
                           minimumSize: const Size(
                             0,
                             AppSlidingTabTrack.minSelectionHeight + 2 * inset,

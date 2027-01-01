@@ -1,3 +1,6 @@
+import 'app_glass_transition.dart';
+import 'app_press_motion.dart';
+
 import 'dart:math' as math;
 import 'dart:ui' show SemanticsRole;
 
@@ -6,7 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'app_glass.dart';
 import 'app_button_style.dart';
 
-const appMenuTransitionMs = 180;
+const appMenuTransitionMs = AppGlassTransition.menuMs;
 
 /// 根据菜单实际高度决定展开方向，保留原有 PopupMenuItem 的选择和返回行为。
 Future<T?> showAppMenu<T>({
@@ -75,10 +78,7 @@ Future<T?> showAnchoredPanel<T>({
     barrierLabel: MaterialLocalizations.of(context).menuDismissLabel,
     barrierColor: Colors.transparent,
     transitionDuration: AppButtonStyle.duration(context, appMenuTransitionMs),
-    transitionBuilder: (context, animation, secondary, child) => FadeTransition(
-      opacity: CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
-      child: child,
-    ),
+    transitionBuilder: (_, _, _, child) => child,
     pageBuilder: (context, animation, secondaryAnimation) {
       final media = MediaQuery.of(context);
       final menu = themes.wrap(
@@ -128,11 +128,10 @@ Future<T?> showAnchoredPanel<T>({
           }
           // 从按钮中心展开。菜单的实际高度由布局决定，不用屏幕中线猜方向。
           final center = lastAnchor.center;
-          return ScaleTransition(
-            scale: animation
-                .drive(CurveTween(curve: Curves.easeOutCubic))
-                .drive(Tween(begin: .94, end: 1.0)),
-            alignment: Alignment(
+          return AppGlassTransition(
+            progress: animation,
+            presentation: GlassPresentation.menu,
+            origin: Alignment(
               2 * center.dx / math.max(1, bounds.maxWidth) - 1,
               2 * center.dy / math.max(1, bounds.maxHeight) - 1,
             ),
@@ -272,7 +271,10 @@ class _AppPopupMenuButtonState<T> extends State<AppPopupMenuButton<T>> {
       message: label,
       child: Semantics(
         button: true,
-        child: InkWell(onTap: open, child: widget.child),
+        child: InkWell(
+          onTap: open,
+          child: AppPressMotion(effect: AppPress.choice, child: widget.child!),
+        ),
       ),
     );
   }

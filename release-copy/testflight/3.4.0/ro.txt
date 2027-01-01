@@ -1,5 +1,5 @@
-• Trage în jos și verifică dacă se actualizează doar agentul selectat. Verifică indicatorul de încărcare și ora actualizării.
-• Exportă și importă din nou doar analizele. Verifică dacă portofoliul a rămas neschimbat.
+• Verifică dacă meniul de configurări și filtrul de conturi se deschid și se închid fără întreruperi.
+• Ține apăsat butonul + din partea de jos, închide meniul, apoi atinge + pentru a adăuga un element.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

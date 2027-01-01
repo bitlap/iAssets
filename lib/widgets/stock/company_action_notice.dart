@@ -1,3 +1,5 @@
+import '../common/app_press_motion.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../models/corporate_action.dart';
@@ -114,7 +116,7 @@ class CompanyActionNotice extends StatelessWidget {
   Widget build(BuildContext context) => Material(
     color: item.color.withValues(alpha: AppColors.isDark ? .10 : .07),
     borderRadius: BorderRadius.circular(10),
-    child: InkWell(
+    child: appPressTile(
       borderRadius: BorderRadius.circular(10),
       onTap: item.onTap,
       child: item.compactDividend

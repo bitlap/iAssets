@@ -1,3 +1,4 @@
+import '../common/app_press_motion.dart';
 import 'analysis_amount.dart';
 
 import 'package:intl/intl.dart' show DateFormat, NumberFormat;
@@ -100,7 +101,7 @@ class _AnnualContributionCardState extends State<AnnualContributionCard> {
           Semantics(
             button: true,
             expanded: _expanded,
-            child: InkWell(
+            child: appPressTile(
               key: item.toggleKey,
               borderRadius: radius,
               onTap: () => setState(() => _expanded = !_expanded),
