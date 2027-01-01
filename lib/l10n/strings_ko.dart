@@ -1,6 +1,16 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明.
 // 其余文案仍需母语使用者审校.
 const Map<String, String> stringsKo = {
+  "progressPreparing": "준비 중",
+  "progressScreening": "뉴스 선별 중",
+  "progressReading": "원문 확인 중",
+  "progressWriting": "작성 중",
+  "progressCombining": "종합 중",
+  "progressTrending": "추세 분석 중",
+  "progressSaving": "저장 중",
+  "progressNews": "뉴스 {n}건",
+  "progressOriginals": "원문 {n}건",
+  "progressSources": "출처 {n}개",
   "reportDisplay": "보고서 진행 상황",
   "systemReportProgress": "백그라운드 실행 연장",
   "customReportHint":

@@ -7,6 +7,8 @@ struct ReportActivity: ActivityAttributes {
   struct ContentState: Codable, Hashable {
     var units: Int
     var stage: String
+    // nil for a running activity, including states encoded by previous builds.
+    var succeeded: Bool?
     var fraction: Double { Double(units) / 1000 }
   }
 

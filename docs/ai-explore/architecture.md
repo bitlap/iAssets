@@ -282,8 +282,8 @@ flowchart TB
 
 [iOS 桥接](../../ios/Runner/ExploreBridge.swift)按任务 ID 选择一种展示方式。
 
-- 关闭持续执行、系统拒绝或低于 iOS 26 时，申请短时后台执行。iOS 16.2 起通过 [ActivityKit](../../ios/AssetsWidget/ReportActivityWidget.swift) 更新锁屏和灵动岛。每份报告的开始时间随实时活动创建，SwiftUI 自动计时，进度更新不重置计时。紧凑视图显示已用时间，最小视图保留进度环。iOS 17 起通过 [LiveActivityIntent](../../ios/Shared/ReportActivity.swift) 取消对应任务。实时活动不可用时仍可在 App 内查看和取消。任务结束即移除，重启清理残留活动。
-- iOS 26 起默认开启持续后台执行，按设备保存明确选择。启动时注册 4 个任务标识，新任务立即申请 [BGContinuedProcessingTask](https://developer.apple.com/documentation/backgroundtasks/bgcontinuedprocessingtask)。获准时只显示系统进度。从申请到完成均传入空副标题，单行标题显示报告类型和本地化整数百分比，从 0% 开始。字号和排版由系统控制。进度环使用原始进度，标题仅在整数变化时更新，保存成功后才显示 100%。拒绝或无空位时回退到短时执行，不排队补跑。
+- 关闭持续执行、系统拒绝或低于 iOS 26 时，申请短时后台执行。iOS 16.2 起通过 [ActivityKit](../../ios/AssetsWidget/ReportActivityWidget.swift) 更新锁屏和灵动岛。每份报告的开始时间随实时活动创建，SwiftUI 自动计时，进度更新不重置计时。紧凑视图显示已用时间，最小视图保留进度环。iOS 17 起通过 [LiveActivityIntent](../../ios/Shared/ReportActivity.swift) 取消对应任务。实时活动不可用时仍可在 App 内查看和取消。新报告保存后显示绿勾约 5 秒，失败时显示本地化原因约 8 秒。点击按请求 ID 打开原报告或失败任务。状态更新静默进行，后台成功提醒仍由各类报告开关控制。缓存命中、取消和失效任务立即收起。后台时间不足时提前结束实时活动，锁屏可保留至预定时间。重启清理残留活动。
+- iOS 26 起默认开启持续后台执行，按设备保存明确选择。启动时注册 4 个任务标识，新任务立即申请 [BGContinuedProcessingTask](https://developer.apple.com/documentation/backgroundtasks/bgcontinuedprocessingtask)。获准时只显示系统进度。标题显示报告类型和本地化整数百分比，从 0% 开始。副标题优先显示阶段和批次，按 196 pt 预估宽度保留完整的资讯、原文或来源计数，结束时显示完成状态或失败原因。百分比或副标题变化时更新文字。进度环使用原始进度，成功后才显示 100%。字号和排版由系统控制。拒绝或无空位时回退到短时执行，不排队补跑。
 
 [进度与取消](../../lib/ai/platform/manual_report_session.dart)按筛选批次、来源、原文、撰写、分批汇总和保存阶段推进。综合报告给来源处理预留 80% 的进度，其余用于汇总和保存。进度表示已到达的阶段，不预测剩余时间。自定义实时活动显示本地化报告类型和阶段，不传递来源名、股票、提示词、笔记或正文。
 

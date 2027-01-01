@@ -1,4 +1,4 @@
-• Attiva l’elaborazione continua in background. Avvia ciascuno dei tre tipi di report e torna alla schermata Home. Verifica che tipo e percentuale siano sulla stessa riga fin dall’inizio.
+• Genera tutti e tre i tipi di report. Controlla le fasi e i conteggi sulla schermata di blocco e nella Dynamic Island. Disattiva l’elaborazione prolungata in background e tocca l’attività completata per aprire il report.
 • Avvia due report insieme. Confronta l’allineamento verticale di testo, icona e anello di avanzamento con quello di un solo report.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.

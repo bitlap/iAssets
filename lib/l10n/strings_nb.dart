@@ -1,6 +1,16 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsNb = {
+  "progressPreparing": "Forbereder",
+  "progressScreening": "Filtrerer",
+  "progressReading": "Leser",
+  "progressWriting": "Skriver",
+  "progressCombining": "Samler",
+  "progressTrending": "Analyserer",
+  "progressSaving": "Lagrer",
+  "progressNews": "Nyheter: {n}",
+  "progressOriginals": "Fulltekster: {n}",
+  "progressSources": "Kilder: {n}",
   "reportDisplay": "Rapportstatus",
   "systemReportProgress": "Kjør lenger i bakgrunnen",
   "customReportHint": "Tilpasset visning på Dynamic Island og låst skjerm. Begrenset tid i bakgrunnen.",

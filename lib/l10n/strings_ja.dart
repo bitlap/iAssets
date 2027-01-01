@@ -1,6 +1,16 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsJa = {
+  "progressPreparing": "準備中",
+  "progressScreening": "記事を選別中",
+  "progressReading": "原文を確認中",
+  "progressWriting": "執筆中",
+  "progressCombining": "集約中",
+  "progressTrending": "傾向を分析中",
+  "progressSaving": "保存中",
+  "progressNews": "記事{n}件",
+  "progressOriginals": "原文{n}件",
+  "progressSources": "情報源{n}件",
   "reportDisplay": "レポートの進捗",
   "systemReportProgress": "バックグラウンド処理を延長",
   "customReportHint": "Dynamic Islandとロック画面に独自の進捗を表示します。バックグラウンド処理は短時間に限られます。",

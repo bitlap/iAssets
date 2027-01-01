@@ -1,5 +1,15 @@
 /// 简体中文字符串表
 const Map<String, String> stringsZh = {
+  "progressPreparing": "准备中",
+  "progressScreening": "筛选资讯",
+  "progressReading": "核对原文",
+  "progressWriting": "撰写报告",
+  "progressCombining": "汇总报告",
+  "progressTrending": "分析趋势",
+  "progressSaving": "保存报告",
+  "progressNews": "{n} 条资讯",
+  "progressOriginals": "{n} 篇原文",
+  "progressSources": "{n} 个来源",
   "reportDisplay": "报告进度",
   "systemReportProgress": "持续后台执行",
   "customReportHint": "使用自定义灵动岛和锁屏进度，后台运行时间较短。",

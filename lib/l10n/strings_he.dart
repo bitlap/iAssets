@@ -1,6 +1,16 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsHe = {
+  "progressPreparing": "בהכנה",
+  "progressScreening": "סינון",
+  "progressReading": "קריאה",
+  "progressWriting": "כתיבה",
+  "progressCombining": "סיכום",
+  "progressTrending": "ניתוח",
+  "progressSaving": "שמירה",
+  "progressNews": "חדשות: {n}",
+  "progressOriginals": "טקסטים: {n}",
+  "progressSources": "מקורות: {n}",
   "reportDisplay": "התקדמות הדוח",
   "systemReportProgress": "הארכת הפעילות ברקע",
   "customReportHint":

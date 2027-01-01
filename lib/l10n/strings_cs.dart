@@ -1,6 +1,16 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsCs = {
+  "progressPreparing": "Příprava",
+  "progressScreening": "Výběr",
+  "progressReading": "Čtení",
+  "progressWriting": "Psaní",
+  "progressCombining": "Shrnutí",
+  "progressTrending": "Analýza",
+  "progressSaving": "Ukládání",
+  "progressNews": "Zprávy: {n}",
+  "progressOriginals": "Plné texty: {n}",
+  "progressSources": "Zdroje: {n}",
   "reportDisplay": "Průběh tvorby zprávy",
   "systemReportProgress": "Prodloužit běh na pozadí",
   "customReportHint": "Vlastní ukazatel na Dynamic Islandu a zamčené obrazovce. Omezený čas na pozadí.",

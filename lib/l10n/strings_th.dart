@@ -1,6 +1,16 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsTh = {
+  "progressPreparing": "กำลังเตรียม",
+  "progressScreening": "คัดกรองข่าว",
+  "progressReading": "ตรวจต้นฉบับ",
+  "progressWriting": "เขียนรายงาน",
+  "progressCombining": "สรุปรายงาน",
+  "progressTrending": "วิเคราะห์แนวโน้ม",
+  "progressSaving": "กำลังบันทึก",
+  "progressNews": "ข่าว {n} รายการ",
+  "progressOriginals": "ต้นฉบับ {n} บทความ",
+  "progressSources": "แหล่งข่าว {n} แห่ง",
   "reportDisplay": "ความคืบหน้าของรายงาน",
   "systemReportProgress": "ขยายเวลาทำงานเบื้องหลัง",
   "customReportHint": "แสดงผลแบบกำหนดเองบน Dynamic Island และหน้าจอล็อค เวลาทำงานเบื้องหลังมีจำกัด",

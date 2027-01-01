@@ -433,9 +433,9 @@
     }
   ],
   "review": {
-    "uiSha256": "de122c875558ee3c569756f4acbe1063da83a550e38d93a7d39e8a3f90bd1cb9",
+    "uiSha256": "2b07ddf0b9d8f858aa9d2f6328a413aacc6c3bb27071ef26d10cbf6bceda4428",
     "iosManifestSha256": "a69d011909f240c25c2b29c75e09ca0f66ffac0f57deca5b63810e8b67aab4ab",
     "androidCaptureSha256": "663b564e8622b3d65bb0ebc639a9074682db86683c8cf69511cf743744874fc7",
-    "reason": "三语手机和平板六场景与当前界面一致。智能体多选和投研源修复不改变六个展示页面。"
+    "reason": "已对照双平台手机和平板三语六场景。新增文案仅用于 iOS 报告实时活动，官网和 README 展示页及 Android 内测标识不受影响。"
   }
 }

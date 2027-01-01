@@ -1,4 +1,4 @@
-• Slå fortsat kørsel i baggrunden til. Start hver af de tre rapporttyper, og gå til hjemmeskærmen. Tjek, at rapporttype og procent står på én linje fra starten.
+• Opret alle tre rapporttyper. Tjek trin og antal på låseskærmen og i Dynamic Island. Slå udvidet baggrundsbehandling fra, og tryk på den afsluttede aktivitet for at åbne rapporten.
 • Kør to rapporter samtidig. Sammenlign den lodrette placering af tekst, ikon og statusring med visningen for én rapport.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.

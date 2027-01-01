@@ -77,6 +77,38 @@ private final class ReportActivities {
     }
   }
 
+  private var results: [String: Task<Void, Never>] = [:]
+
+  func showResult(_ id: String, success: Bool, message: String,
+                  release: @escaping @MainActor () -> Void) -> Bool {
+    guard !message.isEmpty, let activity = activities.removeValue(forKey: id) else { return false }
+    let pending = updates.removeValue(forKey: id)
+    pending?.cancel()
+    let state = ReportActivity.ContentState(units: success ? 1000 : 0, stage: message, succeeded: success)
+    let content = ActivityContent(state: state, staleDate: nil)
+    let deadline = Date().addingTimeInterval(success ? 5 : 8)
+    // Ending removes the island immediately. Briefly keep it active without
+    // blocking Dart or sending an alert. On lease expiry only the lock screen remains.
+    results[id] = Task { @MainActor in
+      defer {
+        results.removeValue(forKey: id)
+        release()
+      }
+      await pending?.value
+      if !Task.isCancelled && UIApplication.shared.backgroundTimeRemaining > deadline.timeIntervalSinceNow + 2 {
+        await activity.update(content)
+        let remaining = min(8, max(0, deadline.timeIntervalSinceNow))
+        try? await Task.sleep(nanoseconds: UInt64(remaining * 1_000_000_000))
+      }
+      await activity.end(content, dismissalPolicy: deadline > Date() ? .after(deadline) : .immediate)
+    }
+    return true
+  }
+
+  func expireResult(_ id: String) {
+    results[id]?.cancel()
+  }
+
   func finish(_ id: String) async {
     guard let activity = activities.removeValue(forKey: id) else { return }
     updates.removeValue(forKey: id)?.cancel()
@@ -98,8 +130,12 @@ final class ContinuedReports {
     var finished: Bool?
     let title: String
     let locale: Locale
+    var subtitle: String
+    var displayedSubtitle: String
     var displayedPercent = 0
-    init(_ id: String, title: String, locale: Locale) {
+    init(_ id: String, title: String, subtitle: String, locale: Locale) {
+      self.subtitle = subtitle
+      self.displayedSubtitle = subtitle
       self.id = id
       self.title = title
       self.locale = locale
@@ -149,19 +185,30 @@ final class ContinuedReports {
     return "\(title) · \(value)"
   }
 
-  static func request(identifier: String, title: String, locale: Locale) -> BGContinuedProcessingTaskRequest {
-    // Use the same single-line format before and after the system accepts the task.
+  // The system chooses the final layout. Drop whole trailing metrics before
+  // they crowd the stage or batch counter on a narrow, stacked activity.
+  static func compactSubtitle(_ text: String) -> String {
+    let font = UIFont.preferredFont(forTextStyle: .footnote)
+    var result = text
+    while let separator = result.range(of: " · ", options: .backwards),
+          (result as NSString).size(withAttributes: [.font: font]).width > 196 {
+      result = String(result[..<separator.lowerBound])
+    }
+    return result
+  }
+
+  static func request(identifier: String, title: String, subtitle: String, locale: Locale) -> BGContinuedProcessingTaskRequest {
     let initial = progressTitle(title, percent: 0, locale: locale)
-    let request = BGContinuedProcessingTaskRequest(identifier: identifier, title: initial, subtitle: "")
+    let request = BGContinuedProcessingTaskRequest(identifier: identifier, title: initial, subtitle: subtitle)
     // No queued replay: the existing Dart pipeline is the sole owner of work.
     request.strategy = .fail
     return request
   }
 
-  func begin(_ id: String, title: String, locale: Locale) -> Bool {
+  func begin(_ id: String, title: String, subtitle: String, locale: Locale) -> Bool {
     guard let slot = slots.first(where: { jobs[$0] == nil }) else { return false }
-    let request = Self.request(identifier: slot, title: title, locale: locale)
-    jobs[slot] = Job(id, title: title, locale: locale)
+    let request = Self.request(identifier: slot, title: title, subtitle: subtitle, locale: locale)
+    jobs[slot] = Job(id, title: title, subtitle: subtitle, locale: locale)
     do {
       try BGTaskScheduler.shared.submit(request)
       return true
@@ -171,24 +218,27 @@ final class ContinuedReports {
     }
   }
 
-  func update(_ id: String, _ units: Int64) {
+  func update(_ id: String, _ units: Int64, subtitle: String) {
     guard let job = jobs.values.first(where: { $0.id == id }), job.finished == nil else { return }
     job.units = max(job.units, min(999, units))
+    job.subtitle = Self.compactSubtitle(subtitle)
     publish(job)
   }
 
   private func publish(_ job: Job) {
     guard let task = job.task else { return }
     let percent = Int(job.units / 10)
-    if job.displayedPercent != percent {
+    if job.displayedPercent != percent || job.displayedSubtitle != job.subtitle {
+      job.displayedSubtitle = job.subtitle
       job.displayedPercent = percent
-      task.updateTitle(Self.progressTitle(job.title, percent: percent, locale: job.locale), subtitle: "")
+      task.updateTitle(Self.progressTitle(job.title, percent: percent, locale: job.locale), subtitle: job.subtitle)
     }
     task.progress.completedUnitCount = job.units
   }
 
-  func finish(_ id: String, success: Bool) {
+  func finish(_ id: String, success: Bool, subtitle: String?) {
     guard let (slot, job) = jobs.first(where: { $0.value.id == id }), job.finished == nil else { return }
+    if let subtitle, !subtitle.isEmpty { job.subtitle = subtitle }
     complete(slot, job, success)
   }
 
@@ -198,10 +248,8 @@ final class ContinuedReports {
     jobs.removeValue(forKey: slot)
     task.expirationHandler = nil
     task.progress.cancellationHandler = nil
-    if success {
-      job.units = 1000
-      publish(job)
-    }
+    if success { job.units = 1000 }
+    publish(job)
     task.setTaskCompleted(success: success)
   }
 }
@@ -234,7 +282,10 @@ final class ExploreBridge {
 
   private func beginManualReport(_ id: String = UUID().uuidString) -> String? {
     let task = UIApplication.shared.beginBackgroundTask(withName: "Manual research report") { [weak self] in
-      MainActor.assumeIsolated { self?.endManualReport(id) }
+      MainActor.assumeIsolated {
+        if #available(iOS 16.2, *) { ReportActivities.shared.expireResult(id) }
+        self?.endManualReport(id)
+      }
     }
     guard task != .invalid else { return nil }
     manualReports[id] = task
@@ -452,7 +503,7 @@ final class ExploreBridge {
       // A continued task always provides system UI. Never start a second
       // activity when the scheduler accepts the same report.
       if #available(iOS 26.0, *), UserDefaults.standard.usesSystemReportProgress,
-         ContinuedReports.shared.begin(id, title: args["shortTitle"] as? String ?? title,
+         ContinuedReports.shared.begin(id, title: args["shortTitle"] as? String ?? title, subtitle: subtitle,
                                        locale: (args["locale"] as? String).map { Locale(identifier: $0) } ?? .current) {
         // Distinguish an accepted submission from a short lease or ActivityKit fallback.
         return result("continued:" + id)
@@ -472,7 +523,7 @@ final class ExploreBridge {
       if let id = args["id"] as? String, let units = args["units"] as? Int,
          let subtitle = args["subtitle"] as? String {
         if #available(iOS 26.0, *) {
-          ContinuedReports.shared.update(id, Int64(units))
+          ContinuedReports.shared.update(id, Int64(units), subtitle: subtitle)
         }
         if #available(iOS 16.2, *) {
           ReportActivities.shared.update(id, units: units, stage: subtitle)
@@ -482,9 +533,17 @@ final class ExploreBridge {
     case "endManualReport":
       if let id = args["id"] as? String {
         if #available(iOS 26.0, *) {
-          ContinuedReports.shared.finish(id, success: args["success"] as? Bool == true)
+          ContinuedReports.shared.finish(id, success: args["success"] as? Bool == true,
+                                         subtitle: args["subtitle"] as? String)
         }
-        if #available(iOS 16.2, *) { await ReportActivities.shared.finish(id) }
+        if #available(iOS 16.2, *) {
+          if let message = args["message"] as? String,
+             ReportActivities.shared.showResult(id, success: args["success"] as? Bool == true,
+               message: message, release: { [weak self] in self?.endManualReport(id) }) {
+            return result(nil)
+          }
+          await ReportActivities.shared.finish(id)
+        }
         endManualReport(id)
       }
       result(nil)

@@ -214,7 +214,11 @@ extension ManualReports on ResearchDesk {
         _manual.remove(id);
       }
       _reportStateChanged();
-      await session?.finish(success: current && task.result != null);
+      await session?.finish(
+        success: current && task.result != null,
+        reused: task.reused,
+        failureKey: current ? task.notice ?? task.failure?.key : null,
+      );
       task._session = null;
     }
     return task;

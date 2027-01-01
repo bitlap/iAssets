@@ -6,6 +6,7 @@ import 'package:assets/ai/core/research_limits.dart';
 import 'package:assets/ai/feeds/feed_source.dart';
 import 'package:assets/ai/platform/manual_report_session.dart';
 import 'package:assets/ai/platform/research_channel.dart';
+import 'package:flutter/services.dart' show MethodCall;
 import 'package:flutter/widgets.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -23,6 +24,111 @@ void main() {
     () => messenger.setMockMethodCallHandler(androidReportChannel, null),
   );
   tearDown(() => messenger.setMockMethodCallHandler(exploreChannel, null));
+
+  testWidgets('only fresh custom activities end with one localized result', (
+    tester,
+  ) async {
+    final endings = <Map>[];
+    messenger.setMockMethodCallHandler(exploreChannel, (call) async {
+      final args = call.arguments as Map;
+      if (call.method == 'beginManualReport') {
+        return args['id'] == 'system' ? 'continued:system' : args['id'];
+      }
+      expect(call.method, 'endManualReport');
+      endings.add(args);
+      return null;
+    });
+    for (final id in ['fresh', 'failed', 'cached', 'cancelled', 'system']) {
+      final session = await ManualReportSession.begin(
+        requestId: id,
+        title: 'Report',
+      );
+      await session.finish(
+        success: id != 'cancelled' && id != 'failed',
+        reused: id == 'cached',
+        failureKey: id == 'failed' ? 'operationTimeout' : null,
+      );
+      await session.finish(success: true);
+    }
+    expect(endings, [
+      {'id': 'fresh', 'success': true, 'message': L10n.t('reportCreated')},
+      {'id': 'failed', 'success': false, 'message': L10n.t('operationTimeout')},
+      {'id': 'cached', 'success': true},
+      {'id': 'cancelled', 'success': false},
+      {'id': 'system', 'success': true, 'subtitle': L10n.t('reportCreated')},
+    ]);
+  });
+
+  testWidgets(
+    'continued tasks publish localized stages even at the same percentage',
+    (tester) async {
+      final calls = <MethodCall>[];
+      messenger.setMockMethodCallHandler(exploreChannel, (call) async {
+        calls.add(call);
+        return call.method == 'beginManualReport' ? 'continued:task' : null;
+      });
+      final session = await ManualReportSession.begin(
+        requestId: 'task',
+        title: 'Report',
+      );
+      session.progress('reportReading', fraction: .5, counts: '2/4');
+      session.progress('reportWriting', fraction: .5);
+      session.progress('reportWriting', fraction: .5);
+      await session.finish(failureKey: 'operationTimeout');
+      expect(calls.map((c) => c.arguments['subtitle']), [
+        L10n.t('progressPreparing'),
+        "${L10n.t('progressReading')} · 2/4",
+        L10n.t('progressWriting'),
+        L10n.t('operationTimeout'),
+      ]);
+      expect(calls.last.arguments['success'], false);
+    },
+  );
+
+  testWidgets(
+    'compact iOS report stages keep one batch number in every language',
+    (tester) async {
+      final language = L10n.followSystem ? L10n.langSystem : L10n.currentLang;
+      addTearDown(() => L10n.applyLanguage(language));
+      final updates = <String>[];
+      messenger.setMockMethodCallHandler(exploreChannel, (call) async {
+        if (call.method == 'beginManualReport') return 'continued:task';
+        if (call.method == 'manualReportProgress') {
+          updates.add(call.arguments['subtitle'] as String);
+        }
+        return null;
+      });
+      for (final lang in L10n.languages.keys) {
+        L10n.applyLanguage(lang);
+        final session = await ManualReportSession.begin(
+          requestId: 'task',
+          title: 'Report',
+        );
+        session.segment(0, 1000, index: 1, total: 3);
+        final counts = L10n.t('progressNews').replaceAll('{n}', '10');
+        updates.clear();
+        for (final stage in [
+          'reportWriting',
+          'reportCombining',
+          'reportTrending',
+        ]) {
+          session.progress(
+            stage,
+            counts: '2/3 · long description',
+            compactCounts: counts,
+          );
+        }
+        await session.finish();
+        expect(updates, hasLength(3), reason: lang);
+        for (final line in updates) {
+          expect('/'.allMatches(line), hasLength(1), reason: lang);
+          expect(line, endsWith(' · $counts'));
+          expect(line, isNot(contains('progress')));
+          expect(line, isNot(contains('long description')));
+        }
+      }
+    },
+  );
 
   testWidgets('only pause and resume opens progress, explicit links win', (
     tester,
@@ -292,7 +398,7 @@ void main() {
     session.progress('reportCombining', counts: '12');
     expect(session.units, 884);
     await session.finish();
-    final stage = L10n.t('reportCombining');
+    final stage = L10n.t('progressCombining');
     expect(updates, [
       '884 $stage · 3/3',
       '884 $stage · 1/2',
@@ -318,7 +424,9 @@ void main() {
           expect(args.keys, unorderedEquals(['id', 'units', 'subtitle']));
           expect(
             args['subtitle'],
-            args['units'] == 995 ? L10n.t('reportSaving') : endsWith(' · 2/2'),
+            args['units'] == 995
+                ? L10n.t('progressSaving')
+                : endsWith(' · 2/2'),
           );
           units.add(args['units']);
         } else {

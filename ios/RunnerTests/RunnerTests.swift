@@ -20,12 +20,15 @@ class RunnerTests: XCTestCase {
   }
 
   @MainActor
-  func testContinuedReportUsesSingleLineFromSubmission() throws {
+  func testContinuedReportIncludesStageFromSubmission() throws {
     guard #available(iOS 26.0, *) else { throw XCTSkip("Requires iOS 26") }
-    for title in ["资讯报告", "综合报告", "趋势报告", "News report"] {
-      let request = ContinuedReports.request(identifier: "org.bitlap.assets.report.0", title: title, locale: Locale(identifier: "zh-Hans"))
+    XCTAssertEqual(ContinuedReports.compactSubtitle("撰写报告 · 10 条资讯 · 8 篇原文"), "撰写报告 · 10 条资讯 · 8 篇原文")
+    XCTAssertEqual(ContinuedReports.compactSubtitle("Writing · 2/4 · " + String(repeating: "x", count: 60)), "Writing · 2/4")
+    for title in ["资讯报告", "综合报告", "趋势研究", "News report"] {
+      let stage = title == "News report" ? "Preparing" : "准备中"
+      let request = ContinuedReports.request(identifier: "org.bitlap.assets.report.0", title: title, subtitle: stage, locale: Locale(identifier: "zh-Hans"))
       XCTAssertEqual(request.title, "\(title) · 0%")
-      XCTAssertEqual(request.subtitle, "")
+      XCTAssertEqual(request.subtitle, stage)
       for percent in [0, 1, 45, 99, 100] {
         let label = ContinuedReports.progressTitle(title, percent: percent, locale: Locale(identifier: "zh-Hans"))
         XCTAssertEqual(label, "\(title) · \(percent)%")
@@ -61,6 +64,17 @@ class RunnerTests: XCTestCase {
     let data = try JSONEncoder().encode(state)
     let fields = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
     XCTAssertNil(fields["startedAt"])
+  }
+
+  func testActivityResultStateIsDistinctFromRunningProgress() throws {
+    guard #available(iOS 16.2, *) else { throw XCTSkip("Needs ActivityKit") }
+    typealias State = ReportActivity.ContentState
+    let old = Data(#"{"units":500,"stage":"Reading"}"#.utf8)
+    XCTAssertNil(try JSONDecoder().decode(State.self, from: old).succeeded)
+    for ok in [true, false] {
+      let state = State(units: ok ? 1000 : 0, stage: ok ? "Ready" : "Timeout", succeeded: ok)
+      XCTAssertEqual(try JSONDecoder().decode(State.self, from: JSONEncoder().encode(state)), state)
+    }
   }
 
   func testManualReportBackgroundConfiguration() throws {
