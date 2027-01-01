@@ -13,6 +13,7 @@ import '../core/research_plan.dart';
 import '../core/research_presets.dart';
 
 abstract interface class ResearchStore {
+  Future<void> deleteAgents(Set<String> ids);
   Future<bool> initialized();
   Future<List<ModelProfile>> loadModels();
   Future<bool> isModelReady(ModelProfile model);
@@ -61,6 +62,15 @@ class SqliteResearchStore implements ResearchStore {
       ]);
     }
   }
+
+  // Delete only confirmed IDs. Another window may have added agents since
+  // the directory was opened. Do not rewrite its library or model settings.
+  @override
+  Future<void> deleteAgents(Set<String> ids) => _db.run((db) {
+    for (final id in ids) {
+      ResearchDatabase.remove(db, id);
+    }
+  });
 
   static const _starterVersion = 'library-starters-v2';
 
@@ -277,6 +287,13 @@ class SqliteResearchStore implements ResearchStore {
 /// Demo navigation must never load or modify the real research store.
 class MemoryResearchStore implements ResearchStore {
   List<ResearchAgent>? _agents;
+  @override
+  Future<void> deleteAgents(Set<String> ids) async {
+    _agents = List.unmodifiable(
+      (await load()).where((a) => !ids.contains(a.id)),
+    );
+  }
+
   @override
   Future<bool> initialized() async => _agents != null;
   FeedLibrary? _library;

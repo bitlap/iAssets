@@ -116,6 +116,8 @@ const Map<String, String> stringsIt = {
       "Confrontare con il trimestre precedente per verificare la tendenza.",
   "demoReview": "Distinguere le oscillazioni brevi dalla tendenza di fondo.",
   "exploreTitle": "Ricerca IA",
+  "selectAgents": "Seleziona agenti",
+  "deleteAgentsWarning": "Anche i report, le valutazioni e le note degli agenti selezionati verranno eliminati definitivamente.",
   "exploreAgents": "I miei agenti",
   "exploreAgent": "Impostazioni agente",
   "exploreNew": "Nuovo agente",

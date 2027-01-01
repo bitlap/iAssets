@@ -114,6 +114,8 @@ const Map<String, String> stringsId = {
   "demoMemo": "Bandingkan dengan kuartal lalu untuk memeriksa tren.",
   "demoReview": "Bedakan fluktuasi singkat dari tren jangka panjang.",
   "exploreTitle": "Riset AI",
+  "selectAgents": "Pilih agen",
+  "deleteAgentsWarning": "Laporan, penilaian, dan catatan agen yang dipilih juga akan dihapus secara permanen.",
   "exploreAgents": "Agen saya",
   "exploreAgent": "Pengaturan agen",
   "exploreNew": "Agen baru",

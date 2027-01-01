@@ -116,6 +116,8 @@ const Map<String, String> stringsPl = {
   "demoMemo": "Porównać z poprzednim kwartałem i sprawdzić trend.",
   "demoReview": "Oddzielić krótkie wahania od długoterminowego trendu.",
   "exploreTitle": "Analiza AI",
+  "selectAgents": "Wybierz agentów",
+  "deleteAgentsWarning": "Raporty, oceny i notatki wybranych agentów również zostaną usunięte. Tej operacji nie można cofnąć.",
   "exploreAgents": "Moi agenci",
   "exploreAgent": "Ustawienia agenta",
   "exploreNew": "Nowy agent",

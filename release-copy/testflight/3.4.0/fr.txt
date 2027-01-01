@@ -1,5 +1,5 @@
-• Chargez les données sur l’emploi aux États-Unis. Vérifiez que le taux de chômage et le salaire horaire s’affichent.
-• Associez 5 sources d’actualités et 10 actions à un même agent. Une fois chaque limite atteinte, essayez de remplacer un élément.
+• Actualisez les données sur l’emploi aux États-Unis et vérifiez que les nouvelles demandes hebdomadaires d’allocations chômage s’affichent.
+• Sélectionnez plusieurs agents de test. Annulez la suppression, puis confirmez-la au deuxième essai. Vérifiez que les autres agents sont toujours là.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

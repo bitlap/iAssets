@@ -92,8 +92,14 @@ ETF 模板使用公开资讯，无法保证每只基金都有资金流或持仓�
 
 按实际内容判断来源类型。例如 GDELT 即使返回 RSS，也属于新闻搜索。新增订阅复用规范化 URL、共享缓存和限流，避免重复采集同一份数据。
 
+## 访问异常
+
+- 403 先核对发布方的访问规则和客户端标识，优先改用同一机构的官方订阅。LG Energy Solution 和 American Pacific Mining 的旧 RSS 地址自动使用同站 Atom，沿用原订阅和历史，共享新地址的缓存。
+- 超时、429 和临时服务错误先按限流规则复测。核实长期不可用且无替代时，从预置目录移除，保留用户保存的订阅。
+
 ## 更新目录
 
 1. 逐项核对条款和适用范围，更新目录及取舍记录。新增发布方规则时同步处理署名和例外。
-2. 运行 `flutter test --no-pub scripts/check_explore_feeds.dart`，复核 `output/feed-check.tsv` 后更新解析记录。可用 `FEED_SNAPSHOTS` 指定响应快照目录。
-3. 运行 `flutter test --no-pub test/explore_catalog_test.dart` 核对地址、分类、市场、模板和选择流程。
+2. 运行 `flutter test --no-pub scripts/check_explore_feeds.dart`，复核 `output/feed-check.tsv` 后更新解析记录。异常见 `output/feed-errors.txt`。可用 `FEED_SNAPSHOTS` 指定响应快照目录。
+3. 单独运行 `CHECK_SEC=1 flutter test --no-pub scripts/check_explore_feeds.dart`，复核 `output/sec-check.tsv` 和 `output/sec-errors.txt`。按公司核对申报、持股披露和美元财报。重新有数据时移除对应的 `noUsdFacts` 标记。
+4. 运行 `flutter test --no-pub test/explore_catalog_test.dart` 核对地址、分类、市场、模板和选择流程。

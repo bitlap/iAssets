@@ -118,6 +118,8 @@ const Map<String, String> stringsTr = {
   "demoMemo": "Eğilimi görmek için önceki çeyrekle karşılaştır.",
   "demoReview": "Kısa dalgalanmaları uzun vadeli eğilimden ayır.",
   "exploreTitle": "YZ Analizi",
+  "selectAgents": "Ajanları seç",
+  "deleteAgentsWarning": "Seçilen ajanların raporları, değerlendirmeleri ve notları da kalıcı olarak silinir.",
   "exploreAgents": "Ajanlarım",
   "exploreAgent": "Ajan ayarları",
   "exploreNew": "Yeni ajan",

@@ -113,6 +113,8 @@ const Map<String, String> stringsEl = {
   "demoReview":
       "Διαχωρίστε τις πρόσκαιρες διακυμάνσεις από τη μακροπρόθεσμη τάση.",
   "exploreTitle": "Έρευνα AI",
+  "selectAgents": "Επιλογή πρακτόρων",
+  "deleteAgentsWarning": "Θα διαγραφούν οριστικά και οι αναφορές, οι αξιολογήσεις και οι σημειώσεις των επιλεγμένων πρακτόρων.",
   "exploreAgents": "Οι πράκτορές μου",
   "exploreAgent": "Ρυθμίσεις πράκτορα",
   "exploreNew": "Νέος πράκτορας",

@@ -1,5 +1,5 @@
-• Carica i dati sul lavoro negli Stati Uniti e verifica che compaiano il tasso di disoccupazione e la retribuzione oraria.
-• Collega 5 fonti di notizie e 10 azioni allo stesso agente. Raggiunto ciascun limite, deseleziona una voce e prova a sostituirla.
+• Aggiorna i dati sull’occupazione negli Stati Uniti e verifica che appaiano le nuove richieste settimanali di sussidi di disoccupazione.
+• Seleziona più agenti di prova. Annulla l’eliminazione, poi confermala al secondo tentativo. Verifica che gli altri agenti siano ancora presenti.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

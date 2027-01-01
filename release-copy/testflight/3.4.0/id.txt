@@ -1,5 +1,5 @@
-• Muat data ketenagakerjaan AS. Pastikan tingkat pengangguran dan upah per jam muncul.
-• Hubungkan 5 sumber berita dan 10 saham ke satu agen. Setelah mencapai tiap batas, batalkan satu pilihan dan coba ganti dengan yang lain.
+• Muat ulang data ketenagakerjaan AS dan periksa apakah jumlah klaim awal tunjangan pengangguran mingguan muncul.
+• Pilih beberapa agen uji. Batalkan penghapusan, lalu konfirmasikan pada percobaan kedua. Pastikan agen lainnya tetap ada.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

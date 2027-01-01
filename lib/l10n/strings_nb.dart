@@ -115,6 +115,8 @@ const Map<String, String> stringsNb = {
   "demoMemo": "Sammenlign med forrige kvartal for å se om trenden holder.",
   "demoReview": "Skill kortsiktige svingninger fra den langsiktige trenden.",
   "exploreTitle": "KI-analyse",
+  "selectAgents": "Velg agenter",
+  "deleteAgentsWarning": "Rapporter, vurderinger og notater for de valgte agentene slettes også. Dette kan ikke angres.",
   "exploreAgents": "Mine agenter",
   "exploreAgent": "Agentinnstillinger",
   "exploreNew": "Ny agent",

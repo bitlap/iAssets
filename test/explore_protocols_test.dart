@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:assets/ai/feeds/feed_discovery.dart';
@@ -34,6 +35,100 @@ class _Bulletin extends FeedProtocol {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test(
+    'discovery and saved feeds share verified addresses and client rules',
+    () async {
+      const old = 'https://news.lgensol.com/feed/';
+      const current = '${old}atom/';
+      final seen = <String>[];
+      final service = FeedDiscovery(
+        client: MockClient((request) async {
+          seen.add(request.url.toString());
+          if (request.url.host == 'blog.se.com') {
+            expect(request.headers.containsKey('User-Agent'), isFalse);
+          } else {
+            expect(request.headers['User-Agent'], startsWith('iAssets/'));
+          }
+          return http.Response(
+            '<feed><entry><title>News</title><id>x</id><link href="/1"/><updated>2026-01-01</updated></entry></feed>',
+            200,
+          );
+        }),
+      );
+      addTearDown(service.close);
+      expect(
+        (await service.discover(Uri.parse(old), {})).single.address,
+        current,
+      );
+      expect(await service.discover(Uri.parse(current), {old}), isEmpty);
+      const blog = 'https://blog.se.com/feed/';
+      expect(
+        (await service.discover(Uri.parse(blog), {})).single.address,
+        blog,
+      );
+      expect(seen, [current, current, blog]);
+    },
+  );
+  test(
+    'legacy feeds use the same publisher Atom without changing history',
+    () async {
+      for (final legacy in [
+        'https://news.lgensol.com/feed/',
+        'https://americanpacificmining.com/feed/',
+      ]) {
+        final updated = '${legacy}atom/';
+        var calls = 0;
+        final f = FeedSource(
+          legacy,
+          ResearchBranch.company,
+          client: MockClient((r) async {
+            calls++;
+            expect(r.headers['User-Agent'], startsWith('iAssets/'));
+            expect(r.url.toString(), updated);
+            return http.Response(
+              '<feed><entry><title>News</title><summary>Private text</summary><id>x</id><link href="/1"/><updated>2026-01-01</updated></entry></feed>',
+              200,
+            );
+          }),
+        );
+        expect(
+          (await f.fetch((topicId: '', cursor: null))).events.single.fact,
+          'News',
+        );
+        expect(calls, 1);
+        expect(f.id, researchId('company|$legacy'));
+        expect(
+          f.cacheKey,
+          FeedSource(updated, ResearchBranch.company).cacheKey,
+        );
+        expect(f.excerpts, isEmpty);
+        expect(
+          ResearchPlan.canonicalFeedUrl('$legacy?lang=en'),
+          '$legacy?lang=en',
+        );
+      }
+    },
+  );
+
+  test('legacy encoding must be declared in the XML header', () async {
+    Future<String> read(String xml) => researchRequest(
+      http.Request(
+        'GET',
+        Uri.parse('https://www.eia.gov/rss/todayinenergy.xml'),
+      ),
+      limit: 1024,
+      client: MockClient(
+        (r) async => http.Response.bytes(latin1.encode(xml), 200),
+      ),
+    );
+    const header = '<?xml version="1.0" encoding="ISO-8859-1"?>';
+    expect(await read('$header<rss>München</rss>'), contains('München'));
+    await expectLater(
+      read('<rss>$header München</rss>'),
+      throwsFormatException,
+    );
+  });
+
   test('a registered adapter supports discovery, fetch and persistent agent refresh', () async {
     final protocols = FeedProtocols([
       ...FeedProtocols.standard.adapters,

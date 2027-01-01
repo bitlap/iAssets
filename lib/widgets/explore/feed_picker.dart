@@ -121,18 +121,21 @@ class _FeedPickerState extends State<_FeedPicker> {
                           ScrollViewKeyboardDismissBehavior.onDrag,
                       itemBuilder: (_, i) {
                         final item = results[i];
-                        final saved = widget.saved[item.source.address];
+                        final url = ResearchPlan.canonicalFeedUrl(
+                          item.source.address,
+                        );
+                        final saved = widget.saved[url];
                         final f = widget.linked == null
                             ? item.source
                             : saved ?? item.source;
-                        final inLibrary = widget.inLibrary.contains(f.address);
+                        final inLibrary = widget.inLibrary.contains(url);
                         final full =
                             widget.linked != null &&
                             widget.linked!.length + selected.length >=
                                 ResearchLimits.maxSources &&
                             !selected.contains(f);
                         final disabled =
-                            widget.linked?.contains(f.address) ?? saved != null;
+                            widget.linked?.contains(url) ?? saved != null;
                         return appOptionTile(
                           key: ValueKey(f.address),
                           contentPadding: const EdgeInsets.symmetric(

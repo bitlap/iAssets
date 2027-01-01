@@ -24,7 +24,15 @@ import '../core/research_runtime.dart';
 String researchId(String input) =>
     sha256.convert(utf8.encode(input)).toString();
 
+const researchUserAgent = 'iAssets/1.0 (https://bitlap.org/iAssets/)';
 final feedCooldown = ResearchCooldown<String>();
+
+// RSS and Atom may declare a legacy encoding even without an HTTP charset.
+// Only inspect the XML declaration, never a substring in article content.
+final _latin1Xml = RegExp(
+  r"""^\s*<\?xml\s+[^?>]*\bencoding\s*=\s*["']iso-8859-1["']""",
+  caseSensitive: false,
+);
 
 /// No cookies, credential forwarding, or redirect to another origin.
 Future<String> researchRequest(
@@ -45,6 +53,17 @@ Future<String> researchRequest(
       }.contains(request.url.host)) {
     // Identify official requests with the public support contact.
     request.headers['User-Agent'] = 'iAssets dreamylost@outlook.com';
+  } else if (request.method == 'GET' &&
+      const {
+        'www.eia.gov',
+        'www.rba.gov.au',
+        'www.dol.gov',
+        'news.lgensol.com',
+        'americanpacificmining.com',
+      }.contains(request.url.host)) {
+    // Only change the client identifier on verified hosts. Other publishers
+    // can reject custom reader identifiers even on public feeds.
+    request.headers.putIfAbsent('User-Agent', () => researchUserAgent);
   }
   Future<String> send() async {
     final response = await transport.send(request);
@@ -67,11 +86,12 @@ Future<String> researchRequest(
       buffer.add(chunk);
     }
     final bytes = buffer.takeBytes();
-    if (request.url.host == 'www.sec.gov' &&
-        latin1
-            .decode(bytes.take(100).toList())
-            .toLowerCase()
-            .contains('iso-8859-1')) {
+    if (request.method == 'GET' &&
+        _latin1Xml.hasMatch(
+          latin1.decode(
+            Uint8List.sublistView(bytes, 0, bytes.length.clamp(0, 256)),
+          ),
+        )) {
       return latin1.decode(bytes);
     }
     return utf8.decode(bytes);
@@ -134,7 +154,7 @@ class FeedSource implements ResearchSource {
     if (!ResearchPlan.accepts(address)) {
       throw ArgumentError('Feed');
     }
-    final uri = Uri.parse(address);
+    final uri = Uri.parse(ResearchPlan.canonicalFeedUrl(address));
     if (throttle == null) feedCooldown.check(uri.origin);
     final now = clock();
     final year = OfficialData.year(now);
@@ -156,7 +176,10 @@ class FeedSource implements ResearchSource {
         OfficialData.treasury(address) &&
         now.toUtc().isBefore(DateTime.utc(year, 1, 9, 5));
     Future<SourcePage> send() async {
-      final timeout = Duration(seconds: isSearch || issuer != null ? 20 : 8);
+      final largeFiling = issuer != null || MarketData.ownership(address);
+      final timeout = Duration(
+        seconds: isSearch || largeFiling || SecFilings.matches(uri) ? 20 : 8,
+      );
       final remaining = deadline?.difference(DateTime.now());
       if (remaining != null && remaining <= Duration.zero) {
         throw const HttpException('Refresh expired');
@@ -166,9 +189,9 @@ class FeedSource implements ResearchSource {
         client: client,
         limit: address == MarketData.auctions
             ? 4 * 1024 * 1024
-            : issuer == null
-            ? 1500000
-            : 16 * 1024 * 1024,
+            : largeFiling
+            ? 16 * 1024 * 1024
+            : 1500000,
         timeout: remaining != null && remaining < timeout ? remaining : timeout,
       );
       if (OfficialData.treasury(address)) {
@@ -297,7 +320,7 @@ class FeedSource implements ResearchSource {
     final document = protocols.decode(body);
     final name = document.title.replaceAll(RegExp(r'\s+'), ' ').trim();
     feedTitle = name.isNotEmpty && name.length <= 48 ? name : null;
-    final origin = Uri.parse(address);
+    final origin = Uri.parse(ResearchPlan.canonicalFeedUrl(address));
     final publisher = FeedRights.forFeed(origin);
     final filing = SecFilings.matches(origin);
     if (filing && !name.contains('(${origin.queryParameters['CIK']})')) {

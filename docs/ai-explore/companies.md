@@ -6,13 +6,13 @@
 
 每个智能体最多关联 10 只股票和 5 个资讯源。100 个公司模板优先关联已核实的公司发布或投资者关系订阅，再关联该公司在 SEC EDGAR 的申报、结构化财报、持股披露、专题与行业资讯。半导体、科技、消费、医疗、银行、能源和工业股模板优先关联成分公司的 SEC 申报，剩余名额按主题配给行业数据或公司资料。美国宏观关联美联储政策、BEA 公告、核心 PCE、实际 GDP 和美债名义收益率。GDELT 和 GOV.UK 新闻关键词搜索（如 DBT · Google）仅供选配。CMA 案件订阅仍可预置。保存前可调整，保存后新增来源入库。
 
-[SEC Company Facts](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) 根据公开 CIK 读取 10-Q、10-K、20-F 及修订版中的美元数据。按申报编号和报告期筛选营收、净利润、稀释每股收益、资产、负债、权益、现金、经营现金流和资本开支。季度流量只取单季，不把半年或九个月累计值当成单季。非美元、公司自定义标签和缺失字段不补零。原始申报仍可独立订阅。
+[SEC Company Facts](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) 根据公开 CIK 读取 10-Q、10-K、20-F 及修订版中的美元数据。按申报编号和报告期筛选营收、净利润、稀释每股收益、资产、负债、权益、现金、经营现金流和资本开支。季度流量只取单季，不把半年或九个月累计值当成单季。非美元、公司自定义标签和缺失字段不补零。核验时没有适用美元数据的公司标记为 `noUsdFacts`，模板和推荐保留 EDGAR 原始申报，跳过结构化财报。已有订阅保留历史。有效响应没有适用指标时返回空列表，HTTP 错误仍按实际状态显示。
 
-已有智能体保留原配置，复制时只带入生效的前 5 个资讯源和前 10 只股票。关联美股后，可在关联资讯源中选择「SEC Company Facts · 股票代码」。要替换原有的搜索来源，请在「智能体设置 → 关联资讯源」选择对应的 SEC EDGAR 或公司来源，再取消关联 GDELT。不会自动删除全局来源或改写历史报告。
+已有智能体保留原配置，复制时只带入生效的前 5 个资讯源和前 10 只股票。有适用数据时，可在关联资讯源中选择「SEC Company Facts · 股票代码」。要替换原有的搜索来源，请在「智能体设置 → 关联资讯源」选择对应的 SEC EDGAR 或公司来源，再取消关联 GDELT。不会自动删除全局来源或改写历史报告。
 
 ### 美股申报来源
 
-[公司目录](../../assets/explore/companies.json)按股票代码映射 [SEC 公布的 CIK](https://www.sec.gov/files/company_tickers.json)。2026-12-28 核对 146 个美股条目（含模板样本外的股票），通过 [EDGAR Atom](../../lib/ai/feeds/sec_filings.dart) 逐一验证公司编号，每个来源返回 20 条记录。IR 目录另核对了 APLD、DVLT、ICCM、MARA、VUZI、WKHS 的投资者关系 RSS。并非每家公司都提供独立的 IR 订阅。
+[公司目录](../../assets/explore/companies.json)按股票代码映射 [SEC 公布的 CIK](https://www.sec.gov/files/company_tickers.json)。2027-01-01 逐一核验 146 家美股公司的 438 个接口。全部公司的 [EDGAR 申报](../../lib/ai/feeds/sec_filings.dart)和持股披露均有数据。130 家可提取美元财报，15 家无适用数据，ICICI Bank 的 Company Facts 返回 404。后 16 家只撤下结构化财报推荐。IR 目录另核对了 APLD、DVLT、ICCM、MARA、VUZI、WKHS 的投资者关系 RSS。并非每家公司都提供独立的 IR 订阅。
 
 请求使用预置 CIK，不传持仓。相同公司的不同股类共用一条订阅。标题带公司名称和申报类型，点击进入 SEC 申报索引。申报时间与财报覆盖期间不同，索引页也不代表模型已读完财报。访问规则见 [SEC EDGAR 数据说明](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data)。
 

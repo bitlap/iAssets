@@ -119,7 +119,14 @@ class ResearchPlan {
   /// path case and non-root trailing slashes can carry publisher semantics.
   static String canonicalFeedUrl(String address) {
     final uri = Uri.parse(address).normalizePath();
-    return (uri.path.isEmpty ? uri.replace(path: '/') : uri).toString();
+    final url = (uri.path.isEmpty ? uri.replace(path: '/') : uri).toString();
+    // Keep existing subscription IDs and history. Only these exact legacy
+    // addresses have a verified equivalent on the same publisher's host.
+    return switch (url) {
+      'https://americanpacificmining.com/feed/' ||
+      'https://news.lgensol.com/feed/' => '${url}atom/',
+      _ => url,
+    };
   }
 
   static bool accepts(String s) {

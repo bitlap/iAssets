@@ -100,7 +100,7 @@ class CompanySources {
         }.contains(host)) {
       return 'sourceGovernment';
     }
-    return _cached?._types[url.toString()];
+    return _cached?._types[ResearchPlan.canonicalFeedUrl(url.toString())];
   }
 
   static Future<CompanySources> load() async => _cached ??= await _read();
@@ -150,6 +150,7 @@ class CompanySources {
   List<({FeedSpec feed, MatchKind kind})> _resolve(Json data) {
     final choices = <({FeedSpec feed, MatchKind kind})>[];
     for (final kind in MatchKind.values) {
+      if (kind == MatchKind.facts && data['noUsdFacts'] == true) continue;
       if (kind == MatchKind.facts || kind == MatchKind.ownership) {
         if (data['cik'] case final String cik) {
           choices.add((
@@ -238,15 +239,19 @@ class CompanySources {
     FeedLibrary library, {
     Set<String> exclude = const {},
   }) {
-    final existing = {for (final f in library.values) f.address: f};
+    final existing = {
+      for (final f in library.values)
+        ResearchPlan.canonicalFeedUrl(f.address): f,
+    };
+    final excluded = exclude.map(ResearchPlan.canonicalFeedUrl).toSet();
     final merged = <String, SourceMatch>{};
     for (final stock in stocks) {
       final row = _byListing[listing(stock)];
       if (row == null) continue;
       final picks = _resolved.putIfAbsent(row, () => _resolve(row));
       for (final pick in picks) {
-        final url = pick.feed.address;
-        if (exclude.contains(url)) continue;
+        final url = ResearchPlan.canonicalFeedUrl(pick.feed.address);
+        if (excluded.contains(url)) continue;
         final item = merged.putIfAbsent(
           url,
           () => (

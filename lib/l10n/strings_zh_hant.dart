@@ -107,6 +107,8 @@ const Map<String, String> stringsZhHant = {
   "demoMemo": "下次更新時與上季資料比較，看看趨勢是否延續。",
   "demoReview": "請區分短期波動與長期趨勢。",
   "exploreTitle": "AI 投研",
+  "selectAgents": "選取智慧代理",
+  "deleteAgentsWarning": "所選智慧代理的報告、評價和筆記也會一併刪除，無法復原。",
   "exploreAgents": "我的智慧代理",
   "exploreAgent": "智慧代理設定",
   "exploreNew": "新增智慧代理",

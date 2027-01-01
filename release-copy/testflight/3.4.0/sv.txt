@@ -1,5 +1,5 @@
-• Hämta amerikansk jobbstatistik och kontrollera att arbetslösheten och timlönen visas.
-• Koppla 5 nyhetskällor och 10 aktier till samma agent. När du når respektive gräns kan du avmarkera ett alternativ och prova att välja ett annat.
+• Uppdatera sysselsättningssiffrorna för USA och kontrollera att veckans nya ansökningar om arbetslöshetsersättning visas.
+• Välj flera testagenter. Avbryt först borttagningen och bekräfta den vid nästa försök. Kontrollera att de andra agenterna finns kvar.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

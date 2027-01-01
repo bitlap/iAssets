@@ -113,6 +113,8 @@ const Map<String, String> stringsRo = {
   "demoMemo": "Compară cu trimestrul trecut pentru a verifica tendința.",
   "demoReview": "Separă fluctuațiile scurte de tendința pe termen lung.",
   "exploreTitle": "Analiză IA",
+  "selectAgents": "Selectează agenți",
+  "deleteAgentsWarning": "Se vor șterge definitiv și rapoartele, evaluările și notițele agenților selectați.",
   "exploreAgents": "Agenții mei",
   "exploreAgent": "Setări agent",
   "exploreNew": "Agent nou",

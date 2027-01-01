@@ -112,6 +112,8 @@ const Map<String, String> stringsFr = {
   "demoReview":
       "Distinguer les fluctuations passagères de la tendance de fond.",
   "exploreTitle": "Recherche IA",
+  "selectAgents": "Sélectionner des agents",
+  "deleteAgentsWarning": "Les rapports, avis et notes des agents sélectionnés seront également supprimés. Cette action est irréversible.",
   "exploreAgents": "Mes agents",
   "exploreAgent": "Paramètres de l’agent",
   "exploreNew": "Nouvel agent",

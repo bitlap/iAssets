@@ -114,6 +114,8 @@ const Map<String, String> stringsFi = {
   "demoMemo": "Vertaa edelliseen neljännekseen ja tarkista trendi.",
   "demoReview": "Erota lyhyet vaihtelut pitkän aikavälin trendistä.",
   "exploreTitle": "Tekoälytutkimus",
+  "selectAgents": "Valitse agentit",
+  "deleteAgentsWarning": "Myös valittujen agenttien raportit, arviot ja muistiinpanot poistetaan pysyvästi.",
   "exploreAgents": "Omat agentit",
   "exploreAgent": "Agentin asetukset",
   "exploreNew": "Uusi agentti",

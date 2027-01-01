@@ -117,6 +117,8 @@ const Map<String, String> stringsSv = {
   "demoMemo": "Jämför med förra kvartalet för att se om trenden håller.",
   "demoReview": "Skilj korta svängningar från den långsiktiga trenden.",
   "exploreTitle": "AI-analys",
+  "selectAgents": "Välj agenter",
+  "deleteAgentsWarning": "Rapporter, omdömen och anteckningar för de valda agenterna raderas också. Det går inte att ångra.",
   "exploreAgents": "Mina agenter",
   "exploreAgent": "Agentinställningar",
   "exploreNew": "Ny agent",

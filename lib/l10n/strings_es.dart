@@ -112,6 +112,8 @@ const Map<String, String> stringsEs = {
   "demoReview":
       "Distinguir entre fluctuaciones breves y tendencias a largo plazo.",
   "exploreTitle": "Investigación IA",
+  "selectAgents": "Seleccionar agentes",
+  "deleteAgentsWarning": "También se eliminarán los informes, valoraciones y notas de los agentes seleccionados. Esta acción no se puede deshacer.",
   "exploreAgents": "Mis agentes",
   "exploreAgent": "Ajustes del agente",
   "exploreNew": "Nuevo agente",

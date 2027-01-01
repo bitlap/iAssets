@@ -1,5 +1,5 @@
-• Carregue os dados de emprego dos EUA e verifique se a taxa de desemprego e o salário por hora aparecem.
-• Vincule 5 fontes de notícias e 10 ações ao mesmo agente. Ao atingir cada limite, desmarque um item e tente substituí-lo.
+• Atualize os dados de emprego dos EUA e confira se aparecem os pedidos iniciais de seguro-desemprego da semana.
+• Selecione vários agentes de teste. Cancele a exclusão e depois confirme na segunda tentativa. Confira se os outros agentes foram mantidos.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

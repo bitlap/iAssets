@@ -110,6 +110,8 @@ const Map<String, String> stringsEn = {
   "demoMemo": "Compare with last quarter to see if the trend holds.",
   "demoReview": "Separate short-term moves from longer trends.",
   "exploreTitle": "AI Research",
+  "selectAgents": "Select agents",
+  "deleteAgentsWarning": "This also deletes the selected agents’ reports, feedback and notes. This can’t be undone.",
   "exploreAgents": "My agents",
   "exploreAgent": "Agent settings",
   "exploreNew": "Add agent",

@@ -113,6 +113,8 @@ const Map<String, String> stringsHe = {
   "demoMemo": "להשוות לרבעון הקודם כדי לבדוק אם המגמה נמשכת.",
   "demoReview": "להבחין בין תנודות קצרות למגמה ארוכה.",
   "exploreTitle": "מחקר AI",
+  "selectAgents": "בחירת סוכנים",
+  "deleteAgentsWarning": "גם הדוחות, המשוב וההערות של הסוכנים שנבחרו יימחקו. לא ניתן לבטל פעולה זו.",
   "exploreAgents": "הסוכנים שלי",
   "exploreAgent": "הגדרות סוכן",
   "exploreNew": "סוכן חדש",

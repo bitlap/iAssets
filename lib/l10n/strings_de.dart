@@ -114,6 +114,8 @@ const Map<String, String> stringsDe = {
   "demoReview":
       "Bitte kurzfristige Schwankungen vom langfristigen Trend trennen.",
   "exploreTitle": "KI-Research",
+  "selectAgents": "Agenten auswählen",
+  "deleteAgentsWarning": "Berichte, Bewertungen und Notizen der ausgewählten Agenten werden ebenfalls unwiderruflich gelöscht.",
   "exploreAgents": "Meine Agenten",
   "exploreAgent": "Agenteneinstellungen",
   "exploreNew": "Neuer Agent",
