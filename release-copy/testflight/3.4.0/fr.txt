@@ -1,5 +1,5 @@
-• Changez la région de l’appareil sans modifier la langue de l’app.
-• Vérifiez les séparateurs, la position du symbole monétaire et les fractions d’actions. La devise choisie doit rester la même.
+• Vérifiez les heures locales de publication de l’IPC et du rapport sur l’emploi dans le calendrier économique américain.
+• Testez les rappels 15, 30 et 60 minutes à l’avance. Après chaque changement, les publications simultanées doivent déclencher une seule alerte.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

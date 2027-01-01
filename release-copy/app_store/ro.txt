@@ -27,7 +27,7 @@ Criptomonede (Pro)
 • Vezi activele Binance spot, futures și ale traderului principal prin acces API doar pentru citire.
 
 Analiză IA (Pro)
-• Urmărește știrile și generează rapoarte de cercetare. Utilizarea modelului poate costa suplimentar. Programează separat rapoartele de știri, de sinteză și de tendințe. Generarea automată este dezactivată implicit.
+• Alege din peste 100 de șabloane de agenți și peste 700 de surse de informații. Urmărește știrile și generează rapoarte de cercetare. Utilizarea modelului poate costa suplimentar. Programează separat rapoartele de știri, de sinteză și de tendințe. Generarea automată este dezactivată implicit.
 
 iAssets Pro
 • Folosește gratuit funcțiile de bază sau deblochează Pro prin abonament ori achiziție unică pe viață. Cu Pro poți înregistra acțiuni și active fără limită, adăuga acțiuni personalizate și importa sau exporta date. Conturile eligibile pot încerca planul lunar gratuit timp de 1 lună. Apoi se reînnoiește automat la prețul lunar local. Apple stabilește eligibilitatea.

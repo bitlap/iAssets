@@ -1,5 +1,5 @@
-• Change your device region without changing the app language.
-• Check number separators, currency symbol placement and fractional shares. Your selected currency should stay the same.
+• Check the local release times for CPI and the jobs report in the US economic calendar.
+• Try reminders 15, 30 and 60 minutes ahead. After switching, check that releases at the same time trigger just one alert.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

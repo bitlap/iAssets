@@ -27,7 +27,7 @@ Cryptomonnaies (Pro)
 • Consultez vos actifs Binance au comptant, à terme et de lead trader grâce à un accès API en lecture seule.
 
 Recherche IA (Pro)
-• Suivez l’actualité et générez des rapports d’analyse. Le modèle peut entraîner des frais supplémentaires. Planifiez séparément les rapports d’actualité, de synthèse et de tendances. La génération automatique est désactivée par défaut.
+• Choisissez parmi plus de 100 modèles d’agents et plus de 700 sources d’information. Suivez l’actualité et générez des rapports d’analyse. Le modèle peut entraîner des frais supplémentaires. Planifiez séparément les rapports d’actualité, de synthèse et de tendances. La génération automatique est désactivée par défaut.
 
 iAssets Pro
 • Cinq positions gratuites, comptées par compte. Passez à Pro par abonnement ou achat à vie. Pro permet de suivre un nombre illimité de titres et d’actifs, d’ajouter des titres personnalisés et d’importer ou d’exporter vos données. Les comptes éligibles peuvent essayer l’abonnement mensuel gratuitement pendant 1 mois. Il se renouvelle ensuite automatiquement au tarif mensuel local. Apple détermine l’éligibilité.

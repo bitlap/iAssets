@@ -313,7 +313,13 @@ const Map<String, String> stringsDa = {
   "blsPPI": "Producentprisindeks",
   "blsNFP": "Beskæftigelsesrapport",
   "blsJOLTS": "Ledige stillinger og personaleomsætning",
-  "blsSubscribe": "Abonner på BLS-kalenderen",
+  "blsSubscribe": "Abonner i kalenderen",
+  "blsSubscriptionHint":
+      "Se hele BLS-planen, og administrer påmindelser i kalenderen.",
+  "blsAlert": "Påmindelser i appen",
+  "blsAlertHint": "Én påmindelse for udgivelser på samme tidspunkt.",
+  "blsMinutes": "{n} min.",
+  "blsHour": "1 time",
   "exploreUSEconomic": "Økonomiske nøgletal for USA",
   "researchEconomicDesc": "Følg nye ansøgninger om arbejdsløshedsunderstøttelse, beskæftigelse uden for landbruget, forbrugerpriser, forbrug, BNP og statsobligationsrenter i USA. Skeln mellem faktiske tal, prognoser og revisioner. Gæt ikke på manglende tal.",
   "researchMacroDesc": "Vurder USA’s konjunkturfase ud fra Feds politik, vækst og inflation. Forklar, hvordan et kursskifte kan påvirke aktier, obligationer og dollaren, og hvilke tegn der kan ændre vurderingen.",
@@ -1181,6 +1187,7 @@ const Map<String, String> stringsDa = {
   "proBenefitBackupDetail":
       "Sikkerhedskopier, flyt og gendan dine aktivregistreringer",
   "proBenefitCustom": "Egen aktie",
+  "proExploreCatalog": "Over 100 agentskabeloner og 700 kilder",
   "proBenefitExploreDetail":
       "Følg nyheder og opret analyser. Brug af modellen kan koste ekstra.",
   "proBenefitCustomDetail": "Tilføj dine egne navne, beholdninger og priser",

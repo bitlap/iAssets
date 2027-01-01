@@ -306,7 +306,13 @@ const Map<String, String> stringsRo = {
   "blsPPI": "Indicele prețurilor de producție",
   "blsNFP": "Raport privind ocuparea forței de muncă",
   "blsJOLTS": "Locuri vacante și fluctuația personalului",
-  "blsSubscribe": "Abonează-te la calendarul BLS",
+  "blsSubscribe": "Abonează-te în calendar",
+  "blsSubscriptionHint":
+      "Vezi programul complet al BLS și gestionează alertele în calendar.",
+  "blsAlert": "Mementouri în aplicație",
+  "blsAlertHint": "O singură alertă pentru publicările simultane.",
+  "blsMinutes": "{n} min",
+  "blsHour": "1 oră",
   "exploreUSEconomic": "Indicatori economici SUA",
   "researchEconomicDesc": "Urmărește cererile inițiale de ajutor de șomaj, ocuparea forței de muncă în afara agriculturii, IPC, consumul, PIB-ul și randamentele titlurilor de stat din SUA. Separă datele publicate de previziuni și revizuiri. Nu estima valorile lipsă.",
   "researchMacroDesc": "Evaluează faza ciclului economic din SUA pe baza politicii Fed, a creșterii și a inflației. Explică efectele posibile ale schimbării politicii asupra acțiunilor, obligațiunilor și dolarului și ce semnale ar schimba evaluarea.",
@@ -1177,6 +1183,7 @@ const Map<String, String> stringsRo = {
   "proBenefitBackupDetail":
       "Faceți backup, mutați și restaurați înregistrările dvs. de active",
   "proBenefitCustom": "Acțiune personalizată",
+  "proExploreCatalog": "Peste 100 de șabloane de agenți și 700 de surse",
   "proBenefitExploreDetail": "Urmărește știrile și generează rapoarte de cercetare. Utilizarea modelului poate costa suplimentar.",
   "proBenefitCustomDetail": "Adăugați propriile nume, exploatații și prețuri",
   "proChoosePlan": "Alege-ți planul",

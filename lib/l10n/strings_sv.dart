@@ -316,7 +316,13 @@ const Map<String, String> stringsSv = {
   "blsPPI": "Producentprisindex",
   "blsNFP": "Sysselsättningsrapport",
   "blsJOLTS": "Lediga jobb och personalomsättning",
-  "blsSubscribe": "Prenumerera på BLS-kalendern",
+  "blsSubscribe": "Prenumerera i kalendern",
+  "blsSubscriptionHint":
+      "Se hela BLS-schemat och hantera påminnelser i kalendern.",
+  "blsAlert": "Påminnelser i appen",
+  "blsAlertHint": "En påminnelse för publiceringar vid samma tid.",
+  "blsMinutes": "{n} min",
+  "blsHour": "1 tim",
   "exploreUSEconomic": "Amerikanska nyckeltal",
   "researchEconomicDesc": "Följ nya ansökningar om arbetslöshetsersättning, sysselsättning utanför jordbruket, konsumentprisindex, konsumtion, BNP och statsobligationsräntor i USA. Skilj på utfall, prognoser och revideringar. Gissa inte saknade värden.",
   "researchMacroDesc": "Bedöm USA:s konjunkturläge utifrån Feds politik, tillväxt och inflation. Förklara hur en kursändring kan påverka aktier, obligationer och dollarn och vilka signaler som skulle ändra bedömningen.",
@@ -1186,6 +1192,7 @@ const Map<String, String> stringsSv = {
   "proBenefitBackupDetail":
       "Säkerhetskopiera, flytta och återställ dina tillgångsposter",
   "proBenefitCustom": "Egen aktie",
+  "proExploreCatalog": "Över 100 agentmallar och 700 källor",
   "proBenefitExploreDetail": "Följ nyheter och skapa analyser. Det kan kosta extra att använda modellen.",
   "proBenefitCustomDetail": "Lägg till dina egna namn, innehav och priser",
   "proChoosePlan": "Välj din plan",

@@ -1,5 +1,5 @@
-• Vaihda laitteen aluetta muuttamatta sovelluksen kieltä.
-• Tarkista lukujen erottimet, valuuttamerkin paikka ja osakkeiden murto-osat. Valitun valuutan tulee säilyä ennallaan.
+• Tarkista Yhdysvaltain talouskalenterista kuluttajahintaindeksin ja työllisyysraportin julkaisuajat paikallista aikaa.
+• Kokeile muistutusta 15, 30 ja 60 minuuttia etukäteen. Varmista, että samaan aikaan julkaistavista tiedoista tulee vain yksi ilmoitus.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

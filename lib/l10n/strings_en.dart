@@ -308,7 +308,13 @@ const Map<String, String> stringsEn = {
   "blsPPI": "Producer Price Index",
   "blsNFP": "Employment Situation",
   "blsJOLTS": "Job openings and labor turnover",
-  "blsSubscribe": "Subscribe to the BLS calendar",
+  "blsSubscribe": "Subscribe in your calendar",
+  "blsSubscriptionHint":
+      "Get the full BLS schedule and manage alerts in your calendar.",
+  "blsAlert": "In-app reminders",
+  "blsAlertHint": "Get one alert for releases scheduled at the same time.",
+  "blsMinutes": "{n} min",
+  "blsHour": "1 hour",
   "exploreUSEconomic": "US Economic Data",
   "researchEconomicDesc": "Track US initial jobless claims, nonfarm payrolls, CPI, spending, GDP and Treasury yields. Distinguish actuals, forecasts and revisions. Don’t infer missing figures.",
   "researchMacroDesc": "Assess the US business cycle using Fed policy, growth and inflation. Explain how policy shifts could affect stocks, bonds and the dollar, and what would change your assessment.",
@@ -1217,6 +1223,7 @@ const Map<String, String> stringsEn = {
   "proBenefitBackup": "Import & export",
   "proBenefitBackupDetail": "Back up, move and restore your asset records",
   "proBenefitCustom": "Custom stock",
+  "proExploreCatalog": "100+ agent templates · 700+ built-in sources",
   "proBenefitExploreDetail":
       "Follow news and generate research reports. Model fees may apply.",
   "proBenefitCustomDetail": "Add your own names, holdings and prices",

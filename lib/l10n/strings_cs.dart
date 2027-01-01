@@ -312,7 +312,13 @@ const Map<String, String> stringsCs = {
   "blsPPI": "Index cen výrobců",
   "blsNFP": "Zpráva o zaměstnanosti",
   "blsJOLTS": "Volná místa a fluktuace zaměstnanců",
-  "blsSubscribe": "Odebírat kalendář BLS",
+  "blsSubscribe": "Odebírat v kalendáři",
+  "blsSubscriptionHint":
+      "V kalendáři najdete celý rozvrh BLS a nastavení upozornění.",
+  "blsAlert": "Připomínky v aplikaci",
+  "blsAlertHint": "Na souběžná zveřejnění upozorníme jen jednou.",
+  "blsMinutes": "{n} min",
+  "blsHour": "1 hod.",
   "exploreUSEconomic": "Ekonomická data USA",
   "researchEconomicDesc": "Sledujte nové žádosti o podporu v nezaměstnanosti, zaměstnanost mimo zemědělství, CPI, výdaje, HDP a výnosy státních dluhopisů v USA. Rozlišujte skutečnost, odhady a revize. Chybějící údaje nedoplňujte.",
   "researchMacroDesc": "Určete fázi hospodářského cyklu USA podle politiky Fedu, růstu a inflace. Vysvětlete možný dopad změny politiky na akcie, dluhopisy a dolar a uveďte signály, které by závěr zpochybnily.",
@@ -1182,6 +1188,7 @@ const Map<String, String> stringsCs = {
   "proBenefitBackupDetail":
       "Zálohujte, přesouvejte a obnovujte své záznamy o majetku",
   "proBenefitCustom": "Vlastní akcie",
+  "proExploreCatalog": "Přes 100 šablon agentů a více než 700 zdrojů",
   "proBenefitExploreDetail": "Sledujte zprávy a vytvářejte analýzy. Použití modelu může být zpoplatněno.",
   "proBenefitCustomDetail": "Přidejte vlastní jména, podíly a ceny",
   "proChoosePlan": "Vyberte si svůj plán",

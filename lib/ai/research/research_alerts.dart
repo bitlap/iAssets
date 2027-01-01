@@ -9,6 +9,8 @@ String researchReportKey(String agentId, int reportId) =>
 
 typedef ResearchAlert = ({bool reports, String key});
 
+const ResearchAlert economicAlert = (reports: false, key: 'bls-calendar');
+
 // Internal route only. External payloads always identify an individual task.
 const ResearchAlert continuedReportList = (
   reports: true,
@@ -25,6 +27,7 @@ ResearchAlert? parseResearchAlert(String destination) {
   final parts = destination.split(':');
   if (parts.length != 3 || parts.first != 'explore') return null;
   return switch (parts[1]) {
+    'calendar' when parts.last == 'bls' => economicAlert,
     'task' when _taskPattern.hasMatch(parts.last) => (
       reports: true,
       key: parts.last,

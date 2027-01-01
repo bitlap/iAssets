@@ -311,7 +311,14 @@ const Map<String, String> stringsDe = {
   "blsPPI": "Erzeugerpreisindex",
   "blsNFP": "Arbeitsmarktbericht",
   "blsJOLTS": "Offene Stellen und Personalwechsel",
-  "blsSubscribe": "BLS-Kalender abonnieren",
+  "blsSubscribe": "Im Gerätekalender abonnieren",
+  "blsSubscriptionHint":
+      "Alle BLS-Termine und Erinnerungen im Kalender verwalten.",
+  "blsAlert": "Vorab in der App erinnern",
+  "blsAlertHint":
+      "Bei zeitgleichen Veröffentlichungen gibt es nur eine Erinnerung.",
+  "blsMinutes": "{n} Min.",
+  "blsHour": "1 Std.",
   "exploreUSEconomic": "US-Konjunkturdaten",
   "researchEconomicDesc": "US-Erstanträge auf Arbeitslosenhilfe, Beschäftigung außerhalb der Landwirtschaft, Verbraucherpreisindex, Konsum, BIP und US-Staatsanleiherenditen verfolgen. Istwerte, Prognosen und Revisionen unterscheiden. Fehlende Werte nicht schätzen.",
   "researchMacroDesc": "Den US-Konjunkturzyklus anhand von Fed-Politik, Wachstum und Inflation einordnen. Mögliche Folgen von Kurswechseln für Aktien, Anleihen und den Dollar sowie Gegenargumente erläutern.",
@@ -1183,6 +1190,7 @@ const Map<String, String> stringsDe = {
   "proBenefitBackupDetail":
       "Sichern, verschieben und wiederherstellen Sie Ihre Asset-Datensätze",
   "proBenefitCustom": "Eigene Aktie",
+  "proExploreCatalog": "Über 100 Agentenvorlagen und 700 Quellen",
   "proBenefitExploreDetail": "Nachrichten abonnieren und Analysen erstellen. Für das Modell können zusätzliche Kosten anfallen.",
   "proBenefitCustomDetail":
       "Fügen Sie Ihre eigenen Namen, Bestände und Preise hinzu",

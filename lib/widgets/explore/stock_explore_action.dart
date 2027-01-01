@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, TargetPlatform;
 import 'package:material_ui/material_ui.dart';
 
+import '../../ai/feeds/economic_calendar.dart';
 import '../../ai/research/research_desk.dart';
 import '../../services/pro_service.dart';
 import '../../ai/core/research_plan.dart';
@@ -133,7 +134,9 @@ class StockExploreAction extends StatelessWidget {
         ?.companyName;
     final covered = ModalRoute.isCurrentOf(context) == false;
     final notification = alert != null;
-    final page = demo
+    final page = alert == economicAlert && !demo
+        ? EconomicCalendarPage(EconomicCalendar(ResearchDesk.shared.archive.db))
+        : demo
         ? ExplorePage.preview(holdingName: holdingName)
         : ExplorePage(
             store: const SqliteResearchStore(),

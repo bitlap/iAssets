@@ -313,7 +313,13 @@ const Map<String, String> stringsPl = {
   "blsPPI": "Wskaźnik cen producentów",
   "blsNFP": "Raport o zatrudnieniu",
   "blsJOLTS": "Wolne miejsca pracy i rotacja pracowników",
-  "blsSubscribe": "Subskrybuj kalendarz BLS",
+  "blsSubscribe": "Subskrybuj w kalendarzu",
+  "blsSubscriptionHint":
+      "Zobacz pełny harmonogram BLS i zarządzaj alertami w kalendarzu.",
+  "blsAlert": "Przypomnienia w aplikacji",
+  "blsAlertHint": "Jedno powiadomienie o publikacjach o tej samej porze.",
+  "blsMinutes": "{n} min",
+  "blsHour": "1 godz.",
   "exploreUSEconomic": "Dane gospodarcze USA",
   "researchEconomicDesc": "Śledź nowe wnioski o zasiłek dla bezrobotnych, zatrudnienie poza rolnictwem, CPI, konsumpcję, PKB i rentowność obligacji skarbowych w USA. Rozróżniaj dane opublikowane, prognozy i korekty. Nie szacuj brakujących wartości.",
   "researchMacroDesc": "Oceń fazę cyklu koniunkturalnego w USA na podstawie polityki Fed, wzrostu i inflacji. Wyjaśnij możliwy wpływ zmian polityki na akcje, obligacje i dolara oraz wskaż sygnały, które podważyłyby tę ocenę.",
@@ -1182,6 +1188,7 @@ const Map<String, String> stringsPl = {
   "proBenefitBackupDetail":
       "Twórz kopie zapasowe, przenoś i przywracaj zapisy zasobów",
   "proBenefitCustom": "Własna akcja",
+  "proExploreCatalog": "Ponad 100 szablonów agentów i 700 źródeł",
   "proBenefitExploreDetail": "Śledź wiadomości i twórz raporty. Korzystanie z modelu może wiązać się z dodatkowymi opłatami.",
   "proBenefitCustomDetail": "Dodaj własne nazwy, gospodarstwa i ceny",
   "proChoosePlan": "Wybierz swój plan",

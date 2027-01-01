@@ -84,6 +84,7 @@ class RunnerTests: XCTestCase {
     func request(_ id: String) -> UNNotificationRequest {
       UNNotificationRequest(identifier: id, content: content, trigger: nil)
     }
+    XCTAssertEqual(router.destination(for: request("iAssets.explore.calendar.123"), delivered: now), "explore:calendar:bls")
     let feed = request("iAssets.explore.event.research.feed")
     XCTAssertEqual(router.destination(for: feed, delivered: now), "explore:feed:")
     XCTAssertNil(router.destination(for: feed, delivered: now))

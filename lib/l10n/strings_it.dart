@@ -309,7 +309,13 @@ const Map<String, String> stringsIt = {
   "blsPPI": "Indice dei prezzi alla produzione",
   "blsNFP": "Rapporto sull’occupazione",
   "blsJOLTS": "Posti vacanti e ricambio del personale",
-  "blsSubscribe": "Iscriviti al calendario BLS",
+  "blsSubscribe": "Abbonati nel calendario",
+  "blsSubscriptionHint":
+      "Consulta tutte le date del BLS e gestisci gli avvisi nel calendario.",
+  "blsAlert": "Promemoria nell’app",
+  "blsAlertHint": "Un solo avviso per le pubblicazioni simultanee.",
+  "blsMinutes": "{n} min",
+  "blsHour": "1 ora",
   "exploreUSEconomic": "Indicatori economici USA",
   "researchEconomicDesc": "Monitora le nuove richieste di sussidi di disoccupazione, l’occupazione non agricola, l’indice dei prezzi al consumo, i consumi, il PIL e i rendimenti dei titoli di Stato negli USA. Distingui dati effettivi, previsioni e revisioni senza stimare i valori mancanti.",
   "researchMacroDesc": "Valuta la fase del ciclo economico USA in base alla politica della Fed, alla crescita e all’inflazione. Spiega come una svolta della Fed potrebbe influire su azioni, obbligazioni e dollaro e quali segnali metterebbero in discussione l’analisi.",
@@ -1177,6 +1183,7 @@ const Map<String, String> stringsIt = {
   "proBenefitBackupDetail":
       "Esegui il backup, sposta e ripristina i record delle tue risorse",
   "proBenefitCustom": "Azione personalizzata",
+  "proExploreCatalog": "Oltre 100 modelli di agente e 700 fonti",
   "proBenefitExploreDetail": "Segui le notizie e genera rapporti di ricerca. Il modello può comportare costi aggiuntivi.",
   "proBenefitCustomDetail": "Aggiungi i tuoi nomi, partecipazioni e prezzi",
   "proChoosePlan": "Scegli il tuo piano",

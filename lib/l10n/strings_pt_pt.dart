@@ -303,7 +303,12 @@ const Map<String, String> stringsPtPt = {
   "blsPPI": "Índice de preços no produtor",
   "blsNFP": "Relatório de emprego",
   "blsJOLTS": "Ofertas de emprego e rotação de pessoal",
-  "blsSubscribe": "Subscrever o calendário do BLS",
+  "blsSubscribe": "Subscrever no calendário",
+  "blsSubscriptionHint": "Consulte a agenda completa do BLS e faça a gestão dos avisos no calendário.",
+  "blsAlert": "Lembretes na app",
+  "blsAlertHint": "Um único aviso para publicações à mesma hora.",
+  "blsMinutes": "{n} min",
+  "blsHour": "1 h",
   "exploreUSEconomic": "Indicadores dos EUA",
   "researchEconomicDesc": "Acompanhe os novos pedidos de subsídio de desemprego, o emprego não agrícola, o IPC, o consumo, o PIB e as taxas de rendibilidade das obrigações do Tesouro nos EUA. Distinga dados publicados, previsões e revisões. Não estime valores em falta.",
   "researchMacroDesc": "Avalie a fase do ciclo económico dos EUA à luz da política da Fed, do crescimento e da inflação. Explique o possível impacto de uma mudança de rumo nas ações, nas obrigações e no dólar e que sinais justificariam rever a análise.",
@@ -1177,6 +1182,7 @@ const Map<String, String> stringsPtPt = {
   "proBenefitBackupDetail":
       "Faça cópias de segurança, mova e restaure os seus registos de ativos",
   "proBenefitCustom": "Ação personalizada",
+  "proExploreCatalog": "Mais de 100 modelos de agentes e 700 fontes",
   "proBenefitExploreDetail": "Acompanhe notícias e crie relatórios de análise. A utilização do modelo pode ter custos adicionais.",
   "proBenefitCustomDetail":
       "Adicione os seus próprios nomes, participações e preços",

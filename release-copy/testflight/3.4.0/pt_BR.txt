@@ -1,5 +1,5 @@
-• Altere a região do dispositivo sem mudar o idioma do app.
-• Confira os separadores, a posição do símbolo da moeda e as frações de ações. A moeda selecionada deve continuar a mesma.
+• Confira os horários locais de divulgação do CPI e do relatório de emprego no calendário econômico dos EUA.
+• Teste os lembretes com 15, 30 e 60 minutos de antecedência. Após a troca, divulgações simultâneas devem gerar um único aviso.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

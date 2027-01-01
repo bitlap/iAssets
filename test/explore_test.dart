@@ -975,6 +975,8 @@ void main() {
         tester.widget<ProPage>(find.byType(ProPage)).reason,
         ProReason.explore,
       );
+      expect(find.text(L10n.t('proExploreCatalog')), findsOneWidget);
+      expect(find.text(L10n.t('proReasonExplore')), findsOneWidget);
       expect(find.byType(ExplorePage, skipOffstage: false), findsNothing);
       await tester.pageBack();
       await tester.pumpAndSettle();

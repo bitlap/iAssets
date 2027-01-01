@@ -317,7 +317,13 @@ const Map<String, String> stringsTr = {
   "blsPPI": "Üretici fiyat endeksi",
   "blsNFP": "İstihdam raporu",
   "blsJOLTS": "Açık iş pozisyonları ve iş gücü devri",
-  "blsSubscribe": "BLS takvimine abone ol",
+  "blsSubscribe": "Takvimde abone ol",
+  "blsSubscriptionHint":
+      "BLS takviminin tamamını görüntüleyin ve uyarıları takvimden yönetin.",
+  "blsAlert": "Uygulama içi hatırlatmalar",
+  "blsAlertHint": "Aynı anda açıklanan veriler için tek bildirim alın.",
+  "blsMinutes": "{n} dk.",
+  "blsHour": "1 saat",
   "exploreUSEconomic": "ABD ekonomik verileri",
   "researchEconomicDesc": "ABD’de ilk işsizlik maaşı başvurularını, tarım dışı istihdamı, TÜFE’yi, tüketimi, GSYH’yi ve devlet tahvili getirilerini izleyin. Açıklanan verileri, tahminleri ve revizyonları ayırın. Eksik değerleri tahmin etmeyin.",
   "researchMacroDesc": "Fed politikası, büyüme ve enflasyona göre ABD ekonomisinin döngünün hangi aşamasında olduğunu değerlendirin. Politika değişikliklerinin hisselere, tahvillere ve dolara olası etkilerini ve görüşü değiştirecek sinyalleri açıklayın.",
@@ -1187,6 +1193,7 @@ const Map<String, String> stringsTr = {
   "proBenefitBackupDetail":
       "Varlık kayıtlarınızı yedekleyin, taşıyın ve geri yükleyin",
   "proBenefitCustom": "Özel hisse",
+  "proExploreCatalog": "100’den fazla ajan şablonu ve 700’den fazla kaynak",
   "proBenefitExploreDetail": "Haberleri takip edin ve araştırma raporları oluşturun. Model kullanımı ek ücrete tabi olabilir.",
   "proBenefitCustomDetail":
       "Kendi adlarınızı, varlıklarınızı ve fiyatlarınızı ekleyin",

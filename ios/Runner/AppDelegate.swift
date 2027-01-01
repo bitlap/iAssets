@@ -18,7 +18,9 @@ struct NotificationTapRouter {
     let destination: String
     if id.hasPrefix(ExploreBridge.prefix) {
       let key = request.content.userInfo["targetKey"] as? String ?? ""
-      if id == ExploreBridge.prefix + "event.research.feed" {
+      if id.hasPrefix(ExploreBridge.prefix + "calendar.") {
+        destination = "explore:calendar:bls"
+      } else if id == ExploreBridge.prefix + "event.research.feed" {
         destination = "explore:feed:" + key
       } else if id == ExploreBridge.prefix + "event.research.reports" {
         destination = "explore:reports:" + key
@@ -935,6 +937,34 @@ private enum MaturityNotifications {
         result(try await center.requestAuthorization(options: [.alert, .sound, .badge]))
       case "settings":
         result(await UIApplication.shared.open(URL(string: UIApplication.openNotificationSettingsURLString)!))
+      case "economic":
+        guard let rows = call.arguments as? [[String: String]], rows.count <= 12 else {
+          throw CocoaError(.coderInvalidValue)
+        }
+        let scope = ExploreBridge.prefix + "calendar."
+        let pending = await center.pendingNotificationRequests()
+        let old = pending.map(\.identifier).filter { $0.hasPrefix(scope) }
+        let capacity = max(0, 64 - pending.count + old.count)
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        var keep = Set<String>()
+        for row in rows.prefix(capacity) {
+          guard let key = row["event"], let value = row["time"], let ms = Double(value),
+                let title = row["title"], let body = row["body"] else { throw CocoaError(.coderInvalidValue) }
+          let date = Date(timeIntervalSince1970: ms / 1000)
+          if date <= Date() { continue }
+          let id = scope + key
+          keep.insert(id)
+          let content = UNMutableNotificationContent()
+          content.title = title
+          content.body = body
+          content.sound = .default
+          let components = calendar.dateComponents([.calendar, .timeZone, .year, .month, .day, .hour, .minute, .second], from: date)
+          let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
+          try await center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
+        }
+        center.removePendingNotificationRequests(withIdentifiers: old.filter { !keep.contains($0) })
+        result(nil)
       case "schedule":
         guard let rows = call.arguments as? [[String: String]] else { throw CocoaError(.coderInvalidValue) }
         let old = await center.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(prefix) }

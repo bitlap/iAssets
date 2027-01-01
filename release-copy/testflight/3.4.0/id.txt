@@ -1,5 +1,5 @@
-• Ubah wilayah perangkat tanpa mengubah bahasa aplikasi.
-• Periksa pemisah angka, posisi simbol mata uang, dan tampilan pecahan saham. Mata uang yang dipilih harus tetap sama.
+• Periksa waktu setempat untuk rilis IHK dan laporan ketenagakerjaan di kalender ekonomi AS.
+• Coba pengingat 15, 30, dan 60 menit sebelumnya. Setelah diubah, pastikan rilis bersamaan hanya memicu satu notifikasi.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

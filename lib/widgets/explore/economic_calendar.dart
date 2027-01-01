@@ -3,19 +3,57 @@ part of 'explore_page.dart';
 void _openCalendar(BuildContext context, ResearchDesk desk) {
   ResearchNavigation.of(context).push<void>(
     'bls-calendar',
-    (_) => EconomicCalendarPage(EconomicCalendar(desk.archive.db)),
+    (_) => EconomicCalendarPage(
+      EconomicCalendar(desk.archive.db),
+      demo: desk.transient,
+    ),
   );
 }
 
 class EconomicCalendarPage extends StatefulWidget {
-  const EconomicCalendarPage(this.calendar, {super.key});
+  const EconomicCalendarPage(this.calendar, {this.demo = false, super.key});
+  final bool demo;
   final EconomicCalendar calendar;
   @override
   State<EconomicCalendarPage> createState() => _EconomicCalendarPageState();
 }
 
 class _EconomicCalendarPageState extends State<EconomicCalendarPage> {
-  late Future<Schedule> schedule = widget.calendar.load();
+  late final reminders = EconomicReminders(widget.calendar);
+  late Future<Schedule> schedule = _load();
+  int minutes = 0;
+  bool saving = false;
+
+  Future<Schedule> _load() async {
+    if (!widget.demo) minutes = await reminders.minutes();
+    final data = await widget.calendar.load();
+    if (minutes != 0) {
+      try {
+        await reminders.sync(data.dates);
+      } catch (error) {
+        if (mounted) CenterToast.failure(context, error);
+      }
+    }
+    return data;
+  }
+
+  Future<void> _change(int value, Schedule? data) async {
+    if (saving || minutes == value) return;
+    setState(() => saving = true);
+    try {
+      if (value != 0 &&
+          !await ensureNotificationAccess(context, L10n.t('blsAlert'))) {
+        return;
+      }
+      if (!mounted) return;
+      await reminders.sync(data?.dates ?? const [], lead: value);
+      minutes = value;
+    } catch (error) {
+      if (mounted) CenterToast.failure(context, error);
+    } finally {
+      if (mounted) setState(() => saving = false);
+    }
+  }
 
   String _when(DateTime date) {
     final local = date.toLocal();
@@ -77,7 +115,7 @@ class _EconomicCalendarPageState extends State<EconomicCalendarPage> {
               ),
               title: Text(L10n.t('blsSubscribe'), style: _ExploreText.title),
               subtitle: _tileDetail(
-                Text(L10n.t('blsLocal'), style: _ExploreText.detail),
+                Text(L10n.t('blsSubscriptionHint'), style: _ExploreText.detail),
               ),
               trailing: Icon(
                 Icons.open_in_new,
@@ -87,6 +125,53 @@ class _EconomicCalendarPageState extends State<EconomicCalendarPage> {
               onTap: _subscribe,
             ),
           ]),
+          if (!widget.demo && (groups.isNotEmpty || minutes != 0)) ...[
+            _gap,
+            _options([
+              appOptionTile(
+                leading: Icon(
+                  Icons.notifications_none_rounded,
+                  color: AppColors.accent,
+                  size: 20,
+                ),
+                title: Text(L10n.t('blsAlert'), style: _ExploreText.title),
+                subtitle: _tileDetail(
+                  Text(L10n.t('blsAlertHint'), style: _ExploreText.detail),
+                ),
+                trailing: appSwitch(
+                  value: minutes != 0,
+                  onChanged: (v) => _change(v ? 30 : 0, data),
+                ),
+              ),
+              if (minutes != 0 && groups.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 4,
+                    horizontal: 12,
+                  ),
+                  child: Wrap(
+                    spacing: AppLayout.listItemGap,
+                    children: [
+                      for (final m in EconomicReminders.choices)
+                        appChoiceChip(
+                          embedded: true,
+                          label: Text(
+                            m == 60
+                                ? L10n.t('blsHour')
+                                : L10n.t('blsMinutes').replaceAll(
+                                    '{n}',
+                                    NumberFormat.decimalPattern(L10n.intlLocale)
+                                        .format(m),
+                                  ),
+                          ),
+                          selected: m == minutes,
+                          onSelected: (_) => _change(m, data),
+                        ),
+                    ],
+                  ),
+                ),
+            ]),
+          ],
           if (error != null) ...[
             _gap,
             _options([
@@ -105,7 +190,7 @@ class _EconomicCalendarPageState extends State<EconomicCalendarPage> {
                         style: _ExploreText.detail,
                       ),
                 trailing: Icon(Icons.refresh, color: AppColors.accent),
-                onTap: () => setState(() => schedule = widget.calendar.load()),
+                onTap: () => setState(() => schedule = _load()),
               ),
             ]),
           ],

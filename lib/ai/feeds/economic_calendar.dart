@@ -82,7 +82,19 @@ class EconomicCalendar {
     return dates.toList()..sort((a, b) => a.time.compareTo(b.time));
   }
 
-  Future<Schedule> load() async {
+  // Opening a notification resumes the app and opens the calendar together.
+  static final _loading = <(String?, http.Client?), Future<Schedule>>{};
+  Future<Schedule> load() {
+    final key = (db.directory?.path, client);
+    return _loading.putIfAbsent(
+      key,
+      () => _load().whenComplete(() {
+        _loading.remove(key);
+      }),
+    );
+  }
+
+  Future<Schedule> _load() async {
     final now = clock().millisecondsSinceEpoch;
     final row = await db.run((d) {
       final saved = d

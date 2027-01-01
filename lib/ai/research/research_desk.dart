@@ -16,6 +16,8 @@ import '../core/research_failure.dart';
 import '../core/research_limits.dart';
 import '../core/research_plan.dart';
 import '../core/research_runtime.dart';
+import '../feeds/economic_calendar.dart';
+import '../feeds/economic_reminders.dart';
 import '../feeds/feed_source.dart';
 import '../feeds/official_data.dart';
 import '../feeds/market_data.dart';
@@ -865,6 +867,9 @@ class ResearchDesk extends ChangeNotifier {
     bool reschedule = true,
   }) async {
     if (!_mobile || transient) return false;
+    if (!background && reschedule) {
+      unawaited(EconomicReminders(EconomicCalendar(archive.db)).refresh());
+    }
     final epoch = _epoch, revision = _revision;
     try {
       final agents = await const SqliteResearchStore().load();

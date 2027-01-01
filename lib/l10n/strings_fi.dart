@@ -308,7 +308,13 @@ const Map<String, String> stringsFi = {
   "blsPPI": "Tuottajahintaindeksi",
   "blsNFP": "Työllisyysraportti",
   "blsJOLTS": "Avoimet työpaikat ja työvoiman vaihtuvuus",
-  "blsSubscribe": "Tilaa BLS-kalenteri",
+  "blsSubscribe": "Tilaa kalenteriin",
+  "blsSubscriptionHint": "Näet kaikki BLS:n julkaisuajat ja voit hallita muistutuksia kalenterissa.",
+  "blsAlert": "Sovelluksen muistutukset",
+  "blsAlertHint":
+      "Saat yhden muistutuksen samaan aikaan julkaistavista tiedoista.",
+  "blsMinutes": "{n} min",
+  "blsHour": "1 t",
   "exploreUSEconomic": "Yhdysvaltain talousluvut",
   "researchEconomicDesc": "Seuraa uusia työttömyystukihakemuksia, maatalouden ulkopuolista työllisyyttä, kuluttajahintaindeksiä, kulutusta, BKT:tä ja valtionlainojen tuottoja Yhdysvalloissa. Erottele toteumat, ennusteet ja tarkistukset. Älä arvioi puuttuvia lukuja.",
   "researchMacroDesc": "Arvioi Yhdysvaltain suhdannevaihetta Fedin rahapolitiikan, kasvun ja inflaation perusteella. Selitä, miten linjanmuutos voisi vaikuttaa osakkeisiin, joukkolainoihin ja dollariin ja mitkä merkit muuttaisivat arviota.",
@@ -1177,6 +1183,7 @@ const Map<String, String> stringsFi = {
   "proBenefitBackupDetail":
       "Varmuuskopioi, siirrä ja palauta omaisuustietueesi",
   "proBenefitCustom": "Oma osake",
+  "proExploreCatalog": "Yli 100 agenttimallia ja yli 700 lähdettä",
   "proBenefitExploreDetail": "Seuraa uutisia ja luo tutkimusraportteja. Mallin käytöstä voi aiheutua lisäkuluja.",
   "proBenefitCustomDetail": "Lisää omat nimesi, omistusosuutesi ja hinnat",
   "proChoosePlan": "Valitse suunnitelmasi",

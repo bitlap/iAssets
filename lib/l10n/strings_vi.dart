@@ -314,7 +314,13 @@ const Map<String, String> stringsVi = {
   "blsPPI": "Chỉ số giá sản xuất",
   "blsNFP": "Báo cáo việc làm",
   "blsJOLTS": "Việc làm còn trống và biến động lao động",
-  "blsSubscribe": "Đăng ký lịch BLS",
+  "blsSubscribe": "Đăng ký trong lịch thiết bị",
+  "blsSubscriptionHint":
+      "Xem toàn bộ lịch công bố của BLS và quản lý thông báo trong lịch.",
+  "blsAlert": "Nhắc trước trong ứng dụng",
+  "blsAlertHint": "Chỉ nhận một thông báo cho các chỉ số công bố cùng lúc.",
+  "blsMinutes": "{n} phút",
+  "blsHour": "1 giờ",
   "exploreUSEconomic": "Dữ liệu kinh tế Mỹ",
   "researchEconomicDesc": "Theo dõi số đơn xin trợ cấp thất nghiệp lần đầu, việc làm phi nông nghiệp, CPI, tiêu dùng, GDP và lợi suất trái phiếu Kho bạc của Mỹ. Phân biệt số liệu công bố, dự báo và điều chỉnh. Không suy đoán số liệu còn thiếu.",
   "researchMacroDesc": "Đánh giá giai đoạn của chu kỳ kinh tế Mỹ dựa trên chính sách của Fed, tăng trưởng và lạm phát. Giải thích tác động có thể có của thay đổi chính sách đến cổ phiếu, trái phiếu và USD, cùng các dấu hiệu khiến nhận định cần xem xét lại.",
@@ -1182,6 +1188,7 @@ const Map<String, String> stringsVi = {
   "proBenefitBackupDetail":
       "Sao lưu, di chuyển và khôi phục hồ sơ tài sản của bạn",
   "proBenefitCustom": "Cổ phiếu tùy chỉnh",
+  "proExploreCatalog": "Hơn 100 mẫu tác nhân và 700 nguồn tin",
   "proBenefitExploreDetail": "Theo dõi tin tức và tạo báo cáo nghiên cứu. Có thể phát sinh phí sử dụng mô hình.",
   "proBenefitCustomDetail": "Thêm tên, cổ phần và giá của riêng bạn",
   "proChoosePlan": "Chọn kế hoạch của bạn",

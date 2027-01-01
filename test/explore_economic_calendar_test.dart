@@ -46,6 +46,27 @@ void main() {
       );
     },
   );
+  test(
+    'resume and calendar share one request without a cooldown error',
+    () async {
+      final dir = await Directory.systemTemp.createTemp();
+      addTearDown(() => dir.delete(recursive: true));
+      var count = 0;
+      final client = MockClient((_) async {
+        count++;
+        return http.Response(schedule, 200);
+      });
+      final results = await Future.wait([
+        for (var i = 0; i < 2; i++)
+          EconomicCalendar(ResearchDatabase(dir), client: client).load(),
+      ]);
+      expect(count, 1);
+      expect(
+        results.every((s) => s.error == null && s.dates.length == 2),
+        isTrue,
+      );
+    },
+  );
   test('BLS release dates honor EST, EDT, cancellations and sorting', () {
     final dates = EconomicCalendar.parse(schedule.replaceAll('\n', '\r\n'));
     expect(dates, [

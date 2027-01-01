@@ -309,7 +309,13 @@ const Map<String, String> stringsNl = {
   "blsPPI": "Producentenprijsindex",
   "blsNFP": "Banenrapport",
   "blsJOLTS": "Vacatures en personeelsverloop",
-  "blsSubscribe": "Abonneren op de BLS-kalender",
+  "blsSubscribe": "Abonneren in je agenda",
+  "blsSubscriptionHint":
+      "Bekijk alle BLS-publicaties en beheer meldingen in je agenda.",
+  "blsAlert": "Herinneringen in de app",
+  "blsAlertHint": "Eén melding voor gelijktijdige publicaties.",
+  "blsMinutes": "{n} min.",
+  "blsHour": "1 uur",
   "exploreUSEconomic": "Amerikaanse kerncijfers",
   "researchEconomicDesc": "Volg nieuwe aanvragen voor een werkloosheidsuitkering, werkgelegenheid buiten de landbouw, de consumentenprijsindex, consumptie, bbp en staatsobligatierentes in de VS. Onderscheid gepubliceerde cijfers, ramingen en herzieningen. Vul ontbrekende cijfers niet zelf in.",
   "researchMacroDesc": "Bepaal de fase van de Amerikaanse conjunctuur op basis van het Fed-beleid, de groei en de inflatie. Leg uit hoe een koerswijziging aandelen, obligaties en de dollar kan raken en welke signalen de beoordeling zouden veranderen.",
@@ -1174,6 +1180,7 @@ const Map<String, String> stringsNl = {
   "proBenefitBackupDetail":
       "Maak een back-up van uw activarecords, verplaats ze en herstel ze",
   "proBenefitCustom": "Eigen aandeel",
+  "proExploreCatalog": "Meer dan 100 agentsjablonen en 700 bronnen",
   "proBenefitExploreDetail": "Volg nieuws en maak onderzoeksrapporten. Het model kan extra kosten met zich meebrengen.",
   "proBenefitCustomDetail": "Voeg uw eigen namen, bedrijven en prijzen toe",
   "proChoosePlan": "Kies uw abonnement",

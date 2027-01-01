@@ -24,6 +24,7 @@ import '../../ai/feeds/feed_discovery.dart';
 import '../../ai/feeds/protocols/feed_protocols.dart';
 import '../../ai/feeds/feed_source.dart';
 import '../../ai/feeds/economic_calendar.dart';
+import '../../ai/feeds/economic_reminders.dart';
 import '../../ai/feeds/official_data.dart';
 import '../../ai/feeds/market_data.dart';
 import '../../ai/feeds/statistic_labels.dart';

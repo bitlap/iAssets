@@ -312,7 +312,13 @@ const Map<String, String> stringsId = {
   "blsPPI": "Indeks harga produsen",
   "blsNFP": "Laporan ketenagakerjaan",
   "blsJOLTS": "Lowongan dan perputaran tenaga kerja",
-  "blsSubscribe": "Berlangganan kalender BLS",
+  "blsSubscribe": "Berlangganan di kalender",
+  "blsSubscriptionHint":
+      "Lihat jadwal lengkap BLS dan atur notifikasi di kalender.",
+  "blsAlert": "Pengingat di aplikasi",
+  "blsAlertHint": "Satu notifikasi untuk data yang dirilis bersamaan.",
+  "blsMinutes": "{n} menit",
+  "blsHour": "1 jam",
   "exploreUSEconomic": "Data ekonomi AS",
   "researchEconomicDesc": "Pantau klaim awal tunjangan pengangguran, jumlah pekerja nonpertanian, IHK, konsumsi, PDB, dan imbal hasil obligasi pemerintah AS. Bedakan angka aktual, perkiraan, dan revisi. Jangan menebak data yang tidak tersedia.",
   "researchMacroDesc": "Nilai fase siklus ekonomi AS berdasarkan kebijakan The Fed, pertumbuhan, dan inflasi. Jelaskan potensi dampak perubahan kebijakan pada saham, obligasi, dan dolar serta sinyal yang dapat mengubah penilaian.",
@@ -1180,6 +1186,7 @@ const Map<String, String> stringsId = {
   "proBenefitBackupDetail":
       "Cadangkan, pindahkan, dan pulihkan catatan aset Anda",
   "proBenefitCustom": "Saham kustom",
+  "proExploreCatalog": "100+ templat agen · 700+ sumber informasi",
   "proBenefitExploreDetail": "Ikuti berita dan buat laporan riset. Penggunaan model mungkin dikenai biaya tambahan.",
   "proBenefitCustomDetail":
       "Tambahkan nama, kepemilikan, dan harga Anda sendiri",
