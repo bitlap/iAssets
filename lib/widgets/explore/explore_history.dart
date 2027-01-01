@@ -45,7 +45,6 @@ class _History extends StatefulWidget {
     this.scope,
     this.open,
     this.notebook, {
-    super.key,
     this.embedded = false,
     this.initialFilter = _ReportType.all,
   });

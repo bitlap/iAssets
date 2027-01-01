@@ -1,3 +1,4 @@
+import '../ai/storage/research_store.dart';
 import 'asset_history.dart';
 import 'serde/sync_account_binding.dart';
 import 'serde/storage_transaction.dart';
@@ -20,6 +21,8 @@ class BackupExportPolicy {
   BackupExportPolicy._();
 
   static const reservedFileNames = {
+    ResearchTransfer.cloudFile,
+    ResearchTransfer.pendingFile,
     stocksFile,
     stockStateFile,
     portfolioStateFile,
@@ -80,6 +83,7 @@ class BackupExportPolicy {
       }
       final parent = await file.parent.resolveSymbolicLinks();
       const replicaDirectories = {
+        '${ResearchTransfer.cloudFile}.replicas',
         '$stockStateFile.replicas',
         '$portfolioStateFile.replicas',
         '$profitSyncStateFile.replicas',

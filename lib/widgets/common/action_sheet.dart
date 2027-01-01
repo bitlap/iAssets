@@ -96,7 +96,6 @@ class AppActionSheet extends StatelessWidget {
           title: title,
           subtitle: subtitle,
           action: leading,
-          showHeaderDivider: detail,
           onClose: () => Navigator.pop(context),
           child: detail
               ? AppSheetBody(footer: footer, child: child)

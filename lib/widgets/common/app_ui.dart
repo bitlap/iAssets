@@ -260,13 +260,20 @@ class AppDivider extends StatelessWidget {
 
   final double height;
 
-  const AppDivider({super.key, this.height = 16});
+  final bool _sheetHeader;
+
+  const AppDivider({super.key, this.height = 16}) : _sheetHeader = false;
+
+  const AppDivider.sheetHeader({super.key}) : height = 1, _sheetHeader = true;
 
   @override
   Widget build(BuildContext context) => Divider(
     height: height,
     thickness: thickness,
-    color: colorFor(Theme.brightnessOf(context)),
+    // Translucent white stays visible as the glass background changes.
+    color: _sheetHeader && Theme.brightnessOf(context) == Brightness.dark
+        ? const Color(0x33FFFFFF)
+        : colorFor(Theme.brightnessOf(context)),
     indent: 0,
     endIndent: 0,
   );
@@ -340,6 +347,36 @@ IconButton portfolioActionButton({
   icon: Icon(icon, size: 24, color: AppColors.accent),
   onPressed: onPressed,
 );
+
+/// The 44 pt hit area already provides vertical space around the 24 pt icon.
+class EmptyAccountHeader extends StatelessWidget {
+  const EmptyAccountHeader(this.title, {super.key, this.history});
+
+  final String title;
+  final Widget? history;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsetsDirectional.only(
+      start: 16,
+      end: AppLayout.portfolioActionInset,
+      top:
+          AppLayout.portfolioControlGap -
+          (AppLayout.portfolioActionHeight - 24) / 2,
+    ),
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(
+        minHeight: AppLayout.portfolioActionHeight,
+      ),
+      child: Row(
+        children: [
+          Expanded(child: Text(title, style: TextStyles.sectionTitle)),
+          ?history,
+        ],
+      ),
+    ),
+  );
+}
 
 /// 可选中的药丸按钮
 class FilterPill extends StatelessWidget {
@@ -487,6 +524,7 @@ class StatMetricCard extends StatelessWidget {
 
 /// 股票、资产与加密货币顶部共用的汇总卡片。
 class SummaryCardFrame extends StatelessWidget {
+  static const double bottomInset = 10;
   final Widget child;
   final EdgeInsetsGeometry? margin;
   final double bottomPadding;
@@ -496,7 +534,7 @@ class SummaryCardFrame extends StatelessWidget {
     super.key,
     required this.child,
     this.margin,
-    this.bottomPadding = 10,
+    this.bottomPadding = bottomInset,
     this.gradient,
     this.borderColor,
   });

@@ -84,7 +84,7 @@ const Map<String, String> stringsRo = {
   "refreshOnOpen": "La deschidere",
   "reportNews": "Știri",
   "noteMemory": "Memorie pe termen lung",
-  "removeModelKey": "Se va șterge și cheia API de pe acest dispozitiv.",
+  "removeModelKey": "Se vor șterge și cheia API și copiile sincronizate.",
   "removeModel": "Elimină modelul",
   "unlinkModelAgents": "Doar deconectare",
   "deleteReport": "Șterge raportul",
@@ -111,7 +111,6 @@ const Map<String, String> stringsRo = {
   "memoryClear": "Șterge arhiva de știri",
   "memoryClearHint":
       "Ștergi știrile și temele urmărite? Rapoartele și notițele se păstrează.",
-  "memoryKey": "Cheia este salvată doar în portcheiul acestui dispozitiv.",
   "demoResearch": "Încearcă analiza cu IA",
   "demoMacroRates": "La o dobândă de 4%, creditul rămâne scump.",
   "demoMacroInflation": "Inflația de bază a scăzut de la 3,2% la 2,8%. O lună nu prezice reducerea dobânzii.",
@@ -983,9 +982,17 @@ const Map<String, String> stringsRo = {
   "backupTitle": "Backup de date",
   "backupExport": "Exportați date",
   "backupImport": "Importați date",
-  "backupExportDesc":
-      "Exportați toate pozițiile, înregistrările și setările ca fișier JSON",
-  "backupImportDesc": "Restaurarea din JSON suprascrie datele curente. Importarea pozițiilor resetează graficul de azi.",
+  "backupScopeAll": "Toate",
+  "backupScopeAssets": "Portofoliu",
+  "backupAssetsOnly":
+      "Înlocuiește doar datele portofoliului și păstrează analizele.",
+  "backupResearchOnly": "Fără chei API. După import, autorizează din nou modelele și testează-le.",
+  "backupMissingScope": "Fișierul nu conține datele selectate.",
+  "backupReplaceResearch":
+      "Înlocuiește doar analizele și păstrează portofoliul.",
+  "researchSyncScope": "Sincronizează agenții, sursele, configurările modelelor și analizele. Cheile se sincronizează separat prin Portchei.",
+  "backupExportDesc": "Exportă portofoliul, graficele de profit și pierdere, configurările și analizele fără chei API.",
+  "backupImportDesc": "Înlocuiește datele incluse în fișierul JSON. După importul analizelor, autorizează din nou modelele.",
   "backupExportSuccess": "Export cu succes",
   "backupImportSuccess": "Import cu succes",
   "backupImportConfirm":

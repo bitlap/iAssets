@@ -926,7 +926,12 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                 if (_assets.isNotEmpty)
                   SliverToBoxAdapter(child: _walletFilterBar(allGroups)),
                 if (_assets.isEmpty)
-                  SliverToBoxAdapter(child: _walletToolbar()),
+                  SliverToBoxAdapter(
+                    child: EmptyAccountHeader(
+                      L10n.t("cryptoAll"),
+                      history: _walletHistory(),
+                    ),
+                  ),
                 if (_assets.isEmpty)
                   SliverEmptyState(
                     bottomInset: FloatingBottomBar.contentInset(context),

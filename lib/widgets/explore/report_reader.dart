@@ -23,7 +23,7 @@ typedef _ReportNotebook = ({
   Future<void> Function() stopSharing,
   Future<void> Function(String, ResearchReport, ReportDraft) save,
   Future<void> Function(ResearchNote) edit,
-  ValueChanged<ResearchReport> removed,
+  void Function(String owner, ResearchReport report) removed,
 });
 
 Object _reportDestination(
@@ -37,8 +37,10 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
   _ReportNotebook? get notebook => null;
   ResearchDesk get desk;
   Journal get journal => desk.journal(agent.id);
+  ResearchNavigation get _navigation => ResearchNavigation.of(context);
+
   void _history([_ReportType type = _ReportType.all]) {
-    ResearchNavigation.of(context).push<void>(
+    _navigation.push<void>(
       ('history', desk, agent.id),
       (_) => _History(
         desk,
@@ -281,7 +283,9 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
     final source = origin ?? context;
     if (!source.mounted || ModalRoute.of(source)?.isCurrent != true) return;
     final destination = _reportDestination(desk, owner, r);
-    final navigation = ResearchNavigation.of(source);
+    final navigation = origin == null
+        ? _navigation
+        : ResearchNavigation.of(source);
     if (showInline == null && navigation.returnTo(destination)) return;
     final cited = r.citations;
     final prior = r.previousIn(journal.reports);
@@ -333,7 +337,7 @@ mixin _ReportReader<T extends StatefulWidget> on State<T> {
       if (!confirmed || !ctx.mounted) return;
       try {
         await desk.report(owner, r, remove: true);
-        book.removed(r);
+        book.removed(owner, r);
         if (ctx.mounted && ModalRoute.of(ctx)?.isCurrent == true) {
           Navigator.pop(ctx);
         }

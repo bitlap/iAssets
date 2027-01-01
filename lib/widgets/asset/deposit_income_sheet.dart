@@ -49,7 +49,11 @@ class DepositIncomeRow extends StatelessWidget {
         builder: (_) => DepositIncomeSheet(summary: summary),
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: AppLayout.sectionGap),
+        // 分隔线上方已有一段留白，剩余间距和卡片底边都纳入点击区。
+        padding: const EdgeInsets.only(
+          top: AppLayout.sectionGap - AppLayout.listItemGap,
+          bottom: SummaryCardFrame.bottomInset,
+        ),
         child: Row(
           children: [
             Expanded(

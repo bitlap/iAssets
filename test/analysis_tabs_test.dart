@@ -158,11 +158,11 @@ void main() {
       expect(inner.page, 3);
       expect(outer.page, 0);
     });
-    testWidgets('分析标签跟手、回弹、垂直滚动和末页交接 $direction', (tester) async {
+    testWidgets('分析标签跟手、回弹、垂直滚动和首尾页交接 $direction', (tester) async {
       final rtl = direction == TextDirection.rtl;
       L10n.applyLanguage(rtl ? 'ar' : 'zh');
       addTearDown(() => L10n.applyLanguage('zh'));
-      final outer = PageController();
+      final outer = PageController(initialPage: 1);
       final inner = PageController();
       final list = ScrollController();
       addTearDown(outer.dispose);
@@ -176,6 +176,7 @@ void main() {
               body: PageView(
                 controller: outer,
                 children: [
+                  const Placeholder(),
                   AnalysisPager(
                     controller: inner,
                     itemBuilder: (context, i) => i == 0
@@ -199,6 +200,12 @@ void main() {
       await tester.drag(body, const Offset(0, -180));
       await tester.pumpAndSettle();
       expect(list.offset, greaterThan(0));
+      expect(inner.page, 0);
+      await tester.drag(body, -forward * .72);
+      await tester.pumpAndSettle();
+      expect(outer.page, 0);
+      outer.jumpToPage(1);
+      await tester.pumpAndSettle();
       expect(inner.page, 0);
       final initial = tester.getCenter(thumb);
       final gesture = await tester.startGesture(tester.getCenter(body));
@@ -225,13 +232,13 @@ void main() {
       await tester.fling(body, forward * 1.4, 2500);
       await tester.pumpAndSettle();
       expect(inner.page, 3);
-      expect(outer.page, 0);
+      expect(outer.page, 1);
       await tester.drag(
         find.byKey(const ValueKey('dividendOverviewTitle')),
         forward * .72,
       );
       await tester.pumpAndSettle();
-      expect(outer.page, 1);
+      expect(outer.page, 2);
     });
   }
 }

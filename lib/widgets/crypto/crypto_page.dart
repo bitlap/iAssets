@@ -182,6 +182,10 @@ class CryptoPageState extends State<CryptoPage>
         return LayoutBuilder(
           builder: (context, box) {
             final connections = widget.store.connections;
+            final noAccounts =
+                store.initialized &&
+                store.storageError == null &&
+                connections.isEmpty;
             final wide =
                 connections.isNotEmpty && PortfolioPanes.fits(context, box);
             final active = connections.any((c) => c.id == _connection)
@@ -244,11 +248,17 @@ class CryptoPageState extends State<CryptoPage>
                                       Decimal.zero,
                                 ),
                               ),
-                          amount: _summaryMoney(
-                            hasCompleteValuation ? total : null,
-                            awaitingSnapshot: awaitingSnapshots,
-                          ),
-                          fitAmount: hasCompleteValuation,
+                          amount: noAccounts
+                              ? CurrencyUtil.formatMoney(
+                                  0,
+                                  widget.currency,
+                                  compact: true,
+                                )
+                              : _summaryMoney(
+                                  hasCompleteValuation ? total : null,
+                                  awaitingSnapshot: awaitingSnapshots,
+                                ),
+                          fitAmount: noAccounts || hasCompleteValuation,
                           incomplete:
                               !awaitingSnapshots &&
                               (store.incomplete ||
@@ -259,37 +269,49 @@ class CryptoPageState extends State<CryptoPage>
                                             widget.currency,
                                           ) ==
                                           null)),
-                          metrics: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              for (final entry in [
-                                (
-                                  CryptoWalletKind.futures,
-                                  'cryptoBreakdownFutures',
-                                ),
-                                (CryptoWalletKind.spot, 'cryptoBreakdownSpot'),
-                                (CryptoWalletKind.lead, 'cryptoBreakdownLead'),
-                              ]) ...[
-                                if (entry.$1 != CryptoWalletKind.futures)
-                                  const SizedBox(width: 8),
-                                Expanded(
-                                  child: SummaryMetric(
-                                    icon: CryptoStyle.icon(entry.$1),
-                                    iconColor: CryptoStyle.category(entry.$1),
-                                    label: L10n.t(entry.$2),
-                                    value: SensitiveText(
-                                      _summaryMoney(
-                                        _categoryAmount(entry.$1),
-                                        showSymbol: false,
-                                        awaitingSnapshot: awaitingSnapshots,
+                          metrics: connections.isEmpty
+                              ? null
+                              : Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    for (final entry in [
+                                      (
+                                        CryptoWalletKind.futures,
+                                        'cryptoBreakdownFutures',
                                       ),
-                                      style: TextStyles.valueMedium,
-                                    ),
-                                  ),
+                                      (
+                                        CryptoWalletKind.spot,
+                                        'cryptoBreakdownSpot',
+                                      ),
+                                      (
+                                        CryptoWalletKind.lead,
+                                        'cryptoBreakdownLead',
+                                      ),
+                                    ]) ...[
+                                      if (entry.$1 != CryptoWalletKind.futures)
+                                        const SizedBox(width: 8),
+                                      Expanded(
+                                        child: SummaryMetric(
+                                          icon: CryptoStyle.icon(entry.$1),
+                                          iconColor: CryptoStyle.category(
+                                            entry.$1,
+                                          ),
+                                          label: L10n.t(entry.$2),
+                                          value: SensitiveText(
+                                            _summaryMoney(
+                                              _categoryAmount(entry.$1),
+                                              showSymbol: false,
+                                              awaitingSnapshot:
+                                                  awaitingSnapshots,
+                                            ),
+                                            fitWidth: true,
+                                            style: TextStyles.valueMedium,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ],
                                 ),
-                              ],
-                            ],
-                          ),
                         ),
                       ),
                       if (wide || widget.store.storageError != null)
@@ -325,7 +347,18 @@ class CryptoPageState extends State<CryptoPage>
               ],
             ];
             final details = <Widget>[
-              if (connections.isNotEmpty || store.storageError == null) ...[
+              if (noAccounts) ...[
+                SliverToBoxAdapter(
+                  child: EmptyAccountHeader(L10n.t('cryptoAll')),
+                ),
+                SliverEmptyState(
+                  bottomInset: FloatingBottomBar.contentInset(context),
+                  child: EmptyStateWidget(
+                    icon: Icons.currency_bitcoin_outlined,
+                    title: L10n.t('cryptoEmpty'),
+                  ),
+                ),
+              ] else if (connections.isNotEmpty) ...[
                 SliverPadding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   sliver: SliverList.list(
@@ -445,15 +478,7 @@ class CryptoPageState extends State<CryptoPage>
                       .take(content.length - (trailingEmpty == null ? 0 : 1))
                       .toList(),
                 ),
-                if (connections.isEmpty)
-                  SliverEmptyState(
-                    bottomInset: FloatingBottomBar.contentInset(context),
-                    child: EmptyStateWidget(
-                      icon: Icons.currency_bitcoin_outlined,
-                      title: L10n.t('cryptoEmpty'),
-                    ),
-                  )
-                else if (trailingEmpty != null)
+                if (trailingEmpty != null)
                   SliverEmptyState(
                     bottomInset: FloatingBottomBar.contentInset(context),
                     footer: trailingEmpty.reset,

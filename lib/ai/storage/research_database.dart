@@ -13,16 +13,19 @@ class ResearchDatabase {
   final Directory? directory;
   static Future<void> _tail = Future.value();
 
-  Future<T> run<T>(T Function(Database) action) {
+  static void Function()? onWrite;
+  Future<T> run<T>(T Function(Database) action, {bool notify = true}) {
     final task = _tail.then((_) async {
       final root = directory ?? await getApplicationSupportDirectory();
-      return _run('${root.path}/explore/v4', action);
+      final result = await _run<T>('${root.path}/explore/v4', action);
+      if (notify && result.$2 && directory == null) onWrite?.call();
+      return result.$1;
     });
     _tail = task.then<void>((_) {}, onError: (Object _) {});
     return task;
   }
 
-  static Future<T> _run<T>(
+  static Future<(T, bool)> _run<T>(
     String path,
     T Function(Database) action,
   ) => Isolate.run(() {
@@ -103,13 +106,27 @@ class ResearchDatabase {
         'CREATE TABLE IF NOT EXISTS headline_translations(digest TEXT PRIMARY KEY, title TEXT NOT NULL)',
       );
       ArticleFiles.install(db);
+      int changes() =>
+          db.select("SELECT total_changes() AS n").single["n"] as int;
+      final before = changes();
       final result = action(db);
       db.execute('COMMIT');
-      return result;
+      return (result, changes() != before);
     } finally {
       db.close();
     }
   });
+
+  static void validateImport(void Function(Database) action) {
+    final db = sqlite3.openInMemory();
+    try {
+      db.execute('PRAGMA foreign_keys = ON');
+      db.execute(_schema);
+      action(db);
+    } finally {
+      db.close();
+    }
+  }
 
   static void remove(Database db, String id) {
     for (final table in [

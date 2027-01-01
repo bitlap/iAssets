@@ -174,8 +174,8 @@ void main() {
             floatingActionButtonLocation:
                 FloatingActionButtonLocation.centerDocked,
             floatingActionButton: FloatingBottomBar(
-              selectedIndex: 1,
-              labels: ['分析', '股票', '加密货币', '资产', '添加'],
+              selectedIndex: 2,
+              labels: ['AI 投研', '分析', '股票', '钱包', '添加'],
               onSelected: (_) {},
               onAdd: () {},
             ),

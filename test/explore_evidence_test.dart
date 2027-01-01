@@ -1,3 +1,5 @@
+import 'package:assets/widgets/common/app_settings_menu.dart';
+
 import 'dart:async';
 
 import 'package:assets/widgets/common/app_option_tile.dart';
@@ -173,6 +175,69 @@ class _ReadingDesk extends ResearchDesk {
 }
 
 void main() {
+  testWidgets('投研宽屏在右栏打开详情，切换智能体后重置为对应历史', (t) async {
+    await t.runAsync(CompanyAgent.load);
+    await t.binding.setSurfaceSize(const Size(768, 1024));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    final store = MemoryResearchStore();
+    await store.save([
+      ResearchAgent(id: 'one', name: 'First'),
+      ResearchAgent(id: 'two', name: 'Second'),
+    ]);
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ExplorePage(home: true, store: store, desk: _Desk()),
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    Finder key(String k) => find.byKey(ValueKey(k));
+    for (final entry in ['open-news', 'research-memory', 'agent-settings']) {
+      await t.ensureVisible(key(entry));
+      await t.tap(key(entry));
+      await t.pumpAndSettle();
+      expect(
+        t.getRect(key('explore-back')).left,
+        greaterThan(t.getRect(key(entry)).right),
+      );
+      await t.binding.handlePopRoute();
+      await t.pumpAndSettle();
+      expect(key('history-search'), findsOneWidget);
+    }
+    await t.tap(key('open-news'));
+    await t.pumpAndSettle();
+    await t.tap(key('agent-choice-two'));
+    await t.pumpAndSettle();
+    expect(key('explore-back'), findsNothing);
+    expect(key('history-search'), findsOneWidget);
+  });
+
+  testWidgets('独立投研入口的经济日历位于列表，齿轮包含投研设置和导入导出', (t) async {
+    await t.runAsync(CompanyAgent.load);
+    final store = MemoryResearchStore();
+    await store.save([ResearchAgent(id: 'sample', name: 'Sample')]);
+    await t.pumpWidget(
+      MaterialApp(
+        home: ExplorePage(store: store, desk: _Desk()),
+      ),
+    );
+    await t.pumpAndSettle();
+    final menu = t.widget<AppSettingsMenu>(
+      find.byKey(const ValueKey('explore-settings')),
+    );
+    final labels = menu.entries.map((e) => e.$2).toList();
+    expect(labels, [
+      L10n.t('exploreModel'),
+      L10n.t('exploreFeed'),
+      if (labels.contains(L10n.t('translationSettings')))
+        L10n.t('translationSettings'),
+      if (labels.contains(L10n.t('reportDisplay'))) L10n.t('reportDisplay'),
+      L10n.t('homeMenuImportExport'),
+    ]);
+    expect(find.text(L10n.t('blsCalendar')), findsOneWidget);
+  });
+
   for (final language in ['en', 'ar', 'de', 'zh']) {
     testWidgets(
       'Impact section expands all rows and keeps localized evidence on a narrow $language screen',
@@ -1102,7 +1167,10 @@ void main() {
       gate.complete([desk.archive.row.event]);
       await t.pumpAndSettle();
       expect(status(), contains('2/2'));
-      expect(status(), contains('+1'));
+      final lines = status().split('\n');
+      expect(lines, hasLength(2));
+      expect(lines.first, contains('(+1)'));
+      expect(lines.last, startsWith('${L10n.t("aiUpdated")} 2/2'));
       expect(find.byType(CircularProgressIndicator), findsNothing);
       await pick('B');
       expect(desk.journal('B').checked, hasLength(1));

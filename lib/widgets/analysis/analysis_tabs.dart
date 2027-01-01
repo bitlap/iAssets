@@ -9,7 +9,7 @@ import '../common/app_sliding_tab_track.dart';
 import '../common/app_tap_surface.dart';
 import '../common/app_ui.dart';
 
-/// 横向拖动由起手时所在的页面接管，滑到末页的同一次手势不会再翻到股票。
+/// 横向拖动由起手时所在的页面接管，仅从首尾页向外滑时切换主导航。
 class AnalysisPager extends StatefulWidget {
   const AnalysisPager({
     super.key,
@@ -57,7 +57,11 @@ class _AnalysisPagerState extends State<AnalysisPager> {
           ? details.delta.dx < 0
           : details.delta.dx > 0;
       final outer = Scrollable.maybeOf(context, axis: Axis.horizontal);
-      final canLeave = forward && inner.extentAfter == 0 && outer != null;
+      final canLeave =
+          outer != null &&
+          (forward
+              ? inner.extentAfter == 0 && outer.position.extentAfter > 0
+              : inner.extentBefore == 0 && outer.position.extentBefore > 0);
       final target = canLeave ? outer.position : inner;
       _drag = target.drag(start, () => _drag = null);
     }

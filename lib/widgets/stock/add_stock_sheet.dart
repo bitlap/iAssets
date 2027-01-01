@@ -55,13 +55,13 @@ Future<AddStockMethod?> showAddStockMethodSheet(BuildContext context) {
       title: StockConfig.addStockMethodTitle,
       child: AppOptionList(
         children: [
-          _MethodTile(
+          AppMethodTile(
             icon: Icons.search,
             color: AppColors.accent,
             title: StockConfig.addStockBySearch,
             onTap: () => Navigator.pop(context, AddStockMethod.search),
           ),
-          _MethodTile(
+          AppMethodTile(
             icon: Icons.edit_note,
             color: AppColors.warning,
             title: StockConfig.addCustomStock,
@@ -90,39 +90,6 @@ Future<CustomStockDraft?> showCustomStockSheet(
       holdings: holdings,
     ),
   );
-}
-
-class _MethodTile extends StatelessWidget {
-  final IconData icon;
-  final Color color;
-  final String title;
-  final VoidCallback onTap;
-
-  const _MethodTile({
-    required this.icon,
-    required this.color,
-    required this.title,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return appOptionTile(
-      onTap: onTap,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-      leading: Container(
-        width: 40,
-        height: 40,
-        decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.15),
-          borderRadius: BorderRadius.circular(10),
-        ),
-        child: Icon(icon, color: color),
-      ),
-      title: Text(title, style: TextStyles.bodyMedium),
-      trailing: Icon(Icons.chevron_right, color: AppColors.textSecondary),
-    );
-  }
 }
 
 class _CustomStockSheet extends StatefulWidget {

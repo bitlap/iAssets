@@ -1,3 +1,5 @@
+import '../common/backup_dialog.dart';
+import '../../services/backup_service.dart';
 import '../common/dialog_utils.dart' show InfoDialog, showAppTimePicker;
 
 import 'dart:async';
@@ -57,6 +59,7 @@ import '../../utils/stock_name.dart';
 import '../../utils/center_toast.dart';
 import '../../utils/market_util.dart';
 import '../../utils/date_time_util.dart';
+import '../common/action_sheet.dart';
 import '../common/app_action_button.dart';
 import '../common/app_choice_chip.dart';
 import '../common/app_filter_dropdown.dart';
@@ -71,6 +74,7 @@ import '../common/app_option_tile.dart';
 import '../common/app_switch.dart';
 import '../common/settings_expansion_card.dart';
 import '../common/app_popup_menu.dart';
+import '../common/app_settings_menu.dart';
 import '../common/app_menu_selection.dart';
 import '../common/app_ui.dart';
 import 'explore_typography.dart';
@@ -199,6 +203,7 @@ Widget _frame(
   String title,
   Widget child, {
   List<Widget>? actions,
+  Widget? floatingActionButton,
   bool home = false,
   double maxWidth = 720,
 }) {
@@ -248,6 +253,7 @@ Widget _frame(
               ),
             ],
     ),
+    floatingActionButton: floatingActionButton,
     body: content,
   );
 }
@@ -311,7 +317,9 @@ class ExplorePage extends StatefulWidget {
 
 abstract class ExplorePageState extends State<ExplorePage> {
   Widget? get homeActions;
-  Future<void> addAgent(BuildContext anchor);
+  Listenable get updates;
+  DateTime? get lastUpdatedAt;
+  Future<void> addAgent();
   Future<bool> openStock(
     ResearchStock stock,
     String name,
@@ -323,17 +331,74 @@ class _ExplorePageState extends ExplorePageState
     with AutomaticKeepAliveClientMixin, _ReportReader<ExplorePage> {
   @override
   bool get wantKeepAlive => widget.home;
-  late final Future<void> _initialLoad;
+
+  final _detail = GlobalKey<NavigatorState>();
   @override
-  Widget? get homeActions => widget.preview || _agents == null
-      ? null
-      : _navGlass(Row(mainAxisSize: MainAxisSize.min, children: _actions()));
+  ResearchNavigation get _navigation {
+    final pane = _detail.currentState;
+    return pane == null
+        ? super._navigation
+        : ResearchNavigation.forNavigator(pane);
+  }
+
+  late final Future<void> _initialLoad;
+  bool _creating = false;
+  @override
+  Listenable get updates => desk;
+  @override
+  DateTime? get lastUpdatedAt => _agents?.isNotEmpty == true && _index >= 0
+      ? desk.lastNewsUpdate(_agent.id)
+      : null;
+
+  final _pulling = <String>{};
+  Future<void> _pullNews() async {
+    if (desk.transient || !widget.active || _agents?.isNotEmpty != true) return;
+    final current = _agent;
+    final id = current.id;
+    if (_pulling.contains(id)) return;
+    bool visible() =>
+        widget.active &&
+        _agents?.isNotEmpty == true &&
+        _agent.id == id &&
+        ModalRoute.isCurrentOf(context) == true;
+    setState(() => _pulling.add(id));
+    try {
+      // Cache hits may finish before the first frame. Keep only the visual
+      // feedback alive, without delaying the request or extending its TTL.
+      await Future.wait<void>([
+        WidgetsBinding.instance.endOfFrame.then(
+          (_) => Future<void>.delayed(const Duration(milliseconds: 500)),
+        ),
+        Future.sync(() => desk.refreshWorkspace(current)),
+      ]);
+      if (mounted && visible() && desk.failed.contains(id)) {
+        CenterToast.warning(context, L10n.t('aiRefreshFailed'));
+      }
+    } catch (error) {
+      if (mounted && visible()) CenterToast.error(context, _problem(error));
+    } finally {
+      if (mounted) setState(() => _pulling.remove(id));
+    }
+  }
 
   @override
-  Future<void> addAgent(BuildContext anchor) async {
+  Widget? get homeActions =>
+      widget.preview || _agents == null ? null : _settingsMenu();
+
+  @override
+  Future<void> addAgent() async {
     await _initialLoad;
-    if (mounted && anchor.mounted && _agents != null && !widget.preview) {
-      await _create(anchor, above: true);
+    if (mounted &&
+        widget.active &&
+        _agents != null &&
+        !widget.preview &&
+        !_creating) {
+      _creating = true;
+      try {
+        await _create();
+      } finally {
+        _creating = false;
+      }
     }
   }
 
@@ -445,6 +510,7 @@ class _ExplorePageState extends ExplorePageState
   void initState() {
     super.initState();
     L10n.notifier.addListener(_languageChanged);
+    desk.transferRevision.addListener(_load);
     unawaited(desk.headlines.initialize());
     if (Platform.isIOS) unawaited(_loadProgressMode());
     _initialLoad = _load();
@@ -472,6 +538,7 @@ class _ExplorePageState extends ExplorePageState
   @override
   void dispose() {
     L10n.notifier.removeListener(_languageChanged);
+    desk.transferRevision.removeListener(_load);
     _homeScroll.dispose();
     _catalog.dispose();
     super.dispose();
@@ -548,8 +615,12 @@ class _ExplorePageState extends ExplorePageState
                 (f) => FeedSource(f.address, f.branch).id == target.sourceId,
               );
         });
+        final previousId = _agents?.isNotEmpty == true && _index >= 0
+            ? _agent.id
+            : null;
         setState(() {
           _agents = _localized(loaded);
+          final previous = _agents!.indexWhere((a) => a.id == previousId);
           final ongoing = _agents!.indexWhere(
             (a) => desk.generatingReport(a.id),
           );
@@ -558,6 +629,8 @@ class _ExplorePageState extends ExplorePageState
           );
           _index = destination >= 0
               ? destination
+              : previous >= 0
+              ? previous
               : ongoing >= 0
               ? ongoing
               : pending >= 0
@@ -608,7 +681,7 @@ class _ExplorePageState extends ExplorePageState
 
   void _openNews([String? initialSource]) {
     final owner = _agent.id;
-    ResearchNavigation.of(context).push<void>(
+    _navigation.push<void>(
       ('news', desk, owner),
       (page) => _HeadlinePage(
         desk,
@@ -650,7 +723,7 @@ class _ExplorePageState extends ExplorePageState
     holdingName: widget.holdingName,
     read: () => _agent,
     openTask: (id) {
-      final navigation = ResearchNavigation.of(context);
+      final navigation = _navigation;
       navigation.push<void>(
         ('task', desk, id),
         (_) => ExplorePage(
@@ -679,7 +752,9 @@ class _ExplorePageState extends ExplorePageState
         _agent,
         report,
         draft,
-        saveDemo: (a) => widget.store.save([..._agents!]..[_index] = a),
+        saveDemo: (a) => widget.store.save([
+          for (final item in _agents!) item.id == owner ? a : item,
+        ]),
       );
       if (mounted) {
         setState(
@@ -689,13 +764,16 @@ class _ExplorePageState extends ExplorePageState
         );
       }
     },
-    removed: (report) {
+    removed: (owner, report) {
       if (!mounted) return;
-      final kept = _agent.notes.where((n) => n.origin != report.key).toList();
-      if (kept.length != _agent.notes.length) {
+      final index = _agents!.indexWhere((a) => a.id == owner);
+      if (index < 0) return;
+      final original = _agents![index];
+      final kept = original.notes.where((n) => n.origin != report.key).toList();
+      if (kept.length != original.notes.length) {
         setState(
           () =>
-              _agents = [..._agents!]..[_index] = _agent.copyWith(notes: kept),
+              _agents = [..._agents!]..[index] = original.copyWith(notes: kept),
         );
       }
     },
@@ -707,7 +785,7 @@ class _ExplorePageState extends ExplorePageState
   }
 
   Future<ModelProfile?> _openModels(ModelProfile? selection) =>
-      ResearchNavigation.of(context).push<ModelProfile>(
+      _navigation.push<ModelProfile>(
         'models',
         (_) => _ModelList(
           selection: selection,
@@ -892,10 +970,11 @@ class _ExplorePageState extends ExplorePageState
                 : next.indexOf(updated);
           }
         });
+        widget.onReady?.call();
       }
     }
 
-    await ResearchNavigation.of(context).push<void>(
+    await _navigation.push<void>(
       ('editor', section),
       (_) => ValueListenableBuilder(
         valueListenable: L10n.notifier,
@@ -942,7 +1021,7 @@ class _ExplorePageState extends ExplorePageState
 
   void _progressSettings() {
     var busy = false;
-    ResearchNavigation.of(context).push<void>(
+    _navigation.push<void>(
       'reportProgress',
       (_) => StatefulBuilder(
         builder: (context, update) => _frame(
@@ -989,48 +1068,33 @@ class _ExplorePageState extends ExplorePageState
     );
   }
 
-  Widget _settingsMenu() {
-    PopupMenuItem<VoidCallback> entry(
-      IconData icon,
-      String label,
-      VoidCallback open,
-    ) => PopupMenuItem<VoidCallback>(
-      value: open,
-      child: Row(
-        spacing: AppOptionSpacing.gap,
-        children: [
-          Icon(icon, size: 20, color: AppColors.accent),
-          Expanded(child: Text(L10n.t(label), style: _ExploreText.title)),
-        ],
-      ),
-    );
-    return AppPopupMenuButton<VoidCallback>(
-      key: const ValueKey('explore-settings'),
-      tooltip: L10n.t('settingsTitle'),
-      icon: Icon(Icons.settings_outlined, color: AppColors.accent),
-      constraints: const BoxConstraints(minWidth: 172, maxWidth: 260),
-      onSelected: (open) => open(),
-      itemBuilder: (_) => [
-        entry(Icons.hub_outlined, 'exploreModel', _models),
-        if (_systemProgress != null)
-          entry(Icons.timelapse_rounded, 'reportDisplay', _progressSettings),
-        entry(Icons.rss_feed, 'exploreFeed', () => _edit(_Section.feed)),
-        if (!desk.transient && !widget.home)
-          entry(
-            Icons.calendar_month_outlined,
-            'blsCalendar',
-            () => _openCalendar(context, desk),
-          ),
-        if (desk.headlines.available)
-          entry(Icons.language_rounded, 'translationSettings', () {
-            ResearchNavigation.of(context).push<void>(
+  Widget _settingsMenu() => AppSettingsMenu(
+    key: const ValueKey('explore-settings'),
+    inGlassGroup: !widget.home,
+    entries: [
+      (Icons.hub_outlined, L10n.t('exploreModel'), _models),
+      (Icons.rss_feed, L10n.t('exploreFeed'), () => _edit(_Section.feed)),
+      if (desk.headlines.available)
+        (
+          Icons.language_rounded,
+          L10n.t('translationSettings'),
+          () {
+            _navigation.push<void>(
               'translation',
               (_) => _TranslationSettings(desk.headlines),
             );
-          }),
-      ],
-    );
-  }
+          },
+        ),
+      if (_systemProgress != null)
+        (Icons.timelapse_rounded, L10n.t('reportDisplay'), _progressSettings),
+      if (!widget.preview)
+        (
+          Icons.import_export,
+          L10n.t('homeMenuImportExport'),
+          () => BackupDialog.show(context, initialScope: BackupScope.research),
+        ),
+    ],
+  );
 
   Widget _agentSettings(ResearchAgent agent, {required bool setup}) =>
       appOptionTile(
@@ -1111,16 +1175,15 @@ class _ExplorePageState extends ExplorePageState
           title: L10n.t('profitNoData'),
           footer: Padding(
             padding: _pagePadding,
-            child: Builder(
-              builder: (anchor) => AppActionButton(
-                text: L10n.t('exploreNew'),
-                autoLoading: false,
-                onTap: () => _create(anchor, above: true),
-              ),
+            child: AppActionButton(
+              key: const ValueKey('new-researcher'),
+              text: L10n.t('exploreNew'),
+              autoLoading: false,
+              onTap: addAgent,
             ),
           ),
         ),
-        actions: _actions(),
+        actions: [_settingsMenu()],
       );
     }
     if (widget.destinationOnly && widget.alert?.reports == true) {
@@ -1154,11 +1217,12 @@ class _ExplorePageState extends ExplorePageState
     }
     return LayoutBuilder(
       builder: (context, constraints) {
-        final safe = MediaQuery.paddingOf(context);
-        return _workspace(
-          context,
-          constraints.maxWidth - safe.horizontal >= 820,
-        );
+        final width =
+            constraints.maxWidth - MediaQuery.paddingOf(context).horizontal;
+        // A landscape phone can be wider than a portrait iPad.
+        final height =
+            constraints.maxHeight + MediaQuery.viewInsetsOf(context).bottom;
+        return _workspace(context, width >= 744 && height > 600);
       },
     );
   }
@@ -1168,6 +1232,7 @@ class _ExplorePageState extends ExplorePageState
     unawaited(desk.markAgentRead(_agents![i].id));
     if (i == _index && !reopen) return;
     setState(() => _index = i);
+    widget.onReady?.call();
     unawaited(_refreshOnOpen(_agent));
   }
 
@@ -1210,8 +1275,8 @@ class _ExplorePageState extends ExplorePageState
         // 仅重置当前智能体的资讯状态，保留选择栏和页面滚动位置。
         key: ValueKey('researcher-${agent.id}'),
         showHistory: !split,
-        showCalendar: widget.home,
         openList: _openNews,
+        detailNavigation: () => _navigation,
         agent: agent,
         desk: desk,
         notebook: _notebook,
@@ -1223,139 +1288,165 @@ class _ExplorePageState extends ExplorePageState
         _options([_agentSettings(agent, setup: false)]),
       ],
     ];
-    final panes = Row(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    final list = ListView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      controller: widget.home ? _homeScroll : null,
+      primary: !widget.home && !split,
+      padding: _pagePadding,
       children: [
-        Expanded(
-          flex: 6,
-          child: ListView(
-            controller: widget.home ? _homeScroll : null,
-            primary: !widget.home && !split,
-            padding: _pagePadding,
-            children: [
-              if (widget.preview && !split) ...[
-                Text(L10n.t('guideDemo'), style: _ExploreText.detail),
-                _gap,
-              ],
-              ...overview,
-              if (widget.preview && widget.canStart) ...[
-                _gap,
-                AppActionButton(
-                  key: const ValueKey('start-explore'),
-                  text: '${L10n.t("exploreTitle")} · Pro',
-                  onTap: () => Navigator.pop(context, true),
-                ),
-              ],
-            ],
+        if (widget.preview) ...[
+          Text(L10n.t('guideDemo'), style: _ExploreText.detail),
+          _gap,
+        ],
+        ...overview,
+        if (widget.preview && widget.canStart) ...[
+          _gap,
+          AppActionButton(
+            key: const ValueKey('start-explore'),
+            text: '${L10n.t("exploreTitle")} · Pro',
+            onTap: () => Navigator.pop(context, true),
           ),
-        ),
-        if (split)
-          Expanded(
-            flex: 5,
-            child: _History(
-              desk,
-              journal,
-              scopeName,
-              _report,
-              notebook,
-              key: ValueKey(agent.id),
-              embedded: true,
+        ],
+      ],
+    );
+    final overviewList = desk.transient
+        ? list
+        : PageLoadOverlay(
+            phase: _pulling.contains(agent.id)
+                ? DataLoadPhase.refreshing
+                : null,
+            child: RefreshIndicator.noSpinner(
+              key: const ValueKey('research-pull-refresh'),
+              onRefresh: _pullNews,
+              child: list,
+            ),
+          );
+    // Keep the same navigator mounted if an iPad window narrows mid-edit.
+    final detailOnly = !split && (_detail.currentState?.canPop() ?? false);
+    final active = widget.active && TickerMode.valuesOf(context).enabled;
+    final panes = LayoutBuilder(
+      builder: (context, bounds) => Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Offstage(
+            offstage: detailOnly,
+            child: SizedBox(
+              width: bounds.maxWidth * (split ? 0.46 : 1),
+              child: overviewList,
             ),
           ),
-      ],
+          if (split) const VerticalDivider(width: 1, thickness: 0.5),
+          if (split || detailOnly)
+            Expanded(
+              key: const ValueKey('research-detail'),
+              child: MediaQuery.removePadding(
+                context: context,
+                removeTop: true,
+                child: HeroControllerScope.none(
+                  child: NavigatorPopHandler<Object?>(
+                    enabled: active,
+                    onPopWithResult: (_) {
+                      if (active) _detail.currentState?.maybePop();
+                    },
+                    child: NotificationListener<NavigationNotification>(
+                      onNotification: (event) {
+                        if (detailOnly && !event.canHandlePop) {
+                          WidgetsBinding.instance.addPostFrameCallback((_) {
+                            if (mounted) setState(() {});
+                          });
+                        }
+                        return false;
+                      },
+                      child: Navigator(
+                        key: _detail,
+                        pages: [
+                          MaterialPage<void>(
+                            key: ValueKey(agent.id),
+                            child: _History(
+                              desk,
+                              journal,
+                              scopeName,
+                              _report,
+                              notebook,
+                              embedded: true,
+                            ),
+                          ),
+                        ],
+                        onDidRemovePage: (_) {},
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
     );
     return _frame(
       context,
       L10n.t(widget.preview && !widget.home ? 'demoResearch' : 'exploreTitle'),
       home: widget.home,
-      widget.preview && split
-          ? Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: _pagePadding.copyWith(bottom: 0),
-                  child: Text(L10n.t('guideDemo'), style: _ExploreText.detail),
-                ),
-                Expanded(child: panes),
-              ],
-            )
-          : panes,
+      panes,
       maxWidth: split ? 1240 : 720,
-      actions: widget.preview || widget.home ? null : _actions(),
+      actions: widget.preview || widget.home ? null : [_settingsMenu()],
+      floatingActionButton: widget.preview || widget.home
+          ? null
+          : _navGlass(
+              IconButton(
+                key: const ValueKey('new-researcher'),
+                tooltip: L10n.t('exploreNew'),
+                onPressed: addAgent,
+                icon: Icon(Icons.add_rounded, color: AppColors.headerAction),
+              ),
+            ),
     );
   }
 
-  List<Widget> _actions() => [
-    _settingsMenu(),
-    Builder(
-      builder: (anchor) => IconButton(
-        key: const ValueKey('new-researcher'),
-        tooltip: L10n.t('exploreNew'),
-        onPressed: () => _create(anchor),
-        icon: Icon(Icons.add, color: AppColors.accent),
-      ),
-    ),
-  ];
-
-  Future<void> _create(BuildContext anchor, {bool above = false}) async {
+  Future<void> _create() async {
     final canCopy = researchTemplates(_agents!, L10n.t).isNotEmpty;
-    PopupMenuItem<VoidCallback> option(
-      String key,
-      String label,
-      IconData icon,
-      VoidCallback action, {
-      bool enabled = true,
-    }) => PopupMenuItem<VoidCallback>(
-      key: ValueKey(key),
-      value: action,
-      enabled: enabled,
-      child: Row(
-        spacing: AppOptionSpacing.gap,
-        children: [
-          Icon(
-            icon,
-            size: 20,
-            color: enabled ? AppColors.accent : AppColors.iconMuted,
-          ),
-          Expanded(
-            child: Text(
-              L10n.t(label),
-              style: _ExploreText.title.copyWith(
-                color: enabled
-                    ? AppColors.textPrimary
-                    : AppColors.textSecondary,
+    final action = await showAppBottomSheet<VoidCallback>(
+      context: context,
+      builder: (sheet) {
+        return AppActionSheet(
+          title: L10n.t('exploreNew'),
+          child: AppOptionList(
+            children: [
+              AppMethodTile(
+                key: const ValueKey('agent-entry-blank'),
+                title: L10n.t('marketCustom'),
+                icon: Icons.edit_outlined,
+                color: AppColors.accent,
+                onTap: () => Navigator.pop<VoidCallback>(
+                  sheet,
+                  () => _edit(_Section.create),
+                ),
               ),
-            ),
+              AppMethodTile(
+                key: const ValueKey('agent-from-preset'),
+                title: L10n.t('createFromPreset'),
+                icon: Icons.dashboard_outlined,
+                color: AppColors.accent,
+                onTap: () => Navigator.pop<VoidCallback>(
+                  sheet,
+                  () => _browse(_AgentList.presets),
+                ),
+              ),
+              AppMethodTile(
+                key: const ValueKey('agent-copy'),
+                title: L10n.t('copyAgent'),
+                icon: Icons.copy_outlined,
+                color: AppColors.accent,
+                onTap: canCopy
+                    ? () => Navigator.pop<VoidCallback>(
+                        sheet,
+                        () => _browse(_AgentList.copies),
+                      )
+                    : null,
+              ),
+            ],
           ),
-        ],
-      ),
-    );
-    final action = await showAppMenu<VoidCallback>(
-      context: anchor,
-      preferAbove: above,
-      alignEnd: !above,
-      constraints: const BoxConstraints(minWidth: 208, maxWidth: 300),
-      items: [
-        option(
-          'agent-entry-blank',
-          'marketCustom',
-          Icons.edit_outlined,
-          () => _edit(_Section.create),
-        ),
-        option(
-          'agent-from-preset',
-          'createFromPreset',
-          Icons.dashboard_outlined,
-          () => _browse(_AgentList.presets),
-        ),
-        option(
-          'agent-copy',
-          'copyAgent',
-          Icons.copy_outlined,
-          () => _browse(_AgentList.copies),
-          enabled: canCopy,
-        ),
-      ],
+        );
+      },
     );
     if (mounted) action?.call();
   }
@@ -1377,6 +1468,7 @@ class _ExplorePageState extends ExplorePageState
         _agents = next;
         _visited.removeAll(ids);
       });
+      widget.onReady?.call();
     }
     try {
       await Future.wait([for (final a in removed) desk.edited(a, null)]);
@@ -1391,7 +1483,7 @@ class _ExplorePageState extends ExplorePageState
   }
 
   Future<void> _browse(_AgentList mode) async {
-    final choice = await ResearchNavigation.of(context).push<_AgentEntry>(
+    final choice = await _navigation.push<_AgentEntry>(
       'agents',
       (_) => _AgentDirectory(
         _agents!,

@@ -1,3 +1,7 @@
+import '../ai/storage/research_store.dart';
+import '../ai/research/research_desk.dart';
+import 'research_sync.dart';
+import 'serde/replicated_file_store.dart';
 import 'serde/sync_account_binding.dart';
 import '../models/stock_search_models.dart';
 import 'stock_session_profit.dart';
@@ -430,6 +434,7 @@ class IcloudStorage {
     if (!_closeBackfillCloudAvailable) return null;
     final stock = await loadStockSnapshot();
     await (await _profits()).synchronize();
+    await syncResearch();
     await portfolioDays();
     return _closeBackfillReady
         ? (
@@ -520,6 +525,7 @@ class IcloudStorage {
           dailyProfitFile,
           intradayProfitFile,
           todayBaselineFile,
+          ResearchTransfer.pendingFile,
           'backup.bak',
         ];
         try {
@@ -547,7 +553,10 @@ class IcloudStorage {
         }
       });
 
-  static Future<void> syncAfterImport() async {
+  static Future<void> syncAfterImport({
+    bool researchOnly = false,
+    bool includeResearch = true,
+  }) async {
     if (!SettingsService.cachedSyncEnabled) return;
     try {
       // 正在运行的请求可能在导入前已读过股票；不能用那一轮代替导入后的同步。
@@ -559,7 +568,11 @@ class IcloudStorage {
           /* 下一轮重新核对当前状态。 */
         }
       }
-      await retrySync();
+      if (researchOnly) {
+        await syncResearch();
+      } else {
+        await retrySync(includeResearch: includeResearch);
+      }
       _cloudWriteErrors.remove('import');
     } catch (error) {
       _cloudWriteErrors['import'] = error;
@@ -713,17 +726,92 @@ class IcloudStorage {
     }
   }
 
-  static Future<void> retrySync() {
+  static Timer? _researchDelay;
+  static Future<void>? _researchTask;
+  static Future<void> configureResearchSync(bool enabled) async {
+    await ResearchTransfer.setEnabled(enabled);
+    _researchDelay?.cancel();
+    if (!enabled) _cloudWriteErrors.remove(ResearchTransfer.cloudFile);
+    scheduleResearchSync();
+  }
+
+  static void scheduleResearchSync() {
+    if (!Platform.isIOS) return;
+    _researchDelay?.cancel();
+    _researchDelay = Timer(const Duration(seconds: 5), () {
+      unawaited(
+        syncResearch().catchError((Object error) {
+          _cloudWriteErrors[ResearchTransfer.cloudFile] = error;
+        }),
+      );
+    });
+  }
+
+  static Future<void> syncResearch() => _researchTask ??= _syncResearch()
+      .whenComplete(() => _researchTask = null);
+
+  static Future<void> _syncResearch() async {
+    if (!Platform.isIOS ||
+        !await SettingsService.getSyncSettings() ||
+        !await ResearchTransfer.enabled()) {
+      return;
+    }
+    if (ResearchDesk.shared.working) {
+      scheduleResearchSync();
+      return;
+    }
+    await ensureInit();
+    final cloud = _cloudPath;
+    if (cloud == null || _cloudPending || _pendingAccount != null) return;
+    const name = ResearchTransfer.cloudFile;
+    final codec = await ResearchTransfer.create();
+    if (!SettingsService.cachedSyncEnabled ||
+        !await ResearchTransfer.enabled()) {
+      return;
+    }
+    final replica = ReplicatedFileStore(
+      _localPath!,
+      name,
+      cloudDirectory: cloud,
+      deviceIdentity: _deviceIdentity,
+      writeReplica: _publishReplica,
+      readReplica: _readReplica,
+      readLegacy: () async => {},
+      compatibilityFiles: (_, _) => {},
+      validateEntities: (data) {
+        if (data.values.any((value) => value is! Map && value != true)) {
+          throw const FormatException('Invalid research snapshot');
+        }
+      },
+      onCloudError: (error) {
+        if (error == null) {
+          _cloudWriteErrors.remove(name);
+        } else {
+          _cloudWriteErrors[name] = error;
+        }
+      },
+    );
+    final changed = await StorageTransaction.guard(_localPath!, () async {
+      if (!SettingsService.cachedSyncEnabled ||
+          !await ResearchTransfer.enabled()) {
+        return false;
+      }
+      return ResearchSync.reconcile(ResearchTransfer.database, replica, codec);
+    });
+    if (changed) await ResearchDesk.shared.reloadTransferred();
+  }
+
+  static Future<void> retrySync({bool includeResearch = true}) {
     if (_retrying != null) return _retrying!;
     late final Future<void> task;
-    task = _retrySync().whenComplete(() {
+    task = _retrySync(includeResearch: includeResearch).whenComplete(() {
       if (identical(_retrying, task)) _retrying = null;
     });
     _retrying = task;
     return task;
   }
 
-  static Future<void> _retrySync() async {
+  static Future<void> _retrySync({required bool includeResearch}) async {
     if (!await SettingsService.getSyncSettings()) return;
     // 整包导入的上次同步错误不能让成功重试永远被旧提示阻挡。
     _cloudWriteErrors.remove('import');
@@ -739,6 +827,7 @@ class IcloudStorage {
     await (await _settingsStorage()).read();
     await (await _stocks()).read();
     await (await _profits()).synchronize();
+    if (includeResearch) await syncResearch();
     await portfolioDays();
     await _withAssetLock(() async => (await _assetStorage()).read());
     dataRevision.value++;

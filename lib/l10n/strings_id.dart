@@ -84,7 +84,8 @@ const Map<String, String> stringsId = {
   "refreshOnOpen": "Saat dibuka",
   "reportNews": "Berita",
   "noteMemory": "Memori jangka panjang",
-  "removeModelKey": "Kunci API di perangkat ini juga akan dihapus.",
+  "removeModelKey":
+      "Kunci API dan salinan yang disinkronkan juga akan dihapus.",
   "removeModel": "Hapus model",
   "unlinkModelAgents": "Hanya putuskan tautan",
   "deleteReport": "Hapus laporan",
@@ -111,7 +112,6 @@ const Map<String, String> stringsId = {
   "memoryClear": "Hapus arsip berita",
   "memoryClearHint":
       "Hapus berita dan topik pantauan? Laporan dan catatan tetap ada.",
-  "memoryKey": "Kunci hanya disimpan di Rantai Kunci perangkat ini.",
   "demoResearch": "Coba analisis AI",
   "demoMacroRates": "Suku bunga tetap 4%, sehingga pinjaman masih mahal.",
   "demoMacroInflation": "Inflasi inti turun dari 3,2% ke 2,8%. Satu bulan belum cukup untuk memprediksi penurunan suku bunga.",
@@ -991,9 +991,16 @@ const Map<String, String> stringsId = {
   "backupTitle": "Cadangan Data",
   "backupExport": "Ekspor Data",
   "backupImport": "Impor Data",
-  "backupExportDesc":
-      "Ekspor semua posisi, catatan, dan pengaturan sebagai file JSON",
-  "backupImportDesc": "Pemulihan dari JSON menimpa data saat ini. Impor posisi memulai ulang grafik hari ini.",
+  "backupScopeAll": "Semua data",
+  "backupScopeAssets": "Portofolio",
+  "backupAssetsOnly": "Hanya ganti data portofolio. Riset tetap tersimpan.",
+  "backupResearchOnly": "Kunci API tidak disertakan. Setelah impor, beri izin lagi dan uji model.",
+  "backupMissingScope": "File tidak memuat data yang dipilih.",
+  "backupReplaceResearch":
+      "Hanya ganti riset. Data portofolio tetap tersimpan.",
+  "researchSyncScope": "Sinkronkan agen, sumber, pengaturan model, dan riwayat riset. Rantai Kunci menyinkronkan kunci secara terpisah.",
+  "backupExportDesc": "Ekspor portofolio, grafik laba rugi, pengaturan, dan riset tanpa kunci API.",
+  "backupImportDesc": "Timpa data yang tercantum dalam file JSON. Izinkan kembali model setelah mengimpor riset.",
   "backupExportSuccess": "Ekspor berhasil",
   "backupImportSuccess": "Impor berhasil",
   "backupImportConfirm": "Impor akan menimpa semua data saat ini. Melanjutkan?",

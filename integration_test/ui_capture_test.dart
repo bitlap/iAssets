@@ -193,10 +193,10 @@ void main() {
             of: bar,
             matching: find.widgetWithText(InkWell, labels[i]),
           );
-          await tester.tap(tab(1));
+          await tester.tap(tab(2));
           await tester.pumpAndSettle();
           await capture('$theme-bottom-idle');
-          final gesture = await press(tester.getCenter(tab(1)));
+          final gesture = await press(tester.getCenter(tab(2)));
           await capture('$theme-bottom-pressed');
           // 最右端按住状态用于核对横栏背景不能侵入添加按钮默认区域（选中胶囊不受此限）。
           final target = tester.getCenter(tab(3));
@@ -487,7 +487,7 @@ void main() {
       await capture('$theme-asset-picker');
       Navigator.of(tester.element(find.byType(BottomSheet).last)).pop();
       await tester.pumpAndSettle();
-      pageView.controller!.jumpToPage(1);
+      pageView.controller!.jumpToPage(2);
       await tester.pumpAndSettle();
       Navigator.of(context).push(
         MaterialPageRoute<void>(builder: (_) => const AssetActivityPage()),
@@ -519,7 +519,7 @@ void main() {
       );
       tester
           .widget<FloatingBottomBar>(find.byType(FloatingBottomBar))
-          .onSelected(0);
+          .onSelected(1);
       await tester.pumpAndSettle();
       await tester.tap(
         find.widgetWithText(AnalysisTab, L10n.t('analysisAnnual')),
@@ -590,7 +590,7 @@ void main() {
       await capture('$theme-annual-dividend-receipts', preserveScroll: true);
       tester
           .widget<FloatingBottomBar>(find.byType(FloatingBottomBar))
-          .onSelected(1);
+          .onSelected(2);
       await tester.pumpAndSettle();
     }
   });

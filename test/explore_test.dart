@@ -18,6 +18,7 @@ import 'package:assets/services/privacy_service.dart';
 import 'package:assets/services/pro_service.dart';
 import 'package:assets/widgets/explore/stock_explore_action.dart';
 import 'package:assets/widgets/common/app_colors.dart';
+import 'package:assets/widgets/common/data_load_status.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/app_ui.dart';
 import 'package:assets/widgets/common/form_sheet.dart'
@@ -82,6 +83,18 @@ class _Provider implements ResearchProvider {
   }
 }
 
+class _PullDesk extends ResearchDesk {
+  final pulls = <String>[];
+  final firstRefresh = Completer<void>();
+  @override
+  Future<void> load() async {}
+  @override
+  Future<void> refreshWorkspace(ResearchAgent agent) async {
+    pulls.add(agent.id);
+    if (pulls.length == 1) await firstRefresh.future;
+  }
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() async {
@@ -100,6 +113,83 @@ void main() {
   });
   final base = ResearchAgent(id: 'one', name: 'First');
   const runtime = ResearchRuntime();
+
+  testWidgets('投研首页下拉只刷新当前智能体，切换时同步更新时间', (t) async {
+    final store = MemoryResearchStore();
+    final desk = _PullDesk();
+    final key = GlobalKey<ExplorePageState>();
+    desk.journal('one').checked['first'] = 100;
+    desk.journal('two').checked['second'] = 200;
+    await store.save([base, ResearchAgent(id: 'two', name: 'Second')]);
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ExplorePage(key: key, home: true, store: store, desk: desk),
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    final pull = find.byKey(const ValueKey('research-pull-refresh'));
+    await t.drag(pull, const Offset(0, 420));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 400));
+    await t.pump();
+    expect(desk.pulls, ['one']);
+    final spinner = find.byType(CircularProgressIndicator);
+    expect(spinner, findsOneWidget);
+    expect(t.getCenter(spinner), t.getCenter(pull));
+    expect(
+      t.widget<DataLoadStatus>(find.byType(DataLoadStatus)).phase,
+      DataLoadPhase.refreshing,
+    );
+    desk.firstRefresh.complete();
+    await t.pumpAndSettle();
+    expect(spinner, findsNothing);
+    expect(key.currentState!.lastUpdatedAt?.millisecondsSinceEpoch, 100);
+    await t.tap(find.byKey(const ValueKey('agent-choice-two')));
+    await t.pumpAndSettle();
+    expect(key.currentState!.lastUpdatedAt?.millisecondsSinceEpoch, 200);
+    await t.drag(pull, const Offset(0, 420));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 400));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 250));
+    expect(spinner, findsOneWidget);
+    expect(t.getCenter(spinner), t.getCenter(pull));
+    await t.pumpAndSettle();
+    expect(spinner, findsNothing);
+    expect(desk.pulls, ['one', 'two']);
+  });
+
+  testWidgets('投研首页只从底部打开添加面板，重复点击只打开一次', (t) async {
+    t.view.devicePixelRatio = 1;
+    t.view.physicalSize = const Size(390, 844);
+    t.view.display.size = const Size(390, 844);
+    addTearDown(t.view.resetPhysicalSize);
+    addTearDown(t.view.resetDevicePixelRatio);
+    addTearDown(t.view.display.resetSize);
+    final key = GlobalKey<ExplorePageState>();
+    final store = MemoryResearchStore();
+    await store.save([base]);
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ExplorePage(key: key, home: true, store: store),
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('new-researcher')), findsNothing);
+    final first = key.currentState!.addAgent();
+    final second = key.currentState!.addAgent();
+    await t.pumpAndSettle();
+    expect(find.byType(BottomSheet), findsOneWidget);
+    expect(find.byKey(const ValueKey('agent-copy')), findsOneWidget);
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    await Future.wait([first, second]);
+    expect(find.byType(BottomSheet), findsNothing);
+  });
 
   testWidgets(
     'changing app language updates the open editor and template choices',
@@ -465,7 +555,14 @@ void main() {
         expect(find.text('美国宏观'), findsNothing);
         await tap(key('new-researcher'));
         expect(
-          t.widget<PopupMenuItem<VoidCallback>>(key('agent-copy')).enabled,
+          t
+              .widget<ListTile>(
+                find.descendant(
+                  of: key('agent-copy'),
+                  matching: find.byType(ListTile),
+                ),
+              )
+              .enabled,
           isFalse,
         );
         await tap(key('agent-from-preset'));
@@ -587,7 +684,7 @@ void main() {
         expect(find.text(L10n.t(key)), findsOneWidget, reason: lang);
       }
       expect(t.takeException(), isNull, reason: lang);
-      await t.tapAt(const Offset(1, 550));
+      await t.binding.handlePopRoute();
       await t.pumpAndSettle();
     }
   });
@@ -1142,6 +1239,16 @@ void main() {
         await tester.pumpAndSettle();
         final link = find.text(L10n.t(key));
         expect(link.hitTestable(), findsOneWidget, reason: locale);
+        final style = tester.widget<Text>(link).style!;
+        final icon = tester.widget<Icon>(
+          find.byIcon(
+            key == 'exploreFeed' ? Icons.rss_feed : Icons.hub_outlined,
+          ),
+        );
+        expect(icon.color, style.color);
+        expect(icon.size, 20);
+        expect(style.fontSize, 15);
+        expect(style.fontWeight, FontWeight.w400);
         await tester.tap(link);
         await tester.pumpAndSettle();
         expect(

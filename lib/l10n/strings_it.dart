@@ -86,7 +86,7 @@ const Map<String, String> stringsIt = {
   "reportNews": "Notizie",
   "noteMemory": "Memoria a lungo termine",
   "removeModelKey":
-      "Verrà eliminata anche la chiave API su questo dispositivo.",
+      "Verranno eliminate anche la chiave API e le copie sincronizzate.",
   "removeModel": "Rimuovi modello",
   "unlinkModelAgents": "Solo scollegamento",
   "deleteReport": "Elimina report",
@@ -112,8 +112,6 @@ const Map<String, String> stringsIt = {
   "memoryClear": "Cancella archivio notizie",
   "memoryClearHint":
       "Eliminare notizie e temi seguiti? Rapporti e note saranno conservati.",
-  "memoryKey":
-      "La chiave viene salvata solo nel portachiavi di questo dispositivo.",
   "demoResearch": "Prova l’analisi con IA",
   "demoMacroRates": "Con tassi al 4%, il credito resta costoso.",
   "demoMacroInflation": "L’inflazione di fondo scende dal 3,2% al 2,8%. Un mese non basta per prevedere un taglio dei tassi.",
@@ -985,9 +983,17 @@ const Map<String, String> stringsIt = {
   "backupTitle": "Backup dei dati",
   "backupExport": "Esporta dati",
   "backupImport": "Importa dati",
-  "backupExportDesc":
-      "Esporta tutte le posizioni, i record e le impostazioni come file JSON",
-  "backupImportDesc": "Il ripristino da JSON sovrascrive i dati attuali. Importare posizioni riavvia il grafico di oggi.",
+  "backupScopeAll": "Tutto",
+  "backupScopeAssets": "Portafoglio",
+  "backupAssetsOnly":
+      "Sostituisci solo i dati del portafoglio e conserva le analisi.",
+  "backupResearchOnly": "Chiavi API escluse. Dopo l’importazione, autorizza di nuovo i modelli e testali.",
+  "backupMissingScope": "Il file non contiene i dati selezionati.",
+  "backupReplaceResearch":
+      "Sostituisci solo le analisi e conserva i dati del portafoglio.",
+  "researchSyncScope": "Sincronizza agenti, fonti, impostazioni dei modelli e analisi. Il portachiavi sincronizza le chiavi separatamente.",
+  "backupExportDesc": "Esporta portafoglio, grafici di profitti e perdite, impostazioni e analisi senza chiavi API.",
+  "backupImportDesc": "Sostituisci i dati inclusi nel file JSON. Dopo aver importato le analisi, autorizza di nuovo i modelli.",
   "backupExportSuccess": "Esportazione riuscita",
   "backupImportSuccess": "Importazione riuscita",
   "backupImportConfirm":

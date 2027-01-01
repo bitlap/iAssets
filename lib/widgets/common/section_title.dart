@@ -1,4 +1,4 @@
-import 'app_glass.dart';
+import 'app_settings_menu.dart';
 import 'app_tap_surface.dart';
 import 'app_popup_menu.dart';
 
@@ -54,6 +54,7 @@ class AnimatedHomeHeader extends StatefulWidget {
   final String stockTitle;
   final DateTime? stockUpdatedAt;
   final Widget? researchActions;
+  final DateTime? researchUpdatedAt;
   final VoidCallback? onSwitchWallet;
   final bool showCrypto;
   final String cryptoTitle;
@@ -74,6 +75,7 @@ class AnimatedHomeHeader extends StatefulWidget {
     required this.stockTitle,
     this.stockUpdatedAt,
     this.researchActions,
+    this.researchUpdatedAt,
     this.onSwitchWallet,
     this.showCrypto = false,
     required this.cryptoTitle,
@@ -96,7 +98,9 @@ class _AnimatedHomeHeaderState extends State<AnimatedHomeHeader> {
   @override
   Widget build(BuildContext context) {
     final progress = widget.page.clamp(
-      widget.analysisTitle == null ? 0.0 : -1.0,
+      widget.analysisTitle == null && widget.onSwitchWallet == null
+          ? 0.0
+          : -1.0,
       2.0,
     );
     final compactDemo =
@@ -105,7 +109,7 @@ class _AnimatedHomeHeaderState extends State<AnimatedHomeHeader> {
                 MediaQuery.textScalerOf(context).scale(13) <
             24;
     final demo = widget.onExitDemo != null;
-    final research = widget.onSwitchWallet != null && progress.round() == 1;
+    final research = widget.onSwitchWallet != null && progress.round() == -1;
     Widget title(int index, String text, DateTime? updatedAt) {
       final opacity = (1 - (progress - index).abs()).clamp(0.0, 1.0);
       if (opacity == 0) return const SizedBox.shrink();
@@ -115,26 +119,16 @@ class _AnimatedHomeHeaderState extends State<AnimatedHomeHeader> {
           ignoring: progress != index,
           child: Opacity(
             opacity: opacity,
-            child: index == 1 && widget.onSwitchWallet != null
-                ? Text(
-                    text,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyles.headline.copyWith(
-                      fontSize: 22,
-                      height: 1.2,
-                    ),
-                  )
-                : _UpdateTitle(
-                    onSwitch: index == 2 ? widget.onSwitchWallet : null,
-                    alternate: widget.showCrypto
-                        ? widget.assetTitle
-                        : widget.cryptoTitle,
-                    expanded: _expanded,
-                    onToggle: () => setState(() => _expanded = !_expanded),
-                    title: text,
-                    updatedAt: updatedAt,
-                  ),
+            child: _UpdateTitle(
+              onSwitch: index == 2 ? widget.onSwitchWallet : null,
+              alternate: widget.showCrypto
+                  ? widget.assetTitle
+                  : widget.cryptoTitle,
+              expanded: _expanded,
+              onToggle: () => setState(() => _expanded = !_expanded),
+              title: text,
+              updatedAt: updatedAt,
+            ),
           ),
         ),
       );
@@ -153,18 +147,21 @@ class _AnimatedHomeHeaderState extends State<AnimatedHomeHeader> {
                   children: [
                     if (widget.analysisTitle != null)
                       title(
-                        -1,
+                        widget.onSwitchWallet == null ? -1 : 0,
                         widget.analysisTitle!,
                         widget.analysisUpdatedAt,
                       ),
-                    title(0, widget.stockTitle, widget.stockUpdatedAt),
-                    title(
-                      1,
-                      widget.onSwitchWallet == null
-                          ? widget.cryptoTitle
-                          : L10n.t('exploreTitle'),
-                      widget.cryptoUpdatedAt,
-                    ),
+                    if (widget.onSwitchWallet != null) ...[
+                      title(
+                        -1,
+                        L10n.t('exploreTitle'),
+                        widget.researchUpdatedAt,
+                      ),
+                      title(1, widget.stockTitle, widget.stockUpdatedAt),
+                    ] else ...[
+                      title(0, widget.stockTitle, widget.stockUpdatedAt),
+                      title(1, widget.cryptoTitle, widget.cryptoUpdatedAt),
+                    ],
                     title(
                       2,
                       widget.showCrypto
@@ -435,8 +432,6 @@ class _HeaderTitle extends StatelessWidget {
   );
 }
 
-enum _HomeAction { currency, backup, privacy, settings }
-
 /// 首页快捷入口统一收进玻璃下拉菜单，保留键盘、返回和主题行为。
 class _HomeActionsMenu extends StatelessWidget {
   final VoidCallback? onBackup;
@@ -455,94 +450,26 @@ class _HomeActionsMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<bool>(
     valueListenable: PrivacyService.instance.hideAmounts,
-    builder: (context, hidden, _) {
-      final maxWidth = (MediaQuery.sizeOf(context).width - 32).clamp(
-        0.0,
-        320.0,
-      );
-      final actions = [
+    builder: (context, hidden, _) => AppSettingsMenu(
+      key: const ValueKey('home-actions-menu'),
+      entries: [
         if (onSelectCurrency != null)
           (
-            _HomeAction.currency,
             Icons.currency_exchange_rounded,
             L10n.t('homeMenuDisplayCurrency'),
             () => onSelectCurrency!(context),
           ),
         if (onBackup != null)
-          (
-            _HomeAction.backup,
-            Icons.import_export,
-            L10n.t('homeMenuImportExport'),
-            onBackup!,
-          ),
+          (Icons.import_export, L10n.t('homeMenuImportExport'), onBackup!),
         if (onPrivacy != null)
           (
-            _HomeAction.privacy,
             hidden ? Icons.shield : Icons.shield_outlined,
             L10n.t(hidden ? 'privacyShowAmounts' : 'privacyHideAmounts'),
             onPrivacy!,
           ),
         if (onSettings != null)
-          (
-            _HomeAction.settings,
-            Icons.settings_outlined,
-            L10n.t('homeMenuSettings'),
-            onSettings!,
-          ),
-      ];
-      final textStyle = DefaultTextStyle.of(context).style
-          .merge(TextStyles.bodyRegular);
-      // 按最长文案计算菜单宽度，避免右侧多出空白。
-      var textWidth = 0.0;
-      for (final action in actions) {
-        final painter = TextPainter(
-          text: TextSpan(text: action.$3, style: textStyle),
-          textDirection: Directionality.of(context),
-          textScaler: MediaQuery.textScalerOf(context),
-          locale: Localizations.maybeLocaleOf(context),
-        )..layout();
-        if (painter.width > textWidth) textWidth = painter.width;
-        painter.dispose();
-      }
-      // 两侧各 12 点，图标 20 点，图文间隔 8 点；长文本仍受屏宽约束。
-      final menuWidth = (textWidth.ceilToDouble() + 52).clamp(0.0, maxWidth);
-      return AppGlass(
-        borderRadius: BorderRadius.circular(100),
-        child: AppPopupMenuButton<_HomeAction>(
-          key: const ValueKey('home-actions-menu'),
-          tooltip: L10n.t('opMoreActions'),
-          constraints: BoxConstraints(
-            minWidth: menuWidth,
-            maxWidth: menuWidth,
-            maxHeight: MediaQuery.sizeOf(context).height * .65,
-          ),
-          icon: Icon(
-            Icons.more_horiz_rounded,
-            color: AppColors.headerAction,
-            size: 19,
-          ),
-          onSelected: (value) => actions.firstWhere((a) => a.$1 == value).$4(),
-          itemBuilder: (_) => [
-            for (final action in actions)
-              PopupMenuItem(
-                value: action.$1,
-                height: 48,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 10,
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(action.$2, color: AppColors.textPrimary, size: 20),
-                    const SizedBox(width: 8),
-                    Flexible(child: Text(action.$3, style: textStyle)),
-                  ],
-                ),
-              ),
-          ],
-        ),
-      );
-    },
+          (Icons.settings_outlined, L10n.t('homeMenuSettings'), onSettings!),
+      ],
+    ),
   );
 }

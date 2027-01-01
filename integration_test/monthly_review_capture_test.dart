@@ -85,7 +85,7 @@ void main() {
     await tester.pumpAndSettle();
     tester
         .widget<FloatingBottomBar>(find.byType(FloatingBottomBar))
-        .onSelected(0);
+        .onSelected(1);
     await tester.pumpAndSettle();
     await tester.tap(
       find.widgetWithText(AnalysisTab, L10n.t('analysisAnnual')),

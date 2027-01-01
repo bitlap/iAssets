@@ -6,10 +6,12 @@ import 'app_colors.dart';
 import 'app_sliding_tab_track.dart';
 import 'app_tap_surface.dart';
 
+enum AppFilterLevel { primary, secondary }
+
 class AppFilterTabs<T extends Object> extends StatelessWidget {
   const AppFilterTabs({
     super.key,
-    this.nested = false,
+    this.level = AppFilterLevel.primary,
     required this.prefix,
     required this.options,
     required this.value,
@@ -17,8 +19,7 @@ class AppFilterTabs<T extends Object> extends StatelessWidget {
     required this.onChanged,
   });
 
-  /// Use a neutral selection when directly below a primary segment control.
-  final bool nested;
+  final AppFilterLevel level;
   final String prefix;
   final List<T> options;
   final T value;
@@ -29,6 +30,7 @@ class AppFilterTabs<T extends Object> extends StatelessWidget {
   Widget build(BuildContext context) {
     const inset = AppSlidingTabTrack.inset;
     final style = AppSlidingTabTrack.labelStyle(context);
+    final secondary = level == AppFilterLevel.secondary;
     final selected = options.indexOf(value);
     assert(options.length > 1 && selected >= 0);
     final labels = options.map(label).toList();
@@ -53,10 +55,7 @@ class AppFilterTabs<T extends Object> extends StatelessWidget {
     final track = AppSlidingTabTrack(
       child: Stack(
         children: [
-          if (!nested)
-            Positioned.fill(
-              child: AppSlidingTabDividers(count: options.length),
-            ),
+          Positioned.fill(child: AppSlidingTabDividers(count: options.length)),
           Positioned.fill(
             child: Padding(
               padding: const EdgeInsets.all(inset),
@@ -74,8 +73,8 @@ class AppFilterTabs<T extends Object> extends StatelessWidget {
                   widthFactor: 1 / options.length,
                   heightFactor: 1,
                   child: DecoratedBox(
-                    decoration: nested
-                        ? AppSlidingTabTrack.nestedSelectionDecoration
+                    decoration: secondary
+                        ? AppSlidingTabTrack.secondarySelectionDecoration
                         : AppSlidingTabTrack.selectionDecoration,
                   ),
                 ),
@@ -107,8 +106,8 @@ class AppFilterTabs<T extends Object> extends StatelessWidget {
                             maxLines: 1,
                             softWrap: false,
                             style: style.copyWith(
-                              color: nested && selected == i
-                                  ? AppColors.textPrimary
+                              color: secondary && selected == i
+                                  ? AppColors.filterSelectedText
                                   : AppSlidingTabTrack.labelColor(
                                       selected.toDouble(),
                                       i,

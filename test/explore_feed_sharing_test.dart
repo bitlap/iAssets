@@ -36,6 +36,91 @@ void main() {
     await dir.delete(recursive: true);
   });
 
+  test(
+    'workspace pull only updates its agent and reuses shared cache',
+    () async {
+      ResearchAgent agent(String name, String url) => ResearchAgent(
+        id: name,
+        name: name,
+        plan: ResearchPlan(
+          hours: 0,
+          paused: name == 'last',
+          subscriptions: [
+            (
+              branch: name == 'first'
+                  ? ResearchBranch.macro
+                  : ResearchBranch.company,
+              address: url,
+              purpose: name,
+            ),
+          ],
+        ),
+      );
+      final agents = [
+        agent('first', 'https://example.org/feed'),
+        agent('bad', 'https://example.org/error'),
+        agent('shared', 'https://EXAMPLE.org:443/feed'),
+        agent('last', 'https://example.org/end'),
+      ];
+      final calls = <String>[];
+      final gate = Completer<void>();
+      final firstRequest = Completer<void>();
+      final desk = ResearchDesk(
+        directory: dir,
+        fetcher: (feed) async {
+          final uri = Uri.parse(feed.address);
+          calls.add(uri.path);
+          if (calls.length == 1) {
+            firstRequest.complete();
+            await gate.future;
+          }
+          if (uri.path == '/error') throw const SocketException('offline');
+          return feed.parse(
+            '<rss version="2.0"><channel><title>Demo</title><item><guid>stable</guid><link>https://example.org/story</link><title>Story</title><pubDate>Mon, 01 Jun 2026 10:00:00 GMT</pubDate></item></channel></rss>',
+          );
+        },
+      );
+      expect(desk.lastNewsUpdate('first'), isNull);
+      final work = desk.refreshWorkspace(agents.first);
+      await firstRequest.future;
+      var joined = false;
+      final second = desk.refreshWorkspace(agents.first).then((_) {
+        joined = true;
+      });
+      await Future<void>.delayed(Duration.zero);
+      expect(joined, isFalse);
+      expect(calls, ['/feed']);
+      gate.complete();
+      await Future.wait([work, second]);
+      expect(joined, isTrue);
+      final stamp = desk.lastNewsUpdate('first');
+      expect(stamp, isNotNull);
+      expect(desk.lastNewsUpdate('shared'), isNull);
+      expect(desk.lastNewsUpdate('last'), isNull);
+      await desk.refreshWorkspace(agents.first);
+      await desk.refreshWorkspace(agents[2]);
+      expect(calls, ['/feed']);
+      expect(desk.lastNewsUpdate('shared'), stamp);
+      expect(
+        desk.journal('shared').events.values.single.branch,
+        ResearchBranch.company,
+      );
+      await desk.refreshWorkspace(agents[1]);
+      expect(desk.failed, {'bad'});
+      expect(desk.lastNewsUpdate('bad'), isNull);
+      await desk.refreshWorkspace(agents.last);
+      expect(desk.lastNewsUpdate('last'), isNotNull);
+      expect(desk.lastNewsUpdate('first'), stamp);
+      expect(calls, ['/feed', '/error', '/end']);
+      final restored = ResearchDesk(
+        directory: dir,
+        fetcher: (_) async => throw StateError('unexpected request'),
+      );
+      await restored.load();
+      expect(restored.lastNewsUpdate('first'), stamp);
+    },
+  );
+
   test('URL keys preserve query, path and port semantics', () {
     String key(String url) => FeedSource(url, ResearchBranch.macro).cacheKey;
     expect(key('https://EXAMPLE.org:443'), key('https://example.org/'));

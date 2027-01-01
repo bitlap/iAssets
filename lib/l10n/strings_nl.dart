@@ -85,7 +85,8 @@ const Map<String, String> stringsNl = {
   "refreshOnOpen": "Bij openen",
   "reportNews": "Nieuws",
   "noteMemory": "Langetermijngeheugen",
-  "removeModelKey": "De API-sleutel op dit apparaat wordt ook verwijderd.",
+  "removeModelKey":
+      "Ook de API-sleutel en gesynchroniseerde kopieën worden verwijderd.",
   "removeModel": "Model verwijderen",
   "unlinkModelAgents": "Alleen ontkoppelen",
   "deleteReport": "Rapport verwijderen",
@@ -110,8 +111,6 @@ const Map<String, String> stringsNl = {
   "memoryTimeline": "Brongeschiedenis",
   "memoryClear": "Nieuwsarchief wissen",
   "memoryClearHint": "Nieuws en gevolgde thema’s wissen? Rapporten en notities blijven bewaard.",
-  "memoryKey":
-      "De sleutel wordt alleen in de sleutelhanger van dit apparaat bewaard.",
   "demoResearch": "AI-analyse proberen",
   "demoMacroRates": "Bij 4% rente blijft lenen duur.",
   "demoMacroInflation": "De kerninflatie zakte van 3,2% naar 2,8%. Eén maand voorspelt geen renteverlaging.",
@@ -982,9 +981,17 @@ const Map<String, String> stringsNl = {
   "backupTitle": "Gegevensback-up",
   "backupExport": "Gegevens exporteren",
   "backupImport": "Gegevens importeren",
-  "backupExportDesc":
-      "Exporteer alle posities, records en instellingen als JSON-bestand",
-  "backupImportDesc": "Herstellen uit JSON overschrijft de huidige gegevens. Posities importeren reset de grafiek van vandaag.",
+  "backupScopeAll": "Alles",
+  "backupScopeAssets": "Portefeuille",
+  "backupAssetsOnly":
+      "Vervang alleen de portefeuillegegevens en behoud de analyses.",
+  "backupResearchOnly": "Zonder API-sleutels. Geef modellen na het importeren opnieuw toestemming en test ze.",
+  "backupMissingScope": "Het bestand bevat de geselecteerde gegevens niet.",
+  "backupReplaceResearch":
+      "Vervang alleen de analyses en behoud de portefeuille.",
+  "researchSyncScope": "Synchroniseer agents, bronnen, modelinstellingen en analyses. Sleutelhanger synchroniseert sleutels apart.",
+  "backupExportDesc": "Exporteer je portefeuille, winst- en verliesgrafieken, instellingen en analyses zonder API-sleutels.",
+  "backupImportDesc": "Vervang de gegevens in het JSON-bestand. Geef modellen opnieuw toestemming na het importeren van analyses.",
   "backupExportSuccess": "Exporteren succesvol",
   "backupImportSuccess": "Importeren succesvol",
   "backupImportConfirm":

@@ -36,13 +36,43 @@ void main() {
     );
     expect(find.text('全部 5'), findsOneWidget);
     expect(key('history-reviewed'), findsNothing);
+    await t.tap(key('latest-report'));
+    await t.pumpAndSettle();
+    expect(
+      t
+          .getRect(
+            find.descendant(
+              of: key('research-detail'),
+              matching: key('explore-back'),
+            ),
+          )
+          .left,
+      greaterThan(t.getRect(key('latest-report')).right),
+    );
+    await t.tap(
+      find.descendant(
+        of: key('research-detail'),
+        matching: key('explore-back'),
+      ),
+    );
+    await t.pumpAndSettle();
     await t.enterText(key('history-search'), L10n.t('demoReview'));
     await t.pumpAndSettle();
     expect(find.text('全部 1'), findsOneWidget);
     await t.tap(find.text(L10n.t('exploreCompany')));
     await t.pumpAndSettle();
     expect(find.text('全部 5'), findsOneWidget);
+    await t.tap(key('latest-report'));
+    await t.pumpAndSettle();
     await t.binding.setSurfaceSize(const Size(390, 920));
+    await t.pumpAndSettle();
+    expect(key('explore-back'), findsNWidgets(2));
+    await t.tap(
+      find.descendant(
+        of: key('research-detail'),
+        matching: key('explore-back'),
+      ),
+    );
     await t.pumpAndSettle();
     expect(key('history-search'), findsNothing);
     expect(key('report-history'), findsOneWidget);

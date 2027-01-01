@@ -139,14 +139,11 @@ extension _WalletView on AssetsPageState {
     );
   }
 
-  Widget _walletToolbar() => Padding(
-    padding: const EdgeInsetsDirectional.fromSTEB(
-      16,
-      AppLayout.sectionGap,
-      AppLayout.portfolioActionInset,
-      0,
-    ),
-    child: WalletSectionHeading(L10n.t('cryptoAll'), actions: _walletActions()),
+  Widget _walletHistory() => portfolioActionButton(
+    key: const ValueKey('wallet-all-activity'),
+    tooltip: L10n.t('walletAllActivity'),
+    icon: Icons.history,
+    onPressed: _showAllActivity,
   );
 
   void _showAllActivity() {
@@ -168,12 +165,7 @@ extension _WalletView on AssetsPageState {
         _updateDisplay('view', _list ? 'cards' : 'list');
       },
     ),
-    portfolioActionButton(
-      key: const ValueKey('wallet-all-activity'),
-      tooltip: L10n.t('walletAllActivity'),
-      icon: Icons.history,
-      onPressed: _showAllActivity,
-    ),
+    _walletHistory(),
   ];
 
   List<T> _ordered<T>(String key, Iterable<T> source, String Function(T) id) {

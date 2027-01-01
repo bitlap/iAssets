@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'app_colors.dart';
 import 'app_ui.dart';
 
 /// 选项行统一最小高度与留白，长文案按需增高，不裁切大字体。
@@ -54,3 +55,47 @@ ListTile appOptionTile({
   titleAlignment: ListTileTitleAlignment.center,
   visualDensity: VisualDensity.standard,
 );
+
+class AppMethodTile extends StatelessWidget {
+  final IconData icon;
+  final Color color;
+  final String title;
+  final VoidCallback? onTap;
+
+  const AppMethodTile({
+    super.key,
+    required this.icon,
+    required this.color,
+    required this.title,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final enabled = onTap != null;
+    final tint = enabled ? color : AppColors.iconMuted;
+    return appOptionTile(
+      enabled: enabled,
+      onTap: onTap,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+      leading: Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(
+          color: tint.withValues(alpha: 0.15),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Icon(icon, color: tint),
+      ),
+      title: Text(
+        title,
+        style: enabled
+            ? TextStyles.bodyMedium
+            : TextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
+      ),
+      trailing: enabled
+          ? Icon(Icons.chevron_right, color: AppColors.textSecondary)
+          : null,
+    );
+  }
+}

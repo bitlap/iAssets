@@ -12,7 +12,6 @@ class FloatingBottomBar extends StatefulWidget {
   final int selectedIndex;
   final List<String> labels;
   final ValueChanged<int> onSelected;
-  final Key? addAnchor;
   final Widget? researchBadge;
   final VoidCallback onAdd;
 
@@ -21,7 +20,6 @@ class FloatingBottomBar extends StatefulWidget {
     required this.selectedIndex,
     required this.labels,
     required this.onSelected,
-    this.addAnchor,
     this.researchBadge,
     required this.onAdd,
   }) : assert(labels.length == 4 || labels.length == 5),
@@ -97,12 +95,10 @@ class _FloatingBottomBarState extends State<FloatingBottomBar> {
       milliseconds: MediaQuery.disableAnimationsOf(context) ? 0 : 240,
     );
     final icons = [
+      if (labels.length == 5) Icons.auto_awesome,
       if (labels.length == 5) Icons.insights_rounded,
       Icons.show_chart_rounded,
-      if (labels.length == 5)
-        Icons.auto_awesome
-      else
-        Icons.currency_bitcoin_rounded,
+      if (labels.length == 4) Icons.currency_bitcoin_rounded,
       Icons.account_balance_wallet_rounded,
     ];
 
@@ -345,7 +341,9 @@ class _FloatingBottomBarState extends State<FloatingBottomBar> {
                                                           size: 24,
                                                           color: color,
                                                         ),
-                                                        if (index == 2 &&
+                                                        if (index == 0 &&
+                                                            labels.length ==
+                                                                5 &&
                                                             widget.researchBadge !=
                                                                 null)
                                                           PositionedDirectional(
@@ -408,7 +406,6 @@ class _FloatingBottomBarState extends State<FloatingBottomBar> {
                           child: Center(
                             child: Icon(
                               Icons.add_rounded,
-                              key: widget.addAnchor,
                               size: addDiameter / 2,
                               color: foreground,
                             ),

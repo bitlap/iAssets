@@ -85,7 +85,7 @@ const Map<String, String> stringsDe = {
   "reportNews": "Nachrichten",
   "noteMemory": "Langzeitgedächtnis",
   "removeModelKey":
-      "Der API-Schlüssel auf diesem Gerät wird ebenfalls gelöscht.",
+      "Der API-Schlüssel und synchronisierte Kopien werden ebenfalls gelöscht.",
   "removeModel": "Modell entfernen",
   "unlinkModelAgents": "Nur Verknüpfung aufheben",
   "deleteReport": "Bericht löschen",
@@ -110,8 +110,6 @@ const Map<String, String> stringsDe = {
   "memoryTimeline": "Quellenverlauf",
   "memoryClear": "Nachrichtenarchiv löschen",
   "memoryClearHint": "Nachrichten und gefolgte Themen löschen? Berichte und Notizen bleiben erhalten.",
-  "memoryKey":
-      "Der Schlüssel wird nur im Schlüsselbund dieses Geräts gespeichert.",
   "demoResearch": "KI-Analyse testen",
   "demoMacroRates": "Bei 4 % Zinsen bleiben Kredite teuer.",
   "demoMacroInflation": "Die Kerninflation sank von 3,2 % auf 2,8 %. Ein Monat lässt noch keinen Zinsschritt erkennen.",
@@ -993,8 +991,16 @@ const Map<String, String> stringsDe = {
   "backupTitle": "Datensicherung",
   "backupExport": "Daten exportieren",
   "backupImport": "Daten importieren",
-  "backupExportDesc": "Exportieren Sie alle Positionen, Datensätze und Einstellungen als JSON-Datei",
-  "backupImportDesc": "JSON-Daten überschreiben die aktuellen Daten. Der Import von Positionen setzt den heutigen Chart zurück.",
+  "backupScopeAll": "Alle Daten",
+  "backupScopeAssets": "Portfolio",
+  "backupAssetsOnly": "Nur Portfoliodaten ersetzen. Analysen bleiben erhalten.",
+  "backupResearchOnly": "Ohne API-Schlüssel. Modelle nach dem Import erneut autorisieren und testen.",
+  "backupMissingScope": "Die Datei enthält die ausgewählten Daten nicht.",
+  "backupReplaceResearch":
+      "Nur Analysen ersetzen. Portfoliodaten bleiben erhalten.",
+  "researchSyncScope": "Agenten, Quellen, Modelleinstellungen und Analysen synchronisieren. Schlüssel werden separat über den Schlüsselbund synchronisiert.",
+  "backupExportDesc": "Portfolio, Gewinn- und Verlustverlauf, Einstellungen und Analysen ohne API-Schlüssel exportieren.",
+  "backupImportDesc": "Die in der JSON-Datei enthaltenen Daten werden überschrieben. Nach dem Import von Analysen Modelle erneut autorisieren.",
   "backupExportSuccess": "Export erfolgreich",
   "backupImportSuccess": "Import erfolgreich",
   "backupImportConfirm":
