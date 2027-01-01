@@ -109,7 +109,7 @@ const Map<String, String> stringsPtPt = {
   "memoryClear": "Limpar arquivo de notícias",
   "memoryClearHint": "Apagar notícias e temas acompanhados? Os relatórios e notas serão mantidos.",
   "memoryKey": "A chave é guardada apenas no Porta-chaves deste dispositivo.",
-  "demoResearch": "Experimentar Pesquisa IA",
+  "demoResearch": "Experimentar a análise com IA",
   "demoMacroRates": "Com juros de 4%, o crédito continua caro.",
   "demoMacroInflation": "A inflação subjacente caiu de 3,2% para 2,8%. Um mês não basta para prever um corte de juros.",
   "demoCompanySales": "As vendas cresceram 8%, sinal de procura firme.",
@@ -120,7 +120,7 @@ const Map<String, String> stringsPtPt = {
   "demoMemo": "Comparar com o trimestre anterior para verificar a tendência.",
   "demoReview":
       "Distinguir oscilações de curto prazo da tendência de longo prazo.",
-  "exploreTitle": "Pesquisa IA",
+  "exploreTitle": "Análise com IA",
   "selectAgents": "Selecionar agentes",
   "deleteAgentsWarning": "Os relatórios, as avaliações e as notas dos agentes selecionados também serão apagados. Esta ação é irreversível.",
   "exploreAgents": "Os meus agentes",
@@ -275,6 +275,7 @@ const Map<String, String> stringsPtPt = {
   "suggestedSources": "Fontes sugeridas",
   "issuerNews": "Comunicados da empresa",
   "gdeltHint": "A atualização envia palavras-chave da empresa ao GDELT. A frequência dos pedidos é limitada.",
+  "researchStock": "Analisar ação",
   "researchStocks": "Ações associadas",
   "researchStockHint": "A IA avalia títulos e resumos com base no objetivo e nas ações associadas. Todas as notícias continuam visíveis.",
   "unlinkAgentSources": "Ao guardar, estas fontes serão desassociadas e os respetivos arquivos serão apagados apenas para este agente.",
@@ -1131,7 +1132,7 @@ const Map<String, String> stringsPtPt = {
   "proLegacy": "Obrigado! A sua conta existente tem Pro vitalício.",
   "proLifetimeActive": "Pro vitalício desbloqueado",
   "proSubscriptionActive": "Subscrição Pro ativa",
-  "proFeatures": "Pro: Ativos ilimitados (Ações / Carteira) · Contas de criptomoedas · Importar e exportar · Ação personalizada · Projeção patrimonial · Pesquisa IA",
+  "proFeatures": "Pro: Ativos ilimitados (Ações / Carteira) · Contas de criptomoedas · Importar e exportar · Ação personalizada · Projeção patrimonial · Análise com IA",
   "proFreeLimits": "Grátis: até {limit} cartões de posições em ações no conjunto das contas, {limit} categorias com ativos e {limit} registos por categoria. Os dados existentes são mantidos após o fim da subscrição.",
   "proMonthly": "Mensalmente · renovação automática todos os meses",
   "proYearly": "Anual · renovação automática todos os anos",
@@ -1175,7 +1176,8 @@ const Map<String, String> stringsPtPt = {
   "proReasonCrypto":
       "Com o Pro, ligue as suas contas nas plataformas de criptomoedas.",
   "proReasonBackup": "A importação e exportação requerem Pro. Faça cópias de segurança e mova os seus dados de ativos com facilidade.",
-  "proReasonExplore": "Pesquisa IA requer Pro.",
+  "proReasonExplore":
+      "Utilize a sua chave de API. O fornecedor pode cobrar custos adicionais.",
   "proReasonCustom": "As ações personalizadas requerem Pro.",
   "proCryptoTitle": "As suas criptomoedas num só lugar",
   "proCryptoDescription": "Com o Pro, ligue as suas contas nas plataformas de criptomoedas.\nConsulte saldos, ativos à vista e posições em futuros.\nApenas para consulta, sem negociação.",
@@ -1199,7 +1201,7 @@ const Map<String, String> stringsPtPt = {
       "Faça cópias de segurança, mova e restaure os seus registos de ativos",
   "proBenefitCustom": "Ação personalizada",
   "proExploreCatalog": "Mais de 100 modelos de agentes e 700 fontes",
-  "proBenefitExploreDetail": "Acompanhe notícias e crie relatórios de análise. A utilização do modelo pode ter custos adicionais.",
+  "proBenefitExploreDetail": "Acompanhe as notícias das empresas e crie relatórios com ligações às fontes.",
   "proBenefitCustomDetail":
       "Adicione os seus próprios nomes, participações e preços",
   "proChoosePlan": "Escolha o seu plano",

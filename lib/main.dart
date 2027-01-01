@@ -1,5 +1,9 @@
 import 'services/market_calendar_service.dart';
 import 'ai/research/research_desk.dart';
+import 'ai/storage/research_store.dart';
+import 'ai/core/research_plan.dart';
+import 'models/stock_model.dart';
+import 'widgets/explore/explore_unread_badge.dart';
 import 'widgets/explore/report_resume.dart';
 import 'widgets/common/app_system_bars.dart';
 import 'widgets/common/app_glass.dart';
@@ -246,6 +250,117 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   late final _demo = DemoScope.read(context);
   late final CryptoStore _crypto = _demo?.crypto ?? CryptoStore.instance;
   bool get _showCrypto => _demo != null || ProService.instance.isPro;
+  final _researchKey = GlobalKey<ExplorePageState>();
+  final _addAnchor = GlobalKey();
+  bool _visitedResearch = false;
+  bool _creatingStock = false;
+  bool _walletCrypto = false;
+  bool _walletSelected = false;
+
+  Future<void> _restoreWallet() async {
+    final crypto = await SettingsService.walletShowsCrypto();
+    if (mounted && !_walletSelected && crypto) {
+      setState(() => _walletCrypto = true);
+    }
+  }
+
+  Future<void> _selectWallet(bool crypto) async {
+    _walletSelected = true;
+    setState(() => _walletCrypto = crypto);
+    if (_demo != null) return;
+    try {
+      await SettingsService.setWalletShowsCrypto(crypto);
+    } catch (error) {
+      if (mounted) CenterToast.failure(context, error);
+    }
+  }
+
+  Future<void> _openWallet(bool crypto) async {
+    unawaited(_selectWallet(crypto));
+    if (_currentIndex != 3) await _onTabChanged(3);
+  }
+
+  String? _holdingName(ResearchStock s) => _stockKey.currentState?.stocks
+      .where(
+        (h) =>
+            !h.isCustom &&
+            h.shares > 0 &&
+            (h.secid == s.id || (h.secid.isEmpty && h.symbol == s.code)),
+      )
+      .firstOrNull
+      ?.companyName;
+
+  Future<void> _researchStock(StockModel stock) async {
+    if (_creatingStock || _currentIndex != 1) return;
+    _creatingStock = true;
+    try {
+      if (_demo == null &&
+          !await ensurePro(
+            context,
+            reason: ProReason.explore,
+            isActive: () => mounted && _currentIndex == 1,
+          )) {
+        return;
+      }
+      if (!mounted || _currentIndex != 1) return;
+      await _onTabChanged(2);
+      final transition = _tabTransition;
+      bool active() =>
+          mounted && _currentIndex == 2 && transition == _tabTransition;
+      await WidgetsBinding.instance.endOfFrame;
+      if (!active()) return;
+      final opened = await _researchKey.currentState?.openStock(
+        ResearchStock(
+          stock.secid,
+          stock.symbol,
+          stock.originalCompanyName,
+          stock.englishName ?? '',
+        ),
+        stock.companyName,
+        active,
+      );
+      if (active() && opened == false) await _onTabChanged(1);
+    } catch (error) {
+      if (mounted) CenterToast.failure(context, error);
+    } finally {
+      _creatingStock = false;
+    }
+  }
+
+  late final _demoResearchTab = ExplorePage.preview(
+    key: _researchKey,
+    home: true,
+    holdingName: _holdingName,
+  );
+
+  Widget _researchTab(BuildContext context) {
+    if (!_visitedResearch && _currentIndex != 2) return const SizedBox.shrink();
+    if (_demo == null && !ProService.instance.isPro) {
+      return const ProGate.explore();
+    }
+    final media = MediaQuery.of(context);
+    return MediaQuery(
+      data: media.copyWith(
+        padding: media.padding.copyWith(
+          bottom: FloatingBottomBar.contentInset(context),
+        ),
+      ),
+      child: _demo != null
+          ? _demoResearchTab
+          : ExplorePage(
+              key: _researchKey,
+              home: true,
+              creatingStock: _creatingStock,
+              active: _currentIndex == 2,
+              onReady: () {
+                if (mounted) setState(() {});
+              },
+              store: const SqliteResearchStore(),
+              holdingName: _holdingName,
+            ),
+    );
+  }
+
   bool _startingRates = true;
   bool _stockRefreshPending = true;
   Future<bool>? _cryptoRefresh;
@@ -344,6 +459,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       }),
     );
     if (_demo != null) {
+      _walletCrypto = widget.preview == ProReason.crypto;
       _selectedCurrency = widget.demoCurrency ?? AppConfig.defaultCurrency;
       unawaited(_refreshCrypto());
       // Mount the stock page once so the overview receives the demo snapshot.
@@ -353,11 +469,20 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
           if (widget.preview == ProReason.forecast) {
             _analysisKey.currentState?.showForecastPreview();
           }
-          unawaited(_onTabChanged(widget.preview == ProReason.crypto ? 2 : 0));
+          unawaited(
+            _onTabChanged(
+              widget.preview == ProReason.crypto
+                  ? 3
+                  : widget.preview == ProReason.explore
+                  ? 2
+                  : 0,
+            ),
+          );
         });
       }
       return;
     }
+    unawaited(_restoreWallet());
     _loadDefaultCurrency();
     unawaited(MarketCalendarService.shared.refresh());
     if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
@@ -487,7 +612,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   }
 
   Future<void> _openCash() async {
-    if (_currentIndex != 3) await _onTabChanged(3);
+    await _openWallet(false);
     await WidgetsBinding.instance.endOfFrame;
     if (mounted && _currentIndex == 3) {
       await _assetKey.currentState?.showAddCash();
@@ -594,6 +719,10 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     ResearchAlert? alert,
     bool returning = false,
   }) async {
+    if (alert == null && !returning) {
+      await _onTabChanged(2);
+      return;
+    }
     await _onTabChanged(1);
     await WidgetsBinding.instance.endOfFrame;
     if (mounted && _currentIndex == 1) {
@@ -642,7 +771,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   void _openAssetsFromWidget() {
     _widgetDestination = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _onTabChanged(3);
+      if (mounted) _openWallet(false);
     });
   }
 
@@ -959,9 +1088,23 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       case 1:
         _stockKey.currentState?.showAddStockMenu();
       case 2:
-        _cryptoKey.currentState?.addConnection();
+        if (_demo != null) {
+          CenterToast.success(context, L10n.t('guideDemo'));
+          return;
+        }
+        if (!ProService.instance.isPro) {
+          unawaited(showProPage(context, reason: ProReason.explore));
+          return;
+        }
+        if (_addAnchor.currentContext case final anchor?) {
+          unawaited(_researchKey.currentState?.addAgent(anchor));
+        }
       case 3:
-        _assetKey.currentState?.showAddAssetPicker();
+        if (_walletCrypto) {
+          _cryptoKey.currentState?.addConnection();
+        } else {
+          _assetKey.currentState?.showAddAssetPicker();
+        }
     }
   }
 
@@ -970,6 +1113,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     final transition = ++_tabTransition;
     _syncStockTotalValue();
     setState(() {
+      if (index == 2) _visitedResearch = true;
       _currentIndex = index;
       _isTabAnimating = true;
     });
@@ -1065,7 +1209,6 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                                 rootNavigator: true,
                               ).pop(),
                         analysisTitle: L10n.t('analysisTitle'),
-                        currency: _selectedCurrency,
                         onSelectCurrency: (ctx) => CurrencySelector.show(
                           context: ctx,
                           selectedCurrency: _selectedCurrency,
@@ -1077,6 +1220,9 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                         analysisUpdatedAt: _analysisUpdatedAt,
                         stockTitle: StockConfig.tabStock,
                         stockUpdatedAt: _stockKey.currentState?.lastRefreshedAt,
+                        researchActions: _researchKey.currentState?.homeActions,
+                        showCrypto: _walletCrypto,
+                        onSwitchWallet: () => _selectWallet(!_walletCrypto),
                         cryptoTitle: L10n.t('cryptoTitle'),
                         cryptoUpdatedAt: _crypto.oldestUpdate,
                         assetTitle: StockConfig.tabAsset,
@@ -1104,7 +1250,9 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                         },
                       ),
                     ),
-                    const SizedBox(height: AppLayout.listItemGap),
+                    SizedBox(
+                      height: _currentIndex == 2 ? 0 : AppLayout.listItemGap,
+                    ),
                     Expanded(
                       child: Stack(
                         children: [
@@ -1114,7 +1262,10 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                             onPageChanged: (i) {
                               _syncStockTotalValue();
                               if (!_isTabAnimating) {
-                                setState(() => _currentIndex = i);
+                                setState(() {
+                                  if (i == 2) _visitedResearch = true;
+                                  _currentIndex = i;
+                                });
                               }
                             },
                             children: [
@@ -1163,8 +1314,9 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                                 loadTerms:
                                     _demo?.loadDepositTerms ??
                                     IcloudStorage.loadDepositTerms,
+                                onCrypto: () => _openWallet(true),
                                 onDeposit: (id) async {
-                                  await _onTabChanged(3);
+                                  await _openWallet(false);
                                   await WidgetsBinding.instance.endOfFrame;
                                   if (mounted && _currentIndex == 3) {
                                     await _assetKey.currentState?.revealAsset(
@@ -1201,6 +1353,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                               StockPortfolioPage(
                                 active: _currentIndex == 1,
                                 key: _stockKey,
+                                onResearch: _researchStock,
                                 corporateActionService: _demo == null
                                     ? null
                                     : _demoActions,
@@ -1235,20 +1388,27 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                                 onCurrencyChanged: (currency) =>
                                     _changeCurrency(currency, notify: false),
                               ),
-                              CryptoPage(
-                                key: _cryptoKey,
-                                onRefresh: _refreshCryptoAndOverview,
-                                store: _crypto,
-                                currency: _selectedCurrency,
-                              ),
-                              AssetsPage(
-                                key: _assetKey,
-                                stockCount:
-                                    _stockKey.currentState?.stocks.length ?? 0,
-                                onRefreshValuation: () =>
-                                    _sampleOverviewFromCurrentInputs(),
-                                currency: _selectedCurrency,
-                                onHeaderChanged: _refreshHeader,
+                              _researchTab(context),
+                              IndexedStack(
+                                index: _walletCrypto ? 1 : 0,
+                                children: [
+                                  AssetsPage(
+                                    key: _assetKey,
+                                    stockCount:
+                                        _stockKey.currentState?.stocks.length ??
+                                        0,
+                                    onRefreshValuation: () =>
+                                        _sampleOverviewFromCurrentInputs(),
+                                    currency: _selectedCurrency,
+                                    onHeaderChanged: _refreshHeader,
+                                  ),
+                                  CryptoPage(
+                                    key: _cryptoKey,
+                                    onRefresh: _refreshCryptoAndOverview,
+                                    store: _crypto,
+                                    currency: _selectedCurrency,
+                                  ),
+                                ],
                               ),
                             ],
                           ),
@@ -1274,11 +1434,25 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   }
 
   Widget _buildBottomTabBar() => FloatingBottomBar(
+    addAnchor: _addAnchor,
+    researchBadge: _demo != null
+        ? null
+        : ListenableBuilder(
+            listenable: ResearchDesk.shared,
+            builder: (_, _) {
+              final count = ProService.instance.isPro
+                  ? ResearchDesk.shared.unreadSourceCount
+                  : 0;
+              return count > 0
+                  ? ExploreUnreadBadge(count)
+                  : const SizedBox.shrink();
+            },
+          ),
     selectedIndex: _currentIndex,
     labels: [
       L10n.t('analysisTitle'),
       StockConfig.tabStock,
-      L10n.t('cryptoTitle'),
+      L10n.stockResearchLabel,
       StockConfig.tabAsset,
       AppConfig.btnAdd,
     ],

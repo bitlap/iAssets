@@ -289,6 +289,7 @@ const Map<String, String> stringsSv = {
   "suggestedSources": "Föreslagna källor",
   "issuerNews": "Företagsnyheter",
   "gdeltHint": "Vid uppdatering skickas sökord för företaget till GDELT. Antalet förfrågningar är begränsat.",
+  "researchStock": "Analysera aktien",
   "researchStocks": "Kopplade aktier",
   "researchStockHint": "AI bedömer rubriker och sammanfattningar utifrån målet och kopplade aktier. Alla nyheter visas fortfarande.",
   "unlinkAgentSources": "När du sparar kopplas dessa källor bort och deras arkiv rensas bara för den här agenten.",
@@ -1185,7 +1186,8 @@ const Map<String, String> stringsSv = {
   "proReasonAssetRecords": "Den här tillgångstypen har nått {limit} rekord. Lås upp Pro för obegränsade poster.",
   "proReasonCrypto": "Med Pro kan du ansluta dina konton på kryptobörser.",
   "proReasonBackup": "Import och export kräver Pro. Säkerhetskopiera och flytta dina tillgångsdata med lätthet.",
-  "proReasonExplore": "AI-analys kräver Pro.",
+  "proReasonExplore":
+      "Använd din egen API-nyckel. Leverantören kan ta ut extra avgifter.",
   "proReasonCustom": "Egna aktier kräver Pro.",
   "proCryptoTitle": "Din krypto på ett ställe",
   "proCryptoDescription": "Med Pro kan du ansluta dina konton på kryptobörser.\nSe saldon, spotinnehav och terminspositioner.\nEndast läsbehörighet. Du kan inte handla.",
@@ -1210,7 +1212,8 @@ const Map<String, String> stringsSv = {
       "Säkerhetskopiera, flytta och återställ dina tillgångsposter",
   "proBenefitCustom": "Egen aktie",
   "proExploreCatalog": "Över 100 agentmallar och 700 källor",
-  "proBenefitExploreDetail": "Följ nyheter och skapa analyser. Det kan kosta extra att använda modellen.",
+  "proBenefitExploreDetail":
+      "Följ bolagsnyheter och skapa rapporter med källhänvisningar.",
   "proBenefitCustomDetail": "Lägg till dina egna namn, innehav och priser",
   "proChoosePlan": "Välj din plan",
   "proNoAds": "Ingen reklam eller spårning",

@@ -782,7 +782,15 @@ void main() {
       final explore = find.byKey(const ValueKey('stock-explore'));
       expect(explore, findsNothing);
       expect(title, findsOneWidget);
-      expect(currencyLabel, findsNothing);
+      expect(currencyLabel, findsOneWidget);
+      expect(
+        tester.getCenter(currencyLabel).dy,
+        closeTo(tester.getCenter(title).dy, .5),
+      );
+      expect(
+        tester.getRect(currencyLabel).left,
+        greaterThan(tester.getRect(title).right),
+      );
       expect(find.text('处理中…'), findsNothing);
       expect(find.textContaining('150.00'), findsOneWidget);
       quotes.complete(true);

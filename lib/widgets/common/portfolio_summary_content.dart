@@ -16,6 +16,7 @@ class PortfolioSummaryContent extends StatelessWidget {
   static String get allAccountsTitle =>
       "${L10n.t('cryptoAll')} · ${StockConfig.assetTotalAssets}";
 
+  final String currency;
   final Widget? trailing;
   final String? titleLabel;
   final String? actionLabel;
@@ -30,6 +31,7 @@ class PortfolioSummaryContent extends StatelessWidget {
 
   const PortfolioSummaryContent({
     super.key,
+    required this.currency,
     this.trailing,
     this.titleLabel,
     this.actionLabel,
@@ -92,7 +94,7 @@ class PortfolioSummaryContent extends StatelessWidget {
       children: [
         ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 16),
-          child: title,
+          child: SummaryHeading(title: title, currency: currency),
         ),
         const SizedBox(height: 4),
         SensitiveText(
@@ -146,4 +148,33 @@ class PortfolioSummaryContent extends StatelessWidget {
       ],
     );
   }
+}
+
+/// The currency describes the total, even when the accounts use other currencies.
+class SummaryHeading extends StatelessWidget {
+  const SummaryHeading({
+    super.key,
+    required this.title,
+    required this.currency,
+  });
+  final Widget title;
+  final String currency;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      Expanded(child: title),
+      const SizedBox(width: 8),
+      Text(
+        currency,
+        key: const ValueKey('summary-currency'),
+        textDirection: TextDirection.ltr,
+        style: TextStyles.body13.copyWith(
+          height: 1.1,
+          color: AppColors.textSecondary,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    ],
+  );
 }

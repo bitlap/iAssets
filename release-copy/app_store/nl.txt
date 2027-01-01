@@ -26,8 +26,8 @@ Vermogensprognose (Pro)
 Crypto (Pro)
 • Bekijk Binance-spot-, futures- en lead-traderbezittingen via API-toegang met alleen leesrechten.
 
-AI-onderzoek (Pro)
-• Kies uit meer dan 100 agentsjablonen en ruim 700 informatiebronnen. Volg nieuws en maak onderzoeksrapporten. Het model kan extra kosten met zich meebrengen. Plan nieuwsrapporten, gecombineerde rapporten en trendrapporten afzonderlijk. Automatisch genereren staat standaard uit.
+AI-analyse (Pro)
+• Kies uit meer dan 100 agentsjablonen en ruim 700 informatiebronnen. Volg bedrijfsnieuws en maak rapporten met bronvermelding. Gebruik je eigen API-sleutel. De aanbieder kan extra kosten in rekening brengen. Plan nieuwsrapporten, gecombineerde rapporten en trendrapporten afzonderlijk. Automatisch genereren staat standaard uit.
 
 iAssets Pro
 • Gebruik basisfuncties gratis of ontgrendel Pro met een abonnement of een eenmalige aankoop voor levenslang gebruik. Met Pro kun je onbeperkt aandelen en andere bezittingen vastleggen, eigen aandelen toevoegen en gegevens importeren en exporteren. In aanmerking komende accounts kunnen het maandabonnement 1 maand gratis proberen. Daarna wordt het automatisch verlengd tegen de lokale maandprijs. Apple bepaalt wie in aanmerking komt.

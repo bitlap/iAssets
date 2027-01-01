@@ -46,7 +46,7 @@ class StockExploreAction extends StatelessWidget {
               _icon(),
               const SizedBox(height: 3),
               Text(
-                L10n.t('exploreTitle'),
+                L10n.stockResearchLabel,
                 textAlign: TextAlign.center,
                 style: TextStyles.sectionTitle.copyWith(
                   color: AppColors.accent,

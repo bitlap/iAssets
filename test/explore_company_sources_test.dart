@@ -1,4 +1,7 @@
 import 'dart:convert';
+
+import 'package:assets/ai/feeds/company_agents.dart';
+
 import 'dart:io';
 
 import 'package:assets/ai/feeds/company_search.dart';
@@ -31,6 +34,72 @@ void main() {
     index = await CompanySources.load();
     L10n.applyLanguage('zh');
   });
+
+  test('同股优先单股智能体，同级优先当前，再按列表顺序，不跨市场匹配', () {
+    const stock = ResearchStock('NASDAQ.MSFT', 'MSFT', 'Microsoft');
+    const linked = ResearchStock('105.MSFT', 'MSFT', '微软');
+    const other = ResearchStock('LSE.MSFT', 'MSFT', 'Microsoft');
+    ResearchAgent agent(String id, List<ResearchStock> stocks) => ResearchAgent(
+      id: id,
+      name: id,
+      plan: ResearchPlan(stocks: stocks),
+    );
+    final agents = [
+      agent('group', [linked, other]),
+      agent('first', [linked]),
+      agent('second', [linked]),
+    ];
+    expect(CompanyAgent.linkedIndex(agents, stock, 0), 1);
+    expect(CompanyAgent.linkedIndex(agents, stock, 2), 2);
+    expect(CompanyAgent.linkedIndex([agents.first], stock, 0), 0);
+    expect(CompanyAgent.linkedIndex([agents.last], other, 0), -1);
+  });
+
+  testWidgets('已关联股票直接显示对应智能体报告，重复打开不进入编辑页', (tester) async {
+    final key = GlobalKey<ExplorePageState>();
+    await tester.pumpWidget(
+      MaterialApp(home: ExplorePage.preview(key: key, home: true)),
+    );
+    await tester.pumpAndSettle();
+    for (final code in ['MSFT', 'NVDA', 'NVDA']) {
+      final opened = await key.currentState!.openStock(
+        ResearchStock('NASDAQ.$code', code, code),
+        code,
+        () => true,
+      );
+      await tester.pumpAndSettle();
+      expect(opened, isTrue);
+      expect(find.text(L10n.t('agentName')), findsNothing);
+      expect(
+        find.textContaining(
+          L10n.t(code == 'MSFT' ? 'demoCompanySales' : 'demoChipOrders'),
+        ),
+        findsWidgets,
+      );
+    }
+  });
+
+  test(
+    'stock shortcut resolves a company template without changing the library',
+    () async {
+      final library = <String, FeedSpec>{};
+      const stock = ResearchStock('NASDAQ.MSFT', 'MSFT', 'Microsoft');
+      final result = await CompanyAgent.forStock(stock, '微软', library);
+      expect(result.prompts.template, 'us.MSFT');
+      expect(result.plan.stocks.single, same(stock));
+      expect(result.plan.description, contains('Azure'));
+      expect(result.plan.sources, isNotEmpty);
+      expect(result.plan.withinLimits, isTrue);
+      expect(library, isEmpty);
+      const other = ResearchStock('116.00700', '00700', 'Tencent');
+      final fallback = await CompanyAgent.forStock(other, '腾讯控股', library);
+      expect(fallback.name, '腾讯控股');
+      expect(fallback.prompts.template, AgentPreset.company.id);
+      expect(fallback.plan.stocks.single, same(other));
+      expect(fallback.plan.withinLimits, isTrue);
+      expect(library, isEmpty);
+    },
+  );
 
   test('an existing newsroom RSS remains linked after the switch to Atom', () {
     final stock = ResearchStock(

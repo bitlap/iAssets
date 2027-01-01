@@ -26,8 +26,8 @@ Varallisuusennuste (Pro)
 Kryptovarat (Pro)
 • Tarkastele Binancen spot-, futuuri- ja johtavan kaupankävijän varoja vain luku -oikeuksin toimivan API-yhteyden kautta.
 
-Tekoälytutkimus (Pro)
-• Valitse yli 100 agenttimallin ja yli 700 tietolähteen joukosta. Seuraa uutisia ja luo tutkimusraportteja. Mallin käytöstä voi aiheutua lisäkuluja. Ajasta uutis-, kooste- ja trendiraportit erikseen. Automaattinen luonti on oletuksena pois päältä.
+Tekoälyanalyysi (Pro)
+• Valitse yli 100 agenttimallin ja yli 700 tietolähteen joukosta. Seuraa yritysuutisia ja luo raportteja, joissa on lähdeviitteet. Käytä omaa API-avaintasi. Palveluntarjoaja voi periä lisämaksuja. Ajasta uutis-, kooste- ja trendiraportit erikseen. Automaattinen luonti on oletuksena pois päältä.
 
 iAssets Pro
 • Käytä perustoimintoja ilmaiseksi tai avaa Pro tilauksella tai kertamaksulla pysyvään käyttöön. Pro-versiossa voit kirjata rajattomasti osakkeita ja muita varoja, lisätä omia osakkeita sekä tuoda ja viedä tietoja. Kelpoiset tilit voivat kokeilla kuukausitilausta ilmaiseksi 1 kuukauden. Sen jälkeen tilaus uusiutuu automaattisesti paikalliseen kuukausihintaan. Apple määrittää kelpoisuuden.

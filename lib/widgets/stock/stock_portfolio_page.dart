@@ -75,6 +75,7 @@ import '../pro/pro_page.dart';
 /// 股票持仓主页 - 仅负责状态管理和页面组装
 class StockPortfolioPage extends StatefulWidget {
   final bool active;
+  final ValueChanged<StockModel>? onResearch;
   final VoidCallback? onGuide;
   final ValueChanged<bool>? onFirstTrade;
   final String selectedCurrency;
@@ -97,6 +98,7 @@ class StockPortfolioPage extends StatefulWidget {
     this.corporateActionService,
     this.quoteService,
     this.researchDesk,
+    this.onResearch,
     this.onGuide,
     this.onFirstTrade,
     this.dividendService,
@@ -1980,6 +1982,9 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       withinPane: true,
       constraints: AppActionSheet.anchoredConstraints,
       child: MoreOptionsDialog(
+        onResearch: widget.onResearch == null || stock.isCustom
+            ? null
+            : () => widget.onResearch!(stock),
         onOlderSplit:
             pending != null &&
                 IncomeRange.all.includesPast(pending.date, now) &&
@@ -2518,13 +2523,6 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 StockHeaderCard(
-                  trailing: StockExploreAction.supported
-                      ? StockExploreAction(
-                          stocks,
-                          onOpen: openExplore,
-                          checking: _openingExplore,
-                        )
-                      : null,
                   wide: wide || split,
                   usesExchangeRates: usesExchangeRates,
                   selectedCurrency: selectedCurrency,

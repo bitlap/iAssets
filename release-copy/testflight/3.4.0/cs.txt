@@ -1,5 +1,5 @@
-• Vytvořte všechny tři typy zpráv. Zkontrolujte fáze a počty na zamčené obrazovce a v Dynamic Islandu. Vypněte prodloužené zpracování na pozadí a klepnutím na dokončenou aktivitu otevřete zprávu.
-• Spusťte dvě zprávy současně. Porovnejte svislé zarovnání textu, ikony a ukazatele průběhu s jednou zprávou.
+• Přepněte mezi peněženkou a kryptoměnami a znovu otevřete aplikaci. Ověřte, že si pamatuje volbu a při převodu zobrazuje zůstatky obou účtů.
+• V nabídce akcie zvolte analýzu. Měl by se otevřít propojený agent nebo nový koncept. Po návratu zpět se koncept nemá uložit.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

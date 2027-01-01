@@ -96,6 +96,7 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
       gradient: StockStyle.summaryGradient,
       borderColor: StockStyle.summaryBorder,
       child: PortfolioSummaryContent(
+        currency: widget.selectedCurrency,
         trailing: widget.trailing,
         titleLabel: PortfolioSummaryContent.allStockAccountsTitle,
         usesExchangeRates:

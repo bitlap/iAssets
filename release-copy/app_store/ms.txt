@@ -26,8 +26,8 @@ Unjuran aset (Pro)
 Aset kripto (Pro)
 • Lihat aset spot, niaga hadapan dan pedagang utama Binance melalui akses API baca sahaja.
 
-Kajian AI (Pro)
-• Pilih daripada lebih 100 templat ejen dan lebih 700 sumber maklumat. Ikuti berita dan jana laporan penyelidikan. Penggunaan model mungkin dikenakan caj tambahan. Jadualkan laporan berita, gabungan dan trend secara berasingan. Penjanaan automatik dimatikan secara lalai.
+Analisis AI (Pro)
+• Pilih daripada lebih 100 templat ejen dan lebih 700 sumber maklumat. Ikuti berita syarikat dan jana laporan dengan pautan ke sumber asal. Gunakan kunci API anda sendiri. Penyedia perkhidmatan mungkin mengenakan caj tambahan. Jadualkan laporan berita, gabungan dan trend secara berasingan. Penjanaan automatik dimatikan secara lalai.
 
 iAssets Pro
 • Gunakan ciri asas secara percuma atau buka Pro melalui langganan atau pembelian sekali seumur hidup. Dengan Pro, anda boleh merekod saham dan aset tanpa had, menambah saham tersuai serta mengimport dan mengeksport data. Akaun yang layak boleh mencuba pelan bulanan secara percuma selama 1 bulan, kemudian diperbaharui secara automatik pada harga bulanan tempatan. Apple menentukan kelayakan.

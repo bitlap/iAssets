@@ -35,6 +35,7 @@ class AssetHeader extends StatelessWidget {
       gradient: AssetStyle.summaryGradient,
       borderColor: AssetStyle.summaryBorder,
       child: PortfolioSummaryContent(
+        currency: currency,
         titleLabel: PortfolioSummaryContent.allAccountsTitle,
         usesExchangeRates: usesExchangeRates,
         amount: totalAssets.isFinite

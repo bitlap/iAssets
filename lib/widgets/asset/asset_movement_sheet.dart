@@ -284,26 +284,8 @@ class _AssetMovementSheetState extends State<AssetMovementSheet>
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppFormSpacing.inputField,
       children: [
-        if (!transferring)
-          source
-        else
-          LayoutBuilder(
-            builder: (context, box) =>
-                box.maxWidth < MediaQuery.textScalerOf(context).scale(310)
-                ? Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: AppFormSpacing.inputField,
-                    children: [source, target],
-                  )
-                : Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: AppFormSpacing.inputField,
-                    children: [
-                      Expanded(child: source),
-                      Expanded(child: target),
-                    ],
-                  ),
-          ),
+        source,
+        if (transferring) target,
         swipeField(
           AppNumberField(
             key: const ValueKey('movement-amount'),

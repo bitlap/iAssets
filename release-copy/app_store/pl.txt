@@ -27,7 +27,7 @@ Kryptowaluty (Pro)
 • Przeglądaj aktywa spot, futures i głównego tradera Binance przez API tylko do odczytu.
 
 Analiza AI (Pro)
-• Wybieraj spośród ponad 100 szablonów agentów i ponad 700 źródeł informacji. Śledź wiadomości i twórz raporty. Korzystanie z modelu może wiązać się z dodatkowymi opłatami. Ustaw osobne harmonogramy raportów informacyjnych, zbiorczych i dotyczących trendów. Automatyczne generowanie jest domyślnie wyłączone.
+• Wybieraj spośród ponad 100 szablonów agentów i ponad 700 źródeł informacji. Śledź wiadomości ze spółek i twórz raporty z odnośnikami do źródeł. Użyj własnego klucza API. Dostawca może naliczyć dodatkowe opłaty. Ustaw osobne harmonogramy raportów informacyjnych, zbiorczych i dotyczących trendów. Automatyczne generowanie jest domyślnie wyłączone.
 
 iAssets Pro
 • Korzystaj z podstawowych funkcji za darmo lub odblokuj Pro subskrypcją albo jednorazowym zakupem na stałe. Pro pozwala zapisywać akcje i aktywa bez limitu, dodawać własne akcje oraz importować i eksportować dane. Uprawnione konta mogą wypróbować plan miesięczny bezpłatnie przez 1 miesiąc. Następnie odnawia się on automatycznie w lokalnej cenie miesięcznej. Apple określa uprawnienia.

@@ -20,6 +20,33 @@ void main() {
   setUpAll(() async => storage = await initializeTestStorage());
   tearDownAll(() => storage.deleteSync(recursive: true));
 
+  testWidgets('总资产卡片首行右侧显示所选币种', (tester) async {
+    for (final currency in ['USD', 'HKD']) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SizedBox(
+              width: 300,
+              child: PortfolioSummaryContent(
+                titleLabel: '总资产',
+                currency: currency,
+                amount: '100',
+                fitAmount: true,
+                usesExchangeRates: false,
+              ),
+            ),
+          ),
+        ),
+      );
+      final code = tester.getRect(find.text(currency));
+      expect(code.right, closeTo(300, .1));
+      expect(
+        code.center.dy,
+        closeTo(tester.getCenter(find.text('总资产')).dy, .1),
+      );
+    }
+  });
+
   testWidgets('双栏从任意一侧下拉均只在页面中心显示一个转圈', (tester) async {
     final gates = [Completer<void>(), Completer<void>()];
     var count = 0;
@@ -78,6 +105,7 @@ void main() {
                   child: PageLoadOverlay(
                     phase: loading ? DataLoadPhase.refreshing : null,
                     child: PortfolioSummaryContent(
+                      currency: 'USD',
                       titleLabel: label,
                       amount: amount,
                       fitAmount: true,

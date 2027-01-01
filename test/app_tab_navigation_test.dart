@@ -1,3 +1,4 @@
+import 'package:assets/ai/feeds/company_agents.dart';
 import 'package:assets/widgets/asset/asset_activity_page.dart';
 import 'package:assets/widgets/common/app_filter_dropdown.dart';
 import 'package:assets/models/asset_account.dart';
@@ -18,6 +19,8 @@ import 'package:assets/services/icloud_storage.dart';
 
 import 'dart:io';
 
+import 'package:assets/widgets/stock/stock_card.dart';
+
 import 'package:assets/main.dart';
 import 'package:assets/config/app_config.dart';
 import 'package:assets/l10n/l10n.dart';
@@ -33,6 +36,8 @@ void main() {
   late Directory storage;
   setUpAll(() async {
     storage = await initializeTestStorage();
+    // 避免资源加载跨用例依赖已销毁的 FakeAsync。
+    expect(await CompanyAgent.load(), isNotEmpty);
     // 设置写入队列在真实事件循环初始化，不能跨用例保留已销毁 FakeAsync 的 Future。
     await SettingsService.reload();
   });
@@ -49,6 +54,18 @@ void main() {
     }
     expect(IcloudStorage.hasPendingStorageWork, isFalse);
   }
+
+  test('钱包视图保存后重新加载，连续切换以最后选择为准', () async {
+    await SettingsService.setWalletShowsCrypto(true);
+    await SettingsService.reload();
+    expect(await SettingsService.walletShowsCrypto(), isTrue);
+    await Future.wait([
+      for (final value in [false, true, false])
+        SettingsService.setWalletShowsCrypto(value),
+    ]);
+    await SettingsService.reload();
+    expect(await SettingsService.walletShowsCrypto(), isFalse);
+  });
 
   testWidgets('手动语言与跟随系统原地切换股票金额格式', (tester) async {
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
@@ -217,81 +234,102 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets(
-    '演示组合从股票卡片打开 AI 投研，返回仍在股票页',
-    (tester) async {
-      final sample = DemoPortfolio(DateTime(2026, 12, 23));
-      addTearDown(sample.crypto.dispose);
-      addTearDown(sample.dividendEstimatesRevision.dispose);
-      await tester.pumpWidget(
-        DemoScope(portfolio: sample, child: const MyApp()),
-      );
-      await tester.pumpAndSettle();
-      final entry = find.byKey(const ValueKey('stock-explore')).hitTestable();
-      expect(entry, findsOneWidget);
-      await tester.tap(entry);
-      await tester.pumpAndSettle();
-      expect(find.byKey(const ValueKey('latest-report')), findsOneWidget);
-      await tester.tap(find.byKey(const ValueKey('explore-back')));
-      await tester.pumpAndSettle();
-      expect(entry, findsOneWidget);
-      await tester.pumpWidget(const SizedBox.shrink());
-    },
-    variant: const TargetPlatformVariant({
-      TargetPlatform.iOS,
-      TargetPlatform.android,
-    }),
-  );
+  for (final size in [const Size(390, 844), const Size(1024, 768)]) {
+    testWidgets(
+      '投研独立入口和钱包切换 $size',
+      (tester) async {
+        final sample = DemoPortfolio(DateTime(2026, 12, 23));
+        addTearDown(sample.crypto.dispose);
+        addTearDown(sample.dividendEstimatesRevision.dispose);
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        await tester.binding.setSurfaceSize(size);
+        await tester.pumpWidget(
+          DemoScope(portfolio: sample, child: const MyApp()),
+        );
+        await tester.pumpAndSettle();
+        final bar = find.byType(FloatingBottomBar);
+        Future<void> open(int i) async {
+          final tabs = tester.widget<FloatingBottomBar>(bar);
+          expect(tabs.labels[2], L10n.stockResearchLabel);
+          await tester.tap(
+            find.descendant(of: bar, matching: find.text(tabs.labels[i])),
+          );
+          await tester.pumpAndSettle();
+        }
 
-  testWidgets('iPad 股票左栏保留，AI 投研在右栏打开并独立返回', (tester) async {
-    final sample = DemoPortfolio(DateTime(2026, 12, 23));
+        expect(find.byKey(const ValueKey('stock-explore')), findsNothing);
+        await open(2);
+        expect(find.byKey(const ValueKey('latest-report')), findsOneWidget);
+        expect(find.byKey(const ValueKey('explore-back')), findsNothing);
+        await open(3);
+        final button = find.byKey(const ValueKey('wallet-switch'));
+        expect(button, findsOneWidget);
+        await tester.tap(button);
+        await tester.pumpAndSettle();
+        expect(find.text(L10n.t('cryptoSpot')), findsWidgets);
+        await open(1);
+        await open(3);
+        expect(find.text(L10n.t('cryptoSpot')), findsWidgets);
+        await tester.tap(button);
+        await tester.pumpAndSettle();
+        expect(find.byKey(const ValueKey('wallet-cash-0')), findsOneWidget);
+        await tester.pumpWidget(const SizedBox.shrink());
+      },
+      variant: const TargetPlatformVariant({
+        TargetPlatform.iOS,
+        TargetPlatform.android,
+      }),
+    );
+  }
+  testWidgets('更多首项打开投研草稿，取消返回原持仓且不创建智能体', (tester) async {
+    final sample = DemoPortfolio(DateTime(2026, 12, 23), seed: 31);
     addTearDown(sample.crypto.dispose);
     addTearDown(sample.dividendEstimatesRevision.dispose);
-    addTearDown(() => tester.binding.setSurfaceSize(null));
-    await tester.binding.setSurfaceSize(const Size(1024, 768));
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(390, 844);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(DemoScope(portfolio: sample, child: const MyApp()));
     await tester.pumpAndSettle();
-    Finder key(String id) => find.byKey(ValueKey(id));
-    final entry = key('stock-explore').hitTestable();
-    final original = tester.getRect(entry);
-    await tester.tap(entry);
+    final card = tester.widget<StockCard>(find.byType(StockCard).first);
+    card.onExpandTap();
     await tester.pumpAndSettle();
-    expect(tester.getRect(entry), original);
-    expect(tester.getTopLeft(key('explore-back')).dx, greaterThan(512));
-    expect(key('history-search'), findsNothing);
-    await tester.tap(entry);
+    final more = find.text(L10n.t('stockMore')).first;
+    await tester.ensureVisible(more);
     await tester.pumpAndSettle();
-    final history = key('report-history');
-    await tester.drag(key('latest-report'), const Offset(0, -320));
+    await tester.tap(more);
     await tester.pumpAndSettle();
-    await tester.tap(history);
+    final action = find.text(L10n.t('researchStock'));
+    expect(
+      tester.getCenter(action).dy,
+      lessThan(
+        tester.getCenter(find.text(L10n.t('opChangeAssignedAccount'))).dy,
+      ),
+    );
+    await tester.tap(action);
     await tester.pumpAndSettle();
-    final search = key('history-search');
-    expect(tester.getTopLeft(search).dx, greaterThan(512));
-    for (final width in [768.0, 520.0, 1024.0]) {
-      await tester.binding.setSurfaceSize(Size(width, 960));
-      await tester.pumpAndSettle();
-      expect(entry, width < 740 ? findsNothing : findsOneWidget);
-      expect(tester.getTopLeft(search).dx > width / 2, width >= 740);
-      expect(tester.takeException(), isNull);
-    }
-    await tester.tap(key('explore-back'));
-    await tester.pumpAndSettle();
-    expect(history, findsOneWidget);
-    await tester.tap(key('explore-back'));
-    await tester.pumpAndSettle();
-    expect(key('explore-back'), findsNothing);
-    expect(entry, findsOneWidget);
-    expect(key('portfolio-split'), findsOneWidget);
-    await tester.binding.setSurfaceSize(const Size(768, 1024));
-    await tester.pumpAndSettle();
-    await tester.tap(entry);
-    await tester.pumpAndSettle();
-    expect(tester.getTopLeft(key('explore-back')).dx, greaterThan(384));
+    expect(find.text(L10n.t('agentName')), findsWidgets);
+    expect(find.textContaining(card.stock.symbol), findsWidgets);
+    expect(
+      tester
+          .widget<FloatingBottomBar>(
+            find.byType(FloatingBottomBar, skipOffstage: false),
+          )
+          .selectedIndex,
+      2,
+    );
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(key('explore-back'), findsNothing);
-    expect(entry, findsOneWidget);
+    expect(
+      tester
+          .widget<FloatingBottomBar>(find.byType(FloatingBottomBar))
+          .selectedIndex,
+      1,
+    );
+    expect(
+      tester.widget<StockCard>(find.byType(StockCard).first).isExpanded,
+      isTrue,
+    );
     await tester.pumpWidget(const SizedBox.shrink());
   }, variant: const TargetPlatformVariant({TargetPlatform.iOS}));
 

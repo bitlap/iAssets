@@ -53,6 +53,7 @@ import '../common/app_popup_menu.dart';
 import '../common/app_menu_selection.dart';
 import '../common/app_option_tile.dart';
 import '../common/app_ui.dart';
+import '../common/portfolio_summary_content.dart';
 import '../common/currency_selector.dart';
 import '../common/demo_scope.dart';
 import '../common/detail_panel.dart';
@@ -190,6 +191,7 @@ class AnalysisPage extends StatefulWidget {
   final ValueChanged<DateTime>? onDataUpdated;
   final Future<void> Function()? onRefreshRecords;
   final Future<List<DepositTerm>> Function()? loadTerms;
+  final VoidCallback? onCrypto;
   final ValueChanged<String>? onDeposit;
   const AnalysisPage({
     super.key,
@@ -211,6 +213,7 @@ class AnalysisPage extends StatefulWidget {
     this.onDataUpdated,
     this.onRefreshRecords,
     this.loadTerms,
+    this.onCrypto,
     this.onDeposit,
   });
   @override

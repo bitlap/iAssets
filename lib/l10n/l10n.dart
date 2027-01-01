@@ -240,6 +240,10 @@ class L10n {
   }
 
   // 香港的證券戶口和交易所帳戶使用不同稱呼。
+  // 股票卡片使用繁中短称，为金额保留空间。
+  static String get stockResearchLabel =>
+      currentLang == langZhHant ? 'AI 投研' : t('exploreTitle');
+
   static String get allStockAccounts => isHongKong ? '全部戶口' : t('cryptoAll');
   static String get exchangeAccount =>
       isHongKong ? '交易帳戶' : t('tradingAccount');

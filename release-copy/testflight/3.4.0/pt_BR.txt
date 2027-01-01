@@ -1,5 +1,5 @@
-• Gere os três tipos de relatório. Confira as etapas e quantidades na Tela Bloqueada e na Dynamic Island. Desative o processamento prolongado em segundo plano e toque na atividade concluída para abrir o relatório.
-• Gere dois relatórios ao mesmo tempo. Compare o alinhamento vertical do texto, do ícone e do anel de progresso com o de um único relatório.
+• Alterne entre a carteira e as criptomoedas e reabra o app. Confira se a escolha foi mantida e verifique o saldo das duas contas ao fazer uma transferência.
+• Use o menu da ação para analisá-la. O agente vinculado ou um novo rascunho deve aparecer. Ao voltar, o rascunho deve ser descartado.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

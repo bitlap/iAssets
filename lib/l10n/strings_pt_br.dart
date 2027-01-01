@@ -110,7 +110,7 @@ const Map<String, String> stringsPtBr = {
   "memoryClear": "Limpar arquivo de notícias",
   "memoryClearHint": "Excluir notícias e temas acompanhados? Relatórios e notas serão mantidos.",
   "memoryKey": "A chave fica apenas nas Chaves deste dispositivo.",
-  "demoResearch": "Testar Pesquisa IA",
+  "demoResearch": "Testar a análise com IA",
   "demoMacroRates": "Com juros de 4%, o crédito continua caro.",
   "demoMacroInflation": "O núcleo da inflação caiu de 3,2% para 2,8%. Um mês não basta para prever um corte de juros.",
   "demoCompanySales": "As vendas cresceram 8%, sinal de demanda firme.",
@@ -121,7 +121,7 @@ const Map<String, String> stringsPtBr = {
   "demoMemo": "Comparar com o trimestre anterior para verificar a tendência.",
   "demoReview":
       "Separar oscilações de curto prazo da tendência de longo prazo.",
-  "exploreTitle": "Pesquisa IA",
+  "exploreTitle": "Análise com IA",
   "selectAgents": "Selecionar agentes",
   "deleteAgentsWarning": "Os relatórios, as avaliações e as notas dos agentes selecionados também serão excluídos. Não é possível desfazer essa ação.",
   "exploreAgents": "Meus agentes",
@@ -281,6 +281,7 @@ const Map<String, String> stringsPtBr = {
   "suggestedSources": "Fontes sugeridas",
   "issuerNews": "Comunicados da empresa",
   "gdeltHint": "Ao atualizar, palavras-chave da empresa são enviadas ao GDELT. Há um limite de solicitações.",
+  "researchStock": "Analisar ação",
   "researchStocks": "Ações vinculadas",
   "researchStockHint": "A IA avalia títulos e resumos com base no objetivo e nas ações vinculadas. Todas as notícias continuam visíveis.",
   "unlinkAgentSources": "Ao salvar, estas fontes serão desvinculadas e seus arquivos serão apagados apenas para este agente.",
@@ -1133,7 +1134,7 @@ const Map<String, String> stringsPtBr = {
   "proLegacy": "Obrigado! Sua conta existente tem Pro vitalício.",
   "proLifetimeActive": "Pro vitalício desbloqueado",
   "proSubscriptionActive": "Assinatura Pro ativa",
-  "proFeatures": "Pro: Ativos ilimitados (Ações / Carteira) · Contas de criptomoedas · Importar e exportar · Ação personalizada · Projeção patrimonial · Pesquisa IA",
+  "proFeatures": "Pro: Ativos ilimitados (Ações / Carteira) · Contas de criptomoedas · Importar e exportar · Ação personalizada · Projeção patrimonial · Análise com IA",
   "proFreeLimits": "Grátis: até {limit} cartões de posições em ações entre todas as contas, {limit} categorias com ativos e {limit} registros por categoria. Os dados existentes são mantidos após o vencimento da assinatura.",
   "proMonthly": "Mensalmente · renovação automática todos os meses",
   "proYearly": "Anual · renovação automática todos os anos",
@@ -1175,7 +1176,8 @@ const Map<String, String> stringsPtBr = {
   "proReasonCrypto":
       "Com o Pro, conecte suas contas nas corretoras de criptomoedas.",
   "proReasonBackup": "A importação e a exportação requerem Pro. Faça backup e mova seus dados de ativos com facilidade.",
-  "proReasonExplore": "Pesquisa IA requer Pro.",
+  "proReasonExplore":
+      "Use sua própria chave de API. O provedor pode cobrar taxas adicionais.",
   "proReasonCustom": "Ações personalizadas exigem Pro.",
   "proCryptoTitle": "Suas criptomoedas em um só lugar",
   "proCryptoDescription": "Com o Pro, conecte suas contas nas corretoras de criptomoedas.\nConfira saldos, ativos à vista e posições em futuros.\nApenas para consulta, sem negociação.",
@@ -1201,7 +1203,7 @@ const Map<String, String> stringsPtBr = {
       "Faça backup, mova e restaure seus registros de ativos",
   "proBenefitCustom": "Ação personalizada",
   "proExploreCatalog": "Mais de 100 modelos de agentes e 700 fontes",
-  "proBenefitExploreDetail": "Acompanhe notícias e gere relatórios de pesquisa. O uso do modelo pode ter custo adicional.",
+  "proBenefitExploreDetail": "Acompanhe notícias de empresas e gere relatórios com links para as fontes.",
   "proBenefitCustomDetail":
       "Adicione seus próprios nomes, participações e preços",
   "proChoosePlan": "Escolha seu plano",

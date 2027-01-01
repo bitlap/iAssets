@@ -179,7 +179,6 @@ void main() {
               child: Column(
                 children: [
                   AnimatedHomeHeader(
-                    currency: 'USD',
                     onSelectCurrency: (_) {},
                     page: 0,
                     stockTitle: '股票',

@@ -454,12 +454,13 @@ class _News extends StatefulWidget {
     this.initialSource,
     this.detail = false,
     this.showHistory = true,
+    this.showCalendar = false,
   });
   final VoidCallback edit;
   final VoidCallback? openList;
   final _ReportNotebook notebook;
   final String? initialSource;
-  final bool detail, showHistory, needsModel;
+  final bool detail, showHistory, needsModel, showCalendar;
   final ResearchAgent agent;
   final ResearchDesk desk;
   @override
@@ -841,11 +842,12 @@ class _NewsState extends State<_News>
               trailing: _disclosure,
             ),
             if (!desk.transient &&
-                agent.plan.sources.any(
-                  (f) =>
-                      OfficialData.matches(f.address) &&
-                      !OfficialData.treasury(f.address),
-                ))
+                (widget.showCalendar ||
+                    agent.plan.sources.any(
+                      (f) =>
+                          OfficialData.matches(f.address) &&
+                          !OfficialData.treasury(f.address),
+                    )))
               appOptionTile(
                 leading: Icon(
                   Icons.calendar_month_outlined,

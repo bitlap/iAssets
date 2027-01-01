@@ -1,5 +1,5 @@
-• Üç rapor türünü de oluşturun. Kilitli Ekran’da ve Dynamic Island’da aşamaları ve sayıları kontrol edin. Arka planda uzun süreli işlemeyi kapatın ve raporu açmak için tamamlanan etkinliğe dokunun.
-• Aynı anda iki rapor başlatın. Metnin, simgenin ve ilerleme halkasının dikey hizasını tek rapor görünümüyle karşılaştırın.
+• Cüzdan ve kripto para görünümleri arasında geçiş yapıp uygulamayı yeniden açın. Seçiminizin korunduğunu ve aktarım sırasında iki hesabın da bakiyesinin göründüğünü kontrol edin.
+• Hisse menüsünden analizi seçin. Bağlı aracı veya yeni bir taslak açılmalı. Geri döndüğünüzde taslak kaydedilmemeli.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler hesap verilerini içeren biçim 4 yedeklerini içe aktaramaz. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

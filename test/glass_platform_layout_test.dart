@@ -213,7 +213,6 @@ void main() {
                           stockTitle: '股票',
                           cryptoTitle: '加密货币',
                           assetTitle: '资产',
-                          currency: currency,
                           onSelectCurrency: (anchor) => CurrencySelector.show(
                             context: anchor,
                             selectedCurrency: currency,

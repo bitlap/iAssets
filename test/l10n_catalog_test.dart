@@ -33,6 +33,26 @@ void main() {
   setUpAll(() => initializeDateFormatting());
   tearDown(() => L10n.applyLanguage(L10n.langZh));
 
+  test('AI research names match Pro and App Store copy in every language', () {
+    for (final language in L10n.languages.keys) {
+      L10n.applyLanguage(language);
+      final title = L10n.t('exploreTitle');
+      final copy = File('release-copy/app_store/$language.txt')
+          .readAsLinesSync();
+      expect(L10n.t('proFeatures'), contains(title), reason: language);
+      expect(
+        copy.where((line) => line.contains(title) && line.contains('Pro')),
+        hasLength(1),
+        reason: language,
+      );
+      expect(
+        L10n.stockResearchLabel,
+        language == L10n.langZhHant ? 'AI 投研' : title,
+        reason: language,
+      );
+    }
+  });
+
   test('literal translation calls never refer to missing keys', () {
     final pattern = RegExp(r'''L10n\.t\(['"]([^'"\$]+)['"]\)''');
     final catalog = {
@@ -421,7 +441,6 @@ void main() {
               child: Column(
                 children: [
                   AnimatedHomeHeader(
-                    currency: 'USD',
                     onSelectCurrency: (_) {},
                     page: 0,
                     stockTitle: L10n.t('tabStock'),

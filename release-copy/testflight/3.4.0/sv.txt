@@ -1,5 +1,5 @@
-• Skapa alla tre rapporttyperna. Kontrollera steg och antal på låsskärmen och i Dynamic Island. Stäng av utökad bakgrundsbearbetning och tryck på den avslutade aktiviteten för att öppna rapporten.
-• Kör två rapporter samtidigt. Jämför den lodräta placeringen av text, ikon och förloppsring med visningen för en rapport.
+• Växla mellan plånboken och kryptovalutor och öppna appen igen. Kontrollera att valet sparas och att båda saldona visas vid en överföring.
+• Välj analys i aktiens meny. Den kopplade agenten eller ett nytt utkast ska öppnas. Gå tillbaka och kontrollera att utkastet inte sparas.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

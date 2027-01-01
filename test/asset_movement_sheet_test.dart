@@ -243,6 +243,13 @@ void main() {
       await swipe(note, -.7, decrease);
       await swipe(decrease, .7, transfer);
       expect(destination, findsOneWidget);
+      final from = tester.getRect(
+        find.byKey(const ValueKey('movement-source')),
+      );
+      final to = tester.getRect(destination);
+      expect(to.top, greaterThan(from.bottom));
+      expect(to.left, closeTo(from.left, .1));
+      expect(to.width, closeTo(from.width, .1));
       expect(haptics, isEmpty);
 
       // 连点跨页时，即使点到保存也不能提交上一页的变动。
