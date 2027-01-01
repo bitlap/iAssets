@@ -1,5 +1,5 @@
-• Refresh US employment data and check that weekly initial jobless claims appear.
-• Select several test agents under My agents. Cancel once, then confirm deletion. Check that the other agents remain.
+• Enable continued background processing. Start each of the three report types and leave the app. Check that the report type and percentage share one line from the start.
+• Run two reports at once. Compare the vertical alignment of the text, icon and progress ring with a single report.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

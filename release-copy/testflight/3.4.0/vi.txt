@@ -1,5 +1,5 @@
-• Làm mới dữ liệu việc làm của Mỹ và kiểm tra xem số đơn xin trợ cấp thất nghiệp lần đầu trong tuần có hiển thị không.
-• Chọn vài tác nhân thử nghiệm. Hủy thao tác xóa lần đầu rồi xác nhận ở lần thứ hai. Kiểm tra xem các tác nhân còn lại có được giữ nguyên không.
+• Bật chế độ chạy liên tục trong nền. Lần lượt tạo từng loại báo cáo rồi về màn hình chính. Kiểm tra xem loại báo cáo và tỷ lệ phần trăm có nằm trên cùng một dòng ngay từ đầu không.
+• Tạo hai báo cáo cùng lúc. So sánh độ thẳng hàng theo chiều dọc của chữ, biểu tượng và vòng tiến độ với khi tạo một báo cáo.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

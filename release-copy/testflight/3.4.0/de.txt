@@ -1,5 +1,5 @@
-• Aktualisiere die US-Arbeitsmarktdaten und prüfe, ob die wöchentlichen Erstanträge auf Arbeitslosenhilfe angezeigt werden.
-• Wähle mehrere Testagenten aus. Brich den Löschvorgang zuerst ab und bestätige ihn beim zweiten Mal. Prüfe, ob die anderen Agenten erhalten bleiben.
+• Aktiviere die fortlaufende Hintergrundverarbeitung. Starte jeden der drei Berichtstypen und wechsle zum Home-Bildschirm. Stehen Berichtstyp und Prozentwert von Anfang an in einer Zeile?
+• Starte zwei Berichte gleichzeitig. Vergleiche die vertikale Ausrichtung von Text, Symbol und Fortschrittsring mit der bei einem einzelnen Bericht.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

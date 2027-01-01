@@ -1,5 +1,5 @@
-• Actualizează datele despre ocuparea forței de muncă din SUA și verifică dacă apar cererile inițiale săptămânale de ajutor de șomaj.
-• Selectează mai mulți agenți de test. Anulează ștergerea, apoi confirmă la a doua încercare. Verifică dacă ceilalți agenți au rămas.
+• Activează procesarea continuă în fundal. Pornește fiecare tip de raport și revino la ecranul principal. Verifică dacă tipul și procentajul apar pe același rând de la început.
+• Pornește două rapoarte simultan. Compară alinierea verticală a textului, pictogramei și indicatorului circular cu afișarea unui singur raport.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

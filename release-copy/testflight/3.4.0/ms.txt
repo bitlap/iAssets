@@ -1,5 +1,5 @@
-• Muat semula data pekerjaan AS dan semak sama ada bilangan tuntutan awal faedah pengangguran mingguan dipaparkan.
-• Pilih beberapa ejen ujian. Batalkan pemadaman dahulu, kemudian sahkan pada percubaan kedua. Pastikan ejen lain masih ada.
+• Aktifkan pemprosesan berterusan di latar belakang. Mulakan setiap jenis laporan dan kembali ke skrin utama. Pastikan jenis laporan dan peratusan dipaparkan sebaris sejak awal.
+• Jalankan dua laporan serentak. Bandingkan penjajaran menegak teks, ikon dan gelang kemajuan dengan paparan satu laporan.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

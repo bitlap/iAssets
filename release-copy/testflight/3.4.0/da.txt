@@ -1,5 +1,5 @@
-• Opdater de amerikanske beskæftigelsestal, og se, om ugens nye ansøgninger om arbejdsløshedsunderstøttelse vises.
-• Vælg flere testagenter. Annuller først sletningen, og bekræft den i andet forsøg. Tjek, at de andre agenter stadig er der.
+• Slå fortsat kørsel i baggrunden til. Start hver af de tre rapporttyper, og gå til hjemmeskærmen. Tjek, at rapporttype og procent står på én linje fra starten.
+• Kør to rapporter samtidig. Sammenlign den lodrette placering af tekst, ikon og statusring med visningen for én rapport.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

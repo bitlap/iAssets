@@ -98,7 +98,7 @@ final class ContinuedReports {
     var finished: Bool?
     let title: String
     let locale: Locale
-    var displayedPercent: Int?
+    var displayedPercent = 0
     init(_ id: String, title: String, locale: Locale) {
       self.id = id
       self.title = title
@@ -149,16 +149,18 @@ final class ContinuedReports {
     return "\(title) · \(value)"
   }
 
-  static func request(identifier: String, title: String, subtitle: String) -> BGContinuedProcessingTaskRequest {
-    let request = BGContinuedProcessingTaskRequest(identifier: identifier, title: title, subtitle: subtitle)
+  static func request(identifier: String, title: String, locale: Locale) -> BGContinuedProcessingTaskRequest {
+    // Use the same single-line format before and after the system accepts the task.
+    let initial = progressTitle(title, percent: 0, locale: locale)
+    let request = BGContinuedProcessingTaskRequest(identifier: identifier, title: initial, subtitle: "")
     // No queued replay: the existing Dart pipeline is the sole owner of work.
     request.strategy = .fail
     return request
   }
 
-  func begin(_ id: String, title: String, subtitle: String, locale: Locale) -> Bool {
+  func begin(_ id: String, title: String, locale: Locale) -> Bool {
     guard let slot = slots.first(where: { jobs[$0] == nil }) else { return false }
-    let request = Self.request(identifier: slot, title: title, subtitle: subtitle)
+    let request = Self.request(identifier: slot, title: title, locale: locale)
     jobs[slot] = Job(id, title: title, locale: locale)
     do {
       try BGTaskScheduler.shared.submit(request)
@@ -177,7 +179,6 @@ final class ContinuedReports {
 
   private func publish(_ job: Job) {
     guard let task = job.task else { return }
-    // Replace the initial status once the task starts. iOS controls the layout.
     let percent = Int(job.units / 10)
     if job.displayedPercent != percent {
       job.displayedPercent = percent
@@ -452,7 +453,6 @@ final class ExploreBridge {
       // activity when the scheduler accepts the same report.
       if #available(iOS 26.0, *), UserDefaults.standard.usesSystemReportProgress,
          ContinuedReports.shared.begin(id, title: args["shortTitle"] as? String ?? title,
-                                       subtitle: subtitle,
                                        locale: (args["locale"] as? String).map { Locale(identifier: $0) } ?? .current) {
         // Distinguish an accepted submission from a short lease or ActivityKit fallback.
         return result("continued:" + id)

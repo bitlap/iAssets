@@ -1,5 +1,5 @@
-• Atualize os dados do emprego nos EUA e confirme se aparecem os pedidos iniciais de subsídio de desemprego da semana.
-• Selecione vários agentes de teste. Cancele a eliminação e confirme-a na segunda tentativa. Verifique se os restantes agentes se mantêm.
+• Ative a execução contínua em segundo plano. Inicie cada tipo de relatório e volte ao ecrã principal. Confirme que o tipo e a percentagem aparecem na mesma linha desde o início.
+• Gere dois relatórios em simultâneo. Compare o alinhamento vertical do texto, do ícone e do anel de progresso com o de um só relatório.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 
