@@ -1,5 +1,5 @@
-• Vérifiez les heures locales de publication de l’IPC et du rapport sur l’emploi dans le calendrier économique américain.
-• Testez les rappels 15, 30 et 60 minutes à l’avance. Après chaque changement, les publications simultanées doivent déclencher une seule alerte.
+• Chargez les données sur l’emploi aux États-Unis. Vérifiez que le taux de chômage et le salaire horaire s’affichent.
+• Associez 5 sources d’actualités et 10 actions à un même agent. Une fois chaque limite atteinte, essayez de remplacer un élément.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

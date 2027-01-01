@@ -33,6 +33,8 @@ const Map<String, String> stringsFr = {
   "reportReused":
       "Les données n’ont pas changé. Le rapport précédent a été réutilisé.",
   "cacheFree": "Aucun appel au modèle",
+  "fetchNews": "Charger les actualités",
+  "fetchNewsHint": "Aucune actualité pour le moment. Chargez les actualités pour pouvoir générer un rapport.",
   "generateCombined": "Créer la synthèse",
   "updateReport": "Mettre à jour le rapport",
   "generateSource": "Analyser les actualités",
@@ -259,6 +261,8 @@ const Map<String, String> stringsFr = {
   "exploreFeed": "Sources d’actualité",
   "researchDescription": "Objectif de recherche",
   "researchSources": "Sources associées",
+  "agentOverLimit":
+      "Limite dépassée. Désélectionnez des éléments avant d’enregistrer.",
   "researchSourcesHint": "Une fois les réglages enregistrés, l’agent ne consulte que les sources associées pour les actualités.",
   "otherLibrarySources": "Autres sources enregistrées",
   "suggestedSources": "Sources suggérées",

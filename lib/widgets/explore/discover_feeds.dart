@@ -1,7 +1,8 @@
 part of 'explore_page.dart';
 
 class _DiscoverFeeds extends StatefulWidget {
-  const _DiscoverFeeds(this.stocks, this.existing, this.protocols);
+  const _DiscoverFeeds(this.stocks, this.existing, this.protocols, this.linked);
+  final int linked;
   final FeedProtocols protocols;
   final List<ResearchStock> stocks;
   final Set<String> existing;
@@ -140,14 +141,24 @@ class _DiscoverFeedsState extends State<_DiscoverFeeds> {
                         Text(feed.address, style: _ExploreText.detail),
                       ),
                       trailing: _sourceSelection(chosen.contains(feed)),
-                      onTap: () => setState(() {
-                        if (!chosen.add(feed)) chosen.remove(feed);
-                      }),
+                      onTap:
+                          !chosen.contains(feed) &&
+                              widget.linked + chosen.length >=
+                                  ResearchLimits.maxSources
+                          ? null
+                          : () => setState(() {
+                              if (!chosen.remove(feed) &&
+                                  widget.linked + chosen.length <
+                                      ResearchLimits.maxSources) {
+                                chosen.add(feed);
+                              }
+                            }),
                     ),
                 ]),
                 _gap,
                 AppActionButton(
-                  text: "${L10n.t('btnAdd')} · ${chosen.length}",
+                  text:
+                      "${L10n.t('btnAdd')} · ${_selectionCount(widget.linked + chosen.length, ResearchLimits.maxSources)}",
                   onTap: chosen.isEmpty
                       ? null
                       : () => Navigator.pop(context, chosen),

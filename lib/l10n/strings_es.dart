@@ -32,6 +32,9 @@ const Map<String, String> stringsEs = {
   "reportCreated": "Se generó un nuevo informe",
   "reportReused": "Los datos no cambiaron. Se reutilizó el informe anterior.",
   "cacheFree": "Sin llamar al modelo",
+  "fetchNews": "Obtener noticias",
+  "fetchNewsHint":
+      "Aún no hay noticias. Obtén noticias para poder generar un informe.",
   "generateCombined": "Generar informe global",
   "updateReport": "Actualizar informe",
   "generateSource": "Generar informe de noticias",
@@ -261,6 +264,8 @@ const Map<String, String> stringsEs = {
   "exploreFeed": "Fuentes de noticias",
   "researchDescription": "Objetivo de investigación",
   "researchSources": "Fuentes vinculadas",
+  "agentOverLimit":
+      "Has superado el límite. Desmarca algunos elementos antes de guardar.",
   "researchSourcesHint":
       "Al guardar, el agente solo obtendrá noticias de las fuentes vinculadas.",
   "otherLibrarySources": "Otras fuentes guardadas",

@@ -33,6 +33,9 @@ const Map<String, String> stringsDa = {
   "reportCreated": "Ny rapport oprettet",
   "reportReused": "Grundlaget er uændret. Den tidligere rapport er genbrugt.",
   "cacheFree": "Intet modelkald",
+  "fetchNews": "Hent nyheder",
+  "fetchNewsHint":
+      "Ingen nyheder endnu. Hent nyheder for at kunne oprette en rapport.",
   "generateCombined": "Opret samlet rapport",
   "updateReport": "Opdater rapport",
   "generateSource": "Analysér nyheder",
@@ -262,6 +265,8 @@ const Map<String, String> stringsDa = {
   "exploreFeed": "Nyhedskilder",
   "researchDescription": "Analysemål",
   "researchSources": "Tilknyttede nyhedskilder",
+  "agentOverLimit":
+      "Grænsen er overskredet. Fravælg nogle elementer, før du gemmer.",
   "researchSourcesHint":
       "Når du gemmer, henter agenten kun nyheder fra tilknyttede kilder.",
   "otherLibrarySources": "Andre kilder i biblioteket",

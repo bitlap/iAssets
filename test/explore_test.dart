@@ -243,13 +243,13 @@ void main() {
     expect(await store.initialized(), isFalse);
     final agents = await starterAgents(alerts: true);
     expect(agents.map((a) => a.name), [
-      '美国宏观',
       '美国经济数据',
-      'AI 半导体',
-      '科技与通信',
-      '消费与零售',
-      '医疗健康',
+      '美国宏观',
+      '美联储与利率',
+      '美国就业市场',
+      '美国通胀',
     ]);
+    expect(agents.every((a) => a.plan.stocks.isEmpty), isTrue);
     for (final a in agents) {
       expect(a.plan.sources, isNotEmpty);
       expect(a.plan.alerts, isTrue);
@@ -258,7 +258,16 @@ void main() {
       expect(a.profile.remote, isFalse);
       expect(a.webResearch, isTrue);
     }
-    for (final a in agents.skip(2)) {
+    final sectors = (await agentTemplates()).where(
+      (a) => [
+        AgentPreset.chips,
+        AgentPreset.tech,
+        AgentPreset.consumer,
+        AgentPreset.health,
+      ].contains(AgentPreset.byId(a.id)),
+    );
+    expect(sectors, hasLength(4));
+    for (final a in sectors) {
       expect(
         a.plan.sources.any((s) => s.address.contains('gdeltproject.org')),
         isFalse,
@@ -272,7 +281,9 @@ void main() {
         fromOldLibrary.plan.sources.where(
           (f) => f.address.contains('sec.gov/'),
         ),
-        hasLength(2 * a.plan.stocks.length),
+        hasLength(
+          a.plan.sources.where((s) => s.address.contains("sec.gov/")).length,
+        ),
       );
       expect(resolveTemplate(a, {}).plan.sources, isEmpty);
       expect(a.plan.stocks.length, greaterThanOrEqualTo(2));
@@ -300,7 +311,7 @@ void main() {
         expected.map((a) => a.plan.description),
         reason: lang,
       );
-      expect(researchTemplates(restored, L10n.t), hasLength(6));
+      expect(researchTemplates(restored, L10n.t), hasLength(5));
     }
     await store.save([agents.last.copyWith(name: 'Personal')]);
     await install();
@@ -329,8 +340,11 @@ void main() {
     await open();
     expect(find.text('美国宏观'), findsOneWidget);
     expect(find.text('美国经济数据'), findsOneWidget);
+    expect(find.text('获取资讯'), findsOneWidget);
+    expect(find.text('暂无资讯，获取资讯后即可生成报告。'), findsOneWidget);
+    expect(find.text('生成综合报告'), findsNothing);
     expect(find.text('公司分析'), findsNothing);
-    expect(await store.load(), hasLength(6));
+    expect(await store.load(), hasLength(5));
     await store.save([]);
     await open();
     expect(find.text('美国宏观'), findsNothing);
@@ -545,7 +559,7 @@ void main() {
       expect(find.text(L10n.t('researchTemplate')), findsWidgets, reason: lang);
       expect(t.takeException(), isNull, reason: lang);
     }
-    expect(await store.load(), hasLength(6));
+    expect(await store.load(), hasLength(5));
   });
 
   testWidgets('creation menu fits narrow screens in every language', (t) async {

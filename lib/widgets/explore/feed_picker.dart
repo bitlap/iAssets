@@ -1,9 +1,14 @@
 part of 'explore_page.dart';
 
+String _selectionCount(int count, int maximum) {
+  final format = NumberFormat.decimalPattern(L10n.intlLocale);
+  return '${format.format(count)} / ${format.format(maximum)}';
+}
+
 class _FeedPicker extends StatefulWidget {
   const _FeedPicker(this.saved, {required this.inLibrary, this.linked});
   final Set<String> inLibrary;
-  final Set<String>? linked;
+  final List<String>? linked;
   final Map<String, FeedSpec> saved;
   @override
   State<_FeedPicker> createState() => _FeedPickerState();
@@ -121,6 +126,11 @@ class _FeedPickerState extends State<_FeedPicker> {
                             ? item.source
                             : saved ?? item.source;
                         final inLibrary = widget.inLibrary.contains(f.address);
+                        final full =
+                            widget.linked != null &&
+                            widget.linked!.length + selected.length >=
+                                ResearchLimits.maxSources &&
+                            !selected.contains(f);
                         final disabled =
                             widget.linked?.contains(f.address) ?? saved != null;
                         return appOptionTile(
@@ -176,12 +186,20 @@ class _FeedPickerState extends State<_FeedPicker> {
                                   selected.contains(f)
                                       ? Icons.check_circle
                                       : Icons.add_circle_outline,
-                                  color: AppColors.accent,
+                                  color: full
+                                      ? AppColors.textSecondary
+                                      : AppColors.accent,
                                 ),
-                          onTap: disabled
+                          onTap: disabled || full
                               ? null
                               : () => setState(() {
-                                  if (!selected.add(f)) selected.remove(f);
+                                  if (!selected.remove(f) &&
+                                      (widget.linked == null ||
+                                          widget.linked!.length +
+                                                  selected.length <
+                                              ResearchLimits.maxSources)) {
+                                    selected.add(f);
+                                  }
                                 }),
                         );
                       },
@@ -193,7 +211,8 @@ class _FeedPickerState extends State<_FeedPicker> {
                 padding: _pagePadding,
                 child: AppActionButton(
                   key: const ValueKey('add-directory-feeds'),
-                  text: "${L10n.t('btnAdd')} · ${selected.length}",
+                  text:
+                      "${L10n.t('btnAdd')} · ${widget.linked == null ? selected.length : _selectionCount(widget.linked!.length + selected.length, ResearchLimits.maxSources)}",
                   onTap: selected.isEmpty
                       ? null
                       : () => Navigator.pop(context, selected),

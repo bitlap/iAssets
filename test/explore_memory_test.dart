@@ -384,7 +384,7 @@ void main() {
       await store.save([a]);
       final saved = (await store.load()).single;
       expect(saved.trendCount, 200);
-      expect(agent.combinedSourceLimit, 10);
+      expect(agent.combinedSourceLimit, 5);
       expect(saved.combinedSourceLimit, 5);
       expect(() => a.copyWith(combinedSourceLimit: 30), throwsFormatException);
       for (final old in [30, 50, 100]) {
@@ -392,7 +392,7 @@ void main() {
           ...a.toJson(),
           'combinedSourceLimit': old,
         });
-        expect(restored.combinedSourceLimit, 20);
+        expect(restored.combinedSourceLimit, 5);
         expect(restored.trendCount, 200);
       }
       expect(

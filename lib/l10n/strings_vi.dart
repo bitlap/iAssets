@@ -34,6 +34,9 @@ const Map<String, String> stringsVi = {
   "reportCreated": "Đã tạo báo cáo mới",
   "reportReused": "Dữ liệu phân tích không đổi. Đã dùng lại báo cáo trước.",
   "cacheFree": "Không gọi mô hình",
+  "fetchNews": "Tải tin tức",
+  "fetchNewsHint":
+      "Chưa có tin tức. Bạn có thể tạo báo cáo sau khi tải tin tức.",
   "generateCombined": "Tạo báo cáo tổng hợp",
   "updateReport": "Cập nhật báo cáo",
   "generateSource": "Tạo báo cáo tin tức",
@@ -263,6 +266,7 @@ const Map<String, String> stringsVi = {
   "exploreFeed": "Nguồn tin",
   "researchDescription": "Mục tiêu nghiên cứu",
   "researchSources": "Nguồn tin liên kết",
+  "agentOverLimit": "Đã vượt giới hạn. Hãy bỏ chọn một số mục trước khi lưu.",
   "researchSourcesHint":
       "Sau khi lưu, tác nhân chỉ lấy tin từ các nguồn đã liên kết.",
   "otherLibrarySources": "Các nguồn khác đã lưu",

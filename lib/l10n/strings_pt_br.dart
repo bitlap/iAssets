@@ -32,6 +32,9 @@ const Map<String, String> stringsPtBr = {
   "reportCreated": "Novo relatório gerado",
   "reportReused": "Os dados não mudaram. O relatório anterior foi reutilizado.",
   "cacheFree": "Sem chamar o modelo",
+  "fetchNews": "Buscar notícias",
+  "fetchNewsHint":
+      "Ainda não há notícias. Busque notícias para poder gerar um relatório.",
   "generateCombined": "Gerar relatório geral",
   "updateReport": "Atualizar relatório",
   "generateSource": "Analisar notícias",
@@ -259,6 +262,7 @@ const Map<String, String> stringsPtBr = {
   "exploreFeed": "Fontes de notícias",
   "researchDescription": "Objetivo da pesquisa",
   "researchSources": "Fontes vinculadas",
+  "agentOverLimit": "Limite excedido. Desmarque alguns itens antes de salvar.",
   "researchSourcesHint":
       "Depois de salvar, o agente só buscará notícias nas fontes vinculadas.",
   "otherLibrarySources": "Outras fontes salvas",

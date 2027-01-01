@@ -33,6 +33,9 @@ const Map<String, String> stringsPl = {
   "reportCreated": "Utworzono nowy raport",
   "reportReused": "Dane się nie zmieniły. Użyto poprzedniego raportu.",
   "cacheFree": "Bez wywołania modelu",
+  "fetchNews": "Pobierz wiadomości",
+  "fetchNewsHint":
+      "Nie ma jeszcze wiadomości. Pobierz je, aby móc wygenerować raport.",
   "generateCombined": "Utwórz raport zbiorczy",
   "updateReport": "Aktualizuj raport",
   "generateSource": "Analizuj wiadomości",
@@ -261,6 +264,8 @@ const Map<String, String> stringsPl = {
   "exploreFeed": "Źródła wiadomości",
   "researchDescription": "Cel analizy",
   "researchSources": "Powiązane źródła wiadomości",
+  "agentOverLimit":
+      "Przekroczono limit. Odznacz część pozycji przed zapisaniem.",
   "researchSourcesHint": "Po zapisaniu agent będzie pobierać wiadomości tylko z powiązanych źródeł.",
   "otherLibrarySources": "Inne zapisane źródła",
   "suggestedSources": "Polecane źródła",

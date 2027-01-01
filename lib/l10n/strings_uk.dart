@@ -33,6 +33,9 @@ const Map<String, String> stringsUk = {
   "reportCreated": "Створено новий звіт",
   "reportReused": "Дані не змінилися. Використано попередній звіт.",
   "cacheFree": "Без виклику моделі",
+  "fetchNews": "Завантажити новини",
+  "fetchNewsHint":
+      "Новин поки немає. Після завантаження новин можна буде створити звіт.",
   "generateCombined": "Створити зведення",
   "updateReport": "Оновити звіт",
   "generateSource": "Аналіз новин",
@@ -263,6 +266,8 @@ const Map<String, String> stringsUk = {
   "exploreFeed": "Джерела новин",
   "researchDescription": "Мета дослідження",
   "researchSources": "Пов’язані джерела новин",
+  "agentOverLimit":
+      "Перевищено ліміт. Зніміть частину позначок перед збереженням.",
   "researchSourcesHint":
       "Після збереження агент отримуватиме новини лише з підключених джерел.",
   "otherLibrarySources": "Інші збережені джерела",

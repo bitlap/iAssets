@@ -32,7 +32,8 @@ void main() {
       MarketUtil.searchMarkets.toSet(),
     );
     expect(
-      ResearchPlan(subscriptions: items.map((i) => i.source).toList()).valid,
+      ResearchPlan(subscriptions: items.map((i) => i.source).toList())
+          .validData,
       isTrue,
     );
     expect(researchPresets((key) => key), hasLength(3));
@@ -186,6 +187,18 @@ void main() {
       expect(find.text('Airbus'), findsNothing);
       await tap(group);
       expect(find.text('Airbus'), findsOneWidget);
+      final choices = find.byType(ChoiceChip);
+      for (int i = 0; i < 5; i++) {
+        await tap(choices.at(i));
+      }
+      expect(find.text('5 / 5'), findsOneWidget);
+      expect(t.widget<ChoiceChip>(choices.at(5)).onSelected, isNull);
+      final catalogButton = find.byKey(const ValueKey('feed-catalog'));
+      expect(t.widget<TextButton>(catalogButton).onPressed, isNull);
+      await tap(choices.first);
+      expect(find.text('4 / 5'), findsOneWidget);
+      expect(t.widget<ChoiceChip>(choices.at(5)).onSelected, isNotNull);
+      expect(t.widget<TextButton>(catalogButton).onPressed, isNotNull);
     },
   );
 

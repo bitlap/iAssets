@@ -34,6 +34,8 @@ const Map<String, String> stringsTh = {
   "reportCreated": "สร้างรายงานใหม่แล้ว",
   "reportReused": "ข้อมูลที่ใช้วิเคราะห์ไม่เปลี่ยนแปลง จึงใช้รายงานเดิม",
   "cacheFree": "ไม่เรียกใช้โมเดล",
+  "fetchNews": "ดึงข่าว",
+  "fetchNewsHint": "ยังไม่มีข่าว เมื่อดึงข่าวแล้ว คุณจะสร้างรายงานได้",
   "generateCombined": "สร้างรายงานรวม",
   "updateReport": "อัปเดตรายงาน",
   "generateSource": "วิเคราะห์ข่าว",
@@ -256,6 +258,8 @@ const Map<String, String> stringsTh = {
   "exploreFeed": "แหล่งข่าว",
   "researchDescription": "เป้าหมายการวิจัย",
   "researchSources": "แหล่งข่าวที่เชื่อมโยง",
+  "agentOverLimit":
+      "เลือกเกินจำนวนที่กำหนด โปรดยกเลิกการเลือกบางรายการก่อนบันทึก",
   "researchSourcesHint":
       "หลังจากบันทึก เอเจนต์จะดึงข่าวจากแหล่งที่เชื่อมโยงไว้เท่านั้น",
   "otherLibrarySources": "แหล่งข้อมูลอื่นที่บันทึกไว้",

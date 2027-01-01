@@ -33,6 +33,9 @@ const Map<String, String> stringsAr = {
   "reportCreated": "تم إنشاء تقرير جديد",
   "reportReused": "لم تتغير بيانات التحليل، لذا استُخدم التقرير السابق.",
   "cacheFree": "دون استدعاء النموذج",
+  "fetchNews": "جلب الأخبار",
+  "fetchNewsHint":
+      "لا توجد أخبار بعد. اجلب الأخبار أولًا لتتمكن من إنشاء تقرير.",
   "generateCombined": "إنشاء تقرير موحد",
   "updateReport": "تحديث التقرير",
   "generateSource": "تحليل الأخبار",
@@ -261,6 +264,7 @@ const Map<String, String> stringsAr = {
   "exploreFeed": "مصادر الأخبار",
   "researchDescription": "هدف البحث",
   "researchSources": "مصادر الأخبار المرتبطة",
+  "agentOverLimit": "تجاوزت الحد المسموح به. ألغِ تحديد بعض العناصر قبل الحفظ.",
   "researchSourcesHint":
       "بعد الحفظ، يجلب الوكيل الأخبار من المصادر المرتبطة فقط.",
   "otherLibrarySources": "مصادر أخرى في المكتبة",

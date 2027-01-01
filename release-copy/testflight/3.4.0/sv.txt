@@ -1,5 +1,5 @@
-• Kontrollera de lokala tiderna för KPI och jobbrapporten i USA:s ekonomiska kalender.
-• Växla mellan 15, 30 och 60 minuter i förväg. Kontrollera att samtidiga publiceringar bara ger en påminnelse.
+• Hämta amerikansk jobbstatistik och kontrollera att arbetslösheten och timlönen visas.
+• Koppla 5 nyhetskällor och 10 aktier till samma agent. När du når respektive gräns kan du avmarkera ett alternativ och prova att välja ett annat.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

@@ -34,6 +34,8 @@ const Map<String, String> stringsDe = {
   "reportReused":
       "Die Grundlage ist unverändert. Der bisherige Bericht wurde übernommen.",
   "cacheFree": "Kein Modellaufruf",
+  "fetchNews": "Nachrichten abrufen",
+  "fetchNewsHint": "Noch keine Nachrichten. Rufe zuerst Nachrichten ab, um einen Bericht zu erstellen.",
   "generateCombined": "Gesamtbericht erstellen",
   "updateReport": "Bericht aktualisieren",
   "generateSource": "Nachrichten analysieren",
@@ -262,6 +264,8 @@ const Map<String, String> stringsDe = {
   "exploreFeed": "Nachrichtenquellen",
   "researchDescription": "Analyseziel",
   "researchSources": "Verknüpfte Nachrichtenquellen",
+  "agentOverLimit":
+      "Limit überschritten. Wähle vor dem Speichern einige Einträge ab.",
   "researchSourcesHint": "Nach dem Speichern ruft der Agent Nachrichten nur aus verknüpften Quellen ab.",
   "otherLibrarySources": "Weitere gespeicherte Quellen",
   "suggestedSources": "Empfohlene Quellen",

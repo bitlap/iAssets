@@ -4,6 +4,8 @@ import 'package:assets/ai/core/research_agent.dart';
 import 'package:assets/ai/core/research_plan.dart';
 import 'package:assets/ai/core/research_presets.dart';
 import 'package:assets/ai/feeds/feed_rights.dart';
+import 'package:assets/ai/feeds/official_data.dart';
+import 'package:assets/ai/feeds/market_data.dart';
 import 'package:assets/ai/feeds/feed_catalog.dart';
 import 'package:assets/ai/feeds/feed_source.dart';
 import 'package:assets/ai/feeds/starter_agents.dart';
@@ -34,27 +36,27 @@ void main() {
         (await starterAgents()).where(
           (a) => AgentPreset.byId(a.id)!.category == AgentCategory.macro,
         ),
-        hasLength(2),
+        hasLength(5),
       );
       final library = {
         for (final item in await CatalogFeed.load())
           if (item.starter) sourceKey(item.source): item.source,
       };
       final counts = {
-        AgentPreset.liquidity: 8,
+        AgentPreset.liquidity: 5,
         AgentPreset.institutions: 4,
         AgentPreset.oil: 5,
-        AgentPreset.rates: 10,
-        AgentPreset.credit: 9,
-        AgentPreset.jobs: 9,
-        AgentPreset.inflation: 9,
-        AgentPreset.growth: 7,
-        AgentPreset.treasuries: 9,
-        AgentPreset.trade: 6,
-        AgentPreset.dollar: 8,
-        AgentPreset.banks: 14,
-        AgentPreset.energy: 12,
-        AgentPreset.industrials: 9,
+        AgentPreset.rates: 5,
+        AgentPreset.credit: 5,
+        AgentPreset.jobs: 5,
+        AgentPreset.inflation: 5,
+        AgentPreset.growth: 5,
+        AgentPreset.treasuries: 5,
+        AgentPreset.trade: 5,
+        AgentPreset.dollar: 5,
+        AgentPreset.banks: 5,
+        AgentPreset.energy: 5,
+        AgentPreset.industrials: 5,
         AgentPreset.etfs: 5,
       };
       for (final entry in counts.entries) {
@@ -84,7 +86,7 @@ void main() {
         }
       }
       expect(library, hasLength(192));
-      expect(await starterAgents(), hasLength(6));
+      expect(await starterAgents(), hasLength(5));
     },
   );
 
@@ -159,15 +161,21 @@ void main() {
   test('US data is seeded once and defaults follow the app language', () async {
     addTearDown(() => L10n.applyLanguage('zh'));
     L10n.applyLanguage('zh');
-    expect(await starterAgents(), hasLength(6));
+    expect(await starterAgents(), hasLength(5));
     final agents = await starterAgents();
     final agent = agents.singleWhere((a) => a.id == AgentPreset.economic.id);
-    expect(agent.plan.sources, containsAll(agents.first.plan.sources));
+    expect(agent.plan.sources.map((f) => f.address), [
+      OfficialData.cpi,
+      OfficialData.payroll,
+      OfficialData.jobless,
+      MarketData.gdp,
+      FeedRights.dolReleases,
+    ]);
     final template = (await agentTemplates()).singleWhere(
       (a) => a.id == agent.id,
     );
     expect(agent.plan.sources, template.plan.sources);
-    expect(agent.plan.sources, hasLength(19));
+    expect(agent.plan.sources, hasLength(5));
     expect(
       agent.plan.sources.map((f) => f.address),
       contains(FeedRights.dolReleases),

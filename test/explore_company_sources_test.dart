@@ -90,7 +90,11 @@ void main() {
             );
           }
           final picks = matches.map((m) => m.feed).toList();
-          expect(ResearchPlan(subscriptions: picks).valid, isTrue, reason: key);
+          expect(
+            ResearchPlan(subscriptions: picks).validData,
+            isTrue,
+            reason: key,
+          );
           expect(picks.map((f) => f.address).toSet(), hasLength(picks.length));
           final query = matches
               .singleWhere((m) => m.kind == MatchKind.search)

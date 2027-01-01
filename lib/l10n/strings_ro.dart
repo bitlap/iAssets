@@ -32,6 +32,9 @@ const Map<String, String> stringsRo = {
   "reportCreated": "S-a generat un raport nou",
   "reportReused": "Datele nu s-au schimbat. S-a reutilizat raportul anterior.",
   "cacheFree": "Fără apel la model",
+  "fetchNews": "Încarcă știrile",
+  "fetchNewsHint":
+      "Încă nu există știri. Încarcă știrile pentru a putea genera un raport.",
   "generateCombined": "Generează sinteza",
   "updateReport": "Actualizează raportul",
   "generateSource": "Analizează știrile",
@@ -257,6 +260,8 @@ const Map<String, String> stringsRo = {
   "exploreFeed": "Surse de știri",
   "researchDescription": "Obiectivul analizei",
   "researchSources": "Surse asociate",
+  "agentOverLimit":
+      "Ai depășit limita. Deselectează câteva elemente înainte de a salva.",
   "researchSourcesHint":
       "După salvare, agentul va prelua știri doar din sursele asociate.",
   "otherLibrarySources": "Alte surse salvate",

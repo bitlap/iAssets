@@ -1,5 +1,5 @@
-• Semak waktu tempatan penerbitan IHP dan laporan pekerjaan dalam kalendar ekonomi AS.
-• Cuba peringatan 15, 30 dan 60 minit lebih awal. Pastikan hanya satu pemberitahuan diterima untuk data yang diterbitkan serentak selepas tetapan diubah.
+• Muatkan data pekerjaan AS. Semak sama ada kadar pengangguran dan upah sejam dipaparkan.
+• Pautkan 5 sumber berita dan 10 saham kepada ejen yang sama. Apabila setiap had dicapai, nyahpilih satu item dan cuba gantikannya.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

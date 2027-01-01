@@ -1,5 +1,5 @@
-• Prüfe im US-Wirtschaftskalender die Ortszeiten für den Verbraucherpreisindex und den Arbeitsmarktbericht.
-• Wechsle zwischen 15, 30 und 60 Minuten Vorlauf. Bei zeitgleichen Veröffentlichungen sollte nur eine Erinnerung erscheinen.
+• Rufe die US-Arbeitsmarktdaten ab. Werden die Arbeitslosenquote und die Stundenlöhne angezeigt?
+• Verknüpfe 5 Nachrichtenquellen und 10 Aktien mit einem Agenten. Hebe dann jeweils eine Auswahl auf und wähle einen Ersatz.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

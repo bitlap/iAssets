@@ -34,6 +34,9 @@ const Map<String, String> stringsNb = {
   "reportReused":
       "Grunnlaget er uendret. Den forrige rapporten er brukt på nytt.",
   "cacheFree": "Ingen modellkall",
+  "fetchNews": "Hent nyheter",
+  "fetchNewsHint":
+      "Ingen nyheter ennå. Hent nyheter før du oppretter en rapport.",
   "generateCombined": "Lag samlet rapport",
   "updateReport": "Oppdater rapport",
   "generateSource": "Analyser nyheter",
@@ -263,6 +266,8 @@ const Map<String, String> stringsNb = {
   "exploreFeed": "Nyhetskilder",
   "researchDescription": "Analysemål",
   "researchSources": "Tilknyttede nyhetskilder",
+  "agentOverLimit":
+      "Grensen er overskredet. Fjern noen av valgene før du lagrer.",
   "researchSourcesHint":
       "Når du lagrer, henter agenten bare nyheter fra tilknyttede kilder.",
   "otherLibrarySources": "Andre lagrede kilder",

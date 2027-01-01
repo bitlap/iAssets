@@ -222,7 +222,7 @@ class SqliteResearchStore implements ResearchStore {
         [a.id, i, payload],
       );
       final origins = {
-        for (final f in a.plan.sources) FeedSource(f.address, f.branch).id,
+        for (final f in a.plan.savedSources) FeedSource(f.address, f.branch).id,
       };
       for (final r in db.select(
         'SELECT origin FROM checkpoints WHERE agent=?',
@@ -233,7 +233,7 @@ class SqliteResearchStore implements ResearchStore {
         }
       }
       db.execute('DELETE FROM agent_stocks WHERE agent=?', [a.id]);
-      for (final (n, stock) in a.plan.stocks.indexed) {
+      for (final (n, stock) in a.plan.savedStocks.indexed) {
         db.execute('INSERT INTO agent_stocks VALUES(?,?,?,?,?,?)', [
           a.id,
           n,
@@ -245,7 +245,7 @@ class SqliteResearchStore implements ResearchStore {
       }
       db.execute('DELETE FROM feeds WHERE agent=?', [a.id]);
       db.execute('DELETE FROM notes WHERE agent=?', [a.id]);
-      for (final (n, f) in a.plan.sources.indexed) {
+      for (final (n, f) in a.plan.savedSources.indexed) {
         db.execute('INSERT INTO feeds VALUES(?,?,?,?,?)', [
           a.id,
           n,
@@ -311,8 +311,8 @@ class MemoryResearchStore implements ResearchStore {
 
 void validateLibrary(List<ResearchAgent> agents, FeedLibrary library) {
   final feeds = library.values.toSet();
-  if (!ResearchPlan(subscriptions: library.values.toList()).valid ||
-      agents.any((a) => !feeds.containsAll(a.plan.sources))) {
+  if (!ResearchPlan(subscriptions: library.values.toList()).validData ||
+      agents.any((a) => !feeds.containsAll(a.plan.savedSources))) {
     throw const FormatException('Invalid source library or unbound feed');
   }
 }

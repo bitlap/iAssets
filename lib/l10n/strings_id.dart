@@ -33,6 +33,8 @@ const Map<String, String> stringsId = {
   "reportReused":
       "Data analisis tidak berubah. Laporan sebelumnya digunakan kembali.",
   "cacheFree": "Tanpa memanggil model",
+  "fetchNews": "Muat berita",
+  "fetchNewsHint": "Belum ada berita. Muat berita terlebih dahulu agar Anda dapat membuat laporan.",
   "generateCombined": "Buat laporan gabungan",
   "updateReport": "Perbarui laporan",
   "generateSource": "Analisis berita",
@@ -261,6 +263,8 @@ const Map<String, String> stringsId = {
   "exploreFeed": "Sumber berita",
   "researchDescription": "Tujuan riset",
   "researchSources": "Sumber berita tertaut",
+  "agentOverLimit":
+      "Batas terlampaui. Batalkan pilihan beberapa item sebelum menyimpan.",
   "researchSourcesHint": "Setelah disimpan, agen hanya mengambil berita dari sumber yang ditautkan.",
   "otherLibrarySources": "Sumber tersimpan lainnya",
   "suggestedSources": "Sumber yang disarankan",

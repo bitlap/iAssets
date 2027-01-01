@@ -34,6 +34,8 @@ const Map<String, String> stringsNl = {
   "reportReused":
       "De gegevens zijn ongewijzigd. Het vorige rapport is hergebruikt.",
   "cacheFree": "Geen modelaanroep",
+  "fetchNews": "Nieuws ophalen",
+  "fetchNewsHint": "Er is nog geen nieuws. Haal eerst nieuws op om een rapport te kunnen maken.",
   "generateCombined": "Overzicht maken",
   "updateReport": "Rapport bijwerken",
   "generateSource": "Nieuws analyseren",
@@ -258,6 +260,8 @@ const Map<String, String> stringsNl = {
   "exploreFeed": "Nieuwsbronnen",
   "researchDescription": "Onderzoeksdoel",
   "researchSources": "Gekoppelde nieuwsbronnen",
+  "agentOverLimit":
+      "Limiet overschreden. Deselecteer enkele items voordat je opslaat.",
   "researchSourcesHint":
       "Na het opslaan haalt de agent alleen nieuws op uit gekoppelde bronnen.",
   "otherLibrarySources": "Andere opgeslagen bronnen",
