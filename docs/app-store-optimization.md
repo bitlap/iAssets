@@ -2,13 +2,13 @@
 
 关键词和描述按平台支持的语言分别维护。
 
-下一次更新商店素材时，展示图按股票、资产总览、收益日历、资产预测、加密货币、AI 投研排序。产品描述先介绍基础功能，再列出资产预测、加密货币和 AI 投研三项 Pro 功能。
+展示图按股票、资产总览、收益日历、资产预测、加密货币、AI 投研排序。产品描述先介绍基础功能，再列出资产预测、加密货币和 AI 投研三项 Pro 功能。
 
-[3.4.0（189）商店草稿](release-checks/3.4.0-189-app-store.md)覆盖 32 个地区。每个地区分别维护 iPhone 和 iPad 各 6 张图。名称、副标题、推广文本、关键词和产品描述以 [App Store 文案](../release-copy/app_store/)为准。TestFlight 共享描述单独维护。
+[3.4.0（198）送审资料](release-checks/3.4.0-198-app-store.md)覆盖 32 个地区。每个地区分别维护 iPhone 和 iPad 各 6 张图。名称、副标题、推广文本、关键词和产品描述以 [App Store 文案](../release-copy/app_store/)为准。TestFlight 共享描述单独维护。
 
 ## 版本与状态
 
-[3.4.0（197）](release-checks/3.4.0-197-testflight.md) 已更新仓库的三语 iPhone 和 iPad 展示图，宽屏 iPad 底部显示添加操作名称。App Store 待审构建 189 的截图和文案未随内测更新。
+[3.4.0（197）](release-checks/3.4.0-197-testflight.md) 已更新仓库的三语 iPhone 和 iPad 展示图，宽屏 iPad 底部显示添加操作名称。构建 198 送审时已同步各地区的截图和文案。
 
 3.3.0（117）发布时更新了三语展示图，展示当时的股票列表和分析入口。截图使用演示数据，官网与 README 共用仓库图片，商店采用同批排版 PNG。实际送审及在售状态见[发布记录](release-checks/index.md)。
 
