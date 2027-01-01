@@ -233,6 +233,7 @@ class CryptoPageState extends State<CryptoPage>
                         gradient: CryptoStyle.summaryGradient,
                         borderColor: CryptoStyle.border(CryptoStyle.lead),
                         child: PortfolioSummaryContent(
+                          currency: widget.currency,
                           titleLabel: PortfolioSummaryContent.allAccountsTitle,
                           usesExchangeRates:
                               widget.currency != 'USD' &&

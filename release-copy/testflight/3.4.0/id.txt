@@ -1,5 +1,5 @@
-• Buat ketiga jenis laporan. Periksa tahap dan jumlah di Layar Terkunci dan Dynamic Island. Matikan pemrosesan latar belakang yang diperpanjang, lalu ketuk aktivitas yang selesai untuk membuka laporan.
-• Jalankan dua laporan sekaligus. Bandingkan posisi vertikal teks, ikon, dan cincin progres dengan tampilan satu laporan.
+• Beralih antara dompet dan kripto, lalu buka kembali aplikasi. Periksa apakah pilihan tersimpan dan saldo kedua akun terlihat saat transfer.
+• Pilih analisis dari menu saham. Agen yang ditautkan atau draf baru akan terbuka. Pastikan draf tidak tersimpan saat Anda kembali.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

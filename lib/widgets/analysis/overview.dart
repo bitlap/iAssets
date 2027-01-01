@@ -58,6 +58,7 @@ extension _DashboardPage on AnalysisPageState {
         previous.currency == widget.currency;
     rows.sort((a, b) => a.date.compareTo(b.date));
     return _Dashboard(
+      onCrypto: widget.onCrypto,
       input: widget.dashboard!,
       stockValuationIssue: widget.stockValuationIssue,
       currency: widget.currency,
@@ -97,7 +98,9 @@ extension _DashboardPage on AnalysisPageState {
 }
 
 class _Dashboard extends StatefulWidget {
+  final VoidCallback? onCrypto;
   const _Dashboard({
+    this.onCrypto,
     required this.input,
     required this.stockValuationIssue,
     required this.currency,
@@ -486,7 +489,7 @@ class _DashboardState extends State<_Dashboard>
     final heading = Text(t('assetTotalAssets'), style: headingStyle);
     return card(
       [
-        heading,
+        SummaryHeading(title: heading, currency: widget.currency),
         const SizedBox(height: 4),
         amount(display == null ? '—' : money(display), size: 31),
         if (!hide && focused == null && prior != null)
@@ -969,6 +972,7 @@ class _DashboardState extends State<_Dashboard>
     final frame = allocationFrame;
     final waiting = sampling || historyLoading;
     final values = <String, double>{};
+    String? cryptoLabel;
     final native = <String, Map<String, double>>{};
     if (!hide && frame != null) {
       for (final e in frame.amounts.entries) {
@@ -981,6 +985,7 @@ class _DashboardState extends State<_Dashboard>
           2 => MarketUtil.marketLabel(k.market ?? ''),
           _ => accountName(k.account),
         };
+        if (k.kind == 'crypto') cryptoLabel = label;
         final converted = frame.convert(k, widget.currency) ?? double.nan;
         values[label] = (values[label] ?? 0) + converted;
         final group = native.putIfAbsent(label, () => {});
@@ -1095,11 +1100,15 @@ class _DashboardState extends State<_Dashboard>
                       CurrencyUtil.formatRatio(e.value, sum),
                       palette[i],
                       percentage: true,
-                      onTap: () {
-                        setState(
-                          () => selectedSlice = i == index ? null : slice(i),
-                        );
-                      },
+                      onTap: e.key == cryptoLabel && widget.onCrypto != null
+                          ? widget.onCrypto
+                          : () {
+                              setState(
+                                () => selectedSlice = i == index
+                                    ? null
+                                    : slice(i),
+                              );
+                            },
                     ),
                 ],
               ),

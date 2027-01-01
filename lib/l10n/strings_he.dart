@@ -111,7 +111,7 @@ const Map<String, String> stringsHe = {
   "memoryClear": "ניקוי ארכיון החדשות",
   "memoryClearHint": "למחוק חדשות ונושאים במעקב? דוחות והערות יישמרו.",
   "memoryKey": "המפתח נשמר רק בצרור המפתחות של מכשיר זה.",
-  "demoResearch": "נסו מחקר AI",
+  "demoResearch": "נסו ניתוח בעזרת AI",
   "demoMacroRates": "ריבית של 4% משאירה את עלות האשראי גבוהה.",
   "demoMacroInflation":
       "אינפלציית הליבה ירדה מ־3.2% ל־2.8%. חודש אחד לא מנבא הפחתת ריבית.",
@@ -122,7 +122,7 @@ const Map<String, String> stringsHe = {
   "demoChipCapacity": "קיבולת האריזה גדלה רק ב־5%. ייתכנו עיכובים באספקה.",
   "demoMemo": "להשוות לרבעון הקודם כדי לבדוק אם המגמה נמשכת.",
   "demoReview": "להבחין בין תנודות קצרות למגמה ארוכה.",
-  "exploreTitle": "מחקר AI",
+  "exploreTitle": "ניתוח בעזרת AI",
   "selectAgents": "בחירת סוכנים",
   "deleteAgentsWarning": "גם הדוחות, המשוב וההערות של הסוכנים שנבחרו יימחקו. לא ניתן לבטל פעולה זו.",
   "exploreAgents": "הסוכנים שלי",
@@ -280,6 +280,7 @@ const Map<String, String> stringsHe = {
   "suggestedSources": "מקורות מומלצים",
   "issuerNews": "הודעות החברה",
   "gdeltHint": "ברענון נשלחות מילות חיפוש על החברה אל GDELT. קצב הבקשות מוגבל.",
+  "researchStock": "ניתוח המניה",
   "researchStocks": "מניות קשורות",
   "researchStockHint": "הבינה המלאכותית בוחנת כותרות ותקצירים לפי מטרת המחקר והמניות המקושרות. כל הכתבות נשארות גלויות.",
   "unlinkAgentSources":
@@ -1132,7 +1133,7 @@ const Map<String, String> stringsHe = {
   "proLegacy": "תודה לך! לחשבון הקיים שלך יש Pro לכל החיים.",
   "proLifetimeActive": "נעילה של Pro לכל החיים",
   "proSubscriptionActive": "מנוי Pro פעיל",
-  "proFeatures": "Pro: נכסים ללא הגבלה (מניות / ארנק) · חשבונות קריפטו · ייבוא וייצוא · מניה מותאמת אישית · תחזית נכסים · מחקר AI",
+  "proFeatures": "Pro: נכסים ללא הגבלה (מניות / ארנק) · חשבונות קריפטו · ייבוא וייצוא · מניה מותאמת אישית · תחזית נכסים · ניתוח בעזרת AI",
   "proFreeLimits": "בחינם: עד {limit} כרטיסי החזקות במניות בכל החשבונות יחד, {limit} קטגוריות עם נכסים ו-{limit} רשומות בכל קטגוריה. הנתונים הקיימים נשמרים עם פקיעת המינוי.",
   "proMonthly": "חודשי · מתחדש אוטומטית מדי חודש",
   "proYearly": "שנתי · מתחדש אוטומטית מדי שנה",
@@ -1177,7 +1178,7 @@ const Map<String, String> stringsHe = {
   "proReasonCrypto": "עם Pro אפשר לחבר חשבונות בבורסות קריפטו.",
   "proReasonBackup":
       "ייבוא ​​וייצוא דורשים Pro. גבה והעבר את נתוני הנכסים שלך בקלות.",
-  "proReasonExplore": "מחקר AI דורש Pro.",
+  "proReasonExplore": "השתמשו במפתח API משלכם. הספק עשוי לגבות תשלום נוסף.",
   "proReasonCustom": "מניות מותאמות אישית דורשות Pro.",
   "proCryptoTitle": "הקריפטו שלך במקום אחד",
   "proCryptoDescription": "עם Pro אפשר לחבר חשבונות בבורסות קריפטו.\nאפשר לראות יתרות, נכסי ספוט ופוזיציות בחוזים עתידיים.\nלצפייה בלבד, ללא אפשרות מסחר.",
@@ -1200,7 +1201,8 @@ const Map<String, String> stringsHe = {
   "proBenefitBackupDetail": "גבה, הזז ושחזר את רשומות הנכסים שלך",
   "proBenefitCustom": "מניה מותאמת אישית",
   "proExploreCatalog": "מעל 100 תבניות סוכנים ומעל 700 מקורות",
-  "proBenefitExploreDetail": "מעקב אחר חדשות והפקת דוחות מחקר. השימוש במודל עשוי להיות כרוך בתשלום נוסף.",
+  "proBenefitExploreDetail":
+      "עקבו אחר חדשות על חברות והפיקו דוחות עם קישורים למקורות.",
   "proBenefitCustomDetail": "הוסף שמות, אחזקות ומחירים משלך",
   "proChoosePlan": "בחר את התוכנית שלך",
   "proNoAds": "ללא פרסומות או מעקב",

@@ -283,6 +283,7 @@ const Map<String, String> stringsPl = {
   "suggestedSources": "Polecane źródła",
   "issuerNews": "Komunikaty spółki",
   "gdeltHint": "Odświeżenie wysyła hasła dotyczące spółki do GDELT. Liczba zapytań jest ograniczona.",
+  "researchStock": "Analizuj akcję",
   "researchStocks": "Powiązane akcje",
   "researchStockHint": "AI ocenia tytuły i streszczenia według celu i powiązanych akcji. Wszystkie wiadomości pozostają widoczne.",
   "unlinkAgentSources":
@@ -1181,7 +1182,8 @@ const Map<String, String> stringsPl = {
       "Limit wpisów w kategorii wynosi {limit}. W Pro nie ma ograniczeń.",
   "proReasonCrypto": "Z Pro połączysz konta na giełdach kryptowalut.",
   "proReasonBackup": "Import i eksport wymagają Pro. Z łatwością twórz kopie zapasowe i przenoś dane zasobów.",
-  "proReasonExplore": "Analiza AI wymaga wersji Pro.",
+  "proReasonExplore":
+      "Użyj własnego klucza API. Dostawca może naliczyć dodatkowe opłaty.",
   "proReasonCustom": "Własne akcje wymagają Pro.",
   "proCryptoTitle": "Twoje kryptowaluty w jednym miejscu",
   "proCryptoDescription": "Z Pro połączysz konta na giełdach kryptowalut.\nSprawdzaj salda, aktywa spot i pozycje na kontraktach futures.\nTylko podgląd, bez możliwości handlu.",
@@ -1206,7 +1208,8 @@ const Map<String, String> stringsPl = {
       "Twórz kopie zapasowe, przenoś i przywracaj zapisy zasobów",
   "proBenefitCustom": "Własna akcja",
   "proExploreCatalog": "Ponad 100 szablonów agentów i 700 źródeł",
-  "proBenefitExploreDetail": "Śledź wiadomości i twórz raporty. Korzystanie z modelu może wiązać się z dodatkowymi opłatami.",
+  "proBenefitExploreDetail":
+      "Śledź wiadomości ze spółek i twórz raporty z odnośnikami do źródeł.",
   "proBenefitCustomDetail": "Dodaj własne nazwy, gospodarstwa i ceny",
   "proChoosePlan": "Wybierz swój plan",
   "proNoAds": "Bez reklam i śledzenia",

@@ -27,7 +27,7 @@ Kripto varlıklar (Pro)
 • Binance spot, vadeli işlem ve lider yatırımcı varlıklarını salt okunur API erişimiyle görüntüleyin.
 
 YZ Analizi (Pro)
-• 100’den fazla ajan şablonu ve 700’den fazla bilgi kaynağı arasından seçim yapın. Haberleri takip edin ve araştırma raporları oluşturun. Model kullanımı ek ücrete tabi olabilir. Haber, özet ve trend raporlarını ayrı ayrı zamanlayın. Otomatik oluşturma varsayılan olarak kapalıdır.
+• 100’den fazla ajan şablonu ve 700’den fazla bilgi kaynağı arasından seçim yapın. Şirket haberlerini takip edin ve kaynak bağlantıları içeren raporlar oluşturun. Kendi API anahtarınızı kullanın. Sağlayıcı ek ücret alabilir. Haber, özet ve trend raporlarını ayrı ayrı zamanlayın. Otomatik oluşturma varsayılan olarak kapalıdır.
 
 iAssets Pro
 • Temel özellikleri ücretsiz kullanın veya abonelik ya da tek seferlik ömür boyu satın alımla Pro’yu açın. Pro ile sınırsız sayıda hisse ve varlık kaydedebilir, özel hisse ekleyebilir, verileri içe ve dışa aktarabilirsiniz. Uygun hesaplar aylık planı 1 ay ücretsiz deneyebilir. Ardından yerel aylık fiyat üzerinden otomatik yenilenir. Uygunluğu Apple belirler.

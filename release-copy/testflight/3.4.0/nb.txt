@@ -1,5 +1,5 @@
-• Opprett alle tre rapporttypene. Sjekk trinn og antall på låst skjerm og i Dynamic Island. Slå av utvidet bakgrunnsbehandling og trykk på den fullførte aktiviteten for å åpne rapporten.
-• Kjør to rapporter samtidig. Sammenlign den loddrette plasseringen av tekst, ikon og fremdriftsring med visningen for én rapport.
+• Bytt mellom lommeboken og kryptovaluta, og åpne appen på nytt. Sjekk at valget huskes og at saldoen på begge kontoene vises ved overføring.
+• Velg analyse i menyen for aksjen. Den tilknyttede agenten eller et nytt utkast skal åpnes. Gå tilbake og sjekk at utkastet ikke lagres.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

@@ -12,6 +12,8 @@ class FloatingBottomBar extends StatefulWidget {
   final int selectedIndex;
   final List<String> labels;
   final ValueChanged<int> onSelected;
+  final Key? addAnchor;
+  final Widget? researchBadge;
   final VoidCallback onAdd;
 
   const FloatingBottomBar({
@@ -19,6 +21,8 @@ class FloatingBottomBar extends StatefulWidget {
     required this.selectedIndex,
     required this.labels,
     required this.onSelected,
+    this.addAnchor,
+    this.researchBadge,
     required this.onAdd,
   }) : assert(labels.length == 4 || labels.length == 5),
        assert(selectedIndex >= 0 && selectedIndex < labels.length - 1);
@@ -95,7 +99,10 @@ class _FloatingBottomBarState extends State<FloatingBottomBar> {
     final icons = [
       if (labels.length == 5) Icons.insights_rounded,
       Icons.show_chart_rounded,
-      Icons.currency_bitcoin_rounded,
+      if (labels.length == 5)
+        Icons.auto_awesome
+      else
+        Icons.currency_bitcoin_rounded,
       Icons.account_balance_wallet_rounded,
     ];
 
@@ -330,10 +337,24 @@ class _FloatingBottomBarState extends State<FloatingBottomBar> {
                                                   mainAxisSize:
                                                       MainAxisSize.min,
                                                   children: [
-                                                    Icon(
-                                                      icons[index],
-                                                      size: 24,
-                                                      color: color,
+                                                    Stack(
+                                                      clipBehavior: Clip.none,
+                                                      children: [
+                                                        Icon(
+                                                          icons[index],
+                                                          size: 24,
+                                                          color: color,
+                                                        ),
+                                                        if (index == 2 &&
+                                                            widget.researchBadge !=
+                                                                null)
+                                                          PositionedDirectional(
+                                                            top: -4,
+                                                            start: 16,
+                                                            child: widget
+                                                                .researchBadge!,
+                                                          ),
+                                                      ],
                                                     ),
                                                     const SizedBox(height: 2),
                                                     FittedBox(
@@ -387,6 +408,7 @@ class _FloatingBottomBarState extends State<FloatingBottomBar> {
                           child: Center(
                             child: Icon(
                               Icons.add_rounded,
+                              key: widget.addAnchor,
                               size: addDiameter / 2,
                               color: foreground,
                             ),

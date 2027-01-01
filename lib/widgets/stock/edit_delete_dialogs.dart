@@ -138,7 +138,7 @@ class MoreOptionsDialog extends StatelessWidget {
   final bool anchored;
   final StockModel stock;
   final VoidCallback onDelete;
-  final VoidCallback? onAdjust, onOlderSplit;
+  final VoidCallback? onResearch, onAdjust, onOlderSplit;
   final VoidCallback onChangeAccount;
 
   const MoreOptionsDialog({
@@ -147,6 +147,7 @@ class MoreOptionsDialog extends StatelessWidget {
     required this.stock,
     required this.onDelete,
     this.onAdjust,
+    this.onResearch,
     this.onOlderSplit,
     required this.onChangeAccount,
   });
@@ -164,6 +165,13 @@ class MoreOptionsDialog extends StatelessWidget {
       subtitle: withAccount(stockIdentityTitle(stock), stock),
       child: AppOptionList(
         children: [
+          if (onResearch != null)
+            AppSheetAction(
+              compact: anchored,
+              icon: Icons.auto_awesome,
+              title: L10n.t('researchStock'),
+              onTap: () => select(onResearch!),
+            ),
           AppSheetAction(
             compact: anchored,
             icon: Icons.account_balance_outlined,

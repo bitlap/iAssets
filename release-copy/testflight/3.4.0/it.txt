@@ -1,5 +1,5 @@
-• Genera tutti e tre i tipi di report. Controlla le fasi e i conteggi sulla schermata di blocco e nella Dynamic Island. Disattiva l’elaborazione prolungata in background e tocca l’attività completata per aprire il report.
-• Avvia due report insieme. Confronta l’allineamento verticale di testo, icona e anello di avanzamento con quello di un solo report.
+• Passa dal portafoglio alle criptovalute e riapri l’app. Verifica che la scelta venga ricordata e controlla i saldi di entrambi i conti durante un trasferimento.
+• Scegli «Analizza titolo» dal menu del titolo. Dovrebbe aprirsi l’agente collegato o una nuova bozza. Tornando indietro, la bozza non deve essere salvata.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

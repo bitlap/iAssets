@@ -1,5 +1,5 @@
-• Generate all three report types. Check the stage and counts on the Lock Screen and Dynamic Island. Turn off extended background processing and tap a completed Live Activity to open its report.
-• Run two reports at once. Compare the vertical alignment of the text, icon and progress ring with a single report.
+• Switch between Wallet and Crypto, then reopen the app. Check that it remembers your choice and shows each transfer account and balance on a separate row.
+• Choose Research stock from a stock’s More menu. Check that it opens the linked agent or a new draft. Going back should discard the draft.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

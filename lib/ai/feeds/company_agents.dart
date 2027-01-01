@@ -82,7 +82,68 @@ class CompanyAgent {
     );
   }
 
-  ResearchAgent build(CompanySources index, FeedLibrary library) {
+  /// Prefer a dedicated agent, then the current agent, then the saved order.
+  static int linkedIndex(
+    List<ResearchAgent> agents,
+    ResearchStock stock,
+    int current,
+  ) {
+    final listing = CompanySources.listing(stock);
+    var best = -1;
+    var bestRank = -1;
+    for (final (i, agent) in agents.indexed) {
+      final stocks = agent.plan.stocks;
+      if (!stocks.any(
+        (s) =>
+            (stock.id.isNotEmpty && s.id == stock.id) ||
+            (listing != null && CompanySources.listing(s) == listing),
+      )) {
+        continue;
+      }
+      final rank = (stocks.length == 1 ? 2 : 0) + (i == current ? 1 : 0);
+      if (rank > bestRank) {
+        bestRank = rank;
+        best = i;
+      }
+    }
+    return best;
+  }
+
+  /// Resolve by market-qualified security ID. A ticker can occur on several exchanges.
+  static Future<ResearchAgent> forStock(
+    ResearchStock stock,
+    String name,
+    FeedLibrary library,
+  ) async {
+    final index = await CompanySources.load();
+    final listing = CompanySources.listing(stock);
+    final preset = (await load())
+        .where((p) => CompanySources.listing(p.stock) == listing)
+        .firstOrNull;
+    if (preset != null) {
+      return preset.build(index, library, holding: stock);
+    }
+    final matches = index.suggest([stock], library);
+    return ResearchAgent(
+      id: AgentPreset.company.id,
+      name: name,
+      webResearch: true,
+      plan: ResearchPlan(
+        stocks: [stock],
+        description: L10n.t(AgentPreset.company.descriptionKey),
+        subscriptions: ResearchPlan.pickSources([
+          for (final match in matches)
+            if (match.kind != MatchKind.market) match.feed,
+        ]),
+      ),
+    );
+  }
+
+  ResearchAgent build(
+    CompanySources index,
+    FeedLibrary library, {
+    ResearchStock? holding,
+  }) {
     final matches = index.suggest([stock], library);
     final feeds = [
       for (final match in matches)
@@ -97,7 +158,7 @@ class CompanyAgent {
       webResearch: true,
       prompts: AgentPrompts(template: 'us.${stock.code}', focus: topic),
       plan: ResearchPlan(
-        stocks: [stock],
+        stocks: [holding ?? stock],
         subscriptions: ResearchPlan.pickSources(feeds),
         description: '$topic\n${L10n.t("researchCompanyDesc")}',
       ),

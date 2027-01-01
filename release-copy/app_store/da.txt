@@ -27,7 +27,7 @@ Krypto (Pro)
 • Se Binance-aktiver for spot, futures og lead trader via API-adgang med kun læserettigheder.
 
 AI-analyse (Pro)
-• Vælg mellem over 100 agentskabeloner og mere end 700 kilder. Følg nyheder og opret analyser. Brug af modellen kan koste ekstra. Planlæg nyhedsrapporter, samlede rapporter og trendrapporter hver for sig. Automatisk oprettelse er slået fra som standard.
+• Vælg mellem over 100 agentskabeloner og mere end 700 kilder. Følg selskabsnyheder og lav rapporter med kildehenvisninger. Brug din egen API-nøgle. Udbyderen kan opkræve ekstra gebyrer. Planlæg nyhedsrapporter, samlede rapporter og trendrapporter hver for sig. Automatisk oprettelse er slået fra som standard.
 
 iAssets Pro
 • Brug basisfunktionerne gratis, eller lås op for Pro med et abonnement eller et engangskøb med livstidsadgang. Med Pro kan du registrere ubegrænset mange aktier og aktiver, oprette egne aktier samt importere og eksportere data. Berettigede konti kan prøve månedsabonnementet gratis i 1 måned. Derefter fornyes det automatisk til den lokale månedspris. Apple afgør berettigelsen.

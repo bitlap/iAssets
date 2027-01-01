@@ -95,6 +95,10 @@ class PortfolioPreview extends InheritedWidget {
 }
 
 class ProGate extends StatelessWidget {
+  const ProGate.explore({super.key})
+    : reason = ProReason.explore,
+      viewportHeight = null;
+
   const ProGate.crypto({super.key})
     : reason = ProReason.crypto,
       viewportHeight = null;
@@ -108,17 +112,20 @@ class ProGate extends StatelessWidget {
   // Reserve the taller translation on both pages, including large text.
   // Only the selected text is painted and exposed to accessibility.
   Widget _copy({
+    required String explore,
     required String crypto,
     required String forecast,
     required TextStyle style,
-  }) => IndexedStack(
-    alignment: Alignment.center,
-    index: reason == ProReason.crypto ? 0 : 1,
-    children: [
-      for (final key in [crypto, forecast])
-        Text(L10n.t(key), style: style, textAlign: TextAlign.center),
-    ],
-  );
+  }) => reason == ProReason.explore
+      ? Text(L10n.t(explore), style: style, textAlign: TextAlign.center)
+      : IndexedStack(
+          alignment: Alignment.center,
+          index: reason == ProReason.crypto ? 0 : 1,
+          children: [
+            for (final key in [crypto, forecast])
+              Text(L10n.t(key), style: style, textAlign: TextAlign.center),
+          ],
+        );
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -151,6 +158,7 @@ class ProGate extends StatelessWidget {
                 ),
                 const SizedBox(height: 24),
                 _copy(
+                  explore: 'exploreTitle',
                   crypto: 'proCryptoTitle',
                   forecast: 'assetForecast',
                   style: TextStyle(
@@ -163,6 +171,7 @@ class ProGate extends StatelessWidget {
                 ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 300),
                   child: _copy(
+                    explore: 'proBenefitExploreDetail',
                     crypto: 'proCryptoDescription',
                     forecast: 'forecastDetail',
                     style: TextStyle(
@@ -700,14 +709,20 @@ class _ProPageState extends State<ProPage> {
                 ),
                 const SizedBox(height: 4),
               ],
-              Text(
-                L10n.t(detail),
-                style: TextStyle(
-                  fontSize: 12,
-                  height: 1.6,
-                  color: AppColors.textSecondary,
+              for (final key in [
+                detail,
+                if (detail == 'proBenefitExploreDetail' &&
+                    (service.isPro || widget.reason != ProReason.explore))
+                  'proReasonExplore',
+              ])
+                Text(
+                  L10n.t(key),
+                  style: TextStyle(
+                    fontSize: 12,
+                    height: 1.6,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
-              ),
             ],
           ),
         );

@@ -26,6 +26,8 @@ App Store 搜索与转化文案见 [ASO 维护说明](app-store-optimization.md)
 
 ## 金融术语依据
 
+2027-01-01 「AI 投研」指用 AI 跟踪公司、行业和经济数据，生成可核对来源的报告。英文沿用 AI Research，繁中全称为 AI 投資研究，底部导航用短称 AI 投研。日语 AI投資分析、韩语 AI 투자 분석 强调分析用途。参考 [Yahoo Finance 投资研究用语](https://finance.yahoo.com/technology/ai/articles/investing-com-unveils-next-generation-140000457.html)、[Yahoo!ファイナンス 企业披露分析](https://finance.yahoo.co.jp/news/detail/74008f1320c07e4be854bd03bc1c746779c531d7)和[未来资产证券财报分析](https://securities.miraeasset.com/newir/view/pc/kr/about/newsView.jsp?seq=571)。App Store 功能标题和 Pro 权益采用各语言的完整名称，明确自备密钥和额外费用。
+
 2027-01-01 美股流动性、机构持仓与能源模板采用 [纽约联储利率与操作分类](https://markets.newyorkfed.org/static/docs/markets-api.html)、[SEC 申报表单](https://www.sec.gov/forms)、[BEA 价格指数](https://www.bea.gov/data/personal-consumption-expenditures-price-index)和 [EIA 库存口径](https://www.eia.gov/petroleum/supply/weekly/)。保留 TGA、SOFR、EFFR、PCE、WTI 与表单编号。持仓、交易和资金流分别表述，统计期与申报日期分开。
 
 2027-01-01 美国经济日历采用 [BLS 公布计划](https://www.bls.gov/schedule/news_release/)中的四类发布，NFP 对应整份就业报告。PPI 口径依据 [BLS 最终需求分类](https://www.bls.gov/ppi/fd-id/ppi-final-demand-intermediate-demand-aggregation-indexes-by-title-and-series-id.htm)，实际收益率依据[财政部 XML](https://home.treasury.gov/treasury-daily-interest-rate-xml-feed)，结构化财务指标按 [SEC Company Facts](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) 的报告期、标签和单位展示。日历采用应用译名，统计标题保留英文原始记录，简繁中文可在设备上直接替换固定字段，其他语言沿用系统翻译。

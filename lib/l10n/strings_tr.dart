@@ -115,7 +115,7 @@ const Map<String, String> stringsTr = {
   "memoryClearHint":
       "Haberler ve izlenen konular silinsin mi? Raporlar ve notlar kalır.",
   "memoryKey": "Anahtar yalnızca bu aygıtın Anahtar Zinciri’nde saklanır.",
-  "demoResearch": "YZ Analizini deneyin",
+  "demoResearch": "YZ analizini deneyin",
   "demoMacroRates": "Faiz %4 seviyesinde kaldı, borçlanma hâlâ pahalı.",
   "demoMacroInflation": "Çekirdek enflasyon %3,2’den %2,8’e indi. Tek ay faiz indirimi zamanını göstermez.",
   "demoCompanySales": "Satışlardaki %8 artış güçlü talebe işaret ediyor.",
@@ -289,6 +289,7 @@ const Map<String, String> stringsTr = {
   "suggestedSources": "Önerilen kaynaklar",
   "issuerNews": "Şirket duyuruları",
   "gdeltHint": "Yenileme sırasında şirket anahtar sözcükleri GDELT’e gönderilir. İstek sıklığı sınırlıdır.",
+  "researchStock": "Hisseyi analiz et",
   "researchStocks": "Bağlı hisseler",
   "researchStockHint": "Yapay zekâ, başlık ve özetleri hedefe ve bağlı hisselere göre değerlendirir. Tüm haberler görünür kalır.",
   "unlinkAgentSources": "Kaydettiğinizde bu kaynakların bağlantısı kesilir ve arşivleri yalnızca bu ajan için silinir.",
@@ -1184,7 +1185,8 @@ const Map<String, String> stringsTr = {
   "proReasonCrypto":
       "Pro ile kripto para borsalarındaki hesaplarınızı bağlayın.",
   "proReasonBackup": "İçe ve dışa aktarma Pro gerektirir. Varlık verilerinizi kolaylıkla yedekleyin ve taşıyın.",
-  "proReasonExplore": "YZ Analizi için Pro gerekir.",
+  "proReasonExplore":
+      "Kendi API anahtarınızı kullanın. Sağlayıcı ek ücret alabilir.",
   "proReasonCustom": "Özel hisseler Pro gerektirir.",
   "proCryptoTitle": "Kripto varlıklarınız tek yerde",
   "proCryptoDescription": "Pro ile kripto para borsalarındaki hesaplarınızı bağlayın.\nBakiyelerinizi, spot varlıklarınızı ve vadeli işlem pozisyonlarınızı görün.\nSalt okunur erişim. İşlem yapılamaz.",
@@ -1210,7 +1212,7 @@ const Map<String, String> stringsTr = {
       "Varlık kayıtlarınızı yedekleyin, taşıyın ve geri yükleyin",
   "proBenefitCustom": "Özel hisse",
   "proExploreCatalog": "100’den fazla ajan şablonu ve 700’den fazla kaynak",
-  "proBenefitExploreDetail": "Haberleri takip edin ve araştırma raporları oluşturun. Model kullanımı ek ücrete tabi olabilir.",
+  "proBenefitExploreDetail": "Şirket haberlerini takip edin ve kaynak bağlantıları içeren raporlar oluşturun.",
   "proBenefitCustomDetail":
       "Kendi adlarınızı, varlıklarınızı ve fiyatlarınızı ekleyin",
   "proChoosePlan": "Planınızı seçin",

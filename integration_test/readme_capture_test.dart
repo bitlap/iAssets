@@ -1,4 +1,3 @@
-import 'package:assets/widgets/stock/stock_header_card.dart';
 import 'package:assets/widgets/analysis/analysis_tabs.dart';
 
 import 'package:flutter/services.dart' show PlatformException;
@@ -245,12 +244,7 @@ void main() {
                 expect(find.text(L10n.t('closedPositions')), findsOneWidget);
                 expect(find.text(L10n.t('closedDetails')), findsNothing);
               }
-              final explore = find.byKey(const ValueKey('stock-explore'));
-              expect(explore.hitTestable(), findsOneWidget);
-              expect(
-                tester.getCenter(explore).dx,
-                greaterThan(tester.getCenter(find.byType(StockHeaderCard)).dx),
-              );
+              expect(find.byKey(const ValueKey('stock-explore')), findsNothing);
               await capture(
                 '$prefix-light-stocks',
                 inlineHistory: inlineHistory,
@@ -270,7 +264,10 @@ void main() {
                 await tester.pumpAndSettle();
               }
               if (stockPages) continue;
-              await navigation(1);
+              await navigation(2);
+              final switcher = find.byKey(const ValueKey('wallet-switch'));
+              await tester.tap(switcher);
+              await tester.pumpAndSettle();
               await capture('$prefix-light-crypto');
               if (review) {
                 for (final (label, scene) in [
@@ -284,7 +281,8 @@ void main() {
                   await capture('$prefix-light-$scene');
                 }
               }
-              await navigation(2);
+              await tester.tap(switcher);
+              await tester.pumpAndSettle();
               final cash = find.byKey(const ValueKey('wallet-cash-0'));
               expect(cash, findsOneWidget);
               await capture('$prefix-light-assets');

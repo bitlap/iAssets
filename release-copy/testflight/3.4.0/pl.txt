@@ -1,5 +1,5 @@
-• Utwórz wszystkie trzy rodzaje raportów. Sprawdź etapy i liczby na ekranie blokady i na Dynamic Island. Wyłącz wydłużone przetwarzanie w tle i stuknij zakończoną aktywność, aby otworzyć raport.
-• Uruchom dwa raporty naraz. Porównaj wyrównanie tekstu, ikony i pierścienia postępu w pionie z widokiem jednego raportu.
+• Przełącz widok między portfelem a kryptowalutami i ponownie otwórz aplikację. Sprawdź, czy pamięta wybór i czy przy przelewie widać salda obu kont.
+• W menu akcji wybierz analizę. Powinien otworzyć się powiązany agent lub nowy szkic. Po powrocie szkic nie powinien się zapisać.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

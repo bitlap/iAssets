@@ -157,7 +157,6 @@ void main() {
               builder: (ctx) => Column(
                 children: [
                   AnimatedHomeHeader(
-                    currency: 'USD',
                     onSelectCurrency: (_) {},
                     page: 0,
                     analysisTitle: L10n.t('analysisTitle'),

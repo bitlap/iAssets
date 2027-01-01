@@ -26,7 +26,7 @@ Crypto (Pro)
 • View Binance spot, futures and lead trader assets via read-only API access. No trading or transfer permissions are needed. Credentials can sync through iCloud Keychain on the same Apple Account. They are never sent to our servers or included in JSON backups.
 
 AI Research (Pro)
-• Choose from 100+ research agent templates and 700+ built-in sources. Track companies, industries and economic indicators. Use your own AI service to generate reports with citations. Try the free demo without an API key. Schedule news, combined and trend reports separately. Automatic reports are off by default. Your provider may charge separately. For research only.
+• Track companies, industries and economic indicators with 100+ agent templates and 700+ built-in sources. Generate reports with your own API key and follow citations to the original filings and data. Try the free demo without a key. Schedule news, combined and trend reports separately. Automatic reports are off by default. Model and search fees may apply. For research only.
 
 Free and Pro
 • Start free with up to five holdings across all accounts. Holding the same stock in two accounts counts twice. Pro also removes limits on stocks and manual asset entries, lets you add custom stocks and supports backup imports and exports. Subscribe or make a one-time lifetime purchase. Eligible accounts can try the monthly plan free for one month. It then renews automatically at the local monthly price. Apple determines eligibility.

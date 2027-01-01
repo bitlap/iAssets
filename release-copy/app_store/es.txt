@@ -26,8 +26,8 @@ Proyección patrimonial (Pro)
 Criptomonedas (Pro)
 • Consulta activos de Binance al contado, de futuros y de trader principal mediante acceso API de solo lectura.
 
-Investigación IA (Pro)
-• Elige entre más de 100 plantillas de agentes y más de 700 fuentes de información. Sigue noticias y genera informes de análisis. El uso del modelo puede tener un coste adicional. Programa por separado los informes de noticias, los consolidados y los de tendencias. La generación automática está desactivada por defecto.
+Análisis con IA (Pro)
+• Elige entre más de 100 plantillas de agentes y más de 700 fuentes de información. Sigue la actualidad de las empresas y genera informes con enlaces a las fuentes. Usa tu propia clave de API. El proveedor puede cobrar tarifas adicionales. Programa por separado los informes de noticias, los consolidados y los de tendencias. La generación automática está desactivada por defecto.
 
 iAssets Pro
 • Usa las funciones básicas gratis o desbloquea Pro con una suscripción o una compra de por vida. Con Pro puedes registrar acciones y activos sin límite, añadir valores personalizados e importar y exportar datos. Las cuentas que cumplan los requisitos pueden probar el plan mensual gratis durante 1 mes. Después se renueva automáticamente al precio mensual local. Apple determina la elegibilidad.

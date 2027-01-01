@@ -109,7 +109,7 @@ const Map<String, String> stringsFr = {
   "memoryClear": "Effacer les actualités",
   "memoryClearHint": "Supprimer les actualités et sujets suivis ? Les rapports et notes seront conservés.",
   "memoryKey": "Clé enregistrée uniquement dans le trousseau de cet appareil.",
-  "demoResearch": "Essayer la recherche IA",
+  "demoResearch": "Essayer l’analyse par IA",
   "demoMacroRates": "À 4 %, les taux maintiennent un coût du crédit élevé.",
   "demoMacroInflation": "L’inflation sous-jacente recule de 3,2 % à 2,8 %. Un mois ne permet pas de dater une baisse des taux.",
   "demoCompanySales":
@@ -121,7 +121,7 @@ const Map<String, String> stringsFr = {
   "demoMemo": "Comparer au trimestre précédent pour vérifier la tendance.",
   "demoReview":
       "Distinguer les fluctuations passagères de la tendance de fond.",
-  "exploreTitle": "Recherche IA",
+  "exploreTitle": "Analyse par IA",
   "selectAgents": "Sélectionner des agents",
   "deleteAgentsWarning": "Les rapports, avis et notes des agents sélectionnés seront également supprimés. Cette action est irréversible.",
   "exploreAgents": "Mes agents",
@@ -280,6 +280,7 @@ const Map<String, String> stringsFr = {
   "suggestedSources": "Sources suggérées",
   "issuerNews": "Communiqués de société",
   "gdeltHint": "L’actualisation envoie les mots-clés de l’entreprise à GDELT. La fréquence des requêtes est limitée.",
+  "researchStock": "Analyser l’action",
   "researchStocks": "Actions liées",
   "researchStockHint": "L’IA compare les titres et les résumés à votre objectif et aux actions associées. Tous les articles restent visibles.",
   "unlinkAgentSources": "L’enregistrement dissociera ces sources et effacera leurs archives pour cet agent uniquement.",
@@ -1128,7 +1129,7 @@ const Map<String, String> stringsFr = {
   "proLegacy": "Merci! Votre compte existant a une durée de vie Pro.",
   "proLifetimeActive": "Pro à vie débloqué",
   "proSubscriptionActive": "Abonnement Pro actif",
-  "proFeatures": "Pro: Actifs illimités (Actions / Portefeuille) · Comptes crypto · Importer et exporter · Action personnalisée · Prévision du patrimoine · Recherche IA",
+  "proFeatures": "Pro: Actifs illimités (Actions / Portefeuille) · Comptes crypto · Importer et exporter · Action personnalisée · Prévision du patrimoine · Analyse par IA",
   "proFreeLimits": "Version gratuite : {limit} cartes de positions en actions sur tous les comptes, {limit} catégories contenant des actifs et {limit} enregistrements par catégorie. Les données existantes sont conservées après expiration de l’abonnement.",
   "proMonthly": "Mensuel · se renouvelle automatiquement chaque mois",
   "proYearly": "Annuel · se renouvelle automatiquement chaque année",
@@ -1170,7 +1171,7 @@ const Map<String, String> stringsFr = {
   "proReasonCrypto":
       "Avec Pro, connectez vos comptes pour suivre vos cryptomonnaies.",
   "proReasonBackup": "L'importation et l'exportation nécessitent Pro. Sauvegardez et déplacez facilement vos données d’actifs.",
-  "proReasonExplore": "La recherche IA nécessite Pro.",
+  "proReasonExplore": "Utilisez votre propre clé API. Le fournisseur peut facturer des frais supplémentaires.",
   "proReasonCustom": "Les actions personnalisées nécessitent Pro.",
   "proCryptoTitle": "Vos cryptos en un coup d’œil",
   "proCryptoDescription": "Avec Pro, connectez vos comptes pour suivre vos cryptomonnaies.\nConsultez vos soldes, vos actifs au comptant et vos positions à terme.\nAccès en lecture seule, sans passage d’ordres.",
@@ -1197,7 +1198,8 @@ const Map<String, String> stringsFr = {
       "Sauvegardez, déplacez et restaurez vos enregistrements d'actifs",
   "proBenefitCustom": "Action personnalisée",
   "proExploreCatalog": "Plus de 100 modèles d’agents et de 700 sources",
-  "proBenefitExploreDetail": "Suivez l’actualité et générez des rapports d’analyse. Le modèle peut entraîner des frais supplémentaires.",
+  "proBenefitExploreDetail":
+      "Suivez les entreprises et créez des rapports avec leurs sources.",
   "proBenefitCustomDetail": "Ajoutez vos propres noms, titres et prix",
   "proChoosePlan": "Choisissez votre forfait",
   "proNoAds": "Sans publicité ni suivi",

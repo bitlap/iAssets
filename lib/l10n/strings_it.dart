@@ -114,7 +114,7 @@ const Map<String, String> stringsIt = {
       "Eliminare notizie e temi seguiti? Rapporti e note saranno conservati.",
   "memoryKey":
       "La chiave viene salvata solo nel portachiavi di questo dispositivo.",
-  "demoResearch": "Prova Ricerca IA",
+  "demoResearch": "Prova l’analisi con IA",
   "demoMacroRates": "Con tassi al 4%, il credito resta costoso.",
   "demoMacroInflation": "L’inflazione di fondo scende dal 3,2% al 2,8%. Un mese non basta per prevedere un taglio dei tassi.",
   "demoCompanySales": "Le vendite salgono dell’8%, segno di domanda solida.",
@@ -125,7 +125,7 @@ const Map<String, String> stringsIt = {
   "demoMemo":
       "Confrontare con il trimestre precedente per verificare la tendenza.",
   "demoReview": "Distinguere le oscillazioni brevi dalla tendenza di fondo.",
-  "exploreTitle": "Ricerca IA",
+  "exploreTitle": "Analisi con IA",
   "selectAgents": "Seleziona agenti",
   "deleteAgentsWarning": "Anche i report, le valutazioni e le note degli agenti selezionati verranno eliminati definitivamente.",
   "exploreAgents": "I miei agenti",
@@ -282,6 +282,7 @@ const Map<String, String> stringsIt = {
   "suggestedSources": "Fonti suggerite",
   "issuerNews": "Comunicati aziendali",
   "gdeltHint": "L’aggiornamento invia le parole chiave aziendali a GDELT. La frequenza delle richieste è limitata.",
+  "researchStock": "Analizza titolo",
   "researchStocks": "Azioni collegate",
   "researchStockHint": "L’IA valuta titoli e riassunti in base all’obiettivo e alle azioni collegate. Tutte le notizie restano visibili.",
   "unlinkAgentSources": "Il salvataggio scollegherà queste fonti e ne cancellerà gli archivi solo per questo agente.",
@@ -1132,7 +1133,7 @@ const Map<String, String> stringsIt = {
   "proLegacy": "Grazie! Il tuo account esistente ha Pro a vita.",
   "proLifetimeActive": "Pro sbloccato a vita",
   "proSubscriptionActive": "Abbonamento Pro attivo",
-  "proFeatures": "Pro: Risorse illimitate (Azioni / Portafoglio) · Conti in criptovalute · Importazione ed esportazione · Azione personalizzata · Previsione patrimoniale · Ricerca IA",
+  "proFeatures": "Pro: Risorse illimitate (Azioni / Portafoglio) · Conti in criptovalute · Importazione ed esportazione · Azione personalizzata · Previsione patrimoniale · Analisi con IA",
   "proFreeLimits": "Gratis: fino a {limit} schede di posizioni azionarie in tutti i conti, {limit} categorie con attività e {limit} registrazioni per categoria. I dati esistenti restano dopo la scadenza dell’abbonamento.",
   "proMonthly": "Mensile · si rinnova automaticamente ogni mese",
   "proYearly": "Annuale · si rinnova automaticamente ogni anno",
@@ -1175,7 +1176,8 @@ const Map<String, String> stringsIt = {
   "proReasonCrypto":
       "Con Pro puoi collegare i tuoi conti per monitorare le criptovalute.",
   "proReasonBackup": "L'importazione e l'esportazione richiedono Pro. Esegui il backup e sposta facilmente i dati delle tue risorse.",
-  "proReasonExplore": "Ricerca IA richiede Pro.",
+  "proReasonExplore":
+      "Usa la tua chiave API. Il fornitore può applicare costi aggiuntivi.",
   "proReasonCustom": "Le azioni personalizzate richiedono Pro.",
   "proCryptoTitle": "Le tue criptovalute in un unico posto",
   "proCryptoDescription": "Con Pro puoi collegare i tuoi conti per monitorare le criptovalute.\nConsulta saldi, attività spot e posizioni in futures.\nAccesso in sola lettura. Non puoi effettuare operazioni.",
@@ -1201,7 +1203,8 @@ const Map<String, String> stringsIt = {
       "Esegui il backup, sposta e ripristina i record delle tue risorse",
   "proBenefitCustom": "Azione personalizzata",
   "proExploreCatalog": "Oltre 100 modelli di agente e 700 fonti",
-  "proBenefitExploreDetail": "Segui le notizie e genera rapporti di ricerca. Il modello può comportare costi aggiuntivi.",
+  "proBenefitExploreDetail":
+      "Segui le notizie sulle aziende e crea report con link alle fonti.",
   "proBenefitCustomDetail": "Aggiungi i tuoi nomi, partecipazioni e prezzi",
   "proChoosePlan": "Scegli il tuo piano",
   "proNoAds": "Nessuna pubblicità o tracciamento",

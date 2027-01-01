@@ -234,6 +234,14 @@ class SettingsService {
     await _save();
   }
 
+  static Future<bool> walletShowsCrypto() async =>
+      (await _load())['walletShowsCrypto'] == true;
+
+  static Future<void> setWalletShowsCrypto(bool value) async {
+    (await _load())['walletShowsCrypto'] = value;
+    await _save();
+  }
+
   static Future<Map<String, String>> walletPreferences() async {
     final data = (await _load())['walletDisplay'];
     return data is Map

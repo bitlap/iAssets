@@ -21,7 +21,6 @@ AnimatedHomeHeader header({
   onExitDemo: exitDemo,
   analysisUpdatedAt: updated,
   analysisTitle: L10n.t('analysisTitle'),
-  currency: 'USD',
   onSelectCurrency: (_) => selected?.call('currency'),
   stockTitle: L10n.t('tabStock'),
   stockUpdatedAt: updated ?? DateTime(2026, 12, 9, 21, 30),
@@ -43,6 +42,46 @@ void main() {
     L10n.applyLanguage('zh');
     PrivacyService.instance.hideAmounts.value = false;
   });
+  testWidgets('钱包两页的时间独立显示在切换标题后，点时钟不会切换页面', (tester) async {
+    var switches = 0;
+    final now = DateTime.now();
+    for (final crypto in [false, true]) {
+      final at = crypto ? now.subtract(const Duration(minutes: 5)) : now;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: AnimatedHomeHeader(
+              page: 2,
+              stockTitle: '股票',
+              assetTitle: '钱包',
+              cryptoTitle: '加密货币',
+              assetUpdatedAt: now,
+              cryptoUpdatedAt: at,
+              showCrypto: crypto,
+              onSwitchWallet: () => switches++,
+              onSelectCurrency: (_) {},
+              onBackup: () {},
+              onSettings: () {},
+              onPrivacy: () {},
+            ),
+          ),
+        ),
+      );
+      final clock = find.byIcon(Icons.schedule_rounded);
+      expect(
+        tester.getRect(clock).left,
+        greaterThan(tester.getRect(find.text(crypto ? '钱包' : '加密货币')).right),
+      );
+      expect(find.textContaining(AppDateTime.headerTime(at)), findsOneWidget);
+      await tester.tap(clock);
+      await tester.pumpAndSettle();
+      expect(find.textContaining(AppDateTime.headerTime(at)), findsNothing);
+      expect(switches, 0);
+      await tester.tap(clock);
+      await tester.pumpAndSettle();
+    }
+  });
+
   testWidgets('钱包和股票的更多菜单均不显示管理分类', (tester) async {
     final taps = <String>[];
     for (final page in [0.0, 2.0]) {
@@ -212,7 +251,7 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.textContaining('最近更新'), findsNothing);
-    await tester.tapAt(tester.getCenter(find.text('USD')));
+    expect(find.text('USD'), findsNothing);
     await tester.pumpAndSettle();
     expect(taps, isEmpty);
     final menu = find.byKey(const ValueKey('home-actions-menu'));
@@ -225,7 +264,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('演示和正式四页共用标题、币种位置和菜单', (tester) async {
+  testWidgets('演示和正式四页共用标题和菜单', (tester) async {
     L10n.applyLanguage('zh');
     for (final width in [320.0, 430.0, 1024.0]) {
       tester.view.devicePixelRatio = 1;
@@ -247,7 +286,9 @@ void main() {
           );
           await tester.pumpAndSettle();
           return [
-            tester.getRect(find.text('USD')),
+            tester.getRect(
+              find.text(['分析', '股票', '加密货币', '资产'][page.toInt() + 1]),
+            ),
             tester.getRect(find.byKey(const ValueKey('home-actions-menu'))),
           ];
         }
@@ -277,7 +318,6 @@ void main() {
           tester.platformDispatcher.textScaleFactorTestValue = scale;
           Rect? titlePosition;
           Offset? menuPosition;
-          Rect? currencyPosition;
           for (var page = -1; page < 3; page++) {
             await tester.pumpWidget(
               MaterialApp(
@@ -293,12 +333,7 @@ void main() {
             expect(title.topLeft, titlePosition.topLeft);
             expect(title.height, closeTo(titlePosition.height, .01));
             final menu = find.byKey(const ValueKey('home-actions-menu'));
-            final currency = tester.getRect(find.text('USD'));
-            currencyPosition ??= currency;
-            expect(currency, currencyPosition);
-            expect(currency.right, closeTo(tester.getRect(menu).left - 8, .01));
-            expect(find.byIcon(Icons.arrow_drop_down), findsNothing);
-            expect(currency.center.dy, closeTo(tester.getCenter(menu).dy, .01));
+            expect(find.text('USD'), findsNothing);
             menuPosition ??= tester.getTopLeft(menu);
             expect(tester.getTopLeft(menu), menuPosition);
             expect(find.byType(IconButton), findsOneWidget);

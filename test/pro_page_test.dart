@@ -62,6 +62,7 @@ void main() {
           'exploreTitle',
           'proExploreCatalog',
           'proBenefitExploreDetail',
+          'proReasonExplore',
         ]) {
           expect(find.text(L10n.t(key)), findsOneWidget);
         }

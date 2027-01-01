@@ -1,5 +1,5 @@
-• Generează toate cele trei tipuri de rapoarte. Verifică etapele și numerele pe ecranul de blocare și în Dynamic Island. Dezactivează procesarea prelungită în fundal și atinge activitatea finalizată pentru a deschide raportul.
-• Pornește două rapoarte simultan. Compară alinierea verticală a textului, pictogramei și indicatorului circular cu afișarea unui singur raport.
+• Comută între portofel și criptomonede și redeschide aplicația. Verifică dacă opțiunea se păstrează și dacă la transfer apar soldurile ambelor conturi.
+• Alege analiza din meniul acțiunii. Ar trebui să se deschidă agentul asociat sau o schiță nouă. Verifică dacă schița este eliminată când revii.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

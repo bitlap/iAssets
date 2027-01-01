@@ -1,5 +1,5 @@
-• Erstelle alle drei Berichtsarten. Prüfe die Schritte und Zahlen auf dem Sperrbildschirm und in der Dynamic Island. Deaktiviere die verlängerte Hintergrundverarbeitung und tippe nach Abschluss auf die Live-Aktivität, um den Bericht zu öffnen.
-• Starte zwei Berichte gleichzeitig. Vergleiche die vertikale Ausrichtung von Text, Symbol und Fortschrittsring mit der bei einem einzelnen Bericht.
+• Wechsle zwischen Wallet und Kryptowährungen. Bleibt die Auswahl nach dem Neustart erhalten? Prüfe bei einer Umbuchung beide Konten und ihre Salden.
+• Wähle bei einer Aktie unter „Mehr“ die Option „Aktie analysieren“. Der verknüpfte Agent oder ein neuer Entwurf sollte erscheinen. Beim Zurückgehen wird der Entwurf verworfen.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

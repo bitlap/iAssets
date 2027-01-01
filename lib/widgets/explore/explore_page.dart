@@ -199,44 +199,10 @@ Widget _frame(
   String title,
   Widget child, {
   List<Widget>? actions,
+  bool home = false,
   double maxWidth = 720,
-}) => Scaffold(
-  backgroundColor: AppColors.surfaceMuted,
-  appBar: AppBar(
-    toolbarHeight: 48,
-    centerTitle: true,
-    titleSpacing: AppLayout.sectionGap,
-    backgroundColor: AppColors.surfaceMuted,
-    scrolledUnderElevation: 0,
-    leadingWidth: 64,
-    leading: Center(
-      child: _navGlass(
-        IconButton(
-          key: const ValueKey('explore-back'),
-          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-          icon: const Icon(Icons.arrow_back_ios_new, size: 18),
-          onPressed: () => Navigator.maybePop(context),
-        ),
-      ),
-    ),
-    title: Text(
-      title,
-      style: TextStyles.appBarTitle,
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
-    ),
-    actions: actions == null || actions.isEmpty
-        ? null
-        : [
-            Padding(
-              padding: const EdgeInsetsDirectional.only(end: 10),
-              child: _navGlass(
-                Row(mainAxisSize: MainAxisSize.min, children: actions),
-              ),
-            ),
-          ],
-  ),
-  body: SafeArea(
+}) {
+  final content = SafeArea(
     top: false,
     child: Center(
       child: ConstrainedBox(
@@ -244,8 +210,47 @@ Widget _frame(
         child: child,
       ),
     ),
-  ),
-);
+  );
+  if (home) return content;
+  return Scaffold(
+    backgroundColor: AppColors.surfaceMuted,
+    appBar: AppBar(
+      toolbarHeight: 48,
+      centerTitle: true,
+      titleSpacing: AppLayout.sectionGap,
+      backgroundColor: AppColors.surfaceMuted,
+      scrolledUnderElevation: 0,
+      leadingWidth: 64,
+      leading: Center(
+        child: _navGlass(
+          IconButton(
+            key: const ValueKey('explore-back'),
+            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+            icon: const Icon(Icons.arrow_back_ios_new, size: 18),
+            onPressed: () => Navigator.maybePop(context),
+          ),
+        ),
+      ),
+      title: Text(
+        title,
+        style: TextStyles.appBarTitle,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
+      actions: actions == null || actions.isEmpty
+          ? null
+          : [
+              Padding(
+                padding: const EdgeInsetsDirectional.only(end: 10),
+                child: _navGlass(
+                  Row(mainAxisSize: MainAxisSize.min, children: actions),
+                ),
+              ),
+            ],
+    ),
+    body: content,
+  );
+}
 
 Widget _options(List<Widget> items) => DetailPanel.list(
   child: Material(
@@ -268,18 +273,31 @@ class ExplorePage extends StatefulWidget {
     this.desk,
     this.initialNews,
     this.alert,
+    this.home = false,
+    this.onReady,
+    this.creatingStock = false,
+    this.active = true,
     this.destinationOnly = false,
     this.holdingName,
   }) : canStart = false;
 
-  ExplorePage.preview({super.key, this.holdingName, this.canStart = false})
-    : destinationOnly = false,
-      initialNews = null,
-      alert = null,
-      store = MemoryResearchStore(),
-      desk = DemoResearchDesk();
+  ExplorePage.preview({
+    super.key,
+    this.home = false,
+    this.onReady,
+    this.creatingStock = false,
+    this.active = true,
+    this.holdingName,
+    this.canStart = false,
+  }) : destinationOnly = false,
+       initialNews = null,
+       alert = null,
+       store = MemoryResearchStore(),
+       desk = DemoResearchDesk();
 
   bool get preview => desk is DemoResearchDesk;
+  final bool home, creatingStock, active;
+  final VoidCallback? onReady;
   final bool canStart;
   final bool destinationOnly;
   final ResearchAlert? alert;
@@ -288,11 +306,59 @@ class ExplorePage extends StatefulWidget {
   final String? Function(ResearchStock)? holdingName;
   final ResearchStore store;
   @override
-  State<ExplorePage> createState() => _ExplorePageState();
+  ExplorePageState createState() => _ExplorePageState();
 }
 
-class _ExplorePageState extends State<ExplorePage>
-    with _ReportReader<ExplorePage> {
+abstract class ExplorePageState extends State<ExplorePage> {
+  Widget? get homeActions;
+  Future<void> addAgent(BuildContext anchor);
+  Future<bool> openStock(
+    ResearchStock stock,
+    String name,
+    bool Function() active,
+  );
+}
+
+class _ExplorePageState extends ExplorePageState
+    with AutomaticKeepAliveClientMixin, _ReportReader<ExplorePage> {
+  @override
+  bool get wantKeepAlive => widget.home;
+  late final Future<void> _initialLoad;
+  @override
+  Widget? get homeActions => widget.preview || _agents == null
+      ? null
+      : _navGlass(Row(mainAxisSize: MainAxisSize.min, children: _actions()));
+
+  @override
+  Future<void> addAgent(BuildContext anchor) async {
+    await _initialLoad;
+    if (mounted && anchor.mounted && _agents != null && !widget.preview) {
+      await _create(anchor, above: true);
+    }
+  }
+
+  @override
+  Future<bool> openStock(
+    ResearchStock stock,
+    String name,
+    bool Function() active,
+  ) async {
+    await _initialLoad;
+    if (!mounted || !active() || _agents == null) return false;
+    final linked = CompanyAgent.linkedIndex(_agents!, stock, _index);
+    if (linked >= 0) {
+      _visited.clear();
+      _selectAgent(linked, reopen: true);
+      if (_homeScroll.hasClients) _homeScroll.jumpTo(0);
+      return true;
+    }
+    final template = await CompanyAgent.forStock(stock, name, library);
+    if (!mounted || !active()) return false;
+    final before = _agents!.length;
+    await _edit(_Section.create, template: template, active: active);
+    return mounted && _agents!.length > before;
+  }
+
   @override
   ResearchAgent get agent => _agent;
   @override
@@ -331,7 +397,29 @@ class _ExplorePageState extends State<ExplorePage>
   WidgetBuilder? _alertReader;
   bool _loadingReader = false;
   ({String agentId, String sourceId})? _notificationTarget;
+  final _homeScroll = ScrollController();
   final _visited = <String>{};
+
+  @override
+  void didUpdateWidget(ExplorePage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!widget.home ||
+        oldWidget.active ||
+        !widget.active ||
+        widget.creatingStock) {
+      return;
+    }
+    // The tab stays mounted. Recheck the selected agent using the usual feed cache.
+    _visited.clear();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted &&
+          widget.active &&
+          !widget.creatingStock &&
+          _agents?.isNotEmpty == true) {
+        unawaited(_refreshOnOpen(_agent));
+      }
+    });
+  }
 
   Future<void> _refreshOnOpen(ResearchAgent current) async {
     if (desk.transient ||
@@ -359,7 +447,7 @@ class _ExplorePageState extends State<ExplorePage>
     L10n.notifier.addListener(_languageChanged);
     unawaited(desk.headlines.initialize());
     if (Platform.isIOS) unawaited(_loadProgressMode());
-    _load();
+    _initialLoad = _load();
     unawaited(_loadCompanyNames());
   }
 
@@ -384,6 +472,7 @@ class _ExplorePageState extends State<ExplorePage>
   @override
   void dispose() {
     L10n.notifier.removeListener(_languageChanged);
+    _homeScroll.dispose();
     _catalog.dispose();
     super.dispose();
   }
@@ -429,6 +518,7 @@ class _ExplorePageState extends State<ExplorePage>
       };
       library = await widget.store.loadLibrary(loaded);
       if (mounted) {
+        widget.onReady?.call();
         final alert = widget.alert;
         if (alert == continuedReportList) {
           setState(() => _agents = _localized(loaded));
@@ -507,7 +597,9 @@ class _ExplorePageState extends State<ExplorePage>
             }
           });
         }
-        if (loaded.isNotEmpty) unawaited(_refreshOnOpen(_agent));
+        if (loaded.isNotEmpty && !widget.creatingStock) {
+          unawaited(_refreshOnOpen(_agent));
+        }
       }
     } catch (error) {
       if (mounted) setState(() => _loadFailure = ResearchFailure.from(error));
@@ -686,6 +778,7 @@ class _ExplorePageState extends State<ExplorePage>
   Future<void> _edit(
     _Section section, {
     ResearchAgent? template,
+    bool Function()? active,
     ResearchNote? note,
     ModelProfile? initial,
     ModelProfile? replacing,
@@ -702,7 +795,9 @@ class _ExplorePageState extends State<ExplorePage>
             alerts: !desk.transient && await NotificationAccess.defaultAlerts(),
           )
         : agent.plan;
-    if (!mounted || (creating && ModalRoute.isCurrentOf(context) != true)) {
+    if (!mounted ||
+        active?.call() == false ||
+        (creating && ModalRoute.isCurrentOf(context) != true)) {
       return;
     }
     Future<void> save(ResearchAgent? updated, FeedLibrary? sources) async {
@@ -920,7 +1015,7 @@ class _ExplorePageState extends State<ExplorePage>
         if (_systemProgress != null)
           entry(Icons.timelapse_rounded, 'reportDisplay', _progressSettings),
         entry(Icons.rss_feed, 'exploreFeed', () => _edit(_Section.feed)),
-        if (!desk.transient)
+        if (!desk.transient && !widget.home)
           entry(
             Icons.calendar_month_outlined,
             'blsCalendar',
@@ -961,10 +1056,12 @@ class _ExplorePageState extends State<ExplorePage>
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     if (_agents == null) {
       return _frame(
         context,
         L10n.t('exploreTitle'),
+        home: widget.home,
         _loadFailure != null
             ? Center(
                 child: SingleChildScrollView(
@@ -1008,6 +1105,7 @@ class _ExplorePageState extends State<ExplorePage>
       return _frame(
         context,
         L10n.t('exploreTitle'),
+        home: widget.home,
         _emptyResults(
           icon: Icons.smart_toy_outlined,
           title: L10n.t('profitNoData'),
@@ -1065,10 +1163,10 @@ class _ExplorePageState extends State<ExplorePage>
     );
   }
 
-  void _selectAgent(int i) {
+  void _selectAgent(int i, {bool reopen = false}) {
     if (i < 0 || i >= _agents!.length) return;
     unawaited(desk.markAgentRead(_agents![i].id));
-    if (i == _index) return;
+    if (i == _index && !reopen) return;
     setState(() => _index = i);
     unawaited(_refreshOnOpen(_agent));
   }
@@ -1112,6 +1210,7 @@ class _ExplorePageState extends State<ExplorePage>
         // 仅重置当前智能体的资讯状态，保留选择栏和页面滚动位置。
         key: ValueKey('researcher-${agent.id}'),
         showHistory: !split,
+        showCalendar: widget.home,
         openList: _openNews,
         agent: agent,
         desk: desk,
@@ -1130,7 +1229,8 @@ class _ExplorePageState extends State<ExplorePage>
         Expanded(
           flex: 6,
           child: ListView(
-            primary: !split,
+            controller: widget.home ? _homeScroll : null,
+            primary: !widget.home && !split,
             padding: _pagePadding,
             children: [
               if (widget.preview && !split) ...[
@@ -1166,7 +1266,8 @@ class _ExplorePageState extends State<ExplorePage>
     );
     return _frame(
       context,
-      L10n.t(widget.preview ? 'demoResearch' : 'exploreTitle'),
+      L10n.t(widget.preview && !widget.home ? 'demoResearch' : 'exploreTitle'),
+      home: widget.home,
       widget.preview && split
           ? Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1180,7 +1281,7 @@ class _ExplorePageState extends State<ExplorePage>
             )
           : panes,
       maxWidth: split ? 1240 : 720,
-      actions: widget.preview ? null : _actions(),
+      actions: widget.preview || widget.home ? null : _actions(),
     );
   }
 

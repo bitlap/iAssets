@@ -1,5 +1,5 @@
-• Générez les trois types de rapports. Vérifiez les étapes et les chiffres sur l’écran verrouillé et dans la Dynamic Island. Désactivez le traitement prolongé en arrière-plan, puis touchez l’activité terminée pour ouvrir le rapport.
-• Lancez deux rapports en même temps. Comparez l’alignement vertical du texte, de l’icône et de l’anneau de progression avec un seul rapport.
+• Passez du portefeuille aux cryptomonnaies, puis rouvrez l’app. Vérifiez que votre choix est conservé et que les deux soldes s’affichent lors d’un virement.
+• Dans le menu de l’action, choisissez « Analyser l’action ». L’agent associé ou un nouveau brouillon doit s’ouvrir. Le retour en arrière doit supprimer le brouillon.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

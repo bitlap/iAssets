@@ -278,6 +278,7 @@ const Map<String, String> stringsEn = {
   "suggestedSources": "Suggested sources",
   "issuerNews": "Company news",
   "gdeltHint": "Refreshing sends company keywords to GDELT. Rate limits apply.",
+  "researchStock": "Research stock",
   "researchStocks": "Linked stocks",
   "researchStockHint": "AI checks headlines and available summaries against your objective and linked stocks. All stories stay visible.",
   "unlinkAgentSources": "Saving will unlink these sources and clear their archives for this agent only.",
@@ -1214,8 +1215,7 @@ const Map<String, String> stringsEn = {
   "proReasonCrypto":
       "Connect your exchange accounts with Pro to track your crypto.",
   "proReasonBackup": "Import and export require Pro. Back up and move your asset data with ease.",
-  "proReasonExplore":
-      "Use your own model API key. Your provider may charge for reports.",
+  "proReasonExplore": "Use your own API key. Model and search fees may apply.",
   "proReasonCustom": "Custom stocks require Pro.",
   "proCryptoTitle": "Your crypto in one place",
   "proCryptoDescription": "Connect your exchange accounts with Pro to track your crypto.\nView balances, spot assets and futures positions.\nRead-only access. No trading.",
@@ -1240,7 +1240,7 @@ const Map<String, String> stringsEn = {
   "proBenefitCustom": "Custom stock",
   "proExploreCatalog": "100+ agent templates · 700+ built-in sources",
   "proBenefitExploreDetail":
-      "Follow news and generate research reports. Model fees may apply.",
+      "Track company news and generate reports with links to the sources.",
   "proBenefitCustomDetail": "Add your own names, holdings and prices",
   "proChoosePlan": "Choose your plan",
   "proNoAds": "No ads or tracking",
