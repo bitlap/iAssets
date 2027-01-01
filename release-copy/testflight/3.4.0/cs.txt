@@ -1,5 +1,5 @@
-• Načtěte údaje o zaměstnanosti v USA. Ověřte, zda se zobrazí míra nezaměstnanosti a hodinová mzda.
-• K jednomu agentovi přidejte 5 zdrojů zpráv a 10 akcií. Po dosažení každého limitu zrušte výběr jedné položky a zkuste ji nahradit.
+• Aktualizujte data o zaměstnanosti v USA a ověřte, zda se zobrazí týdenní počet nových žádostí o podporu v nezaměstnanosti.
+• Vyberte několik testovacích agentů. Smazání nejdřív zrušte a při druhém pokusu potvrďte. Ověřte, že ostatní agenti zůstali.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

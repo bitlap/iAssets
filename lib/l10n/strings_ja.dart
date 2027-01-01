@@ -108,6 +108,8 @@ const Map<String, String> stringsJa = {
   "demoMemo": "前四半期と比較し、傾向が続くか確認する。",
   "demoReview": "短期的な変動と長期的な傾向を区別してください。",
   "exploreTitle": "AIリサーチ",
+  "selectAgents": "エージェントを選択",
+  "deleteAgentsWarning": "選択したエージェントのレポート、評価、メモも削除されます。元に戻せません。",
   "exploreAgents": "マイエージェント",
   "exploreAgent": "エージェント設定",
   "exploreNew": "エージェントを追加",

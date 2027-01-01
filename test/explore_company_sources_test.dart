@@ -32,6 +32,29 @@ void main() {
     L10n.applyLanguage('zh');
   });
 
+  test('an existing newsroom RSS remains linked after the switch to Atom', () {
+    final stock = ResearchStock(
+      '177.373220',
+      '373220',
+      'LG Energy Solution',
+      '',
+    );
+    final current = index.suggest([stock], {}).first.feed;
+    expect(current.address, 'https://news.lgensol.com/feed/atom/');
+    final saved = (
+      branch: current.branch,
+      address: 'https://news.lgensol.com/feed/',
+      purpose: 'My subscription',
+    );
+    final match = index.suggest([stock], {'old': saved}).first;
+    expect(match.feed, saved);
+    expect(match.inLibrary, isTrue);
+    expect(
+      index.suggest([stock], {}, exclude: {saved.address}).map((m) => m.kind),
+      isNot(contains(MatchKind.issuer)),
+    );
+  });
+
   test(
     'each market has at least 100 distinct companies with actionable feeds',
     () async {
@@ -82,6 +105,11 @@ void main() {
             );
             final url = Uri.parse(filing.feed.address);
             expect(url.host, 'www.sec.gov');
+            expect(
+              matches.any((m) => m.kind == MatchKind.facts),
+              row['noUsdFacts'] != true,
+              reason: key,
+            );
             expect(url.queryParameters['CIK'], row['cik']);
             expect(filing.publisherLabel, 'sourceRegulator');
             expect(

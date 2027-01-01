@@ -433,9 +433,9 @@
     }
   ],
   "review": {
-    "uiSha256": "0710b3ae4b31c67ae3962697db28698bc104aa7e0103fddc0449ff08c30610c1",
+    "uiSha256": "de122c875558ee3c569756f4acbe1063da83a550e38d93a7d39e8a3f90bd1cb9",
     "iosManifestSha256": "a69d011909f240c25c2b29c75e09ca0f66ffac0f57deca5b63810e8b67aab4ab",
     "androidCaptureSha256": "663b564e8622b3d65bb0ebc639a9074682db86683c8cf69511cf743744874fc7",
-    "reason": "复核三语手机和平板六个场景，AI 投研空状态按钮不在展示图内。"
+    "reason": "三语手机和平板六场景与当前界面一致。智能体多选和投研源修复不改变六个展示页面。"
   }
 }

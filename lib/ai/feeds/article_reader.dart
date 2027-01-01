@@ -157,7 +157,7 @@ class ArticleReader {
           final request = http.Request('GET', uri)
             ..headers.addAll({
               'Accept': 'text/html, application/xhtml+xml',
-              'User-Agent': 'iAssets/1.0 (https://bitlap.org/iAssets/)',
+              'User-Agent': researchUserAgent,
             });
           final body = await researchRequest(
             request,

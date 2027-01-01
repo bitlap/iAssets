@@ -114,6 +114,8 @@ const Map<String, String> stringsVi = {
   "demoMemo": "So sánh với quý trước để kiểm tra xu hướng.",
   "demoReview": "Tách biến động ngắn hạn khỏi xu hướng dài hạn.",
   "exploreTitle": "Nghiên cứu AI",
+  "selectAgents": "Chọn tác nhân",
+  "deleteAgentsWarning": "Báo cáo, đánh giá và ghi chú của các tác nhân đã chọn cũng sẽ bị xóa vĩnh viễn.",
   "exploreAgents": "Tác nhân của tôi",
   "exploreAgent": "Cài đặt tác nhân",
   "exploreNew": "Thêm tác nhân",

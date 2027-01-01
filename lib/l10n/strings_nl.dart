@@ -114,6 +114,8 @@ const Map<String, String> stringsNl = {
   "demoReview":
       "Maak onderscheid tussen korte schommelingen en de langetermijntrend.",
   "exploreTitle": "AI-onderzoek",
+  "selectAgents": "Agents selecteren",
+  "deleteAgentsWarning": "Ook de rapporten, beoordelingen en notities van de geselecteerde agents worden definitief verwijderd.",
   "exploreAgents": "Mijn agents",
   "exploreAgent": "Agentinstellingen",
   "exploreNew": "Nieuwe agent",

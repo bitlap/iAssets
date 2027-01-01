@@ -1,5 +1,5 @@
-• Muatkan data pekerjaan AS. Semak sama ada kadar pengangguran dan upah sejam dipaparkan.
-• Pautkan 5 sumber berita dan 10 saham kepada ejen yang sama. Apabila setiap had dicapai, nyahpilih satu item dan cuba gantikannya.
+• Muat semula data pekerjaan AS dan semak sama ada bilangan tuntutan awal faedah pengangguran mingguan dipaparkan.
+• Pilih beberapa ejen ujian. Batalkan pemadaman dahulu, kemudian sahkan pada percubaan kedua. Pastikan ejen lain masih ada.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

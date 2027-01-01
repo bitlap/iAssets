@@ -1,5 +1,5 @@
-• Hae Yhdysvaltojen työllisyystiedot. Tarkista, että työttömyysaste ja tuntiansiot näkyvät.
-• Liitä samaan agenttiin 5 uutislähdettä ja 10 osaketta. Kun kumpikin raja on täynnä, kokeile vaihtaa yksi lähde ja yksi osake.
+• Päivitä Yhdysvaltain työllisyystiedot ja tarkista, näkyykö viikon uusien työttömyyskorvaushakemusten määrä.
+• Valitse useita testiagentteja. Peru poisto ensin ja vahvista se toisella kerralla. Tarkista, että muut agentit säilyvät.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

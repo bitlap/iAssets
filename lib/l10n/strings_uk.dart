@@ -116,6 +116,8 @@ const Map<String, String> stringsUk = {
   "demoReview":
       "Відрізнити короткочасні коливання від довгострокової тенденції.",
   "exploreTitle": "ШІ-аналіз",
+  "selectAgents": "Вибрати агентів",
+  "deleteAgentsWarning": "Звіти, оцінки й нотатки вибраних агентів також буде видалено. Цю дію не можна скасувати.",
   "exploreAgents": "Мої агенти",
   "exploreAgent": "Налаштування агента",
   "exploreNew": "Новий агент",

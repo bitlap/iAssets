@@ -1259,9 +1259,45 @@ class _ExplorePageState extends State<ExplorePage>
     if (mounted) action?.call();
   }
 
+  Future<void> _deleteAgents(Set<String> ids) async {
+    final before = _agents!;
+    final removed = before.where((a) => ids.contains(a.id)).toList();
+    if (removed.isEmpty) return;
+    final next = before.where((a) => !ids.contains(a.id)).toList();
+    await widget.store.deleteAgents(ids);
+    if (mounted) {
+      final current = next.indexWhere((a) => a.id == _agent.id);
+      setState(() {
+        _index = current >= 0
+            ? current
+            : next.isEmpty
+            ? 0
+            : _index.clamp(0, next.length - 1);
+        _agents = next;
+        _visited.removeAll(ids);
+      });
+    }
+    try {
+      await Future.wait([for (final a in removed) desk.edited(a, null)]);
+    } catch (_) {
+      if (mounted) CenterToast.warning(context, L10n.t('exploreFailure'));
+    }
+    try {
+      await desk.schedule(next);
+    } catch (_) {
+      if (mounted) CenterToast.warning(context, L10n.t('exploreFailure'));
+    }
+  }
+
   Future<void> _browse(_AgentList mode) async {
-    final choice = await ResearchNavigation.of(context)
-        .push<_AgentEntry>('agents', (_) => _AgentDirectory(_agents!, mode));
+    final choice = await ResearchNavigation.of(context).push<_AgentEntry>(
+      'agents',
+      (_) => _AgentDirectory(
+        _agents!,
+        mode,
+        onDelete: mode == _AgentList.mine ? _deleteAgents : null,
+      ),
+    );
     if (!mounted || choice == null) return;
     if (mode == _AgentList.mine) {
       _selectAgent(_agents!.indexWhere((a) => a.id == choice.agent!.id));

@@ -112,6 +112,8 @@ const Map<String, String> stringsHi = {
   "demoMemo": "रुझान जाँचने के लिए पिछली तिमाही से तुलना करें।",
   "demoReview": "अल्पकालिक उतार-चढ़ाव और दीर्घकालिक रुझान अलग दिखाएँ।",
   "exploreTitle": "AI शोध",
+  "selectAgents": "एजेंट चुनें",
+  "deleteAgentsWarning": "चुने गए एजेंट की रिपोर्ट, समीक्षाएँ और नोट भी मिट जाएँगे। इन्हें वापस नहीं लाया जा सकता।",
   "exploreAgents": "मेरे एजेंट",
   "exploreAgent": "एजेंट सेटिंग",
   "exploreNew": "नया एजेंट",

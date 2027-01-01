@@ -59,7 +59,7 @@ flowchart TB
 - [请求队列](../../lib/ai/feeds/feed_pacer.dart)每个引擎最多并发两个站点，启动间隔至少 350 毫秒。同一主机串行，至少间隔 1.5 秒。GDELT 排在普通来源之后。[共享限流](../../lib/ai/feeds/feed_throttle.dart)通过 SQLite 事务为不同引擎的 GDELT 请求预留 15～20 秒随机间隔。等待和联网都在事务外。
 - 按主机共享 429 和带 Retry-After 的 503 冷却期，重启后仍有效。GDELT 返回限流文本也按 429 处理，连续限流分别等待 5、15、30、60 分钟，后续保持 60 分钟。服务端要求更久时取更长时间。成功获取并解析后重置次数。冷却期间可读缓存，不阻塞其他来源，不会自动调用付费模型替代资讯源。
 - [ResearchDesk](../../lib/ai/research/research_desk.dart)在前台补跑到期任务。后台由 [iOS BGAppRefreshTask](../../ios/Runner/ExploreBridge.swift) 或 [Android WorkManager](../../lib/task/profit_task.dart) 调度。关闭自动刷新不影响手动刷新、报告计划或通知。
-- [FeedSource](../../lib/ai/feeds/feed_source.dart) 仅请求公开 HTTPS 地址，拒绝重定向。超时 8 秒，GDELT 和 SEC Company Facts 为 20 秒。美债拍卖响应上限 4 MiB，普通响应上限 1,500,000 字节，Company Facts 上限 16 MiB。通用订阅最多解析 200 条，支持 RSS、RDF、Atom 和 JSON Feed。
+- [FeedSource](../../lib/ai/feeds/feed_source.dart) 仅请求公开 HTTPS 地址，拒绝重定向。默认超时 8 秒，GDELT 和按公司查询的 SEC 申报、持股披露、结构化财报为 20 秒。普通响应上限 1,500,000 字节，美债拍卖 4 MiB，SEC Submissions 和 Company Facts 各 16 MiB。通用订阅最多解析 200 条，支持 RSS、RDF、Atom 和 JSON Feed。
 - [归档](../../lib/ai/research/research_memory.dart)按来源 ID 和 GUID 识别事件，缺少 GUID 时用原文链接。内容变化保留修订。研究资讯按智能体和来源各保留最近 250 条，刷新与重启均按发布时间降序、事件 ID 升序排列。列表只加载资讯元数据，打开详情时从 SQLite 读取摘要和修订。历史检索使用完整归档。
 - [更新通知](../../lib/ai/research/research_memory.dart)首次回填静默。开启后，修订、最近 24 小时的新事件或更新的统计期可触发通知。[批次汇总](../../lib/ai/research/research_alerts.dart)按规范化文章地址、标题和摘要的组合哈希去重，只统计开启提醒的智能体。SQLite 事务为同一设备预留 8 小时提醒间隔，前后台共用。已通知的相同内容 24 小时内不重复提醒。系统拒绝时撤销本次预留，保留归档和未读状态。
 - iOS 和 Android 的资讯通知携带智能体与资讯源 ID 的组合哈希。合并提醒定位到本批去重后最后处理的有效来源。iOS 按通知标识与送达时间去重，兼顾场景启动和通知代理回调。Android 按通知类别区分 PendingIntent，打开时先合并后台任务写入的本机记录。加载本机归档后定位来源，旧通知或来源已移除时优先打开最新未读来源，没有未读则打开研究资讯列表。

@@ -1,5 +1,5 @@
-• Încarcă datele privind ocuparea forței de muncă din SUA. Verifică dacă apar rata șomajului și câștigul pe oră.
-• Asociază 5 surse de știri și 10 acțiuni aceluiași agent. La atingerea fiecărei limite, deselectează un element și încearcă să îl înlocuiești.
+• Actualizează datele despre ocuparea forței de muncă din SUA și verifică dacă apar cererile inițiale săptămânale de ajutor de șomaj.
+• Selectează mai mulți agenți de test. Anulează ștergerea, apoi confirmă la a doua încercare. Verifică dacă ceilalți agenți au rămas.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

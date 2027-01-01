@@ -60,7 +60,8 @@ class _AgentEntry {
 }
 
 class _AgentDirectory extends StatefulWidget {
-  const _AgentDirectory(this.agents, this.mode);
+  const _AgentDirectory(this.agents, this.mode, {this.onDelete});
+  final Future<void> Function(Set<String>)? onDelete;
   final List<ResearchAgent> agents;
   final _AgentList mode;
   bool get presets => mode == _AgentList.presets;
@@ -70,6 +71,41 @@ class _AgentDirectory extends StatefulWidget {
 
 class _AgentDirectoryState extends State<_AgentDirectory> {
   String group = 'marketAll', query = '';
+  bool selecting = false, saving = false;
+  final selected = <String>{};
+  Future<void> deleteSelected() async {
+    if (saving || selected.isEmpty) return;
+    FocusScope.of(context).unfocus();
+    final ids = Set<String>.unmodifiable(selected);
+    final names = localizedAgents(widget.agents)
+        .where((a) => ids.contains(a.id))
+        .map((a) => a.name);
+    final confirmed = await ConfirmDeleteDialog.show(
+      context,
+      title: '${L10n.t("btnDelete")} · ${_count(ids.length)}',
+      content: L10n.t('deleteAgentsWarning'),
+      details: Text(
+        names.join(L10n.listSeparator),
+        textAlign: TextAlign.center,
+        style: _ExploreText.title,
+      ),
+    );
+    if (!mounted || !confirmed) return;
+    setState(() => saving = true);
+    try {
+      await widget.onDelete!(ids);
+    } catch (_) {
+      if (mounted) {
+        setState(() => saving = false);
+        CenterToast.warning(context, L10n.t('operationStorageError'));
+      }
+      return;
+    }
+    if (mounted && ModalRoute.isCurrentOf(context) == true) {
+      Navigator.pop(context);
+    }
+  }
+
   late Future<List<CompanyAgent>> companies = loadDirectory();
   List<ResearchAgent> starters = const [];
   Future<List<CompanyAgent>> loadDirectory() async {
@@ -84,7 +120,10 @@ class _AgentDirectoryState extends State<_AgentDirectory> {
     L10n.notifier.addListener(_languageChanged);
   }
 
-  void _languageChanged() => setState(() => group = 'marketAll');
+  void _languageChanged() => setState(() {
+    group = 'marketAll';
+    selected.clear();
+  });
   @override
   void dispose() {
     L10n.notifier.removeListener(_languageChanged);
@@ -167,7 +206,11 @@ class _AgentDirectoryState extends State<_AgentDirectory> {
             children: [
               _SearchInput(
                 '${L10n.t("agentName")} / ${L10n.t("researchStocks")}',
-                (s) => setState(() => query = s.trim().toLowerCase()),
+                (s) => setState(() {
+                  final next = s.trim().toLowerCase();
+                  if (next != query) selected.clear();
+                  query = next;
+                }),
                 fieldKey: const ValueKey('agent-search'),
               ),
               _gap,
@@ -179,7 +222,10 @@ class _AgentDirectoryState extends State<_AgentDirectory> {
                   label: (key) => widget.presets
                       ? '${L10n.t(key)} · ${_count(counts[key]!)}'
                       : L10n.t(key),
-                  onChanged: (key) => setState(() => group = key),
+                  onChanged: (key) => setState(() {
+                    if (key != group) selected.clear();
+                    group = key;
+                  }),
                 ),
               _gap,
               if (widget.mode == _AgentList.copies &&
@@ -199,35 +245,75 @@ class _AgentDirectoryState extends State<_AgentDirectory> {
                         separatorBuilder: (_, _) => const AppDivider(height: 1),
                         itemBuilder: (context, i) {
                           final e = results[i];
-                          return appOptionTile(
-                            key: ValueKey(
-                              'agent-entry-${e.company?.stock.code ?? e.agent!.id}',
-                            ),
-                            title: Text(e.title, style: _ExploreText.title),
-                            subtitle: e.detail.isEmpty
-                                ? null
-                                : _tileDetail(
-                                    Text(
-                                      e.detail,
-                                      style: _ExploreText.detail,
-                                      maxLines:
-                                          widget.presets && e.agent != null
-                                          ? 4
-                                          : 2,
-                                      overflow: TextOverflow.ellipsis,
+                          return Semantics(
+                            checked: selecting
+                                ? selected.contains(e.agent!.id)
+                                : null,
+                            child: appOptionTile(
+                              key: ValueKey(
+                                'agent-entry-${e.company?.stock.code ?? e.agent!.id}',
+                              ),
+                              title: Text(e.title, style: _ExploreText.title),
+                              subtitle: e.detail.isEmpty
+                                  ? null
+                                  : _tileDetail(
+                                      Text(
+                                        e.detail,
+                                        style: _ExploreText.detail,
+                                        maxLines:
+                                            widget.presets && e.agent != null
+                                            ? 4
+                                            : 2,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
                                     ),
-                                  ),
-                            trailing: _disclosure,
-                            onTap: () => Navigator.pop(context, e),
+                              trailing: selecting
+                                  ? _sourceSelection(
+                                      selected.contains(e.agent!.id),
+                                    )
+                                  : _disclosure,
+                              onTap: () {
+                                if (saving) return;
+                                if (!selecting) {
+                                  Navigator.pop(context, e);
+                                  return;
+                                }
+                                final id = e.agent!.id;
+                                setState(() {
+                                  if (!selected.add(id)) selected.remove(id);
+                                });
+                              },
+                            ),
                           );
                         },
                       ),
               ),
+              if (selecting)
+                _deleteAction(
+                  '${L10n.t("btnDelete")} · ${_count(selected.length)}',
+                  selected.isEmpty || saving ? null : deleteSelected,
+                  key: const ValueKey('delete-agents'),
+                ),
             ],
           ),
         );
       },
     ),
+    actions: widget.onDelete == null
+        ? null
+        : [
+            IconButton(
+              key: const ValueKey('select-agents'),
+              tooltip: L10n.t(selecting ? 'btnCancel' : 'selectAgents'),
+              icon: Icon(selecting ? Icons.close : Icons.checklist_rounded),
+              onPressed: saving
+                  ? null
+                  : () => setState(() {
+                      selecting = !selecting;
+                      selected.clear();
+                    }),
+            ),
+          ],
   );
 }
 

@@ -115,6 +115,8 @@ const Map<String, String> stringsMs = {
   "demoMemo": "Bandingkan dengan suku lalu untuk menyemak trend.",
   "demoReview": "Bezakan turun naik sementara daripada trend jangka panjang.",
   "exploreTitle": "Kajian AI",
+  "selectAgents": "Pilih ejen",
+  "deleteAgentsWarning": "Laporan, penilaian dan nota bagi ejen yang dipilih juga akan dipadamkan. Tindakan ini tidak boleh dibuat asal.",
   "exploreAgents": "Ejen saya",
   "exploreAgent": "Tetapan ejen",
   "exploreNew": "Ejen baharu",

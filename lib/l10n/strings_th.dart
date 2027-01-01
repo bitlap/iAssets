@@ -111,6 +111,8 @@ const Map<String, String> stringsTh = {
   "demoMemo": "เทียบกับไตรมาสก่อนเพื่อตรวจสอบแนวโน้ม",
   "demoReview": "แยกความผันผวนระยะสั้นจากแนวโน้มระยะยาว",
   "exploreTitle": "วิจัยด้วย AI",
+  "selectAgents": "เลือกเอเจนต์",
+  "deleteAgentsWarning": "รายงาน การประเมิน และบันทึกของเอเจนต์ที่เลือกจะถูกลบด้วย และไม่สามารถกู้คืนได้",
   "exploreAgents": "เอเจนต์ของฉัน",
   "exploreAgent": "ตั้งค่าเอเจนต์",
   "exploreNew": "เพิ่มเอเจนต์",

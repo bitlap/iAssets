@@ -109,6 +109,8 @@ const Map<String, String> stringsBn = {
   "demoMemo": "প্রবণতা বুঝতে আগের ত্রৈমাসিকের সঙ্গে তুলনা করুন।",
   "demoReview": "স্বল্পমেয়াদি ওঠানামা ও দীর্ঘমেয়াদি প্রবণতা আলাদা করুন।",
   "exploreTitle": "AI গবেষণা",
+  "selectAgents": "এজেন্ট বাছুন",
+  "deleteAgentsWarning": "বাছাই করা এজেন্টের রিপোর্ট, মূল্যায়ন ও নোটও মুছে যাবে। এগুলো আর ফিরিয়ে আনা যাবে না।",
   "exploreAgents": "আমার এজেন্ট",
   "exploreAgent": "এজেন্ট সেটিংস",
   "exploreNew": "নতুন এজেন্ট",

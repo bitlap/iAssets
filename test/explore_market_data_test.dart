@@ -1,16 +1,58 @@
 import 'dart:convert';
 
 import 'package:assets/ai/core/research_agent.dart';
+import 'package:assets/ai/core/research_runtime.dart';
 import 'package:assets/ai/feeds/article_reader.dart';
 import 'package:assets/ai/feeds/feed_source.dart';
 import 'package:assets/ai/feeds/market_data.dart';
 import 'package:assets/ai/feeds/sec_disclosures.dart';
+import 'package:assets/ai/feeds/sec_facts.dart';
 import 'package:assets/ai/feeds/starter_agents.dart';
 import 'package:assets/ai/feeds/statistic_labels.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test(
+    'SEC accepts large submission histories only on issuer endpoints',
+    () async {
+      const id = '0000019617';
+      final body = jsonEncode({
+        'cik': id,
+        'filings': {
+          'recent': {'form': []},
+        },
+        'padding': 'x' * (4 * 1024 * 1024),
+      });
+      final client = MockClient((r) async => http.Response(body, 200));
+      Future<SourcePage> read(String url) => FeedSource(
+        url,
+        ResearchBranch.company,
+        client: client,
+      ).fetch((topicId: '', cursor: null));
+      expect((await read(MarketData.company(id))).events, isEmpty);
+      await expectLater(
+        read('https://example.org/feed'),
+        throwsFormatException,
+      );
+    },
+  );
+  test('valid SEC responses without dollar metrics are not service failures', () async {
+    const id = '0000937966';
+    expect(
+      await SecFacts.parse(
+        '{"cik":937966,"facts":{"ifrs-full":{"Revenue":{"units":{"EUR":[]}}}}}',
+        id,
+      ),
+      isEmpty,
+    );
+    await expectLater(
+      SecFacts.parse('{"cik":937966}', id),
+      throwsFormatException,
+    );
+  });
   test('official market labels localize units and retain original data', () {
     const pce = 'US core PCE price index · YoY · November 2026 · +3.4%';
     expect(

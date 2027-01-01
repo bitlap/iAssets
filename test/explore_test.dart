@@ -1628,6 +1628,69 @@ void main() {
     expectStableButtons();
   });
 
+  test(
+    'batch deletion preserves newer agents and never reseeds an empty store',
+    () async {
+      final dir = await Directory.systemTemp.createTemp('agent-delete-');
+      addTearDown(() => dir.delete(recursive: true));
+      final store = SqliteResearchStore(directory: dir);
+      final agents = [
+        for (final id in ['first', 'second', 'new'])
+          ResearchAgent(id: id, name: id),
+      ];
+      await store.save(agents, library: initialLibrary(agents));
+      final library = await store.loadLibrary(agents);
+      await store.deleteAgents({'first', 'second'});
+      expect((await store.load()).single.id, 'new');
+      await store.deleteAgents({'new'});
+      expect(await store.load(), isEmpty);
+      expect(await store.initialized(), isTrue);
+      expect(await store.loadLibrary([]), library);
+    },
+  );
+
+  testWidgets(
+    'agent selection clears on search and only confirmed agents are removed',
+    (t) async {
+      L10n.applyLanguage('zh');
+      final store = _TestedStore();
+      await store.save([
+        for (var i = 0; i < 3; i++) ResearchAgent(id: 'a$i', name: '项目$i'),
+      ]);
+      await t.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.dark),
+          home: ExplorePage(store: store),
+        ),
+      );
+      await t.pumpAndSettle();
+      Finder key(String id) => find.byKey(ValueKey(id));
+      Future<void> tap(Finder f) async {
+        await t.tap(f);
+        await t.pumpAndSettle();
+      }
+
+      await tap(key('find-agent'));
+      await tap(key('select-agents'));
+      await tap(key('agent-entry-a0'));
+      await t.enterText(key('agent-search'), '项目1');
+      await t.pumpAndSettle();
+      expect(t.widget<TextButton>(key('delete-agents')).onPressed, isNull);
+      await t.enterText(key('agent-search'), '');
+      await t.pumpAndSettle();
+      await tap(key('agent-entry-a0'));
+      await tap(key('agent-entry-a2'));
+      await tap(key('delete-agents'));
+      expect(find.text(L10n.t('deleteAgentsWarning')), findsOneWidget);
+      await tap(find.text(L10n.t('btnCancel')).last);
+      expect(await store.load(), hasLength(3));
+      await tap(key('delete-agents'));
+      await tap(find.text(L10n.t('btnDelete')).last);
+      expect((await store.load()).single.id, 'a1');
+      expect(key('researcher-a1'), findsOneWidget);
+    },
+  );
+
   testWidgets(
     'agents scroll horizontally and require taps, templates reuse settings without notes',
     (tester) async {

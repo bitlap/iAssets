@@ -113,6 +113,8 @@ const Map<String, String> stringsCs = {
   "demoMemo": "Porovnat s minulým čtvrtletím a ověřit trend.",
   "demoReview": "Odlišit krátké výkyvy od dlouhodobého trendu.",
   "exploreTitle": "Analýza AI",
+  "selectAgents": "Vybrat agenty",
+  "deleteAgentsWarning": "Smažou se také zprávy, hodnocení a poznámky vybraných agentů. Tuto akci nelze vrátit zpět.",
   "exploreAgents": "Moji agenti",
   "exploreAgent": "Nastavení agenta",
   "exploreNew": "Nový agent",

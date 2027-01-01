@@ -1,5 +1,5 @@
-• Pobierz dane o zatrudnieniu w USA. Sprawdź, czy widać stopę bezrobocia i stawkę godzinową.
-• Powiąż 5 źródeł wiadomości i 10 akcji z jednym agentem. Po osiągnięciu każdego limitu odznacz jedną pozycję i spróbuj wybrać inną.
+• Odśwież dane o zatrudnieniu w USA i sprawdź, czy widać tygodniową liczbę nowych wniosków o zasiłek dla bezrobotnych.
+• Wybierz kilku agentów testowych. Anuluj usuwanie, a następnie potwierdź je przy drugiej próbie. Sprawdź, czy pozostali agenci nadal są na liście.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

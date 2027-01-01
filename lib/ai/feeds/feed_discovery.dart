@@ -70,8 +70,10 @@ class FeedDiscovery {
 
   Future<String> _read(Uri url) {
     if (_closed) throw StateError('Closed');
-    final request = http.Request('GET', url)
-      ..headers['User-Agent'] = 'iAssets/1.0 (https://bitlap.org/iAssets/)';
+    final request = http.Request('GET', url);
+    if (url.host != 'blog.se.com') {
+      request.headers['User-Agent'] = researchUserAgent;
+    }
     return researchRequest(request, client: _client, limit: 1500000);
   }
 
@@ -127,6 +129,8 @@ class FeedDiscovery {
   /// Probe only the exact origin reviewed by the user, without redirects.
   Future<List<FeedSpec>> discover(Uri page, Set<String> existing) async {
     if (!allowed(page)) throw const FormatException('Website');
+    page = Uri.parse(ResearchPlan.canonicalFeedUrl(page.toString()));
+    final known = existing.map(ResearchPlan.canonicalFeedUrl).toSet();
     final body = await _read(page);
     final urls = <Uri>{};
     void add(String? path) {
@@ -134,11 +138,9 @@ class FeedDiscovery {
       final link = Uri.tryParse(path.trim());
       if (link == null) return;
       final url = page.resolveUri(link).removeFragment();
-      if (url.host == page.host &&
-          allowed(url) &&
-          !existing.contains(url.toString())) {
-        urls.add(url);
-      }
+      if (url.host != page.host || !allowed(url)) return;
+      final address = ResearchPlan.canonicalFeedUrl(url.toString());
+      if (!known.contains(address)) urls.add(Uri.parse(address));
     }
 
     if (protocols.recognizes(body)) {

@@ -1,5 +1,5 @@
-• Hent amerikanske jobbtall og sjekk at arbeidsledigheten og timelønnen vises.
-• Knytt 5 nyhetskilder og 10 aksjer til samme agent. Når du når hver grense, fjerner du ett valg og prøver å velge et annet.
+• Oppdater amerikanske sysselsettingstall og sjekk at ukens nye søknader om dagpenger vises.
+• Velg flere testagenter. Avbryt slettingen først, og bekreft den ved neste forsøk. Sjekk at de andre agentene fortsatt er der.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

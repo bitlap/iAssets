@@ -113,6 +113,8 @@ const Map<String, String> stringsAr = {
   "demoMemo": "قارن بالربع السابق للتحقق من استمرار الاتجاه.",
   "demoReview": "ميّز التقلبات القصيرة عن الاتجاه الطويل.",
   "exploreTitle": "أبحاث ذكية",
+  "selectAgents": "تحديد الوكلاء",
+  "deleteAgentsWarning": "ستُحذف أيضًا تقارير الوكلاء المحددين وتقييماتهم وملاحظاتهم. لا يمكن التراجع عن هذا الإجراء.",
   "exploreAgents": "وكلائي",
   "exploreAgent": "إعدادات الوكيل",
   "exploreNew": "وكيل جديد",

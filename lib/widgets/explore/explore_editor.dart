@@ -335,8 +335,12 @@ class _EditorState extends State<_Editor> {
   final groupLimits = <ResearchBranch, int>{};
   bool get _validLibrary {
     final next = drafts;
-    return next.values.map((f) => f.address).toSet().length == next.length &&
-        ResearchPlan(subscriptions: next.values.toList()).validData &&
+    return ResearchPlan(subscriptions: next.values.toList()).validData &&
+        next.values
+                .map((f) => ResearchPlan.canonicalFeedUrl(f.address))
+                .toSet()
+                .length ==
+            next.length &&
         !mapEquals(next, widget.library);
   }
 
@@ -636,9 +640,15 @@ class _EditorState extends State<_Editor> {
     final result = await ResearchNavigation.of(context).push<Set<FeedSpec>>(
       'feeds',
       (_) => _FeedPicker(
-        {for (final f in existing) f.address: f},
-        inLibrary: widget.library.values.map((f) => f.address).toSet(),
-        linked: global ? null : selectedFeeds.map((f) => f.address).toList(),
+        {for (final f in existing) ResearchPlan.canonicalFeedUrl(f.address): f},
+        inLibrary: widget.library.values
+            .map((f) => ResearchPlan.canonicalFeedUrl(f.address))
+            .toSet(),
+        linked: global
+            ? null
+            : selectedFeeds
+                  .map((f) => ResearchPlan.canonicalFeedUrl(f.address))
+                  .toList(),
       ),
     );
     if (!mounted || result == null || result.isEmpty) return;
@@ -739,13 +749,19 @@ class _EditorState extends State<_Editor> {
   );
 
   List<Widget> _linkedSources(AsyncSnapshot<CompanySources> snapshot) {
-    final used = {for (final f in selectedFeeds) f.address};
+    final used = {
+      for (final f in selectedFeeds) ResearchPlan.canonicalFeedUrl(f.address),
+    };
     final matches =
         snapshot.data?.suggest(stocks, widget.library, exclude: used) ?? [];
-    used.addAll(matches.map((m) => m.feed.address));
+    used.addAll(
+      matches.map((m) => ResearchPlan.canonicalFeedUrl(m.feed.address)),
+    );
     final others = <ResearchBranch, List<FeedSpec>>{};
     for (final feed in widget.library.values) {
-      if (used.add(feed.address)) (others[feed.branch] ??= []).add(feed);
+      if (used.add(ResearchPlan.canonicalFeedUrl(feed.address))) {
+        (others[feed.branch] ??= []).add(feed);
+      }
     }
 
     Widget chips(Iterable<FeedSpec> items) => Wrap(

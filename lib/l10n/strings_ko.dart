@@ -112,6 +112,8 @@ const Map<String, String> stringsKo = {
   "demoMemo": "지난 분기와 비교해 추세가 이어지는지 확인하기.",
   "demoReview": "단기 변동과 장기 추세를 구분해 주세요.",
   "exploreTitle": "AI 리서치",
+  "selectAgents": "에이전트 선택",
+  "deleteAgentsWarning": "선택한 에이전트의 보고서, 평가, 메모도 삭제되며 복구할 수 없습니다.",
   "exploreAgents": "내 에이전트",
   "exploreAgent": "에이전트 설정",
   "exploreNew": "새 에이전트",

@@ -112,6 +112,8 @@ const Map<String, String> stringsPtBr = {
   "demoReview":
       "Separar oscilações de curto prazo da tendência de longo prazo.",
   "exploreTitle": "Pesquisa IA",
+  "selectAgents": "Selecionar agentes",
+  "deleteAgentsWarning": "Os relatórios, as avaliações e as notas dos agentes selecionados também serão excluídos. Não é possível desfazer essa ação.",
   "exploreAgents": "Meus agentes",
   "exploreAgent": "Configurações do agente",
   "exploreNew": "Novo agente",

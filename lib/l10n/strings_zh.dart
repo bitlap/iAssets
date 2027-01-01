@@ -107,6 +107,8 @@ const Map<String, String> stringsZh = {
   "demoMemo": "下次更新时对照上季数据，看看趋势是否延续。",
   "demoReview": "请区分短期波动和长期趋势。",
   "exploreTitle": "AI 投研",
+  "selectAgents": "选择智能体",
+  "deleteAgentsWarning": "将同时删除所选智能体的报告、评价和笔记，无法恢复。",
   "exploreAgents": "我的智能体",
   "exploreAgent": "智能体设置",
   "exploreNew": "添加智能体",

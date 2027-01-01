@@ -1,5 +1,5 @@
-• Rufe die US-Arbeitsmarktdaten ab. Werden die Arbeitslosenquote und die Stundenlöhne angezeigt?
-• Verknüpfe 5 Nachrichtenquellen und 10 Aktien mit einem Agenten. Hebe dann jeweils eine Auswahl auf und wähle einen Ersatz.
+• Aktualisiere die US-Arbeitsmarktdaten und prüfe, ob die wöchentlichen Erstanträge auf Arbeitslosenhilfe angezeigt werden.
+• Wähle mehrere Testagenten aus. Brich den Löschvorgang zuerst ab und bestätige ihn beim zweiten Mal. Prüfe, ob die anderen Agenten erhalten bleiben.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

@@ -141,7 +141,7 @@ abstract final class SecFacts {
       ));
       if (result.length >= 12) break;
     }
-    if (result.isEmpty) throw const FormatException('No supported USD facts');
+    // A valid issuer can report in a non-USD currency or have no eligible period yet.
     return result;
   }
 }
