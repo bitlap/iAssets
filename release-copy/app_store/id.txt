@@ -15,7 +15,7 @@ Ketuk atau geser pada grafik ringkasan untuk melihat nilai total aset per tangga
 
 Privasi dan keamanan
 • Tanpa pendaftaran. Jika Rantai Kunci iCloud sistem diaktifkan, kredensial dapat disinkronkan antarperangkat dengan Akun Apple yang sama. Kredensial tidak dikirim ke server pengembang atau disertakan dalam ekspor JSON. Lindungi aplikasi dengan Face ID / Touch ID dan sembunyikan nominal dengan satu ketukan.
-• Sinkronkan saham (termasuk gambar kustom), riwayat laba/rugi, aset manual, dan pengaturan melalui iCloud.
+• Portofolio dan pengaturan dapat diselaraskan melalui iCloud. Sinkronisasi riset dinonaktifkan secara default.
 
 Di iPhone dan iPad
 • Lihat ringkasan aset dengan widget Layar Utama dan Layar Terkunci. Mode gelap juga tersedia.

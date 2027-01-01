@@ -1364,7 +1364,7 @@ void main() {
       await tap(find.byIcon(Icons.delete_outline));
       expect(find.text('OpenAI · gpt-test'), findsOneWidget);
       expect(find.text('删除模型'), findsOneWidget);
-      expect(find.text('同时删除本机密钥'), findsOneWidget);
+      expect(find.text('同时删除 API 密钥，包括已同步的副本。'), findsOneWidget);
       expect(find.text('Alpha，Beta'), findsOneWidget);
       expect(find.text('仅解除关联'), findsOneWidget);
       await tap(find.text('取消'));

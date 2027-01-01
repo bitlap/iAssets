@@ -15,7 +15,7 @@ Toque ou deslize o dedo no gráfico de resumo para ver o valor total dos ativos 
 
 Privacidade e segurança
 • Sem registo. Com o Porta-chaves iCloud do sistema ativo, as credenciais podem ser sincronizadas entre dispositivos da mesma conta Apple. Não são enviadas para servidores do programador nem incluídas nas exportações JSON. Proteja a app com Face ID / Touch ID e oculte os valores com um toque.
-• Sincronize ações (incluindo imagens personalizadas), histórico de ganhos/perdas, ativos manuais e definições através do iCloud.
+• Pode sincronizar a carteira e as definições com o iCloud. A sincronização das análises está desativada por predefinição.
 
 No iPhone e no iPad
 • Consulte os seus ativos com widgets no ecrã principal e no ecrã bloqueado. A app também inclui o modo escuro.

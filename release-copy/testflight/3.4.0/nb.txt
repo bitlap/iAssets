@@ -1,5 +1,5 @@
-• Bytt mellom lommeboken og kryptovaluta, og åpne appen på nytt. Sjekk at valget huskes og at saldoen på begge kontoene vises ved overføring.
-• Velg analyse i menyen for aksjen. Den tilknyttede agenten eller et nytt utkast skal åpnes. Gå tilbake og sjekk at utkastet ikke lagres.
+• Trekk ned og sjekk at bare den valgte agenten oppdateres. Se etter lasteindikatoren og tidspunktet for oppdateringen.
+• Eksporter bare analysene og importer dem igjen. Sjekk at porteføljen er uendret.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

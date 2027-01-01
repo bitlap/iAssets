@@ -15,7 +15,7 @@ Dotknij wykresu podsumowania lub przesuń po nim palcem, aby zobaczyć łączną
 
 Prywatność i bezpieczeństwo
 • Bez rejestracji. Po włączeniu systemowego Pęku kluczy iCloud dane dostępu mogą synchronizować się między urządzeniami tego samego konta Apple. Nie są wysyłane na serwery dewelopera ani umieszczane w eksportach JSON. Chroń aplikację za pomocą Face ID / Touch ID i ukrywaj kwoty jednym stuknięciem.
-• Synchronizuj akcje (z własnymi obrazami), historię zysków i strat, ręcznie dodane aktywa i ustawienia przez iCloud.
+• Portfel i ustawienia można synchronizować przez iCloud. Synchronizacja analiz jest domyślnie wyłączona.
 
 Na iPhonie i iPadzie
 • Sprawdzaj majątek w widżetach na ekranie początkowym i ekranie blokady. Dostępny jest też tryb ciemny.

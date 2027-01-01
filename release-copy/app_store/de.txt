@@ -15,7 +15,7 @@ Tippen oder ziehen Sie auf der Kurve, um das Gesamtvermögen an einem bestimmten
 
 Datenschutz und Sicherheit
 • Keine Registrierung nötig. Ihre Daten werden lokal gespeichert. Bei aktiviertem iCloud-Schlüsselbund des Systems können Zugangsdaten zwischen Geräten desselben Apple Accounts synchronisiert werden. Sie werden weder an Entwicklerserver gesendet noch in JSON-Exporte aufgenommen. Sperren Sie die App mit Face ID / Touch ID und blenden Sie Beträge mit einem Tippen aus.
-• Synchronisieren Sie Aktien (einschließlich eigener Bilder), den Gewinn-/Verlustverlauf, manuell erfasste Werte und Einstellungen über iCloud.
+• Depot und Einstellungen lassen sich über iCloud synchronisieren. Die Synchronisierung der Analysen ist standardmäßig aus.
 
 Auf iPhone und iPad
 • Prüfen Sie Ihre Vermögensübersicht mit Widgets für Home- und Sperrbildschirm. Die App unterstützt den Dunkelmodus.

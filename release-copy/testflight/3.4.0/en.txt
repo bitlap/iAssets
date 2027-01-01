@@ -1,5 +1,5 @@
-• Switch between Wallet and Crypto, then reopen the app. Check that it remembers your choice and shows each transfer account and balance on a separate row.
-• Choose Research stock from a stock’s More menu. Check that it opens the linked agent or a new draft. Going back should discard the draft.
+• Pull down to refresh. Check that only the selected agent updates and that the spinner and refresh time appear.
+• Export and reimport just your research. Check that your portfolio stays unchanged.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

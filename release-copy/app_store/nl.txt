@@ -15,7 +15,7 @@ Tik of sleep op de overzichtsgrafiek om de totale waarde van je bezittingen per 
 
 Privacy en beveiliging
 • Aanmelden hoeft niet. Je gegevens worden lokaal opgeslagen. Als de iCloud-sleutelhanger van het systeem is ingeschakeld, kunnen inloggegevens synchroniseren tussen apparaten met dezelfde Apple Account. Ze worden niet naar servers van de ontwikkelaar gestuurd en niet in JSON-exports opgenomen. Beveilig de app met Face ID / Touch ID en verberg bedragen met één tik.
-• Synchroniseer aandelen (inclusief eigen afbeeldingen), winst-/verliesgeschiedenis, handmatige bezittingen en instellingen via iCloud.
+• Je kunt je portefeuille en instellingen synchroniseren via iCloud. Synchronisatie van analyses staat standaard uit.
 
 Op iPhone en iPad
 • Bekijk je vermogen met widgets op het beginscherm en toegangsscherm. De app ondersteunt ook de donkere modus.

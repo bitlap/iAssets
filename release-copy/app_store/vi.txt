@@ -15,7 +15,7 @@ Chạm hoặc kéo trên biểu đồ tổng quan để xem tổng giá trị t�
 
 Quyền riêng tư và bảo mật
 • Không cần đăng ký. Khi bật Chuỗi khóa iCloud của hệ thống, thông tin xác thực có thể đồng bộ giữa các thiết bị dùng cùng Tài khoản Apple. Thông tin này không được gửi đến máy chủ nhà phát triển hoặc đưa vào tệp JSON xuất ra. Khóa ứng dụng bằng Face ID / Touch ID và ẩn số tiền bằng một lần chạm.
-• Đồng bộ cổ phiếu (gồm hình ảnh tùy chỉnh), lịch sử lãi/lỗ, tài sản nhập thủ công và cài đặt qua iCloud.
+• Bạn có thể đồng bộ danh mục và cài đặt qua iCloud. Tính năng đồng bộ dữ liệu nghiên cứu mặc định tắt.
 
 Trên iPhone và iPad
 • Xem nhanh tổng quan tài sản bằng tiện ích trên Màn hình chính và Màn hình khóa. Ứng dụng cũng hỗ trợ chế độ tối.

@@ -15,7 +15,7 @@ Trykk eller dra på oversiktsgrafen for å se den samlede verdien av eiendelene 
 
 Personvern og sikkerhet
 • Ingen registrering kreves. Når systemets iCloud-nøkkelring er aktivert, kan påloggingsopplysninger synkroniseres mellom enheter med samme Apple-konto. De sendes ikke til utviklerens servere og tas ikke med i JSON-eksporter. Lås appen med Face ID / Touch ID og skjul beløp med ett trykk.
-• Synkroniser aksjer (inkludert egne bilder), gevinst-/tapshistorikk, manuelt registrerte eiendeler og innstillinger med iCloud.
+• Du kan synkronisere porteføljen og innstillingene via iCloud. Synkronisering av analyser er slått av som standard.
 
 På iPhone og iPad
 • Se oversikten over eiendeler med widgeter på Hjem-skjermen og låseskjermen. Appen støtter også mørk modus.

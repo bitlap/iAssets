@@ -1,5 +1,5 @@
-• Passa dal portafoglio alle criptovalute e riapri l’app. Verifica che la scelta venga ricordata e controlla i saldi di entrambi i conti durante un trasferimento.
-• Scegli «Analizza titolo» dal menu del titolo. Dovrebbe aprirsi l’agente collegato o una nuova bozza. Tornando indietro, la bozza non deve essere salvata.
+• Trascina verso il basso e verifica che si aggiorni solo l’agente selezionato. Controlla l’indicatore di caricamento e l’orario di aggiornamento.
+• Esporta e reimporta solo le analisi. Verifica che il portafoglio non cambi.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

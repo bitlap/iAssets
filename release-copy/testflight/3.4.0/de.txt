@@ -1,5 +1,5 @@
-• Wechsle zwischen Wallet und Kryptowährungen. Bleibt die Auswahl nach dem Neustart erhalten? Prüfe bei einer Umbuchung beide Konten und ihre Salden.
-• Wähle bei einer Aktie unter „Mehr“ die Option „Aktie analysieren“. Der verknüpfte Agent oder ein neuer Entwurf sollte erscheinen. Beim Zurückgehen wird der Entwurf verworfen.
+• Ziehe zum Aktualisieren nach unten. Prüfe, ob nur der ausgewählte Agent aktualisiert wird und Ladeanzeige und Uhrzeit erscheinen.
+• Exportiere nur deine Analysen und importiere sie wieder. Dein Depot sollte unverändert bleiben.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 
