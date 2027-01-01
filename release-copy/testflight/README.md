@@ -2,7 +2,7 @@
 
 用 `python3 scripts/testflight_description.py` 生成 32 个地区的共享测试介绍。开头使用当地推广文本，正文沿用[产品描述](../../changelog/README.md#产品描述)的功能顺序、使用限制和隐私链接，省略重复的总览正文和商店购买方案。共享介绍会影响旧构建，更新前须核对影响范围。各构建的 What to Test 仍单独生成。
 
-3.4.0 草稿和 TestFlight 共享介绍的[上次回读](../../docs/release-checks/3.4.0-pro-copy.md)覆盖 32 个地区。新增的长按「＋」说明仅更新了仓库文案，尚未同步到商店后台。
+[3.4.0（198）](../../docs/release-checks/3.4.0-198-app-store.md) 已重新送审，32 个地区的商店描述已加入长按「＋」说明。TestFlight 共享介绍沿用[上次版本](../../docs/release-checks/3.4.0-pro-copy.md)。
 
 [3.4.0（197）](../../docs/release-checks/3.4.0-197-testflight.md) 仅内部测试。长按底部加号打开菜单，关闭后再短按，检查添加入口及弹窗动画。
 
