@@ -1,5 +1,9 @@
 import 'dart:async';
 
+import 'package:assets/widgets/common/app_colors.dart';
+import 'package:assets/widgets/common/app_filter_tabs.dart';
+import 'package:assets/widgets/common/app_sliding_tab_track.dart';
+
 import 'package:assets/widgets/common/data_load_status.dart';
 
 import 'package:flutter/rendering.dart' show RenderSliver;
@@ -28,6 +32,30 @@ PortfolioDay emptySnapshot() => PortfolioDay.capture(
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test('预测二级筛选和期限使用可读蓝字及递减的背景强调', () {
+    final previous = AppColors.isDark ? Brightness.dark : Brightness.light;
+    addTearDown(() => AppColors.applyBrightness(previous));
+    for (final brightness in Brightness.values) {
+      AppColors.applyBrightness(brightness);
+      expect(
+        AppColors.periodSelectedTint.a,
+        lessThan(AppColors.filterSelectedTint.a),
+      );
+      final label = AppColors.filterSelectedText.computeLuminance();
+      for (final background in [
+        AppSlidingTabTrack.secondarySelectionDecoration.color!,
+        Color.alphaBlend(AppColors.periodSelectedTint, AppColors.surface),
+      ]) {
+        final luminance = background.computeLuminance();
+        final contrast = (label + .05) / (luminance + .05);
+        expect(
+          contrast < 1 ? 1 / contrast : contrast,
+          greaterThanOrEqualTo(4.5),
+        );
+      }
+    }
+  });
+
   for (final width in [390.0, 1024.0]) {
     testWidgets(
       'Overview points and compare survive a pending refresh at $width',
@@ -140,6 +168,34 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text(L10n.t('forecastUnavailable')), findsNothing);
         expect(find.text(L10n.t('forecastCashMissing')), findsOneWidget);
+        final modes = find.byWidgetPredicate(
+          (w) => w is AppFilterTabs<int> && w.prefix == 'forecast-mode',
+        );
+        final dividers = find.descendant(
+          of: modes,
+          matching: find.byType(AppSlidingTabDividers),
+        );
+        expect(tester.widget<AppSlidingTabDividers>(dividers).count, 3);
+        expect(
+          find.descendant(
+            of: modes,
+            matching: find.byWidgetPredicate(
+              (w) =>
+                  w is DecoratedBox &&
+                  w.decoration ==
+                      AppSlidingTabTrack.secondarySelectionDecoration,
+            ),
+          ),
+          findsOneWidget,
+        );
+        final selected = find.descendant(
+          of: modes,
+          matching: find.text(L10n.t('forecastMode')),
+        );
+        expect(
+          tester.widget<Text>(selected).style?.color,
+          AppColors.filterSelectedText,
+        );
         await tester.tap(compare);
         await tester.pumpAndSettle();
         expect(find.text('3 / 5'), findsOneWidget);

@@ -1,3 +1,5 @@
+import 'services/research_sync.dart';
+import 'ai/storage/research_database.dart';
 import 'services/market_calendar_service.dart';
 import 'ai/research/research_desk.dart';
 import 'ai/storage/research_store.dart';
@@ -84,7 +86,12 @@ void main() async {
     await SettingsService.getRedUpGreenDown(deviceLocale: L10n.deviceLocale),
   );
   await PrivacyService.instance.initialize();
+  await ResearchSync.finishImport();
   await ResearchDesk.shared.install();
+  if (Platform.isIOS) {
+    ResearchDatabase.onWrite = IcloudStorage.scheduleResearchSync;
+    IcloudStorage.scheduleResearchSync();
+  }
 
   await Workmanager().initialize(callbackDispatcher);
   await Workmanager().registerPeriodicTask(
@@ -240,7 +247,10 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   static const _widgetNavigation = MethodChannel(
     'org.bitlap.assets/widget-navigation',
   );
-  int _currentIndex = 1;
+  static const _researchIndex = 0;
+  static const _analysisIndex = 1;
+  static const _stockIndex = 2;
+  int _currentIndex = _stockIndex;
   int _tabTransition = 0;
   bool _isTabAnimating = false;
   final GlobalKey<StockPortfolioPageState> _stockKey = GlobalKey();
@@ -251,7 +261,6 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   late final CryptoStore _crypto = _demo?.crypto ?? CryptoStore.instance;
   bool get _showCrypto => _demo != null || ProService.instance.isPro;
   final _researchKey = GlobalKey<ExplorePageState>();
-  final _addAnchor = GlobalKey();
   bool _visitedResearch = false;
   bool _creatingStock = false;
   bool _walletCrypto = false;
@@ -291,22 +300,24 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       ?.companyName;
 
   Future<void> _researchStock(StockModel stock) async {
-    if (_creatingStock || _currentIndex != 1) return;
+    if (_creatingStock || _currentIndex != _stockIndex) return;
     _creatingStock = true;
     try {
       if (_demo == null &&
           !await ensurePro(
             context,
             reason: ProReason.explore,
-            isActive: () => mounted && _currentIndex == 1,
+            isActive: () => mounted && _currentIndex == _stockIndex,
           )) {
         return;
       }
-      if (!mounted || _currentIndex != 1) return;
-      await _onTabChanged(2);
+      if (!mounted || _currentIndex != _stockIndex) return;
+      await _onTabChanged(_researchIndex);
       final transition = _tabTransition;
       bool active() =>
-          mounted && _currentIndex == 2 && transition == _tabTransition;
+          mounted &&
+          _currentIndex == _researchIndex &&
+          transition == _tabTransition;
       await WidgetsBinding.instance.endOfFrame;
       if (!active()) return;
       final opened = await _researchKey.currentState?.openStock(
@@ -319,7 +330,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         stock.companyName,
         active,
       );
-      if (active() && opened == false) await _onTabChanged(1);
+      if (active() && opened == false) await _onTabChanged(_stockIndex);
     } catch (error) {
       if (mounted) CenterToast.failure(context, error);
     } finally {
@@ -334,7 +345,9 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   );
 
   Widget _researchTab(BuildContext context) {
-    if (!_visitedResearch && _currentIndex != 2) return const SizedBox.shrink();
+    if (!_visitedResearch && _currentIndex != _researchIndex) {
+      return const SizedBox.shrink();
+    }
     if (_demo == null && !ProService.instance.isPro) {
       return const ProGate.explore();
     }
@@ -351,7 +364,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
               key: _researchKey,
               home: true,
               creatingStock: _creatingStock,
-              active: _currentIndex == 2,
+              active: _currentIndex == _researchIndex,
               onReady: () {
                 if (mounted) setState(() {});
               },
@@ -429,16 +442,24 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   int _widgetSnapshotGeneration = 0;
   bool _foreground = true;
   bool _lastProScope = false;
-  final PageController _pageController = PageController(initialPage: 1);
-  double _previousPage = 1;
+  final PageController _pageController = PageController(
+    initialPage: _stockIndex,
+  );
+  double _previousPage = _stockIndex.toDouble();
 
-  // 从股票拖回分析时，在分析首帧露出前定位总览。
+  // 从股票或投研拖回分析时，在分析首帧露出前定位总览。
   void _prepareAnalysisOnSwipe() {
     final page = _pageController.page;
     if (page == null) return;
-    final fromStocks = _previousPage >= 1 && page < 1;
+    final enteringAnalysis =
+        (_currentIndex == _stockIndex &&
+            _previousPage >= _stockIndex &&
+            page < _stockIndex) ||
+        (_currentIndex == _researchIndex &&
+            _previousPage <= _researchIndex &&
+            page > _researchIndex);
     _previousPage = page;
-    if (fromStocks && !_isTabAnimating && _currentIndex == 1) {
+    if (enteringAnalysis && !_isTabAnimating) {
       _analysisKey.currentState?.showOverview();
     }
   }
@@ -474,8 +495,8 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
               widget.preview == ProReason.crypto
                   ? 3
                   : widget.preview == ProReason.explore
-                  ? 2
-                  : 0,
+                  ? _researchIndex
+                  : _analysisIndex,
             ),
           );
         });
@@ -519,7 +540,9 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
 
   void _incomeChanged() {
     DepositReminders.instance.refresh();
-    if (mounted && _currentIndex == 0) _analysisKey.currentState?.reloadTerms();
+    if (mounted && _currentIndex == _analysisIndex) {
+      _analysisKey.currentState?.reloadTerms();
+    }
   }
 
   bool _assetSamplePending = false;
@@ -562,7 +585,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     }
     if (!mounted ||
         _tabTransition != 0 ||
-        _currentIndex != 1 ||
+        _currentIndex != _stockIndex ||
         _widgetDestination ||
         PrivacyService.instance.biometricLock.value ||
         ModalRoute.of(context)?.isCurrent != true) {
@@ -606,7 +629,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       await _openCash();
     } else {
       _guided = true;
-      if (_currentIndex != 1) await _onTabChanged(1);
+      if (_currentIndex != _stockIndex) await _onTabChanged(_stockIndex);
       if (mounted) _stockKey.currentState?.showAddStockMenu();
     }
   }
@@ -684,6 +707,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     _foreground = state == AppLifecycleState.resumed;
     if (_foreground) {
       if (_demo == null) {
+        IcloudStorage.scheduleResearchSync();
         unawaited(MarketCalendarService.shared.refresh());
         unawaited(ResearchDesk.shared.catchUp());
       }
@@ -720,12 +744,12 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     bool returning = false,
   }) async {
     if (alert == null && !returning) {
-      await _onTabChanged(2);
+      await _onTabChanged(_researchIndex);
       return;
     }
-    await _onTabChanged(1);
+    await _onTabChanged(_stockIndex);
     await WidgetsBinding.instance.endOfFrame;
-    if (mounted && _currentIndex == 1) {
+    if (mounted && _currentIndex == _stockIndex) {
       if (returning) {
         if (!_foreground || !_reportResume.canOpen) return;
         alert = ResearchDesk.shared.continuedDestination;
@@ -757,7 +781,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         WidgetsBinding.instance.addPostFrameCallback((_) async {
           if (!mounted || targets.isEmpty) return;
           // Leave an existing form on the navigator so a draft survives.
-          await _onTabChanged(0);
+          await _onTabChanged(_analysisIndex);
           await WidgetsBinding.instance.endOfFrame;
           if (mounted) await _analysisKey.currentState?.openMaturities(targets);
         });
@@ -1079,15 +1103,15 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
 
   void _onAddTap() {
     switch (_currentIndex) {
-      case 0:
+      case _analysisIndex:
         if (_stockKey.currentState?.stocks.isNotEmpty == true) {
           _analysisKey.currentState?.showAddDividendPicker();
         } else {
           _stockKey.currentState?.showAddStockMenu();
         }
-      case 1:
+      case _stockIndex:
         _stockKey.currentState?.showAddStockMenu();
-      case 2:
+      case _researchIndex:
         if (_demo != null) {
           CenterToast.success(context, L10n.t('guideDemo'));
           return;
@@ -1096,9 +1120,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
           unawaited(showProPage(context, reason: ProReason.explore));
           return;
         }
-        if (_addAnchor.currentContext case final anchor?) {
-          unawaited(_researchKey.currentState?.addAgent(anchor));
-        }
+        unawaited(_researchKey.currentState?.addAgent());
       case 3:
         if (_walletCrypto) {
           _cryptoKey.currentState?.addConnection();
@@ -1113,7 +1135,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     final transition = ++_tabTransition;
     _syncStockTotalValue();
     setState(() {
-      if (index == 2) _visitedResearch = true;
+      if (index == _researchIndex) _visitedResearch = true;
       _currentIndex = index;
       _isTabAnimating = true;
     });
@@ -1194,7 +1216,11 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                 child: Column(
                   children: [
                     AnimatedBuilder(
-                      animation: _pageController,
+                      animation: Listenable.merge([
+                        _pageController,
+                        if (_currentIndex == _researchIndex)
+                          _researchKey.currentState?.updates,
+                      ]),
                       builder: (context, _) => AnimatedHomeHeader(
                         page:
                             (_pageController.hasClients
@@ -1212,7 +1238,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                         onSelectCurrency: (ctx) => CurrencySelector.show(
                           context: ctx,
                           selectedCurrency: _selectedCurrency,
-                          onOpen: _currentIndex == 1
+                          onOpen: _currentIndex == _stockIndex
                               ? _stockKey.currentState?.collapseExpandedStock
                               : null,
                           onCurrencyChanged: _changeCurrency,
@@ -1221,6 +1247,8 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                         stockTitle: StockConfig.tabStock,
                         stockUpdatedAt: _stockKey.currentState?.lastRefreshedAt,
                         researchActions: _researchKey.currentState?.homeActions,
+                        researchUpdatedAt:
+                            _researchKey.currentState?.lastUpdatedAt,
                         showCrypto: _walletCrypto,
                         onSwitchWallet: () => _selectWallet(!_walletCrypto),
                         cryptoTitle: L10n.t('cryptoTitle'),
@@ -1251,7 +1279,9 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                       ),
                     ),
                     SizedBox(
-                      height: _currentIndex == 2 ? 0 : AppLayout.listItemGap,
+                      height: _currentIndex == _researchIndex
+                          ? 0
+                          : AppLayout.listItemGap,
                     ),
                     Expanded(
                       child: Stack(
@@ -1263,95 +1293,104 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                               _syncStockTotalValue();
                               if (!_isTabAnimating) {
                                 setState(() {
-                                  if (i == 2) _visitedResearch = true;
+                                  if (i == _researchIndex) {
+                                    _visitedResearch = true;
+                                  }
                                   _currentIndex = i;
                                 });
                               }
                             },
                             children: [
-                              AnalysisPage(
-                                key: _analysisKey,
-                                stockValuationIssue: () =>
-                                    _stockKey.currentState?.valuationIssue,
-                                dashboard: (
-                                  load:
-                                      _demo?.loadCategoryState ??
-                                      AssetDataManager.loadCategoryState,
-                                  stockValue: _stockTotalValue,
-                                  cryptoUsd: _showCrypto
-                                      ? _crypto.totalUsd.toDouble()
-                                      : 0.0,
-                                  includeCrypto: _showCrypto,
-                                  status: _valuationStatus,
-                                  loading: _dashboardLoading,
-                                  sampling:
-                                      _demo == null &&
-                                      (_automaticSamplesInFlight > 0 ||
-                                          (_stockRefreshPending &&
-                                              _stockKey
-                                                      .currentState
-                                                      ?.portfolioReady !=
-                                                  false)),
-                                  demo: _demo != null,
-                                  historyRevision: _portfolioHistoryRevision,
-                                  loadHistory: () =>
-                                      IcloudStorage.portfolioDaysForDisplay(
-                                        _showCrypto ||
-                                            !ProService
-                                                .instance
-                                                .portfolioAccessKnown,
-                                      ),
-                                  refresh: _refreshOverview,
+                              _researchTab(context),
+                              // Keep the intermediate page quiet when moving between Stocks and Research.
+                              TickerMode(
+                                enabled: _currentIndex == _analysisIndex,
+                                child: AnalysisPage(
+                                  key: _analysisKey,
+                                  stockValuationIssue: () =>
+                                      _stockKey.currentState?.valuationIssue,
+                                  dashboard: (
+                                    load:
+                                        _demo?.loadCategoryState ??
+                                        AssetDataManager.loadCategoryState,
+                                    stockValue: _stockTotalValue,
+                                    cryptoUsd: _showCrypto
+                                        ? _crypto.totalUsd.toDouble()
+                                        : 0.0,
+                                    includeCrypto: _showCrypto,
+                                    status: _valuationStatus,
+                                    loading: _dashboardLoading,
+                                    sampling:
+                                        _demo == null &&
+                                        (_automaticSamplesInFlight > 0 ||
+                                            (_stockRefreshPending &&
+                                                _stockKey
+                                                        .currentState
+                                                        ?.portfolioReady !=
+                                                    false)),
+                                    demo: _demo != null,
+                                    historyRevision: _portfolioHistoryRevision,
+                                    loadHistory: () =>
+                                        IcloudStorage.portfolioDaysForDisplay(
+                                          _showCrypto ||
+                                              !ProService
+                                                  .instance
+                                                  .portfolioAccessKnown,
+                                        ),
+                                    refresh: _refreshOverview,
+                                  ),
+                                  currencyInHeader: true,
+                                  stockLedger:
+                                      _stockKey.currentState?.stockLedger,
+                                  loadAnnualCloses:
+                                      _demo?.loadDailyProfitHistory ??
+                                      IcloudStorage.loadDailyProfitHistory,
+                                  stockRecordsReady:
+                                      _stockKey.currentState?.portfolioReady,
+                                  loadTerms:
+                                      _demo?.loadDepositTerms ??
+                                      IcloudStorage.loadDepositTerms,
+                                  onCrypto: () => _openWallet(true),
+                                  onDeposit: (id) async {
+                                    await _openWallet(false);
+                                    await WidgetsBinding.instance.endOfFrame;
+                                    if (mounted && _currentIndex == 3) {
+                                      await _assetKey.currentState?.revealAsset(
+                                        id,
+                                      );
+                                    }
+                                  },
+                                  service: _dividendService,
+                                  onRefreshRecords: () =>
+                                      _stockKey.currentState?.refreshData() ??
+                                      Future<void>.value(),
+                                  onDataUpdated: (time) {
+                                    if (mounted) {
+                                      setState(() => _analysisUpdatedAt = time);
+                                    }
+                                  },
+                                  closed:
+                                      _stockKey.currentState?.closedPositions ??
+                                      const [],
+                                  stocks: _stockKey.currentState?.stocks ?? [],
+                                  operations:
+                                      _stockKey
+                                          .currentState
+                                          ?.operationRecords ??
+                                      {},
+                                  dividends:
+                                      _stockKey.currentState?.dividendRecords ??
+                                      {},
+                                  currency: _selectedCurrency,
+                                  active: _currentIndex == _analysisIndex,
+                                  onCurrencyChanged: _changeCurrency,
+                                  onRegister: (stock, initial) => _stockKey
+                                      .currentState
+                                      ?.showDividendEntry(stock, initial),
                                 ),
-                                currencyInHeader: true,
-                                stockLedger:
-                                    _stockKey.currentState?.stockLedger,
-                                loadAnnualCloses:
-                                    _demo?.loadDailyProfitHistory ??
-                                    IcloudStorage.loadDailyProfitHistory,
-                                stockRecordsReady:
-                                    _stockKey.currentState?.portfolioReady,
-                                loadTerms:
-                                    _demo?.loadDepositTerms ??
-                                    IcloudStorage.loadDepositTerms,
-                                onCrypto: () => _openWallet(true),
-                                onDeposit: (id) async {
-                                  await _openWallet(false);
-                                  await WidgetsBinding.instance.endOfFrame;
-                                  if (mounted && _currentIndex == 3) {
-                                    await _assetKey.currentState?.revealAsset(
-                                      id,
-                                    );
-                                  }
-                                },
-                                service: _dividendService,
-                                onRefreshRecords: () =>
-                                    _stockKey.currentState?.refreshData() ??
-                                    Future<void>.value(),
-                                onDataUpdated: (time) {
-                                  if (mounted) {
-                                    setState(() => _analysisUpdatedAt = time);
-                                  }
-                                },
-                                closed:
-                                    _stockKey.currentState?.closedPositions ??
-                                    const [],
-                                stocks: _stockKey.currentState?.stocks ?? [],
-                                operations:
-                                    _stockKey.currentState?.operationRecords ??
-                                    {},
-                                dividends:
-                                    _stockKey.currentState?.dividendRecords ??
-                                    {},
-                                currency: _selectedCurrency,
-                                active: _currentIndex == 0,
-                                onCurrencyChanged: _changeCurrency,
-                                onRegister: (stock, initial) => _stockKey
-                                    .currentState
-                                    ?.showDividendEntry(stock, initial),
                               ),
                               StockPortfolioPage(
-                                active: _currentIndex == 1,
+                                active: _currentIndex == _stockIndex,
                                 key: _stockKey,
                                 onResearch: _researchStock,
                                 corporateActionService: _demo == null
@@ -1364,10 +1403,14 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                                     closed: closed,
                                     onTap: closed
                                         ? _openCash
-                                        : () {
-                                            _analysisKey.currentState
-                                                ?.showCalendar();
-                                            _onTabChanged(0);
+                                        : () async {
+                                            await _onTabChanged(_analysisIndex);
+                                            if (mounted &&
+                                                _currentIndex ==
+                                                    _analysisIndex) {
+                                              _analysisKey.currentState
+                                                  ?.showCalendar();
+                                            }
                                           },
                                   );
                                   if (closed) _guided = false;
@@ -1388,7 +1431,6 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                                 onCurrencyChanged: (currency) =>
                                     _changeCurrency(currency, notify: false),
                               ),
-                              _researchTab(context),
                               IndexedStack(
                                 index: _walletCrypto ? 1 : 0,
                                 children: [
@@ -1434,7 +1476,6 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   }
 
   Widget _buildBottomTabBar() => FloatingBottomBar(
-    addAnchor: _addAnchor,
     researchBadge: _demo != null
         ? null
         : ListenableBuilder(
@@ -1450,15 +1491,15 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
           ),
     selectedIndex: _currentIndex,
     labels: [
+      L10n.stockResearchLabel,
       L10n.t('analysisTitle'),
       StockConfig.tabStock,
-      L10n.stockResearchLabel,
       StockConfig.tabAsset,
       AppConfig.btnAdd,
     ],
     onSelected: (index) {
       // 仅重置底部导航入口，提醒和操作引导仍能直达收益日历。
-      if (index == 0) _analysisKey.currentState?.showOverview();
+      if (index == _analysisIndex) _analysisKey.currentState?.showOverview();
       unawaited(_onTabChanged(index));
     },
     onAdd: _onAddTap,

@@ -13,6 +13,7 @@ import 'package:assets/services/settings_service.dart';
 import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/widgets/asset/assets_page.dart';
 import 'package:assets/widgets/common/app_theme.dart';
+import 'package:assets/widgets/common/app_ui.dart';
 import 'package:assets/widgets/common/empty_state_widget.dart';
 import 'package:assets/widgets/crypto/crypto_page.dart';
 import 'package:material_ui/material_ui.dart';
@@ -83,11 +84,29 @@ void main() {
           );
           // 排空事务后再验证，避免旧测试留下锁等待。
           await drainTestStorage(tester);
-          if (page == '资产') {
-            final view = find.byKey(const ValueKey('wallet-view'));
-            final history = find.byKey(const ValueKey('wallet-all-activity'));
+          if (page == '资产' || page == '股票') {
+            final history = find.byKey(
+              ValueKey(
+                page == '资产' ? 'wallet-all-activity' : 'closed-positions',
+              ),
+            );
             expect(history.hitTestable(), findsOneWidget);
-            expect(tester.getRect(history).left, tester.getRect(view).right);
+            expect(find.byKey(const ValueKey('wallet-view')), findsNothing);
+            expect(find.byType(FilterPill), findsNothing);
+            expect(find.byType(EmptyAccountHeader), findsOneWidget);
+            if (scale == 1) {
+              final card = tester.getRect(find.byType(SummaryCardFrame));
+              final icon = tester.getRect(
+                find.descendant(
+                  of: history,
+                  matching: find.byIcon(Icons.history),
+                ),
+              );
+              expect(
+                icon.top - card.bottom,
+                closeTo(AppLayout.portfolioControlGap, .01),
+              );
+            }
           }
           expect(find.byType(EmptyStateWidget), findsOneWidget);
           expect(
@@ -112,7 +131,9 @@ void main() {
               tester.getTopLeft(find.byType(CustomScrollView).first).dy +
               sliver.constraints.precedingScrollExtent;
           if (page == '加密货币') {
-            expect(find.text(L10n.t('cryptoSpot')), findsOneWidget);
+            expect(find.text(L10n.t('cryptoSpot')), findsNothing);
+            expect(find.text(L10n.t('cryptoAll')), findsOneWidget);
+            expect(find.text(r'$0.00'), findsOneWidget);
           }
           final bottom =
               tester.getBottomLeft(find.byType(CustomScrollView).first).dy -

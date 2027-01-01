@@ -35,7 +35,7 @@ TestFlight and Android test builds include Pro at no charge. Android is not on G
 
 Currency symbols and number separators follow your chosen app language. With the system language setting, they follow your device’s region.
 
-Portfolio records stay on your device. The app supports biometrics, Home Screen widgets, and light and dark themes. iCloud sync is optional on iOS. Android cloud sync is not available yet.
+Portfolio records stay on your device. The app supports biometrics, Home Screen widgets, and light and dark themes. With Pro, back up everything, just your portfolio or just your research. On iOS, research sync is a separate iCloud option, off by default. Android cloud sync is not available yet.
 
 ## Screenshots
 

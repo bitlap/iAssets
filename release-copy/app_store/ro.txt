@@ -15,7 +15,7 @@ Atingeți graficul de ansamblu sau glisați pe el pentru a vedea valoarea total�
 
 Confidențialitate și securitate
 • Fără înregistrare. Când Portchei iCloud al sistemului este activat, datele de acces se pot sincroniza între dispozitive cu același Cont Apple. Nu sunt trimise serverelor dezvoltatorului și nu sunt incluse în exporturile JSON. Protejează aplicația cu Face ID / Touch ID și ascunde sumele cu o atingere.
-• Sincronizează acțiunile (inclusiv imaginile personalizate), istoricul profitului/pierderii, activele manuale și configurările prin iCloud.
+• Poți sincroniza portofoliul și configurările prin iCloud. Sincronizarea analizelor este dezactivată implicit.
 
 Pe iPhone și iPad
 • Consultă rapid activele cu widgeturi pe ecranul principal și pe ecranul blocat. Poți folosi și modul întunecat.

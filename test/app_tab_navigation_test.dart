@@ -96,7 +96,7 @@ void main() {
         tester
             .widget<FloatingBottomBar>(find.byType(FloatingBottomBar))
             .selectedIndex,
-        1,
+        2,
       );
     }
     tester.platformDispatcher.localesTestValue = [const Locale('en', 'US')];
@@ -218,7 +218,7 @@ void main() {
     await tester.tap(
       find.descendant(
         of: find.byType(FloatingBottomBar),
-        matching: find.text(bar.labels.first),
+        matching: find.text(bar.labels[1]),
       ),
     );
     await tester.pumpAndSettle();
@@ -250,7 +250,7 @@ void main() {
         final bar = find.byType(FloatingBottomBar);
         Future<void> open(int i) async {
           final tabs = tester.widget<FloatingBottomBar>(bar);
-          expect(tabs.labels[2], L10n.stockResearchLabel);
+          expect(tabs.labels[0], L10n.stockResearchLabel);
           await tester.tap(
             find.descendant(of: bar, matching: find.text(tabs.labels[i])),
           );
@@ -258,7 +258,7 @@ void main() {
         }
 
         expect(find.byKey(const ValueKey('stock-explore')), findsNothing);
-        await open(2);
+        await open(0);
         expect(find.byKey(const ValueKey('latest-report')), findsOneWidget);
         expect(find.byKey(const ValueKey('explore-back')), findsNothing);
         await open(3);
@@ -267,7 +267,7 @@ void main() {
         await tester.tap(button);
         await tester.pumpAndSettle();
         expect(find.text(L10n.t('cryptoSpot')), findsWidgets);
-        await open(1);
+        await open(2);
         await open(3);
         expect(find.text(L10n.t('cryptoSpot')), findsWidgets);
         await tester.tap(button);
@@ -316,7 +316,7 @@ void main() {
             find.byType(FloatingBottomBar, skipOffstage: false),
           )
           .selectedIndex,
-      2,
+      0,
     );
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
@@ -324,7 +324,7 @@ void main() {
       tester
           .widget<FloatingBottomBar>(find.byType(FloatingBottomBar))
           .selectedIndex,
-      1,
+      2,
     );
     expect(
       tester.widget<StockCard>(find.byType(StockCard).first).isExpanded,
@@ -456,8 +456,8 @@ void main() {
 
       await select(3);
       await staysSelected(3);
-      await select(0);
-      await staysSelected(0);
+      await select(1);
+      await staysSelected(1);
       final inner = find.byKey(const ValueKey('analysis-pages'));
       double tabIndex() => tester.widget<PageView>(inner).controller!.page!;
       for (final index in [1, 2, 3, 4, 3, 4, 5]) {
@@ -468,24 +468,24 @@ void main() {
           start,
           Offset(width * (index > tabIndex() ? -.78 : .78), 0),
         );
-        await staysSelected(0);
+        await staysSelected(1);
         await tester.pump(const Duration(seconds: 1));
         expect(tabIndex(), closeTo(index, .001));
       }
       await tester.drag(inner, Offset(-width * .78, 0));
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));
-      expect(bar().selectedIndex, 1);
-      await select(0);
-      await staysSelected(0);
+      expect(bar().selectedIndex, 2);
+      await select(1);
+      await staysSelected(1);
       expect(tabIndex(), 0);
       // 已在分析页时，重复点底部分析也回到第一项。
       await tester.drag(inner, Offset(-width * .78, 0));
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));
       expect(tabIndex(), 1);
-      await select(0);
-      await staysSelected(0);
+      await select(1);
+      await staysSelected(1);
       expect(tabIndex(), 0);
       tester.widget<PageView>(inner).controller!.jumpToPage(5);
       await tester.pump();
@@ -496,21 +496,21 @@ void main() {
       await tester.drag(inner, Offset(-width * .78, 0));
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));
-      expect(bar().selectedIndex, 1);
+      expect(bar().selectedIndex, 2);
       final returning = await tester.startGesture(tester.getCenter(appPages));
       await returning.moveBy(const Offset(24, 0));
       await returning.moveBy(Offset(width * .32, 0));
       await tester.pump(const Duration(milliseconds: 16));
       expect(
         tester.widget<PageView>(appPages).controller!.page,
-        inExclusiveRange(.5, 1),
+        inExclusiveRange(1.5, 2),
       );
       expect(tabIndex(), 0);
       await returning.moveBy(Offset(width * .45, 0));
       await returning.up();
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));
-      expect(bar().selectedIndex, 0);
+      expect(bar().selectedIndex, 1);
       expect(tabIndex(), 0);
       // 动画中途开始拖动后，按钮应回到手势最终停留的页面。
       await select(3);
@@ -532,8 +532,8 @@ void main() {
       );
 
       // 重复点击正在切入的目标不应让选中项回跳。
-      await select(0);
-      await staysSelected(0);
+      await select(1);
+      await staysSelected(1);
       await select(3);
       await tester.pump(const Duration(milliseconds: 40));
       await select(3);
@@ -564,27 +564,27 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));
 
-      await select(0);
-      await staysSelected(0);
-      await select(3);
-      await tester.pump(const Duration(milliseconds: 80));
-      await select(0);
-      await tester.pump(const Duration(milliseconds: 40));
       await select(1);
       await staysSelected(1);
+      await select(3);
+      await tester.pump(const Duration(milliseconds: 80));
+      await select(1);
+      await tester.pump(const Duration(milliseconds: 40));
+      await select(0);
+      await staysSelected(0);
 
       await tester.drag(
         find.byKey(const ValueKey('app-pages')),
         Offset(-width * .8, 0),
       );
       await tester.pump(const Duration(seconds: 1));
-      expect(bar().selectedIndex, 2);
+      expect(bar().selectedIndex, 1);
       await tester.drag(
         find.byKey(const ValueKey('app-pages')),
         Offset(width * .8, 0),
       );
       await tester.pump(const Duration(seconds: 1));
-      expect(bar().selectedIndex, 1);
+      expect(bar().selectedIndex, 0);
       expect(tester.takeException(), isNull);
       // 页面在动画中销毁时，旧的异步回调不能再次更新状态。
       await select(3);

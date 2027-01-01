@@ -19,6 +19,7 @@ class StockListHeader extends StatelessWidget {
   final String? filterMarket;
   final ValueChanged<String?> onMarketChanged;
   final VoidCallback? onHistory;
+  final bool emptyPortfolio;
   final int stockCount;
   final Set<String> heldMarkets;
 
@@ -31,12 +32,24 @@ class StockListHeader extends StatelessWidget {
     required this.filterMarket,
     required this.onMarketChanged,
     this.onHistory,
+    this.emptyPortfolio = false,
     this.stockCount = 0,
     this.heldMarkets = const {},
   });
 
   @override
   Widget build(BuildContext context) {
+    final history = onHistory == null
+        ? null
+        : portfolioActionButton(
+            key: const ValueKey('closed-positions'),
+            tooltip: L10n.t('closedPositions'),
+            icon: Icons.history,
+            onPressed: onHistory!,
+          );
+    if (emptyPortfolio) {
+      return EmptyAccountHeader(L10n.t('cryptoAll'), history: history);
+    }
     final markets = <String?>{
       null,
       ...MarketUtil.holdingMarkets.where(heldMarkets.contains),
@@ -85,13 +98,7 @@ class StockListHeader extends StatelessWidget {
                   ),
                 ),
               ),
-              if (onHistory != null)
-                portfolioActionButton(
-                  key: const ValueKey('closed-positions'),
-                  tooltip: L10n.t('closedPositions'),
-                  icon: Icons.history,
-                  onPressed: onHistory!,
-                ),
+              ?history,
             ],
           ),
         ),

@@ -86,7 +86,8 @@ const Map<String, String> stringsPl = {
   "refreshOnOpen": "Przy otwarciu",
   "reportNews": "Wiadomości",
   "noteMemory": "Pamięć długotrwała",
-  "removeModelKey": "Klucz API na tym urządzeniu również zostanie usunięty.",
+  "removeModelKey":
+      "Klucz API i jego zsynchronizowane kopie również zostaną usunięte.",
   "removeModel": "Usuń model",
   "unlinkModelAgents": "Tylko odłącz",
   "deleteReport": "Usuń raport",
@@ -113,7 +114,6 @@ const Map<String, String> stringsPl = {
   "memoryClear": "Wyczyść archiwum wiadomości",
   "memoryClearHint":
       "Usunąć wiadomości i śledzone tematy? Raporty i notatki pozostaną.",
-  "memoryKey": "Klucz jest zapisywany tylko w pęku kluczy tego urządzenia.",
   "demoResearch": "Wypróbuj analizę AI",
   "demoMacroRates": "Przy stopie 4% kredyt pozostaje drogi.",
   "demoMacroInflation": "Inflacja bazowa spadła z 3,2% do 2,8%. Jeden miesiąc nie przesądza o obniżce stóp.",
@@ -989,9 +989,16 @@ const Map<String, String> stringsPl = {
   "backupTitle": "Kopia zapasowa danych",
   "backupExport": "Eksportuj dane",
   "backupImport": "Importuj dane",
-  "backupExportDesc":
-      "Eksportuj wszystkie pozycje, zapisy i ustawienia jako plik JSON",
-  "backupImportDesc": "Przywrócenie z JSON nadpisze bieżące dane. Import pozycji wyzeruje dzisiejszy wykres.",
+  "backupScopeAll": "Wszystko",
+  "backupScopeAssets": "Portfel",
+  "backupAssetsOnly": "Zastąp tylko dane portfela i zachowaj analizy.",
+  "backupResearchOnly":
+      "Bez kluczy API. Po imporcie ponownie autoryzuj i przetestuj modele.",
+  "backupMissingScope": "Plik nie zawiera wybranych danych.",
+  "backupReplaceResearch": "Zastąp tylko analizy i zachowaj dane portfela.",
+  "researchSyncScope": "Synchronizuj agentów, źródła, ustawienia modeli i analizy. Pęk kluczy synchronizuje klucze osobno.",
+  "backupExportDesc": "Eksportuj portfel, wykresy zysków i strat, ustawienia oraz analizy bez kluczy API.",
+  "backupImportDesc": "Zastąp dane uwzględnione w pliku JSON. Po zaimportowaniu analiz ponownie przyznaj uprawnienia modelom.",
   "backupExportSuccess": "Eksport udany",
   "backupImportSuccess": "Import pomyślny",
   "backupImportConfirm":

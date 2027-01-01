@@ -31,7 +31,7 @@ class AssetHeader extends StatelessWidget {
     return SummaryCardFrame(
       margin: const EdgeInsets.symmetric(horizontal: 16),
       // 定期收益行自身已有上下留白和完整的触控高度。
-      bottomPadding: income.deposits.isEmpty ? 10 : 0,
+      bottomPadding: income.deposits.isEmpty ? SummaryCardFrame.bottomInset : 0,
       gradient: AssetStyle.summaryGradient,
       borderColor: AssetStyle.summaryBorder,
       child: PortfolioSummaryContent(

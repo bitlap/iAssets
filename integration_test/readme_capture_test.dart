@@ -323,7 +323,7 @@ void main() {
             }
             tester
                 .widget<FloatingBottomBar>(find.byType(FloatingBottomBar))
-                .onSelected(0);
+                .onSelected(1);
             await tester.pumpAndSettle();
             await Future<void>.delayed(const Duration(milliseconds: 900));
             await tester.pumpAndSettle();

@@ -451,16 +451,17 @@ class _News extends StatefulWidget {
     required this.edit,
     required this.notebook,
     this.openList,
+    this.detailNavigation,
     this.initialSource,
     this.detail = false,
     this.showHistory = true,
-    this.showCalendar = false,
   });
   final VoidCallback edit;
   final VoidCallback? openList;
+  final ResearchNavigation Function()? detailNavigation;
   final _ReportNotebook notebook;
   final String? initialSource;
-  final bool detail, showHistory, needsModel, showCalendar;
+  final bool detail, showHistory, needsModel;
   final ResearchAgent agent;
   final ResearchDesk desk;
   @override
@@ -615,6 +616,9 @@ mixin _Reporting<T extends StatefulWidget> on State<T>, _ReportReader<T> {
 class _NewsState extends State<_News>
     with _ReportReader<_News>, _Reporting<_News>, _EvidenceDetails<_News> {
   @override
+  ResearchNavigation get _navigation =>
+      widget.detailNavigation?.call() ?? super._navigation;
+  @override
   _ReportNotebook get notebook => widget.notebook;
   @override
   ResearchAgent get agent => widget.agent;
@@ -671,28 +675,36 @@ class _NewsState extends State<_News>
     final fraction = progress == null
         ? ''
         : '${_count(progress.completed)}/${_count(progress.total)}';
-    final label = [
-      if (!busy && !error && count > 0) _countLabel('reportNews', count),
-      if (busy)
-        fraction.isEmpty
-            ? _countLabel('exploreFeed', agent.plan.sources.length)
-            : fraction
-      else if (error)
-        _failures()
-      else if (progress != null) ...[
-        L10n.t('aiUpdated'),
-        fraction,
-      ] else
-        _countLabel('exploreFeed', agent.plan.sources.length),
-      if (!busy && !error && journal.checked.isNotEmpty)
-        AppDateTime.timestamp(
-          DateTime.fromMillisecondsSinceEpoch(
-            journal.checked.values.reduce((a, b) => a > b ? a : b),
-          ),
-        ),
-      if (!busy && progress != null && (!error || progress.added > 0))
-        '${L10n.t("reportNews")} +${_count(progress.added)}',
-    ].join(' · ');
+    final sources = _countLabel('exploreFeed', agent.plan.sources.length);
+    final added = progress?.added ?? 0;
+    final total = _countLabel('reportNews', count);
+    final news = added > 0 ? '$total (+${_count(added)})' : total;
+    final updated = journal.checked.isEmpty
+        ? null
+        : AppDateTime.timestamp(
+            DateTime.fromMillisecondsSinceEpoch(
+              journal.checked.values.reduce((a, b) => a > b ? a : b),
+            ),
+          );
+    // Keep totals and the delta together, separate from the refresh timestamp.
+    final String label;
+    if (busy) {
+      label = fraction.isEmpty ? sources : fraction;
+    } else if (error) {
+      label = [if (added > 0) news, _failures()].join('\n');
+    } else {
+      label = [
+        if (progress != null)
+          news
+        else
+          [if (count > 0) news, sources].join(' · '),
+        if (progress != null || updated != null)
+          [
+            if (progress != null) '${L10n.t("aiUpdated")} $fraction',
+            ?updated,
+          ].join(' · '),
+      ].join('\n');
+    }
     return Text(
       label,
       key: const ValueKey('news-refresh-status'),
@@ -841,13 +853,7 @@ class _NewsState extends State<_News>
               onTap: widget.openList,
               trailing: _disclosure,
             ),
-            if (!desk.transient &&
-                (widget.showCalendar ||
-                    agent.plan.sources.any(
-                      (f) =>
-                          OfficialData.matches(f.address) &&
-                          !OfficialData.treasury(f.address),
-                    )))
+            if (!desk.transient)
               appOptionTile(
                 leading: Icon(
                   Icons.calendar_month_outlined,
@@ -859,7 +865,7 @@ class _NewsState extends State<_News>
                   Text(L10n.t('blsLocal'), style: _ExploreText.detail),
                 ),
                 trailing: _disclosure,
-                onTap: () => _openCalendar(context, desk),
+                onTap: () => _openCalendar(_navigation, desk),
               ),
             if (!desk.transient)
               appOptionTile(
@@ -874,7 +880,7 @@ class _NewsState extends State<_News>
                   Text(L10n.t('memoryHint'), style: _ExploreText.detail),
                 ),
                 trailing: _disclosure,
-                onTap: () => ResearchNavigation.of(context).push<void>((
+                onTap: () => _navigation.push<void>((
                   'trends',
                   desk,
                   agent.id,

@@ -394,7 +394,7 @@ class AppFormSheet extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 _header(context),
-                if (showHeaderDivider) const AppDivider(height: 1),
+                if (showHeaderDivider) const AppDivider.sheetHeader(),
                 Flexible(child: child),
               ],
             ),

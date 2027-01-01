@@ -15,7 +15,7 @@ Touchez la courbe de synthèse ou faites glisser le doigt pour voir la valeur to
 
 Confidentialité et sécurité
 • Aucune inscription. Lorsque le trousseau iCloud du système est activé, les identifiants peuvent se synchroniser entre appareils utilisant le même compte Apple. Ils ne sont ni envoyés aux serveurs du développeur ni inclus dans les exports JSON. Verrouillez l’app avec Face ID / Touch ID et masquez les montants d’un geste.
-• Synchronisez les actions (avec leurs images personnalisées), l’historique des gains/pertes, les actifs saisis manuellement et les réglages avec iCloud.
+• Synchronisez votre portefeuille et vos réglages via iCloud si vous le souhaitez. La synchronisation des analyses est désactivée par défaut.
 
 Sur iPhone et iPad
 • Consultez vos actifs avec les widgets de l’écran d’accueil et de l’écran verrouillé. Le mode sombre est également disponible.

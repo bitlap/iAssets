@@ -1,3 +1,5 @@
+import 'research_sync.dart';
+import '../ai/research/research_desk.dart';
 import 'asset_history.dart';
 import '../models/deposit_term.dart';
 import '../models/asset_activity.dart';
@@ -20,6 +22,10 @@ import 'serde/stock_snapshot.dart';
 import 'serde/replicated_document.dart';
 import 'serde/reliable_profit_store.dart';
 
+enum BackupScope { all, assets, research }
+
+class EmptyResearchBackup implements Exception {}
+
 /// 将股票、操作/股息记录、盈亏历史、手动资产及设置合并为 JSON 备份。
 /// 资产总览只带加密货币美元汇总估值，不含逐币余额、交易所凭据、Pro 凭据或本机隐私偏好。
 class BackupService {
@@ -39,7 +45,9 @@ class BackupService {
       ].any((rows) => rows.any((r) => r.adjustment?.accountChanged == true));
 
   /// 导出支持备份的数据为统一 JSON Map，须先通过 Pro 权益检查。
-  static Future<Map<String, dynamic>> exportAll() => _snapshot(rollback: false);
+  static Future<Map<String, dynamic>> exportAll({
+    BackupScope scope = BackupScope.all,
+  }) => _snapshot(rollback: false, scope: scope);
 
   static Map<String, List<T>>? _heldRecords<T>(
     Map<String, List<T>>? records,
@@ -92,11 +100,24 @@ class BackupService {
     };
   }
 
-  // Only the private rollback file is an exact image of the live session.
   static Future<Map<String, dynamic>> _snapshot({
     required bool rollback,
+    required BackupScope scope,
   }) async {
     ProService.instance.requirePro();
+    final research = scope == BackupScope.assets
+        ? null
+        : await ResearchSync.export();
+    if (scope == BackupScope.research) {
+      if (!rollback && research!.isEmpty) throw EmptyResearchBackup();
+      // Version 2 permits partial backups. Never write empty ledger fields here.
+      return {
+        'version': 2,
+        'exportedAt': DateTime.now().toIso8601String(),
+        'appVersion': AppConfig.appVersion,
+        'research': research,
+      };
+    }
     final original = await IcloudStorage.loadStockSnapshot();
     final positions = original.stocks.map((s) => s.positionKey).toSet();
     final snapshot = rollback
@@ -107,14 +128,12 @@ class BackupService {
             _heldRecords(original.dividends, positions)!,
             closed: original.closed,
           );
-    final settings = await SettingsService.getAll();
+    final settings = await SettingsService.getAll()
+      ..remove(SettingsService.keySyncSettings);
     final assets = await IcloudStorage.loadAssets();
-    final profits = await IcloudStorage.exportProfitHistory(
-      portable: !rollback,
-    );
+    final profits = await IcloudStorage.exportProfitHistory();
     final recovery = await IcloudStorage.exportRecoveryArchive();
     if (!rollback) {
-      _dailyOnly(recovery);
       _ignoreDetachedRecovery(recovery, positions);
     }
     final accounts = _usesAccounts(snapshot);
@@ -132,6 +151,8 @@ class BackupService {
       'operationRecords': recordsToJson(snapshot.operations),
       'dividendRecords': dividendRecordsToJson(snapshot.dividends),
       'settings': settings,
+      if (research != null && (rollback || research.isNotEmpty))
+        'research': research,
       'portfolioHistory': [
         for (final day in await IcloudStorage.portfolioDays())
           day.toJson()..remove('ledgerRevision'),
@@ -145,23 +166,17 @@ class BackupService {
     };
   }
 
-  // Empty arrays keep the JSON readable by older format 2/3 clients.
-  static Map<String, dynamic> _portableHistory(Map<String, dynamic> profits) =>
-      {'daily': profits['daily'], 'intraday': const [], 'baselines': const []};
-
-  static void _dailyOnly(Map<String, dynamic> archive) {
-    final profits = archive['profits'];
-    if (profits is Map) {
-      archive['profits'] = {
-        for (final e in profits.cast<String, dynamic>().entries)
-          if (e.key.startsWith('daily/')) e.key: e.value,
-      };
-    }
-  }
+  // A legacy ledger with no profit history cannot inherit another portfolio’s session.
+  static Map<String, dynamic> _withoutSession(Map<String, dynamic> profits) => {
+    'daily': profits['daily'],
+    'intraday': const [],
+    'baselines': const [],
+  };
 
   /// 将数据导出为 JSON 并写入指定路径
   static Future<bool> exportToFile(
     String path, {
+    BackupScope scope = BackupScope.all,
     bool throwOnError = false,
   }) async {
     ProService.instance.requirePro();
@@ -174,7 +189,7 @@ class BackupService {
         }
         return false;
       }
-      final data = await exportAll();
+      final data = await exportAll(scope: scope);
       final jsonStr = const JsonEncoder.withIndent('  ').convert(data);
       // 在目标目录内原子替换，避免直接截断现有文件或写穿硬链接别名。
       temporary = await File(destination).parent.createTemp('.iassets-export-');
@@ -206,16 +221,19 @@ class BackupService {
   static Future<bool> importAll(
     Map<String, dynamic> data, {
     bool throwOnError = false,
-  }) => _restore(data, throwOnError: throwOnError, rollback: false);
+    BackupScope scope = BackupScope.all,
+  }) =>
+      _restore(data, scope: scope, throwOnError: throwOnError, rollback: false);
 
   static Future<bool> _restore(
     Map<String, dynamic> data, {
+    BackupScope scope = BackupScope.all,
     required bool throwOnError,
     required bool rollback,
   }) async {
     ProService.instance.requirePro();
     try {
-      final version = data['version'] as int?;
+      var version = data['version'] as int?;
       if (version == null || version < 1 || version > _backupVersion) {
         debugPrint('[Backup] ===> 不支持的备份版本: $version');
         if (throwOnError) {
@@ -224,6 +242,21 @@ class BackupService {
         return false;
       }
 
+      final selected = contents(data, scope);
+      if (selected == null) {
+        throw const FormatException('Missing backup section');
+      }
+      if (selected == BackupScope.research) {
+        if (!rollback &&
+            data['research'] is Map &&
+            (data['research'] as Map).isEmpty) {
+          throw const FormatException('Empty research');
+        }
+        version = 2;
+        data = {'version': version, 'research': data['research']};
+      } else if (selected == BackupScope.assets) {
+        data = Map.of(data)..remove('research');
+      }
       // 图片字段与股票正文先校验，坏图片备份不能覆盖现有回滚备份。
       final closed = (data['closedPositions'] as List?)
           ?.map(
@@ -329,10 +362,18 @@ class BackupService {
         }
       }
 
+      final research = data['research'] as Map<String, dynamic>?;
+      if (research != null) {
+        if (ResearchDesk.shared.working) {
+          throw StateError('Research in progress');
+        }
+        await ResearchSync.validate(research);
+      }
+      if (research != null) await ResearchSync.finishImport();
       // 原子导入期间暂停云端发布，进程中断由日志恢复。
       await IcloudStorage.importAtomically(() async {
         // 备份当前数据到 .bak
-        await _backupCurrent();
+        await _backupCurrent(selected);
         ProService.instance.requirePro();
 
         if (closed != null ||
@@ -359,7 +400,9 @@ class BackupService {
         // 导入设置
         if (data['settings'] != null) {
           final settings = data['settings'] as Map<String, dynamic>;
-          await SettingsService.applyAll(settings);
+          await SettingsService.applyAll(
+            {...settings}..remove(SettingsService.keySyncSettings),
+          );
         }
 
         // 导入资产
@@ -374,18 +417,15 @@ class BackupService {
         // Older backups have no portfolio field. An absent section must not erase history.
         if (portfolio != null) await IcloudStorage.restorePortfolio(portfolio);
         if (history != null) {
-          await IcloudStorage.importProfitHistory(
-            rollback ? history : _portableHistory(history),
-          );
+          await IcloudStorage.importProfitHistory(history);
         } else if (importedStocks != null || importedOperations != null) {
           // A legacy stock import cannot inherit this device's previous session.
           await IcloudStorage.importProfitHistory(
-            _portableHistory(await IcloudStorage.exportProfitHistory()),
+            _withoutSession(await IcloudStorage.exportProfitHistory()),
           );
         }
 
         if (archive != null) {
-          if (!rollback) _dailyOnly(archive);
           if (!rollback && importedPositions == null) {
             _ignoreDetachedRecovery(
               archive,
@@ -396,8 +436,13 @@ class BackupService {
           }
           await IcloudStorage.importRecoveryArchive(archive);
         }
+        if (research != null) await ResearchSync.stage(research);
       });
-      await IcloudStorage.syncAfterImport();
+      if (research != null) await ResearchSync.finishImport();
+      await IcloudStorage.syncAfterImport(
+        researchOnly: selected == BackupScope.research,
+        includeResearch: selected != BackupScope.assets,
+      );
       return true;
     } catch (e) {
       debugPrint('[Backup] ===> 导入失败: $e');
@@ -407,10 +452,10 @@ class BackupService {
   }
 
   /// 备份当前数据到 .bak 文件（用于导入失败时回滚）
-  static Future<void> _backupCurrent() async {
+  static Future<void> _backupCurrent(BackupScope scope) async {
     try {
-      final data = await _snapshot(rollback: true);
-      final jsonStr = jsonEncode(data);
+      final data = await _snapshot(rollback: true, scope: scope);
+      final jsonStr = jsonEncode({'scope': scope.name, ...data});
       final dir = await getApplicationDocumentsDirectory();
       final file = File('${dir.path}/backup.bak');
       ProService.instance.requirePro();
@@ -423,10 +468,21 @@ class BackupService {
     }
   }
 
+  static BackupScope? contents(Map<String, dynamic> data, BackupScope scope) {
+    final assets = scope != BackupScope.research && _hasAssets(data);
+    final research = scope != BackupScope.assets && data['research'] != null;
+    if (assets) return research ? BackupScope.all : BackupScope.assets;
+    return research ? BackupScope.research : null;
+  }
+
   /// 校验导入数据格式是否有效
   static bool validateImportData(Map<String, dynamic> data) {
     if (data['version'] == null) return false;
     // 至少包含一项有效数据
+    return contents(data, BackupScope.all) != null;
+  }
+
+  static bool _hasAssets(Map<String, dynamic> data) {
     return data['closedPositions'] != null ||
         data['stocks'] != null ||
         data['operationRecords'] != null ||
@@ -437,20 +493,35 @@ class BackupService {
         data['profitHistory'] != null;
   }
 
-  /// 检查是否有可用于回滚的备份
-  static Future<bool> hasRollbackBackup() async {
+  static Future<bool> hasRollbackBackup() async =>
+      await rollbackScope() != null;
+
+  // Read only the ASCII prefix. Older files have no scope and are offered globally.
+  static Future<BackupScope?> rollbackScope() async {
     try {
       final dir = await getApplicationDocumentsDirectory();
       final file = File('${dir.path}/backup.bak');
-      return await file.exists();
-    } catch (e) {
-      debugPrint('[Backup] ===> 检查备份文件失败: $e');
-      return false;
+      if (!await file.exists()) return null;
+      final handle = await file.open();
+      try {
+        final prefix = String.fromCharCodes(await handle.read(32));
+        return BackupScope.values.firstWhere(
+          (s) => prefix.startsWith('{"scope":"${s.name}"'),
+          orElse: () => BackupScope.all,
+        );
+      } finally {
+        await handle.close();
+      }
+    } on FileSystemException {
+      return null;
     }
   }
 
   /// 从 .bak 文件回滚到上次导入前的数据
-  static Future<bool> rollbackFromBackup({bool throwOnError = false}) async {
+  static Future<bool> rollbackFromBackup({
+    bool throwOnError = false,
+    BackupScope scope = BackupScope.all,
+  }) async {
     ProService.instance.requirePro();
     try {
       final dir = await getApplicationDocumentsDirectory();
@@ -459,6 +530,10 @@ class BackupService {
       final jsonStr = await file.readAsString();
       final data = jsonDecode(jsonStr) as Map<String, dynamic>;
       if (!validateImportData(data)) return false;
+      if (scope != BackupScope.all &&
+          contents(data, BackupScope.all) != scope) {
+        return false;
+      }
       return await _restore(data, throwOnError: throwOnError, rollback: true);
     } catch (e) {
       debugPrint('[Backup] ===> 回滚失败: $e');

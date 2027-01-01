@@ -42,6 +42,46 @@ void main() {
     L10n.applyLanguage('zh');
     PrivacyService.instance.hideAmounts.value = false;
   });
+  testWidgets('投研和股票切换时标题、更新时间和菜单同步切换', (tester) async {
+    L10n.applyLanguage('zh');
+    final news = DateTime.now();
+    final stock = news.subtract(const Duration(minutes: 15));
+    for (final research in [true, false]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: AnimatedHomeHeader(
+              page: research ? -1 : 1,
+              stockTitle: '股票',
+              assetTitle: '钱包',
+              cryptoTitle: '加密货币',
+              stockUpdatedAt: stock,
+              researchUpdatedAt: news,
+              researchActions: const Icon(Icons.settings_outlined),
+              onSwitchWallet: () {},
+              onSelectCurrency: (_) {},
+              onBackup: () {},
+              onSettings: () {},
+              onPrivacy: () {},
+            ),
+          ),
+        ),
+      );
+      expect(
+        find.text(research ? L10n.t('exploreTitle') : '股票'),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining(AppDateTime.headerTime(research ? news : stock)),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey('home-actions-menu')),
+        research ? findsNothing : findsOneWidget,
+      );
+    }
+  });
+
   testWidgets('钱包两页的时间独立显示在切换标题后，点时钟不会切换页面', (tester) async {
     var switches = 0;
     final now = DateTime.now();
@@ -343,7 +383,7 @@ void main() {
               button.style?.backgroundColor?.resolve({}),
               Colors.transparent,
             );
-            expect(find.byIcon(Icons.more_horiz_rounded), findsOneWidget);
+            expect(find.byIcon(Icons.settings_outlined), findsOneWidget);
             expect(tester.getSize(menu).width, 48);
             expect(tester.getRect(menu).right, width - 8);
             expect(find.byIcon(Icons.payments_outlined), findsNothing);
@@ -374,7 +414,17 @@ void main() {
         await tester.tap(menu);
         await tester.pumpAndSettle();
         expect(find.text(L10n.t('dividendOverviewTitle')), findsNothing);
-        expect(find.byIcon(item.$3), findsOneWidget);
+        final icon = tester.widget<Icon>(
+          find.descendant(
+            of: find.byWidgetPredicate((w) => w is PopupMenuItem),
+            matching: find.byIcon(item.$3),
+          ),
+        );
+        final label = tester.widget<Text>(find.text(item.$1));
+        expect(icon.color, label.style!.color);
+        expect(icon.size, 20);
+        expect(label.style!.fontSize, 15);
+        expect(label.style!.fontWeight, FontWeight.w400);
         final option = find.byWidgetPredicate((w) => w is PopupMenuItem).first;
         final bounds = tester.getRect(option);
         final iconBounds = tester.getRect(

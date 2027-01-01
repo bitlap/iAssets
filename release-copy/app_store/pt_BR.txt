@@ -15,7 +15,7 @@ Toque ou deslize o dedo no gráfico da visão geral para ver o valor total dos a
 
 Privacidade e segurança
 • Sem cadastro. Com as Chaves do iCloud do sistema ativadas, as credenciais podem ser sincronizadas entre dispositivos da mesma Conta Apple. Elas não são enviadas aos servidores do desenvolvedor nem incluídas nas exportações JSON. Proteja o app com Face ID / Touch ID e oculte os valores com um toque.
-• Sincronize ações (incluindo imagens personalizadas), histórico de lucros/perdas, ativos manuais e ajustes pelo iCloud.
+• Você pode sincronizar a carteira e os ajustes pelo iCloud. A sincronização das análises vem desativada.
 
 No iPhone e no iPad
 • Confira seus ativos com widgets na Tela de Início e na Tela Bloqueada. O app também oferece modo escuro.

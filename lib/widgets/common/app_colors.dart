@@ -65,6 +65,14 @@ class AppColors {
   static Color get chartPeriodSelected =>
       isDark ? const Color(0xFF89BFFF) : accent;
 
+  // Secondary filters and chart periods share the same readable blue label.
+  static Color get filterSelectedText =>
+      isDark ? chartPeriodSelected : const Color(0xFF0050AD);
+  static Color get filterSelectedTint =>
+      accent.withValues(alpha: isDark ? .24 : .16);
+  static Color get periodSelectedTint =>
+      accent.withValues(alpha: isDark ? .12 : .08);
+
   // 图标
   // 首页菜单和币种使用相同的中性前景色，与玻璃操作底板协调。
   static Color get headerAction => headerActionFor(_brightness);

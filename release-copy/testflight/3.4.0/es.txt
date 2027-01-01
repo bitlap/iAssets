@@ -1,5 +1,5 @@
-• Cambia entre la cartera y las criptomonedas y vuelve a abrir la app. Comprueba que se conserva la vista elegida y revisa los saldos de ambas cuentas al hacer una transferencia.
-• En el menú de la acción, elige «Analizar acción». Se abrirá el agente vinculado o un borrador nuevo. Al volver atrás se debe descartar el borrador.
+• Desliza hacia abajo y comprueba que solo se actualice el agente seleccionado. Revisa el indicador de carga y la hora de actualización.
+• Exporta y vuelve a importar solo los análisis. Comprueba que tu cartera no haya cambiado.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no pueden importar copias con datos de cuentas en formato 4. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

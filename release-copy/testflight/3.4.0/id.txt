@@ -1,5 +1,5 @@
-• Beralih antara dompet dan kripto, lalu buka kembali aplikasi. Periksa apakah pilihan tersimpan dan saldo kedua akun terlihat saat transfer.
-• Pilih analisis dari menu saham. Agen yang ditautkan atau draf baru akan terbuka. Pastikan draf tidak tersimpan saat Anda kembali.
+• Tarik ke bawah dan pastikan hanya agen yang dipilih yang diperbarui. Periksa indikator pemuatan dan waktu pembaruan.
+• Ekspor lalu impor kembali data riset saja. Pastikan portofolio tidak berubah.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

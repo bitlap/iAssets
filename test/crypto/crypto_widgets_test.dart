@@ -37,6 +37,7 @@ import 'package:assets/widgets/crypto/crypto_text.dart';
 import 'package:assets/widgets/crypto/add_exchange_sheet.dart';
 import 'package:assets/widgets/crypto/exchange_icon.dart';
 import 'package:assets/widgets/asset/asset_header.dart';
+import 'package:assets/models/asset_account.dart' show TimeDeposit;
 
 import 'crypto_store_test.dart' as fixtures;
 
@@ -96,6 +97,27 @@ void main() {
     L10n.applyLanguage(L10n.langZh);
     expect(cryptoRefreshHint(), contains('按需刷新'));
     expect(cryptoRefreshHint(), contains('后台刷新由系统安排'));
+  });
+
+  testWidgets('交易所连接读取失败时不能把未知余额显示为零', (tester) async {
+    final store = CryptoStore(
+      persistence: fixtures.MemoryPersistence()..fail = true,
+    );
+    addTearDown(store.dispose);
+    await store.initialize();
+    expect(store.storageError, isNotNull);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: CryptoPage(store: store, currency: 'USD'),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(L10n.t('cryptoUnknown')), findsOneWidget);
+    expect(find.text(r'$0.00'), findsNothing);
+    expect(find.byType(EmptyAccountHeader), findsNothing);
+    expect(find.text(L10n.t('cryptoEmpty')), findsNothing);
   });
 
   testWidgets('加密货币首次读取显示加载，切回时保留已加载的账户和估值', (tester) async {
@@ -796,11 +818,23 @@ void main() {
             of: find.byType(SummaryCardFrame),
             matching: find.text(text),
           );
-          expect(summaryText(L10n.t('cryptoUnknown')), findsNWidgets(4));
-          expect(summaryText(r'$0.00'), findsNothing);
+          expect(summaryText(L10n.t('cryptoUnknown')), findsNothing);
+          expect(summaryText(r'$0.00'), findsOneWidget);
+          expect(summaryText(L10n.t('cryptoBreakdownSpot')), findsNothing);
+          expect(
+            find.widgetWithText(EmptyAccountHeader, L10n.t('cryptoAll')),
+            findsOneWidget,
+          );
+          expect(find.byType(FilterPill), findsNothing);
+          expect(find.text(L10n.t('cryptoEmpty')), findsOneWidget);
 
           await store.add(await store.test(fixtures.connection()));
           await tester.pumpAndSettle();
+          expect(find.byType(EmptyAccountHeader), findsNothing);
+          expect(
+            find.widgetWithText(FilterPill, L10n.t('cryptoOverview')),
+            findsOneWidget,
+          );
           // 现货报价缺失会影响现货与总估值，但合约估值仍然已知。
           expect(summaryText(L10n.t('cryptoUnknown')), findsNWidgets(2));
           expect(summaryText('100.00'), findsOneWidget);
@@ -846,6 +880,11 @@ void main() {
           expect(summaryText('0.00'), findsNWidgets(3));
           expect(store.errors, isNotEmpty);
           expect(find.text(L10n.t('cryptoIncomplete')), findsNothing);
+          await store.remove(store.connections.single.id);
+          await tester.pumpAndSettle();
+          expect(find.byType(EmptyAccountHeader), findsOneWidget);
+          expect(find.byType(FilterPill), findsNothing);
+          expect(summaryText(r'$0.00'), findsOneWidget);
           expect(tester.takeException(), isNull);
           await tester.pumpWidget(const SizedBox());
         },
@@ -941,6 +980,56 @@ void main() {
 
           expect(find.text(r'$1,050.00'), findsAtLeastNWidgets(1));
           expect(tester.takeException(), isNull);
+          if (lang == L10n.langZh || lang == L10n.langZhHant) {
+            final cryptoAmount = tester.getRect(find.text(r'$1,050.00').first);
+            final cryptoLabel = tester.getRect(
+              find.text(L10n.t('cryptoBreakdownFutures')),
+            );
+            final cryptoWidth = tester
+                .getSize(find.byType(PortfolioSummaryContent))
+                .width;
+            await tester.pumpWidget(
+              MaterialApp(
+                theme: AppTheme.data(brightness),
+                home: Scaffold(
+                  body: SingleChildScrollView(
+                    child: AssetHeader(
+                      totalAssets: 1050,
+                      currency: 'USD',
+                      deposits: [
+                        TimeDeposit(
+                          id: 'active',
+                          principal: 1000,
+                          annualRate: 5,
+                          startDate: DateTime.now(),
+                          durationMonths: 12,
+                          currency: 'USD',
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            );
+            await tester.pumpAndSettle();
+            final wallet = tester.getRect(find.byType(SummaryCardFrame));
+            final walletLabel = tester.getRect(
+              find.text(L10n.t('depositMonthlySummary')),
+            );
+            expect(
+              tester.getSize(find.byType(PortfolioSummaryContent)).width,
+              cryptoWidth,
+            );
+            expect(wallet.height, closeTo(frame.height, .01));
+            expect(
+              walletLabel.top - wallet.top,
+              closeTo(cryptoLabel.top - frame.top, .01),
+            );
+            expect(
+              tester.getRect(find.text(r'$1,050.00')).top - wallet.top,
+              closeTo(cryptoAmount.top - frame.top, .01),
+            );
+          }
           await tester.pumpWidget(
             MaterialApp(
               theme: AppTheme.data(brightness),

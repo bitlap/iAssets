@@ -1,5 +1,5 @@
-• Beralih antara dompet dan kripto, kemudian buka semula aplikasi. Semak sama ada pilihan anda disimpan dan baki kedua-dua akaun dipaparkan semasa pindahan.
-• Pilih analisis daripada menu saham. Ejen yang dipautkan atau draf baharu sepatutnya dibuka. Pastikan draf tidak disimpan apabila anda kembali.
+• Tarik ke bawah dan pastikan hanya ejen yang dipilih dikemas kini. Semak penunjuk pemuatan dan masa kemas kini.
+• Eksport data penyelidikan sahaja dan import semula. Pastikan portfolio tidak berubah.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

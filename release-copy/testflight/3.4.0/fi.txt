@@ -1,5 +1,5 @@
-• Vaihda lompakosta kryptovaluuttoihin ja avaa sovellus uudelleen. Tarkista, että valinta säilyy ja että tilisiirrossa näkyvät molempien tilien saldot.
-• Valitse osakkeen valikosta analyysi. Linkitetyn agentin tai uuden luonnoksen pitäisi avautua. Tarkista, ettei luonnos tallennu, kun palaat takaisin.
+• Vedä alaspäin ja tarkista, että vain valittu agentti päivittyy. Tarkista latausilmaisin ja päivitysaika.
+• Vie pelkät analyysit ja tuo ne takaisin. Tarkista, että salkku säilyy ennallaan.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

@@ -698,28 +698,36 @@ final class ExploreBridge {
 }
 
 
-/// Separate namespace from exchange keys, never synchronized or migrated.
+/// Existing device-only keys stay local until the user tests and saves again.
 private enum ExploreCredential {
   static func perform(_ operation: String, account: String, value: String?) throws -> String? {
-    let query: [String: Any] = [
+    var query: [String: Any] = [
       kSecClass as String: kSecClassGenericPassword,
       kSecAttrService as String: "org.bitlap.assets.explore.models",
       kSecAttrAccount as String: account,
       kSecAttrSynchronizable as String: false
     ]
+    let local = query
+    query[kSecAttrSynchronizable as String] = true
     var status: OSStatus
     switch operation {
     case "saveKey":
       guard let value, !value.isEmpty else { throw CocoaError(.coderInvalidValue) }
       let attributes: [String: Any] = [
-        kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlockedThisDeviceOnly,
+        kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlocked,
         kSecValueData as String: Data(value.utf8)
       ]
       status = SecItemUpdate(query as CFDictionary, attributes as CFDictionary)
       if status == errSecItemNotFound {
         status = SecItemAdd(query.merging(attributes) { _, new in new } as CFDictionary, nil)
       }
+      if status == errSecSuccess {
+        let cleanup = SecItemDelete(local as CFDictionary)
+        guard cleanup == errSecSuccess || cleanup == errSecItemNotFound else { throw CocoaError(.fileWriteUnknown) }
+      }
     case "deleteKey":
+      let cleanup = SecItemDelete(local as CFDictionary)
+      guard cleanup == errSecSuccess || cleanup == errSecItemNotFound else { throw CocoaError(.fileWriteUnknown) }
       status = SecItemDelete(query as CFDictionary)
       if status == errSecItemNotFound { return nil }
     case "readKey", "hasKey":
@@ -727,7 +735,13 @@ private enum ExploreCredential {
       request[kSecMatchLimit as String] = kSecMatchLimitOne
       if operation == "readKey" { request[kSecReturnData as String] = true }
       var item: CFTypeRef?
+      // An existing local credential takes precedence until explicitly replaced.
+      request[kSecAttrSynchronizable as String] = false
       status = SecItemCopyMatching(request as CFDictionary, &item)
+      if status == errSecItemNotFound {
+        request[kSecAttrSynchronizable as String] = true
+        status = SecItemCopyMatching(request as CFDictionary, &item)
+      }
       if status == errSecItemNotFound { return nil }
       if status == errSecSuccess {
         if operation == "hasKey" { return "" }

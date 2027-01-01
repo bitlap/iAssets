@@ -282,7 +282,7 @@ class _ForecastState extends State<_ForecastPage> {
     onHorizontalDragUpdate: (_) {},
     child: AppFilterTabs<int>(
       prefix: 'forecast-mode',
-      nested: true,
+      level: AppFilterLevel.secondary,
       options: const [0, 1, 2],
       value: mode,
       label: (i) =>
@@ -318,7 +318,7 @@ class _ForecastState extends State<_ForecastPage> {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
                   color: (test ? back : months) == n
-                      ? AppColors.accent.withValues(alpha: .13)
+                      ? AppColors.periodSelectedTint
                       : null,
                 ),
                 child: Text(
@@ -326,7 +326,7 @@ class _ForecastState extends State<_ForecastPage> {
                   textAlign: TextAlign.center,
                   style: TextStyles.body13.copyWith(
                     color: (test ? back : months) == n
-                        ? AppColors.accent
+                        ? AppColors.filterSelectedText
                         : AppColors.textSecondary,
                   ),
                 ),

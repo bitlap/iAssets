@@ -1,3 +1,5 @@
+import 'app_filter_tabs.dart';
+import '../../l10n/l10n.dart';
 import 'app_option_tile.dart';
 
 import 'dart:convert';
@@ -16,14 +18,40 @@ import '../pro/pro_page.dart';
 class BackupDialog extends StatefulWidget {
   final BuildContext? rootContext;
 
-  const BackupDialog({super.key, this.rootContext});
+  final BackupScope initialScope;
+  const BackupDialog({
+    super.key,
+    this.rootContext,
+    this.initialScope = BackupScope.all,
+  });
+
+  static Future<void> show(
+    BuildContext context, {
+    BackupScope initialScope = BackupScope.all,
+  }) async {
+    if (!await ensurePro(context, reason: ProReason.backup) ||
+        !context.mounted) {
+      return;
+    }
+    await showAppBottomSheet<void>(
+      context: context,
+      builder: (_) =>
+          BackupDialog(rootContext: context, initialScope: initialScope),
+    );
+  }
 
   @override
   State<BackupDialog> createState() => _BackupDialogState();
 }
 
 class _BackupDialogState extends State<BackupDialog> {
-  bool _hasBackup = false;
+  late BackupScope _scope = widget.initialScope;
+  String _label(BackupScope scope) => L10n.t(switch (scope) {
+    BackupScope.all => 'backupScopeAll',
+    BackupScope.assets => 'backupScopeAssets',
+    BackupScope.research => 'exploreTitle',
+  });
+  BackupScope? _rollback;
 
   @override
   void initState() {
@@ -32,9 +60,9 @@ class _BackupDialogState extends State<BackupDialog> {
   }
 
   Future<void> _checkBackup() async {
-    final has = await BackupService.hasRollbackBackup();
+    final has = await BackupService.rollbackScope();
     if (mounted) {
-      setState(() => _hasBackup = has);
+      setState(() => _rollback = has);
     }
   }
 
@@ -42,28 +70,64 @@ class _BackupDialogState extends State<BackupDialog> {
   Widget build(BuildContext context) {
     return AppActionSheet(
       title: StockConfig.backupTitle,
-      child: AppOptionList(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          AppSheetAction(
-            icon: Icons.upload_file_outlined,
-            title: StockConfig.backupExport,
-            subtitle: StockConfig.backupExportDesc,
-            onTap: _handleExport,
+          const SizedBox(height: 8),
+          AppFilterTabs<BackupScope>(
+            prefix: 'backup-scope',
+            options: BackupScope.values,
+            value: _scope,
+            label: _label,
+            onChanged: (scope) => setState(() => _scope = scope),
           ),
-          AppSheetAction(
-            icon: Icons.download_outlined,
-            title: StockConfig.backupImport,
-            subtitle: StockConfig.backupImportDesc,
-            onTap: _handleImport,
+          const SizedBox(height: 8),
+          AppOptionList(
+            children: [
+              AppSheetAction(
+                icon: Icons.upload_file_outlined,
+                title: StockConfig.backupExport,
+                subtitle: switch (_scope) {
+                  BackupScope.all => StockConfig.backupExportDesc,
+                  BackupScope.assets => [
+                    'tabStock',
+                    'institutionWalletType',
+                    'profitChartTitle',
+                    'settingsTitle',
+                  ].map(L10n.t).join(' · '),
+                  BackupScope.research => [
+                    'exploreAgents',
+                    'exploreFeed',
+                    'exploreModel',
+                    'reportHistory',
+                    'exploreNotes',
+                  ].map(L10n.t).join(' · '),
+                },
+                onTap: _handleExport,
+              ),
+              AppSheetAction(
+                icon: Icons.download_outlined,
+                title: StockConfig.backupImport,
+                subtitle: switch (_scope) {
+                  BackupScope.all => StockConfig.backupImportDesc,
+                  BackupScope.assets => L10n.t('backupAssetsOnly'),
+                  BackupScope.research =>
+                    "${L10n.t('backupReplaceResearch')} ${L10n.t('backupResearchOnly')}",
+                },
+                onTap: _handleImport,
+              ),
+              if (_rollback != null &&
+                  (_scope == BackupScope.all || _scope == _rollback))
+                AppSheetAction(
+                  icon: Icons.restore,
+                  title: StockConfig.backupRollback,
+                  subtitle:
+                      '${_label(_rollback!)} · ${StockConfig.backupRollbackDesc}',
+                  destructive: true,
+                  onTap: _handleRollback,
+                ),
+            ],
           ),
-          if (_hasBackup)
-            AppSheetAction(
-              icon: Icons.restore,
-              title: StockConfig.backupRollback,
-              subtitle: StockConfig.backupRollbackDesc,
-              destructive: true,
-              onTap: _handleRollback,
-            ),
         ],
       ),
     );
@@ -76,7 +140,7 @@ class _BackupDialogState extends State<BackupDialog> {
 
     final now = DateTime.now();
     final defaultName =
-        'iassets_backup_${now.year}'
+        'iassets_backup_${_scope.name}_${now.year}'
         '${now.month.toString().padLeft(2, '0')}'
         '${now.day.toString().padLeft(2, '0')}_'
         '${now.hour.toString().padLeft(2, '0')}'
@@ -96,7 +160,11 @@ class _BackupDialogState extends State<BackupDialog> {
     bool ok;
     Object? exportError;
     try {
-      ok = await BackupService.exportToFile(targetPath, throwOnError: true);
+      ok = await BackupService.exportToFile(
+        targetPath,
+        scope: _scope,
+        throwOnError: true,
+      );
     } catch (error) {
       exportError = error;
       ok = false;
@@ -111,7 +179,9 @@ class _BackupDialogState extends State<BackupDialog> {
       CenterToast.failure(
         parentCtx,
         exportError ?? StateError('export'),
-        message: StockConfig.backupExportFail,
+        message: exportError is EmptyResearchBackup
+            ? StockConfig.backupNoData
+            : StockConfig.backupExportFail,
       );
     }
   }
@@ -129,8 +199,20 @@ class _BackupDialogState extends State<BackupDialog> {
     try {
       final data = jsonDecode(await File(selectedPath).readAsString());
       if (data is! Map<String, dynamic> ||
-          !BackupService.validateImportData(data) ||
-          !await BackupService.importAll(data, throwOnError: true)) {
+          !BackupService.validateImportData(data)) {
+        throw const FormatException('Invalid backup');
+      }
+      if (BackupService.contents(data, _scope) == null) {
+        if (parentCtx.mounted) {
+          CenterToast.error(parentCtx, L10n.t('backupMissingScope'));
+        }
+        return;
+      }
+      if (!await BackupService.importAll(
+        data,
+        scope: _scope,
+        throwOnError: true,
+      )) {
         throw const FormatException('Invalid backup');
       }
     } catch (e) {
@@ -150,7 +232,7 @@ class _BackupDialogState extends State<BackupDialog> {
     final confirmed = await ConfirmDeleteDialog.show(
       context,
       title: StockConfig.backupRollback,
-      content: StockConfig.backupRollbackConfirm,
+      content: '${_label(_rollback!)}\n${StockConfig.backupRollbackConfirm}',
       confirmText: StockConfig.btnConfirmRollback,
       icon: Icons.restore,
     );
@@ -161,7 +243,10 @@ class _BackupDialogState extends State<BackupDialog> {
 
     final bool ok;
     try {
-      ok = await BackupService.rollbackFromBackup(throwOnError: true);
+      ok = await BackupService.rollbackFromBackup(
+        scope: _rollback!,
+        throwOnError: true,
+      );
     } catch (e) {
       if (!parentCtx.mounted) return;
       CenterToast.failure(

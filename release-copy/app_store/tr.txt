@@ -15,7 +15,7 @@ Tarihe göre toplam varlık değerini görmek için genel bakış grafiğine dok
 
 Gizlilik ve güvenlik
 • Kayıt gerekmez. Sistemin iCloud Anahtar Zinciri açıkken kimlik bilgileri aynı Apple Hesabını kullanan aygıtlar arasında eşzamanlanabilir. Geliştirici sunucularına gönderilmez veya JSON dışa aktarımlarına dahil edilmez. Uygulamayı Face ID / Touch ID ile kilitleyin ve tutarları tek dokunuşla gizleyin.
-• Hisseleri (özel görseller dahil), kâr/zarar geçmişini, elle girilen varlıkları ve ayarları iCloud ile eşzamanlayın.
+• Portföyünüzü ve ayarlarınızı iCloud ile eşzamanlayabilirsiniz. Araştırma eşzamanlaması varsayılan olarak kapalıdır.
 
 iPhone ve iPad’de
 • Ana Ekran ve Kilitli Ekran araç takımlarıyla varlık özetinizi hızla kontrol edin. Koyu mod da desteklenir.

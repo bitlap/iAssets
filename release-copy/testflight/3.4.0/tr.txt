@@ -1,5 +1,5 @@
-• Cüzdan ve kripto para görünümleri arasında geçiş yapıp uygulamayı yeniden açın. Seçiminizin korunduğunu ve aktarım sırasında iki hesabın da bakiyesinin göründüğünü kontrol edin.
-• Hisse menüsünden analizi seçin. Bağlı aracı veya yeni bir taslak açılmalı. Geri döndüğünüzde taslak kaydedilmemeli.
+• Aşağı çektiğinizde yalnızca seçili aracının yenilendiğini doğrulayın. Yükleme göstergesini ve güncelleme saatini kontrol edin.
+• Yalnızca araştırma verilerini dışa aktarıp yeniden içe aktarın. Portföyünüzün değişmediğini doğrulayın.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler hesap verilerini içeren biçim 4 yedeklerini içe aktaramaz. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

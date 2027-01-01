@@ -1,5 +1,5 @@
-• Comută între portofel și criptomonede și redeschide aplicația. Verifică dacă opțiunea se păstrează și dacă la transfer apar soldurile ambelor conturi.
-• Alege analiza din meniul acțiunii. Ar trebui să se deschidă agentul asociat sau o schiță nouă. Verifică dacă schița este eliminată când revii.
+• Trage în jos și verifică dacă se actualizează doar agentul selectat. Verifică indicatorul de încărcare și ora actualizării.
+• Exportă și importă din nou doar analizele. Verifică dacă portofoliul a rămas neschimbat.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

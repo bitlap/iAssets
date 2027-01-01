@@ -83,7 +83,8 @@ const Map<String, String> stringsPtPt = {
   "refreshOnOpen": "Ao abrir",
   "reportNews": "Notícias",
   "noteMemory": "Memória de longo prazo",
-  "removeModelKey": "A chave de API neste dispositivo também será apagada.",
+  "removeModelKey":
+      "A chave de API e as cópias sincronizadas também serão eliminadas.",
   "removeModel": "Remover modelo",
   "unlinkModelAgents": "Apenas desassociar",
   "deleteReport": "Apagar relatório",
@@ -108,7 +109,6 @@ const Map<String, String> stringsPtPt = {
   "memoryTimeline": "Histórico de fontes",
   "memoryClear": "Limpar arquivo de notícias",
   "memoryClearHint": "Apagar notícias e temas acompanhados? Os relatórios e notas serão mantidos.",
-  "memoryKey": "A chave é guardada apenas no Porta-chaves deste dispositivo.",
   "demoResearch": "Experimentar a análise com IA",
   "demoMacroRates": "Com juros de 4%, o crédito continua caro.",
   "demoMacroInflation": "A inflação subjacente caiu de 3,2% para 2,8%. Um mês não basta para prever um corte de juros.",
@@ -984,9 +984,16 @@ const Map<String, String> stringsPtPt = {
   "backupTitle": "Backup de dados",
   "backupExport": "Exportar dados",
   "backupImport": "Importar dados",
-  "backupExportDesc":
-      "Exporte todas as posições, registos e definições como um ficheiro JSON",
-  "backupImportDesc": "O restauro a partir de JSON substitui os dados atuais. Importar posições reinicia o gráfico de hoje.",
+  "backupScopeAll": "Tudo",
+  "backupScopeAssets": "Carteira",
+  "backupAssetsOnly":
+      "Substitui apenas os dados da carteira e mantém as análises.",
+  "backupResearchOnly": "Não inclui chaves de API. Após a importação, volte a autorizar e testar os modelos.",
+  "backupMissingScope": "O ficheiro não contém os dados selecionados.",
+  "backupReplaceResearch": "Substitui apenas as análises e mantém a carteira.",
+  "researchSyncScope": "Sincronize agentes, fontes, definições dos modelos e análises. O Porta-chaves sincroniza as chaves separadamente.",
+  "backupExportDesc": "Exporte a carteira, os gráficos de ganhos e perdas, as definições e as análises sem chaves de API.",
+  "backupImportDesc": "Substitua os dados incluídos no ficheiro JSON. Após importar análises, volte a autorizar os modelos.",
   "backupExportSuccess": "Exportação bem-sucedida",
   "backupImportSuccess": "Importação bem-sucedida",
   "backupImportConfirm":

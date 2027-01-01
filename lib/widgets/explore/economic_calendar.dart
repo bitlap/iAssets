@@ -1,7 +1,7 @@
 part of 'explore_page.dart';
 
-void _openCalendar(BuildContext context, ResearchDesk desk) {
-  ResearchNavigation.of(context).push<void>(
+void _openCalendar(ResearchNavigation navigation, ResearchDesk desk) {
+  navigation.push<void>(
     'bls-calendar',
     (_) => EconomicCalendarPage(
       EconomicCalendar(desk.archive.db),

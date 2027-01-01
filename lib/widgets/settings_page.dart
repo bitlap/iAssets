@@ -1,3 +1,7 @@
+import 'dart:io' show Platform;
+
+import '../services/icloud_storage.dart';
+import '../ai/storage/research_store.dart';
 import 'stock/market_hours_page.dart';
 import 'common/scroll_edges.dart';
 import '../services/platform/cloud_backend.dart';
@@ -69,6 +73,7 @@ class _SettingsPageState extends State<SettingsPage> {
   bool _isSortExpanded = false;
   String _selectedSortColumn = 'holdings';
   bool _isSortAscending = false;
+  bool _syncResearch = false;
   bool _syncSettings = SettingsService.cachedSyncEnabled;
   bool _isFeeExpanded = false;
   String _selectedFeeType = SettingsService.feeTypePercentage;
@@ -134,6 +139,7 @@ class _SettingsPageState extends State<SettingsPage> {
     final sortColumn = await SettingsService.getSortColumn();
     final sortAscending = await SettingsService.getSortAscending();
     final syncSettings = await SettingsService.getSyncSettings();
+    final syncResearch = Platform.isIOS && await ResearchTransfer.enabled();
     final feeType = await SettingsService.getDefaultFeeType();
     final feeValue = await SettingsService.getDefaultFeeValue();
     final language = await SettingsService.getPreferredLanguage();
@@ -145,6 +151,7 @@ class _SettingsPageState extends State<SettingsPage> {
         _selectedSortColumn = sortColumn;
         _isSortAscending = sortAscending;
         _syncSettings = syncSettings;
+        _syncResearch = syncResearch;
         _selectedFeeType = feeType;
         _feeValueController.text = feeValue > 0
             ? CurrencyUtil.formatInput(feeValue)
@@ -897,6 +904,36 @@ class _SettingsPageState extends State<SettingsPage> {
             ),
           ),
           if (!_loadingSettings && _syncSettings) ...[
+            if (Platform.isIOS) ...[
+              _buildGroupDivider(),
+              ListTile(
+                minTileHeight: AppOptionSpacing.height,
+                minVerticalPadding: AppOptionSpacing.vertical,
+                horizontalTitleGap: 10,
+                minLeadingWidth: 32,
+                contentPadding: const EdgeInsetsDirectional.fromSTEB(
+                  14,
+                  0,
+                  8,
+                  0,
+                ),
+                leading: _settingsIcon(
+                  Icons.auto_awesome_outlined,
+                  AppColors.accent,
+                ),
+                title: SettingsLabel(
+                  L10n.t('exploreTitle'),
+                  detail: L10n.t('researchSyncScope'),
+                ),
+                trailing: appSwitch(
+                  value: _syncResearch,
+                  onChanged: (value) => _runSetting(() async {
+                    await IcloudStorage.configureResearchSync(value);
+                    if (mounted) setState(() => _syncResearch = value);
+                  }),
+                ),
+              ),
+            ],
             _buildGroupDivider(),
             _buildGroupItem(
               icon: Icons.sync,

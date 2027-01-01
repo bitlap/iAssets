@@ -98,7 +98,7 @@ class ResearchDesk extends ChangeNotifier {
   final automationErrors = <(String, ReportKind), ResearchFailure>{};
   void _reportStateChanged() => notifyListeners();
   bool automating(String id) => _automating.contains(id);
-  final _busy = <String>{};
+  final _busy = <String, Completer<void>>{};
   final _retrying = <String, String>{};
   bool retrying(String agent, String source) => _retrying[agent] == source;
   final _progress = <String, FeedRefreshProgress>{};
@@ -118,12 +118,15 @@ class ResearchDesk extends ChangeNotifier {
   // Flush only once the last participant has committed its updates.
   _AlertBatch _feedAlerts = _AlertBatch();
   int _feedPasses = 0;
+  // Do not retry a failed URL for every subscriber in the same refresh pass.
+  final _passFailures = <String, ResearchFailure>{};
   Future<void> _withFeedAlerts(Future<void> Function(_AlertBatch) run) async {
     _feedPasses++;
     try {
       await run(_feedAlerts);
     } finally {
       if (--_feedPasses == 0) {
+        _passFailures.clear();
         final completed = _feedAlerts;
         _feedAlerts = _AlertBatch();
         await _sendFeeds(completed);
@@ -204,7 +207,23 @@ class ResearchDesk extends ChangeNotifier {
     notifyListeners();
   }
 
-  bool busy(String id) => _busy.contains(id);
+  final transferRevision = ValueNotifier<int>(0);
+  bool get working => _busy.isNotEmpty;
+  Future<void> reloadTransferred() async {
+    if (transient) return;
+    if (_ready != null) {
+      await _ready;
+      final fresh = await archive.load();
+      _journals
+        ..clear()
+        ..addAll(fresh);
+      _syncBadge();
+      notifyListeners();
+    }
+    transferRevision.value++;
+  }
+
+  bool busy(String id) => _busy.containsKey(id);
   Journal journal(String id) => _journals.putIfAbsent(id, Journal.new);
   Future<void> load() => _ready ??= _load().catchError((Object e) {
     _ready = null;
@@ -578,20 +597,46 @@ class ResearchDesk extends ChangeNotifier {
     ),
   );
 
+  DateTime? lastNewsUpdate(String agentId) {
+    final checked = _journals[agentId]?.checked;
+    if (checked == null || checked.isEmpty) return null;
+    return DateTime.fromMillisecondsSinceEpoch(
+      checked.values.reduce((a, b) => a > b ? a : b),
+    );
+  }
+
+  // A pull also works with automatic updates off, but respects the feed TTL.
+  Future<void> refreshWorkspace(ResearchAgent agent) {
+    // Join an automatic refresh for this agent instead of silently ignoring the pull.
+    final running = _busy[agent.id];
+    if (running != null) return running.future;
+    if (transient ||
+        agent.plan.sources.isEmpty ||
+        generatingReport(agent.id) ||
+        automating(agent.id)) {
+      return Future.value();
+    }
+    return _withFeedAlerts((batch) => _refresh(batch, agent, workspace: true));
+  }
+
   Future<void> _refresh(
     _AlertBatch batch,
     ResearchAgent a, {
+    bool workspace = false,
     bool manual = false,
     bool onOpen = false,
     String? sourceId,
     DateTime? deadline,
   }) async {
     if (transient ||
-        (!manual && (a.plan.paused || (!onOpen && a.plan.hours == 0))) ||
-        !_busy.add(a.id)) {
+        (!manual &&
+            !workspace &&
+            (a.plan.paused || (!onOpen && a.plan.hours == 0))) ||
+        busy(a.id)) {
       return;
     }
-    final foreground = manual || onOpen;
+    _busy[a.id] = Completer<void>();
+    final foreground = manual || onOpen || workspace;
     final interval = Duration(hours: a.plan.hours == 0 ? 24 : a.plan.hours)
         .inMilliseconds;
     var completed = 0, added = 0;
@@ -693,12 +738,22 @@ class ResearchDesk extends ChangeNotifier {
                   interval: effectiveInterval(feed),
                 );
           if (!valid()) return;
-          final items =
-              cached ??
-              await _requests.putIfAbsent(
+          Future<FeedBatch> request() async {
+            if (_passFailures[key] case final failure?) throw failure;
+            try {
+              return await _requests.putIfAbsent(
                 key,
                 () => owned = _fetch(feed, valid, deadline),
               );
+            } catch (error) {
+              if (valid() && error is! _SubscriptionChanged) {
+                _passFailures[key] = ResearchFailure.from(error);
+              }
+              rethrow;
+            }
+          }
+
+          final items = cached ?? await request();
           final local = _forSubscription(items, feed);
           final now = items.fetched;
           if (!valid()) return;
@@ -767,7 +822,7 @@ class ResearchDesk extends ChangeNotifier {
       if (foreground && (!valid() || completed != total)) {
         _progress.remove(a.id);
       }
-      _busy.remove(a.id);
+      _busy.remove(a.id)?.complete();
       notifyListeners();
     }
   }

@@ -31,12 +31,12 @@ class AppSlidingTabTrack extends StatelessWidget {
 
   final Widget child;
 
-  static BoxDecoration get nestedSelectionDecoration => BoxDecoration(
-    color: AppColors.isDark ? AppColors.surfaceElevated : Colors.white,
+  static Color get trackColor =>
+      AppColors.isDark ? AppColors.darkPanel : AppColors.surfaceMuted;
+
+  static BoxDecoration get secondarySelectionDecoration => BoxDecoration(
+    color: Color.alphaBlend(AppColors.filterSelectedTint, trackColor),
     borderRadius: selectionRadius,
-    boxShadow: const [
-      BoxShadow(color: Color(0x20000000), blurRadius: 4, offset: Offset(0, 1)),
-    ],
   );
 
   static BoxDecoration get selectionDecoration => BoxDecoration(
@@ -88,10 +88,7 @@ class AppSlidingTabTrack extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: AppColors.isDark ? AppColors.darkPanel : AppColors.surfaceMuted,
-      borderRadius: trackRadius,
-    ),
+    decoration: BoxDecoration(color: trackColor, borderRadius: trackRadius),
     child: ClipRRect(borderRadius: trackRadius, child: child),
   );
 }

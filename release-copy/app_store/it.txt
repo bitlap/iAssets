@@ -15,7 +15,7 @@ Tocca il grafico di riepilogo o trascina il dito per vedere il valore totale deg
 
 Privacy e sicurezza
 • Nessuna registrazione. Con il portachiavi iCloud di sistema attivo, le credenziali possono sincronizzarsi tra dispositivi con lo stesso Apple Account. Non vengono inviate ai server dello sviluppatore né incluse nelle esportazioni JSON. Proteggi l’app con Face ID / Touch ID e nascondi gli importi con un tocco.
-• Sincronizza azioni (incluse le immagini personalizzate), storico profitti/perdite, beni manuali e impostazioni tramite iCloud.
+• Puoi sincronizzare portafoglio e impostazioni con iCloud. La sincronizzazione delle analisi è disattivata di default.
 
 Su iPhone e iPad
 • Consulta il patrimonio con i widget della schermata Home e della schermata di blocco. Puoi anche usare la modalità scura.

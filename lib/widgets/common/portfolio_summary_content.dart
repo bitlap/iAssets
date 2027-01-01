@@ -134,7 +134,10 @@ class PortfolioSummaryContent extends StatelessWidget {
               ),
             ],
           ),
-        if (metrics != null) ...[const SizedBox(height: 8), metrics!],
+        if (metrics != null) ...[
+          const SizedBox(height: AppLayout.sectionGap),
+          metrics!,
+        ],
         if (chart != null) ...[
           const SizedBox(height: TrendLayout.plotGap),
           chart!,
@@ -144,7 +147,10 @@ class PortfolioSummaryContent extends StatelessWidget {
             incomplete: incomplete,
             usesExchangeRates: usesExchangeRates,
           ),
-        if (footer != null) ...[const SizedBox(height: 4), footer!],
+        if (footer != null) ...[
+          const SizedBox(height: AppLayout.listItemGap),
+          footer!,
+        ],
       ],
     );
   }

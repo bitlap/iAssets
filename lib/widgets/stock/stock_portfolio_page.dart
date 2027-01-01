@@ -2395,16 +2395,8 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   /// 打开数据备份弹窗
   Future<void> _showBackupDialog() async {
     if (_demo != null) return;
-    if (!await ensurePro(context, reason: ProReason.backup) || !mounted) return;
     collapseExpandedStock();
-    showAppBottomSheet<void>(
-      context: context,
-      builder: (dialogContext) => BackupDialog(
-        // 传入页面的 context（而非弹窗自身的 context），
-        // 保证关闭备份弹窗后仍可用它打开文件浏览器等后续弹窗
-        rootContext: context,
-      ),
-    );
+    await BackupDialog.show(context);
   }
 
   /// 打开全屏设置页面
@@ -2605,8 +2597,10 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                     ),
                     child: CompanyActionNotice(item: hint),
                   ),
-                const SizedBox(height: AppLayout.portfolioControlGap),
+                if (stocks.isNotEmpty)
+                  const SizedBox(height: AppLayout.portfolioControlGap),
                 StockListHeader(
+                  emptyPortfolio: stocks.isEmpty,
                   accountFilter: _hasAccounts
                       ? TradingAccountFilter(
                           value: _account,

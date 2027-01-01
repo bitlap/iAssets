@@ -83,7 +83,8 @@ const Map<String, String> stringsFr = {
   "refreshOnOpen": "À l’ouverture",
   "reportNews": "Actualités",
   "noteMemory": "Mémoire à long terme",
-  "removeModelKey": "La clé API de cet appareil sera aussi supprimée.",
+  "removeModelKey":
+      "La clé API et ses copies synchronisées seront également supprimées.",
   "removeModel": "Supprimer le modèle",
   "unlinkModelAgents": "Dissociation uniquement",
   "deleteReport": "Supprimer le rapport",
@@ -108,7 +109,6 @@ const Map<String, String> stringsFr = {
   "memoryTimeline": "Historique des sources",
   "memoryClear": "Effacer les actualités",
   "memoryClearHint": "Supprimer les actualités et sujets suivis ? Les rapports et notes seront conservés.",
-  "memoryKey": "Clé enregistrée uniquement dans le trousseau de cet appareil.",
   "demoResearch": "Essayer l’analyse par IA",
   "demoMacroRates": "À 4 %, les taux maintiennent un coût du crédit élevé.",
   "demoMacroInflation": "L’inflation sous-jacente recule de 3,2 % à 2,8 %. Un mois ne permet pas de dater une baisse des taux.",
@@ -981,8 +981,17 @@ const Map<String, String> stringsFr = {
   "backupTitle": "Sauvegarde des données",
   "backupExport": "Exporter des données",
   "backupImport": "Importer des données",
-  "backupExportDesc": "Exportez toutes les positions, enregistrements et paramètres sous forme de fichier JSON",
-  "backupImportDesc": "Restaurer le fichier JSON écrase les données actuelles. L’importation de positions réinitialise le graphique du jour.",
+  "backupScopeAll": "Tout",
+  "backupScopeAssets": "Portefeuille",
+  "backupAssetsOnly":
+      "Remplacer uniquement le portefeuille et conserver les analyses.",
+  "backupResearchOnly": "Sans clés API. Après l’import, autorisez à nouveau les modèles et testez-les.",
+  "backupMissingScope": "Le fichier ne contient pas les données sélectionnées.",
+  "backupReplaceResearch":
+      "Remplacer uniquement les analyses et conserver le portefeuille.",
+  "researchSyncScope": "Synchronisez les agents, les sources, les réglages des modèles et les analyses. Le trousseau synchronise les clés séparément.",
+  "backupExportDesc": "Exportez le portefeuille, les gains et pertes, les réglages et les analyses sans les clés API.",
+  "backupImportDesc": "Remplacez les données figurant dans le fichier JSON. Après avoir importé des analyses, autorisez à nouveau les modèles.",
   "backupExportSuccess": "Exportation réussie",
   "backupImportSuccess": "Importation réussie",
   "backupImportConfirm":

@@ -1,5 +1,5 @@
-• Alterne entre a carteira e as criptomoedas e volte a abrir a app. Confirme que a escolha se mantém e verifique os saldos das duas contas ao fazer uma transferência.
-• No menu da ação, escolha a opção de análise. Deve abrir-se o agente associado ou um novo rascunho. Ao voltar atrás, o rascunho deve ser descartado.
+• Puxe para baixo e confirme que só o agente selecionado é atualizado. Verifique o indicador de carregamento e a hora da atualização.
+• Exporte e volte a importar apenas as análises. Confirme que a carteira não sofreu alterações.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

@@ -44,11 +44,7 @@ void main() {
     'dividendRecords': dividendRecordsToJson({
       symbol: [dividend()],
     }),
-    'settings': {
-      'default_currency': 'HKD',
-      'sync_settings': false,
-      'theme_mode': 'dark',
-    },
+    'settings': {'default_currency': 'HKD', 'theme_mode': 'dark'},
     'assets': assetsToJson([
       CashAccount(
         id: 'cash',
@@ -148,7 +144,7 @@ void main() {
     }
   });
 
-  test('普通备份保留收盘补录，不导出盘中点或基线', () async {
+  test('普通备份保留收盘补录、盘中点和基线', () async {
     for (final amount in [10.0, 15.0]) {
       await IcloudStorage.recordProfitIfNeeded(
         amount,
@@ -168,11 +164,11 @@ void main() {
     ]);
     final backup = await BackupService.exportAll();
     final history = backup['profitHistory'] as Map;
-    expect(history['intraday'], isEmpty);
-    expect(history['baselines'], isEmpty);
+    expect(history['intraday'], isNotEmpty);
+    expect(history['baselines'], isNotEmpty);
     expect((history['daily'] as List).single['holdingProfit'], 30);
     expect(await BackupService.importAll(backup, throwOnError: true), isTrue);
-    expect((await IcloudStorage.loadTodayProfit()).baseline, isNull);
+    expect((await IcloudStorage.loadTodayProfit()).baseline, 10);
     final restored = await StockDataManager.loadDailyProfitHistory();
     expect(restored.single.holdingAmount(true), 35);
     await IcloudStorage.recordProfitIfNeeded(
@@ -189,63 +185,67 @@ void main() {
     );
   });
 
-  test('external backup restores daily history only, even for legacy intraday data', () async {
-    final profit = {
-      'daily': [
-        {'time': '2026-12-11T14:00:00.000Z', 'totalProfit': -12.0},
-        {
-          'time': '2026-12-12T14:00:00.000Z',
-          'totalProfit': -10.0,
-          'holdingProfit': -3.0,
-          'holdingDividends': 5.0,
-        },
-      ],
-      'intraday': [
-        {'time': '2026-12-13T14:00:00.000Z', 'totalProfit': 20.0},
-      ],
-      'baselines': [
-        {'day': '2026-12-13', 'baseline': 5.0, 'currency': 'USD'},
-      ],
-    };
-    await IcloudStorage.importProfitHistory(profit);
-    final backup = await BackupService.exportAll();
-    final portable = {...profit, 'intraday': [], 'baselines': []};
-    expect(backup['profitHistory'], portable);
-    expect((backup['syncRecovery'] as Map).containsKey('profits'), isTrue);
-    await IcloudStorage.importProfitHistory({
-      'daily': [],
-      'intraday': [],
-      'baselines': [],
-    });
-    expect(await BackupService.importAll(backup, throwOnError: true), isTrue);
-    expect(await IcloudStorage.exportProfitHistory(), portable);
-    await IcloudStorage.recordProfitIfNeeded(100, 'USD');
-    expect(
-      await BackupService.importAll({
-        ...backup,
-        'profitHistory': profit,
-      }, throwOnError: true),
-      isTrue,
-    );
-    expect(await IcloudStorage.exportProfitHistory(), portable);
-    await IcloudStorage.recordProfitIfNeeded(100, 'USD');
-    expect(await BackupService.importAll(bundle('OLD', 20)), isTrue);
-    expect(await IcloudStorage.exportProfitHistory(), portable);
-    final rollback = File('${dir.path}/backup.bak');
-    final previous = await rollback.readAsString();
-    expect(
-      await BackupService.importAll({
-        'version': 2,
-        'profitHistory': {'daily': 'bad', 'intraday': [], 'baselines': []},
-      }),
-      isFalse,
-    );
-    expect(await rollback.readAsString(), previous);
-    expect(await IcloudStorage.exportProfitHistory(), portable);
-  });
+  test(
+    'external backup restores intraday data and baselines when supplied',
+    () async {
+      final profit = {
+        'daily': [
+          {'time': '2026-12-11T14:00:00.000Z', 'totalProfit': -12.0},
+          {
+            'time': '2026-12-12T14:00:00.000Z',
+            'totalProfit': -10.0,
+            'holdingProfit': -3.0,
+            'holdingDividends': 5.0,
+          },
+        ],
+        'intraday': [
+          {'time': '2026-12-13T14:00:00.000Z', 'totalProfit': 20.0},
+        ],
+        'baselines': [
+          {'day': '2026-12-13', 'baseline': 5.0, 'currency': 'USD'},
+        ],
+      };
+      await IcloudStorage.importProfitHistory(profit);
+      final backup = await BackupService.exportAll();
+      final portable = {...profit, 'intraday': [], 'baselines': []};
+      expect(backup['profitHistory'], profit);
+      expect((backup['syncRecovery'] as Map).containsKey('profits'), isTrue);
+      await IcloudStorage.importProfitHistory({
+        'daily': [],
+        'intraday': [],
+        'baselines': [],
+      });
+      expect(await BackupService.importAll(backup, throwOnError: true), isTrue);
+      expect(await IcloudStorage.exportProfitHistory(), profit);
+      await IcloudStorage.recordProfitIfNeeded(100, 'USD');
+      expect(
+        await BackupService.importAll({
+          ...backup,
+          'profitHistory': profit,
+        }, throwOnError: true),
+        isTrue,
+      );
+      expect(await IcloudStorage.exportProfitHistory(), profit);
+      await IcloudStorage.recordProfitIfNeeded(100, 'USD');
+      expect(await BackupService.importAll(bundle('OLD', 20)), isTrue);
+      expect(await IcloudStorage.exportProfitHistory(), portable);
+      final rollback = File('${dir.path}/backup.bak');
+      final previous = await rollback.readAsString();
+      expect(
+        await BackupService.importAll({
+          'version': 2,
+          'profitHistory': {'daily': 'bad', 'intraday': [], 'baselines': []},
+        }),
+        isFalse,
+      );
+      expect(await rollback.readAsString(), previous);
+      expect(await IcloudStorage.exportProfitHistory(), portable);
+    },
+  );
 
   test('export refuses anonymous replica files and nested paths inside system replica directories', () async {
     for (final name in [
+      'research_sync_state.json.replicas',
       'stock_state.json.replicas',
       'asset_sync_state.json.replicas',
       'settings_sync_state.json.replicas',

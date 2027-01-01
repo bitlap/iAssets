@@ -15,7 +15,7 @@ Tryck eller dra på översiktsdiagrammet för att se tillgångarnas totala värd
 
 Integritet och säkerhet
 • Ingen registrering krävs. När systemets iCloud-nyckelring är aktiverad kan inloggningsuppgifter synkas mellan enheter med samma Apple-konto. De skickas inte till utvecklarens servrar och ingår inte i JSON-exporter. Lås appen med Face ID / Touch ID och dölj belopp med ett tryck.
-• Synkronisera aktier (inklusive egna bilder), vinst-/förlusthistorik, manuella tillgångar och inställningar med iCloud.
+• Du kan synka portföljen och inställningarna via iCloud. Synkning av analyser är avstängd som standard.
 
 På iPhone och iPad
 • Se tillgångsöversikten med widgetar på hemskärmen och låsskärmen. Appen har även mörkt läge.

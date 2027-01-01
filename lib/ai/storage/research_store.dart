@@ -4,13 +4,23 @@ import 'dart:io';
 import 'package:sqlite3/sqlite3.dart' show Database;
 
 import 'research_database.dart';
+import 'report_store.dart';
+import '../research/research_journal.dart';
+import '../../services/serde/replicated_document.dart';
 import 'research_credential.dart';
+import '../models/model_calls.dart' show CallLimit;
 import '../feeds/feed_source.dart';
 import '../feeds/feed_catalog.dart';
+import '../feeds/starter_agents.dart';
+import '../feeds/company_agents.dart';
+import '../feeds/company_sources.dart';
+import '../../l10n/l10n.dart';
 
 import '../core/research_agent.dart';
 import '../core/research_plan.dart';
 import '../core/research_presets.dart';
+
+part 'research_transfer.dart';
 
 abstract interface class ResearchStore {
   Future<void> deleteAgents(Set<String> ids);
@@ -142,30 +152,29 @@ class SqliteResearchStore implements ResearchStore {
   }
 
   @override
-  Future<List<ResearchAgent>> load() => _db
-      .run((db) {
-        return [
-          for (final r in db.select(
-            'SELECT * FROM researchers ORDER BY ordinal',
-          ))
-            _restore(
-              jsonDecode(r['preferences']),
-              db.select(
-                'SELECT id,code,name,alias FROM agent_stocks WHERE agent=? ORDER BY ordinal',
-                [r['agent']],
-              ),
-              db.select(
-                'SELECT branch,address,purpose FROM feeds WHERE agent=? ORDER BY ordinal',
-                [r['agent']],
-              ),
-              db.select(
-                'SELECT content,created,note_id,revision,origin,remember FROM notes WHERE agent=? ORDER BY ordinal',
-                [r['agent']],
-              ),
-            ),
-        ];
-      })
-      .then(localizedAgents);
+  Future<List<ResearchAgent>> load() =>
+      _db.run(_readAgents).then(localizedAgents);
+
+  static List<ResearchAgent> _readAgents(Database db) {
+    return [
+      for (final r in db.select('SELECT * FROM researchers ORDER BY ordinal'))
+        _restore(
+          jsonDecode(r['preferences']),
+          db.select(
+            'SELECT id,code,name,alias FROM agent_stocks WHERE agent=? ORDER BY ordinal',
+            [r['agent']],
+          ),
+          db.select(
+            'SELECT branch,address,purpose FROM feeds WHERE agent=? ORDER BY ordinal',
+            [r['agent']],
+          ),
+          db.select(
+            'SELECT content,created,note_id,revision,origin,remember FROM notes WHERE agent=? ORDER BY ordinal',
+            [r['agent']],
+          ),
+        ),
+    ];
+  }
 
   static ResearchAgent _restore(
     Json data,
@@ -199,7 +208,23 @@ class SqliteResearchStore implements ResearchStore {
     FeedLibrary? library,
     List<ModelProfile>? models,
     bool onlyIfNew = false,
-  }) => _db.run((db) {
+  }) => _db.run(
+    (db) => _write(
+      db,
+      agents,
+      library: library,
+      models: models,
+      onlyIfNew: onlyIfNew,
+    ),
+  );
+
+  static void _write(
+    Database db,
+    List<ResearchAgent> agents, {
+    FeedLibrary? library,
+    List<ModelProfile>? models,
+    bool onlyIfNew = false,
+  }) {
     // Check in the same write transaction so two open windows cannot reseed.
     if (onlyIfNew &&
         db
@@ -281,7 +306,7 @@ class SqliteResearchStore implements ResearchStore {
       }
     }
     db.execute('INSERT OR IGNORE INTO settings VALUES(?)', ['initialized']);
-  });
+  }
 }
 
 /// Demo navigation must never load or modify the real research store.

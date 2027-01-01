@@ -15,7 +15,7 @@ Klepnutím nebo tažením po grafu přehledu zobrazíte celkovou hodnotu aktiv p
 
 Soukromí a zabezpečení
 • Bez registrace. Při zapnuté systémové Klíčence na iCloudu lze přihlašovací údaje synchronizovat mezi zařízeními se stejným účtem Apple. Neodesílají se na servery vývojáře ani se nezahrnují do exportů JSON. Chraňte aplikaci pomocí Face ID / Touch ID a skryjte částky jedním klepnutím.
-• Synchronizujte akcie (včetně vlastních obrázků), historii zisků a ztrát, ručně zadaná aktiva a nastavení přes iCloud.
+• Portfolio a nastavení můžete synchronizovat přes iCloud. Synchronizace analýz je ve výchozím nastavení vypnutá.
 
 Na iPhonu a iPadu
 • Prohlížejte přehled aktiv pomocí widgetů na ploše a zamčené obrazovce. K dispozici je i tmavý režim.
