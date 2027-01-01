@@ -18,7 +18,7 @@ Datenschutz und Sicherheit
 • Depot und Einstellungen lassen sich über iCloud synchronisieren. Die Synchronisierung der Analysen ist standardmäßig aus.
 
 Auf iPhone und iPad
-• Prüfen Sie Ihre Vermögensübersicht mit Widgets für Home- und Sperrbildschirm. Die App unterstützt den Dunkelmodus.
+• Widgets für Home- und Sperrbildschirm, auch im Dunkelmodus. Halte + gedrückt und wähle, was du hinzufügen möchtest.
 
 Vermögensprognose (Pro)
 • Schätzen Sie Ihr Vermögen für 3 Monate bis 5 Jahre anhand des Verlaufs ohne weitere Eingaben. Wählen Sie aus zehn Modellen, vergleichen Sie bis zu fünf gleichzeitig und prüfen Sie Prognosefehler anhand früherer Kontostände. Schätzwerte. Frühere Ergebnisse garantieren keine künftigen Ergebnisse.

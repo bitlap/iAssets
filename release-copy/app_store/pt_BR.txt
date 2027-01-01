@@ -18,7 +18,7 @@ Privacidade e segurança
 • Você pode sincronizar a carteira e os ajustes pelo iCloud. A sincronização das análises vem desativada.
 
 No iPhone e no iPad
-• Confira seus ativos com widgets na Tela de Início e na Tela Bloqueada. O app também oferece modo escuro.
+• Confira seus ativos com widgets na Tela de Início e na Tela Bloqueada. O app também oferece modo escuro. Toque e segure o botão + na parte inferior da tela para escolher o que adicionar.
 
 Projeção patrimonial (Pro)
 • Estime seu patrimônio de 3 meses a 5 anos com o histórico, sem inserir mais dados. Escolha entre dez modelos, compare até cinco de cada vez e verifique os erros com os saldos anteriores. Apenas estimativas. Resultados passados não garantem resultados futuros.

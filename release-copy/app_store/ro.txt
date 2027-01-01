@@ -18,7 +18,7 @@ Confidențialitate și securitate
 • Poți sincroniza portofoliul și configurările prin iCloud. Sincronizarea analizelor este dezactivată implicit.
 
 Pe iPhone și iPad
-• Consultă rapid activele cu widgeturi pe ecranul principal și pe ecranul blocat. Poți folosi și modul întunecat.
+• Consultă rapid activele cu widgeturi pe ecranul principal și pe ecranul blocat. Poți folosi și modul întunecat. Ține apăsat butonul + din partea de jos a ecranului pentru a alege ce vrei să adaugi.
 
 Prognoza activelor (Pro)
 • Estimează activele de la 3 luni la 5 ani din istoricul existent, fără date noi. Alege dintre zece modele, compară până la cinci simultan și verifică erorile față de soldurile trecute. Doar estimări. Rezultatele trecute nu garantează rezultate viitoare.

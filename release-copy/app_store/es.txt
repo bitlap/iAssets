@@ -18,7 +18,7 @@ Privacidad y seguridad
 • Puedes sincronizar tu cartera y los ajustes con iCloud. La sincronización de análisis está desactivada por defecto.
 
 En iPhone y iPad
-• Consulta tus activos con widgets para la pantalla de inicio y la pantalla de bloqueo. También puedes usar el modo oscuro.
+• Consulta tus activos con widgets para la pantalla de inicio y la pantalla de bloqueo. También puedes usar el modo oscuro. Mantén pulsado el botón + de la parte inferior para elegir qué añadir.
 
 Proyección patrimonial (Pro)
 • Estima tu patrimonio de 3 meses a 5 años usando tu historial sin añadir datos. Elige entre diez modelos, compara hasta cinco a la vez y comprueba sus errores con saldos anteriores. Solo estimaciones. Los resultados pasados no garantizan resultados futuros.

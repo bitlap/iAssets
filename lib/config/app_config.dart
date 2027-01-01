@@ -12,7 +12,8 @@ class AppConfig {
 
   // 应用信息
   static String get appName => L10n.t('appName');
-  static String appVersion = '1.0.0';
+  // 启动时由安装包版本覆盖，独立运行的界面使用源码版本。
+  static String appVersion = '3.4.0';
 
   // 默认币种
   static const String defaultCurrency = 'USD';

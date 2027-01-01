@@ -18,7 +18,7 @@ Soukromí a zabezpečení
 • Portfolio a nastavení můžete synchronizovat přes iCloud. Synchronizace analýz je ve výchozím nastavení vypnutá.
 
 Na iPhonu a iPadu
-• Prohlížejte přehled aktiv pomocí widgetů na ploše a zamčené obrazovce. K dispozici je i tmavý režim.
+• Prohlížejte přehled aktiv pomocí widgetů na ploše a zamčené obrazovce. K dispozici je i tmavý režim. Podržte tlačítko + dole na obrazovce a vyberte, co chcete přidat.
 
 Prognóza majetku (Pro)
 • Odhadněte majetek na 3 měsíce až 5 let podle historie bez dalších vstupů. Vyberte z deseti modelů, porovnejte až pět najednou a ověřte chyby vůči minulým zůstatkům. Pouze odhad. Minulé výsledky nezaručují budoucí výsledky.

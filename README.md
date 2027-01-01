@@ -11,6 +11,7 @@
   <a href="#feedback-and-community">Feedback &amp; community</a>
 </p>
 <p align="center">
+  <a href="pubspec.yaml"><img src="https://img.shields.io/badge/Source-3.4.0-007AFF.svg" alt="Source version 3.4.0"></a>
   <a href="https://github.com/bitlap/iAssets/releases/latest"><img src="https://img.shields.io/github/v/release/bitlap/iAssets?label=Release" alt="Latest GitHub release"></a>
   <a href="#use-and-develop"><img src="https://img.shields.io/badge/iOS-16%2B-000000.svg" alt="Requires iOS 16 or later"></a>
   <a href="docs/android-testing.md"><img src="https://img.shields.io/badge/Android-7.0%2B-3DDC84.svg" alt="Android 7.0 or later"></a>
@@ -23,6 +24,8 @@ iAssets is an open-source asset tracker for iPhone, iPad, and Android phones and
 TestFlight and Android test builds include Pro at no charge. Android is not on Google Play yet; the App Store version is available outside mainland China.
 
 ## Features
+
+Tap **+** to add an item on the current screen. Press and hold **+** to choose another action.
 
 - **[AI Research](docs/ai-explore/README.md) (Pro)** — Track company announcements, industry news and economic indicators with **100+ agent templates** and **700+ built-in sources**. Generate reports with your own API key and follow citations to check filings and data. The free demo needs no key. Model and search fees may apply.
 - **Analysis**

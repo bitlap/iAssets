@@ -18,7 +18,7 @@ Integritet och säkerhet
 • Du kan synka portföljen och inställningarna via iCloud. Synkning av analyser är avstängd som standard.
 
 På iPhone och iPad
-• Se tillgångsöversikten med widgetar på hemskärmen och låsskärmen. Appen har även mörkt läge.
+• Se tillgångsöversikten med widgetar på hemskärmen och låsskärmen. Appen har även mörkt läge. Håll ned plusknappen längst ned för att välja vad du vill lägga till.
 
 Tillgångsprognos (Pro)
 • Uppskatta tillgångarna 3 månader till 5 år framåt med din historik utan extra inmatning. Välj bland tio modeller, jämför upp till fem samtidigt och kontrollera felen mot tidigare saldon. Endast uppskattningar. Tidigare resultat garanterar inte framtida utfall.

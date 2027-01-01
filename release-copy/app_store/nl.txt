@@ -18,7 +18,7 @@ Privacy en beveiliging
 • Je kunt je portefeuille en instellingen synchroniseren via iCloud. Synchronisatie van analyses staat standaard uit.
 
 Op iPhone en iPad
-• Bekijk je vermogen met widgets op het beginscherm en toegangsscherm. De app ondersteunt ook de donkere modus.
+• Bekijk je vermogen met widgets op het beginscherm en toegangsscherm. De app ondersteunt ook de donkere modus. Houd de plusknop onderaan ingedrukt om te kiezen wat je wilt toevoegen.
 
 Vermogensprognose (Pro)
 • Schat uw vermogen voor 3 maanden tot 5 jaar op basis van uw historie zonder extra invoer. Kies uit tien modellen, vergelijk er maximaal vijf tegelijk en toets fouten aan eerdere saldi. Alleen schattingen. Eerdere resultaten bieden geen garantie voor de toekomst.

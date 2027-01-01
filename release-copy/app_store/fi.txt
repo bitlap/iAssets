@@ -18,7 +18,7 @@ Tietosuoja ja turvallisuus
 • Voit synkronoida salkun ja asetukset iCloudissa. Analyysien synkronointi ei ole oletuksena käytössä.
 
 iPhone ja iPad
-• Katso omaisuuden yhteenveto Koti-valikon ja lukitusnäytön widgeteistä. Voit käyttää myös tummaa tilaa.
+• Katso omaisuuden yhteenveto Koti-valikon ja lukitusnäytön widgeteistä. Voit käyttää myös tummaa tilaa. Paina alareunan pluspainiketta pitkään ja valitse, mitä haluat lisätä.
 
 Varallisuusennuste (Pro)
 • Arvioi varallisuutesi 3 kuukaudesta 5 vuoteen historian avulla ilman lisätietoja. Valitse kymmenestä mallista, vertaa enintään viittä kerrallaan ja tarkista virheet aiemmista saldoista. Vain arvioita. Aiemmat tulokset eivät takaa tulevia tuloksia.

@@ -18,7 +18,7 @@ Confidentialité et sécurité
 • Synchronisez votre portefeuille et vos réglages via iCloud si vous le souhaitez. La synchronisation des analyses est désactivée par défaut.
 
 Sur iPhone et iPad
-• Consultez vos actifs avec les widgets de l’écran d’accueil et de l’écran verrouillé. Le mode sombre est également disponible.
+• Widgets sur les écrans d’accueil et de verrouillage, mode sombre. Maintenez le doigt sur + pour choisir quoi ajouter.
 
 Prévision du patrimoine (Pro)
 • Estimez votre patrimoine à 3 mois ou jusqu’à 5 ans à partir de votre historique, sans saisie supplémentaire. Choisissez parmi dix modèles, comparez-en jusqu’à cinq à la fois et mesurez leurs erreurs sur vos soldes passés. Estimations indicatives. Les résultats passés ne garantissent pas les résultats futurs.

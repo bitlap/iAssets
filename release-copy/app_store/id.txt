@@ -18,7 +18,7 @@ Privasi dan keamanan
 • Portofolio dan pengaturan dapat diselaraskan melalui iCloud. Sinkronisasi riset dinonaktifkan secara default.
 
 Di iPhone dan iPad
-• Lihat ringkasan aset dengan widget Layar Utama dan Layar Terkunci. Mode gelap juga tersedia.
+• Lihat ringkasan aset dengan widget Layar Utama dan Layar Terkunci. Mode gelap juga tersedia. Tekan lama tombol + di bagian bawah untuk memilih apa yang ingin ditambahkan.
 
 Proyeksi aset (Pro)
 • Perkirakan aset untuk 3 bulan hingga 5 tahun dari riwayat tanpa input tambahan. Pilih dari sepuluh model, bandingkan hingga lima sekaligus dan periksa galat dengan saldo terdahulu. Hanya estimasi. Hasil masa lalu tidak menjamin hasil mendatang.

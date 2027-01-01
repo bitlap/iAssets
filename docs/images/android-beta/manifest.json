@@ -433,9 +433,9 @@
     }
   ],
   "review": {
-    "uiSha256": "f4225818e3b5203d67d6ea169f1bebd159c202d766e4034c13323b48819ab746",
+    "uiSha256": "ccfd1b3457fadff97b53d4fba8671d3dc52bf1da11e75f1e2dc4f0ec9ad7ef79",
     "iosManifestSha256": "48ac46f53d5f89ea6504685e2901a3b097c04cbbca1d0bcb92d4365436001aba",
     "androidCaptureSha256": "4f876ba1f338c473cf869bb629526cd446b81d5351881d9c39eb258ae9858ce8",
-    "reason": "对照构建 197 的三语展示图复核 Android 手机及平板 36 张截图。已有持仓和投研内容，未展开菜单，不涉及空状态；常驻操作文字仅用于宽屏 iPad。保留原图。"
+    "reason": "3.4.0 源码默认版本与安装包一致。复核手机和平板 36 张三语展示图，六个场景均不显示设置中的版本号，沿用原图。"
   }
 }
