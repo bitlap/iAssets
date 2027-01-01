@@ -1,5 +1,5 @@
-• Vernieuw de Amerikaanse werkgelegenheidscijfers en controleer of het wekelijkse aantal eerste aanvragen voor een werkloosheidsuitkering verschijnt.
-• Selecteer meerdere testagents. Annuleer het verwijderen en bevestig het bij de tweede poging. Controleer of de andere agents er nog zijn.
+• Schakel doorlopende verwerking op de achtergrond in. Start elk rapporttype en ga terug naar het beginscherm. Controleer of type en percentage vanaf het begin op één regel staan.
+• Start twee rapporten tegelijk. Vergelijk de verticale uitlijning van tekst, pictogram en voortgangsring met de weergave van één rapport.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

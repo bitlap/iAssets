@@ -1,5 +1,5 @@
-• Aggiorna i dati sull’occupazione negli Stati Uniti e verifica che appaiano le nuove richieste settimanali di sussidi di disoccupazione.
-• Seleziona più agenti di prova. Annulla l’eliminazione, poi confermala al secondo tentativo. Verifica che gli altri agenti siano ancora presenti.
+• Attiva l’elaborazione continua in background. Avvia ciascuno dei tre tipi di report e torna alla schermata Home. Verifica che tipo e percentuale siano sulla stessa riga fin dall’inizio.
+• Avvia due report insieme. Confronta l’allineamento verticale di testo, icona e anello di avanzamento con quello di un solo report.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

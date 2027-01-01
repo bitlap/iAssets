@@ -1,5 +1,5 @@
-• Actualiza los datos de empleo de EE. UU. y comprueba que aparezcan las solicitudes iniciales semanales de subsidio por desempleo.
-• Selecciona varios agentes de prueba. Cancela la eliminación y luego confírmala en el segundo intento. Comprueba que los demás sigan ahí.
+• Activa la ejecución continua en segundo plano. Inicia cada tipo de informe y vuelve a la pantalla de inicio. Comprueba que el tipo y el porcentaje aparezcan en la misma línea desde el principio.
+• Genera dos informes a la vez. Compara la alineación vertical del texto, el icono y el anillo de progreso con la de un solo informe.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no pueden importar copias con datos de cuentas en formato 4. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

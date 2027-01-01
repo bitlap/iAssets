@@ -1,5 +1,5 @@
-• Uppdatera sysselsättningssiffrorna för USA och kontrollera att veckans nya ansökningar om arbetslöshetsersättning visas.
-• Välj flera testagenter. Avbryt först borttagningen och bekräfta den vid nästa försök. Kontrollera att de andra agenterna finns kvar.
+• Aktivera fortsatt körning i bakgrunden. Starta varje rapporttyp och gå tillbaka till hemskärmen. Kontrollera att rapporttyp och procent visas på samma rad från början.
+• Kör två rapporter samtidigt. Jämför den lodräta placeringen av text, ikon och förloppsring med visningen för en rapport.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 
