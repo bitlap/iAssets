@@ -33,6 +33,9 @@ const Map<String, String> stringsTr = {
   "reportCreated": "Yeni rapor oluşturuldu",
   "reportReused": "Veriler değişmedi. Önceki rapor yeniden kullanıldı.",
   "cacheFree": "Model çağrılmaz",
+  "fetchNews": "Haberleri getir",
+  "fetchNewsHint":
+      "Henüz haber yok. Haberleri getirdikten sonra rapor oluşturabilirsiniz.",
   "generateCombined": "Özet oluştur",
   "updateReport": "Raporu güncelle",
   "generateSource": "Haber analizi",
@@ -267,6 +270,7 @@ const Map<String, String> stringsTr = {
   "exploreFeed": "Haber kaynakları",
   "researchDescription": "Araştırma hedefi",
   "researchSources": "Bağlı haber kaynakları",
+  "agentOverLimit": "Sınır aşıldı. Kaydetmeden önce bazı seçimleri kaldırın.",
   "researchSourcesHint":
       "Kaydettikten sonra ajan yalnızca bağlı kaynaklardan haber alır.",
   "otherLibrarySources": "Diğer kayıtlı kaynaklar",

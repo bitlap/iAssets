@@ -1,3 +1,4 @@
+import 'dart:isolate';
 import 'dart:convert';
 import 'dart:io';
 
@@ -136,7 +137,17 @@ void main() {
           client: client,
           throttle: FeedThrottle(ResearchDatabase(dir)),
         );
-        final response = await source.fetch((topicId: 'private', cursor: null));
+        // The live desk owns unsendable resources. DB work must not capture
+        // the refresh callback on either cache misses or cache hits.
+        final receive = ReceivePort();
+        addTearDown(receive.close);
+        final response = await source.fetch(
+          (topicId: 'private', cursor: null),
+          stillLinked: () {
+            receive.sendPort.send(null);
+            return true;
+          },
+        );
         expect(
           response.events.first.fact,
           contains(url == OfficialData.cpi ? 'CPI' : 'payrolls'),

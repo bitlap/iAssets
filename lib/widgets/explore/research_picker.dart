@@ -239,11 +239,17 @@ class _ResearchPickerState extends State<_ResearchPicker> {
       itemCount: list.length,
       itemBuilder: (_, index) {
         final s = list[index];
+        final disabled =
+            !chosen.containsKey(s.id) &&
+            chosen.length >= ResearchLimits.maxStocks;
         void toggle() => setState(() {
-          if (chosen.remove(s.id) == null) chosen[s.id] = s;
+          if (chosen.remove(s.id) == null &&
+              chosen.length < ResearchLimits.maxStocks) {
+            chosen[s.id] = s;
+          }
         });
         return InkWell(
-          onTap: toggle,
+          onTap: disabled ? null : toggle,
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: AppLayout.sectionGap),
             child: _StockLine(
@@ -253,7 +259,7 @@ class _ResearchPickerState extends State<_ResearchPicker> {
               market: markets[s.id],
               Checkbox(
                 value: chosen.containsKey(s.id),
-                onChanged: (_) => toggle(),
+                onChanged: disabled ? null : (_) => toggle(),
               ),
             ),
           ),
@@ -277,8 +283,11 @@ class _ResearchPickerState extends State<_ResearchPicker> {
             Expanded(child: _results()),
             _gap,
             AppActionButton(
-              text: '${L10n.t("btnSave")} · ${chosen.length}',
-              onTap: () => Navigator.pop(context, chosen.values.toList()),
+              text:
+                  '${L10n.t("btnSave")} · ${_selectionCount(chosen.length, ResearchLimits.maxStocks)}',
+              onTap: chosen.length > ResearchLimits.maxStocks
+                  ? null
+                  : () => Navigator.pop(context, chosen.values.toList()),
             ),
           ],
         ),

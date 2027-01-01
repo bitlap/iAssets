@@ -160,8 +160,15 @@ class _EditorState extends State<_Editor> {
       ? const AgentPrompts()
       : agent.prompts;
   late String description = initial.description;
-  late final stocks = [...initial.stocks];
-  late final selectedFeeds = {...initial.sources};
+  late final stocks = [...initial.savedStocks];
+  late final selectedFeeds = {...initial.savedSources};
+  bool get full => selectedFeeds.length >= ResearchLimits.maxSources;
+  Widget _limitCount(int count, int limit) => Text(
+    _selectionCount(count, limit),
+    style: _ExploreText.detail.copyWith(
+      color: count > limit ? _deleteColor : null,
+    ),
+  );
   late final sourceIndex = CompanySources.load().then(
     (value) => loadedIndex = value,
   );
@@ -170,19 +177,28 @@ class _EditorState extends State<_Editor> {
   final discovered = <FeedSpec>{};
 
   Future<void> discover() async {
+    if (full) return;
     final result = await ResearchNavigation.of(context).push<Set<FeedSpec>>(
       'discover',
-      (_) => _DiscoverFeeds(stocks, {
-        for (final f in [
-          ...widget.library.values,
-          ...selectedFeeds,
-          ...discovered,
-        ])
-          f.address,
-      }, widget.protocols),
+      (_) => _DiscoverFeeds(
+        stocks,
+        {
+          for (final f in [
+            ...widget.library.values,
+            ...selectedFeeds,
+            ...discovered,
+          ])
+            f.address,
+        },
+        widget.protocols,
+        selectedFeeds.length,
+      ),
     );
     if (!mounted || result == null || result.isEmpty) return;
     setState(() {
+      if (result.length + selectedFeeds.length > ResearchLimits.maxSources) {
+        return;
+      }
       discovered.addAll(result);
       selectedFeeds.addAll(result);
     });
@@ -246,7 +262,11 @@ class _EditorState extends State<_Editor> {
                 ),
               ),
               trailing: _sourceSelection(false),
-              onTap: () => setState(() => selectedFeeds.add(match.feed)),
+              onTap: full
+                  ? null
+                  : () => setState(() {
+                      if (!full) selectedFeeds.add(match.feed);
+                    }),
             ),
           ),
         if (visible.any((m) => m.kind == MatchKind.search))
@@ -316,7 +336,7 @@ class _EditorState extends State<_Editor> {
   bool get _validLibrary {
     final next = drafts;
     return next.values.map((f) => f.address).toSet().length == next.length &&
-        ResearchPlan(subscriptions: next.values.toList()).valid &&
+        ResearchPlan(subscriptions: next.values.toList()).validData &&
         !mapEquals(next, widget.library);
   }
 
@@ -398,7 +418,7 @@ class _EditorState extends State<_Editor> {
     if (saving) return;
     if (!remove && section == _Section.agent) {
       final kept = plan.sources.toSet();
-      final removed = initial.sources.where((f) => !kept.contains(f));
+      final removed = initial.savedSources.where((f) => !kept.contains(f));
       if (removed.isNotEmpty) {
         final yes = await ConfirmDeleteDialog.show(
           context,
@@ -521,6 +541,7 @@ class _EditorState extends State<_Editor> {
   );
 
   Widget _readingLimit(
+    IconData icon,
     String label,
     int current,
     List<int> options,
@@ -570,7 +591,7 @@ class _EditorState extends State<_Editor> {
             Row(
               spacing: AppLayout.sectionGap,
               children: [
-                Expanded(child: Text(L10n.t(label), style: _ExploreText.title)),
+                Expanded(child: _sectionHeading(icon, L10n.t(label))),
                 Text(
                   _count(current),
                   style: _ExploreText.title.copyWith(color: AppColors.accent),
@@ -617,12 +638,15 @@ class _EditorState extends State<_Editor> {
       (_) => _FeedPicker(
         {for (final f in existing) f.address: f},
         inLibrary: widget.library.values.map((f) => f.address).toSet(),
-        linked: global ? null : selectedFeeds.map((f) => f.address).toSet(),
+        linked: global ? null : selectedFeeds.map((f) => f.address).toList(),
       ),
     );
     if (!mounted || result == null || result.isEmpty) return;
     setState(() {
       if (!global) {
+        if (result.length + selectedFeeds.length > ResearchLimits.maxSources) {
+          return;
+        }
         discovered.addAll(
           result.where((f) => !widget.library.containsValue(f)),
         );
@@ -685,7 +709,7 @@ class _EditorState extends State<_Editor> {
     key: const ValueKey('feed-catalog'),
     icon: const Icon(Icons.search_rounded, size: 19),
     label: Text(L10n.t('sourceCatalog')),
-    onPressed: addFromCatalog,
+    onPressed: section != _Section.feed && full ? null : addFromCatalog,
   );
 
   Widget _sourceChip(FeedSpec feed) => Tooltip(
@@ -700,14 +724,17 @@ class _EditorState extends State<_Editor> {
         overflow: TextOverflow.ellipsis,
       ),
       selected: selectedFeeds.contains(feed),
-      onSelected: (on) => setState(() {
-        if (on) {
-          selectedFeeds.add(feed);
-        } else {
-          selectedFeeds.remove(feed);
-          discovered.remove(feed);
-        }
-      }),
+      onSelected: full && !selectedFeeds.contains(feed)
+          ? null
+          : (on) => setState(() {
+              if (on) {
+                if (full) return;
+                selectedFeeds.add(feed);
+              } else {
+                selectedFeeds.remove(feed);
+                discovered.remove(feed);
+              }
+            }),
     ),
   );
 
@@ -741,7 +768,7 @@ class _EditorState extends State<_Editor> {
           key: const ValueKey('discover-feeds'),
           icon: const Icon(Icons.travel_explore),
           label: Text(L10n.t('discoverFeeds')),
-          onPressed: discover,
+          onPressed: full ? null : discover,
         ),
       ],
       if (others.isNotEmpty) ...[
@@ -1000,8 +1027,18 @@ class _EditorState extends State<_Editor> {
                 _sectionHeading(
                   Icons.show_chart_rounded,
                   L10n.t('researchStocks'),
+                  trailing: _limitCount(
+                    stocks.length,
+                    ResearchLimits.maxStocks,
+                  ),
                 ),
-                _tileDetail(_explanation('researchStockHint')),
+                _tileDetail(
+                  _explanation(
+                    stocks.length > ResearchLimits.maxStocks
+                        ? 'agentOverLimit'
+                        : 'researchStockHint',
+                  ),
+                ),
               ],
             ),
             for (final stock in stocks)
@@ -1051,8 +1088,18 @@ class _EditorState extends State<_Editor> {
               title: _sectionHeading(
                 Icons.rss_feed_rounded,
                 L10n.t('researchSources'),
+                trailing: _limitCount(
+                  selectedFeeds.length,
+                  ResearchLimits.maxSources,
+                ),
               ),
-              subtitle: _tileDetail(_explanation('researchSourcesHint')),
+              subtitle: _tileDetail(
+                _explanation(
+                  selectedFeeds.length > ResearchLimits.maxSources
+                      ? 'agentOverLimit'
+                      : 'researchSourcesHint',
+                ),
+              ),
               children: [
                 FutureBuilder<CompanySources>(
                   future: stocks.isEmpty ? null : sourceIndex,
@@ -1102,6 +1149,7 @@ class _EditorState extends State<_Editor> {
                     if (webResearch) ...[
                       const AppDivider(height: 1),
                       _readingLimit(
+                        Icons.article_outlined,
                         'webArticleLimit',
                         reading.articles,
                         List.generate(ResearchLimits.maxArticles, (i) => i + 1),
@@ -1113,6 +1161,7 @@ class _EditorState extends State<_Editor> {
                       ),
                       const AppDivider(height: 1),
                       _readingLimit(
+                        Icons.short_text_rounded,
                         'webExcerptLimit',
                         reading.characters,
                         ResearchLimits.excerptSizes,
@@ -1152,6 +1201,7 @@ class _EditorState extends State<_Editor> {
                 ),
                 const AppDivider(height: 1),
                 _readingLimit(
+                  Icons.rss_feed_rounded,
                   'combinedSourceLimit',
                   combinedSourceLimit,
                   ResearchLimits.combinedSourceLimits,
@@ -1160,6 +1210,7 @@ class _EditorState extends State<_Editor> {
                 ),
                 const AppDivider(height: 1),
                 _readingLimit(
+                  Icons.trending_up,
                   'trendCount',
                   trendCount,
                   ResearchLimits.trendCounts,

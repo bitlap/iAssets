@@ -1,5 +1,5 @@
-• V ekonomickém kalendáři USA zkontrolujte místní časy zveřejnění CPI a zprávy o zaměstnanosti.
-• Vyzkoušejte připomínky 15, 30 a 60 minut předem. I po změně má pro souběžná zveřejnění přijít jen jedno upozornění.
+• Načtěte údaje o zaměstnanosti v USA. Ověřte, zda se zobrazí míra nezaměstnanosti a hodinová mzda.
+• K jednomu agentovi přidejte 5 zdrojů zpráv a 10 akcií. Po dosažení každého limitu zrušte výběr jedné položky a zkuste ji nahradit.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

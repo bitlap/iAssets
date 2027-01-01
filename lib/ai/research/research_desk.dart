@@ -480,10 +480,11 @@ class ResearchDesk extends ChangeNotifier {
     _resetErrors(id);
     final active = {
       if (after != null)
-        for (final f in after.plan.sources) FeedSource(f.address, f.branch).id,
+        for (final f in after.plan.savedSources)
+          FeedSource(f.address, f.branch).id,
     };
     final j = after == null ? _journals.remove(id) : journal(id);
-    for (final f in before.plan.sources) {
+    for (final f in before.plan.savedSources) {
       final key = FeedSource(f.address, f.branch).id;
       if (active.contains(key)) continue;
       _recent.remove(FeedSource(f.address, f.branch).cacheKey);

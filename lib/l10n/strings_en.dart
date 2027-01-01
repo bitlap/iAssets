@@ -32,6 +32,8 @@ const Map<String, String> stringsEn = {
   "reportCreated": "New report generated",
   "reportReused": "Same inputs. Reused the previous report.",
   "cacheFree": "Opens locally without calling the model",
+  "fetchNews": "Get news",
+  "fetchNewsHint": "No news yet. Get news first to generate a report.",
   "generateCombined": "Generate combined report",
   "updateReport": "Update report",
   "generateSource": "Generate news report",
@@ -257,6 +259,7 @@ const Map<String, String> stringsEn = {
   "exploreFeed": "News sources",
   "researchDescription": "Research objective",
   "researchSources": "Linked news sources",
+  "agentOverLimit": "Over the limit. Deselect some items before saving.",
   "researchSourcesHint":
       "Once you save, the agent gets news only from linked sources.",
   "otherLibrarySources": "Other saved sources",

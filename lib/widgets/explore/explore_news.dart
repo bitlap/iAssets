@@ -273,11 +273,11 @@ class _ReportButtonState extends State<_ReportButton> {
                   _actionButton(saved != null, label, until, checking),
                   if (x.overrideLabel != 'selectModelAction')
                     Text(
-                      L10n.t(
-                        x.overrideLabel != null
-                            ? 'newsRefreshHint'
-                            : widget.action.hint,
-                      ),
+                      L10n.t(switch (x.overrideLabel) {
+                        'fetchNews' => 'fetchNewsHint',
+                        null => widget.action.hint,
+                        _ => 'newsRefreshHint',
+                      }),
                       textAlign: TextAlign.center,
                       style: _ExploreText.detail,
                     ),
@@ -300,6 +300,8 @@ class _ReportButtonState extends State<_ReportButton> {
     final icon = Icon(
       until != null
           ? Icons.schedule
+          : label == 'fetchNews'
+          ? Icons.rss_feed_rounded
           : hasReport
           ? Icons.refresh
           : Icons.auto_awesome,
@@ -785,7 +787,7 @@ class _NewsState extends State<_News>
                       : agent.plan.sources.isEmpty
                       ? 'researchSources'
                       : events.isEmpty
-                      ? 'cryptoRefresh'
+                      ? 'fetchNews'
                       : null,
                 ),
                 action: _ReportAction.combined,

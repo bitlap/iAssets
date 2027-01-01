@@ -60,6 +60,20 @@ abstract final class OfficialData {
   static String annual(int year, {bool real = false}) =>
       '${real ? realYields : yields}&field_tdr_date_value=$year';
 
+  // Keep network callbacks and the live research desk out of the DB isolate.
+  static Future<String?> cachedBatch(ResearchDatabase db, int timestamp) =>
+      db.run(
+        (d) =>
+            d.select(
+                  'SELECT payload FROM bls_batch WHERE id=1 AND expires>? AND expires<=?',
+                  [
+                    timestamp,
+                    timestamp + const Duration(hours: 1).inMilliseconds,
+                  ],
+                ).firstOrNull?['payload']
+                as String?,
+      );
+
   // Serialize reservations across Flutter engines without holding a DB lock
   // during HTTP. Count failed requests too (v1 permits 25 requests/day).
   static Future<String> batch(

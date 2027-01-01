@@ -326,7 +326,7 @@ class _ExplorePageState extends State<ExplorePage>
     readyModels = available;
   }
 
-  bool _error = false;
+  ResearchFailure? _loadFailure;
   int _index = 0;
   WidgetBuilder? _alertReader;
   bool _loadingReader = false;
@@ -413,7 +413,7 @@ class _ExplorePageState extends State<ExplorePage>
   }
 
   Future<void> _load() async {
-    if (_error) setState(() => _error = false);
+    if (_loadFailure != null) setState(() => _loadFailure = null);
     try {
       // Manual progress belongs to this isolate. Only worker notifications need a merge.
       await (widget.alert == null ||
@@ -509,8 +509,8 @@ class _ExplorePageState extends State<ExplorePage>
         }
         if (loaded.isNotEmpty) unawaited(_refreshOnOpen(_agent));
       }
-    } catch (_) {
-      if (mounted) setState(() => _error = true);
+    } catch (error) {
+      if (mounted) setState(() => _loadFailure = ResearchFailure.from(error));
     }
   }
 
@@ -731,7 +731,10 @@ class _ExplorePageState extends State<ExplorePage>
         }
         try {
           for (final (i, a) in original.indexed) {
-            if (!listEquals(a.plan.sources, rebound[i].plan.sources)) {
+            if (!listEquals(
+              a.plan.savedSources,
+              rebound[i].plan.savedSources,
+            )) {
               await desk.edited(a, rebound[i]);
             }
           }
@@ -962,11 +965,27 @@ class _ExplorePageState extends State<ExplorePage>
       return _frame(
         context,
         L10n.t('exploreTitle'),
-        _error
+        _loadFailure != null
             ? Center(
-                child: AppActionButton(
-                  onTap: _load,
-                  text: L10n.t('activityRetry'),
+                child: SingleChildScrollView(
+                  padding: _pagePadding,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (_loadFailure!.key != 'exploreFailure') ...[
+                        Text(
+                          _problem(_loadFailure!),
+                          textAlign: TextAlign.center,
+                          style: _ExploreText.detail,
+                        ),
+                        _gap,
+                      ],
+                      AppActionButton(
+                        onTap: _load,
+                        text: L10n.t('activityRetry'),
+                      ),
+                    ],
+                  ),
                 ),
               )
             : const Center(child: CircularProgressIndicator()),

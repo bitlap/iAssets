@@ -34,6 +34,9 @@ const Map<String, String> stringsSv = {
   "reportReused":
       "Underlaget är oförändrat. Den tidigare rapporten används igen.",
   "cacheFree": "Inget modellanrop",
+  "fetchNews": "Hämta nyheter",
+  "fetchNewsHint":
+      "Inga nyheter ännu. Hämta nyheter för att kunna skapa en rapport.",
   "generateCombined": "Skapa sammanställning",
   "updateReport": "Uppdatera rapport",
   "generateSource": "Analysera nyheter",
@@ -266,6 +269,8 @@ const Map<String, String> stringsSv = {
   "exploreFeed": "Nyhetskällor",
   "researchDescription": "Analysmål",
   "researchSources": "Anslutna nyhetskällor",
+  "agentOverLimit":
+      "Gränsen har överskridits. Avmarkera några objekt innan du sparar.",
   "researchSourcesHint":
       "När du sparar hämtar agenten bara nyheter från länkade källor.",
   "otherLibrarySources": "Andra sparade källor",

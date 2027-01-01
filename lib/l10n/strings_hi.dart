@@ -33,6 +33,9 @@ const Map<String, String> stringsHi = {
   "reportReused":
       "विश्लेषण की जानकारी नहीं बदली। पिछली रिपोर्ट का इस्तेमाल किया गया है।",
   "cacheFree": "मॉडल कॉल नहीं होगी",
+  "fetchNews": "खबरें लाएँ",
+  "fetchNewsHint":
+      "अभी कोई खबर नहीं है। खबरें लाने के बाद आप रिपोर्ट बना सकते हैं।",
   "generateCombined": "समग्र रिपोर्ट बनाएँ",
   "updateReport": "रिपोर्ट अपडेट करें",
   "generateSource": "समाचार विश्लेषण",
@@ -260,6 +263,7 @@ const Map<String, String> stringsHi = {
   "exploreFeed": "समाचार स्रोत",
   "researchDescription": "शोध का उद्देश्य",
   "researchSources": "जुड़े समाचार स्रोत",
+  "agentOverLimit": "सीमा पार हो गई है। सहेजने से पहले कुछ विकल्प हटाएँ।",
   "researchSourcesHint":
       "सेव करने के बाद एजेंट सिर्फ़ जुड़े हुए स्रोतों से खबरें लेगा।",
   "otherLibrarySources": "लाइब्रेरी के अन्य स्रोत",

@@ -34,6 +34,8 @@ const Map<String, String> stringsEl = {
   "reportReused":
       "Τα δεδομένα δεν άλλαξαν. Χρησιμοποιήθηκε η προηγούμενη αναφορά.",
   "cacheFree": "Χωρίς κλήση μοντέλου",
+  "fetchNews": "Λήψη ειδήσεων",
+  "fetchNewsHint": "Δεν υπάρχουν ακόμη ειδήσεις. Μετά τη λήψη τους θα μπορείτε να δημιουργήσετε αναφορά.",
   "generateCombined": "Δημιουργία σύνοψης",
   "updateReport": "Ενημέρωση αναφοράς",
   "generateSource": "Ανάλυση ειδήσεων",
@@ -259,6 +261,8 @@ const Map<String, String> stringsEl = {
   "exploreFeed": "Πηγές ειδήσεων",
   "researchDescription": "Στόχος έρευνας",
   "researchSources": "Συνδεδεμένες πηγές ειδήσεων",
+  "agentOverLimit":
+      "Υπέρβαση ορίου. Καταργήστε ορισμένες επιλογές πριν από την αποθήκευση.",
   "researchSourcesHint": "Μετά την αποθήκευση, ο πράκτορας αντλεί ειδήσεις μόνο από τις συνδεδεμένες πηγές.",
   "otherLibrarySources": "Άλλες πηγές στη βιβλιοθήκη",
   "suggestedSources": "Προτεινόμενες πηγές",

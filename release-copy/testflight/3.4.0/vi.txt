@@ -1,5 +1,5 @@
-• Kiểm tra giờ địa phương công bố CPI và báo cáo việc làm trong lịch kinh tế Mỹ.
-• Thử đổi thời gian nhắc trước 15, 30 và 60 phút. Kiểm tra xem các chỉ số công bố cùng lúc có được gộp vào một thông báo không.
+• Tải dữ liệu việc làm của Mỹ và kiểm tra xem tỷ lệ thất nghiệp và thu nhập theo giờ có hiển thị không.
+• Liên kết 5 nguồn tin và 10 cổ phiếu với cùng một tác nhân. Khi đạt từng giới hạn, hãy bỏ chọn một mục và thử thay bằng mục khác.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

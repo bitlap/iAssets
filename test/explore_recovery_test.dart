@@ -470,7 +470,7 @@ void main() {
     expect(t.widget<SwitchListTile>(reuse).value, isFalse);
     final sourceLimit = find.byKey(const ValueKey('combinedSourceLimit'));
     expect(
-      find.descendant(of: sourceLimit, matching: find.text('10')),
+      find.descendant(of: sourceLimit, matching: find.text('5')),
       findsOneWidget,
     );
     final trends = find.byKey(const ValueKey('trendCount'));
@@ -478,10 +478,21 @@ void main() {
       find.descendant(of: trends, matching: find.text('50')),
       findsOneWidget,
     );
+    for (final (control, icon) in [
+      (articles, Icons.article_outlined),
+      (excerpt, Icons.short_text_rounded),
+      (sourceLimit, Icons.rss_feed_rounded),
+      (trends, Icons.trending_up),
+    ]) {
+      expect(
+        find.descendant(of: control, matching: find.byIcon(icon)),
+        findsOneWidget,
+      );
+    }
     for (final (control, option, hintKey) in [
       (articles, '20', 'webArticleLimitHint'),
       (excerpt, '12,000', 'webExcerptLimitHint'),
-      (sourceLimit, '20', 'combinedSourceHint'),
+      (sourceLimit, '3', 'combinedSourceHint'),
       (trends, '200', 'trendCountHint'),
     ]) {
       await reveal(control);
@@ -518,7 +529,12 @@ void main() {
         );
         await t.tapAt(row.centerLeft + const Offset(8, 0));
         await t.pumpAndSettle();
-        final current = find.byType(PopupMenuItem<int>).last;
+        final current = find
+            .ancestor(
+              of: find.text(option),
+              matching: find.byType(PopupMenuItem<int>),
+            )
+            .last;
         expect(current.hitTestable(), findsOneWidget);
         expect(t.getRect(current).right, closeTo(row.right, 1));
         expect(
@@ -561,7 +577,7 @@ void main() {
   });
 
   testWidgets(
-    'a large source list builds only visible cards for the full catalog',
+    'the global catalog stays available without linking more than five sources',
     (t) async {
       L10n.applyLanguage('zh');
       final feeds = (await CatalogFeed.load()).map((e) => e.source).toList();
@@ -571,7 +587,7 @@ void main() {
         ResearchAgent(
           id: 'catalog',
           name: 'Catalog',
-          plan: ResearchPlan(subscriptions: feeds),
+          plan: ResearchPlan(subscriptions: feeds.take(5).toList()),
         ),
       ]);
       await t.pumpWidget(
@@ -588,7 +604,7 @@ void main() {
       await t.tap(button);
       await t.pumpAndSettle();
       final built = find.byType(ExpansionTile).evaluate().length;
-      expect(built, inInclusiveRange(1, 20));
+      expect(built, inInclusiveRange(1, 5));
       expect(find.text(feeds.last.purpose), findsNothing);
       await t.drag(find.byType(RefreshIndicator), const Offset(0, 450));
       await t.pumpAndSettle();

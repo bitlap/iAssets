@@ -98,7 +98,7 @@ class CompanyAgent {
       prompts: AgentPrompts(template: 'us.${stock.code}', focus: topic),
       plan: ResearchPlan(
         stocks: [stock],
-        subscriptions: feeds,
+        subscriptions: ResearchPlan.pickSources(feeds),
         description: '$topic\n${L10n.t("researchCompanyDesc")}',
       ),
     );

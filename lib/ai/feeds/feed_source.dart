@@ -143,17 +143,7 @@ class FeedSource implements ResearchSource {
         OfficialData.matches(address) &&
         !OfficialData.treasury(address)) {
       final timestamp = now.millisecondsSinceEpoch;
-      final body = await throttle!.db.run(
-        (d) =>
-            d.select(
-                  'SELECT payload FROM bls_batch WHERE id=1 AND expires>? AND expires<=?',
-                  [
-                    timestamp,
-                    timestamp + const Duration(hours: 1).inMilliseconds,
-                  ],
-                ).firstOrNull?['payload']
-                as String?,
-      );
+      final body = await OfficialData.cachedBatch(throttle!.db, timestamp);
       if (body != null) {
         if (stillLinked?.call() == false) throw StateError('Unlinked source');
         return (events: parse(body), nextCursor: null);

@@ -1,5 +1,5 @@
-• Verifică orele locale de publicare a IPC și a raportului privind ocuparea forței de muncă în calendarul economic al SUA.
-• Încearcă mementourile cu 15, 30 și 60 de minute înainte. Verifică dacă primești o singură alertă pentru publicările simultane.
+• Încarcă datele privind ocuparea forței de muncă din SUA. Verifică dacă apar rata șomajului și câștigul pe oră.
+• Asociază 5 surse de știri și 10 acțiuni aceluiași agent. La atingerea fiecărei limite, deselectează un element și încearcă să îl înlocuiești.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

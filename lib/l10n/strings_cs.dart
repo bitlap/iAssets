@@ -33,6 +33,9 @@ const Map<String, String> stringsCs = {
   "reportCreated": "Nová zpráva je připravena",
   "reportReused": "Podklady se nezměnily. Použili jsme předchozí zprávu.",
   "cacheFree": "Bez volání modelu",
+  "fetchNews": "Načíst zprávy",
+  "fetchNewsHint":
+      "Zatím tu nejsou žádné zprávy. Po načtení zpráv můžete vytvořit přehled.",
   "generateCombined": "Vytvořit souhrn",
   "updateReport": "Aktualizovat zprávu",
   "generateSource": "Analyzovat zprávy",
@@ -260,6 +263,8 @@ const Map<String, String> stringsCs = {
   "exploreFeed": "Zdroje zpráv",
   "researchDescription": "Cíl analýzy",
   "researchSources": "Připojené zdroje zpráv",
+  "agentOverLimit":
+      "Překročen limit. Před uložením zrušte výběr některých položek.",
   "researchSourcesHint":
       "Po uložení bude agent načítat zprávy jen z propojených zdrojů.",
   "otherLibrarySources": "Další zdroje v knihovně",

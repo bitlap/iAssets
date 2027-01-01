@@ -33,6 +33,9 @@ const Map<String, String> stringsFi = {
   "reportCreated": "Uusi raportti on valmis",
   "reportReused": "Lähtötiedot eivät muuttuneet. Käytössä on aiempi raportti.",
   "cacheFree": "Ei mallikutsua",
+  "fetchNews": "Hae uutiset",
+  "fetchNewsHint":
+      "Ei vielä uutisia. Voit luoda raportin, kun olet hakenut uutiset.",
   "generateCombined": "Luo yhteenveto",
   "updateReport": "Päivitä raportti",
   "generateSource": "Analysoi uutiset",
@@ -258,6 +261,8 @@ const Map<String, String> stringsFi = {
   "exploreFeed": "Uutislähteet",
   "researchDescription": "Tutkimustavoite",
   "researchSources": "Liitetyt uutislähteet",
+  "agentOverLimit":
+      "Enimmäismäärä ylittyi. Poista osa valinnoista ennen tallentamista.",
   "researchSourcesHint": "Tallennuksen jälkeen agentti hakee uutisia vain linkitetyistä lähteistä.",
   "otherLibrarySources": "Muut tallennetut lähteet",
   "suggestedSources": "Ehdotetut lähteet",

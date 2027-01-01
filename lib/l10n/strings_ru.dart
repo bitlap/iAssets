@@ -33,6 +33,9 @@ const Map<String, String> stringsRu = {
   "reportCreated": "Создан новый отчёт",
   "reportReused": "Данные не изменились. Использован предыдущий отчёт.",
   "cacheFree": "Без вызова модели",
+  "fetchNews": "Загрузить новости",
+  "fetchNewsHint":
+      "Новостей пока нет. После загрузки новостей можно будет создать отчёт.",
   "generateCombined": "Создать сводку",
   "updateReport": "Обновить отчёт",
   "generateSource": "Анализ новостей",
@@ -262,6 +265,7 @@ const Map<String, String> stringsRu = {
   "exploreFeed": "Источники новостей",
   "researchDescription": "Цель исследования",
   "researchSources": "Подключённые источники",
+  "agentOverLimit": "Превышен лимит. Снимите часть отметок перед сохранением.",
   "researchSourcesHint": "После сохранения агент будет получать новости только из подключённых источников.",
   "otherLibrarySources": "Другие сохранённые источники",
   "suggestedSources": "Рекомендуемые источники",

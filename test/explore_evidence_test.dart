@@ -883,7 +883,7 @@ void main() {
   });
 
   test(
-    'large refreshes skip cached sources and merge concurrent requests',
+    'agent refreshes skip cached sources and merge concurrent requests',
     () async {
       final requested = <String>[];
       final desk = _Desk(
@@ -906,21 +906,21 @@ void main() {
           ],
         ),
       );
-      final a = build('A', 180);
+      final a = build('A', 4);
       await Future.wait([
         desk.refresh(a, onOpen: true),
-        desk.refresh(build('B', 180), onOpen: true),
+        desk.refresh(build('B', 4), onOpen: true),
       ]);
-      expect(requested, hasLength(180));
-      expect(requested.toSet(), hasLength(180));
+      expect(requested, hasLength(4));
+      expect(requested.toSet(), hasLength(4));
       requested.clear();
       await desk.refresh(a, onOpen: true);
       expect(requested, isEmpty);
-      await desk.refresh(build('A', 181), onOpen: true);
-      expect(requested, ['https://example.org/rss/180']);
+      await desk.refresh(build('A', 5), onOpen: true);
+      expect(requested, ['https://example.org/rss/4']);
       expect(desk.refreshProgress('A')?.total, 1);
       await desk.refresh(a, manual: true);
-      expect(requested, hasLength(181));
+      expect(requested, hasLength(5));
     },
   );
 

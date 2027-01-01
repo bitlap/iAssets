@@ -1,5 +1,5 @@
-• Check the local release times for CPI and the jobs report in the US economic calendar.
-• Try reminders 15, 30 and 60 minutes ahead. After switching, check that releases at the same time trigger just one alert.
+• Load US jobs data in AI Research. Check that the unemployment rate and hourly earnings appear.
+• Link 5 news sources and 10 stocks to one agent. At each limit, deselect an item and try replacing it.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

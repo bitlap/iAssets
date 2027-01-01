@@ -1,3 +1,4 @@
+import 'research_limits.dart';
 import 'research_types.dart';
 import 'report_schedule.dart';
 export 'report_schedule.dart';
@@ -19,17 +20,51 @@ class ResearchStock {
 class ResearchPlan {
   static const fed = 'https://www.federalreserve.gov/feeds/press_all.xml';
   static const intervals = [0, 1, 3, 6, 12, 24];
-  final List<FeedSpec> sources;
+  // Keep older selections intact until the user explicitly edits this agent.
+  final List<FeedSpec> savedSources;
+  final List<ResearchStock> savedStocks;
+  final bool _restored;
+  bool get withinLimits =>
+      savedSources.length <= ResearchLimits.maxSources &&
+      savedStocks.length <= ResearchLimits.maxStocks;
+  List<FeedSpec> get sources => savedSources.length <= ResearchLimits.maxSources
+      ? savedSources
+      : pickSources(savedSources);
+  List<ResearchStock> get stocks =>
+      savedStocks.length <= ResearchLimits.maxStocks
+      ? savedStocks
+      : List.unmodifiable(savedStocks.take(ResearchLimits.maxStocks));
+  static List<FeedSpec> pickSources(Iterable<FeedSpec> feeds) {
+    final seen = <String>{};
+    return List.unmodifiable(
+      feeds
+          .where((f) => seen.add(canonicalFeedUrl(f.address)))
+          .take(ResearchLimits.maxSources),
+    );
+  }
+
+  ResearchPlan get forCopy => ResearchPlan(
+    subscriptions: sources,
+    stocks: stocks,
+    description: description,
+    hours: hours,
+    reports: reports,
+    alerts: alerts,
+    paused: paused,
+  );
   final String description;
-  final List<ResearchStock> stocks;
+
   ResearchPlan withSources(List<FeedSpec> selected) =>
       copyWith(sources: List.unmodifiable(selected));
 
   ResearchPlan copyWith({List<FeedSpec>? sources, String? description}) =>
-      ResearchPlan(
-        subscriptions: sources ?? this.sources,
+      ResearchPlan._read(
+        subscriptions: sources ?? savedSources,
+        restored:
+            _restored &&
+            (sources == null || sources.length <= savedSources.length),
         description: description ?? this.description,
-        stocks: stocks,
+        stocks: savedStocks,
         hours: hours,
         reports: reports,
         alerts: alerts,
@@ -58,12 +93,27 @@ class ResearchPlan {
   const ResearchPlan({
     List<FeedSpec> subscriptions = const [],
     this.description = '',
-    this.stocks = const [],
+    List<ResearchStock> stocks = const [],
+
     this.hours = 3,
     this.reports = const {},
     this.alerts = false,
     this.paused = false,
-  }) : sources = subscriptions;
+  }) : savedSources = subscriptions,
+       savedStocks = stocks,
+       _restored = false;
+
+  ResearchPlan._read({
+    required List<FeedSpec> subscriptions,
+    required List<ResearchStock> stocks,
+    required this._restored,
+    required this.description,
+    required this.hours,
+    required this.reports,
+    required this.alerts,
+    required this.paused,
+  }) : savedSources = subscriptions,
+       savedStocks = stocks;
 
   /// Match the HTTPS request target. Query ordering, repeated parameters,
   /// path case and non-root trailing slashes can carry publisher semantics.
@@ -91,23 +141,26 @@ class ResearchPlan {
         );
   }
 
-  bool get valid =>
-      sources.every((f) => accepts(f.address) && f.purpose.length <= 512) &&
-      sources.map((f) => (f.branch, f.address)).toSet().length ==
-          sources.length &&
+  bool get valid => (withinLimits || _restored) && validData;
+  bool get validData =>
+      savedSources.every(
+        (f) => accepts(f.address) && f.purpose.length <= 512,
+      ) &&
+      savedSources.map((f) => (f.branch, f.address)).toSet().length ==
+          savedSources.length &&
       intervals.contains(hours) &&
       reports.values.every((s) => s.valid) &&
       description.length <= 512 &&
-      stocks.every((s) => s.id.isNotEmpty && s.code.trim().isNotEmpty) &&
-      stocks.map((s) => s.id).toSet().length == stocks.length;
+      savedStocks.every((s) => s.id.isNotEmpty && s.code.trim().isNotEmpty) &&
+      savedStocks.map((s) => s.id).toSet().length == savedStocks.length;
 
   Json toJson() => {
     'subscriptions': [
-      for (final f in sources)
+      for (final f in savedSources)
         {'branch': f.branch.name, 'address': f.address, 'purpose': f.purpose},
     ],
     'description': description,
-    'stocks': stocks.map((s) => s.toJson()).toList(),
+    'stocks': savedStocks.map((s) => s.toJson()).toList(),
     'hours': hours,
     'reports': {
       for (final k in ReportKind.values)
@@ -117,7 +170,8 @@ class ResearchPlan {
     'paused': paused,
   };
   factory ResearchPlan.fromJson(Json j) {
-    final plan = ResearchPlan(
+    final plan = ResearchPlan._read(
+      restored: true,
       subscriptions: List<FeedSpec>.unmodifiable([
         for (final f in (j['subscriptions'] as List).cast<Json>())
           (

@@ -96,7 +96,7 @@ String sourceKey(FeedSpec s) => '${s.branch.name}:${s.address}';
 
 FeedLibrary initialLibrary(List<ResearchAgent> agents) => {
   for (final a in [...researchPresets((key) => key), ...agents])
-    for (final f in a.plan.sources) sourceKey(f): f,
+    for (final f in a.plan.savedSources) sourceKey(f): f,
 };
 
 /// Keep user edits to a preset feed, and never recreate a deleted feed.
@@ -123,7 +123,7 @@ List<ResearchAgent> rebindSources(
     for (final a in agents)
       a.copyWith(
         plan: a.plan.withSources([
-          for (final f in a.plan.sources) ?after[ids[sourceKey(f)]],
+          for (final f in a.plan.savedSources) ?after[ids[sourceKey(f)]],
         ]),
       ),
   ];
@@ -233,7 +233,7 @@ List<ResearchAgent> researchTemplates(
         name: a.name,
         language: a.language,
         profile: a.profile,
-        plan: a.plan,
+        plan: a.plan.forCopy,
         prompts: a.prompts,
         reading: a.reading,
         combinedSourceLimit: a.combinedSourceLimit,

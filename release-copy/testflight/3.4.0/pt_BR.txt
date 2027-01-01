@@ -1,5 +1,5 @@
-• Confira os horários locais de divulgação do CPI e do relatório de emprego no calendário econômico dos EUA.
-• Teste os lembretes com 15, 30 e 60 minutos de antecedência. Após a troca, divulgações simultâneas devem gerar um único aviso.
+• Carregue os dados de emprego dos EUA e verifique se a taxa de desemprego e o salário por hora aparecem.
+• Vincule 5 fontes de notícias e 10 ações ao mesmo agente. Ao atingir cada limite, desmarque um item e tente substituí-lo.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

@@ -32,6 +32,8 @@ const Map<String, String> stringsBn = {
   "reportCreated": "নতুন রিপোর্ট তৈরি হয়েছে",
   "reportReused": "তথ্য বদলায়নি। আগের রিপোর্টটি ব্যবহার করা হয়েছে।",
   "cacheFree": "মডেল কল হবে না",
+  "fetchNews": "খবর আনুন",
+  "fetchNewsHint": "এখনও কোনো খবর নেই। খবর আনার পর রিপোর্ট তৈরি করতে পারবেন।",
   "generateCombined": "সমন্বিত প্রতিবেদন তৈরি",
   "updateReport": "রিপোর্ট আপডেট করুন",
   "generateSource": "খবর বিশ্লেষণ",
@@ -258,6 +260,8 @@ const Map<String, String> stringsBn = {
   "exploreFeed": "সংবাদের উৎস",
   "researchDescription": "গবেষণার লক্ষ্য",
   "researchSources": "সংযুক্ত সংবাদ উৎস",
+  "agentOverLimit":
+      "সীমা অতিক্রম করেছে। সংরক্ষণের আগে কয়েকটি আইটেমের নির্বাচন বাতিল করুন।",
   "researchSourcesHint":
       "সংরক্ষণ করার পর এজেন্ট শুধু সংযুক্ত উৎস থেকে খবর নেবে।",
   "otherLibrarySources": "লাইব্রেরির অন্যান্য উৎস",
