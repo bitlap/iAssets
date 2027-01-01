@@ -5,13 +5,14 @@ import 'dart:io';
 import 'dart:collection';
 
 import 'package:assets/ai/feeds/feed_source.dart';
+import 'package:assets/ai/feeds/feed_rights.dart';
 import 'package:assets/ai/core/research_agent.dart';
 import 'package:assets/ai/core/research_plan.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test(
-    'parse each catalog entry with the production RSS/Atom adapter',
+    'parse each catalog entry with the production feed adapters',
     () async {
       final rows = jsonDecode(
         File('assets/explore/feeds.json').readAsStringSync(),
@@ -46,7 +47,8 @@ void main() {
               final links =
                   events.map((e) => e.source.toString()).toSet().toList()
                     ..sort();
-              if (links.isEmpty || feed.excerpts.isNotEmpty) {
+              if (links.isEmpty ||
+                  (url != FeedRights.dolReleases && feed.excerpts.isNotEmpty)) {
                 failures.add('Expected headlines without body text: $url');
               }
               final fingerprint = researchId(jsonEncode(links));

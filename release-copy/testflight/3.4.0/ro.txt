@@ -1,5 +1,5 @@
-• Schimbați regiunea dispozitivului fără a schimba limba aplicației.
-• Verificați separatorii numerici, poziția simbolului monetar și fracțiunile de acțiuni. Moneda aleasă trebuie să rămână aceeași.
+• Verifică orele locale de publicare a IPC și a raportului privind ocuparea forței de muncă în calendarul economic al SUA.
+• Încearcă mementourile cu 15, 30 și 60 de minute înainte. Verifică dacă primești o singură alertă pentru publicările simultane.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

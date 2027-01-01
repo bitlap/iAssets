@@ -27,7 +27,7 @@ Krypto (Pro)
 • Se Binance-tillgångar för spot, terminer och lead trader via API-åtkomst med enbart läsbehörighet.
 
 AI-analys (Pro)
-• Följ nyheter och skapa analyser. Det kan kosta extra att använda modellen. Schemalägg nyhetsrapporter, samlade rapporter och trendrapporter separat. Automatisk generering är avstängd som standard.
+• Välj bland över 100 agentmallar och fler än 700 informationskällor. Följ nyheter och skapa analyser. Det kan kosta extra att använda modellen. Schemalägg nyhetsrapporter, samlade rapporter och trendrapporter separat. Automatisk generering är avstängd som standard.
 
 iAssets Pro
 • Använd grundfunktionerna gratis eller lås upp Pro med en prenumeration eller ett engångsköp för livstidsåtkomst. Med Pro kan du registrera obegränsat med aktier och tillgångar, lägga in egna aktier samt importera och exportera data. Berättigade konton kan prova månadsabonnemanget gratis i 1 månad. Därefter förnyas det automatiskt till det lokala månadspriset. Apple avgör vilka konton som är berättigade.

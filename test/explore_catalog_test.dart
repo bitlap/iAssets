@@ -26,6 +26,7 @@ void main() {
     final items = await CatalogFeed.load();
     final urls = items.map((i) => i.source.address).toSet();
     expect(urls, hasLength(items.length));
+    expect(urls.length, greaterThan(700), reason: 'Pro source count');
     expect(
       items.expand((i) => i.markets).toSet(),
       MarketUtil.searchMarkets.toSet(),

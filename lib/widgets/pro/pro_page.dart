@@ -510,7 +510,7 @@ class _ProPageState extends State<ProPage> {
         'proBenefitUnlimited',
         'assetForecast',
       ],
-      ProReason.explore => ['proNoAds', 'assetForecast', 'proBenefitBackup'],
+      ProReason.explore => ['proExploreCatalog'],
       _ => ['proBenefitUnlimited', 'proBenefitBackup', 'assetForecast'],
     };
     return keys.map(L10n.t).join('  ·  ');
@@ -688,6 +688,18 @@ class _ProPageState extends State<ProPage> {
                 ),
               ),
               const SizedBox(height: 5),
+              if (detail == 'proBenefitExploreDetail' &&
+                  !(_showPlans && widget.reason == ProReason.explore)) ...[
+                Text(
+                  L10n.t('proExploreCatalog'),
+                  style: TextStyle(
+                    fontSize: 12,
+                    height: 1.6,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: 4),
+              ],
               Text(
                 L10n.t(detail),
                 style: TextStyle(

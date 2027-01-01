@@ -18,7 +18,7 @@ class _AgentEntry {
   });
   final ResearchAgent? agent;
   final CompanyAgent? company;
-  final String group;
+  final AgentCategory group;
   final String? alias;
 
   String get title => agent?.name ?? company!.displayName;
@@ -50,7 +50,7 @@ class _AgentEntry {
       [
         title,
         detail,
-        L10n.t(group),
+        L10n.t(group.label),
         if (company case final c?) c.stock.name,
         company?.alias ?? alias ?? '',
         if (agent case final a?) a.plan.description,
@@ -74,7 +74,7 @@ class _AgentDirectoryState extends State<_AgentDirectory> {
   List<ResearchAgent> starters = const [];
   Future<List<CompanyAgent>> loadDirectory() async {
     final companies = await CompanyAgent.load();
-    if (widget.presets) starters = await starterAgents();
+    if (widget.presets) starters = await agentTemplates();
     return companies;
   }
 
@@ -99,8 +99,8 @@ class _AgentDirectoryState extends State<_AgentDirectory> {
           : null;
       final group =
           AgentPreset.byId(a.prompts.template)?.category ??
-          company?.sector.label ??
-          'marketCustom';
+          company?.sector ??
+          AgentCategory.custom;
       return _AgentEntry(
         agent: index.localizeAgent(a),
         group: group,
@@ -117,7 +117,7 @@ class _AgentDirectoryState extends State<_AgentDirectory> {
     return [
       for (final a in localizedAgents(starters))
         _AgentEntry(agent: a, group: AgentPreset.byId(a.id)!.category),
-      for (final c in companies) _AgentEntry(company: c, group: c.sector.label),
+      for (final c in companies) _AgentEntry(company: c, group: c.sector),
     ];
   }
 
@@ -138,16 +138,24 @@ class _AgentDirectoryState extends State<_AgentDirectory> {
         }
         if (!snapshot.hasData) return const SearchLoadingIndicator();
         final all = entries(snapshot.requireData);
-        final options = {
+        final counts = <String, int>{'marketAll': all.length};
+        for (final entry in all) {
+          counts.update(entry.group.label, (n) => n + 1, ifAbsent: () => 1);
+        }
+        if (widget.presets) counts['marketUS'] = snapshot.requireData.length;
+        final options = [
           'marketAll',
+          if (counts.containsKey('agentMacro')) 'agentMacro',
           if (widget.presets) 'marketUS',
-          ...all.map((e) => e.group),
-        }.toList();
+          for (final key in counts.keys)
+            if (key != 'marketAll' && key != 'agentMacro' && key != 'marketUS')
+              key,
+        ];
         final results = all
             .where(
               (e) =>
                   (group == 'marketAll' ||
-                      group == e.group ||
+                      group == e.group.label ||
                       group == 'marketUS' && e.company != null) &&
                   e.matches(query),
             )
@@ -168,8 +176,8 @@ class _AgentDirectoryState extends State<_AgentDirectory> {
                   prefix: 'agent-group',
                   options: options,
                   value: group,
-                  label: (key) => key == 'marketUS'
-                      ? '${L10n.t(key)} · ${_count(snapshot.requireData.length)}'
+                  label: (key) => widget.presets
+                      ? '${L10n.t(key)} · ${_count(counts[key]!)}'
                       : L10n.t(key),
                   onChanged: (key) => setState(() => group = key),
                 ),
@@ -202,7 +210,10 @@ class _AgentDirectoryState extends State<_AgentDirectory> {
                                     Text(
                                       e.detail,
                                       style: _ExploreText.detail,
-                                      maxLines: 2,
+                                      maxLines:
+                                          widget.presets && e.agent != null
+                                          ? 4
+                                          : 2,
                                       overflow: TextOverflow.ellipsis,
                                     ),
                                   ),

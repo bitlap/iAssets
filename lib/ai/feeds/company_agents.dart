@@ -12,7 +12,7 @@ import 'company_sources.dart';
 class CompanyAgent {
   const CompanyAgent(this.stock, this.sector, this.alias, this.focus);
   final ResearchStock stock;
-  final ResearchBranch sector;
+  final AgentCategory sector;
   final String alias, focus;
 
   String get displayName => localizedStockName(alias, stock.name);
@@ -74,7 +74,7 @@ class CompanyAgent {
         final name = index.companyName('US:$code');
         return CompanyAgent(
           ResearchStock(id, code, name),
-          ResearchBranch.values.byName(row['sector']),
+          AgentCategory.values.byName(row['sector']),
           row['zh'],
           row['focus'],
         );

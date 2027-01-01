@@ -13,7 +13,8 @@ enum ResearchBranch {
   trade('feedTrade'),
   jobs('feedJobs'),
   policy('feedPolicy'),
-  macro('exploreMacro');
+  macro('exploreMacro'),
+  economic('feedEconomic');
 
   const ResearchBranch(this.label);
   final String label;

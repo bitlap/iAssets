@@ -16,8 +16,10 @@ class FeedThrottle {
   final Random _random;
 
   Future<Duration> reserve(String host) {
+    if (host == 'www.sec.gov') host = 'data.sec.gov';
     final now = _clock().millisecondsSinceEpoch;
-    final gap = (15 + _random.nextInt(6)) * 1000;
+    final sec = host == 'data.sec.gov';
+    final gap = sec ? 1500 : (15 + _random.nextInt(6)) * 1000;
     return db.run((d) {
       final row = d.select('SELECT * FROM feed_throttle WHERE host=?', [
         host,
@@ -30,7 +32,7 @@ class FeedThrottle {
           retryAt: DateTime.fromMillisecondsSinceEpoch(row['retry']),
         );
       }
-      if (host != CompanySearch.host) return Duration.zero;
+      if (!sec && host != CompanySearch.host) return Duration.zero;
       if (row != null && row['next_start'] > now) {
         return Duration(milliseconds: row['next_start'] - now);
       }
@@ -44,6 +46,7 @@ class FeedThrottle {
   }
 
   Future<ResearchFailure> block(String host, ResearchFailure failure) {
+    if (host == 'www.sec.gov') host = 'data.sec.gov';
     final now = _clock().millisecondsSinceEpoch;
     final status = failure.status;
     final requested = failure.retryAt!.millisecondsSinceEpoch;

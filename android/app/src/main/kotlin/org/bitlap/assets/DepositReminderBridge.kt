@@ -54,6 +54,19 @@ class DepositReminderBridge(private val activity: MainActivity) {
                     activity.startActivity(settings)
                     result.success(null)
                 }
+                "economic" -> {
+                    val rows = call.arguments as List<*>
+                    require(rows.size <= 12)
+                    val data = JSONArray()
+                    for (raw in rows) {
+                        val row = JSONObject(raw as Map<*, *>)
+                        require(row.getLong("event") > row.getLong("time"))
+                        data.put(row)
+                    }
+                    check(preferences.edit().putString("economic", data.toString()).commit())
+                    ReminderReceiver.reschedule(activity, economic = true)
+                    result.success(null)
+                }
                 "schedule" -> {
                     val rows = call.arguments as List<*>
                     require(rows.size <= 60)
@@ -89,46 +102,57 @@ class DepositReminderBridge(private val activity: MainActivity) {
 
 class ReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action != ACTION) { reschedule(context); return }
+        val economic = intent.action == ECONOMIC
+        if (!economic && intent.action != ACTION) {
+            reschedule(context)
+            reschedule(context, economic = true)
+            return
+        }
+        val channel = if (economic) "economic_events_v1" else CHANNEL
         if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
         if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
         val manager = context.getSystemService(NotificationManager::class.java)
-        if (Build.VERSION.SDK_INT >= 26) manager.createNotificationChannel(NotificationChannel(CHANNEL, "iAssets", NotificationManager.IMPORTANCE_DEFAULT))
+        if (Build.VERSION.SDK_INT >= 26) manager.createNotificationChannel(NotificationChannel(channel, "iAssets", NotificationManager.IMPORTANCE_DEFAULT))
         val index = intent.getIntExtra("index", -1)
         if (index !in 0..59) return
-        val rows = JSONArray(context.getSharedPreferences("deposit-reminders", Context.MODE_PRIVATE).getString("schedule", "[]"))
+        val rows = JSONArray(context.getSharedPreferences("deposit-reminders", Context.MODE_PRIVATE).getString(if (economic) "economic" else "schedule", "[]"))
         if (index >= rows.length()) return
         val row = rows.getJSONObject(index)
         // 已取消或替换的闹钟不能投递过时提醒。
         if (intent.getStringExtra("time") != row.getString("time")) return
-        val open = Intent(context, MainActivity::class.java).putExtra("destination", "income:${row.getString("dates")}")
+        if (economic && (System.currentTimeMillis() >= row.getLong("event") ||
+                intent.getStringExtra("event") != row.getString("event"))) return
+        val destination = if (economic) "explore:calendar:bls" else "income:${row.getString("dates")}"
+        val open = Intent(context, MainActivity::class.java).putExtra("destination", destination)
             .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-        val pending = PendingIntent.getActivity(context, 1000 + index, open, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-        val notification = NotificationCompat.Builder(context, CHANNEL)
+        val pending = PendingIntent.getActivity(context, (if (economic) 7000 else 1000) + index, open, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        val notification = NotificationCompat.Builder(context, channel)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(row.optString("title", "iAssets"))
             .setContentText(row.getString("body"))
             .setStyle(NotificationCompat.BigTextStyle().bigText(row.getString("body")))
             .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
-            .setPublicVersion(NotificationCompat.Builder(context, CHANNEL).setSmallIcon(R.drawable.ic_notification).setContentTitle("iAssets").build())
+            .setPublicVersion(NotificationCompat.Builder(context, channel).setSmallIcon(R.drawable.ic_notification).setContentTitle("iAssets").build())
             .setContentIntent(pending).setAutoCancel(true).build()
-        try { manager.notify(2000 + index, notification) } catch (_: SecurityException) { }
+        try { manager.notify(if (economic) row.getString("event") else null, if (economic) 8000 else 2000 + index, notification) } catch (_: SecurityException) { }
     }
 
     companion object {
         const val ACTION = "org.bitlap.assets.DEPOSIT_REMINDER"
         private const val CHANNEL = "deposit_maturity_v1"
-        fun reschedule(context: Context) {
+        private const val ECONOMIC = "org.bitlap.assets.ECONOMIC_REMINDER"
+        fun reschedule(context: Context, economic: Boolean = false) {
             val alarms = context.getSystemService(AlarmManager::class.java)
-            val rows = JSONArray(context.getSharedPreferences("deposit-reminders", Context.MODE_PRIVATE).getString("schedule", "[]"))
-            for (index in 0..59) {
-                val intent = Intent(context, ReminderReceiver::class.java).setAction(ACTION).putExtra("index", index)
+            val rows = JSONArray(context.getSharedPreferences("deposit-reminders", Context.MODE_PRIVATE).getString(if (economic) "economic" else "schedule", "[]"))
+            for (index in 0 until (if (economic) 12 else 60)) {
+                val intent = Intent(context, ReminderReceiver::class.java).setAction(if (economic) ECONOMIC else ACTION).putExtra("index", index)
                 val row = if (index < rows.length()) rows.getJSONObject(index) else null
+                if (economic && row != null) intent.putExtra("event", row.getString("event"))
                 if (row != null) intent.putExtra("time", row.getString("time"))
                 val pending = PendingIntent.getBroadcast(context, index, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
                 alarms.cancel(pending)
                 if (row == null) continue
-                val time = LocalDateTime.parse(row.getString("time")).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+                val time = if (economic) row.getLong("time") else LocalDateTime.parse(row.getString("time")).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
                 if (time <= System.currentTimeMillis()) continue
                 // 使用非精确提醒，不申请受限精确闹钟权限；省电机制可能延迟送达。
                 alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, time, pending)

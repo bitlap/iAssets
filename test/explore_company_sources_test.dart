@@ -102,7 +102,11 @@ void main() {
           expect(query.address, isNot(contains('private')));
           expect(queries.add(query.address), isTrue, reason: key);
           for (final m in matches.where(
-            (m) => m.kind != MatchKind.search && m.kind != MatchKind.filing,
+            (m) =>
+                m.kind != MatchKind.search &&
+                m.kind != MatchKind.filing &&
+                m.kind != MatchKind.facts &&
+                m.kind != MatchKind.ownership,
           )) {
             expect(byName[m.feed.purpose], m.feed);
           }
@@ -197,6 +201,8 @@ void main() {
     expect(shared.publisherLabel, 'sourceIndustryMedia');
     expect(matches.where((m) => m.inLibrary), hasLength(1));
     expect(picks('105.NVDA').map((m) => m.publisherLabel), [
+      'sourceRegulator',
+      'sourceRegulator',
       'sourceRegulator',
       'sourceIndustryMedia',
       'sourceRegulator',

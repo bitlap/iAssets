@@ -1,5 +1,5 @@
-• Cambia la regione del dispositivo senza modificare la lingua dell’app.
-• Verifica i separatori, la posizione del simbolo della valuta e le frazioni di azioni. La valuta scelta deve rimanere invariata.
+• Verifica gli orari locali di pubblicazione dell’indice dei prezzi al consumo e del rapporto sull’occupazione nel calendario economico USA.
+• Prova i promemoria con 15, 30 e 60 minuti di anticipo. Anche dopo la modifica, le pubblicazioni simultanee devono generare un solo avviso.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

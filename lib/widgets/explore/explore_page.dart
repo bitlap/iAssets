@@ -23,6 +23,11 @@ import '../../ai/feeds/feed_catalog.dart';
 import '../../ai/feeds/feed_discovery.dart';
 import '../../ai/feeds/protocols/feed_protocols.dart';
 import '../../ai/feeds/feed_source.dart';
+import '../../ai/feeds/economic_calendar.dart';
+import '../../ai/feeds/economic_reminders.dart';
+import '../../ai/feeds/official_data.dart';
+import '../../ai/feeds/market_data.dart';
+import '../../ai/feeds/statistic_labels.dart';
 import '../../ai/core/research_failure.dart';
 import '../common/empty_state_widget.dart';
 import '../common/search_loading_indicator.dart';
@@ -83,6 +88,7 @@ part 'explore_key.dart';
 part 'explore_memory.dart';
 part 'explore_history.dart';
 part 'explore_news.dart';
+part 'economic_calendar.dart';
 part 'report_reader.dart';
 part 'report_task_destination.dart';
 part 'report_impacts.dart';
@@ -911,6 +917,12 @@ class _ExplorePageState extends State<ExplorePage>
         if (_systemProgress != null)
           entry(Icons.timelapse_rounded, 'reportDisplay', _progressSettings),
         entry(Icons.rss_feed, 'exploreFeed', () => _edit(_Section.feed)),
+        if (!desk.transient)
+          entry(
+            Icons.calendar_month_outlined,
+            'blsCalendar',
+            () => _openCalendar(context, desk),
+          ),
         if (desk.headlines.available)
           entry(Icons.language_rounded, 'translationSettings', () {
             ResearchNavigation.of(context).push<void>(

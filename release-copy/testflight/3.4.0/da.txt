@@ -1,5 +1,5 @@
-• Skift enhedens område uden at ændre appens sprog.
-• Tjek talformatet, valutasymbolets placering og visningen af brøkdele af aktier. Den valgte valuta skal være uændret.
+• Kontrollér de lokale tidspunkter for forbrugerprisindekset og jobrapporten i USA’s økonomiske kalender.
+• Skift mellem 15, 30 og 60 minutter før. Tjek, at samtidige udgivelser kun giver én påmindelse.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

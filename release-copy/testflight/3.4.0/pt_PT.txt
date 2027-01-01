@@ -1,5 +1,5 @@
-• Altere a região do dispositivo sem mudar o idioma da aplicação.
-• Verifique os separadores, a posição do símbolo da moeda e as frações de ações. A moeda selecionada deve manter-se.
+• Verifique a hora local de divulgação do IPC e do relatório de emprego no calendário económico dos EUA.
+• Experimente os lembretes com 15, 30 e 60 minutos de antecedência. Após a alteração, as divulgações simultâneas devem gerar um único aviso.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

@@ -14,7 +14,7 @@ class ResearchStock {
       ResearchStock(j['id'], j['code'], j['name'], j['alias']);
 }
 
-/// Requests use the selected source URL verbatim. Search feeds may contain
+/// Official statistics use fixed series or annual queries. Search feeds may contain
 /// a published keyword, never a dynamically appended portfolio or alias.
 class ResearchPlan {
   static const fed = 'https://www.federalreserve.gov/feeds/press_all.xml';

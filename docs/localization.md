@@ -26,6 +26,12 @@ App Store 搜索与转化文案见 [ASO 维护说明](app-store-optimization.md)
 
 ## 金融术语依据
 
+2027-01-01 美股流动性、机构持仓与能源模板采用 [纽约联储利率与操作分类](https://markets.newyorkfed.org/static/docs/markets-api.html)、[SEC 申报表单](https://www.sec.gov/forms)、[BEA 价格指数](https://www.bea.gov/data/personal-consumption-expenditures-price-index)和 [EIA 库存口径](https://www.eia.gov/petroleum/supply/weekly/)。保留 TGA、SOFR、EFFR、PCE、WTI 与表单编号。持仓、交易和资金流分别表述，统计期与申报日期分开。
+
+2027-01-01 美国经济日历采用 [BLS 公布计划](https://www.bls.gov/schedule/news_release/)中的四类发布，NFP 对应整份就业报告。PPI 口径依据 [BLS 最终需求分类](https://www.bls.gov/ppi/fd-id/ppi-final-demand-intermediate-demand-aggregation-indexes-by-title-and-series-id.htm)，实际收益率依据[财政部 XML](https://home.treasury.gov/treasury-daily-interest-rate-xml-feed)，结构化财务指标按 [SEC Company Facts](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) 的报告期、标签和单位展示。日历采用应用译名，统计标题保留英文原始记录，简繁中文可在设备上直接替换固定字段，其他语言沿用系统翻译。
+
+2027-01-01 「美国经济数据」的研究说明沿用各语言就业、通胀和国债模板的术语。指标口径依据 [BLS CPI-U](https://www.bls.gov/cpi/factsheets/cpi-series-ids.htm)、[非农就业岗位](https://data.bls.gov/timeseries/CES0000000001) 和[美国财政部名义收益率曲线](https://home.treasury.gov/treasury-daily-interest-rate-xml-feed)。各地译文用于应用内说明，不代表机构官方译名。
+
 钱包导航沿用各语言的 `institutionWalletType`，资产本身仍用原资产术语。证券账户与银行账户按 [机构目录](../lib/config/institution.dart) 中的券商和银行类型区分，其他资产沿用 `assetCategoryOther`。账户详情的标题、操作、资产明细和最近变动随 App 语言切换。机构按目录 ID 合并，三大分组名称随 App 语言切换，自定义资产分类和资产名称保留原文。
 
 AI 投研的[个股影响](ai-explore/report-data.md#如何看个股影响)沿用产品定义的经营影响量表。方向由 [ImpactDirection](../lib/ai/core/stock_impact.dart) 决定。简中和台湾繁体用「利多／利空」，香港繁体用「利好／利淡」，英文用 Positive / Negative。星级表示影响程度，不对应券商买卖评级、持仓方向或股价预测。「无明显影响」有证据支持，「待判断」表示证据不足或存在分歧。

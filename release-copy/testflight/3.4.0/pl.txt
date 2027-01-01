@@ -1,5 +1,5 @@
-• Zmień region urządzenia bez zmiany języka aplikacji.
-• Sprawdź separatory liczb, położenie symbolu waluty i wyświetlanie ułamków akcji. Wybrana waluta powinna pozostać bez zmian.
+• Sprawdź lokalne godziny publikacji CPI i raportu o zatrudnieniu w kalendarzu gospodarczym USA.
+• Ustaw przypomnienia kolejno 15, 30 i 60 minut wcześniej. Sprawdź, czy jednoczesne publikacje wywołują tylko jedno powiadomienie.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

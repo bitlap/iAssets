@@ -225,7 +225,10 @@ class _EditorState extends State<_Editor> {
               title: Text(
                 match.feed.purpose.isEmpty
                     ? Uri.parse(match.feed.address).host
-                    : match.feed.purpose,
+                    : StatisticLabels.source(
+                        match.feed.purpose,
+                        L10n.currentLang,
+                      ),
                 style: _ExploreText.title,
               ),
               subtitle: _tileDetail(
@@ -691,7 +694,9 @@ class _EditorState extends State<_Editor> {
       embedded: true,
       key: ValueKey(feed.address + feed.branch.name),
       label: Text(
-        feed.purpose.isEmpty ? feed.address : feed.purpose,
+        feed.purpose.isEmpty
+            ? feed.address
+            : StatisticLabels.source(feed.purpose, L10n.currentLang),
         overflow: TextOverflow.ellipsis,
       ),
       selected: selectedFeeds.contains(feed),

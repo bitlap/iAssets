@@ -31,7 +31,7 @@ TestFlight and Android test builds include Pro at no charge. Android is not on G
 - **Crypto (Pro)** — View Binance spot, futures and lead trader balances with read-only API access. No trading or transfer permissions are needed. JSON backups exclude credentials.
 - **[Wallet](docs/asset-categories.md)** — View balances and recent activity as cards or a list. The total at the top always includes all accounts, even when you filter by account. Use a nickname or the last four digits to tell cards from the same bank apart. Track interest and set [maturity reminders](docs/asset-categories.md#到期提醒).
 
-[AI Research](docs/ai-explore/README.md) (Pro) follows news feeds and generates research reports with your chosen model. Model and search fees may apply.
+**[AI Research](docs/ai-explore/README.md) (Pro)** — Choose from **100+ agent templates** and **700+ built-in sources** to track companies, industries and the US economy. Use your own model to generate reports with citations, then check the original filings and data. Try the free demo without an API key. Model and search fees may apply.
 
 Currency symbols and number separators follow your chosen app language. With the system language setting, they follow your device’s region.
 

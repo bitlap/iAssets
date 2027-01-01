@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 
 import '../feeds/feed_source.dart';
+import '../feeds/statistic_labels.dart';
 import '../platform/research_channel.dart';
 import 'research_database.dart';
 
@@ -154,7 +155,8 @@ class HeadlineTranslations extends ChangeNotifier {
   final _pending = <(String, String), Completer<String?>>{};
   bool _working = false;
 
-  String? peek(String text, String target) => _memory[(text, target)];
+  String? peek(String text, String target) =>
+      StatisticLabels.local(text, target) ?? _memory[(text, target)];
   Future<String?> lookup(
     String text,
     String target, {
@@ -164,7 +166,7 @@ class HeadlineTranslations extends ChangeNotifier {
     if (!available || text.trim().isEmpty || target.isEmpty) {
       return Future.value();
     }
-    final hit = _memory[key];
+    final hit = peek(text, target);
     if (hit != null) return Future.value(hit);
     if (publicTitle) _publicTitles.add(key);
     final future = _pending.putIfAbsent(key, Completer<String?>.new).future;

@@ -1,5 +1,5 @@
-• Změňte oblast zařízení, ale ponechte jazyk aplikace.
-• Zkontrolujte oddělovače čísel, umístění symbolu měny a zobrazení zlomkových akcií. Zvolená měna se nesmí změnit.
+• V ekonomickém kalendáři USA zkontrolujte místní časy zveřejnění CPI a zprávy o zaměstnanosti.
+• Vyzkoušejte připomínky 15, 30 a 60 minut předem. I po změně má pro souběžná zveřejnění přijít jen jedno upozornění.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

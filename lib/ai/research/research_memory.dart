@@ -274,6 +274,18 @@ class ResearchArchive {
       'SELECT 1 FROM checkpoints WHERE agent=? AND origin=?',
       [id, origin],
     ).isEmpty;
+    // A statistical period may close weeks before its initial release.
+    final lastPeriod =
+        !first &&
+            batch.isNotEmpty &&
+            (OfficialData.observation(batch.first.source) ||
+                MarketData.observation(batch.first.source))
+        ? d.select(
+                'SELECT MAX(published) AS period FROM evidence WHERE agent=? AND origin=? AND latest=1',
+                [id, origin],
+              ).single['period']
+              as int?
+        : null;
     final accepted = <PublicEvidence>[];
     final stories = <String>{};
     var updates = 0;
@@ -322,7 +334,10 @@ class ResearchArchive {
       );
       if (!first &&
           (old != null ||
-              now - published < const Duration(days: 1).inMilliseconds)) {
+              (lastPeriod != null
+                  ? published > lastPeriod
+                  : now - published <
+                        const Duration(days: 1).inMilliseconds))) {
         updates++;
         if (agent.plan.alerts) {
           final url = ResearchPlan.canonicalFeedUrl(e.source.toString());

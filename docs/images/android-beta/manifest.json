@@ -433,9 +433,9 @@
     }
   ],
   "review": {
-    "uiSha256": "a4c1c04e99fb6e5b4f82b4baec7b88b45be89083ca9ada8484bd0ed6abd0ab50",
+    "uiSha256": "33775fb5f76aab6b42c502ff0511eac2ad797e02b61ab2f0b88b566d79eeadec",
     "iosManifestSha256": "a69d011909f240c25c2b29c75e09ca0f66ffac0f57deca5b63810e8b67aab4ab",
     "androidCaptureSha256": "663b564e8622b3d65bb0ebc639a9074682db86683c8cf69511cf743744874fc7",
-    "reason": "复核英、简中、繁中四种设备各六个场景。三种展示语言沿用符号前置与原分隔符，下载标签和功能说明在截图外，复用原图。"
+    "reason": "复核 Android 手机和平板三语各六个场景。日历和 Pro 文案不在展示图内，股票入口只改通知路由，原图可复用。"
   }
 }

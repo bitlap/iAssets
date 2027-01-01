@@ -2,6 +2,9 @@ import '../core/research_failure.dart';
 import '../core/research_runtime.dart';
 import '../feeds/company_sources.dart';
 import '../feeds/feed_source.dart';
+import '../feeds/market_data.dart';
+import '../feeds/official_data.dart';
+import '../feeds/sec_facts.dart';
 import '../core/research_agent.dart';
 import 'research_journal.dart';
 
@@ -45,17 +48,34 @@ class SourceReportBatch {
 /// A candidate's newest headline is an upper bound on its newest relevant one.
 /// Keep the final inputs in subscription order for stable synthesis batches.
 class CombinedSources {
-  CombinedSources(this.limit, {this.supplemental = const {}});
+  CombinedSources(
+    this.limit, {
+    this.supplemental = const {},
+    this.direct = const {},
+  });
 
   factory CombinedSources.forAgent(ResearchAgent agent) => CombinedSources(
     agent.combinedSourceLimit,
+    direct: {
+      for (final f in agent.plan.sources)
+        if (OfficialData.matches(f.address) ||
+            MarketData.matches(f.address) ||
+            f.address == MarketData.census ||
+            SecFacts.cik(f.address) != null)
+          FeedSource(f.address, f.branch).id,
+    },
     supplemental: {
       for (final f in agent.plan.sources)
         if (CompanySources.broadSearch(f.address))
           FeedSource(f.address, f.branch).id,
     },
   );
-  final Set<String> supplemental;
+  final Set<String> supplemental, direct;
+  int _priority(String id) => direct.contains(id)
+      ? 0
+      : supplemental.contains(id)
+      ? 2
+      : 1;
   final int limit;
   final _times = <String, DateTime>{};
   final _order = <String, int>{};
@@ -64,9 +84,8 @@ class CombinedSources {
       items.map((e) => e.publishedAt).reduce((a, b) => a.isAfter(b) ? a : b);
 
   int _compare(String a, String b, Map<String, DateTime> dates) {
-    if (supplemental.contains(a) != supplemental.contains(b)) {
-      return supplemental.contains(a) ? 1 : -1;
-    }
+    final rank = _priority(a).compareTo(_priority(b));
+    if (rank != 0) return rank;
     final time = dates[b]!.compareTo(dates[a]!);
     return time != 0 ? time : _order[a]!.compareTo(_order[b]!);
   }
@@ -88,7 +107,7 @@ class CombinedSources {
     for (final id in ids) {
       if (_times.length == limit) {
         final last = _last;
-        if (supplemental.contains(id) && !supplemental.contains(last)) break;
+        if (_priority(id) > _priority(last)) break;
         final t = bounds[id]!.compareTo(_times[last]!);
         if (t < 0 || (t == 0 && _order[id]! > _order[last]!)) break;
       }

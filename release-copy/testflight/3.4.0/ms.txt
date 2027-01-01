@@ -1,5 +1,5 @@
-• Tukar rantau peranti tanpa menukar bahasa aplikasi.
-• Semak pemisah nombor, kedudukan simbol mata wang dan paparan pecahan saham. Mata wang yang dipilih sepatutnya kekal sama.
+• Semak waktu tempatan penerbitan IHP dan laporan pekerjaan dalam kalendar ekonomi AS.
+• Cuba peringatan 15, 30 dan 60 minit lebih awal. Pastikan hanya satu pemberitahuan diterima untuk data yang diterbitkan serentak selepas tetapan diubah.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

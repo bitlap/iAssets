@@ -1,5 +1,5 @@
-• Bytt region på enheten uten å endre språket i appen.
-• Sjekk tallformat, plassering av valutasymbolet og visning av brøkdeler av aksjer. Valgt valuta skal være uendret.
+• Sjekk de lokale tidene for KPI og jobbrapporten i USAs økonomiske kalender.
+• Bytt mellom 15, 30 og 60 minutter i forkant. Sjekk at samtidige publiseringer bare gir ett varsel.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

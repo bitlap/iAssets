@@ -129,7 +129,12 @@ class _FeedPickerState extends State<_FeedPicker> {
                             horizontal: 16,
                           ),
                           title: Text(
-                            f.purpose.isEmpty ? item.source.purpose : f.purpose,
+                            StatisticLabels.source(
+                              f.purpose.isEmpty
+                                  ? item.source.purpose
+                                  : f.purpose,
+                              L10n.currentLang,
+                            ),
                             style: _ExploreText.title,
                           ),
                           subtitle: _tileDetail(

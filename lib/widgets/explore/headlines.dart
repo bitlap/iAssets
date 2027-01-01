@@ -108,7 +108,8 @@ class _HeadlinePageState extends State<_HeadlinePage> {
         final body = _HeadlineMode(
           owner: this,
           revision: revision,
-          target: service.available && show
+          target:
+              show && (service.available || L10n.currentLang.startsWith("zh"))
               ? service.resolve(L10n.currentLocale.toLanguageTag())
               : null,
           child: NotificationListener<ScrollNotification>(
@@ -231,7 +232,9 @@ class _ReadingTextState extends State<_ReadingText> {
     translated = tag == null
         ? null
         : widget.desk.headlines.peek(widget.original, tag);
-    if (tag == null || translated != null) return;
+    if (tag == null || translated != null || !widget.desk.headlines.available) {
+      return;
+    }
     position = Scrollable.maybeOf(context)?.position;
     position?.addListener(_schedule);
     _schedule();

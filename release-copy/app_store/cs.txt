@@ -27,7 +27,7 @@ Kryptoměny (Pro)
 • Prohlížejte spotová, futures a lead trader aktiva Binance přes API pouze pro čtení.
 
 Analýza AI (Pro)
-• Sledujte zprávy a vytvářejte analýzy. Použití modelu může být zpoplatněno. Pro zprávy, souhrnné přehledy a trendy můžete nastavit samostatné plány. Automatické vytváření je ve výchozím stavu vypnuté.
+• Vyberte si z více než 100 šablon agentů a více než 700 zdrojů. Sledujte zprávy a vytvářejte analýzy. Použití modelu může být zpoplatněno. Pro zprávy, souhrnné přehledy a trendy můžete nastavit samostatné plány. Automatické vytváření je ve výchozím stavu vypnuté.
 
 iAssets Pro
 • Používejte základní funkce zdarma nebo odemkněte Pro předplatným či jednorázovým nákupem na doživotí. S Pro můžete evidovat neomezený počet akcií a aktiv, přidávat vlastní akcie a importovat i exportovat data. Způsobilé účty mohou měsíční předplatné vyzkoušet 1 měsíc zdarma. Poté se automaticky obnovuje za místní měsíční cenu. Způsobilost určuje Apple.

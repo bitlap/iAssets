@@ -352,7 +352,7 @@ class _MemoryPageState extends State<_MemoryPage>
               appOptionTile(
                 title: _ReadingText(
                   desk,
-                  row.event.fact,
+                  _displayHeadline(row.event),
                   publicTitle: true,
                   maxLines: 3,
                 ),

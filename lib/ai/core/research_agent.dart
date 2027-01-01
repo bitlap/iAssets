@@ -3,6 +3,7 @@ import 'dart:math';
 
 import '../../l10n/l10n.dart';
 import '../models/model_catalog.dart';
+import 'previous_macro_defaults.dart';
 import 'research_plan.dart';
 import 'research_limits.dart';
 import 'research_types.dart';
@@ -78,8 +79,53 @@ enum PromptKind {
 
 typedef ReportPrompts = ({String role, String task});
 
+/// Agent navigation is independent of feed branches and subscription IDs.
+enum AgentCategory {
+  macro('agentMacro'),
+  company('exploreCompany'),
+  chips('feedChips'),
+  tech('feedTech'),
+  finance('feedFinance'),
+  health('feedHealth'),
+  energy('feedEnergy'),
+  consumer('feedConsumer'),
+  transport('feedTransport'),
+  industry('feedIndustry'),
+  custom('marketCustom');
+
+  const AgentCategory(this.label);
+  final String label;
+}
+
 enum AgentPreset {
   macro('preset.us-macro', 'exploreUSMacro', 'researchMacroDesc'),
+  economic(
+    'preset.us-economic-data',
+    'exploreUSEconomic',
+    'researchEconomicDesc',
+  ),
+  liquidity('preset.us-liquidity', 'usLiquidity', 'usLiquidityGoal'),
+  institutions(
+    'preset.us-institutions',
+    'usInstitutions',
+    'usInstitutionsGoal',
+  ),
+  oil('preset.us-oil', 'usOil', 'usOilGoal'),
+  rates('preset.us-rates', 'usRates', 'usRatesGoal'),
+  credit('preset.us-credit', 'usCredit', 'usCreditGoal'),
+  jobs('preset.us-jobs', 'usJobs', 'usJobsGoal'),
+  inflation('preset.us-inflation', 'usInflation', 'usInflationGoal'),
+  growth('preset.us-growth', 'usGrowth', 'usGrowthGoal'),
+  treasuries('preset.us-treasuries', 'usTreasuries', 'usTreasuriesGoal'),
+  trade('preset.us-trade', 'usTrade', 'usTradeGoal'),
+  dollar('preset.us-dollar', 'usDollar', 'usDollarGoal'),
+  banks('preset.us-banks', 'usBanks', 'usBanksGoal', ['JPM', 'BAC', 'WFC']),
+  energy('preset.us-energy', 'usEnergy', 'usEnergyGoal', ['XOM', 'CVX', 'COP']),
+  industrials('preset.us-industrials', 'usIndustrials', 'usIndustrialsGoal', [
+    'CAT',
+    'DE',
+  ]),
+  etfs('preset.us-etfs', 'usEtfs', 'usEtfsGoal'),
   company('preset.company', 'exploreCompany', 'researchCompanyDesc'),
   chips('preset.ai-chips', 'exploreAIChips', 'researchChipDesc'),
   tech('preset.nasdaq-tech', 'feedTech', 'marketNASDAQ', [
@@ -105,10 +151,26 @@ enum AgentPreset {
   ]);
   final List<String> codes;
   final String topic;
-  String get category => switch (this) {
-    macro => 'exploreMacro',
-    chips => 'feedChips',
-    _ => nameKey,
+  AgentCategory get category => switch (this) {
+    macro ||
+    economic ||
+    rates ||
+    credit ||
+    jobs ||
+    inflation ||
+    growth ||
+    treasuries ||
+    trade ||
+    liquidity ||
+    dollar => AgentCategory.macro,
+    institutions || banks || etfs => AgentCategory.finance,
+    oil || energy => AgentCategory.energy,
+    industrials => AgentCategory.industry,
+    company => AgentCategory.company,
+    chips => AgentCategory.chips,
+    tech => AgentCategory.tech,
+    consumer => AgentCategory.consumer,
+    health => AgentCategory.health,
   };
 
   String describe(String Function(String) t) => [
@@ -225,10 +287,17 @@ class AgentPrompts {
       final value = data[kind.name];
       if (value is! String) continue;
       // Some saved settings contain an already rendered preset.
-      if (L10n.translations.values.any(
-        (strings) =>
-            value == defaults._preset(kind, (key) => strings[key] ?? key),
-      )) {
+      if (L10n.translations.entries.any((entry) {
+        String t(String key) => entry.value[key] ?? key;
+        if (value == defaults._preset(kind, t)) return true;
+        if (kind != PromptKind.role ||
+            defaults.template != AgentPreset.macro.id ||
+            defaults.focus.isNotEmpty) {
+          return false;
+        }
+        final previous = previousMacroDescriptions[entry.key];
+        return previous != null && value == '${t(kind.preset)} $previous';
+      })) {
         continue;
       }
       overrides[kind] = value;

@@ -27,7 +27,7 @@ Tiền mã hóa (Pro)
 • Xem tài sản giao ngay, hợp đồng tương lai và nhà giao dịch dẫn dắt trên Binance qua API chỉ đọc.
 
 Nghiên cứu AI (Pro)
-• Theo dõi tin tức và tạo báo cáo nghiên cứu. Có thể phát sinh phí sử dụng mô hình. Đặt lịch riêng cho báo cáo tin tức, tổng hợp và xu hướng. Tính năng tạo tự động mặc định tắt.
+• Chọn trong số hơn 100 mẫu tác nhân và hơn 700 nguồn tin. Theo dõi tin tức và tạo báo cáo nghiên cứu. Có thể phát sinh phí sử dụng mô hình. Đặt lịch riêng cho báo cáo tin tức, tổng hợp và xu hướng. Tính năng tạo tự động mặc định tắt.
 
 iAssets Pro
 • Dùng miễn phí các tính năng cơ bản hoặc mở khóa Pro bằng gói đăng ký hay mua trọn đời. Với Pro, bạn có thể ghi lại cổ phiếu và tài sản không giới hạn số lượng, thêm cổ phiếu tùy chỉnh, nhập và xuất dữ liệu. Tài khoản đủ điều kiện có thể dùng thử gói tháng miễn phí trong 1 tháng, sau đó tự động gia hạn theo giá tháng tại địa phương. Apple xác định điều kiện dùng thử.

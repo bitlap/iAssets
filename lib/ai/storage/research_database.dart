@@ -54,6 +54,18 @@ class ResearchDatabase {
             kind TEXT, scope TEXT, slot INTEGER, digest TEXT,
             PRIMARY KEY(agent,kind,scope))''');
       db.execute(
+        '''CREATE TABLE IF NOT EXISTS economic_alerts(
+          id INTEGER PRIMARY KEY CHECK(id=1), minutes INTEGER NOT NULL, events TEXT NOT NULL)''',
+      );
+      db.execute(
+        '''CREATE TABLE IF NOT EXISTS economic_calendar(
+          id INTEGER PRIMARY KEY CHECK(id=1), checked INTEGER, attempted INTEGER NOT NULL, payload TEXT)''',
+      );
+      db.execute(
+        '''CREATE TABLE IF NOT EXISTS bls_batch(
+          id INTEGER PRIMARY KEY CHECK(id=1), expires INTEGER NOT NULL, payload TEXT)''',
+      );
+      db.execute(
         '''CREATE TABLE IF NOT EXISTS feed_throttle(
             host TEXT PRIMARY KEY, next_start INTEGER NOT NULL DEFAULT 0,
             retry INTEGER NOT NULL DEFAULT 0, status INTEGER, strikes INTEGER NOT NULL DEFAULT 0)''',
