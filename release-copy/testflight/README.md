@@ -4,6 +4,8 @@
 
 3.4.0 草稿和 TestFlight 共享介绍已完成[各 32 个地区的回读](../../docs/release-checks/3.4.0-pro-copy.md)。
 
+[3.4.0（197）](../../docs/release-checks/3.4.0-197-testflight.md) 仅内部测试。长按底部加号打开菜单，关闭后再短按，检查添加入口及弹窗动画。
+
 [3.4.0（196）](../../docs/release-checks/3.4.0-196-testflight.md) 仅供内部测试。检查当前智能体下拉刷新，以及单独导入投研时资产记录是否保持不变。
 
 [3.4.0（188）](../../docs/release-checks/3.4.0-188-testflight.md) 仅内部组可用。固定语言并切换系统地区，检查货币符号位置、金额分隔符及小数股数。
