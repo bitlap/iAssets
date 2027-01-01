@@ -433,9 +433,9 @@
     }
   ],
   "review": {
-    "uiSha256": "832bd5605c44b43c3d9f5601e62e363b92b8d68ffb75bb00e12adf5b5534f693",
-    "iosManifestSha256": "6bd9699cab7a16de6456879c37065abd3407e80ff2432ebf0b234d844ffe76e3",
+    "uiSha256": "f4225818e3b5203d67d6ea169f1bebd159c202d766e4034c13323b48819ab746",
+    "iosManifestSha256": "48ac46f53d5f89ea6504685e2901a3b097c04cbbca1d0bcb92d4365436001aba",
     "androidCaptureSha256": "4f876ba1f338c473cf869bb629526cd446b81d5351881d9c39eb258ae9858ce8",
-    "reason": "复核 Android 手机、平板中英繁 36 张已有持仓和投研内容的展示图。未打开菜单且不处于空状态，底栏加号常驻文字仅限宽屏 iPad。保留原图。"
+    "reason": "对照构建 197 的三语展示图复核 Android 手机及平板 36 张截图。已有持仓和投研内容，未展开菜单，不涉及空状态；常驻操作文字仅用于宽屏 iPad。保留原图。"
   }
 }
