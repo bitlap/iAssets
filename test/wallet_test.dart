@@ -124,7 +124,9 @@ void main() {
   });
 
   testWidgets('窄屏大字和从右到左的布局可以显示长名称与金额', (tester) async {
-    for (final list in [true, false]) {
+    const categories =
+        'Investment Product · Demand Deposit · Certificate of deposit (CD)';
+    for (final (list, long) in [(true, false), (false, false), (false, true)]) {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -134,20 +136,22 @@ void main() {
                 data: const MediaQueryData(textScaler: TextScaler.linear(2)),
                 child: SizedBox(
                   width: 300,
-                  child: WalletCard(
-                    asset: CashAccount(
-                      id: 'other',
-                      name: 'Cash',
-                      institutionId: 'CMB',
+                  child: SingleChildScrollView(
+                    child: WalletCard(
+                      asset: CashAccount(
+                        id: 'other',
+                        name: 'Cash',
+                        institutionId: 'CMB',
+                      ),
+                      name: 'A very long bank account name',
+                      amount: 'HKD 10,000,000.00',
+                      categoryLabel: long ? categories : 'Cash',
+                      lastFour: '0012',
+                      assetCountLabel: 'Assets × 1',
+                      onTap: () {},
+                      face: WalletFace.ruby,
+                      list: list,
                     ),
-                    name: 'A very long bank account name',
-                    amount: 'HKD 10,000,000.00',
-                    categoryLabel: 'Cash',
-                    lastFour: '0012',
-                    assetCountLabel: 'Assets × 1',
-                    onTap: () {},
-                    face: WalletFace.ruby,
-                    list: list,
                   ),
                 ),
               ),
@@ -155,7 +159,19 @@ void main() {
           ),
         ),
       );
+      await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
+      if (long) {
+        final label = find.text(categories);
+        final text = tester.widget<Text>(label);
+        expect(text.maxLines, isNull);
+        expect(text.overflow, isNot(TextOverflow.ellipsis));
+        expect(tester.getSize(label).height, greaterThan(48));
+        expect(
+          tester.getBottomLeft(label).dy,
+          lessThan(tester.getBottomLeft(find.byType(WalletCard)).dy),
+        );
+      }
     }
   });
 
@@ -399,6 +415,62 @@ void main() {
     expect(top('member-${added.id}'), lessThan(top('member-bank')));
     expect(top('member-bank'), lessThan(top('member-savings')));
   });
+  testWidgets('钱包明细保留本地化分类，即使名称相同或以分类开头', (tester) async {
+    final initial = L10n.currentLang;
+    addTearDown(() => L10n.applyLanguage(initial));
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(360, 1200);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    for (final language in L10n.languages.keys) {
+      L10n.applyLanguage(language);
+      final category = L10n.t('wealthProduct');
+      expect(category.trim(), isNotEmpty);
+      if (language == L10n.langZh) expect(category, '理财产品');
+      if (language == L10n.langZhHant) expect(category, '理財產品');
+      if (language == L10n.langEn) expect(category, 'Investment Product');
+      final demo = DemoPortfolio(DateTime.now(), seed: 42);
+      addTearDown(demo.crypto.dispose);
+      await demo.saveAssets([
+        WealthProduct(
+          id: 'fund',
+          name: category,
+          institutionId: 'CHASE',
+          shares: 100,
+          nav: 1,
+        ),
+        WealthProduct(
+          id: 'second',
+          name: '$category · USD',
+          institutionId: 'CHASE',
+          shares: 25,
+          nav: 1,
+        ),
+      ]);
+      await tester.pumpWidget(
+        DemoScope(
+          key: UniqueKey(),
+          portfolio: demo,
+          child: const MaterialApp(
+            home: Scaffold(body: AssetsPage(currency: 'USD')),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('wallet-fund')));
+      await tester.pumpAndSettle();
+      for (final id in ['fund', 'second']) {
+        final row = find.byKey(ValueKey('wallet-member-$id'));
+        expect(
+          find.descendant(of: row, matching: find.text(category)),
+          findsNWidgets(id == 'fund' ? 2 : 1),
+          reason: language,
+        );
+      }
+      expect(tester.takeException(), isNull, reason: language);
+    }
+  });
+
   testWidgets('卡片与列表展示同一批资产，大类名称固定，添加资产不进入分类管理', (tester) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(390, 1600);

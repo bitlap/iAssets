@@ -1,5 +1,5 @@
-• Verifique se o menu de definições e o filtro de contas abrem e fecham de forma fluida.
-• Mantenha premido o botão + na parte inferior, feche o menu e toque em + para adicionar um elemento.
+• Expanda um cartão e confirme que a categoria aparece por baixo do nome do ativo, mesmo quando são iguais.
+• Aumente o tamanho do texto. As categorias longas devem passar para a linha seguinte sem ocultar os últimos quatro algarismos do cartão.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

@@ -1,5 +1,5 @@
-• Zkontrolujte, zda se nabídka nastavení a filtr účtů plynule otevírají a zavírají.
-• Podržte tlačítko + dole na obrazovce, zavřete nabídku a klepnutím na + přidejte položku.
+• Rozbalte kartu a ověřte, že se kategorie zobrazí pod názvem aktiva, i když se oba názvy shodují.
+• Zvětšete písmo. Dlouhé názvy kategorií se mají zalomit tak, aby poslední čtyři číslice karty zůstaly viditelné.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

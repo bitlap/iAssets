@@ -866,7 +866,7 @@ const Map<String, String> stringsZhHant = {
   // 资产文案
   'cash': '現金',
   'timeDeposit': '定期存款',
-  'wealthProduct': '理財',
+  'wealthProduct': '理財產品',
   'current': '活期存款',
   'providentFund': '公積金',
   'titleAddAsset': '新增資產',

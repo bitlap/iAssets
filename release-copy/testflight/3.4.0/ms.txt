@@ -1,5 +1,5 @@
-• Semak sama ada menu tetapan dan penapis akaun dibuka dan ditutup dengan lancar.
-• Tekan dan tahan butang + di bahagian bawah, tutup menu, kemudian ketik + untuk menambah item.
+• Kembangkan kad dan pastikan kategori dipaparkan di bawah nama aset walaupun kedua-duanya sama.
+• Besarkan teks. Pastikan nama kategori yang panjang bersambung ke baris seterusnya tanpa menutup empat digit terakhir kad.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

@@ -1,5 +1,5 @@
-• Kontrollera att inställningsmenyn och kontofiltret öppnas och stängs utan att hacka.
-• Håll ned plusknappen längst ned, stäng menyn och tryck sedan på plusknappen för att lägga till en post.
+• Öppna ett kort och kontrollera att kategorin visas under tillgångens namn även när de är identiska.
+• Öka textstorleken. Långa kategorinamn ska radbrytas utan att dölja kortets fyra sista siffror.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

@@ -1,5 +1,5 @@
-• Kiểm tra xem trình đơn cài đặt và bộ lọc tài khoản có mở và đóng mượt mà không.
-• Nhấn giữ nút + ở dưới cùng, đóng trình đơn rồi chạm vào + để thêm mục.
+• Mở rộng thẻ và kiểm tra xem danh mục có hiện dưới tên tài sản ngay cả khi hai tên giống nhau không.
+• Tăng cỡ chữ. Tên danh mục dài cần tự xuống dòng mà không che bốn số cuối của thẻ.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

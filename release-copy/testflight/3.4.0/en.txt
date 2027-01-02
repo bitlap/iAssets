@@ -1,5 +1,5 @@
-• Open and close Settings and the account filter. Check that both menus animate smoothly.
-• Press and hold + at the bottom, dismiss the menu, then tap + to add an item.
+• Expand a wallet card. Check that the category appears below the asset name even when they match.
+• Increase the text size. Check that long categories wrap and the last four digits stay visible.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 
