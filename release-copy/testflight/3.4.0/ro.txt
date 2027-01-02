@@ -1,5 +1,5 @@
-• Verifică dacă meniul de configurări și filtrul de conturi se deschid și se închid fără întreruperi.
-• Ține apăsat butonul + din partea de jos, închide meniul, apoi atinge + pentru a adăuga un element.
+• Extinde un card și verifică dacă apare categoria sub numele activului chiar și când sunt identice.
+• Mărește textul. Denumirile lungi ale categoriilor trebuie să treacă pe rândul următor fără să acopere ultimele patru cifre ale cardului.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

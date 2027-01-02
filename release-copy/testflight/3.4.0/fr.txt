@@ -1,5 +1,5 @@
-• Vérifiez la fluidité des animations à l’ouverture et à la fermeture du menu des réglages et du filtre de comptes.
-• Maintenez le doigt sur le bouton + en bas de l’écran, fermez le menu, puis touchez + pour ajouter un élément.
+• Dépliez une carte. Vérifiez que la catégorie apparaît sous le nom de l’actif, même si les deux sont identiques.
+• Agrandissez le texte. Les catégories longues doivent passer à la ligne sans masquer les quatre derniers chiffres de la carte.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

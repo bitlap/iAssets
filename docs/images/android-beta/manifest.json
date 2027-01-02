@@ -433,9 +433,9 @@
     }
   ],
   "review": {
-    "uiSha256": "ccfd1b3457fadff97b53d4fba8671d3dc52bf1da11e75f1e2dc4f0ec9ad7ef79",
+    "uiSha256": "ae9c430cf4d64dc5442a732e9bcbfc1334d0be75c91d47c8058ff3e9234a475a",
     "iosManifestSha256": "48ac46f53d5f89ea6504685e2901a3b097c04cbbca1d0bcb92d4365436001aba",
     "androidCaptureSha256": "4f876ba1f338c473cf869bb629526cd446b81d5351881d9c39eb258ae9858ce8",
-    "reason": "3.4.0 源码默认版本与安装包一致。复核手机和平板 36 张三语展示图，六个场景均不显示设置中的版本号，沿用原图。"
+    "reason": "复核中英及繁中手机、平板六组场景。钱包资产明细、卡面尾号与长分类不在展示图中，总览可见分类未涉及理财产品，复用原图。"
   }
 }

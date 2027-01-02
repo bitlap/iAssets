@@ -1,5 +1,5 @@
-• Sjekk at innstillingsmenyen og kontofilteret åpnes og lukkes uten hakking.
-• Hold inne plussknappen nederst, lukk menyen og trykk på plussknappen for å legge til en oppføring.
+• Utvid et kort og se om kategorien vises under navnet på eiendelen selv når de er like.
+• Øk tekststørrelsen. Lange kategorinavn skal gå over flere linjer uten å skjule de fire siste sifrene på kortet.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

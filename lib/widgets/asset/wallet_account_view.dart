@@ -127,7 +127,7 @@ extension _WalletAccountView on AssetsPageState {
       key: onTap == null ? null : ValueKey('wallet-member-${asset.id}'),
       title: name,
       subtitle: [
-        if (name != label && !name.startsWith('$label · ')) label,
+        label,
         if (asset is TimeDeposit) ...[
           _maturityLabel(asset),
           if (asset.autoRenew) AssetConfig.depositAutoRenew,

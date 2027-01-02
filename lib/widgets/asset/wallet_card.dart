@@ -142,19 +142,12 @@ class WalletCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: AppLayout.listItemGap,
                 children: [
-                  Text(
-                    name,
-                    maxLines: stacked || full ? 2 : 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyles.bodyMedium.copyWith(color: ink),
-                  ),
+                  Text(name, style: TextStyles.bodyMedium.copyWith(color: ink)),
                   Row(
                     children: [
                       Flexible(
                         child: Text(
                           assetCountLabel,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
                           style: TextStyles.bodySmall.copyWith(color: muted),
                         ),
                       ),
@@ -223,29 +216,41 @@ class WalletCard extends StatelessWidget {
             style: TextStyles.amountLarge.copyWith(color: ink, fontSize: 28),
           ),
           const SizedBox(height: 20),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  categoryLabel,
+          LayoutBuilder(
+            builder: (context, box) {
+              final style = TextStyles.bodySmall.copyWith(color: muted);
+              final categories = Text(categoryLabel, style: style);
+              if (lastFour.isEmpty) return categories;
+              final suffix = ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 112),
+                child: SensitiveText(
+                  _suffix,
                   maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyles.bodySmall.copyWith(color: muted),
+                  fitWidth: true,
+                  style: style,
                 ),
-              ),
-              if (lastFour.isNotEmpty) ...[
-                const SizedBox(width: 8),
-                ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 112),
-                  child: SensitiveText(
-                    _suffix,
-                    maxLines: 1,
-                    fitWidth: true,
-                    style: TextStyles.bodySmall.copyWith(color: muted),
-                  ),
-                ),
-              ],
-            ],
+              );
+              if (_stackAmount(context, box)) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: AppLayout.listItemGap,
+                  children: [
+                    categories,
+                    Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: suffix,
+                    ),
+                  ],
+                );
+              }
+              return Row(
+                spacing: 8,
+                children: [
+                  Expanded(child: categories),
+                  suffix,
+                ],
+              );
+            },
           ),
           const SizedBox(height: 16),
         ],

@@ -1,5 +1,5 @@
-• Öffne und schließe das Einstellungsmenü und den Kontofilter. Laufen die Animationen flüssig?
-• Halte unten das Pluszeichen gedrückt, schließe das Menü und tippe dann auf das Pluszeichen, um einen Eintrag hinzuzufügen.
+• Klappen Sie eine Karte auf. Prüfen Sie, ob die Kategorie auch bei gleichem Namen unter dem Vermögenswert steht.
+• Vergrößern Sie die Schrift. Lange Kategorien sollten umbrechen und die letzten vier Kartenziffern lesbar bleiben.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

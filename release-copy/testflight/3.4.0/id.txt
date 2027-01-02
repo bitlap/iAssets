@@ -1,5 +1,5 @@
-• Pastikan menu pengaturan dan filter akun dapat dibuka dan ditutup dengan lancar.
-• Tekan lama tombol + di bagian bawah, tutup menu, lalu ketuk + untuk menambahkan item.
+• Buka kartu dan periksa apakah kategori muncul di bawah nama aset meskipun keduanya sama.
+• Perbesar teks. Pastikan nama kategori yang panjang berlanjut ke baris berikutnya tanpa menutupi empat digit terakhir kartu.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

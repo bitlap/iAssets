@@ -1,5 +1,5 @@
-• Veja se o menu de ajustes e o filtro de contas abrem e fecham sem travar.
-• Toque e segure o botão + na parte inferior, feche o menu e toque em + para adicionar um item.
+• Expanda um cartão e confira se a categoria aparece abaixo do nome do ativo, mesmo quando são iguais.
+• Aumente a fonte. Categorias longas devem ocupar mais de uma linha sem ocultar os quatro últimos dígitos do cartão.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

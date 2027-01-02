@@ -58,12 +58,7 @@ class WalletRow extends StatelessWidget {
             textAlign: TextAlign.end,
             style: RecordCardFrame.summaryStyle(color ?? AppColors.textPrimary),
           );
-          final heading = Text(
-            title,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: RecordCardFrame.titleStyle,
-          );
+          final heading = Text(title, style: RecordCardFrame.titleStyle);
           final caption = sensitiveSubtitle
               ? SensitiveText(subtitle, style: TextStyles.caption)
               : Text(subtitle, style: TextStyles.caption);

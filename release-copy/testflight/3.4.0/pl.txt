@@ -1,5 +1,5 @@
-• Sprawdź, czy menu ustawień i filtr kont otwierają się i zamykają płynnie.
-• Przytrzymaj przycisk + u dołu ekranu, zamknij menu, a następnie stuknij +, aby dodać wpis.
+• Rozwiń kartę i sprawdź, czy kategoria widnieje pod nazwą składnika majątku, nawet gdy obie nazwy są takie same.
+• Powiększ tekst. Długie nazwy kategorii powinny zawijać się do kolejnego wiersza bez zasłaniania czterech ostatnich cyfr karty.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 
